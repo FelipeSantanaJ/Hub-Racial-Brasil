@@ -20,4 +20,14 @@ pontuais 1e-9 (relativa); EP 1e-6 (relativa) entre implementações da mesma fó
 | 1.2 | razão CR1 depois/antes nas 45 janelas do G1 | √(fator) teórico: 1,043–1,054 conforme o n de cada desfecho | álgebra | — | passou (1,0432–1,0537) |
 | 1.2 | H4.2 condicional: EP depois/antes | √((n−1)/(n−k)) com n ≈ 1–2,7 mi pares | álgebra | — | passou (×1,000011–1,000039) |
 
-*(1.4, 1.5 e 1.6: a preencher na próxima sessão)*
+| 1.4 | `registro_testes.csv.gz`: p de cada teste × parquet de origem (C2 tendência, C4, D4) | linhas com p não nulo do parquet, na ordem | leitura direta do parquet | 1e-12 | passou (asserção no script de conferência das fichas) |
+| 1.4 | `q_familia` do registro (BH do `statsmodels` na família) | coluna BH publicada (`p_valor_bh`/`*_bh`) de cada tabela | outro código | 1e-9 | 1ª rodada: 65/67; b4_apc e d4_territorio não batiam porque o `_meta.json` declara família diferente da usada (B4: texto → de fato `modelo`; D4: `periodo+especificacao` → de fato `+recorte`). Com `FAMILIA_EFETIVA`: **passou 67/67** (máx. 1,1e-16) |
+| 1.5a | 183 parquets regenerados × `_legado/pre_regen_fase1` | `antes_depois` (`docs/auditoria/antes_depois_fase1.json`) | cópia anterior | 1e-9 (ponto) | passou em 177; ruído ≤ 1e-7 abs em `cv_*` (4 tabelas) e 3e-13 abs em c2; **c4: EP da faixa 35–44 muda** (parquet antigo de código não commitado; explicado no relatório) |
+| 1.5a | B1 degraus: \|t\| EWC do crítico simulado | `r8_quebra.ewc_wald` (reimplementação da 1.3) | reescrita independente | 1e-9 | passou (`tests/test_bloco_s.py::test_degraus_simulado_bate_com_reimplementacao_do_ewc`) |
+| 1.5b | 0 `_meta.json` com "-modificado" | `grep -l -- -modificado data/processed/*._meta.json` | contagem no shell | 0 | passou (0); `tests/test_proveniencia.py::test_nenhum_parquet_gerado_de_arvore_suja` |
+| 1.5c | hiato, Theil, Gini, renda de 2026T2 (parquet publicado) | pipeline rodada só com o bruto de 2026T2 numa pasta temporária | regeneração a partir do microdado real | 1e-9 rel | passou (`tests/test_golden_microdado_real.py`, 4/4; só local) |
+| 1.5d | `base_h34` refatorada | `base_h34` de 9399cd0 (antes da refatoração) | código antigo | igualdade exata | passou (178.431 × 62, `assert_frame_equal`) |
+| 1.5d | `_parear` refatorado, 2026T1→T2 | `data/raw/pnadc_pares_h42/2026_1.parquet` gravado pelo código antigo | arquivo de produção | igualdade exata | passou (287.240 pares; 0 duplicados) |
+| 1.5e | Theil 6,96% (P1, 4 grupos) e 6,67% (14+, `VD4019`, 3 grupos) | `src/auditoria/r8_theil_defs.py` (Polars) | outro motor | 4 casas | passou (6,9641 e 6,6719) |
+| 1.6 | 15 estatísticas centrais × 58 trimestres (hiato P1–P4, Theil, Gini, composição, renda Brasil, sensibilidade P1–P4) | `src/auditoria/r8_reimpl.py`: Polars, do bruto, sem ler o SQL | outro motor + outra pessoa-código | 1e-9 rel | **passou em todas as células** (máx. 4,3e-14), exceto IC do hiato P1 |
+| 1.6 | IC do hiato P1 (56/58 trimestres diferem até 1,1e-4 rel) | `r8_ic_convencoes.py`: universo só Branca/Negra P1, UPA única "adjust", crítico t de Welch | convenções nomeadas, reimplementadas | 1e-9 | **explicada**: reproduz até 1,7e-15 (ficha R8.1.6 §10) |

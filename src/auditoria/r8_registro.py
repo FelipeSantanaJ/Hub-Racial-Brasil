@@ -9,7 +9,8 @@ Regras (fixadas antes de rodar, 02/11/2026):
 1. **Teste** = um p-valor não nulo numa coluna `p_valor`, `*_p_valor` ou `p_valor_*` (fora as colunas já ajustadas
    `*_bh`/`*_fdr` e as listadas em `IGNORAR`, que duplicam outra coluna ou foram substituídas).
 2. **Família declarada** = as colunas de `familia_fdr` do `_meta.json` (lista); texto ou ausente = a tabela × coluna
-   de p inteira é uma família.
+   de p inteira é uma família. Exceção: `FAMILIA_EFETIVA`, onde o meta não descreve a família que o gerador usou
+   (conferido reproduzindo `p_valor_bh`; regra acrescentada depois da 1ª rodada, quando 2 de 67 tabelas não bateram).
 3. **Família da ficha** = todos os testes confirmatórios da mesma ficha, de todas as tabelas, especificações e escalas
    (responde ao parecer A, problema 8: "o p ajustado considera as especificações").
 4. **Global** = todos os testes confirmatórios do projeto.
@@ -39,6 +40,8 @@ SAIDA = REPO_ROOT / "docs" / "auditoria"
 ALFA = 0.05
 
 RE_P = re.compile(r"^(?:.*_)?p_valor(?:_[a-z0-9]+)?$")
+# meta impreciso: família que o gerador de fato usa (reproduz `p_valor_bh` exatamente)
+FAMILIA_EFETIVA = {"b4_apc": ["modelo"], "d4_territorio": ["periodo", "recorte", "especificacao"]}
 IGNORAR = {"b1_degraus_hiato": {"p_valor_ewc", "p_valor_simulado"}}  # p_valor = simulado (1.5a); ewc = nominal superado
 COLS_ESPEC = ("especificacao", "definicao", "escala", "conceito", "metrica", "modelo", "metodo", "populacao", "cap_rate")
 PREFIXOS = [("b1_", "B1"), ("b3_", "B3"), ("b4_", "B4"), ("b5_", "B5"), ("c2_", "C2"), ("c4_", "C4"), ("c5_", "C5"),
@@ -86,7 +89,7 @@ def coletar() -> pd.DataFrame:
         if not cols_p:
             continue
         meta = json.loads(Path(f"{arq}._meta.json").read_text(encoding="utf-8"))
-        fam = meta.get("familia_fdr")
+        fam = FAMILIA_EFETIVA.get(arq.stem, meta.get("familia_fdr"))
         fam_cols = [c for c in fam if c in df.columns] if isinstance(fam, list) else []
         espec = [c for c in COLS_ESPEC if c in df.columns]
         expl = np.zeros(len(df), bool)
