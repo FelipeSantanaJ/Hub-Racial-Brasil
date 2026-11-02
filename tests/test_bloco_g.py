@@ -30,6 +30,22 @@ def test_event_study_recupera_efeito_e_sem_pre_tendencia():
     assert 0 < ep < 1
 
 
+def test_wls_cluster_bate_com_statsmodels_cr1_completo():
+    """CR1 com G/(G−1) × (n−1)/(n−k) (tarefa 1.2 do Rumo ao 8): igual ao `cov_type="cluster"` do statsmodels, que
+    aplica o fator completo, com k contando as dummies de efeito fixo."""
+    import statsmodels.api as sm
+    df = _painel_es(2.0, n=40)
+    x = df.dropna(subset=["Y1"])
+    X, _, unid = G._desenho_es(x)
+    y, w = x["Y1"].to_numpy(float), x["peso"].to_numpy(float)
+    b, v = G.wls_cluster(X, y, w, unid)
+    ref = sm.WLS(y, X, weights=w).fit(cov_type="cluster", cov_kwds={"groups": unid})
+    np.testing.assert_allclose(b, ref.params, rtol=1e-8)
+    np.testing.assert_allclose(np.sqrt(np.diag(v)), ref.bse, rtol=1e-6)
+    g, n, k = 40, len(y), X.shape[1]
+    assert G.fator_cr1(n, k, g) == pytest.approx(g / (g - 1) * (n - 1) / (n - k))
+
+
 def test_bootstrap_proximo_do_cr1():
     df = _painel_es(0.0)
     res = G.event_study(df, "Y1")

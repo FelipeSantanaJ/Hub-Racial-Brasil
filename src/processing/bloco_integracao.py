@@ -533,6 +533,9 @@ def h42() -> tuple[pd.DataFrame, pd.DataFrame]:
             g = Xw.T @ y[m] if g is None else g + Xw.T @ y[m]
         Ginv = np.linalg.pinv(G)
         b = Ginv @ g
+        # fator de pequena amostra da regressão, (n−1)/(n−k) com k = posto de X'WX (Rumo ao 8, tarefa 1.2); o fator
+        # de estrato n_h/(n_h−1) já está na linearização
+        f_nk = np.sqrt((len(d) - 1) / (len(d) - np.linalg.matrix_rank(G)))
         for j, r in ((1, "Negra"), (2, "Indígena")):
             c = np.zeros(len(b))
             c[j] = 1
@@ -544,7 +547,7 @@ def h42() -> tuple[pd.DataFrame, pd.DataFrame]:
                 psi[m] = (X @ a_vec) * w[m] * (y[m] - X @ b)
             linhas.append({"transicao": nome, "pesos": "V1028 de t", "periodo": "2012–2026", "raca": f"{r} − Branca",
                            "medida": "diferença com idade, sexo, instrução, UF e ano (p.p.)", "estimativa": float(b[j]),
-                           "ep": ep_de(psi, upa, est)})
+                           "ep": ep_de(psi, upa, est) * f_nk})
         print(f"H4.2 {nome}: {len(d):,} pares".replace(",", "."), flush=True)
     df = pd.DataFrame(linhas)
     df["ic_inferior"], df["ic_superior"] = df["estimativa"] - Z95 * df["ep"], df["estimativa"] + Z95 * df["ep"]

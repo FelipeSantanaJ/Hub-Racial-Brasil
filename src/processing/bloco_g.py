@@ -59,9 +59,15 @@ N_WILD = 9999
 # ========================================================================================================= #
 # álgebra comum
 # ========================================================================================================= #
+def fator_cr1(n: int, k: int, g: int) -> float:
+    """Fator de pequena amostra completo do CR1: G/(G−1) × (n−1)/(n−k) (Rumo ao 8, tarefa 1.2; Passada B, 20/10/2026).
+    k = posto da matriz de regressores, INCLUINDO as dummies de efeito fixo (convenção do `areg` do Stata — *a
+    confirmar*; mais conservadora que a do `xtreg, fe`, que não conta EF aninhados no cluster)."""
+    return g / (g - 1) * (n - 1) / (n - k)
+
+
 def wls_cluster(X: np.ndarray, y: np.ndarray, w: np.ndarray, cl: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """MQO ponderado com variância agrupada CR1 (fator G/(G−1)). `cl` = códigos 0..G−1."""
-    sw = np.sqrt(w)
+    """MQO ponderado com variância agrupada CR1 (fator completo, `fator_cr1`). `cl` = códigos 0..G−1."""
     xtwx = (X * w[:, None]).T @ X
     bread = np.linalg.pinv(xtwx)
     b = bread @ ((X * w[:, None]).T @ y)
@@ -69,8 +75,7 @@ def wls_cluster(X: np.ndarray, y: np.ndarray, w: np.ndarray, cl: np.ndarray) -> 
     g = int(cl.max()) + 1
     s = np.zeros((g, X.shape[1]))
     np.add.at(s, cl, X * (w * u)[:, None])
-    v = bread @ (s.T @ s) @ bread * g / (g - 1)
-    del sw
+    v = bread @ (s.T @ s) @ bread * fator_cr1(len(y), int(np.linalg.matrix_rank(X)), g)
     return b, v
 
 
@@ -389,10 +394,11 @@ def g4_estimar(p: pd.DataFrame, expo: str = "E105", pesos: bool = True, n_wild: 
     ng = int(uf.max()) + 1
     ind = np.zeros((ng, len(x)))
     ind[uf, np.arange(len(x))] = 1.0
+    fator = fator_cr1(len(x), int(np.linalg.matrix_rank(d)) + 1, ng)  # k = EF + o regressor de exposição
 
     def se_cr1(resid: np.ndarray) -> np.ndarray:  # resid: n × B
         s = ind @ ((w * xt)[:, None] * resid)
-        return np.sqrt((s ** 2).sum(axis=0) * ng / (ng - 1)) / den
+        return np.sqrt((s ** 2).sum(axis=0) * fator) / den
 
     se = float(se_cr1((yt - beta * xt)[:, None])[0])
     rng = np.random.default_rng(semente)

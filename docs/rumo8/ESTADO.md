@@ -17,7 +17,7 @@ Status possíveis: NAO_INICIADA · EM_ANDAMENTO · AGUARDANDO_APROVACAO · APROV
 |---|---|---|---|---|---|---|
 | P | Pedidos de acesso (LAI, Censo, POF) | A_FAZER_FELIPE | — | | | — |
 | 0 | Baseline e ambiente | APROVADA | rumo8/fase0 · PR #17 | 01/11/2026 | 01/11/2026 | 01/11/2026: "aprovo a fase 0" — aprovada por Felipe |
-| 1 | Inferência e engenharia | NAO_INICIADA | rumo8/fase1 | | | |
+| 1 | Inferência e engenharia | EM_ANDAMENTO | rumo8/fase1 | 01/11/2026 | | |
 | 2 | Estimando, população e rivais da queda de 2021 | NAO_INICIADA | rumo8/fase2 | | | |
 | 3 | Decomposição, mediadoras e escala | NAO_INICIADA | rumo8/fase3 | | | |
 | 4 | Desenho causal (G1) | NAO_INICIADA | rumo8/fase4 | | | |
@@ -63,6 +63,9 @@ Fase 0 (detalhes em `docs/auditoria/baseline_rumo8.md`):
 - 01/11/2026 · 0.9 · fora do git · `data/raw/MANIFEST.md`: 271 itens, 724 arquivos, 4,43 GB · versionado (Desvio 1)
 - 01/11/2026 · 0.10 · (commit pós-aprovação) · linha "Leitura principal em revisão (ver docs/auditoria)" no topo do README, autorizada pelo Felipe ("4 e 5 - pode seguir") · nada
 - 01/11/2026 · 0.11 · idem · hashes registrados na seção Integridade · nada
+
+Fase 1 (branch `rumo8/fase1`, a partir de main 9bb0a7c = merge do PR #17):
+- 01/11/2026 · pré-registro · 4e66f81 · fichas R8.1.1 (EP replicados), R8.1.3 (tamanho/data/forma da quebra), R8.1.6 (reimplementação + SQL), seções 1–9, commit só das fichas · rodar 1.1, 1.3, 1.6
 
 ## Desvios do plano
 
