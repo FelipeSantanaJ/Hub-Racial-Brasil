@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "decomposicao_oaxaca_blinder_indigena.parquet",
   "n_linhas": 7,
-  "gerado_em": "2026-10-13T13:46:43.888592+00:00",
+  "gerado_em": "2026-11-02T13:16:17.859740+00:00",
   "codigo": {
-    "commit": "c1202a10fd9cedb6ee7d78647d0188dfd6dea81e",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

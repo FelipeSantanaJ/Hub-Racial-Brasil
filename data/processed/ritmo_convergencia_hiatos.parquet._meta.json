@@ -2,10 +2,10 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "ritmo_convergencia_hiatos.parquet",
   "n_linhas": 3,
-  "gerado_em": "2026-10-13T18:20:31.974120+00:00",
+  "gerado_em": "2026-11-02T12:35:04.317413+00:00",
   "codigo": {
-    "commit": "22180a1eb4cdf93dfb4cb5f3eb5bf534686271be-modificado",
-    "modulo": "src.processing.agregacoes_pnadc"
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
+    "modulo": "__main__"
   },
   "insumos": {
     "chave": "derivado",

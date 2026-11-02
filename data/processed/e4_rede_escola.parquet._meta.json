@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "e4_rede_escola.parquet",
   "n_linhas": 142,
-  "gerado_em": "2026-10-20T16:27:59.815315+00:00",
+  "gerado_em": "2026-11-02T16:57:33.918442+00:00",
   "codigo": {
-    "commit": "4af95aa5883d08bacda536480f2c8713174c3625-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

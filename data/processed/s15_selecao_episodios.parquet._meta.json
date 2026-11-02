@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "s15_selecao_episodios.parquet",
   "n_linhas": 90,
-  "gerado_em": "2026-10-13T17:51:16.375674+00:00",
+  "gerado_em": "2026-11-02T14:45:17.938222+00:00",
   "codigo": {
-    "commit": "7bae2e2f1579ccec6c27653ff466527366708167-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

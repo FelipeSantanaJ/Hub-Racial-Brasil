@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "c6_hiato_condicional.parquet",
   "n_linhas": 12,
-  "gerado_em": "2026-10-13T19:14:55.412464+00:00",
+  "gerado_em": "2026-11-02T15:19:18.308479+00:00",
   "codigo": {
-    "commit": "ae255750ed4a6f7ba6d3020362ebb395b2858ef8-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

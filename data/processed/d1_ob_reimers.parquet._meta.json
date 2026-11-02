@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "d1_ob_reimers.parquet",
   "n_linhas": 12,
-  "gerado_em": "2026-10-14T04:20:22.433855+00:00",
+  "gerado_em": "2026-11-02T16:18:18.290141+00:00",
   "codigo": {
-    "commit": "a651cd093ff8e2c830445c9febbbf0c08fb932cf-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

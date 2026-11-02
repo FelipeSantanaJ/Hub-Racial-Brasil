@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "b1_degraus_hiato.parquet",
   "n_linhas": 72,
-  "gerado_em": "2026-10-13T18:34:54.219287+00:00",
+  "gerado_em": "2026-11-02T14:45:25.901952+00:00",
   "codigo": {
-    "commit": "22180a1eb4cdf93dfb4cb5f3eb5bf534686271be-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {
@@ -24,5 +24,6 @@
     "2015T1",
     "2020T1",
     "2022T1"
-  ]
+  ],
+  "nota": "p_valor/q_valor = crítico simulado (R8.1.3: o t EWC nominal rejeita 21–28% a 5%); ic_inferior/ic_superior e p_valor_ewc = nominais, mantidos para comparação"
 }

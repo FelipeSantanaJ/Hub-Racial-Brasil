@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "e1_escolarizacao_idade.parquet",
   "n_linhas": 2118,
-  "gerado_em": "2026-10-20T16:07:42.567108+00:00",
+  "gerado_em": "2026-11-02T16:54:16.908070+00:00",
   "codigo": {
-    "commit": "4af95aa5883d08bacda536480f2c8713174c3625-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

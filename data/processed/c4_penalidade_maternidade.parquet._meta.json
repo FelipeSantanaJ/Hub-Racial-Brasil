@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "c4_penalidade_maternidade.parquet",
   "n_linhas": 190,
-  "gerado_em": "2026-10-13T19:00:51.495259+00:00",
+  "gerado_em": "2026-11-02T15:18:11.028584+00:00",
   "codigo": {
-    "commit": "be8c34d2c9b539fbd20c10903f3895cd96d2d94a-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

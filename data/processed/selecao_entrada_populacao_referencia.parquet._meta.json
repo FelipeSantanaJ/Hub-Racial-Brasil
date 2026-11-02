@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "selecao_entrada_populacao_referencia.parquet",
   "n_linhas": 12,
-  "gerado_em": "2026-10-13T14:24:11.101640+00:00",
+  "gerado_em": "2026-11-02T13:40:34.262902+00:00",
   "codigo": {
-    "commit": "c1202a10fd9cedb6ee7d78647d0188dfd6dea81e-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

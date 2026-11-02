@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "hiato_genero_historico_pretaparda.parquet",
   "n_linhas": 116,
-  "gerado_em": "2026-10-13T13:00:28.612262+00:00",
+  "gerado_em": "2026-11-02T12:24:46.968712+00:00",
   "codigo": {
-    "commit": "c1202a10fd9cedb6ee7d78647d0188dfd6dea81e",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

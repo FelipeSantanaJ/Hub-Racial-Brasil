@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "c123_racaxsexo_domiciliar_anual.parquet",
   "n_linhas": 952,
-  "gerado_em": "2026-10-13T18:40:09.069633+00:00",
+  "gerado_em": "2026-11-02T15:15:37.948730+00:00",
   "codigo": {
-    "commit": "8a4429c2b16d9caf53d31abb06aee33896d4515e",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

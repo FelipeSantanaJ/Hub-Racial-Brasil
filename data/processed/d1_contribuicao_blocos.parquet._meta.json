@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "d1_contribuicao_blocos.parquet",
   "n_linhas": 576,
-  "gerado_em": "2026-10-14T03:45:41.107124+00:00",
+  "gerado_em": "2026-11-02T16:17:50.622868+00:00",
   "codigo": {
-    "commit": "a651cd093ff8e2c830445c9febbbf0c08fb932cf-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

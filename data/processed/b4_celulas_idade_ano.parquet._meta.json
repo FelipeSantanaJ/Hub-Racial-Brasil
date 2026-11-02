@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "b4_celulas_idade_ano.parquet",
   "n_linhas": 490,
-  "gerado_em": "2026-10-13T18:27:13.723533+00:00",
+  "gerado_em": "2026-11-02T15:00:04.198727+00:00",
   "codigo": {
-    "commit": "22180a1eb4cdf93dfb4cb5f3eb5bf534686271be-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "b5_ciclo_tendencia.parquet",
   "n_linhas": 6,
-  "gerado_em": "2026-10-13T18:34:55.797415+00:00",
+  "gerado_em": "2026-11-02T14:45:26.965712+00:00",
   "codigo": {
-    "commit": "22180a1eb4cdf93dfb4cb5f3eb5bf534686271be-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

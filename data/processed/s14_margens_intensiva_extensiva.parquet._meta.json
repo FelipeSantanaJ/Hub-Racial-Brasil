@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "s14_margens_intensiva_extensiva.parquet",
   "n_linhas": 232,
-  "gerado_em": "2026-10-13T17:40:37.928768+00:00",
+  "gerado_em": "2026-11-02T14:36:08.238938+00:00",
   "codigo": {
-    "commit": "2219b86ef613f5beb3b9df026d98c7f4da5670d0-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {
@@ -14,7 +14,7 @@
     "n_arquivos": 228
   },
   "se_metodo": "linearizacao_taylor_estrato_upa",
-  "populacao": "NÃO DOCUMENTADA (conferir o gerador e acrescentar ao catálogo)",
+  "populacao": "Pessoas 18+ (Ignorado fora); renda do trabalho principal por adulto (fora de P1 = 0) = Pr(P1) × horas habituais (V4039) × renda por hora",
   "periodo": {
     "inicio": "2012T1",
     "fim": "2026T2"

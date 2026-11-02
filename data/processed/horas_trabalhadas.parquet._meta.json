@@ -2,10 +2,10 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "horas_trabalhadas.parquet",
   "n_linhas": 105969,
-  "gerado_em": "2026-10-13T16:03:55.697207+00:00",
+  "gerado_em": "2026-11-02T13:31:19.295612+00:00",
   "codigo": {
-    "commit": "6544305e82a2aa6e2f39bdb883478efe255785c4-modificado",
-    "modulo": "src.processing.agregacoes_pnadc"
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
+    "modulo": "__main__"
   },
   "insumos": {
     "chave": "trimestral_v2",
@@ -14,7 +14,7 @@
     "n_arquivos": 228
   },
   "se_metodo": "sem_inferencia",
-  "populacao": "Ocupados (VD4002=1) de 18+ anos com rendimento habitual do trabalho principal (VD4016) > 0; renda: Rendimento mensal habitual do trabalho principal (VD4016), deflacionado pelo deflator habitual do IBGE; horas habituais do trabalho principal (V4039)",
+  "populacao": "Ocupados de 14+ com renda do trabalho principal > 0 (a faixa 14–17 fica fora das análises); horas habituais do trabalho principal (V4039)",
   "periodo": {
     "inicio": "2012T1",
     "fim": "2026T2"

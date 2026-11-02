@@ -44,3 +44,14 @@ def test_hash_insumos_muda_com_o_arquivo(tmp_path, monkeypatch):
     saida.hash_insumos.cache_clear()
     assert saida.hash_insumos("teste")["hash"] != h1
     saida.hash_insumos.cache_clear()
+
+
+def test_nenhum_parquet_gerado_de_arvore_suja():
+    """Rumo ao 8, tarefa 1.5b (problema 8 do anexo A): todo parquet publicado vem de árvore limpa. Um `_meta.json`
+    com commit terminado em "-modificado" foi gerado com `src/` diferente do commit gravado e não reproduz."""
+    sujos = []
+    for m in sorted(PROCESSED.glob("*._meta.json")):
+        commit = str(json.loads(m.read_text(encoding="utf-8")).get("codigo", {}).get("commit", ""))
+        if commit.endswith("-modificado"):
+            sujos.append(m.name.removesuffix(".parquet._meta.json"))
+    assert not sujos, f"{len(sujos)} parquet(s) gerados de árvore suja (regenerar com `src/` commitado): {sujos}"

@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "hiato_geracao_todas.parquet",
   "n_linhas": 5,
-  "gerado_em": "2026-10-13T12:39:54.847548+00:00",
+  "gerado_em": "2026-11-02T12:07:32.278846+00:00",
   "codigo": {
-    "commit": "c1202a10fd9cedb6ee7d78647d0188dfd6dea81e",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

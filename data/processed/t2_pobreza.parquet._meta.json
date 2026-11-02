@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "t2_pobreza.parquet",
   "n_linhas": 924,
-  "gerado_em": "2026-10-13T20:15:35.971358+00:00",
+  "gerado_em": "2026-11-02T14:01:16.412876+00:00",
   "codigo": {
-    "commit": "e22733d51f7b66c816c622db8233e7dd0aa83599-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

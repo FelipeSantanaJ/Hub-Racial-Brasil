@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "e7_escolas_segregacao.parquet",
   "n_linhas": 32,
-  "gerado_em": "2026-10-20T17:31:45.914173+00:00",
+  "gerado_em": "2026-11-02T17:11:16.611820+00:00",
   "codigo": {
-    "commit": "f7eedc9f02e11ccacd0de8ea45c9eeb757415af7-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

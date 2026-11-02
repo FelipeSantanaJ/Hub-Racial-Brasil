@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "a6_dominancia.parquet",
   "n_linhas": 30,
-  "gerado_em": "2026-10-13T16:36:57.846977+00:00",
+  "gerado_em": "2026-11-02T14:17:37.630639+00:00",
   "codigo": {
-    "commit": "bf6ef01d7bc45bb47a3066bf1b2ec95616d66631-modificado",
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
     "modulo": "__main__"
   },
   "insumos": {

@@ -2,10 +2,10 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "desocupacao_por_escolaridade.parquet",
   "n_linhas": 1218,
-  "gerado_em": "2026-10-13T14:45:07.717034+00:00",
+  "gerado_em": "2026-11-02T12:38:31.438533+00:00",
   "codigo": {
-    "commit": "c1202a10fd9cedb6ee7d78647d0188dfd6dea81e-modificado",
-    "modulo": "src.processing.agregacoes_pnadc"
+    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
+    "modulo": "__main__"
   },
   "insumos": {
     "chave": "trimestral_v2",
