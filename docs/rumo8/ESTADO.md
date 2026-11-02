@@ -17,7 +17,7 @@ Status possíveis: NAO_INICIADA · EM_ANDAMENTO · AGUARDANDO_APROVACAO · APROV
 |---|---|---|---|---|---|---|
 | P | Pedidos de acesso (LAI, Censo, POF) | A_FAZER_FELIPE | — | | | — |
 | 0 | Baseline e ambiente | APROVADA | rumo8/fase0 · PR #17 | 01/11/2026 | 01/11/2026 | 01/11/2026: "aprovo a fase 0" — aprovada por Felipe |
-| 1 | Inferência e engenharia | AGUARDANDO_APROVACAO | rumo8/fase1 | 01/11/2026 | 02/11/2026 | |
+| 1 | Inferência e engenharia | APROVADA | rumo8/fase1 | 01/11/2026 | 02/11/2026 | 02/11/2026: "aprovo a fase 1" — aprovada por Felipe |
 | 2 | Estimando, população e rivais da queda de 2021 | NAO_INICIADA | rumo8/fase2 | | | |
 | 3 | Decomposição, mediadoras e escala | NAO_INICIADA | rumo8/fase3 | | | |
 | 4 | Desenho causal (G1) | NAO_INICIADA | rumo8/fase4 | | | |
@@ -75,7 +75,7 @@ Fase 1 (branch `rumo8/fase1`, a partir de main 9bb0a7c = merge do PR #17):
 - 02/11/2026 · 1.5e · bb5ba54 · `LIMITACOES_E_METODOLOGIA.md`: Theil ponderado por parcela de renda; atual (P1, 4 grupos) 6,96% × histórica (14+, `VD4019`, 3 grupos) 6,67%; vale a atual · nada
 - 02/11/2026 · 1.6 · 2040a37 + bb5ba54 · reimplementação Polars de 15 estatísticas × 58 trimestres sem ler o SQL: todas as células batem (≤ 4,3e-14), também contra os parquets regenerados; única divergência (IC do hiato P1, ≤ 1,1e-4 rel) explicada por 3 convenções do Hub (Desvio 12); checklist do SQL na ficha R8.1.6 §10 · decisão do Felipe sobre a convenção do IC
 - 02/11/2026 · 1.4 · 2040a37 + (commit do fechamento) · `registro_especificacoes.csv` / `registro_testes.csv.gz`: 22.381 testes, 80 tabelas, 26 fichas; BH na família (= publicado em 67/67 tabelas), na ficha e global; D4 "+ território" exploratório (14 testes); adendos em B1, C2, C4, D4, S1.3 · decisões do Felipe nas fichas (relatório §3)
-- Fase 1 concluída; relatório em `docs/auditoria/relatorio_fase1.md` · AGUARDANDO_APROVACAO
+- Fase 1 concluída; relatório em `docs/auditoria/relatorio_fase1.md` · APROVADA em 02/11/2026 ("aprovo a fase 1"). As decisões específicas do relatório §"O que exige decisão do Felipe" (itens 1–7: seções 11 de B1, C2, D4; S1.3; convenção do IC; desvios 9–16) não foram respondidas nessa mensagem e seguem _pendentes_; nenhuma proposta foi aplicada
 
 ## Desvios do plano
 
