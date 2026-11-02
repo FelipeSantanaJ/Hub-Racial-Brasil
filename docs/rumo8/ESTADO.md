@@ -1,4 +1,4 @@
-# ESTADO — Rumo ao 8
+﻿# ESTADO — Rumo ao 8
 
 Este arquivo é a memória do plano entre sessões. O Claude Code atualiza status e checkpoints. **Só o Felipe aprova fases.**
 
@@ -66,6 +66,10 @@ Fase 0 (detalhes em `docs/auditoria/baseline_rumo8.md`):
 
 Fase 1 (branch `rumo8/fase1`, a partir de main 9bb0a7c = merge do PR #17):
 - 01/11/2026 · pré-registro · 4e66f81 · fichas R8.1.1 (EP replicados), R8.1.3 (tamanho/data/forma da quebra), R8.1.6 (reimplementação + SQL), seções 1–9, commit só das fichas · rodar 1.1, 1.3, 1.6
+- 02/11/2026 · 1.2 · a70baa7 (código) + c5b49f4 (parquets) · CR1 completo G/(G−1)×(n−1)/(n−k), k com EF, no G1/G4; (n−1)/(n−k) na regressão do H4.2; teste contra statsmodels; G1 Y1 2016–19 EP 3,10 → 3,25 (= Passada B); g1_cotas_federais, g1_sensibilidade_rr, g1_series_grupos, g6_emd, h42_* regenerados com árvore limpa; suíte 176 passed · nada (ver Desvio 8)
+- 02/11/2026 · 1.1 · 5d572de · replicados de 2012T1, 2019T4, 2026T2 extraídos (MANIFEST); 18/18 razões principais em [0,913; 1,049] → **EP de Taylor segue** (regra pré-registrada); verificações independentes ok · nada
+- 02/11/2026 · 1.3 · 5d572de · tamanho do teste publicado 21,5/23,6/28,0% (ρ 0/0,5/0,8) → fora de 4–7%, crítico simulado adotado; data estimada 2021T2 (sup-Wald e Bai-Perron); forma = rampa 2020T4→2021T4 (joinpoint, ΔAIC 12,8); antes estável, depois "sem tendência detectada"; P4: degraus deixam de ser significativos · regenerar `b1_degraus_hiato` com o crítico corrigido e árvore limpa (tarefa 1.5a)
+- Falta: 1.4 (registro de especificações + FDR global), 1.5 (a–e), 1.6 (reimplementação Polars + leitura do SQL). Retomar em sessão nova.
 
 ## Desvios do plano
 
@@ -77,6 +81,8 @@ Fase 1 (branch `rumo8/fase1`, a partir de main 9bb0a7c = merge do PR #17):
 4. 01/11/2026 · Fase 0 · `dados.inep.gov.br` não resolve no DNS; `download.inep.gov.br` responde 403 ao HEAD; DATASUS acessível só por FTP. Afeta as Fases 5 e 6, não a Fase 0 · decisão do Felipe: _pendente_ (informativo)
 5. 01/11/2026 · Fase 0 · Para responder 0.5/0.6 baixei 2 zips do IBGE (2012T1, 2026T2; 450 MB), li e apaguei; registrados no MANIFEST com URL e SHA-256. Não estava literalmente na tarefa · decisão do Felipe: _pendente_ (informativo)
 6. 01/11/2026 · Fase 0 · Hash de integridade com quebras de linha normalizadas para LF (ver seção Integridade), em vez de hash bruto do arquivo · decisão do Felipe: _pendente_
+7. 02/11/2026 · Fase 1.3 · A etapa (E) da ficha R8.1.3 não definia o "trecho da queda" para o joinpoint (forma que acabou escolhida). Regra acrescentada depois de saber a forma e antes de calcular os trechos: queda = segmento entre nós com a inclinação mais negativa (nota na ficha §10). Bai-Perron por busca exaustiva em vez de programação dinâmica (mesmo mínimo global). A margem de ±0,5 p.p./ano não vale para a série em log-pontos · decisão do Felipe: _pendente_
+8. 02/11/2026 · Fase 1.2 · k do CR1 conta as dummies de efeito fixo (convenção `areg`/statsmodels; reproduz o 3,25 da Passada B). Com a convenção `xtreg, fe` (EF aninhados no cluster não contam) o EP seria menor (~3,14). Outras regressões com EP linearizado do Hub (`bloco_d.ep_de`: D, H3.4, C4, C6…) também não têm (n−1)/(n−k); com n de centenas de milhares o efeito é < 0,01% — não alterado nesta fase por estar fora do texto da tarefa · decisão do Felipe: _pendente_ (aceitar a convenção; estender ou não às demais)
 
 ## Critérios de manchete disparados
 

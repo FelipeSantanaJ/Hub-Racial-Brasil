@@ -16,4 +16,8 @@ pontuais 1e-9 (relativa); EP 1e-6 (relativa) entre implementações da mesma fó
 | 1.3 | **Tamanho do teste publicado a 5% nominal** | — | Monte Carlo 5.000 réplicas × ρ ∈ {0; 0,5; 0,8} | [4%; 7%] | **falhou: 21,5% / 23,6% / 28,0%** (degrau 2022T1) → crítico simulado adotado |
 | 1.3 | Data da quebra (P1) | sup-Wald argmin SSR = 2021T2; Bai-Perron m=1 = 2021T2 | dois procedimentos | igualdade | passou (mesma data) |
 
-*(1.2 regenerado, 1.4, 1.5 e 1.6: a preencher)*
+| 1.2 | G1 Y1 2016–19, EP CR1 completo regenerado = 3,2494 | Passada B (20/10/2026), refeito fora do Hub: 3,25 | cálculo do revisor | 2 casas (valor publicado pelo revisor) | passou |
+| 1.2 | razão CR1 depois/antes nas 45 janelas do G1 | √(fator) teórico: 1,043–1,054 conforme o n de cada desfecho | álgebra | — | passou (1,0432–1,0537) |
+| 1.2 | H4.2 condicional: EP depois/antes | √((n−1)/(n−k)) com n ≈ 1–2,7 mi pares | álgebra | — | passou (×1,000011–1,000039) |
+
+*(1.4, 1.5 e 1.6: a preencher na próxima sessão)*

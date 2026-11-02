@@ -1299,3 +1299,11 @@ Total: 1739 linhas/slides/arquivos com ao menos um termo; 1108 frases distintas 
 | Linha | Frase | Problema(s) | Por quê | Frase proposta |
 |---|---|---|---|---|
 | (nome do gráfico) | theil decomposicao | 8 | | |
+
+## Fase 1 (02/11/2026) — "por quê" e frase proposta
+
+| Problema | Arquivos/linhas | Por quê | Frase proposta |
+|---|---|---|---|
+| 1 | as 28 ocorrências do problema 1 acima ("degrau de 2022T1", "−5 p.p. em 2022", "depois da pandemia") | R8.1.3: teste publicado rejeita 21–28% sem degrau; data estimada 2021T2 (IC Bai 2020T4–2021T4; nenhum IC contém 2022T1); forma escolhida = rampa (ΔAIC 12,8 sobre o melhor degrau) | "O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~64% no fim de 2021), numa queda gradual de cerca de um ano. De 2012 a 2020 ficou estável; depois de 2021 não há tendência detectada (o dado não detectaria mudanças menores que ~1 p.p. por ano)." |
+| 1 | `docs/studies/B1/ficha.md` §10–11 (degraus P4 2015T1 +4,8 e 2022T1 −10,3 "significativos"; "desde 2022 não há tendência de queda") | com crítico simulado os degraus de P4 não rejeitam (IC 2022T1: −24,1 a 3,6) | retirar a leitura de degraus em P4; "em P4 a queda também se concentra em 2021, mas o teste não distingue a mudança de patamar do ruído" |
+| 2 | ocorrências do problema 2 que citam "EP 3,1" ou IC do G1 | R8 tarefa 1.2: CR1 completo, EP 3,10 → 3,25 (G1 Y1 2016–19); IC passa a 2,7 a 15,4 [a recalcular na Fase 4 junto com a média pré-lei] | refeita na Fase 4 |
