@@ -173,3 +173,25 @@ def test_degraus_e_quebra_resposta_conhecida():
     q = tendencia.quebra_ewc(ano, tri, y, (2022, 1))
     assert q["coef_mudanca_patamar"] == pytest.approx(-4.0, abs=0.15)
     assert q["coef_mudanca_inclinacao"] == pytest.approx(0.0, abs=0.1)
+
+
+def test_degraus_simulado_bate_com_reimplementacao_do_ewc():
+    """Crítico simulado do B1 (R8.1.3 §5B): |t| vetorizado = Wald EWC reimplementado (`r8_quebra.ewc_wald`) nas
+    mesmas réplicas; crítico simulado > nominal; IC simulado contém o nominal."""
+    from src.auditoria import r8_quebra
+    rng = np.random.default_rng(3)
+    ano = np.repeat(np.arange(2012, 2027), 4)[:58]
+    tri = np.tile([1, 2, 3, 4], 15)[:58]
+    datas = {"2015T1": (2015, 1), "2020T1": (2020, 1), "2022T1": (2022, 1)}
+    y = 70 + rng.normal(0, 1, 58).cumsum() * 0.3 - 5 * ((ano + (tri - 1) / 4) >= 2022)
+    X = r8_quebra.x_degraus(ano, tri, datas)
+    U = tendencia._ar1(np.random.default_rng(7), 300, 58, 0.5)
+    t_vet = tendencia._t_ewc_vetorizado(X, U, 5)
+    for j in range(1, 5):
+        t_ref = np.sqrt(r8_quebra.ewc_wald(X, U, [j], 5))
+        assert np.max(np.abs(t_vet[:, j] - t_ref) / t_ref) < 1e-9
+    d = tendencia.degraus_ewc_simulado(ano, tri, y, datas, n_sim=500)
+    deg = d[d["termo"].str.startswith("degrau")]
+    assert (deg["critico_simulado"] > 2.571).all()
+    assert (deg["ic_inferior_simulado"] <= deg["ic_inferior"]).all() and (deg["ic_superior_simulado"] >= deg["ic_superior"]).all()
+    assert d["p_valor_simulado"].between(1 / 501, 1).all()

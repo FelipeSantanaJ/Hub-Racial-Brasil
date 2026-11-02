@@ -117,18 +117,20 @@ def gerar_b1() -> tuple[pd.DataFrame, pd.DataFrame]:
                      **{f"desde_2022_{k}": v for k, v in r22.items() if k in ("inclinacao_por_ano", "ic_inferior",
                                                                               "ic_superior", "tendencia_confiavel", "n_periodos")}})
         if not anual:
-            d = tendencia.degraus_ewc(x["ano"], x["trimestre"], x["valor"], DEGRAUS)
+            d = tendencia.degraus_ewc_simulado(x["ano"], x["trimestre"], x["valor"], DEGRAUS)
             d.insert(0, "metrica", met)
             d.insert(0, "serie", serie)
             deg.append(d)
     tend = pd.DataFrame(tend)
     deg = pd.concat(deg, ignore_index=True)
-    deg = multiplicidade.adicionar_fdr(deg.assign(p_valor=np.where(deg["termo"].str.startswith("degrau"), deg["p_valor_ewc"], np.nan)),
+    deg = multiplicidade.adicionar_fdr(deg.assign(p_valor=np.where(deg["termo"].str.startswith("degrau"), deg["p_valor_simulado"], np.nan)),
                                        ["serie", "metrica"])
     salvar_tabela(tend, OUTPUT_DIR / "b1_tendencia_hiato.parquet", se_metodo=tendencia.METODO,
                   nota="Inclinação por ano; hiato_pct em p.p./ano, log_pontos em log-pontos/ano; desde_2022_* = só 2022–2026")
     salvar_tabela(deg, OUTPUT_DIR / "b1_degraus_hiato.parquet", se_metodo=tendencia.METODO,
-                  familia_fdr=["serie", "metrica"], degraus=list(DEGRAUS))
+                  familia_fdr=["serie", "metrica"], degraus=list(DEGRAUS),
+                  nota="p_valor/q_valor = crítico simulado (R8.1.3: o t EWC nominal rejeita 21–28% a 5%); "
+                       "ic_inferior/ic_superior e p_valor_ewc = nominais, mantidos para comparação")
     return tend, deg
 
 

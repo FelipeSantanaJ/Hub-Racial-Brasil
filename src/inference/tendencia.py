@@ -159,6 +159,68 @@ def degraus_ewc(ano, trimestre, y, datas: dict[str, tuple[int, int]]) -> pd.Data
     return pd.DataFrame(linhas)
 
 
+GRADE_RHO_CRITICO = (0.0, 0.5, 0.8)
+N_SIM_CRITICO = 2000
+SEMENTE_CRITICO = 20261101
+
+
+def _ar1(rng, n_rep: int, T: int, rho: float) -> np.ndarray:
+    """Erros AR(1) estacionários, T × n_rep."""
+    e = rng.standard_normal((n_rep, T))
+    u = np.empty_like(e)
+    u[:, 0] = e[:, 0] / np.sqrt(1 - rho ** 2)
+    for i in range(1, T):
+        u[:, i] = rho * u[:, i - 1] + e[:, i]
+    return u.T
+
+
+def _t_ewc_vetorizado(X: np.ndarray, U: np.ndarray, nu: int) -> np.ndarray:
+    """|t| EWC de cada coeficiente para cada coluna de U (T × R): R × k."""
+    T = X.shape[0]
+    XXi = np.linalg.inv(X.T @ X)
+    B = XXi @ X.T @ U
+    E = U - X @ B
+    tt = np.arange(1, T + 1)
+    C = np.array([np.sqrt(2 / T) * np.cos(np.pi * j * (tt - 0.5) / T) for j in range(1, nu + 1)])
+    L = np.einsum("jt,tk,tr->rjk", C, X, E) @ XXi  # R × ν × k
+    var = T / nu * (L ** 2).sum(axis=1)
+    return np.abs(B.T) / np.sqrt(var)
+
+
+def degraus_ewc_simulado(ano, trimestre, y, datas: dict[str, tuple[int, int]], n_sim: int = N_SIM_CRITICO,
+                         semente: int = SEMENTE_CRITICO) -> pd.DataFrame:
+    """`degraus_ewc` com valor crítico simulado (Rumo ao 8, ficha `R8.1.3` §5B).
+
+    Com T = 58 e ν = 5, o t EWC dos degraus rejeita 21–28% das vezes a 5% nominal sob H0 (Monte Carlo de
+    R8.1.3). Para cada termo, o crítico é o quantil 95% de |t| sob H0 com erro AR(1), ρ na grade {0; 0,5; 0,8; ρ̂}
+    (ρ̂ = AR(1) dos resíduos do modelo na série), e usa-se o MAIOR (conservador). p simulado = maior, na grade, da
+    fração de |t*| ≥ |t| (com +1 no numerador e no denominador). Acrescenta `critico_simulado`,
+    `ic_inferior_simulado`, `ic_superior_simulado`, `p_valor_simulado` e `rho_hat_residuos`."""
+    d = degraus_ewc(ano, trimestre, y, datas)
+    t = tempo_anos(ano, trimestre)
+    y = np.asarray(y, float)
+    ok = np.isfinite(y)
+    X = np.column_stack([np.ones(ok.sum()), t[ok] - t[ok].mean()] + [_apos(ano, trimestre, dt)[ok] for dt in datas.values()])
+    T = X.shape[0]
+    nu = graus_ewc(T)
+    r = y[ok] - X @ np.linalg.lstsq(X, y[ok], rcond=None)[0]
+    rho_hat = float(np.corrcoef(r[1:], r[:-1])[0, 1])
+    grade = sorted({*GRADE_RHO_CRITICO, round(max(rho_hat, 0.0), 3)})
+    rng = np.random.default_rng(semente)
+    tabs = np.abs(d["estimativa"].to_numpy() / d["ep_ewc"].to_numpy())
+    crit = np.full((len(grade), len(d)), np.nan)
+    pval = np.full((len(grade), len(d)), np.nan)
+    for g, rho in enumerate(grade):
+        ts = _t_ewc_vetorizado(X, _ar1(rng, n_sim, T, min(rho, 0.99)), nu)[:, 1:]  # sem o intercepto
+        crit[g] = np.quantile(ts, 0.95, axis=0)
+        pval[g] = ((ts >= tabs[None, :]).sum(axis=0) + 1) / (n_sim + 1)
+    c = crit.max(axis=0)
+    ep = d["ep_ewc"].to_numpy()
+    return d.assign(rho_hat_residuos=rho_hat, critico_simulado=c, ic_inferior_simulado=d["estimativa"] - c * ep,
+                    ic_superior_simulado=d["estimativa"] + c * ep, p_valor_simulado=pval.max(axis=0),
+                    n_sim_critico=n_sim)
+
+
 def quebra_ewc(ano, trimestre, y, data: tuple[int, int]) -> dict:
     """Teste tipo Chow com data conhecida: y = a + b·t + c·D + d·D·(t − t0), D = 1[t ≥ t0];
     c = mudança de patamar, d = mudança de inclinação (por ano), EP EWC."""
