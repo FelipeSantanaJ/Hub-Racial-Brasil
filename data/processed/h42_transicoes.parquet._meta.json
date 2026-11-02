@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "h42_transicoes.parquet",
   "n_linhas": 261,
-  "gerado_em": "2026-10-20T22:16:23.106765+00:00",
+  "gerado_em": "2026-11-02T11:32:18.749339+00:00",
   "codigo": {
-    "commit": "ea4e10a8e0fa39ec1b7abf534cccef84ac9d1358-modificado",
+    "commit": "a70baa718caa12ce856565bdac22614a1b0c5657",
     "modulo": "__main__"
   },
   "insumos": {

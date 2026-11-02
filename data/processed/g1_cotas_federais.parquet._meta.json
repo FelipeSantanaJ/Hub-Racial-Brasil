@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "g1_cotas_federais.parquet",
   "n_linhas": 308,
-  "gerado_em": "2026-10-20T20:14:36.672975+00:00",
+  "gerado_em": "2026-11-02T11:26:12.497471+00:00",
   "codigo": {
-    "commit": "cc24b070f5a13d6b259fb944c0082a857e35804c",
+    "commit": "a70baa718caa12ce856565bdac22614a1b0c5657",
     "modulo": "__main__"
   },
   "insumos": {

@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "g1_sensibilidade_rr.parquet",
   "n_linhas": 48,
-  "gerado_em": "2026-10-20T22:44:20.452181+00:00",
+  "gerado_em": "2026-11-02T11:34:00.858950+00:00",
   "codigo": {
-    "commit": "822740c610fe4aa2ccefe709fe4f7b15dcaff446-modificado",
+    "commit": "a70baa718caa12ce856565bdac22614a1b0c5657",
     "modulo": "__main__"
   },
   "insumos": {
