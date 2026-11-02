@@ -118,7 +118,67 @@ Exatamente como documentado (não como o código faz):
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+Rodado em 02/11/2026. Reimplementação: `src/auditoria/r8_reimpl.py` (Polars 2.1.0 num venv separado, sem DuckDB e
+sem importar `src/`; ver "Desvios"), comparação `src/auditoria/r8_comparar.py`, tabela completa em
+`docs/auditoria/r8_reimpl_comparacao.csv`. Alvo da 1ª comparação: os parquets **antes** da regeneração da tarefa 1.5
+(cópia em `data/processed/_legado/pre_regen_fase1/`).
+
+**Ordem cumprida:** reimplementar → comparar → só então ler `agregacoes_pnadc.py`.
+
+| # | Estatística | Células | Máx. dif. relativa | Resultado |
+|---|---|---|---|---|
+| 1–4 | médias P1 Branca/Negra, hiato R$ e % | 58 × 4 | 1,5e-15 | **bate** |
+| 5 | IC 95% do hiato absoluto | 58 × 2 | 1,1e-4 (56 de 58 fora de 1e-6) | **divergente → explicada (a)** |
+| 6–9 | Theil T total, entre, dentro, % entre | 58 × 4 | 1,8e-14 | **bate** |
+| 10 | Gini por raça e n | 232 × 2 | 4,3e-14 | **bate** |
+| 11 | composição 18+ (raça × sexo × condição): pct, n, população | 3.478 × 3 | 2,4e-15 | **bate** |
+| 12/14 | `renda` Brasil (raça × sexo × faixa): n, população, peso, 4 médias | 3.344 × 8 | 1,3e-14 | **bate** (102 células com n_renda = 0: nulo no Hub, NaN na reimplementação; equivalentes) |
+| 13 | P1–P4 × 4 comparações: médias, hiato %, n | 928 × 5 | 2,4e-15 | **bate** (depois de corrigir defeito meu, abaixo) |
+| 15 | Theil histórico | — | — | serve à 1.5e (abaixo) |
+
+**H1 não refutada para as estatísticas 1–4 e 6–14** [VERIFICADO]. **H1 refutada para o IC (5); H2 (convenção)
+confirmada:** a divergência some (máx. 1,7e-15 em 58/58) quando a reimplementação adota três convenções do Hub,
+cada uma nomeada: (i) universo do cálculo da variância = só as pessoas P1 Brancas e Negras do trimestre (UPAs sem
+nenhuma delas saem do desenho), em vez do desenho completo; (ii) estrato com UPA única centrado na média geral das UPAs
+(`survey.lonely.psu = "adjust"`), em vez de contribuir 0; (iii) crítico t com g.l. de Welch-Satterthwaite (n efetivo
+de desenho), em vez de z = 1,96. Teste das variantes (máx. dif. relativa no IC): desenho completo/UPA única = 0/z
+1,1e-4; universo P1/UPA única = 0/z 1,2e-4; universo P1/média geral/z 2,2e-5; **universo P1/média geral/t Welch
+1,7e-15**. Classificação **(a) convenção legítima**, com uma ressalva: a docstring de
+`pnadc_core.tabela_hiatos_significancia` diz que "UPAs sem ninguém do grupo continuam no cálculo", mas
+`gerar_hiato_racial` passa só P1 Branca/Negra, então UPAs sem P1 Branca/Negra saem. Efeito ≤ 0,011% na
+meia-largura do IC; não muda nenhuma conclusão. Proposta (decisão do Felipe): documentar, não alterar.
+
+**Defeito meu (c), corrigido e registrado:** na 1ª rodada as 232 células de P4 divergiam (até 107%): `VD4002` é nulo
+para quem está fora da força de trabalho, e a reimplementação deixava essas pessoas com renda nula (fora da média) em
+vez de 0. Corrigido (`ocup` com nulo = falso); todas as 928 células passaram a bater.
+
+**Checklist do SQL (lido depois da comparação):**
+
+| Item | O que o código faz | Bate com a especificação? |
+|---|---|---|
+| Peso | `m.V1028 AS peso` | sim |
+| Deflator | `LEFT JOIN deflator ON ano, trimestre, UF`; habitual × `deflator_habitual`, efetiva × `deflator_efetivo` (em `populacao.sql_colunas_renda_tabelas`) | sim; o LEFT JOIN deixaria renda real nula em silêncio se faltasse deflator — não falta em nenhum dos 58 trimestres (a reimplementação exige) |
+| Filtros de população | `WHERE V2009 >= 14` na base; P1 = `VD4002 = '1' AND V2009 >= 18 AND VD4016 > 0` (`pop.filtro_sql`) | sim |
+| V2010 | 1 Branca, 2 Preta, 3 Amarela, 4 Parda, 5 Indígena, 9 Ignorado; Negra = Preta + Parda no gerador | sim |
+| UPA única | `centrar_media_geral` (padrão de `variancia.py`) | convenção (a), acima |
+| Junção de trimestres | `read_parquet(glob, hive_partitioning = 1)`, uma leitura | sim (58 trimestres, sem duplicata: contagens batem) |
+| Missing | `VD4016` nulo fica fora de P1; renda nula fora das médias; células vazias = nulo | sim |
+
+**Theil, as duas definições (tarefa 1.5e):** recalculado do microdado nesta reimplementação, 2026T2:
+
+| Definição | % entre raças |
+|---|---|
+| P1 (18+, `VD4016` > 0), 4 grupos com Amarela — `theil_racial` atual | **6,9641%** |
+| ocupados 14+ com `VD4019` > 0, 3 grupos (sem Amarela) — "histórica" | **6,6719%** |
+| (variantes) 14+/`VD4019`/4 grupos 6,7671; 18+/`VD4019`/3 grupos 6,7342; 14+/`VD4016`/4 grupos 6,9007 | — |
+
+O 6,67% da documentação é a definição histórica com Branca, Negra e Indígena; a inclusão de Amarela soma 0,095 p.p.
+em qualquer definição. Documentação corrigida em `docs/LIMITACOES_E_METODOLOGIA.md` (vale 6,96%).
+
+**Contra os parquets regenerados (1.5a, árvore limpa, 02/11/2026).** A comparação foi refeita contra `data/processed/`
+regenerado e o resultado é o mesmo: todas as células coincidem (maior diferença relativa 4,3e-14, no Gini), exceto
+`ic_inferior`/`ic_superior` do hiato P1. Nestas, 56 de 58 trimestres diferem até 1,1e-4 relativo, pela convenção de IC
+descrita em (a). Arquivo: `docs/auditoria/r8_reimpl_comparacao.csv`.
 
 ## 11. Afirmações permitidas
 

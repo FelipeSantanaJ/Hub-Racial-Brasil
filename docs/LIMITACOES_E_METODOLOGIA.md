@@ -325,10 +325,23 @@ tem os dois blocos.
   vs. Branca aqui: Negra tem Gini mais baixo, mas renda média bem menor).
 - **Theil T, decomposição entre/dentro**: `pnadc_core.decomposicao_theil_entre_dentro`
   (nova) usa a fórmula clássica de decomposição exata (T_total = T_entre + T_dentro, com
-  T_entre ponderado pela participação populacional de cada grupo). Validada com 3 casos
+  T_entre = Σ_g s_g·ln(μ_g/μ) e T_dentro = Σ_g s_g·T_g, onde s_g é a participação do grupo
+  na RENDA total, não na população — correção de 02/11/2026; a reimplementação independente
+  do Rumo ao 8, tarefa 1.6, bate com o parquet até 1e-14 com essa fórmula). Validada com 3 casos
   sintéticos antes de usar em dados reais: grupos com distribuições idênticas →
   T_entre ≈ 0; grupos com médias diferentes mas variância interna zero → T_entre = 100% do
   total; um único grupo → decomposição bate exatamente com o `theil_t` calculado direto.
+  **Duas definições circularam (Rumo ao 8, tarefa 1.5e, 02/11/2026); vale a primeira:**
+
+  | Definição | População | Renda | Grupos | % entre raças, 2026T2 |
+  |---|---|---|---|---|
+  | **Atual (vale)** — `theil_racial.parquet` | P1: ocupados 18+ com `VD4016` > 0 | habitual do trabalho principal (`VD4016`), real | Branca, Negra, Indígena, Amarela | **6,96%** (6,9641) |
+  | Histórica (até a Onda 1; citada como 6,67%) | ocupados 14+ com `VD4019` > 0 | habitual de todos os trabalhos (`VD4019`) | Branca, Negra, Indígena | 6,67% (6,6719) |
+
+  As duas diferem em três pontos (idade mínima, variável de renda, Amarela no total); só a
+  inclusão de Amarela soma ~0,1 p.p. Números recalculados do microdado pela reimplementação
+  independente da tarefa 1.6 (Polars), não copiados. Deflator não altera a fração em 2026T2
+  (trimestre de referência do deflator). Use 6,96% e diga "P1, com Amarela".
   Achado (2026 T2): ~7% da desigualdade total vem de diferença ENTRE raças, ~93% é DENTRO —
   isso é um resultado esperado na literatura de decomposição de desigualdade (recortes
   demográficos amplos como raça/gênero tipicamente explicam uma fatia pequena da

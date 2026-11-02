@@ -96,9 +96,23 @@ renda domiciliar, a interação não se distingue de zero. H3 refutada (I nunca 
 
 - "Ser mulher negra é menos grave que a soma" a partir de interação em R$ (depende da escala).
 
+### Adendo Rumo ao 8, tarefa 1.4 (02/11/2026): registro global de especificações
+
+C2 testa 240 hipóteses em 10 especificações: β3 sem e com controles, em R$ e em log-pontos, para P1 e P4, mais as
+8 tendências da interação. Com BH sobre todos os testes da ficha (`q_ficha`), os significativos caem de 52 para 24
+em `c2_interacao_regressao` e de 4 para 1 em `c2_interacao_tendencia`.
+
+Impacto na afirmação "essa diferença entre os sexos vem diminuindo" (tendência da interação DiD·Negra, P1): em
+log-pontos sobrevive (q_ficha = 0,021); em R$ não (q_ficha = 0,12; q na própria tabela 0,042). **Para decisão do
+Felipe:** restringir a afirmação à escala em log-pontos (diferença proporcional) ou mantê-la com as duas escalas e a
+ressalva.
+
+Fonte: `docs/auditoria/registro_especificacoes.csv` e `registro_testes.csv.gz` (`src/auditoria/r8_registro.py`). As seções 1–11 não foram alteradas.
+
 ## 13. Revisão
 
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
+| 2026-11-02 | Claude Code | Rumo ao 8 1.4: adendo do registro global de especificações |

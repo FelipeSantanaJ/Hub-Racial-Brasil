@@ -107,6 +107,38 @@ série está plana. H3 refutada para publicação (B×I sem tendência confiáve
 queda é de degrau (2022) e não há tendência confiável; a renda domiciliar per capita cai, mas com 14 anos o EWC não
 confirma (só o Newey-West).
 
+### 10B. Adendo Rumo ao 8, Fase 1 (02/11/2026): valor crítico simulado nos degraus
+
+A R8.1.3 mostrou que o t EWC nominal (t₅, crítico 2,571) rejeita 21–28% a 5% no modelo de degraus. Na tarefa 1.5a,
+`b1_degraus_hiato` passou a usar crítico simulado (`tendencia.degraus_ewc_simulado`): 2.000 simulações de erros AR(1)
+para ρ ∈ {0; 0,5; 0,8; ρ̂ dos resíduos}, com o maior crítico entre os quatro. `p_valor`/`p_valor_bh` agora são os
+simulados; os nominais seguem em `ic_inferior`/`ic_superior`/`p_valor_ewc`. Críticos entre 3,4 e 5,6, contra 2,571.
+
+| Série (p.p.) | Termo | Estimativa | IC nominal | IC crítico simulado | p simulado | q (BH na série) |
+|---|---|---|---|---|---|---|
+| P1 · Branca × Negra | tendência | −0,2 | −0,6 a 0,3 | −0,8 a 0,5 | 0,54 | — |
+| P1 · Branca × Negra | degrau 2015T1 | +1,2 | −0,8 a 3,2 | −2,5 a 4,9 | 0,44 | 0,50 |
+| P1 · Branca × Negra | degrau 2020T1 | −2,5 | −6,9 a 1,9 | −10,8 a 5,8 | 0,50 | 0,50 |
+| P1 · Branca × Negra | degrau 2022T1 | **−5,0** | −6,8 a −3,1 | **−9,0 a −0,9** | **0,021** | 0,064 |
+| P4 · Branca × Negra | degrau 2015T1 | +4,8 | 0,5 a 9,0 | −3,2 a 12,7 | 0,18 | 0,27 |
+| P4 · Branca × Negra | degrau 2022T1 | −10,3 | −16,9 a −3,6 | −24,8 a 4,3 | 0,12 | 0,27 |
+| P4 · mulheres | degrau 2015T1 | +4,4 | 1,6 a 7,2 | −0,8 a 9,7 | 0,083 | 0,14 |
+| P4 · mulheres | degrau 2022T1 | −12,1 | −19,1 a −5,2 | −27,3 a 3,0 | 0,091 | 0,14 |
+
+Em toda a tabela (54 degraus), os significativos caem de 18 para 2 no nível nominal e de 14 para 0 no FDR. As
+estimativas pontuais não mudam. Os dois que restam são o degrau de 2022T1 de P1 · Branca × Negra, em p.p. e em
+log-pontos.
+
+**Leitura.** O degrau de 2022 na população ocupada (P1) continua com IC simulado que exclui zero, mas não sobrevive ao
+BH entre os três degraus da série (q = 0,064). Os degraus de P4 e das mulheres deixam de ser distinguíveis de zero.
+A conclusão de que a tendência some quando se permite mudança de patamar (H2) não muda: a tendência com degraus
+continua com IC incluindo zero, agora mais largo.
+
+**Para decisão do Felipe** (a seção 11 não foi alterada): a frase "a queda se concentrou em um degrau depois da
+pandemia (−5 p.p. em 2022)" depende do degrau de 2022T1, que agora não sobrevive ao FDR. A nova redação já proposta
+na R8.1.3 (queda gradual ao longo de 2021, forma de rampa; ver `docs/auditoria/pendencias_textuais.md`, problema 1)
+é coerente com este adendo e o substitui. Não proponho uma terceira redação.
+
 ## 11. Afirmações permitidas
 
 - "Entre 2012 e 2026 o hiato de renda do trabalho entre pessoas brancas e negras ocupadas caiu em média 0,8 p.p. por
@@ -126,3 +158,4 @@ confirma (só o Newey-West).
 |---|---|---|
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
+| 2026-11-02 | Claude Code | Rumo ao 8 1.5a: adendo 10B (crítico simulado); proposta de nova redação da seção 11, aguardando decisão |

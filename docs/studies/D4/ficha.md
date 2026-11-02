@@ -127,3 +127,18 @@ e some com a UF (0,095). A especificação pré-registrada (sem território) con
 - "O Sul é mais desigual racialmente" (sem evidência).
 - "No campo o racismo é maior" (o hiato rural maior é composição regional).
 - Converter o componente "entre UFs" em diferença de bem-estar (custo de vida não ajustado).
+
+### Adendo Rumo ao 8, tarefa 1.4 (02/11/2026): registro global de especificações
+
+D4 tem 150 testes em 3 especificações. A coluna "+ território" (14 testes) foi acrescentada depois da primeira
+rodada e é **exploratória**: fica fora do FDR confirmatório (regra 7 do prompt-mestre). Dos 136 testes
+confirmatórios, 133 são significativos no nível nominal e os mesmos 133 com BH sobre a ficha; na janela recente, as 27 UFs seguem com hiato
+condicional > 0. A única UF que não rejeita é o Piauí em 2012 (p = 0,17).
+
+**Impacto, para decisão do Felipe:** a afirmação "Dentro da mesma UF, o hiato é maior na capital que no interior"
+depende só da coluna exploratória (+0,072; 0,054 a 0,090). Na especificação pré-registrada (idade, sexo,
+instrução), a diferença capital − resto da UF é −0,008 (−0,027 a 0,011). Proposta: marcar a frase como
+exploratória ("numa análise acrescentada depois, controlando a UF, …") ou retirá-la da seção 11.
+
+Fonte: `docs/auditoria/registro_especificacoes.csv` e `registro_testes.csv.gz` (`src/auditoria/r8_registro.py`). As seções 1–11 não foram alteradas.
+

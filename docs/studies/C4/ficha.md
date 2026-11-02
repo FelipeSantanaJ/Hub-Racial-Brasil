@@ -108,9 +108,24 @@ paternidade" de renda para homens brancos (+5,8 lp) e não para negros (+0,9, n.
 
 - "Ter filho reduz a renda das mulheres negras em X%" (causal).
 
+### Adendo Rumo ao 8, tarefa 1.4 (02/11/2026): registro global de especificações
+
+C4 tem 190 testes em 2 especificações ("definicao": responsável/cônjuge, que é a principal, e "há criança 0–5
+no domicílio", que é a de sensibilidade). A amostra principal é restrita a responsável/cônjuge, e a corresidência
+difere por raça; a sensibilidade existe para isso. Com BH sobre a ficha inteira, os significativos passam de 121
+para 115. As duas afirmações permitidas sobrevivem: penalidade das mulheres de 25–44 em Pr(P1), Branca
+−13,8 (q_ficha ≈ 1e-101) e Negra −15,8 (≈ 6e-215), diferença −2,0 (q_ficha = 0,021); prêmio de renda dos pais
+brancos (q_ficha ≈ 6e-9), e não nos negros (q_ficha = 0,37 em ln).
+
+Na regeneração da 1.5a o EP da faixa 35–44 mudou (o parquet antigo saiu de código não commitado); os números da
+seção 10 não mudam no arredondamento. Ver `docs/auditoria/antes_depois_fase1.json`.
+
+Fonte: `docs/auditoria/registro_especificacoes.csv` e `registro_testes.csv.gz` (`src/auditoria/r8_registro.py`). As seções 1–11 não foram alteradas.
+
 ## 13. Revisão
 
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
+| 2026-11-02 | Claude Code | Rumo ao 8 1.4: adendo do registro global de especificações |

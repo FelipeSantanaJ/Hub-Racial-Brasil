@@ -135,9 +135,23 @@ do próprio grupo (S-c) para o sinal ficar identificado em todas as comparaçõe
 - Tratar o limite de S-a como estimativa.
 - "Corrigimos a seleção" (não há correção pontual).
 
+### Adendo Rumo ao 8, tarefa 1.4 (02/11/2026): registro global de especificações
+
+S1.3 não tem p-valor (são limites parcialmente identificados), então não entra no FDR. Ela tem 3 suposições
+(S-a, S-b, S-c) × 2 estatísticas × janelas × comparações (48 linhas). A afirmação permitida ("entre 24% e 136%")
+depende de **dois parâmetros escolhidos por convenção e não variados**: o limite superior igual à média do grupo e o
+piso no P10. Nenhuma sensibilidade a esses dois valores foi rodada.
+
+**Para decisão do Felipe:** uma sensibilidade (piso em P5/P25; teto em P75/P90) seria análise nova e exige ficha
+pré-registrada. Proponho registrá-la como item de fase futura, sem rodar agora. Até lá, a frase deve citar os dois
+parâmetros, como já faz.
+
+Fonte: `docs/auditoria/registro_especificacoes.csv` e `registro_testes.csv.gz` (`src/auditoria/r8_registro.py`). As seções 1–11 não foram alteradas.
+
 ## 13. Revisão
 
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
+| 2026-11-02 | Claude Code | Rumo ao 8 1.4: adendo do registro global de especificações |
