@@ -1,4 +1,4 @@
-﻿# ESTADO — Rumo ao 8
+# ESTADO — Rumo ao 8
 
 Este arquivo é a memória do plano entre sessões. O Claude Code atualiza status e checkpoints. **Só o Felipe aprova fases.**
 
