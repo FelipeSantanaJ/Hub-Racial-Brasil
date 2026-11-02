@@ -134,11 +134,80 @@ Cada regra pode dar os dois resultados.
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+Rodado em 01/11/2026 (`python -m src.auditoria.r8_quebra`, semente 20261101). Saídas: `docs/auditoria/r8_quebra_tamanho.csv`,
+`r8_quebra_degraus_corrigidos.csv`, `r8_quebra_formas.csv`, `r8_quebra_resumo.json`. Conferência do t: reimplementação do EWC
+× `tendencia.degraus_ewc` em 600 réplicas por série, diferença máxima 8,6e-13 (tolerância 1e-9: passou).
+
+**(A) Tamanho a 5% nominal, modelo publicado, 5.000 réplicas (série principal):**
+
+| ρ | degrau 2015T1 | degrau 2020T1 | degrau 2022T1 | algum dos 3 | crítico simulado de 2022T1 (nominal 2,571) |
+|---|---|---|---|---|---|
+| 0 | 17,6% | 17,9% | **21,5%** | 41,1% | 4,84 |
+| 0,5 | 19,7% | 21,0% | **23,6%** | 47,0% | 5,06 |
+| 0,8 | 20,3% | 24,1% | **28,0%** | 52,5% | 5,30 |
+
+**H1 refutada; H2 confirmada** [VERIFICADO]: o teste publicado rejeita 21–28% das vezes sem degrau (Passada A: 19,5/23,5/27%
+com 400 réplicas). Mesmo padrão nas secundárias (log-pontos e P4: 21–27%).
+
+**(B) Degraus de B1 com crítico corrigido** (máximo na grade ρ ∈ {0; 0,5; ρ̂ = 0,51; 0,8}):
+
+| Série | Termo | Estimativa | IC nominal | IC corrigido | Rejeita com crítico corrigido? | IC bootstrap em blocos |
+|---|---|---|---|---|---|---|
+| P1 hiato % | 2015T1 | +1,18 | — | −2,45 a 4,81 | não | −2,03 a 4,44 |
+| P1 hiato % | 2020T1 | −2,52 | — | −10,40 a 5,36 | não | −9,28 a 6,03 |
+| P1 hiato % | 2022T1 | −4,99 | −6,85 a −3,13 | **−8,71 a −1,27** | sim (t = −6,90; crítico 5,14) | −8,32 a −1,39 |
+| P4 hiato % | 2022T1 | −10,26 | −16,94 a −3,57 | **−24,11 a 3,60** | **não** | −22,35 a 1,81 |
+| P4 hiato % | 2015T1 | +4,76 | +0,53 a 9,00 | −3,01 a 12,53 | **não** | −1,89 a 11,43 |
+
+Os "degraus" de P4 (2015T1 +4,8; 2022T1 −10,3), que B1 dava como significativos, **deixam de ser** com o crítico correto.
+
+**(C) Data** (série principal):
+- sup-Wald de patamar: 329,2; crítico 95% entre 105 e 121 conforme ρ; p conservador 0,006 (BH na família: 0,011). Data
+  argmin SSR = **2021T2**; IC 95% por bootstrap paramétrico: 2021T2–2021T2 (1.951 de 2.000 réplicas em 2021T2); IC de Bai
+  (1997) *(fórmula a confirmar)*: **2020T4 a 2021T4**.
+- sup-Wald de patamar + inclinação: p = 0,29 (não rejeita; com ν = 5 e 2 restrições o teste tem pouco poder).
+- Bai-Perron: m = 1 por BIC e LWZ, em 2021T2; supF p conservador 0,0075.
+- **H6 refutada** [VERIFICADO]: nenhum IC contém 2022T1. A data estimada cai em 2021 (teste de aceite do anexo A).
+
+**(D) Forma** (série principal; AIC, Δ em relação ao melhor):
+
+| Modelo | Categoria | ΔAIC |
+|---|---|---|
+| iv joinpoint J = 2, nós em 2020T4 e 2021T4 | rampa/segmentos | 0 |
+| ii-b rampa 2020T4→2021T4 sem tendência | rampa | 3,4 |
+| ii rampa 2020T4→2021T4 + tendência | rampa | 3,7 |
+| v tendência + 1 degrau em 2021T2 | degrau | 12,8 |
+| i publicado (3 degraus datados) | degrau | 43,7 |
+| iii tendência única | tendência | 70,5 |
+
+Forma escolhida: **rampa** (segmentos lineares), ΔAIC = 12,8 para o melhor modelo de degrau, ou seja, identificada (≥ 2).
+Ajuste do joinpoint: 74,1% (2012T1) → 74,5% (2020T4) → **64,3% (2021T4)** → 67,1% (2026T2); inclinação na rampa de
+−10,3 p.p./ano, ou seja, ~10 p.p. em 4 trimestres. Mesma forma nas secundárias (log-pontos ΔAIC 13,5; P4 ΔAIC 3,3,
+nós 2020T3 e 2021T4).
+
+**(E) Estabilidade** (série principal; trecho da queda = segmento do joinpoint com inclinação mais negativa):
+
+| Trecho | Inclinação (p.p./ano) | IC 95% EWC | EMD | Leitura pela regra 8 |
+|---|---|---|---|---|
+| 2012T1–2020T4 | +0,05 | −0,23 a 0,32 | 0,37 | **estável** (IC dentro de ±0,5) |
+| 2021T4–2026T2 | +0,66 | −0,12 a 1,44 | 0,97 | **sem tendência detectada (EMD = 1,0 p.p./ano); NÃO "estável"** |
+
+P4: antes, +1,02 p.p./ano (0,31 a 1,72; subia); depois, +0,04 (−0,28 a 0,36; estável). A margem de ±0,5 está em p.p. e não
+se aplica à série em log-pontos (o "estável" calculado lá não vale).
+
+**Nota de implementação** (registrada antes de olhar as inclinações dos trechos): o código (E) não tratava o joinpoint; a regra
+"trecho da queda = segmento entre nós de inclinação mais negativa" foi acrescentada depois de ver que a forma escolhida era o
+joinpoint, mas antes de calcular os trechos. A busca de Bai-Perron foi exaustiva, não por programação dinâmica (mesmo mínimo
+global).
 
 ## 11. Afirmações permitidas
 
-*(dependem do resultado; fixadas pela regra 8)*
+- "O hiato de renda entre pessoas brancas e negras ocupadas caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020
+  para ~64% no fim de 2021), numa queda gradual de cerca de um ano, não num salto de um trimestre. De 2012 a 2020 ficou
+  estável; depois de 2021 não há tendência detectada (o dado não detectaria mudanças menores que ~1 p.p. por ano)."
+  [VERIFICADO: R8.1.3; data estimada por sup-Wald/Bai-Perron com crítico simulado]
+- "O teste de 'degraus' publicado antes rejeitava 21–28% das vezes quando não há degrau; com o valor crítico corrigido,
+  a mudança de patamar de P1 continua significativa e as de P4 deixam de ser." [VERIFICADO]
 
 ## 12. Afirmações proibidas
 

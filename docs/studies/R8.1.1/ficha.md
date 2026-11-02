@@ -117,11 +117,35 @@ A regra pode dar os dois resultados. O que refutaria H1: uma única razão princ
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+Rodado em 01/11/2026 (`python -m src.auditoria.r8_replicados extrair|comparar 2012 1 2019 4 2026 2`). Tabela completa:
+`docs/auditoria/r8_replicados.csv`. Zips no MANIFEST (os SHA-256 de 2012T1 e 2026T2 são iguais aos da Fase 0).
+Junção: 1:1 nos três trimestres, chave única, 0 linhas sem par, V1028 do extrato = V1028 do zip (rtol 1e-12).
+
+**Células principais** (razão = EP replicados, escala 1/(R−1), centrado em θ̂ ÷ EP Taylor do Hub):
+
+| Célula | 2012T1 | 2019T4 | 2026T2 |
+|---|---|---|---|
+| P1 média Branca | 0,944 | 1,020 | 1,034 |
+| P1 média Negra | 1,026 | 0,969 | 1,006 |
+| P1 razão Branca/Negra | 0,942 | 1,021 | 1,012 |
+| P4 média Branca | 0,936 | 1,005 | 1,043 |
+| P4 média Negra | 0,996 | 0,938 | 0,975 |
+| P4 razão Branca/Negra | 0,913 | 1,011 | 1,049 |
+
+**18 de 18 dentro de [0,90; 1,10]** (mínimo 0,913; máximo 1,049): **H1 não refutada; o EP de Taylor segue** [VERIFICADO].
+Não há padrão de H2 (P4 abaixo de P1 sistematicamente), de H3 (acima de 1,10) nem de H4 (fator constante): as razões oscilam
+em torno de 1 (média 0,99) com dispersão compatível com o erro de Monte Carlo de 200 réplicas (IC ≈ ±10% de cada razão).
+
+Secundárias (fora da regra): Indígena 0,97–1,04; Amarela 1,03–1,08; diferença em R$ 0,94–1,02 — todas dentro de ±10%.
+Sensibilidades: escala 1/R muda o EP em ×0,9975; centragem na média das réplicas, < 0,3% — nenhuma muda a decisão.
+
+Verificações independentes (regra 3): EP Taylor do Hub × reimplementação do zero: máx. 2,8e-16; EP replicados numpy × SQL
+(DuckDB): máx. 8,3e-14; θ̂ e EP Taylor contra `a2_metricas_hiato` (P1) e `sensibilidade_hiato_populacao` (P4): máx. 3,1e-15.
 
 ## 11. Afirmações permitidas
 
-*(dependem do resultado; rascunho fixado antes)*
+- "Os erros-padrão do Hub (linearização Estrato/UPA) foram conferidos contra os 200 pesos replicados do IBGE em 2012T1,
+  2019T4 e 2026T2: nas médias e razões de médias por raça (P1 e P4) a diferença ficou entre −9% e +5%." [VERIFICADO]
 - Se H1 não refutada: "Os erros-padrão do Hub (linearização Estrato/UPA) foram conferidos contra os 200 pesos
   replicados do IBGE em 2012T1, 2019T4 e 2026T2: diferença de no máximo X% nas médias e razões por raça." [VERIFICADO]
 - Se refutada: "Os erros-padrão das tabelas Y foram substituídos pelos de pesos replicados do IBGE, que são Z% maiores

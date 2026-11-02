@@ -337,3 +337,19 @@ Total: 271 itens, 724 arquivos, 4,43 GB.
 | Item | Tipo | Arquivos | Bytes | Data local | Versão | SHA-256 | URL |
 |---|---|---|---|---|---|---|---|
 | pnadc_pares_h42/ | partição parquet | 58 | 116585734 | 2026-10-20 |  | `50bcd409b78799d1e68f64b81d8e4e1397a1340972b1207f0150e13cf4476f43` |  |
+
+## Fase 1 do Rumo ao 8 (01/11/2026, tarefa 1.1) — pesos replicados
+
+Zips baixados para extrair V1028001–V1028200 e apagados após a extração (SHA-256 do zip também em `_fonte.json` da partição). Gerado por `src/auditoria/r8_replicados.py extrair`; hash de partição pelo mesmo método do inventário acima.
+
+| Arquivo | URL | Data | Bytes | SHA-256 |
+|---|---|---|---|---|
+| PNADC_012012_20250815.zip | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2012/PNADC_012012_20250815.zip | 2026-11-01 | 216651311 | `1982a8a7754e4ac172084b485feb5925770cd712cc119541899845a598c48288` |
+| PNADC_042019_20250815.zip | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2019/PNADC_042019_20250815.zip | 2026-11-01 | 225919942 | `d36039e9b46f82ab86c8070c9ae09de0e20b2af479eb1713a504e4325e5ee547` |
+| PNADC_022026.zip | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2026/PNADC_022026.zip | 2026-11-01 | 233417777 | `53f813034dc6d18268e8962716a05a1b374e3f23fc2f596fafc7146cf3bb0b0a` |
+
+| Item | Tipo | Arquivos | Bytes | Data local | Versão | SHA-256 | URL |
+|---|---|---|---|---|---|---|---|
+| pnadc_extraido_v2/pesos_replicados/ano=2012/trimestre=1/ | partição parquet | 5 | 275708428 | 2026-11-01 | PNADC_012012_20250815.zip (Last-Modified Fri, 15 Aug 2025 13:20:34 GMT) | `a80c28435925871ecd82f20396343f57ef0f26beb33579362c1274d12ee1eb75` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2012/PNADC_012012_20250815.zip |
+| pnadc_extraido_v2/pesos_replicados/ano=2019/trimestre=4/ | partição parquet | 5 | 282550474 | 2026-11-01 | PNADC_042019_20250815.zip (Last-Modified Fri, 15 Aug 2025 13:22:41 GMT) | `e561fd999e9e8a35d0ccbabfdbb1c85f38495c9d2a3739ca98debf7644124b1a` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2019/PNADC_042019_20250815.zip |
+| pnadc_extraido_v2/pesos_replicados/ano=2026/trimestre=2/ | partição parquet | 5 | 285564563 | 2026-11-01 | PNADC_022026.zip (Last-Modified Fri, 14 Aug 2026 12:00:10 GMT) | `204870bd99de2925b2510fb7917901658ae6d5c067bc0f5013abd4d6dfa97906` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2026/PNADC_022026.zip |

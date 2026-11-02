@@ -1,0 +1,539 @@
+{
+  "P1 · Branca × Negra · hiato_pct": {
+    "conferencia_t": {
+      "max_dif_t": 8.171241461241152e-13,
+      "n_conferidas": 600
+    },
+    "data": {
+      "rho_hat_tendencia": 0.7644441089243426,
+      "patamar": {
+        "sup_wald": 329.2497998102562,
+        "tau_hat": "2021T2",
+        "tau_idx": 37,
+        "critico95_por_rho": {
+          "0.0": 121.13736538419724,
+          "0.5": 109.49259734499823,
+          "0.764": 114.27658348840504,
+          "0.8": 105.37163739563736
+        },
+        "p_por_rho": {
+          "0.0": 0.0055,
+          "0.5": 0.005,
+          "0.764": 0.006,
+          "0.8": 0.006
+        },
+        "p_conservador": 0.006,
+        "gamma": -8.522802380284848,
+        "rho_residuos": 0.1944170452905199,
+        "ic95_bootstrap": [
+          "2021T2",
+          "2021T2"
+        ],
+        "dist_bootstrap_top": {
+          "2021T2": 1951,
+          "2021T3": 48,
+          "2021T4": 1
+        },
+        "ic95_bai1997": [
+          "2020T4",
+          "2021T4"
+        ],
+        "s2_longo_prazo_ewc": 1.0881250047588014
+      },
+      "patamar_inclinacao": {
+        "sup_wald": 764.0379659127216,
+        "tau_hat": "2021T3",
+        "tau_idx": 38,
+        "critico95_por_rho": {
+          "0.0": 4230.862486543839,
+          "0.5": 4126.5218144474675,
+          "0.764": 3742.71012286276,
+          "0.8": 3486.011703188639
+        },
+        "p_por_rho": {
+          "0.0": 0.2865,
+          "0.5": 0.291,
+          "0.764": 0.2875,
+          "0.8": 0.2855
+        },
+        "p_conservador": 0.291
+      },
+      "bai_perron": {
+        "tabela": [
+          {
+            "m": 0,
+            "ssr": 455.8337264638825,
+            "datas": [],
+            "bic": 127.69862167753433,
+            "lwz": 130.92014625392207
+          },
+          {
+            "m": 1,
+            "ssr": 157.21936397081998,
+            "datas": [
+              "2021T2"
+            ],
+            "bic": 74.07931649782152,
+            "lwz": 80.52236565059702
+          },
+          {
+            "m": 2,
+            "ssr": 139.54057938147372,
+            "datas": [
+              "2021T3",
+              "2023T3"
+            ],
+            "bic": 75.28157958546531,
+            "lwz": 84.94615331462855
+          },
+          {
+            "m": 3,
+            "ssr": 125.61304003241074,
+            "datas": [
+              "2015T2",
+              "2021T3",
+              "2023T3"
+            ],
+            "bic": 77.30380156510536,
+            "lwz": 90.18989987065635
+          }
+        ],
+        "m_bic": 1,
+        "m_lwz": 1,
+        "m_testado": 1,
+        "supF": 102.5648187815988,
+        "p_por_rho": {
+          "0.0": 0.0,
+          "0.5": 0.0,
+          "0.764": 0.003,
+          "0.8": 0.0075
+        },
+        "p_conservador": 0.0075,
+        "datas_m_bic": [
+          "2021T2"
+        ]
+      }
+    },
+    "forma": {
+      "melhor": "iv",
+      "categoria": "rampa",
+      "descricao": "joinpoint J=2 em 2020T4, 2021T4",
+      "segunda_categoria": "degrau",
+      "segundo_modelo": "v",
+      "delta_aic": 12.804457964897814,
+      "forma_identificada": true
+    },
+    "estabilidade": [
+      {
+        "trecho": "antes",
+        "de": "2012T1",
+        "ate": "2020T4",
+        "n": 36,
+        "inclinacao_por_ano": 0.04588518664171315,
+        "ic_inferior": -0.23321198796317105,
+        "ic_superior": 0.32498236124659735,
+        "gl_ewc": 4,
+        "emd": 0.373685954486743,
+        "rho_residuos": 0.28703950957581276,
+        "ic_inclui_zero": true,
+        "estavel_margem": true
+      },
+      {
+        "trecho": "depois",
+        "de": "2021T4",
+        "ate": "2026T2",
+        "n": 19,
+        "inclinacao_por_ano": 0.6602515612102167,
+        "ic_inferior": -0.11522859444655664,
+        "ic_superior": 1.4357317168669899,
+        "gl_ewc": 2,
+        "emd": 0.9666461564412825,
+        "rho_residuos": 0.15508963389866526,
+        "ic_inclui_zero": true,
+        "estavel_margem": false
+      }
+    ],
+    "familia_fdr": [
+      {
+        "teste": "sup-Wald patamar",
+        "p_valor": 0.006,
+        "significativo_nominal": true,
+        "p_valor_bh": 0.01125,
+        "significativo_fdr": true
+      },
+      {
+        "teste": "sup-Wald patamar+inclinação",
+        "p_valor": 0.291,
+        "significativo_nominal": false,
+        "p_valor_bh": 0.291,
+        "significativo_fdr": false
+      },
+      {
+        "teste": "Bai-Perron supF(m)",
+        "p_valor": 0.0075,
+        "significativo_nominal": true,
+        "p_valor_bh": 0.01125,
+        "significativo_fdr": true
+      }
+    ]
+  },
+  "P1 · Branca × Negra · log_pontos": {
+    "conferencia_t": {
+      "max_dif_t": 8.633094239485217e-13,
+      "n_conferidas": 600
+    },
+    "data": {
+      "rho_hat_tendencia": 0.7670603166923751,
+      "patamar": {
+        "sup_wald": 342.5636119058024,
+        "tau_hat": "2021T2",
+        "tau_idx": 37,
+        "critico95_por_rho": {
+          "0.0": 127.98027177383993,
+          "0.5": 108.3422183760116,
+          "0.767": 104.8527699282068,
+          "0.8": 110.74686121045514
+        },
+        "p_por_rho": {
+          "0.0": 0.006,
+          "0.5": 0.0045,
+          "0.767": 0.004,
+          "0.8": 0.007
+        },
+        "p_conservador": 0.007,
+        "gamma": -0.050165139276440375,
+        "rho_residuos": 0.19632192010227484,
+        "ic95_bootstrap": [
+          "2021T2",
+          "2021T2"
+        ],
+        "dist_bootstrap_top": {
+          "2021T2": 1952,
+          "2021T3": 46,
+          "2021T4": 2
+        },
+        "ic95_bai1997": [
+          "2020T4",
+          "2021T4"
+        ],
+        "s2_longo_prazo_ewc": 3.990231268612448e-05
+      },
+      "patamar_inclinacao": {
+        "sup_wald": 795.8096855608973,
+        "tau_hat": "2021T3",
+        "tau_idx": 38,
+        "critico95_por_rho": {
+          "0.0": 4489.861105399547,
+          "0.5": 4042.4036581366045,
+          "0.767": 3572.1589557957705,
+          "0.8": 3327.62074251478
+        },
+        "p_por_rho": {
+          "0.0": 0.292,
+          "0.5": 0.2805,
+          "0.767": 0.2575,
+          "0.8": 0.267
+        },
+        "p_conservador": 0.292
+      },
+      "bai_perron": {
+        "tabela": [
+          {
+            "m": 0,
+            "ssr": 0.015744561016133602,
+            "datas": [],
+            "bic": -468.157906318903,
+            "lwz": -464.9363817425152
+          },
+          {
+            "m": 1,
+            "ssr": 0.005399098776477018,
+            "datas": [
+              "2021T2"
+            ],
+            "bic": -522.1122700594443,
+            "lwz": -515.6692209066688
+          },
+          {
+            "m": 2,
+            "ssr": 0.004712688014836885,
+            "datas": [
+              "2021T3",
+              "2023T3"
+            ],
+            "bic": -521.8778526858767,
+            "lwz": -512.2132789567136
+          },
+          {
+            "m": 3,
+            "ssr": 0.0042496478412049,
+            "datas": [
+              "2015T2",
+              "2021T3",
+              "2023T3"
+            ],
+            "bic": -519.7554618288929,
+            "lwz": -506.8693635233419
+          }
+        ],
+        "m_bic": 1,
+        "m_lwz": 1,
+        "m_testado": 1,
+        "supF": 103.47189115624685,
+        "p_por_rho": {
+          "0.0": 0.0,
+          "0.5": 0.0,
+          "0.767": 0.004,
+          "0.8": 0.0095
+        },
+        "p_conservador": 0.0095,
+        "datas_m_bic": [
+          "2021T2"
+        ]
+      }
+    },
+    "forma": {
+      "melhor": "iv",
+      "categoria": "rampa",
+      "descricao": "joinpoint J=2 em 2020T4, 2021T4",
+      "segunda_categoria": "degrau",
+      "segundo_modelo": "v",
+      "delta_aic": 13.519753770336251,
+      "forma_identificada": true
+    },
+    "estabilidade": [
+      {
+        "trecho": "antes",
+        "de": "2012T1",
+        "ate": "2020T4",
+        "n": 36,
+        "inclinacao_por_ano": 0.0002585684767971094,
+        "ic_inferior": -0.0013470090342744172,
+        "ic_superior": 0.001864145987868636,
+        "gl_ewc": 4,
+        "emd": 0.0021497235347387607,
+        "rho_residuos": 0.28836244952208956,
+        "ic_inclui_zero": true,
+        "estavel_margem": true
+      },
+      {
+        "trecho": "depois",
+        "de": "2021T4",
+        "ate": "2026T2",
+        "n": 19,
+        "inclinacao_por_ano": 0.004000941959885762,
+        "ic_inferior": -0.0007050819217285266,
+        "ic_superior": 0.00870696584150005,
+        "gl_ewc": 2,
+        "emd": 0.005866120317973354,
+        "rho_residuos": 0.15757433270874144,
+        "ic_inclui_zero": true,
+        "estavel_margem": true
+      }
+    ],
+    "familia_fdr": [
+      {
+        "teste": "sup-Wald patamar",
+        "p_valor": 0.007,
+        "significativo_nominal": true,
+        "p_valor_bh": 0.01425,
+        "significativo_fdr": true
+      },
+      {
+        "teste": "sup-Wald patamar+inclinação",
+        "p_valor": 0.292,
+        "significativo_nominal": false,
+        "p_valor_bh": 0.292,
+        "significativo_fdr": false
+      },
+      {
+        "teste": "Bai-Perron supF(m)",
+        "p_valor": 0.0095,
+        "significativo_nominal": true,
+        "p_valor_bh": 0.01425,
+        "significativo_fdr": true
+      }
+    ]
+  },
+  "P4 · Branca × Negra · hiato_pct": {
+    "conferencia_t": {
+      "max_dif_t": 2.113864638886298e-13,
+      "n_conferidas": 600
+    },
+    "data": {
+      "rho_hat_tendencia": 0.8919315778108995,
+      "patamar": {
+        "sup_wald": 85.95537836243376,
+        "tau_hat": "2021T3",
+        "tau_idx": 38,
+        "critico95_por_rho": {
+          "0.0": 113.91815542095927,
+          "0.5": 107.33252902691511,
+          "0.8": 109.4516078309401,
+          "0.892": 95.68292875044469
+        },
+        "p_por_rho": {
+          "0.0": 0.0855,
+          "0.5": 0.0745,
+          "0.8": 0.079,
+          "0.892": 0.06
+        },
+        "p_conservador": 0.0855,
+        "gamma": -16.063978374822398,
+        "rho_residuos": 0.48070334894953165,
+        "ic95_bootstrap": [
+          "2021T3",
+          "2021T3"
+        ],
+        "dist_bootstrap_top": {
+          "2021T3": 1963,
+          "2021T4": 30,
+          "2022T1": 5,
+          "2022T2": 1,
+          "2021T2": 1
+        },
+        "ic95_bai1997": [
+          "2021T1",
+          "2022T1"
+        ],
+        "s2_longo_prazo_ewc": 19.84802501559165
+      },
+      "patamar_inclinacao": {
+        "sup_wald": 191.88423486650024,
+        "tau_hat": "2021T1",
+        "tau_idx": 36,
+        "critico95_por_rho": {
+          "0.0": 3978.108522065432,
+          "0.5": 3912.526805421195,
+          "0.8": 3370.0672921199657,
+          "0.892": 2797.4110905513407
+        },
+        "p_por_rho": {
+          "0.0": 0.693,
+          "0.5": 0.6875,
+          "0.8": 0.713,
+          "0.892": 0.702
+        },
+        "p_conservador": 0.713
+      },
+      "bai_perron": {
+        "tabela": [
+          {
+            "m": 0,
+            "ssr": 1534.2761752748052,
+            "datas": [],
+            "bic": 198.09240351123572,
+            "lwz": 201.31392808762345
+          },
+          {
+            "m": 1,
+            "ssr": 445.3626061005082,
+            "datas": [
+              "2021T3"
+            ],
+            "bic": 134.47162757122356,
+            "lwz": 140.91467672399907
+          },
+          {
+            "m": 2,
+            "ssr": 301.3273219192325,
+            "datas": [
+              "2016T1",
+              "2021T2"
+            ],
+            "bic": 119.93239653582204,
+            "lwz": 129.59697026498526
+          },
+          {
+            "m": 3,
+            "ssr": 290.1180327589173,
+            "datas": [
+              "2016T1",
+              "2019T1",
+              "2021T2"
+            ],
+            "bic": 125.8545447545902,
+            "lwz": 138.74064306014117
+          }
+        ],
+        "m_bic": 2,
+        "m_lwz": 2,
+        "m_testado": 2,
+        "supF": 106.38487735883882,
+        "p_por_rho": {
+          "0.0": 0.0,
+          "0.5": 0.0,
+          "0.8": 0.0,
+          "0.892": 0.0185
+        },
+        "p_conservador": 0.0185,
+        "datas_m_bic": [
+          "2016T1",
+          "2021T2"
+        ]
+      }
+    },
+    "forma": {
+      "melhor": "iv",
+      "categoria": "rampa",
+      "descricao": "joinpoint J=2 em 2020T3, 2021T4",
+      "segunda_categoria": "degrau",
+      "segundo_modelo": "vi",
+      "delta_aic": 3.270733286699567,
+      "forma_identificada": true
+    },
+    "estabilidade": [
+      {
+        "trecho": "antes",
+        "de": "2012T1",
+        "ate": "2020T3",
+        "n": 35,
+        "inclinacao_por_ano": 1.0175431558180343,
+        "ic_inferior": 0.31424992866229706,
+        "ic_superior": 1.7208363829737716,
+        "gl_ewc": 4,
+        "emd": 0.941646224996053,
+        "rho_residuos": 0.6035115119708429,
+        "ic_inclui_zero": false,
+        "estavel_margem": false
+      },
+      {
+        "trecho": "depois",
+        "de": "2021T4",
+        "ate": "2026T2",
+        "n": 19,
+        "inclinacao_por_ano": 0.03926175118585995,
+        "ic_inferior": -0.2796156165696933,
+        "ic_superior": 0.3581391189414132,
+        "gl_ewc": 2,
+        "emd": 0.3974848094674473,
+        "rho_residuos": 0.21073435118271688,
+        "ic_inclui_zero": true,
+        "estavel_margem": true
+      }
+    ],
+    "familia_fdr": [
+      {
+        "teste": "sup-Wald patamar",
+        "p_valor": 0.0855,
+        "significativo_nominal": false,
+        "p_valor_bh": 0.12825000000000003,
+        "significativo_fdr": false
+      },
+      {
+        "teste": "sup-Wald patamar+inclinação",
+        "p_valor": 0.713,
+        "significativo_nominal": false,
+        "p_valor_bh": 0.713,
+        "significativo_fdr": false
+      },
+      {
+        "teste": "Bai-Perron supF(m)",
+        "p_valor": 0.0185,
+        "significativo_nominal": true,
+        "p_valor_bh": 0.0555,
+        "significativo_fdr": false
+      }
+    ]
+  }
+}
