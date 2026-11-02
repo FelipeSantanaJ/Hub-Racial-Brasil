@@ -218,13 +218,13 @@ def _estatisticas(raca: np.ndarray, w: np.ndarray, renda: np.ndarray, na_renda: 
     return out
 
 
-def _censo_i1() -> pd.DataFrame:
+def _censo_i1(pessoas_glob: str | None = None) -> pd.DataFrame:
     con = duckdb.connect()
     return con.execute(f"""
         SELECT CAST(P0020 AS TINYINT) AS uf, CAST(P0100 AS BIGINT) AS dom, CAST(P0110 AS DOUBLE) AS w,
                CAST(P0210 AS TINYINT) AS raca, (P0950 = '1' AND TRY_CAST(P1080 AS DOUBLE) > 0) AS ocup_renda,
                CAST(TRY_CAST(P1080 AS DOUBLE) AS FLOAT) AS renda, (MP1080 = '0') AS nao_imputado
-        FROM read_parquet('{(PESSOAS / '*.parquet').as_posix()}')
+        FROM read_parquet('{pessoas_glob or (PESSOAS / '*.parquet').as_posix()}')
         WHERE P0130 IN ('01', '05') AND P0180 BETWEEN '05' AND '17' AND P0210 IN ('1','2','3','4','5')""").df()
 
 
@@ -312,9 +312,14 @@ def _fwf(membro: str, larg: list[int], nomes: list[str]) -> pd.DataFrame:
 
 
 def base_h34() -> pd.DataFrame:
-    m = pd.read_parquet(PQ / "pof_morador.parquet")
-    dom = _fwf("DOMICILIO.txt", DOM_W, DOM_N)[["COD_UPA", "NUM_DOM", "V0217"]]
-    alu = _fwf("ALUGUEL_ESTIMADO.txt", ALU_W, ALU_N)
+    return _montar_h34(pd.read_parquet(PQ / "pof_morador.parquet"), _fwf("DOMICILIO.txt", DOM_W, DOM_N),
+                       _fwf("ALUGUEL_ESTIMADO.txt", ALU_W, ALU_N))
+
+
+def _montar_h34(m: pd.DataFrame, dom: pd.DataFrame, alu: pd.DataFrame) -> pd.DataFrame:
+    """Junções da base H3.4 (morador × domicílio × aluguel estimado), separadas da leitura para teste."""
+    dom = dom[["COD_UPA", "NUM_DOM", "V0217"]]
+    alu = alu.copy()
     alu["aluguel_mensal"] = pd.to_numeric(alu["V8000_DEFLA"], errors="coerce")
     alu = alu.groupby(["COD_UPA", "NUM_DOM"], as_index=False)["aluguel_mensal"].sum()
     chave = ["COD_UPA", "NUM_DOM"]
@@ -441,19 +446,7 @@ def gerar_pares() -> pd.DataFrame:
     for (a0, t0), (a1, t1) in zip(tri[:-1], tri[1:]):
         con.execute(f"CREATE OR REPLACE TABLE b0 AS {_sql_trimestre(a0, t0)}")
         con.execute(f"CREATE OR REPLACE TABLE b1 AS {_sql_trimestre(a1, t1)}")
-        con.execute(f"""CREATE OR REPLACE TABLE p AS
-            SELECT {a0} AS ano, {t0} AS trimestre, b0.UF AS uf, b0.Estrato AS estrato, b0.UPA AS upa, b0.V1028 AS w,
-                   b0.raca, b0.V2007 AS sexo, b0.idade, b0.VD3004 AS instr, b0.estado AS estado0, b1.estado AS estado1,
-                   b0.V1008, b0.V2003
-            FROM b0 JOIN b1
-              ON b0.UPA = b1.UPA AND b0.V1008 = b1.V1008 AND b0.V1014 = b1.V1014 AND b0.V2003 = b1.V2003
-             AND b0.V2007 = b1.V2007 AND b1.visita = b0.visita + 1
-             AND ((b0.V20082 <> '9999' AND b0.V2008 = b1.V2008 AND b0.V20081 = b1.V20081 AND b0.V20082 = b1.V20082)
-                  OR (b0.V20082 = '9999' AND b1.idade - b0.idade BETWEEN 0 AND 1))
-            WHERE b0.idade >= 18""")
-        dups += con.execute("SELECT count(*) FROM (SELECT upa, V1008, V2003 FROM p GROUP BY ALL HAVING count(*) > 1)").fetchone()[0]
-        con.execute("""CREATE OR REPLACE TABLE pu AS SELECT * EXCLUDE (V1008, V2003) FROM p
-                       QUALIFY count(*) OVER (PARTITION BY upa, V1008, V2003) = 1""")
+        dups += _parear(con, a0, t0)
         con.execute(f"COPY pu TO '{(PARES / f'{a0}_{t0}.parquet').as_posix()}' (FORMAT parquet)")
         atr.append(con.execute(f"""
             SELECT {a0} AS ano, e.raca, e.w_eleg, e.n_eleg, a.w_ach, a.n_ach FROM
@@ -472,6 +465,25 @@ def gerar_pares() -> pd.DataFrame:
     cel = pd.concat(cel).groupby(["ano", "raca", "sexo", "fx", "ins", "reg", "estado"], as_index=False)[["w_eleg", "w_ach"]].sum()
     cel.to_parquet(PARES / "_celulas.parquet", index=False)
     return atr
+
+
+def _parear(con: duckdb.DuckDBPyConnection, a0: int, t0: int) -> int:
+    """Pareia as tabelas `b0` (trimestre t) e `b1` (t+1) da conexão na tabela `pu` (mesma pessoa, 18+ em t, uma visita
+    depois); descarta as chaves com mais de um par e devolve quantas foram descartadas."""
+    con.execute(f"""CREATE OR REPLACE TABLE p AS
+        SELECT {a0} AS ano, {t0} AS trimestre, b0.UF AS uf, b0.Estrato AS estrato, b0.UPA AS upa, b0.V1028 AS w,
+               b0.raca, b0.V2007 AS sexo, b0.idade, b0.VD3004 AS instr, b0.estado AS estado0, b1.estado AS estado1,
+               b0.V1008, b0.V2003
+        FROM b0 JOIN b1
+          ON b0.UPA = b1.UPA AND b0.V1008 = b1.V1008 AND b0.V1014 = b1.V1014 AND b0.V2003 = b1.V2003
+         AND b0.V2007 = b1.V2007 AND b1.visita = b0.visita + 1
+         AND ((b0.V20082 <> '9999' AND b0.V2008 = b1.V2008 AND b0.V20081 = b1.V20081 AND b0.V20082 = b1.V20082)
+              OR (b0.V20082 = '9999' AND b1.idade - b0.idade BETWEEN 0 AND 1))
+        WHERE b0.idade >= 18""")
+    dups = con.execute("SELECT count(*) FROM (SELECT upa, V1008, V2003 FROM p GROUP BY ALL HAVING count(*) > 1)").fetchone()[0]
+    con.execute("""CREATE OR REPLACE TABLE pu AS SELECT * EXCLUDE (V1008, V2003) FROM p
+                   QUALIFY count(*) OVER (PARTITION BY upa, V1008, V2003) = 1""")
+    return int(dups)
 
 
 def _x_h42(d: pd.DataFrame, anos: list[int], ufs: list[str]) -> np.ndarray:
