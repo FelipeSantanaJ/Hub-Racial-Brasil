@@ -1,0 +1,31 @@
+trimestre,grupo,motivo,pct_do_ausente,n
+2012T1,Todos,"informou valor em dinheiro, sem VD4016",0.0,0
+2012T1,Todos,"só faixa, sem valor",0.0,0
+2012T1,Todos,só produtos,0.0,0
+2012T1,Todos,só benefícios,100.00000000000001,1736
+2012T1,Todos,sem informação nas V4033*,0.0,0
+2012T1,P1,"tem VD4016, mas só faixa em V403312 (indício de imputação)",0.0,0
+2019T4,Todos,"informou valor em dinheiro, sem VD4016",0.0,0
+2019T4,Todos,"só faixa, sem valor",0.0,0
+2019T4,Todos,só produtos,0.0,0
+2019T4,Todos,só benefícios,100.0,272
+2019T4,Todos,sem informação nas V4033*,0.0,0
+2019T4,P1,"tem VD4016, mas só faixa em V403312 (indício de imputação)",0.0,0
+2020T3,Todos,"informou valor em dinheiro, sem VD4016",0.0,0
+2020T3,Todos,"só faixa, sem valor",0.0,0
+2020T3,Todos,só produtos,0.0,0
+2020T3,Todos,só benefícios,100.0,117
+2020T3,Todos,sem informação nas V4033*,0.0,0
+2020T3,P1,"tem VD4016, mas só faixa em V403312 (indício de imputação)",0.0,0
+2021T4,Todos,"informou valor em dinheiro, sem VD4016",0.0,0
+2021T4,Todos,"só faixa, sem valor",0.0,0
+2021T4,Todos,só produtos,0.0,0
+2021T4,Todos,só benefícios,100.0,208
+2021T4,Todos,sem informação nas V4033*,0.0,0
+2021T4,P1,"tem VD4016, mas só faixa em V403312 (indício de imputação)",0.0,0
+2026T2,Todos,"informou valor em dinheiro, sem VD4016",0.0,0
+2026T2,Todos,"só faixa, sem valor",0.0,0
+2026T2,Todos,só produtos,0.0,0
+2026T2,Todos,só benefícios,100.00000000000001,202
+2026T2,Todos,sem informação nas V4033*,0.0,0
+2026T2,P1,"tem VD4016, mas só faixa em V403312 (indício de imputação)",0.0,0

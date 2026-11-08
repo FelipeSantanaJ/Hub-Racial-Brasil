@@ -1,0 +1,47 @@
+{
+  "2012T1": {
+    "arquivo_zip": "PNADC_012012_20250815.zip",
+    "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2012/PNADC_012012_20250815.zip",
+    "last_modified_servidor": "Fri, 15 Aug 2025 13:20:34 GMT",
+    "tamanho_bytes": 216651311,
+    "sha256_zip": "1982a8a7754e4ac172084b485feb5925770cd712cc119541899845a598c48288",
+    "tamanho_bytes_local": 216651311,
+    "linhas": 566873
+  },
+  "2019T4": {
+    "arquivo_zip": "PNADC_042019_20250815.zip",
+    "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2019/PNADC_042019_20250815.zip",
+    "last_modified_servidor": "Fri, 15 Aug 2025 13:22:41 GMT",
+    "tamanho_bytes": 225919942,
+    "sha256_zip": "d36039e9b46f82ab86c8070c9ae09de0e20b2af479eb1713a504e4325e5ee547",
+    "tamanho_bytes_local": 225919942,
+    "linhas": 542802
+  },
+  "2020T3": {
+    "arquivo_zip": "PNADC_032020_20250815.zip",
+    "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2020/PNADC_032020_20250815.zip",
+    "last_modified_servidor": "Fri, 15 Aug 2025 13:22:53 GMT",
+    "tamanho_bytes": 155649822,
+    "sha256_zip": "a29076899ec7068ac37dcb646d2e3cd5a531f2d28993485328d4786dbcaf05f5",
+    "tamanho_bytes_local": 155649822,
+    "linhas": 368210
+  },
+  "2021T4": {
+    "arquivo_zip": "PNADC_042021_20250815.zip",
+    "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2021/PNADC_042021_20250815.zip",
+    "last_modified_servidor": "Fri, 15 Aug 2025 13:23:07 GMT",
+    "tamanho_bytes": 196239264,
+    "sha256_zip": "73d047eb54f6b94d98ad531bdb278a98e34b75e4234b3c08c65025d338de1a16",
+    "tamanho_bytes_local": 196239264,
+    "linhas": 461795
+  },
+  "2026T2": {
+    "arquivo_zip": "PNADC_022026.zip",
+    "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2026/PNADC_022026.zip",
+    "last_modified_servidor": "Fri, 14 Aug 2026 12:00:10 GMT",
+    "tamanho_bytes": 233417777,
+    "sha256_zip": "53f813034dc6d18268e8962716a05a1b374e3f23fc2f596fafc7146cf3bb0b0a",
+    "tamanho_bytes_local": 233417777,
+    "linhas": 521730
+  }
+}
