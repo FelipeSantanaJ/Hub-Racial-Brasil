@@ -151,18 +151,64 @@ def massa_p1(a: int, t: int) -> dict:
     return out
 
 
-def hiato_cf(m: dict, t: float, rho: float | None, modo: str = "N→B") -> float:
-    """H com massa τ = t% de P1 devolvida de Negra para Branca (`N→B`) ou o inverso (`B→N`), renda m_s = ρ × média do grupo que cede."""
+def hiato_cf(m: dict, t: float, ms: float, modo: str = "N→B") -> float:
+    """H com massa τ = t% de P1, de renda média `ms` em R$, devolvida de Negra para Branca (`N→B`) ou o inverso (`B→N`)."""
     tau = t / 100 * m["W_P1"]
     if modo == "N→B":
-        ms = rho * m["M_Negra"]
         mn = (m["W_Negra"] * m["M_Negra"] - tau * ms) / (m["W_Negra"] - tau)
         mb = (m["W_Branca"] * m["M_Branca"] + tau * ms) / (m["W_Branca"] + tau)
     else:
-        ms = rho * m["M_Branca"]
         mb = (m["W_Branca"] * m["M_Branca"] - tau * ms) / (m["W_Branca"] - tau)
         mn = (m["W_Negra"] * m["M_Negra"] + tau * ms) / (m["W_Negra"] + tau)
     return 100 * (mb / mn - 1)
+
+
+def media_extrema(d: pd.DataFrame, grupo: str, t: float, lado: str) -> float:
+    """Média real da massa τ = t% de P1 tirada da base ou do topo do `grupo` (seleção extrema da ficha)."""
+    if t <= 0:
+        return 0.0
+    y, w = d["renda"].to_numpy(float), d["w"].to_numpy(float)
+    p = d["p1"].to_numpy(bool) & np.isfinite(y)
+    tau = t / 100 * w[p].sum()
+    i = np.flatnonzero(p & b.dominio(d, grupo))
+    i = i[np.argsort(y[i], kind="stable")]
+    if lado == "topo":
+        i = i[::-1]
+    usa = np.clip(tau - (np.cumsum(w[i]) - w[i]), 0.0, w[i])
+    return float((usa * y[i]).sum() / usa.sum())
+
+
+def renda_liquida(d: pd.DataFrame, medias: pd.DataFrame) -> pd.DataFrame:
+    """EXPLORATÓRIO (fora da ficha e do C1): renda da massa LÍQUIDA que muda, (Σw·y|B→N − Σw·y|N→B)/(Σw|B→N − Σw|N→B),
+    relativa à média Negra em t+1. O ρ pré-registrado descreve os que trocam em bruto, dominados pelos dois sentidos."""
+    tri = sorted(d["q"].unique())
+    prox = {q: tri[i + 1] if i + 1 < len(tri) else q + 1 for i, q in enumerate(tri)}
+    x = d[d["y0"].notna() & d["y1"].notna()].copy()
+    x["rel"] = x["y1"] / x["q"].map(prox).map(medias["N"])
+    bn = x["r0"].isin(["1"]).to_numpy(bool) & x["r1"].isin(["2", "4"]).to_numpy(bool)
+    nb = x["r0"].isin(["2", "4"]).to_numpy(bool) & x["r1"].isin(["1"]).to_numpy(bool)
+    w, rel = x["w"].to_numpy(float), x["rel"].to_numpy(float)
+    num, den = (w * rel * bn).sum() - (w * rel * nb).sum(), (w * bn).sum() - (w * nb).sum()
+    r = num / den
+    z = (w * rel * (bn.astype(float) - nb) - r * w * (bn.astype(float) - nb)) / den
+    v, _ = variancia.variancia_linearizada(z, x["upa"].to_numpy(), x["estrato"].to_numpy())
+    return pd.DataFrame([{"estatistica": "ρ_liquido (renda da massa líquida B→N / média Negra)", "valor": r, "ep": float(np.sqrt(v)),
+                          "ic_inf": r - b.Z95 * np.sqrt(v), "ic_sup": r + b.Z95 * np.sqrt(v)}])
+
+
+def efeito_visita() -> pd.DataFrame:
+    """EXPLORATÓRIO: % de cada raça por visita (18+), em todo o período e em 3 janelas. Se a parcela muda com a visita dentro
+    do mesmo trimestre, os fluxos do painel acumulam um efeito de visita que os domicílios novos reiniciam, e a soma t não é
+    deslocamento da população."""
+    con = duckdb.connect()
+    x = con.execute(f"""SELECT CASE WHEN m.ano = 2012 THEN '2012' WHEN m.ano BETWEEN 2018 AND 2019 THEN '2018–19'
+             WHEN m.ano >= 2025 THEN '2025–26' ELSE 'outros' END AS periodo,
+           CAST(m.V1016 AS INTEGER) AS visita, m.V2010 AS r, sum(m.V1028) AS w
+        FROM read_parquet('{PARQUET_GLOB}', hive_partitioning = 1) m
+        WHERE m.V2009 >= 18 AND m.V2010 IN ('1','2','3','4','5') GROUP BY ALL""").df()
+    t = x.pivot_table(index=["periodo", "visita"], columns="r", values="w", aggfunc="sum")
+    tot = t.sum(axis=1)
+    return pd.DataFrame({"pct_branca": 100 * t["1"] / tot, "pct_preta": 100 * t["2"] / tot, "pct_parda": 100 * t["4"] / tot}).reset_index()
 
 
 def medir() -> None:
@@ -211,28 +257,39 @@ def medir() -> None:
     t_coorte = float(np.average(c.loc[c["coorte"] <= 1990, "dif_branca"], weights=c.loc[c["coorte"] <= 1990, "massa"]))
 
     m26, m12 = massa_p1(2026, 2), massa_p1(2012, 1)
+    d26, d12 = b.micro(2026, 2), b.micro(2012, 1)
     r_row = rho[(rho.transicao == "B→N") & (rho.referencia == "destino")].iloc[0]
+    rl = renda_liquida(d, med)
+    rl.to_csv(b.SAIDA / "r8_f2_troca_rho_liquido.csv", index=False)
+    ev = efeito_visita()
+    ev.to_csv(b.SAIDA / "r8_f2_troca_efeito_visita.csv", index=False)
     tab = []
     tt = liq[(liq.fluxo_liquido == "B→N") & (liq.universo == "P1 nos dois")].iloc[0]
     cenarios = [(x, f"{x:g}") for x in (0, .5, 1, 1.5, 2, 2.5, 3)] + [
         (tt.t_acumulado_pp, "t medido"), (tt.ic_sup, "t medido, IC sup"), (-t_coorte, "t coorte")]
     for t, nome in cenarios:
-        sel = {"ρ medido": r_row.rho, "ρ IC inf": r_row.ic_inf, "ρ IC sup": r_row.ic_sup, "aleatória (ρ = 1)": 1.0,
-               "base (ρ = 0,3)": 0.3, "topo (ρ = 3)": 3.0}
-        for s, rv in sel.items():
-            h26 = hiato_cf(m26, t, rv, "N→B")
-            r_b = rv * m12["M_Negra"] / m12["M_Branca"]
-            h12 = hiato_cf(m12, t, r_b, "B→N")
-            tab.append({"cenario_t": nome, "t_pp": t, "selecao": s, "rho": rv, "H_2026T2_com_class_2012": h26,
-                        "queda_vs_2012T1_obs": b_h(m12) - h26, "H_2012T1_com_class_2026": h12, "queda_inversa": h12 - b_h(m26)})
+        # direção 2026: quem volta de Negra para Branca; direção 2012: quem sai de Branca para Negra
+        sel = {"ρ medido": (r_row.rho * m26["M_Negra"], r_row.rho * m12["M_Negra"]),
+               "ρ IC inf": (r_row.ic_inf * m26["M_Negra"], r_row.ic_inf * m12["M_Negra"]),
+               "ρ IC sup": (r_row.ic_sup * m26["M_Negra"], r_row.ic_sup * m12["M_Negra"]),
+               "aleatória (média da origem, Branca)": (m26["M_Branca"], m12["M_Branca"]),
+               "mais pobres": (media_extrema(d26, "Negra", t, "base"), media_extrema(d12, "Branca", t, "base")),
+               "mais ricos": (media_extrema(d26, "Negra", t, "topo"), media_extrema(d12, "Branca", t, "topo"))}
+        for s, (ms26, ms12) in sel.items():
+            h26 = hiato_cf(m26, t, ms26, "N→B")
+            h12 = hiato_cf(m12, t, ms12, "B→N")
+            tab.append({"cenario_t": nome, "t_pp": t, "selecao": s, "ms_2026": ms26, "ms_2012": ms12, "H_2026T2_com_class_2012": h26,
+                        "queda_com_class_2012": b_h(m12) - h26, "H_2012T1_com_class_2026": h12, "queda_com_class_2026": h12 - b_h(m26)})
     pd.DataFrame(tab).to_csv(b.SAIDA / "r8_f2_limites_troca_selecao.csv", index=False)
-    pd.set_option("display.width", 220, "display.max_columns", 30, "display.max_rows", 200)
+    pd.set_option("display.width", 220, "display.max_columns", 30, "display.max_rows", 200, "display.max_colwidth", 60)
+    print(rl.round(3).to_string())
+    print(ev[ev.periodo != "outros"].round(2).to_string())
     print(liq.round(3).to_string())
     print(pd.DataFrame(faixas).round(3).to_string())
     print(rho.round(3).to_string())
     print("t_coorte (dif % Branca, 1950–1990)", round(t_coorte, 3))
     print(tot[tot.r0.isin(["B", "Pr", "Pa"])].round(3).to_string())
-    print(pd.DataFrame(tab)[lambda x: x.selecao.isin(["ρ medido", "aleatória (ρ = 1)"])].round(2).to_string())
+    print(pd.DataFrame(tab).drop(columns=["ms_2026", "ms_2012"]).round(2).to_string())
 
 
 def b_h(m: dict) -> float:
