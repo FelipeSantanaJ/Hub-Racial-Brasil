@@ -21,8 +21,8 @@
 > **Consequência conhecida da escolha "com IC":** só a incerteza amostral de dois trimestres isolados dá meia-largura
 > de 5,85 p.p. (`a2_metricas_hiato`: EP 2,37 e 1,82; EP de D = 2,98). Logo, **"mantida sem ressalva" (≥ 4 p.p.) é
 > inalcançável com D = 8,6 mesmo sem limite nenhum** (LI ≈ 2,7) [VERIFICADO pela aritmética]. O Felipe decidiu sabendo
-> que era "quase impossível" e com a meia-largura descrita como "perto de 5 p.p."; o número exato só foi conferido
-> depois da decisão e antes de qualquer resultado novo, e fica registrado aqui como desvio para ele rever.
+> que era "quase impossível" e com a meia-largura descrita como "perto de 5 p.p."; conferido o número exato, foi
+> perguntado de novo em 08/11/2026, ainda sem resultado novo, e o Felipe respondeu "Manter com IC".
 
 ## 1. Pergunta
 

@@ -18,7 +18,7 @@ Status possíveis: NAO_INICIADA · EM_ANDAMENTO · AGUARDANDO_APROVACAO · APROV
 | P | Pedidos de acesso (LAI, Censo, POF) | A_FAZER_FELIPE | — | | | — |
 | 0 | Baseline e ambiente | APROVADA | rumo8/fase0 · PR #17 | 01/11/2026 | 01/11/2026 | 01/11/2026: "aprovo a fase 0" — aprovada por Felipe |
 | 1 | Inferência e engenharia | APROVADA | rumo8/fase1 | 01/11/2026 | 02/11/2026 | 02/11/2026: "aprovo a fase 1" — aprovada por Felipe |
-| 2 | Estimando, população e rivais da queda de 2021 | NAO_INICIADA | rumo8/fase2 | | | |
+| 2 | Estimando, população e rivais da queda de 2021 | EM_ANDAMENTO | rumo8/fase2 | 08/11/2026 | | |
 | 3 | Decomposição, mediadoras e escala | NAO_INICIADA | rumo8/fase3 | | | |
 | 4 | Desenho causal (G1) | NAO_INICIADA | rumo8/fase4 | | | |
 | 5 | Trilha educacional (EF1–EF8) | NAO_INICIADA | rumo8/fase5 | | | |
@@ -77,6 +77,10 @@ Fase 1 (branch `rumo8/fase1`, a partir de main 9bb0a7c = merge do PR #17):
 - 02/11/2026 · 1.4 · 2040a37 + (commit do fechamento) · `registro_especificacoes.csv` / `registro_testes.csv.gz`: 22.381 testes, 80 tabelas, 26 fichas; BH na família (= publicado em 67/67 tabelas), na ficha e global; D4 "+ território" exploratório (14 testes); adendos em B1, C2, C4, D4, S1.3 · decisões do Felipe nas fichas (relatório §3)
 - Fase 1 concluída; relatório em `docs/auditoria/relatorio_fase1.md` · APROVADA em 02/11/2026 ("aprovo a fase 1"). As decisões específicas do relatório §"O que exige decisão do Felipe" (itens 1–7: seções 11 de B1, C2, D4; S1.3; convenção do IC; desvios 9–16) não foram respondidas nessa mensagem e seguem _pendentes_; nenhuma proposta foi aplicada
 
+Fase 2 (branch `rumo8/fase2`, a partir de `rumo8/fase1` @ 8621663; ver Desvio 17):
+- 08/11/2026 · integridade · — · hashes de 00_MESTRE, ANEXO_B, ANEXO_C conferem · nada
+- 08/11/2026 · pré-registro · e4155d3 · fichas R8.2.0 (C1) a R8.2.10, seções 1–9, commit só das fichas; nenhuma análise rodada antes · rodar Q2.1–Q2.10 e avaliar C1
+
 ## Desvios do plano
 
 <!-- algo não existe, variável ausente, dado indisponível, decisão adiada: data · fase · o que aconteceu · decisão do Felipe -->
@@ -97,6 +101,9 @@ Fase 1 (branch `rumo8/fase1`, a partir de main 9bb0a7c = merge do PR #17):
 14. 02/11/2026 · Fase 1.4 · 46 tabelas (19.381 testes, as descritivas de antes das fichas: `hiato_*`, `habitacao_*`…) não têm ficha; ficam sem `q_ficha`, mas entram no BH global · decisão do Felipe: _pendente_ (informativo)
 15. 02/11/2026 · Fase 1.5d · Risco latente em H3.4: aluguel ilegível vira 0 na soma do domicílio (groupby.sum) em vez de NaN; 0 casos na POF 2017–18. Documentado em teste, não alterado (mudaria comportamento) · decisão do Felipe: _pendente_ (informativo)
 16. 02/11/2026 · Fase 1.5a · A 1ª tentativa de regeneração parou em `bloco_eh_externos` por um `print` com "≤" no console cp1252 (ambiente, não código); as duas etapas restantes rodaram com `PYTHONUTF8=1`. `linhas_pobreza_ppc` (de `src/ingestion`, não de `src/processing`) foi regenerado dos arquivos já baixados em `data/raw/externos/`; valores idênticos · decisão do Felipe: _pendente_ (informativo)
+17. 08/11/2026 · Fase 2 · A Fase 1 foi aprovada, mas não tem PR nem merge em `main` (LEIA-ME, passo 4 do gate). A Fase 2 precisa dos parquets regenerados e do código da Fase 1, então `rumo8/fase2` parte de `rumo8/fase1`, sem push · decisão do Felipe: _pendente_
+18. 08/11/2026 · Fase 2 · O C1 não define "faixa identificada". Perguntado antes de qualquer resultado novo; Felipe escolheu: limite inferior com IC de Imbens–Manski, seleção medida de quem troca, não resposta entre P10 e P90 da célula (ficha R8.2.0). A pergunta dizia "meia-largura perto de 5 p.p."; o conferido é 5,85 (LI ≈ 2,7 antes dos limites), o que torna "sem ressalva" inalcançável com D = 8,6. Corrigido e perguntado de novo, ainda sem resultado novo · decisão do Felipe (08/11/2026): "Manter com IC"
+19. 08/11/2026 · Fase 2 · `V4033`, `V40331`, `V403311`, `V403312`, `V40332`, `V40333` não estão no extrato; R8.2.1 faz extração complementar do FTP do IBGE em 5 trimestres. O Censo em parquet não tem `P0220`, `P0250`, `D0120`, `D0140`; R8.2.9 faz ingestão nova a partir dos zips locais. O layout público do Censo não tem marca de terra indígena: cobertura de TI só por proxy · decisão do Felipe: _pendente_ (informativo)
 
 ## Critérios de manchete disparados
 
