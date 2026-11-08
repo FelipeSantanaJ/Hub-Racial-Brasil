@@ -161,8 +161,7 @@ def contrastes_nr(s: pd.DataFrame) -> pd.DataFrame:
     from scipy import stats
     c["p_valor"] = 2 * stats.norm.sf(np.abs(c["delta"] / c["ep"]))
     c = adicionar_fdr(c, None)
-    q = "q_valor" if "q_valor" in c else [x for x in c.columns if x.startswith("q")][0]
-    c["mudou"] = (c[q] < 0.05) & (c["delta"].abs() >= 0.5)
+    c["mudou"] = c["significativo_fdr"] & (c["delta"].abs() >= 0.5)
     return c
 
 
@@ -191,8 +190,7 @@ def janelas(s: pd.DataFrame) -> pd.DataFrame:
                            "D": D, "ep": e, "ic_inf": D - b.Z95 * e, "ic_sup": D + b.Z95 * e,
                            "max_abs_placebo": np.abs(desv).max(), "p_valor": 2 * stats.norm.sf(abs(D / e))})
     j = adicionar_fdr(pd.DataFrame(linhas), None)
-    q = [c for c in j.columns if c.startswith("q")][0]
-    j["descontinuidade"] = (j[q] < 0.05) & (j["D"].abs() > j["max_abs_placebo"])
+    j["descontinuidade"] = j["significativo_fdr"] & (j["D"].abs() > j["max_abs_placebo"])
     return j
 
 
