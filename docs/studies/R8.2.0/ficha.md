@@ -85,6 +85,19 @@ frase obrigatória é a do C1. O IC é publicado ao lado; se contiver 50%, isso 
   entre 1,645 e 1,96 conforme a largura da faixa.
 - **Supressão:** célula sem P10/P90 após o colapso usa o P10/P90 do grupo racial.
 
+**Adendo de 08/11/2026, antes de calcular o C1 (Desvios 20 e 21; decisões do Felipe):** já vi taxas de troca, ρ e a não
+resposta residual, mas não a faixa do C1.
+
+- **Critério (iii):** a regra decide sobre o ausente medido, depois da imputação do IBGE. O relatório diz com destaque que a
+  não resposta real não é observável. Decisão do Felipe: "Medido + grade à parte".
+- **Nova sensibilidade (g), não decide:** parcela s ∈ {5%, 10%, 20%} da renda de P1 de cada grupo tratada como imputada, com
+  valor entre P10 e P90 da célula.
+- **Soma t:** o número pré-registrado fica na ficha R8.2.4, com o aviso de que não mede deslocamento; a frase pública usa o
+  intervalo de 0 a 3 p.p. com a coorte ao lado; a regra do C1 não muda. Decisão do Felipe: "Manter e rebaixar".
+- **Sensibilidade (e), ampliada:** quem troca com a média da origem (Branca), além de topo e base, com t = 3 e com t = t_coorte.
+- **Vintage (R8.2.5):** a regra (a) falhou, então cada limite também é calculado com V1027, e D_L e D_U ficam com o pior caso.
+- **Simplificação do bootstrap:** P10 e P90 das células ficam fixos nas réplicas; a massa ausente é muito pequena.
+
 ## 6. Dados
 
 | Fonte | Variáveis | Período | Extrato / arquivo | Acesso |
