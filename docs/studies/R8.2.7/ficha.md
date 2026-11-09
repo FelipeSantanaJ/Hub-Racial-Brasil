@@ -62,11 +62,27 @@ H1, se (e), (f), (g) tiverem |Δ D| < 1 p.p. H2, se alguma tiver ≥ 1 p.p. com 
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+**Nenhuma medida mexe em D pela regra (q < 0,05 e |Δ| ≥ 1).** H2 não refutada; H1 e H3 refutadas. O **nível** do hiato depende do topo: até P99, H 2026T2 = 52,0 (Δ −13,6). [VERIFICADO: SQL em b, c, d]
+
+| Medida | D | Δ vs. referência | q BH | Mexe |
+|---|---|---|---|---|
+| a VD4016 habitual principal | 8,58 | 0,00 | — | não |
+| e até P99 | 6,32 | −2,26 | 0,241 | não |
+| f até P99,9 | 7,77 | −0,81 | 0,408 | não |
+| g cauda de Pareto acima de P99 | 9,47 | 0,88 | 0,408 | não |
+| g2 cauda de Pareto acima de P95 | 4,93 | −3,66 | 0,177 | não |
+| h diferença de ln (lp × 100) | 3,52 | −5,06 | — | não |
+| b VD4017 efetiva principal | 7,39 | −1,19 | 0,216 | não |
+| c VD4019 habitual todos | 9,17 | 0,59 | 0,287 | não |
+| d VD4020 efetiva todos | 8,18 | −0,40 | 0,671 | não |
+
+A linha `h` está em outra escala (média de ln × 100) e não se compara em p.p. Topo: máximo 328247 (2012T1) e 420000 (2026T2); 1% do topo tem 11,5% e 10,7% da massa. O IBGE imputa outliers (Notas técnicas 1.14, Anexo 8). A pesquisa subcapta o topo. "Não mexe" tem pouco poder: EPs do Δ em D chegam a 2,2.
 
 ## 11. Afirmações permitidas
 
-*(preencher depois de rodar)*
+> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+
+- A queda muda pouco entre renda habitual e efetiva e entre trabalho principal e todos os trabalhos. O nível do hiato depende bastante do 1% mais rico, e a pesquisa não mede bem o topo.
 
 ## 12. Afirmações proibidas
 
@@ -77,3 +93,4 @@ H1, se (e), (f), (g) tiverem |Δ D| < 1 p.p. H2, se alguma tiver ≥ 1 p.p. com 
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
+| 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |

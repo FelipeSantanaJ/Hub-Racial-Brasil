@@ -65,11 +65,15 @@ H1, se (a) ou (b) falhar. H2, se os dois passarem.
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+**Regra: não fechada.** (a) falha: há salto do fator de calibração em 2020T2, 2024T2, com D parecido entre grupos (−0,034 a −0,028 em 2020T2). (b) passa: Δ queda V1027 × V1028 = 0,28 p.p. (2012T1→2026T2) e 0,52 p.p. (2020T3→2021T4), < 1. H1 refutada pela letra da regra; o tamanho do efeito no hiato é pequeno. O C1 inclui V1027 no pior caso. [VERIFICADO]
+
+Não há vintage anterior guardada: V1027 é sensibilidade, não reprodução da série antiga.
 
 ## 11. Afirmações permitidas
 
-*(preencher depois de rodar)*
+> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+
+- Os pesos sem calibração mudam pouco a queda do hiato. Isso é evidência indireta: não há vintage anterior para comparar.
 
 ## 12. Afirmações proibidas
 
@@ -80,3 +84,4 @@ H1, se (a) ou (b) falhar. H2, se os dois passarem.
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
+| 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |

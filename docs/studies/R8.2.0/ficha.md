@@ -132,11 +132,41 @@ ressalva" só seria alcançável com D ≥ ~9,9 p.p. e faixa estreita. A regra c
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+**Degrau do C1 pela regra: mantida com par de contexto.** D = 8,58 p.p. (EP 3,03). Faixa 8,08 a 12,48; IC de Imbens–Manski 3,09 a 17,20 (c = 1,65). [VERIFICADO: pontuais por SQL; ver `verificacoes_fase2.md`]
+
+**Cláusula de composição: não dispara** (parcela 17,8%; R8.2.3).
+
+| Cenário | Faixa (p.p.) | LI | Degrau com IC | Degrau sem IC |
+|---|---|---|---|---|
+| REGRA: P10–P90, t medido, ρ medido, V1028 e V1027 | 8,1 a 12,5 | 3,1 | par de contexto | sem ressalva |
+| só não resposta P10–P90 (sem troca, V1028) | 8,1 a 9,6 | 2,7 | par de contexto | sem ressalva |
+| (só V1028) P10–P90, t medido, ρ medido | 8,1 a 12,3 | 3,1 | par de contexto | sem ressalva |
+| (b) t da coorte, ρ medido | 8,1 a 11,4 | 3,0 | par de contexto | sem ressalva |
+| (c) Manski [0; P99 nacional] (pontual; sem IC) | −1,6 a 15,4 | — | — | não afirmável |
+| (d) P25–P75 | 8,6 a 12,0 | 3,5 | par de contexto | sem ressalva |
+| (e) quem troca tem a média da origem (Branca), t = 3 | 1,7 a 9,6 | −3,6 | não afirmável | par de contexto |
+| (e) quem troca tem a média da origem (Branca), t da coorte | 1,5 a 9,6 | −3,7 | não afirmável | par de contexto |
+| (g) 5% de P1 imputado, entre P10 e P90 | −16,5 a 35,4 | −21,3 | não afirmável | não afirmável |
+| (g) 10% de P1 imputado, entre P10 e P90 | −41,1 a 58,9 | −45,7 | não afirmável | não afirmável |
+| (g) 20% de P1 imputado, entre P10 e P90 | −91,0 a 108,5 | −95,4 | não afirmável | não afirmável |
+| (f) janelas anuais: 2012 × 2025T3–2026T2 | 7,6 a 12,0 | 3,1 | par de contexto | sem ressalva |
+
+Leituras:
+- Com a seleção medida, o limite inferior fica em t = 0: a troca medida **não reduz** D_L. A regra não testa a rival "quem troca ganha como a média branca". Esse caso está em (e) e cai para "não afirmável". [INFERIDO]
+- O LI da regra (3,09) é maior que o LI sem limites (2,65) porque uma faixa larga reduz o c de Imbens–Manski (1,65 contra 1,96). É propriedade do método, não evidência a mais. [VERIFICADO pela aritmética]
+- A não resposta real não é observável (Desvio 20; R8.2.1). A grade (g) mostra que, com 5% de renda imputada nos extremos P10–P90 em sentidos opostos, nenhuma conclusão sobrevive; é pior caso, não estimativa. [INFERIDO]
+- As pontas 2012T1 e 2026T2 ficam fora do período de renda repetida, mas a mudança de regime de V2010 fica entre elas (Desvio 23). A regra não trata isso. [HIPÓTESE]
+
+| Saída | Arquivo | `se_metodo` | Commit |
+|---|---|---|---|
+| faixa e sensibilidades | `docs/auditoria/r8_f2_c1.csv`, `r8_f2_c1_base.json` | Rao-Wu, 500 réplicas | ver `git log` |
 
 ## 11. Afirmações permitidas
 
-*(preencher depois de rodar; só com a decisão do Felipe)*
+> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+
+- Entre quem trabalha e tem renda, o quanto a renda média de pessoas brancas supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e mudança de classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições sobre quem muda de classificação e sobre a renda imputada pelo IBGE. A queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC −8,0 a 7,5).
+- Ressalva obrigatória na mesma tela: razão de médias, população P1, dois trimestres, renda imputada pelo IBGE não observável.
 
 ## 12. Afirmações proibidas
 
@@ -149,3 +179,4 @@ ressalva" só seria alcançável com D ≥ ~9,9 p.p. e faixa estreita. A regra c
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-08 | Claude Code (decisões do Felipe em 08/11/2026) | criação (seções 1–9) |
+| 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |

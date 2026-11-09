@@ -83,11 +83,41 @@ H1, se nenhum indicador de composição passar em J1. H2, se nem composição ne
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+**Composição muda nas duas janelas, com sinais opostos; H não mostra descontinuidade** (EMD alto). [VERIFICADO no cálculo; sem leitura causal]
+
+| Janela | Indicador | Grupo | D | IC95% | Máx. placebo |
+|---|---|---|---|---|---|
+| J1 2020T1→2020T2 | pct_p1_18mais | Branca | −5,202 | −5,951 a −4,453 | 0,330 |
+| J2 2021T2→2021T3 | pct_p1_18mais | Branca | 1,774 | 1,032 a 2,515 | 0,579 |
+| J1 2020T1→2020T2 | pct_p1_18mais | Negra | −6,616 | −7,238 a −5,994 | 0,583 |
+| J2 2021T2→2021T3 | pct_p1_18mais | Negra | 1,914 | 1,292 a 2,535 | 0,879 |
+| J1 2020T1→2020T2 | pct_negra_p1 | Total | −1,598 | −2,475 a −0,721 | 0,537 |
+| J1 2020T1→2020T2 | pct_superior | Branca | 2,249 | 0,860 a 3,638 | 0,385 |
+| J2 2021T2→2021T3 | pct_superior | Branca | −1,945 | −3,275 a −0,615 | 0,406 |
+| J1 2020T1→2020T2 | pct_ate_fund_inc | Branca | −1,510 | −2,256 a −0,765 | 0,456 |
+| J2 2021T2→2021T3 | pct_ate_fund_inc | Branca | 0,924 | 0,212 a 1,635 | 0,558 |
+| J1 2020T1→2020T2 | ln_renda_media | Branca | 0,046 | 0,018 a 0,074 | 0,017 |
+| J2 2021T2→2021T3 | ln_renda_media | Branca | −0,042 | −0,067 a −0,017 | 0,015 |
+| J1 2020T1→2020T2 | pct_superior | Negra | 1,662 | 0,946 a 2,378 | 0,130 |
+| J2 2021T2→2021T3 | pct_superior | Negra | −0,983 | −1,692 a −0,275 | 0,262 |
+| J1 2020T1→2020T2 | pct_ate_fund_inc | Negra | −1,437 | −2,209 a −0,666 | 0,450 |
+| J2 2021T2→2021T3 | pct_ate_fund_inc | Negra | 1,317 | 0,574 a 2,059 | 0,246 |
+| J1 2020T1→2020T2 | pct_com_carteira | Negra | 1,428 | 0,478 a 2,379 | 0,519 |
+| J1 2020T1→2020T2 | ln_renda_media | Negra | 0,061 | 0,045 a 0,078 | 0,017 |
+| J2 2021T2→2021T3 | ln_renda_media | Negra | −0,024 | −0,040 a −0,007 | 0,020 |
+| J1 2020T1→2020T2 | P10 | Negra | 129,526 | 68,264 a 190,788 | 28,461 |
+
+H: J1 D = −2,07 (IC −11,79 a 7,64); J2 D = −3,51 (IC −11,52 a 4,51). H3 não refutada; H1 passa; H2 passa em composição, não em H. "Não detectado" não é ausência.
+
+Rotação: % superior da visita 1 × demais, contraste no telefone = 1,36 (IC 0,30 a 2,43), H4 passa em composição; em H, IC contém 0.
+
+**Exploratório, depois de ver o dado (Desvio 23):** entre entrevistas consecutivas, renda nominal idêntica 36% (2018–19), 78% (pares 2020T1–2021T3) e 31% (depois); mesma ocupação 67% / 84% / 65%; mesma cor/raça 84% / 98% / 99%. O fim do regime de renda repetida (2021T4→2022T1) não coincide com a J2 pré-registrada. Carregamento de respostas é [HIPÓTESE]. Média de H: 74,3 (2012–2019), 70,9 (2020T2–2021T4), 65,8 (2022T1–2026T2): a queda persiste depois do regime de renda repetida.
 
 ## 11. Afirmações permitidas
 
-*(preencher depois de rodar)*
+> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+
+- Nas janelas de 2020 e 2021, a composição de quem trabalha e declara renda mudou além da variação sazonal, em sentidos opostos. O dado não traz modo de coleta e não separa pandemia de coleta.
 
 ## 12. Afirmações proibidas
 
@@ -99,3 +129,4 @@ H1, se nenhum indicador de composição passar em J1. H2, se nem composição ne
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
+| 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |

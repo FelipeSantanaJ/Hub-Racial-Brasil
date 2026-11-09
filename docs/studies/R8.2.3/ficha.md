@@ -80,11 +80,35 @@ H1, parcela < 50%. H2, parcela ≥ 50%. H3, Q_P4 com IC sem zero. H4, Q_P4 com I
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+**Parcela de composição 17,8% (IC percentil −15,8 a 35,9): < 50%, a frase obrigatória do C1 não dispara.** H2 fica; H1 refutada. [VERIFICADO: pontuais por SQL]
+
+| Especificação | Q_obs | Q_fixa | Composição (%) | IC percentil |
+|---|---|---|---|---|
+| principal (sexo×idade×instrução×região; base 2019) | 13,86 | 11,40 | 17,8 | −15,8 a 35,9 |
+| + posição na ocupação | 13,86 | 10,07 | 27,3 | −6,8 a 51,3 |
+| UF em vez de região | 13,86 | 11,28 | 18,6 | −20,8 a 40,2 |
+| janela da rampa 2020T4→2021T4 | 12,40 | 8,39 | 32,3 | 8,3 a 61,1 |
+| base = 2020T3 | 13,86 | 11,32 | 18,3 | −6,8 a 38,6 |
+
+Persistência: P4 Q = 19,5 (IC 9,4 a 29,6), H3 refutada. Coortes: mesmo sinal em 5 de 5; H4 passa pela regra, mas nenhuma coorte tem q < 0,05:
+
+| Coorte | Q | IC95% | q BH |
+|---|---|---|---|
+| coorte 1950–59 | 3,9 | −25,7 a 33,5 | 0,798 |
+| coorte 1960–69 | 19,0 | −0,6 a 38,7 | 0,144 |
+| coorte 1970–79 | 8,8 | −7,2 a 24,8 | 0,467 |
+| coorte 1980–89 | 15,6 | 2,6 a 28,7 | 0,095 |
+| coorte 1990–99 | 3,9 | −5,3 a 13,1 | 0,510 |
+
+**O segundo caminho não fecha.** Encadeando as mesmas pessoas, a variação de ln(M_B/M_N) soma 0,021 lp (estáveis 0,014; entradas 0,040; saídas −0,032), contra 0,082 lp no corte transversal. Esse caminho está contaminado pelo regime de respostas repetidas (Desvio 23), então não confirma nem refuta a parcela. Maior parte da queda não aparece entre as mesmas pessoas [VERIFICADO no cálculo]; por quê é [HIPÓTESE].
+
+Só células observadas: é limite inferior da composição, e reclassificação não está aqui.
 
 ## 11. Afirmações permitidas
 
-*(preencher depois de rodar)*
+> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+
+- Na queda de 2020T3 a 2021T4, a composição por sexo, idade, instrução e região acompanha cerca de 18% (IC −16 a 36%). A composição não observada fica de fora.
 
 ## 12. Afirmações proibidas
 
@@ -96,3 +120,4 @@ H1, parcela < 50%. H2, parcela ≥ 50%. H3, Q_P4 com IC sem zero. H4, Q_P4 com I
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
+| 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |

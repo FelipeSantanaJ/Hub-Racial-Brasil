@@ -62,11 +62,21 @@ H1, se (a) falhar. H2, se (b) falhar. H3, se (a) ou (b) passar. Sem poder para (
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+**O agrupamento esconde algo: a regra (a) passa.** De 2012T1 a 2026T2, H Preta 73,8 → 74,0; H Parda 74,3 → 63,6. D_Preta − D_Parda q = 0,004. [VERIFICADO: H por SQL] H1 passa; H2 falha (efeito de composição interna < 1 p.p.); H3 refutada.
+
+| Janela | D Preta | D Parda | Diferença | Composição interna em D_Negra |
+|---|---|---|---|---|
+| trimestres da manchete | −0,2 | 10,7 | −10,9 (IC −17,9 a −4,0) | −0,37 |
+| janela da queda | 14,1 | 13,9 | 0,3 (IC −7,8 a 8,3) | −0,07 |
+| janelas anuais | 2,7 | 9,6 | −7,0 (IC −12,3 a −1,6) | −0,43 |
+
+Na queda de 2021, as duas caem igual; a diferença se forma fora dessa janela. % Preta em Negra sobe de 16,7 a 20,5: quem entra e sai de cada grupo mudou, então H Preta e H Parda não seguem as mesmas pessoas. A fronteira Branca–Parda é a de maior troca (R8.2.4). [INFERIDO]
 
 ## 11. Afirmações permitidas
 
-*(preencher depois de rodar)*
+> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+
+- A queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC −8,0 a 7,5). Os grupos mudaram de composição no período.
 
 ## 12. Afirmações proibidas
 
@@ -77,3 +87,4 @@ H1, se (a) falhar. H2, se (b) falhar. H3, se (a) ou (b) passar. Sem poder para (
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
+| 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |

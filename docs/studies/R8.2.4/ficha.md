@@ -81,11 +81,35 @@ H1, se t tiver IC com 0 ou |t| < 1. H2, se ρ ficar fora da faixa. H3, se IC de 
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+**Taxa medida, com duas ressalvas fortes.** Soma líquida B→N: 6,91 p.p. em adultos (IC 5,95 a 7,87) e 6,05 p.p. em P1 (IC 4,81 a 7,29). H1 passa pela regra. [VERIFICADO: SQL]
+
+**Decisão do Felipe (08/11/2026, "Manter e rebaixar"): esse número fica aqui, mas não mede deslocamento da população.**
+- Quase tudo acumula até 2019T4: 6,78 p.p. até lá e 0,13 p.p. depois, quando a troca bruta despenca (Desvio 23).
+- % Branca em 18+: 48,42 (2012T1) → 42,66 (2019T4) → 42,65 (2026T2) [VERIFICADO]. Para Branca, a soma até 2019 fica perto da queda transversal.
+- Para Preta o sinal é contrário: a soma dá B→Pr −0,52 e Pa→Pr −4,74, enquanto % Preta vai de 8,18 a 11,13.
+- H4 (o painel subestima) é refutada: |t_coorte| = 3,06 fica abaixo do IC superior de t.
+
+Renda relativa à média do destino, B→N: ρ = 1,184 (IC 1,171 a 1,197); relativa à origem: 0,681. H2 refutada: quem troca fica **entre** as duas médias. Exploratório: renda da massa líquida 0,746 (IC 0,425 a 1,067), abaixo da média da origem.
+
+Tabela de limites completa: `r8_f2_limites_troca_selecao.csv`. Queda 2012T1→2026T2 com a classificação de 2012 (p.p.):
+
+| t (p.p.) | ρ medido | Média da origem (Branca) | Mais pobres | Mais ricos |
+|---|---|---|---|---|
+| 0 | 8,6 | 8,6 | 8,6 | 8,6 |
+| 1 | 9,1 | 6,6 | 15,0 | −27,3 |
+| 2 | 9,5 | 4,4 | 20,8 | −44,9 |
+| 3 | 9,9 | 2,1 | 26,2 | −57,7 |
+| t coorte | 9,9 | 2,0 | 26,6 | −58,4 |
+| t medido | 10,7 | −5,9 | 40,6 | −83,2 |
+
+A Passada A é reproduzida na direção 2012 (2,5 p.p. aleatórios: H = 68,30). O efeito inverte conforme a seleção. Isso cumpre o aceite do problema 5, mas a faixa depende de quem troca, o que os fluxos brutos não identificam bem. [INFERIDO]
 
 ## 11. Afirmações permitidas
 
-*(preencher depois de rodar; deve citar o intervalo compatível com 0–3 p.p. de troca, anexo A)*
+> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+
+- Com 0 a 3 p.p. de troca de classificação, a queda fica entre 8,6 e 9,9 p.p. se quem troca ganha como quem foi observado trocando, e entre 2,1 e 8,6 p.p. se ganha como a média da população branca.
+- A soma das trocas no painel não pode ser citada como deslocamento da população.
 
 ## 12. Afirmações proibidas
 
@@ -97,3 +121,4 @@ H1, se t tiver IC com 0 ou |t| < 1. H2, se ρ ficar fora da faixa. H3, se IC de 
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
+| 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |

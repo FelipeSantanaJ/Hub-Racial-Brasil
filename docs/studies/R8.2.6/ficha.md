@@ -64,11 +64,34 @@ H1, se a regra falhar. H2, se M_N cair com IC sem zero e parcela de M_N ≤ 50%.
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+**Nivelamento por baixo: a regra passa.** Média real: Branca −16,3% (IC −20,3 a −12,2), Negra −9,2% (IC −11,2 a −7,2); diferença −7,1 (IC −11,4 a −2,9). Shapley: M_B 30,2 p.p.; M_N −16,4 p.p. [VERIFICADO: SQL; reproduz a Passada A]
+
+| Quantil | H 2020T3 | H 2021T4 | Queda | Δ% Branca | Δ% Negra |
+|---|---|---|---|---|---|
+| P10 | 98,4 | 66,1 | 32,3 (IC 5,1 a 59,6) | −12,5 | 4,5 |
+| P25 | 18,0 | 10,0 | 8,0 (IC 5,5 a 10,4) | −16,2 | −10,1 |
+| P50 | 55,2 | 42,4 | 12,8 (IC 3,6 a 21,9) | −14,1 | −6,4 |
+| P75 | 51,9 | 52,4 | −0,4 (IC −5,6 a 4,7) | −11,1 | −11,4 |
+| P90 | 97,8 | 82,0 | 15,7 (IC −4,4 a 35,8) | −12,9 | −5,4 |
+| P99 | 141,3 | 95,7 | 45,7 (IC 5,9 a 85,5) | −26,6 | −9,4 |
+
+H3 refutada: a queda não fica só no topo. Quantis têm heaping em valores redondos.
+
+Fluxos (% da origem, 2020T3–2021T3); H4 passa pela regra, **mas estão contaminados pelo regime de respostas repetidas (Desvio 23): não usar como fluxo real**:
+
+| Fluxo | Branca | Negra | N − B |
+|---|---|---|---|
+| P1 → fora de P1 | 4,02 | 6,00 | 1,98 |
+| fora de P1 → P1 | 6,16 | 8,01 | 1,85 |
+| ocupado → desocupado | 1,68 | 2,61 | 0,93 |
+| sem carteira → com carteira | 4,65 | 4,48 | −0,17 |
+| com carteira → sem carteira/conta própria/desocupado | 2,87 | 3,68 | 0,81 |
 
 ## 11. Afirmações permitidas
 
-*(preencher depois de rodar)*
+> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+
+- De 2020T3 a 2021T4, a renda média real caiu 16,3% entre pessoas brancas e 9,2% entre pessoas negras: o hiato diminuiu com queda de renda dos dois grupos. 2020T3 tem renda inflada por composição.
 
 ## 12. Afirmações proibidas
 
@@ -80,3 +103,4 @@ H1, se a regra falhar. H2, se M_N cair com IC sem zero e parcela de M_N ≤ 50%.
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
+| 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |

@@ -51,30 +51,18 @@ def hiato(nome: str = "t", peso: str = "w", g2: str = "N") -> float:
         / (sum({peso} * y) FILTER (WHERE g = '{g2}') / sum({peso}) FILTER (WHERE g = '{g2}')) - 1) FROM {nome} WHERE p1""").fetchone()[0]
 
 
-def lim_nr(tab: str, ql: float = .10, qu: float = .90) -> tuple[float, float]:
-    """H nos limites de não resposta (P10–P90 da célula, colapso UF → região → Brasil com menos de 30 respondentes)."""
-    def cel(chave: str, sufixo: str) -> str:
-        return f"""q{sufixo} AS (SELECT {chave}, min(y) FILTER (WHERE f >= {ql} - 1e-12) AS ql, min(y) FILTER (WHERE f >= {qu} - 1e-12) AS qu FROM (
-            SELECT {chave}, y, sum(w) OVER (PARTITION BY {chave} ORDER BY y ROWS UNBOUNDED PRECEDING) / sum(w) OVER (PARTITION BY {chave}) AS f,
-                   count(*) OVER (PARTITION BY {chave}) AS n FROM {tab} WHERE p1 AND g IS NOT NULL) WHERE n >= 30 GROUP BY {chave})"""
-    x = "cor, sx, fx, ins"
-    r = con.execute(f"""WITH {cel(x + ', UF', 'u')}, {cel(x + ', reg', 'r')}, {cel(x, 'b')},
-      nr AS (SELECT a.g, a.w, coalesce(u.ql, r.ql, b.ql) AS ql, coalesce(u.qu, r.qu, b.qu) AS qu
-             FROM {tab} a LEFT JOIN qu u USING (cor, sx, fx, ins, UF) LEFT JOIN qr r USING (cor, sx, fx, ins, reg) LEFT JOIN qb b USING (cor, sx, fx, ins)
-             WHERE a.eleg AND NOT a.p1 AND a.g IS NOT NULL),
-      m AS (SELECT g, sum(w) AS W, sum(w * y) AS S FROM {tab} WHERE p1 AND g IS NOT NULL GROUP BY g),
-      n AS (SELECT g, sum(w) AS Wn, sum(w * ql) AS Sl, sum(w * qu) AS Su FROM nr GROUP BY g)
-      SELECT g, (S + Sl) / (W + Wn), (S + Su) / (W + Wn) FROM m JOIN n USING (g)""").fetchall()
-    v = {a: (l_, u_) for a, l_, u_ in r}
+def lim_nr(tab: str) -> tuple[float, float]:
+    """H nos limites de não resposta (P10–P90 da célula; colapso UF → região → Brasil → grupo racial, como na ficha R8.2.0)."""
+    v = _medias_lim(tab)
     return 100 * (v["B"][0] / v["N"][1] - 1), 100 * (v["B"][1] / v["N"][0] - 1)
 
 
 def h_fixa(q: str) -> float:
     """H de q com a composição de P1 de 2019, por raça: Σ s19 × ȳ_q (média sem região se a célula estiver vazia)."""
-    return con.execute(f"""WITH c19 AS (SELECT g, sx, fx, ins, reg, sum(w) / sum(sum(w)) OVER (PARTITION BY g) AS s FROM t19 WHERE p1 AND g IS NOT NULL GROUP BY ALL),
-       cq AS (SELECT g, sx, fx, ins, reg, sum(w * y) / sum(w) AS yb FROM {q} WHERE p1 AND g IS NOT NULL GROUP BY ALL),
-       pa AS (SELECT g, sx, fx, ins, sum(w * y) / sum(w) AS yp FROM {q} WHERE p1 AND g IS NOT NULL GROUP BY ALL),
-       ge AS (SELECT g, sum(w * y) / sum(w) AS yg FROM {q} WHERE p1 AND g IS NOT NULL GROUP BY ALL),
+    return con.execute(f"""WITH c19 AS (SELECT g, sx, fx, ins, reg, sum(w) / sum(sum(w)) OVER (PARTITION BY g) AS s FROM t19 WHERE p1 AND g IS NOT NULL GROUP BY g, sx, fx, ins, reg),
+       cq AS (SELECT g, sx, fx, ins, reg, sum(w * y) / sum(w) AS yb FROM {q} WHERE p1 AND g IS NOT NULL GROUP BY g, sx, fx, ins, reg),
+       pa AS (SELECT g, sx, fx, ins, sum(w * y) / sum(w) AS yp FROM {q} WHERE p1 AND g IS NOT NULL GROUP BY g, sx, fx, ins),
+       ge AS (SELECT g, sum(w * y) / sum(w) AS yg FROM {q} WHERE p1 AND g IS NOT NULL GROUP BY g),
        r AS (SELECT g, sum(s * coalesce(yb, yp, yg)) AS m FROM c19 LEFT JOIN cq USING (g, sx, fx, ins, reg) LEFT JOIN pa USING (g, sx, fx, ins) JOIN ge USING (g) GROUP BY g)
        SELECT 100 * ((SELECT m FROM r WHERE g = 'B') / (SELECT m FROM r WHERE g = 'N') - 1)""").fetchone()[0]
 
@@ -142,6 +130,16 @@ def main() -> None:
         FROM read_parquet('{PAR}') WHERE r0 IN ('1','2','3','4','5') AND r1 IN ('1','2','3','4','5') AND y0 IS NOT NULL AND y1 IS NOT NULL GROUP BY 1, 2)""").fetchone()[0]
     conf("R8.2.4 t acumulado, P1", lq.loc[("B→N", "P1 nos dois"), "t_acumulado_pp"], v)
 
+    # ρ de B→N, relativo à média Negra de P1 do trimestre da segunda entrevista
+    rh = pd.read_csv(A / "r8_f2_troca_rho.csv").set_index(["transicao", "referencia"])
+    v = con.execute(f"""WITH q AS (SELECT ano, trimestre, row_number() OVER (ORDER BY ano, trimestre) AS i, 100 * 0 AS z FROM (SELECT DISTINCT ano, trimestre FROM read_parquet('{PQ}', hive_partitioning = 1))),
+        n AS (SELECT q.i, sum(m.V1028 * m.VD4016 * d.deflator_habitual) / sum(m.V1028) AS mn FROM read_parquet('{PQ}', hive_partitioning = 1) m
+              JOIN q ON m.ano = q.ano AND m.trimestre = q.trimestre LEFT JOIN read_parquet('{DF}') d ON m.ano = d.ano AND m.trimestre = d.trimestre AND m.UF = d.UF
+              WHERE m.VD4002 = '1' AND m.V2009 >= 18 AND m.VD4016 > 0 AND m.V2010 IN ('2','4') GROUP BY q.i)
+        SELECT sum(p.w * p.y1 / n.mn) / sum(p.w) FROM read_parquet('{PAR}') p JOIN q ON p.ano = q.ano AND p.trimestre = q.trimestre JOIN n ON n.i = q.i + 1
+        WHERE p.r0 = '1' AND p.r1 IN ('2','4') AND p.y1 IS NOT NULL""").fetchone()[0]
+    conf("R8.2.4 ρ B→N (destino)", rh.loc[("B→N", "destino"), "rho"], v)
+
     # R8.2.6
     nv = pd.read_csv(A / "r8_f2_nivelamento.csv").set_index("estatistica")["valor"]
     m = {g: con.execute(f"SELECT (SELECT sum(w * y) / sum(w) FROM t203 WHERE p1 AND g = '{g}'), (SELECT sum(w * y) / sum(w) FROM t214 WHERE p1 AND g = '{g}')").fetchone() for g in "BN"}
@@ -172,12 +170,12 @@ def main() -> None:
     f_c, f_p = f"ni AND y <= {corte_c}", f"y <= {corte_p}"
     conf("R8.2.9 H Censo até P99,9", ps.loc[3, "H_censo"], hc(f_c))
     conf("R8.2.9 H PNADC até P99,9", ps.loc[3, "H_pnadc"], hc(f_p, "p"))
-    con.execute(f"""CREATE OR REPLACE TEMP TABLE c2 AS WITH cs AS (SELECT r, uf, sit, sum(w) / sum(sum(w)) OVER (PARTITION BY r) AS sc FROM c WHERE {f_c} GROUP BY ALL),
-        ps AS (SELECT r, uf, sit, sum(w) / sum(sum(w)) OVER (PARTITION BY r) AS sp FROM p WHERE {f_p} GROUP BY ALL)
+    con.execute(f"""CREATE OR REPLACE TEMP TABLE c2 AS WITH cs AS (SELECT r, uf, sit, sum(w) / sum(sum(w)) OVER (PARTITION BY r) AS sc FROM c WHERE {f_c} GROUP BY r, uf, sit),
+        ps AS (SELECT r, uf, sit, sum(w) / sum(sum(w)) OVER (PARTITION BY r) AS sp FROM p WHERE {f_p} GROUP BY r, uf, sit)
         SELECT c.r, c.y, c.sx, c.ida, c.uf, c.w * coalesce(sp, 0) / sc AS w FROM c JOIN cs USING (r, uf, sit) LEFT JOIN ps USING (r, uf, sit) WHERE {f_c}""")
     conf("R8.2.9 H Censo, UF × situação", ps.loc[4, "H_censo"], hc("w > 0", "c2"))
-    con.execute(f"""CREATE OR REPLACE TEMP TABLE c3 AS WITH cs AS (SELECT r, uf, sx, ida, sum(w) / sum(sum(w)) OVER (PARTITION BY r) AS sc FROM c2 WHERE w > 0 GROUP BY ALL),
-        ps AS (SELECT r, uf, sx, ida, sum(w) / sum(sum(w)) OVER (PARTITION BY r) AS sp FROM p WHERE {f_p} GROUP BY ALL)
+    con.execute(f"""CREATE OR REPLACE TEMP TABLE c3 AS WITH cs AS (SELECT r, uf, sx, ida, sum(w) / sum(sum(w)) OVER (PARTITION BY r) AS sc FROM c2 WHERE w > 0 GROUP BY r, uf, sx, ida),
+        ps AS (SELECT r, uf, sx, ida, sum(w) / sum(sum(w)) OVER (PARTITION BY r) AS sp FROM p WHERE {f_p} GROUP BY r, uf, sx, ida)
         SELECT c2.r, c2.y, c2.w * coalesce(sp, 0) / sc AS w FROM c2 JOIN cs USING (r, uf, sx, ida) LEFT JOIN ps USING (r, uf, sx, ida) WHERE c2.w > 0""")
     conf("R8.2.9 H Censo, final", ps.loc[5, "H_censo"], hc("w > 0", "c3"))
 
@@ -212,9 +210,9 @@ def _medias_lim(tab: str) -> dict:
             SELECT {chave}, y, sum(w) OVER (PARTITION BY {chave} ORDER BY y ROWS UNBOUNDED PRECEDING) / sum(w) OVER (PARTITION BY {chave}) AS f,
                    count(*) OVER (PARTITION BY {chave}) AS n FROM {tab} WHERE p1 AND g IS NOT NULL) WHERE n >= 30 GROUP BY {chave})"""
     x = "cor, sx, fx, ins"
-    r = con.execute(f"""WITH {cel(x + ', UF', 'u')}, {cel(x + ', reg', 'r')}, {cel(x, 'b')},
-      nr AS (SELECT a.g, a.w, coalesce(u.ql, r.ql, b.ql) AS ql, coalesce(u.qu, r.qu, b.qu) AS qu
-             FROM {tab} a LEFT JOIN qu u USING (cor, sx, fx, ins, UF) LEFT JOIN qr r USING (cor, sx, fx, ins, reg) LEFT JOIN qb b USING (cor, sx, fx, ins)
+    r = con.execute(f"""WITH {cel(x + ', UF', 'u')}, {cel(x + ', reg', 'r')}, {cel(x, 'b')}, {cel('g', 'g')},
+      nr AS (SELECT a.g, a.w, coalesce(u.ql, r.ql, b.ql, gg.ql) AS ql, coalesce(u.qu, r.qu, b.qu, gg.qu) AS qu
+             FROM {tab} a LEFT JOIN qu u USING (cor, sx, fx, ins, UF) LEFT JOIN qr r USING (cor, sx, fx, ins, reg) LEFT JOIN qb b USING (cor, sx, fx, ins) LEFT JOIN qg gg USING (g)
              WHERE a.eleg AND NOT a.p1 AND a.g IS NOT NULL),
       m AS (SELECT g, sum(w) AS W, sum(w * y) AS S FROM {tab} WHERE p1 AND g IS NOT NULL GROUP BY g),
       n AS (SELECT g, sum(w) AS Wn, sum(w * ql) AS Sl, sum(w * qu) AS Su FROM nr GROUP BY g)

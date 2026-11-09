@@ -65,11 +65,41 @@ H1, por H2 e vice-versa. H3, se Manski tiver limite inferior > 0. H4, se |Δ H| 
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+**H1 refutada na população B: a afirmação depende dos parâmetros.** Em A (só ocupados elegíveis), 0 falhas em 128 pontos. Em B (todos os 18+), há 24 falhas Branca × Negra com teto ≥ média: mulheres, inclusive com teto na média e piso 0 ou P5; total, com teto no P90. Homens: nenhuma. Suposição, não medida. [limites não verificados por segundo caminho]
+
+| Janela | Pop. | Comparação | Falhas/pontos | Faixa do limite |
+|---|---|---|---|---|
+| 2012 | A | Branca × Indígena | 0/16 | 61,6 a 64,5 |
+| 2012 | A | Branca × Negra (homens) | 0/16 | 80,0 a 83,6 |
+| 2012 | A | Branca × Negra (mulheres) | 0/16 | 67,4 a 69,1 |
+| 2012 | A | Branca × Negra (total) | 0/16 | 73,6 a 76,4 |
+| 2012 | B | Branca × Indígena | 5/16 | −31,4 a 306,3 |
+| 2012 | B | Branca × Negra (homens) | 0/16 | 12,5 a 215,1 |
+| 2012 | B | Branca × Negra (mulheres) | 9/16 | −40,5 a 461,4 |
+| 2012 | B | Branca × Negra (total) | 4/16 | −20,5 a 319,9 |
+| 2025T3–2026T2 | A | Branca × Indígena | 0/16 | 61,2 a 62,3 |
+| 2025T3–2026T2 | A | Branca × Negra (homens) | 0/16 | 71,2 a 71,6 |
+| 2025T3–2026T2 | A | Branca × Negra (mulheres) | 0/16 | 62,8 a 63,5 |
+| 2025T3–2026T2 | A | Branca × Negra (total) | 0/16 | 66,5 a 67,0 |
+| 2025T3–2026T2 | B | Branca × Indígena | 5/16 | −23,7 a 293,1 |
+| 2025T3–2026T2 | B | Branca × Negra (homens) | 0/16 | 4,9 a 199,0 |
+| 2025T3–2026T2 | B | Branca × Negra (mulheres) | 8/16 | −40,1 a 392,7 |
+| 2025T3–2026T2 | B | Branca × Negra (total) | 4/16 | −21,3 a 292,9 |
+
+Manski em B contém zero (H3 passa). Em A, limite inferior > 0 em todos os y_max. Hot-deck, Branca × Negra total (H4 passa em A e falha em B em 2025T3–2026T2):
+
+| Janela | Pop. | H P1 | H hot-deck | Δ | Excluídos em zero |
+|---|---|---|---|---|---|
+| 2012 | A | 74,91 | 75,13 | 0,23 | 75,50 |
+| 2012 | B | 74,91 | 75,89 | 0,98 | 82,20 |
+| 2025T3–2026T2 | A | 66,75 | 66,73 | −0,03 | 66,72 |
+| 2025T3–2026T2 | B | 66,75 | 69,15 | 2,40 | 72,50 |
 
 ## 11. Afirmações permitidas
 
-*(preencher depois de rodar)*
+> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+
+- Entre ocupados, o hiato quase não muda com a suposição sobre quem não tem `VD4016`. Na população adulta inteira, o sinal depende da suposição: com tetos altos para quem está fora do trabalho, o limite inferior fica negativo, sobretudo para mulheres. Imputação é suposição.
 
 ## 12. Afirmações proibidas
 
@@ -81,3 +111,4 @@ H1, por H2 e vice-versa. H3, se Manski tiver limite inferior > 0. H4, se |Δ H| 
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
+| 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |

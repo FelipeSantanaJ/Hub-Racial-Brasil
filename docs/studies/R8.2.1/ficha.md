@@ -78,11 +78,42 @@ H3, se NR ≥ 1% em algum grupo principal em algum trimestre e o limite P10–P9
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+**O que se mede não é não resposta.** Entre elegíveis, o `VD4016` ausente é trabalhador que recebe **só em benefícios**: 2012T1: 100% · 2019T4: 100% · 2020T3: 100% · 2021T4: 100% · 2026T2: 100% [VERIFICADO: tabela `r8_f2_nr_motivos.csv`; em P1 ninguém tem `V40333`]. O IBGE imputa rendimento no sistema regular (Notas técnicas 1.14, Anexo 8) e o dicionário não tem marca de imputação [VERIFICADO]. **A não resposta real de rendimento não é observável no microdado** [INFERIDO; Desvio 20].
+
+Tabela completa por raça × trimestre: `docs/auditoria/r8_f2_nao_resposta.csv`. % de elegíveis com `VD4016` ausente:
+
+| Trimestre | Branca | Negra | Indígena |
+|---|---|---|---|
+| 2012T1 | 0,26 | 0,61 | 0,42 |
+| 2015T2 | 0,14 | 0,48 | 1,72 |
+| 2016T2 | 0,12 | 0,12 | 0,40 |
+| 2019T4 | 0,14 | 0,10 | 0,09 |
+| 2020T3 | 0,08 | 0,08 | 0,94 |
+| 2021T4 | 0,10 | 0,10 | 0,55 |
+| 2026T2 | 0,10 | 0,07 | 0,49 |
+
+| Contraste | Grupo | Δ (p.p.) | IC95% | q BH | "mudou" |
+|---|---|---|---|---|---|
+| telefone − pré | Branca | −0,030 | −0,060 a −0,001 | 0,180 | não |
+| retorno − pré | Branca | −0,039 | −0,063 a −0,015 | 0,019 | não |
+| telefone − pré | Preta | −0,010 | −0,054 a 0,033 | 0,729 | não |
+| retorno − pré | Preta | −0,022 | −0,060 a 0,016 | 0,480 | não |
+| telefone − pré | Parda | −0,017 | −0,044 a 0,009 | 0,476 | não |
+| retorno − pré | Parda | 0,001 | −0,019 a 0,021 | 0,945 | não |
+| telefone − pré | Negra | −0,016 | −0,039 a 0,007 | 0,476 | não |
+| retorno − pré | Negra | −0,004 | −0,022 a 0,014 | 0,729 | não |
+| telefone − pré | Indígena | 0,188 | −0,153 a 0,529 | 0,480 | não |
+| retorno − pré | Indígena | 0,096 | −0,119 a 0,310 | 0,572 | não |
+| telefone − pré | Negra − Branca | 0,014 | −0,023 a 0,052 | 0,605 | não |
+| retorno − pré | Negra − Branca | 0,035 | 0,005 a 0,065 | 0,130 | não |
+
+H1 e H2 refutadas pela regra (nenhum Δ alcança 0,5 p.p.). H4 confirmada (100% nos 5 trimestres). H3 não se pode afirmar: o medido é baixo, mas o que importa não é observado.
 
 ## 11. Afirmações permitidas
 
-*(preencher depois de rodar)*
+> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+
+- A proporção de ocupados sem `VD4016` é pequena e corresponde a quem recebe só em benefícios. A pesquisa imputa rendimento e não marca quem foi imputado; a não resposta real não é conhecida.
 
 ## 12. Afirmações proibidas
 
@@ -94,3 +125,4 @@ H3, se NR ≥ 1% em algum grupo principal em algum trimestre e o limite P10–P9
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
+| 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |

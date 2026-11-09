@@ -77,11 +77,35 @@ H1, se a PNADC agregada ficar com IC sem H_Censo e distante. H2, se H_Censo urba
 
 ## 10. Resultados
 
-*(preencher depois de rodar)*
+**Regra pré-fixada: NÃO explicada → C5 dispara: a PNADC fica fora de toda peça sobre renda indígena; o Censo é a referência, com a limitação (UF) dita.** Resíduo 12,2 (IC 1,1 a 23,3): (a) ≤ 25% de Δ₀ passa; (b) IC contém 0 falha; (c) não proxy 47,0% < 50% falha. [VERIFICADO: H por SQL em todos os passos da ordem direta]
+
+| Passo (ordem direta) | H Censo | H PNADC | Discrepância | % de Δ₀ |
+|---|---|---|---|---|
+| 0 base (I1) | 116,8 | 40,0 | 76,9 | — |
+| amostra: 12 trimestres (2021–2023) | 116,8 | 67,4 | 49,4 | 35,7 |
+| renda só não imputada no Censo | 112,8 | 67,4 | 45,4 | 5,2 |
+| topo até P99,9 nas duas fontes | 107,7 | 66,4 | 41,3 | 5,3 |
+| UF × situação da PNADC no Censo (proxy de cobertura) | 79,2 | 66,4 | 12,8 | 37,1 |
+| sexo × UF × idade da PNADC no Censo | 78,6 | 66,4 | 12,2 | 0,8 |
+
+**A decisão depende da ordem.** Na inversa, o resíduo é 6,4, e a regra passaria. Vale a ordem pré-fixada; fica ao Felipe saber disso. O 40% de um trimestre é em boa parte ruído: sem as 5 maiores rendas, sobe; 12 trimestres dão 67,4.
+
+| Sensibilidade lateral | H Censo | H PNADC |
+|---|---|---|
+| quesito P0220 = 1 no Censo, em vez de P0210 = 5 | 115,8 | 40,0 |
+| Censo só urbano (D0140 = 1) | 90,6 | 33,6 |
+| Censo só rural (D0140 = 2) | 91,9 | 107,5 |
+| Censo indígena sem língua indígena declarada (P0250 ≠ 1) | 103,6 | 40,0 |
+| PNADC 18+ e VD4016 (universo P1); 12 trimestres | 116,8 | 65,9 |
+| PNADC 2022T3 sem as 5 maiores rendas indígenas | 116,8 | 71,7 |
+
+H1 passa em parte; H2 parcial, por proxy (o layout público não marca TI); H3 refutada; H4 refutada; H5 confirmada pela regra.
 
 ## 11. Afirmações permitidas
 
-*(preencher depois de rodar)*
+> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+
+- A PNADC não é usada para renda indígena. O Censo 2022 mostra 117% para Branca × Indígena, entre ocupados 20+ com renda, com detalhamento só por UF.
 
 ## 12. Afirmações proibidas
 
@@ -93,3 +117,4 @@ H1, se a PNADC agregada ficar com IC sem H_Censo e distante. H2, se H_Censo urba
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
+| 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
