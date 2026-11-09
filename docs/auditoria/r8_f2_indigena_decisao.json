@@ -1,0 +1,14 @@
+{
+  "D0": 76.86283634801816,
+  "residuo": 12.186918803919113,
+  "ep_residuo": 5.669705659362178,
+  "ic": [
+    1.0744999086263238,
+    23.299337699211904
+  ],
+  "a_residuo_ate_25pct": true,
+  "b_ic_contem_0": false,
+  "reducao_nao_proxy_pct": 47.016539286442345,
+  "c_nao_proxy_ge_50pct": false,
+  "explicada": false
+}
