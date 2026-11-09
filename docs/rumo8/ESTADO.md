@@ -18,7 +18,7 @@ Status possíveis: NAO_INICIADA · EM_ANDAMENTO · AGUARDANDO_APROVACAO · APROV
 | P | Pedidos de acesso (LAI, Censo, POF) | A_FAZER_FELIPE | — | | | — |
 | 0 | Baseline e ambiente | APROVADA | rumo8/fase0 · PR #17 | 01/11/2026 | 01/11/2026 | 01/11/2026: "aprovo a fase 0" — aprovada por Felipe |
 | 1 | Inferência e engenharia | APROVADA | rumo8/fase1 | 01/11/2026 | 02/11/2026 | 02/11/2026: "aprovo a fase 1" — aprovada por Felipe |
-| 2 | Estimando, população e rivais da queda de 2021 | AGUARDANDO_APROVACAO | rumo8/fase2 | 08/11/2026 | 08/11/2026 | |
+| 2 | Estimando, população e rivais da queda de 2021 | APROVADA | rumo8/fase2 | 08/11/2026 | 08/11/2026 | 09/11/2026: "aprovo a Fase 2" — aprovada por Felipe |
 | 3 | Decomposição, mediadoras e escala | NAO_INICIADA | rumo8/fase3 | | | |
 | 4 | Desenho causal (G1) | NAO_INICIADA | rumo8/fase4 | | | |
 | 5 | Trilha educacional (EF1–EF8) | NAO_INICIADA | rumo8/fase5 | | | |
@@ -89,7 +89,7 @@ Fase 2 (branch `rumo8/fase2`, a partir de `rumo8/fase1` @ 8621663; ver Desvio 17
 - 08/11/2026 · Q2.3, Q2.6 · 659a644 + commit de resultados · composição 17,8% (IC −15,8 a 35,9); nivelamento por baixo passa; fluxos contaminados (Desvio 23) · nada
 - 08/11/2026 · Q2.7–Q2.10 · 0b60a1d · nenhuma medida mexe em D; R8.2.8 depende dos parâmetros em B; **Indígena não explicada (C5 dispara)**; Preta × Parda: agrupamento esconde · decisão do Felipe
 - 08/11/2026 · verificação · commit do fechamento · 39 de 39 a 1e-9 em SQL; suíte 186 passed; o que ficou sem segundo cálculo está em `verificacoes_fase2.md` · nada
-- Fase 2 concluída; relatório em `docs/auditoria/relatorio_fase2.md` · AGUARDANDO_APROVACAO
+- Fase 2 concluída; relatório em `docs/auditoria/relatorio_fase2.md` · APROVADA em 09/11/2026 ("aprovo a Fase 2"). As decisões específicas do relatório (fichas R8.2.0–R8.2.10 e seções 11; ficha R8.2.11 sobre o regime de coleta; pedido ao IBGE; frase pública Preta × Parda; Indígena e a ordem dos passos; desvios 17–23; itens 1–7 da Fase 1) não foram respondidas nessa mensagem e seguem _pendentes_; nenhuma proposta foi aplicada
 
 ## Desvios do plano
 
