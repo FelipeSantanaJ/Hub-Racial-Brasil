@@ -56,4 +56,20 @@ A primeira rodada divergiu em H_2012 (73,8389 × 73,8483). Causa: o SQL da verif
 - Fluxos da R8.2.3 e R8.2.6; ρ líquido e efeito de visita (exploratórios).
 - A verificação de t usa os mesmos arquivos de pares; o pareamento em si só foi conferido pela regra de H4.2.
 - Tabela de limites R8.2.4: conferido só H_2026_L na grade, e a Passada A em um ponto.
-- `r8_f2_repeticao_exploratorio.csv`: um único cálculo em SQL.
+- `r8_f2_repeticao_exploratorio.csv`: um único cálculo em SQL. Substituído, para 2012–2026, por `r8_f211_e1_regime.csv` (dois caminhos; ver abaixo).
+
+## R8.2.11 (13/11/2026; exploratória)
+
+Publicado: `src/auditoria/r8_f211_regime.py` (pandas/numpy; somas por UPA × matriz de Rao-Wu). Independente: `src/auditoria/r8_f211_verif.py` (SQL direto no microdado e nos pares; EP por laço de réplicas com peso replicado pessoa a pessoa). Detalhe em `r8_f211_verif.csv`.
+
+| Item | Publicado | Independente | Tolerância | Resultado |
+|---|---|---|---|---|
+| E1 renda, ocupação e cor/raça idênticas, 57 pares (máx. dif.) | — | ≤ 1,6e-12 | 1e-9 | ok |
+| H v1, v2–5, todas; % Branca v1, v2–5 em 2012T1, 2016T3, 2020T3, 2021T1, 2021T4, 2026T2 (30 valores) | — | ≤ 6,2e-12 | 1e-9 | ok |
+| E3 D_v1 anual | 5,901115 | 5,901115 | 1e-9 | ok |
+| E3 D anual | 8,154628 | 8,154628 | 1e-9 | ok |
+| E5 D_v1 2020T3 × 2021T4 | 12,313535 | 12,313535 | 1e-9 | ok |
+| E5 D 2020T3 × 2021T4 | 13,855823 | 13,855823 | 1e-9 | ok |
+| EP de E3 D_v1 − D anual | 2,772611 | 2,772611 | 1e-6 | ok |
+
+38 de 38 ok. Sem segundo cálculo: os demais EPs (mesma matriz de multiplicadores), as inclinações de E4 e o pareamento (mesmas chaves da R8.2.4).

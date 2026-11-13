@@ -87,11 +87,67 @@ As seções 1–9 deixam estes pontos em aberto; ficam fixados aqui, no commit d
 6. **H3.** "Dentro da faixa" = n de P1 da visita 1 (Branca e Negra) e % Branca da visita 1, nos trimestres dentro, entre o mínimo e o máximo de 2012–2019 (n só pelo mínimo).
 7. **Sensibilidade (18+ ocupados com e sem rendimento)** só se (a) passar, como na §4.
 
-*(resultados a preencher depois de rodar)*
+### 10.1 Resultados (13/11/2026; exploratórios, fora do FDR)
+
+Commits: regras e código 528be95; E1 e janela 7a4b266 (antes de E2–E5); resultados no commit desta seção. Arquivos: `docs/auditoria/r8_f211_*.csv|json`. Verificação: 38/38 dentro da tolerância (`r8_f211_verif.csv`; `verificacoes_fase2.md`, seção R8.2.11).
+
+**E1, regime [VERIFICADO].** 57 pares de trimestres. Média por período (total):
+
+| Período (origem do par) | Renda nominal idêntica | Ocupação idêntica | Cor/raça idêntica |
+|---|---|---|---|
+| 2012T1–2019T4 | 35,7% (29,4–41,9) | 63,2% | 83,1% |
+| Janela 2020T1–2021T3 | 78,0% (72,9–81,0) | 84,3% | 97,9% |
+| 2021T4–2026T1 | 30,7% | 64,3% | 98,5% |
+
+Limiar = 35,70 + 10 = 45,70%. Janela contígua: pares 2020T1–2021T3 → **trimestres dentro 2020T2–2021T4**. Branca e Negra seguem o mesmo padrão (renda idêntica 38,3/79,2/32,4% e 33,2/77,0/29,3%). Cor/raça idêntica sobe de 83% para 98% e não volta, agora com a série desde 2012.
+
+**E2–E5 [VERIFICADO; IC por Rao-Wu comum, 500 réplicas].**
+
+| Estatística | Valor | IC95 |
+|---|---|---|
+| E2 Δvis médio antes (33 tri) | +1,60 | 0,39 a 2,80 |
+| E2 Δvis médio dentro (7 tri) | −1,08 | −7,16 a 5,01 |
+| E2 Δvis médio depois (18 tri) | −0,81 | −2,38 a 0,77 |
+| **(b)** dentro − antes | −2,67 | −9,00 a 3,66 |
+| E3 D, trimestral 2012T1 × 2026T2 | 8,58 | 2,50 a 14,66 |
+| E3 D_v1, trimestral | 2,37 | −11,63 a 16,36 |
+| E3 D_v1 − D, trimestral | −6,22 | −18,23 a 5,79 |
+| E3 D, anual 2012 × 2025T3–2026T2 | 8,15 | 2,76 a 13,55 |
+| E3 D_v1, anual | 5,90 | −1,05 a 12,85 |
+| **(a)** D_v1 − D, anual | −2,25 | −7,69 a 3,18 |
+| E5 D 2020T3 × 2021T4 | 13,86 | 4,96 a 22,75 |
+| E5 D_v1 2020T3 × 2021T4 | 12,31 | −9,10 a 33,73 |
+| E5 D_v1 − D | −1,54 | −20,07 a 16,98 |
+| E4 inclinação % Branca, v1, 2012–2019 (p.p./ano) | −0,74 | −0,85 a −0,63 |
+| E4 inclinação % Branca, v1, 2020–2026T2 | −0,48 | −0,62 a −0,33 |
+| E4 inclinação % Branca, v2–5, 2012–2019 | −0,66 | −0,77 a −0,56 |
+| E4 inclinação % Branca, v2–5, 2020–2026T2 | −0,22 | −0,34 a −0,10 |
+
+H = razão de médias − 1, P1, Branca × Negra (Preta + Parda), `V1028`; D em p.p. de H. EP de D_v1 − D anual = 2,77 (suposição da §5: 3,0); **EMD ≈ 2,8 × 2,77 ≈ 7,8 p.p.** Nenhuma célula visita × grupo × trimestre com n de Kish < 30. O EP de D trimestral total (3,10) difere do C1 (3,03) só pelos multiplicadores (comuns aqui, por trimestre no C1); o ponto é o mesmo (74,245 e 65,663).
+
+**Regras de decisão (§5), como escritas:**
+
+- **(a) não passa.** |D_v1 − D| = 2,25 ≥ 2, mas o IC contém 0. Com EMD ≈ 8 p.p., é **"não detectado", não "sem efeito"** [VERIFICADO o número; INFERIDO a leitura]. A queda só com visita 1 é menor no ponto (5,90 contra 8,15), e o IC dela inclui 0 por falta de amostra. O C1 segue como está (§5). A sensibilidade "com e sem rendimento" não roda (§4, §10.0 item 7).
+- **(b) não passa.** O efeito de visita médio no regime não difere do de antes (IC −9,0 a 3,7). Antes da janela já havia efeito de visita: Δvis +1,60 (IC 0,39 a 2,80), isto é, H maior nas visitas 2–5 que na 1.
+- **(c) não passa nas duas partes.** A inclinação da visita 1 em 2020+ (−0,48) fica fora do IC de antes (mais lenta), e a das visitas 2–5 (−0,22) **não** para (IC exclui 0).
+
+**H3, seleção da visita 1 no regime: não refutada.** O n de P1 da visita 1 cai fora da faixa de 2012–2019 (Branca: mínimo 6.141 dentro contra 18.436 antes; Negra: 7.938 contra 24.124); a % Branca da visita 1 fica dentro da faixa (43,5–45,7 contra 42,8–48,2) [VERIFICADO].
+
+**Leitura pelas hipóteses (§8):** H1 (respostas carregadas) **refutada pela regra**, porque (b) e (c) falham. H2 (mudança real) **não refutada** ((c) não passa). H3 **não refutada** (n fora da faixa). H4 (neutra) **não testada**: (a) falha sem poder abaixo de ~8 p.p.
+
+**Achado fora das regras [VERIFICADO os números; HIPÓTESE a causa].** A "parada" da % Branca (Desvio 23: 42,66 → 42,65 de 2019T4 a 2026T2) é coincidência das pontas, não platô. Nas duas visitas a % Branca **sobe** dentro da janela (visita 1: 43,07 em 2019T4 → 45,72 em 2020T4; visitas 2–5: 42,56 → 44,35 em 2021T1) e **volta a cair** depois (visitas 2–5: 43,78 em 2022T1 → 42,67 em 2026T2; visita 1: 43,17 → 42,60). Uma subida que aparece também na visita 1, com n caindo até 1/3, é compatível com seleção de quem respondeu por telefone (H3), não com resposta carregada (H1). Isso explica por que as inclinações de 2020+ ficam negativas e mais lentas: a regra (c), linear, não estava desenhada para um calombo. A regra **não** foi reescrita; o achado fica registrado como exploratório.
+
+**Descritivo, fora das regras:** Δvis depois − antes = −2,40 (IC −4,40 a −0,40). O efeito de visita positivo de 2012–2019 some depois do regime [VERIFICADO]; a causa não é identificável aqui.
+
+**Consequência para o C1 [INFERIDO].** Nada muda na categoria ("par de contexto"). Com visita 1 só, a queda anual seria 5,9 p.p. (IC −1,1 a 12,9): fica relatado como sensibilidade sem poder, não como faixa nova.
 
 ## 11. Afirmações permitidas
 
-*(a preencher; depende da decisão do Felipe)*
+*(depende da decisão do Felipe.)* Proposta:
+
+- "Entre 2020 e 2021, a PNAD Contínua repetiu a renda declarada de uma entrevista para a outra em cerca de 78% dos casos, contra cerca de 36% antes e 31% depois [VERIFICADO]; o microdado não separa resposta repetida de imputação do IBGE."
+- "Usando só a primeira entrevista de cada domicílio, a queda do hiato de 2012 a 2025–26 fica em 5,9 p.p. (IC −1,1 a 12,9), contra 8,2 com todas; a diferença não é detectável com a amostra disponível (efeito mínimo detectável ≈ 8 p.p.)." (exploratória)
+- "A participação de brancos entre adultos subiu em 2020–21 e voltou a cair depois; não se pode dizer que a composição racial parou em 2020."
 
 ## 12. Afirmações proibidas
 
@@ -103,6 +159,7 @@ As seções 1–9 deixam estes pontos em aberto; ficam fixados aqui, no commit d
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-13 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-11-13 | Claude Code | §10.0 regras operacionais (antes de rodar); §10.1 resultados; §11 proposta |
 
 ## 14. Decisões do Felipe
 

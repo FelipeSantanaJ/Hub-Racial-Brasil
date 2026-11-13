@@ -1,0 +1,79 @@
+{
+  "janela": {
+    "media_2012_2019": 35.70146057555154,
+    "limiar": 45.70146057555154,
+    "pares_na_janela": [
+      "2020T1",
+      "2020T2",
+      "2020T3",
+      "2020T4",
+      "2021T1",
+      "2021T2",
+      "2021T3"
+    ],
+    "contigua": true,
+    "tri_ini": [
+      2020,
+      2
+    ],
+    "tri_fim": [
+      2021,
+      4
+    ]
+  },
+  "periodos": {
+    "antes": [
+      "2012T1",
+      "2020T1"
+    ],
+    "dentro": [
+      "2020T2",
+      "2021T4"
+    ],
+    "depois": [
+      "2022T1",
+      "2026T2"
+    ]
+  },
+  "regras": {
+    "a_quebra_mexe_na_queda": false,
+    "b_efeito_visita_mudou": false,
+    "c_v1_no_ritmo_de_antes": false,
+    "c_v25_parou": false,
+    "c_parada_vem_da_coleta": false
+  },
+  "h3": {
+    "Branca": {
+      "n_2012_2019": [
+        18436,
+        20860
+      ],
+      "n_dentro": [
+        6141,
+        15787
+      ]
+    },
+    "Negra": {
+      "n_2012_2019": [
+        24124,
+        26901
+      ],
+      "n_dentro": [
+        7938,
+        21927
+      ]
+    },
+    "pct_branca_v1": {
+      "2012_2019": [
+        42.80428801904815,
+        48.198333874222925
+      ],
+      "dentro": [
+        43.48732362687295,
+        45.71878189462702
+      ]
+    },
+    "dentro_da_faixa": false
+  },
+  "celulas_suprimidas": []
+}
