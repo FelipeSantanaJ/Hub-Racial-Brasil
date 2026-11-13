@@ -97,4 +97,5 @@ Não se aplica (regra). O que se reporta: quantas células saem por n_kish, quan
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 13/11/2026, antes de rodar: "aceito as sugestões" — CV do hiato pela razão (EP(R)/R); EP(H)/|H| só como
+  sensibilidade.

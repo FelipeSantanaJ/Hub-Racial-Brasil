@@ -116,4 +116,5 @@ escolaridade dos pais pela ligação do H1 (`bloco_eh`).
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 13/11/2026, antes de rodar: "aceito as sugestões" — Desvio 24 aceito: modelo pré-tratamento = idade, sexo e coorte;
+  educação dos pais só na subamostra corresidente; UF de residência só como exploratória.

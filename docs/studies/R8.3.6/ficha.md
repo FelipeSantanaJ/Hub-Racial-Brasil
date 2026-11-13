@@ -102,4 +102,5 @@ o H3.4: registra que a razão ≈ 2 da moradia não é confirmada por outra prox
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 13/11/2026, antes de rodar: "aceito as sugestões" — Desvio 25 aceito: preço = mediana ponderada das aquisições do
+  mesmo bem como novo em `DESPESA_COLETIVA` (quadros 15–18); depreciação como sensibilidade.
