@@ -106,7 +106,7 @@ A Passada A é reproduzida na direção 2012 (2,5 p.p. aleatórios: H = 68,30). 
 
 ## 11. Afirmações permitidas
 
-> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+> **Aprovada pelo Felipe em 13/11/2026** ("restante está aprovado"). Aplicação em texto público só na Fase 8.
 
 - Com 0 a 3 p.p. de troca de classificação, a queda fica entre 8,6 e 9,9 p.p. se quem troca ganha como quem foi observado trocando, e entre 2,1 e 8,6 p.p. se ganha como a média da população branca.
 - A soma das trocas no painel não pode ser citada como deslocamento da população.
@@ -122,3 +122,8 @@ A Passada A é reproduzida na direção 2012 (2,5 p.p. aleatórios: H = 68,30). 
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
+| 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+
+## 14. Decisões do Felipe
+
+- 13/11/2026: "restante está aprovado" — seção 11 aprovada como proposta.

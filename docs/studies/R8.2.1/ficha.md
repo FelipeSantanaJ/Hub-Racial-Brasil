@@ -111,7 +111,7 @@ H1 e H2 refutadas pela regra (nenhum Δ alcança 0,5 p.p.). H4 confirmada (100% 
 
 ## 11. Afirmações permitidas
 
-> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+> **Aprovada pelo Felipe em 13/11/2026** ("restante está aprovado"). Aplicação em texto público só na Fase 8.
 
 - A proporção de ocupados sem `VD4016` é pequena e corresponde a quem recebe só em benefícios. A pesquisa imputa rendimento e não marca quem foi imputado; a não resposta real não é conhecida.
 
@@ -126,3 +126,8 @@ H1 e H2 refutadas pela regra (nenhum Δ alcança 0,5 p.p.). H4 confirmada (100% 
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
+| 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+
+## 14. Decisões do Felipe
+
+- 13/11/2026: "restante está aprovado" — seção 11 aprovada como proposta.

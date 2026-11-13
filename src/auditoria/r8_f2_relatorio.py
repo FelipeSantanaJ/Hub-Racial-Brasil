@@ -14,7 +14,7 @@ import pandas as pd
 R = Path(__file__).resolve().parents[2]
 A = R / "docs" / "auditoria"
 E = R / "docs" / "studies"
-PROPOSTA = "> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.\n"
+PROPOSTA = "> **Aprovada pelo Felipe em 13/11/2026** (\"restante está aprovado\"). Aplicação em texto público só na Fase 8.\n"
 
 
 def f(x, n: int = 1) -> str:

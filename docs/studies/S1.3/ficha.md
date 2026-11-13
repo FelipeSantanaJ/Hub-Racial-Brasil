@@ -155,3 +155,8 @@ Fonte: `docs/auditoria/registro_especificacoes.csv` e `registro_testes.csv.gz` (
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
 | 2026-11-02 | Claude Code | Rumo ao 8 1.4: adendo do registro global de especificações |
+| 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+
+## 14. Decisões do Felipe
+
+- 13/11/2026: "restante está aprovado" — sensibilidade aos dois parâmetros registrada como item de fase futura, sem rodar agora; a frase segue citando os dois parâmetros.

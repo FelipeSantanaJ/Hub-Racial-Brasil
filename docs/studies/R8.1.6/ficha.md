@@ -195,7 +195,8 @@ descrita em (a). Arquivo: `docs/auditoria/r8_reimpl_comparacao.csv`.
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-01 | Claude Code | criação (seções 1–9 antes de rodar e antes de ler o SQL) |
+| 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
 
 ## 14. Decisões do Felipe
 
-*(preenchido só com o que o Felipe disser)*
+- 13/11/2026: "restante está aprovado" — convenção do IC do hiato: documentar, não alterar; correção da docstring na Fase 8 (Desvio 12).

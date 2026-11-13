@@ -80,7 +80,7 @@ A linha `h` está em outra escala (média de ln × 100) e não se compara em p.p
 
 ## 11. Afirmações permitidas
 
-> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+> **Aprovada pelo Felipe em 13/11/2026** ("restante está aprovado"). Aplicação em texto público só na Fase 8.
 
 - A queda muda pouco entre renda habitual e efetiva e entre trabalho principal e todos os trabalhos. O nível do hiato depende bastante do 1% mais rico, e a pesquisa não mede bem o topo.
 
@@ -94,3 +94,8 @@ A linha `h` está em outra escala (média de ln × 100) e não se compara em p.p
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
+| 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+
+## 14. Decisões do Felipe
+
+- 13/11/2026: "restante está aprovado" — seção 11 aprovada como proposta.

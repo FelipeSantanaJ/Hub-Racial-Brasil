@@ -159,3 +159,8 @@ na R8.1.3 (queda gradual ao longo de 2021, forma de rampa; ver `docs/auditoria/p
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
 | 2026-11-02 | Claude Code | Rumo ao 8 1.5a: adendo 10B (crítico simulado); proposta de nova redação da seção 11, aguardando decisão |
+| 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+
+## 14. Decisões do Felipe
+
+- 13/11/2026: "restante está aprovado" — seção 11 passa à redação da R8.1.3 (queda gradual em 2021, forma de rampa) no lugar do degrau de −5 p.p. em 2022 (adendo 10B).

@@ -115,7 +115,7 @@ Rotação: % superior da visita 1 × demais, contraste no telefone = 1,36 (IC 0,
 
 ## 11. Afirmações permitidas
 
-> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+> **Aprovada pelo Felipe em 13/11/2026** ("restante está aprovado"). Aplicação em texto público só na Fase 8.
 
 - Nas janelas de 2020 e 2021, a composição de quem trabalha e declara renda mudou além da variação sazonal, em sentidos opostos. O dado não traz modo de coleta e não separa pandemia de coleta.
 
@@ -130,3 +130,8 @@ Rotação: % superior da visita 1 × demais, contraste no telefone = 1,36 (IC 0,
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
+| 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+
+## 14. Decisões do Felipe
+
+- 13/11/2026: "restante está aprovado" — seção 11 aprovada como proposta.

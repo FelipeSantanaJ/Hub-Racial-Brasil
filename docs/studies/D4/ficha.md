@@ -142,3 +142,6 @@ exploratória ("numa análise acrescentada depois, controlando a UF, …") ou re
 
 Fonte: `docs/auditoria/registro_especificacoes.csv` e `registro_testes.csv.gz` (`src/auditoria/r8_registro.py`). As seções 1–11 não foram alteradas.
 
+## 14. Decisões do Felipe
+
+- 13/11/2026: "restante está aprovado" — "dentro da mesma UF, capital > interior" marcada como exploratória (primeira das duas opções propostas; não retirada).

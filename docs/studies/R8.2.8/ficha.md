@@ -97,7 +97,7 @@ Manski em B contém zero (H3 passa). Em A, limite inferior > 0 em todos os y_max
 
 ## 11. Afirmações permitidas
 
-> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+> **Aprovada pelo Felipe em 13/11/2026** ("restante está aprovado"). Aplicação em texto público só na Fase 8.
 
 - Entre ocupados, o hiato quase não muda com a suposição sobre quem não tem `VD4016`. Na população adulta inteira, o sinal depende da suposição: com tetos altos para quem está fora do trabalho, o limite inferior fica negativo, sobretudo para mulheres. Imputação é suposição.
 
@@ -112,3 +112,8 @@ Manski em B contém zero (H3 passa). Em A, limite inferior > 0 em todos os y_max
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
+| 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+
+## 14. Decisões do Felipe
+
+- 13/11/2026: "restante está aprovado" — seção 11 aprovada como proposta.

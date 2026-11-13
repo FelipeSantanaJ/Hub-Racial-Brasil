@@ -221,9 +221,11 @@ global).
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-01 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
 
 ## 14. Decisões do Felipe
 
 - 02/11/2026: "desvio 7 e 8 aprovados" — aprovados a regra do trecho da queda no joinpoint (segmento entre nós com a
   inclinação mais negativa), a busca exaustiva no Bai-Perron e a ressalva de que a margem de ±0,5 p.p./ano não vale para
   log-pontos (Desvio 7 do ESTADO). A ficha como um todo ainda não foi aprovada (gate da Fase 1).
+- 13/11/2026: "restante está aprovado" — ficha aprovada (forma de rampa, data 2021T2); crítico simulado adotado como inferência oficial do B1.

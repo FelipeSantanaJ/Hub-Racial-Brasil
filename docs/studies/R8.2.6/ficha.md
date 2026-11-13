@@ -89,7 +89,7 @@ Fluxos (% da origem, 2020T3–2021T3); H4 passa pela regra, **mas estão contami
 
 ## 11. Afirmações permitidas
 
-> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+> **Aprovada pelo Felipe em 13/11/2026** ("restante está aprovado"). Aplicação em texto público só na Fase 8.
 
 - De 2020T3 a 2021T4, a renda média real caiu 16,3% entre pessoas brancas e 9,2% entre pessoas negras: o hiato diminuiu com queda de renda dos dois grupos. 2020T3 tem renda inflada por composição.
 
@@ -104,3 +104,8 @@ Fluxos (% da origem, 2020T3–2021T3); H4 passa pela regra, **mas estão contami
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
+| 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+
+## 14. Decisões do Felipe
+
+- 13/11/2026: "restante está aprovado" — seção 11 aprovada como proposta.

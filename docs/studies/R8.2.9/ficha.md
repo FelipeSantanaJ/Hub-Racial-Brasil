@@ -103,7 +103,7 @@ H1 passa em parte; H2 parcial, por proxy (o layout público não marca TI); H3 r
 
 ## 11. Afirmações permitidas
 
-> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+> **Aprovada pelo Felipe em 13/11/2026** ("restante está aprovado"). Aplicação em texto público só na Fase 8.
 
 - A PNADC não é usada para renda indígena. O Censo 2022 mostra 117% para Branca × Indígena, entre ocupados 20+ com renda, com detalhamento só por UF.
 
@@ -118,3 +118,9 @@ H1 passa em parte; H2 parcial, por proxy (o layout público não marca TI); H3 r
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
+| 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+
+## 14. Decisões do Felipe
+
+- 13/11/2026: "restante está aprovado" — seção 11 aprovada como proposta.
+- 13/11/2026: "restante está aprovado" — ordem pré-fixada mantida (resíduo 12,2; não explicada); C5 vale: PNADC fora de toda peça sobre renda indígena.

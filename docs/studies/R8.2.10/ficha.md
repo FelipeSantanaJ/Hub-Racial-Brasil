@@ -74,7 +74,7 @@ Na queda de 2021, as duas caem igual; a diferença se forma fora dessa janela. %
 
 ## 11. Afirmações permitidas
 
-> **Proposta; depende da decisão do Felipe.** Nada disto foi aplicado a texto público.
+> **Aprovada pelo Felipe em 13/11/2026** ("restante está aprovado"). Aplicação em texto público só na Fase 8.
 
 - A queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC −8,0 a 7,5). Os grupos mudaram de composição no período.
 
@@ -88,3 +88,9 @@ Na queda de 2021, as duas caem igual; a diferença se forma fora dessa janela. %
 |---|---|---|
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
+| 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+
+## 14. Decisões do Felipe
+
+- 13/11/2026: "restante está aprovado" — seção 11 aprovada como proposta.
+- 13/11/2026: "restante está aprovado" — frase pública passa a separar Preta e Parda (texto em `pendencias_textuais.md`).
