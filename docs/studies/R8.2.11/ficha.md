@@ -75,7 +75,19 @@ H1, se (b) e (c) falharem. H2, se (c) passar. H3, se n e composição da visita 
 
 ## 10. Resultados
 
-*(a preencher depois de rodar)*
+### 10.0 Regras operacionais fixadas antes de rodar (13/11/2026, antes de E1)
+
+As seções 1–9 deixam estes pontos em aberto; ficam fixados aqui, no commit do código, antes de calcular qualquer número da ficha. Código: `src/auditoria/r8_f211_regime.py`.
+
+1. **E1, denominadores.** Renda: pares ocupados nos dois trimestres com `VD4016` > 0 nos dois; idêntica = `VD4016` nominal igual. Ocupação: ocupados nos dois com `V4010` definido nos dois; idêntica = `V4010` igual. Cor/raça: `V2010` válido (1–5) nos dois. Peso `V1028` do trimestre de origem; grupo pela cor/raça de origem. Pares refeitos com as chaves e o descarte de duplicatas da R8.2.4 (`data/raw/pnadc_pares_r8211`), porque os da R8.2.4 não guardam renda nominal nem ocupação.
+2. **Janela.** Média de 2012–2019 = média simples dos pares com origem em 2012–2019 (renda idêntica, total). Um par entra na janela pela regra da §3. Os **trimestres dentro** (E2, E4/H3) vão do trimestre de destino do primeiro par ao trimestre de destino do último par (a resposta carregada aparece na entrevista posterior). Se a janela não for contígua, o intervalo inteiro conta como dentro, e isso é relatado.
+3. **H anual.** As 4 pontas trimestrais são agregadas (Σw·y e Σw somados nos 4 trimestres, `V1028`), não a média de 4 H.
+4. **Rao-Wu.** Multiplicadores comuns a todos os trimestres, chave Estrato × UPA (54.172 UPAs de 2012T1 a 2026T2), semente 8211, 500 réplicas. Como as UPAs se repetem entre trimestres, isso dá a covariância entre trimestres nas médias de Δvis e nas pontas anuais; a §5 supunha pontas independentes, o que estaria certo só entre 2012 e 2025–26 e subestimaria a variância dentro de cada ponta anual. IC95 = valor ± 1,96 × DP das réplicas (como no C1).
+5. **E4 e a regra (c).** % Branca entre 18+ com `V2010` válido. Inclinação = MQO da % trimestral contra o tempo (anos), em 2012T1–2019T4 e em 2020T1–2026T2, por grupo de visita; IC pelas réplicas. "Continua caindo no ritmo" = inclinação da visita 1 em 2020+ dentro do IC95 da inclinação da visita 1 em 2012–2019. "Para" = IC95 da inclinação das visitas 2–5 em 2020+ contém 0.
+6. **H3.** "Dentro da faixa" = n de P1 da visita 1 (Branca e Negra) e % Branca da visita 1, nos trimestres dentro, entre o mínimo e o máximo de 2012–2019 (n só pelo mínimo).
+7. **Sensibilidade (18+ ocupados com e sem rendimento)** só se (a) passar, como na §4.
+
+*(resultados a preencher depois de rodar)*
 
 ## 11. Afirmações permitidas
 
