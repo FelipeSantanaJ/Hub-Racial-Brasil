@@ -138,7 +138,12 @@ Passada B: (a) 0,4236, (b) 0,2857, (f) 0,2050, (d) 0,2067 × 0,207]
 - **EP de r_d por bootstrap (§5):** passa a 10% em 3 combinações e falha nas outras 3 (o bootstrap fica 11–14%
   **menor**). Diagnóstico: mediana de 2 escolas por estrato; 23–45% das escolas estão em estratos com até 3 escolas;
   em estrato de escola única, o bootstrap dentro do estrato não varia. A linearização centra esses estratos na média
-  geral. **Desvio 28**, aguardando decisão do Felipe; o EP publicado é o delta, maior (conservador).
+  geral. **Desvio 28**; o EP publicado é o delta, maior (conservador).
+- **Reverificação (14/11/2026, Desvio 28 opção b; troca de método pós-resultado):** bootstrap reescalado de Rao–Wu
+  (n_h − 1 escolas por estrato, peso × n_h/(n_h − 1); estratos de escola única num só pseudoestrato; 200 réplicas;
+  código 84fe34c, commitado antes de rodar). **Passa em 6 de 6** a 10%: diferença relativa ao delta 3,1% (5º LP),
+  1,7% (5º MT), 4,5% (9º LP), 3,4% (9º MT), 0,5% (EM LP), 1,4% (EM MT) [VERIFICADO]. A verificação original (dentro do
+  estrato) fica registrada com as 3 falhas.
 
 ## 11. Afirmações permitidas
 
@@ -164,7 +169,9 @@ Propostas; dependem do Felipe (§14).
 |---|---|---|
 | 2026-11-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-11-13 | Claude Code | seções 10–11 depois de rodar; Desvio 28 (bootstrap) |
+| 2026-11-14 | Claude Code | reverificação do EP de r_d por Rao–Wu (Desvio 28 b) |
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 14/11/2026, Desvio 28: "refaça a verificação com outro método" → opção (b), bootstrap reescalado de Rao–Wu com
+  estratos de escola única colapsados, marcado como troca pós-resultado. §11 segue pendente.
