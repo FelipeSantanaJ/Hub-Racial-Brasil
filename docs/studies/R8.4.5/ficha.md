@@ -91,4 +91,4 @@ H1 refutada se o FLCI de Δ^SD(M = 0) para Y1 em 2016–2019 incluir 0. Δ^RM s�
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 14/11/2026, antes de rodar: "decisoes: a  e a" — Desvio 32 (a): a ficha fica **"Bloqueado (por ambiente)"**; o M̄ conservador do G1 sai de publicação.

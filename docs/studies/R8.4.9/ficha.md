@@ -94,4 +94,4 @@ A regra da seção 5, no pior caso da grade de ρ, sem trocar a grade depois de 
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 14/11/2026, antes de rodar: "decisoes: a  e a" — Desvio 33 (a): baixar as edições 2002–2015 (sem 2010) do FTP do IBGE e escrever a ingestão; só o EMD nesta fase.
