@@ -112,6 +112,7 @@ Fase 3 (branch `rumo8/fase3`, a partir de `rumo8/fase2` @ d70dcc6; ver Desvio 26
 - 14/11/2026 · integridade · — · hashes de 00_MESTRE, ANEXO_B, ANEXO_C conferem · nada
 - 14/11/2026 · 3.6 · cfbc56a (correspondência e código, antes de rodar; Desvio 30) + eff1730 · 32/32 bens com preço; razão do estoque de bens duráveis Branca ÷ Negra **1,627** (IC 1,591–1,662) → **H1 refutada pelo critério, vale H2** (menos desigual que a moradia); depreciação 1,633; sem veículos 1,348. Verificação 54/54 (SQL ≤ 1,1e-15; EP Rao–Wu ≤ 9,5%) · Felipe: §11 da R8.3.6
 - 14/11/2026 · 3.7 · 0a6efbc (código, antes de rodar) + commit dos resultados · amostra comum (2.216 municípios): D − aleatório setor 0,179 (~458 pessoas), subdistrito 0,076, distrito 0,065 → distrito/setor 0,36 → **H1 (separação local)**; renda do entorno +28,5% → +6,3% (0,22) → **H3 refutada**; ≥ 1 mi: 0,26/0,19/0,09 (≈ Passada B). Verificação 17/17 (SQL ≤ 1,7e-13; reproduz o D4.4 publicado) · Felipe: §11 da R8.3.7
+- Próximo (sessão nova): 3.8 (supressão por n_kish ≥ 30 e CV do estimando; regenerar com árvore limpa); depois reescrever as fichas D1/D8/E3/I1, `verificacoes_fase3.md` (a partir de `r8_f3_verif.csv`) e `relatorio_fase3.md`. Pendentes do Felipe: Desvio 29; §11 de R8.3.1–R8.3.7
 
 ## Desvios do plano
 
