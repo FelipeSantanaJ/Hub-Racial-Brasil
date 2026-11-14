@@ -19,7 +19,7 @@ Status possíveis: NAO_INICIADA · EM_ANDAMENTO · AGUARDANDO_APROVACAO · APROV
 | 0 | Baseline e ambiente | APROVADA | rumo8/fase0 · PR #17 | 01/11/2026 | 01/11/2026 | 01/11/2026: "aprovo a fase 0" — aprovada por Felipe |
 | 1 | Inferência e engenharia | APROVADA | rumo8/fase1 | 01/11/2026 | 02/11/2026 | 02/11/2026: "aprovo a fase 1" — aprovada por Felipe |
 | 2 | Estimando, população e rivais da queda de 2021 | APROVADA | rumo8/fase2 | 08/11/2026 | 08/11/2026 | 09/11/2026: "aprovo a Fase 2" — aprovada por Felipe |
-| 3 | Decomposição, mediadoras e escala | AGUARDANDO_APROVACAO | rumo8/fase3 | 13/11/2026 | 14/11/2026 | |
+| 3 | Decomposição, mediadoras e escala | APROVADA | rumo8/fase3 | 13/11/2026 | 14/11/2026 | 14/11/2026: "aprovo a fase 3" — aprovada por Felipe |
 | 4 | Desenho causal (G1) | NAO_INICIADA | rumo8/fase4 | | | |
 | 5 | Trilha educacional (EF1–EF8) | NAO_INICIADA | rumo8/fase5 | | | |
 | 6 | Saúde, habitação e violência | NAO_INICIADA | rumo8/fase6 | | | |
@@ -118,7 +118,7 @@ Fase 3 (branch `rumo8/fase3`, a partir de `rumo8/fase2` @ d70dcc6; ver Desvio 26
 - Próximo (sessão nova): reescrever as fichas D1/D8/E3/I1 (aceite da fase), `verificacoes_fase3.md` (a partir de `r8_f3_verif.csv`) e `relatorio_fase3.md`; marcar AGUARDANDO_APROVACAO. Pendentes do Felipe: Desvios 29 e 31; §11 de R8.3.1–R8.3.8
 - 14/11/2026 · integridade · — · hashes de 00_MESTRE, ANEXO_B, ANEXO_C conferem · nada
 - 14/11/2026 · fechamento · 894c71c · `src/auditoria/r8_f3_relatorio.py` gera `relatorio_fase3.md`, `verificacoes_fase3.md` (180 de 183; as 3 falhas são o bootstrap original do Desvio 28, substituído), adendos 10B em D1 (PPML × log; D1.4 retirada como sensibilidade), D8 (tabela pré-tratamento × mediadora; D8.1 revisto), E3 (contexto da escola; H2/H3 "não refutadas com o contexto da escola"), I1 ("refutada pelo critério"; cortes de renda), remissões em H4.2/H3.4/D4.4 e §11 propostas de R8.3.6/R8.3.7. Arredondamentos digitados à mão corrigidos em R8.3.1 (EP 0,010 → 0,009) e R8.3.3 (0,248 → 0,247; 0,137 → 0,136). Aceite: 5 de 5 nas fichas/tabelas; "nenhuma célula publicada com n_kish < 30" vale para tabelas, não para gráficos (Desvio 31). Suíte 253 passed · Felipe: §11 de R8.3.1–R8.3.8 e propostas dos adendos; Desvios 26, 29, 31; "aprovo a Fase 3"
-- Fase 3 concluída; relatório em `docs/auditoria/relatorio_fase3.md` · AGUARDANDO_APROVACAO
+- Fase 3 concluída; relatório em `docs/auditoria/relatorio_fase3.md` · APROVADA em 14/11/2026 ("aprovo a fase 3"). As decisões específicas do relatório (§11 de R8.3.1–R8.3.8, propostas dos adendos 10B de D1/D8/E3/I1, Desvios 26, 29 e 31) não foram respondidas nessa mensagem e seguem pendentes. Texto público só na Fase 8
 
 ## Desvios do plano
 
