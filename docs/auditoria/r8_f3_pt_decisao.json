@@ -1,0 +1,32 @@
+[
+ {
+  "janela": "2012",
+  "razao_pt1_e0_log-OLS": 1.0166847555782859,
+  "ep_razao_log-OLS": 0.0020076368870665376,
+  "reducao_pt2_pct_log-OLS": 25.243646794283936,
+  "ep_reducao_log-OLS": 0.9002368332772311,
+  "H3_log-OLS": "confirmada",
+  "razao_pt1_e0_PPML": 0.9905954456733428,
+  "ep_razao_PPML": 0.0021906978518682063,
+  "reducao_pt2_pct_PPML": 30.90480540055147,
+  "ep_reducao_PPML": 1.1422784389329956,
+  "H3_PPML": "confirmada",
+  "delta_oster_1_3": -92.58063650974279,
+  "H1_regra_literal": "H2"
+ },
+ {
+  "janela": "2025T3-2026T2",
+  "razao_pt1_e0_log-OLS": 1.0080356019074237,
+  "ep_razao_log-OLS": 0.0024026243103423507,
+  "reducao_pt2_pct_log-OLS": 28.29201490823453,
+  "ep_reducao_log-OLS": 1.1556373680251317,
+  "H3_log-OLS": "confirmada",
+  "razao_pt1_e0_PPML": 0.985581212061973,
+  "ep_razao_PPML": 0.002558306437630193,
+  "reducao_pt2_pct_PPML": 33.175257224193075,
+  "ep_reducao_PPML": 1.5421412263141454,
+  "H3_PPML": "confirmada",
+  "delta_oster_1_3": -188.50873127845566,
+  "H1_regra_literal": "H2"
+ }
+]

@@ -1,0 +1,11 @@
+covariavel,bloco,classe,por_que,o_que_a_queda_mede
+Idade (faixas de 5 anos),idade,pré-tratamento,fixada no nascimento,robustez a omitidas
+Sexo,sexo,pré-tratamento,fixado no nascimento,robustez a omitidas
+"Coorte (década de nascimento, V20082)",coorte,pré-tratamento,fixada no nascimento,robustez a omitidas
+Escolaridade dos pais (corresidentes),origem,pré-tratamento,"anterior à trajetória da pessoa; observada só para quem mora com os pais (viés de corresidência, H1)","robustez a omitidas, só na subamostra"
+Instrução própria (VD3004),instrucao,mediadora,acesso e permanência escolar dependem de raça e origem,parte associada (decomposição descritiva)
+"Território de residência (UF, urbano, tipo de área)",territorio,mediadora,migração e local de moradia dependem de renda e história racial,parte associada (decomposição descritiva)
+Horas habituais (ln),horas,mediadora,escolha e restrição no mercado de trabalho,parte associada (decomposição descritiva)
+"Vínculo (posição, previdência)",vinculo,mediadora,acesso a emprego formal depende de raça,parte associada (decomposição descritiva)
+Ocupação (VD4011),ocupacao,mediadora,segregação ocupacional é um dos processos estudados,parte associada (decomposição descritiva)
+Atividade (VD4010),atividade,mediadora,segregação setorial,parte associada (decomposição descritiva)

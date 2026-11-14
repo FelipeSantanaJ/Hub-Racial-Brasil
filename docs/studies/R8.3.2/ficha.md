@@ -96,11 +96,90 @@ escolaridade dos pais pela ligação do H1 (`bloco_eh`).
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+Rodado em 13/11/2026 (`src/auditoria/r8_f3_pretrat.py`; saídas `docs/auditoria/r8_f3_pt_*.csv`,
+`r8_f3_pt_decisao.json`, `r8_f3_d8_classificacao.csv`; verificação em `r8_f3_verif.csv`). Universo: P1 (manchete),
+Branca × Negra.
+
+**10.1 Coeficiente pré-tratamento (hiato em lp; EP).** [VERIFICADO: PT1 log-OLS por statsmodels WLS, 1e-14]
+
+| Janela | Escala | E0 | PT1 | PT1/E0 (EP) | PT1 + UF (exploratória) |
+|---|---|---|---|---|---|
+| 2012 | log-OLS | 0,464 (0,007) | 0,472 (0,007) | 1,017 (0,002) | 0,323 |
+| 2012 | PPML | 0,559 (0,012) | 0,554 (0,011) | 0,991 (0,002) | 0,477 |
+| 2025T3–2026T2 | log-OLS | 0,427 (0,006) | 0,431 (0,006) | 1,008 (0,002) | 0,312 |
+| 2025T3–2026T2 | PPML | 0,511 (0,010) | 0,504 (0,009) | 0,986 (0,003) | 0,437 |
+
+Idade, sexo e coorte **não** reduzem o hiato: em log-OLS ele sobe ~1%, em PPML cai ~1–1,5% [VERIFICADO].
+
+**10.2 Oster (log-OLS; curto = E0, longo = PT1).** [VERIFICADO: δ à mão a partir do WLS]
+
+| Janela | R̃ (PT1) | β* (δ = 1; R²max = 1,3 R̃) | δ que zera (1,3 R̃) | β* (δ = 1; R²max = 1) | δ que zera (R²max = 1) |
+|---|---|---|---|---|---|
+| 2012 | 0,122 | −0,477 | **−92,6** | −0,595 | −3,84 |
+| 2025T3–2026T2 | 0,106 | −0,433 | **−188,5** | −0,495 | −6,71 |
+
+O δ é **negativo** porque os observáveis afastam o coeficiente de zero (β̊ = −0,427 → β̃ = −0,431). Sob a hipótese
+de seleção proporcional de Oster, uma omitida que se comporte como os observáveis também afastaria de zero; para zerar,
+a omitida teria de agir no sentido **oposto** ao dos observáveis, com 93 a 189 vezes a força deles (R²max = 1,3 R̃)
+[INFERIDO: leitura da fórmula].
+
+**10.3 Cinelli-Hazlett (log-OLS, PT1).** [VERIFICADO: RV por t²/(t² + gl)]
+
+- RV (q = 1): **24,2%** (2012) e **22,6%** (janela recente). Uma omitida teria de explicar ≥ ~23% da variância
+  residual de raça **e** de ln renda para zerar o hiato.
+- Omitida 3× tão forte quanto idade: hiato ajustado 0,468 (2012) e 0,425 (recente). 3× tão forte quanto sexo: 0,435 e
+  0,404. Nenhuma referência chega perto de zerar.
+- Idade e sexo são referências **fracas** (R² parcial com raça ≤ 0,005): o limite diz pouco sobre omitidas de
+  **origem** (riqueza familiar, escola dos pais, região de nascimento), que é o que importa (§9).
+
+**10.4 PT2 (corresidentes; viés de corresidência).** Hiato log-OLS na subamostra: E0 0,278 → PT1 0,268 → PT2 0,199
+(janela recente); 0,366 → 0,363 → 0,274 (2012).
+
+| Janela | Escala | Redução PT2 vs E0 (subamostra) | IC 95% | H3 |
+|---|---|---|---|---|
+| 2025T3–2026T2 | log-OLS | 28,3% | 26,0 a 30,6 | confirmada |
+| 2025T3–2026T2 | PPML | 33,2% | 30,1 a 36,2 | confirmada |
+| 2012 | log-OLS | 25,2% | 23,5 a 27,0 | confirmada |
+| 2012 | PPML | 30,9% | 28,7 a 33,1 | confirmada |
+
+**H3 confirmada** [VERIFICADO no ponto; IC por influência sem segundo cálculo]: entre corresidentes, a escolaridade dos
+pais está associada a ~28% (log) a ~33% (PPML) do hiato. Vale só para quem mora com os pais (sobretudo jovens; hiato
+bruto menor que em P1). Oster nessa subamostra (curto = E0, longo = PT2): δ = 6,2 (1,3 R̃) e 0,32 (R²max = 1); RV
+13,9%.
+
+**10.5 H1 × H2 — regra literal dá H2; Desvio 27.**
+
+| Janela | PT1/E0 | Regra "≥ 0,90" | δ (1,3 R̃) | Regra "δ > 1" | Regra literal |
+|---|---|---|---|---|---|
+| 2012 | 1,017 | passa | −92,6 | **falha** | H2 |
+| 2025T3–2026T2 | 1,008 | passa | −188,5 | **falha** | H2 |
+
+A regra da §8 não previu δ negativo. Lida literalmente, ela diz "parte relevante do hiato acompanha diferenças
+pré-tratamento" (H2) justamente quando os pré-tratamento **aumentam** o hiato. A regra não foi reinterpretada: o
+resultado literal está registrado (H2) e a questão vai ao Felipe como Desvio 27 (ESTADO.md). A proposta é ler a
+condição como |δ| > 1 ou δ < 0 (nenhuma omitida com seleção proporcional zera), o que daria H1.
+
+**10.6 Exploratória (fora do FDR): + UF de residência.** O hiato cai para 0,312 (log-OLS; razão 0,73) e 0,437 (PPML;
+0,85). A UF de residência é mediadora contaminada (migração depende de renda) e não substitui a região de nascimento
+(Desvio 24).
+
+**10.7 Tabela D8 (pré-tratamento × mediadora):** `docs/auditoria/r8_f3_d8_classificacao.csv`. Pré-tratamento: idade,
+sexo, coorte, escolaridade dos pais (subamostra). Mediadoras: instrução própria, território, horas, vínculo, ocupação,
+atividade. Para as mediadoras, a queda do coeficiente é "parte associada (decomposição descritiva)", nunca robustez a
+omitidas.
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+Propostas; dependem do Felipe (§14) e do Desvio 27.
+
+- "Idade, sexo e coorte não reduzem o hiato (log-OLS: razão 1,01; PPML: 0,99)."
+- "Para anular o hiato, uma característica omitida teria de explicar cerca de 23% da variância residual da cor e da
+  renda (Cinelli-Hazlett, modelo só com idade, sexo e coorte). Esse limite não cobre bem omitidas de origem
+  familiar, porque idade e sexo são referências fracas."
+- "Entre adultos que moram com os pais, a escolaridade dos pais está associada a cerca de 28% (log) a 33% (razão de
+  médias) do hiato; o resultado vale só para esse grupo."
+- "Instrução, ocupação, território e vínculo são mediadoras: a queda do hiato ao incluí-las é decomposição descritiva,
+  não teste de robustez." Oster e Cinelli-Hazlett com mediadoras (δ = 0,85; RV 7,0% do D1.4) saem das fichas.
 
 ## 12. Afirmações proibidas
 
@@ -113,6 +192,7 @@ escolaridade dos pais pela ligação do H1 (`bloco_eh`).
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-13 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-11-13 | Claude Code | seções 10–11 depois de rodar; Desvio 27 (δ negativo) |
 
 ## 14. Decisões do Felipe
 
