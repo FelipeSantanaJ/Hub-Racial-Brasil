@@ -82,6 +82,14 @@ def test_callaway_santanna_recupera_efeito_escalonado():
     assert media["pós (t ≥ g, até 2019)"] == pytest.approx(3.0, abs=0.3)
 
 
+def test_base_media_so_com_anos_estimados():
+    """Desfecho sem 2009 (Y2): a base média é a média de 2010 e 2011, com pesos que somam −1."""
+    anos_d = [a for a in G.ANOS if a not in (2009, G.BASE)]
+    c = G.pesos_contraste(anos_d, [2016, 2017, 2018, 2019], [2009, 2010, 2011])
+    assert c.sum() == pytest.approx(0.0, abs=1e-12)
+    assert c[anos_d.index(2010)] == pytest.approx(-0.5)
+
+
 def test_contraste_base_media_e_identidade_dos_limites():
     df = _painel_es(4.0)
     df["Y3"] = 10.0 - 0.5 * df["tratada"] * (df["ano"] >= 2013) + np.random.default_rng(5).normal(0, 0.2, len(df))

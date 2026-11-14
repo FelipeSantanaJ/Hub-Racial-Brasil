@@ -210,8 +210,10 @@ def event_study(df: pd.DataFrame, y: str, pesos: bool = True) -> dict:
 
 
 def pesos_contraste(anos_d: list[int], anos: list[int], base: list[int] = ()) -> np.ndarray:
-    """c tal que c'δ = média dos δ em `anos` − média dos δ em `base` (vazia = contra 2012, o ano omitido)."""
+    """c tal que c'δ = média dos δ em `anos` − média dos δ em `base` (vazia = contra 2012, o ano omitido). A média da
+    base usa só os anos estimados (Y2 não tem 2009: base média = 2010–2011)."""
     c = np.array([1.0 / len(anos) if a in anos else 0.0 for a in anos_d])
+    base = [a for a in base if a in anos_d]
     if len(base):
         c -= np.array([1.0 / len(base) if a in base else 0.0 for a in anos_d])
     return c

@@ -57,6 +57,7 @@ def es_statsmodels(x: pd.DataFrame, y: str, pesos: bool = True) -> tuple[pd.Seri
 def _theta(delta: pd.Series, v: pd.DataFrame, anos: list[int], base: list[int]) -> tuple[float, float]:
     c = pd.Series(0.0, index=delta.index)
     c[anos] += 1 / len(anos)
+    base = [a for a in base if a in delta.index]  # anos-base sem estimativa (Y2 em 2009) saem da média
     if base:
         c[base] -= 1 / len(base)
     return float(c @ delta), float(np.sqrt(c @ v @ c))
