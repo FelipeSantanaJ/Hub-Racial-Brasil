@@ -1,0 +1,38 @@
+{
+ "T2_bruta": {
+  "D1": -2.79856143014244,
+  "D2": -2.625906500010652,
+  "D3": -2.800796116800951
+ },
+ "T3_bruta": {
+  "D1": 1.3186664154240724,
+  "D2": 1.4590634518575705,
+  "D3": 1.5340879169454782
+ },
+ "T2_condicional": {
+  "D1": 0.455965329336113,
+  "D2": 0.1599935930132702,
+  "D3": 0.22443033802279455
+ },
+ "T3_condicional": {
+  "D1": 0.1812300779208661,
+  "D2": 0.28927120745152013,
+  "D3": 0.32696995174093024
+ },
+ "H1_H2": "H2 (a definição não importa)",
+ "H3_H4_por_definicao": {
+  "D1": {
+   "leitura": "sinal não identificado sem suposições fortes sobre o atrito",
+   "ic_im_exclui_zero": false
+  },
+  "D2": {
+   "leitura": "sinal não identificado sem suposições fortes sobre o atrito",
+   "ic_im_exclui_zero": false
+  },
+  "D3": {
+   "leitura": "sinal não identificado sem suposições fortes sobre o atrito",
+   "ic_im_exclui_zero": false
+  }
+ },
+ "leitura_condicional_H42_mantida": true
+}

@@ -105,7 +105,9 @@ Fase 3 (branch `rumo8/fase3`, a partir de `rumo8/fase2` @ d70dcc6; ver Desvio 26
 - 13/11/2026 · Desvio 27 · d3920c5 · Felipe: "ler a condição, pode seguir" → R8.3.2 = H1 · nada
 - 13/11/2026 · 3.3 · 9ac79d1 · (d) com INSE médio da escola: r_d 0,27–0,49; **H2'** (r_d < 0,5) em 5º LP, 5º MT, 9º MT, EM MT; "não distinguível de metade" em 9º LP (0,488) e EM LP (0,467); H2'' em nenhuma. **H3'** em todas (|(f) − (d)| < 0,02 DP). 9º LP reproduz a Passada B ((d) 0,2067). LOO muda ≤ 0,0004. Verificação: 6/6 pontos; EP bootstrap falha em 3/6 (Desvio 28) · Felipe: Desvio 28, §11
 - 13/11/2026 · 3.4 · 9ac79d1 · Pearson 0,586 < 0,6 → **"H1 refutada pelo critério"**; Spearman 0,604; disatenuada 0,783 (λ Censo 0,94, PNADC 0,60), só como ressalva; Brasil +3,3 p.p. (EMD 6,5). Cortes por exclusão (Desvio 29) · Felipe: §11
-- Próximo (sessão nova): 3.5 (H4.2: regerar pares com VD4009 aberto, D1–D3, Manski, sem 2020–21), 3.6 (H3.4/INVENTARIO), 3.7 (D4.4), 3.8 (supressão); depois, reescrever as fichas D1/D8/E3/I1 e fechar o relatório da fase
+- 13/11/2026 · integridade · — · hashes de 00_MESTRE, ANEXO_B, ANEXO_C conferem · nada
+- 13/11/2026 · 3.5 · 120a7d6 (código, antes de rodar) + commit dos resultados · pares regerados com VD4009 aberto (`data/raw/pnadc_pares_r835/`, todos os elegíveis); D1 reproduz o H4.2 publicado. T2 bruta Negra − Branca −2,80 / −2,63 / −2,80 (D1/D2/D3) → **H2 (definição não importa)**; condicional +0,46 / +0,16 / +0,22 → leitura "quase desaparece" **mantida**; T3 bruta 1,32 / 1,46 / 1,53. Manski pior caso ≈ [−18; 15] e limitada (½–2×) [−6,2; 0,5] / [−5,5; 0,15] / [−5,8; 0,10] → **H3 e H4 refutadas: sinal não identificado sem suposições fortes sobre o atrito**. Sem 2020–21: bruta mais negativa (−3,1), nada muda. IC de Imbens–Manski acrescentado ao lado (fora da regra). Verificação 54/54 (≤ 7,4e-13) · Felipe: §11 da R8.3.5
+- Próximo (sessão nova): 3.6 (H3.4/INVENTARIO), 3.7 (D4.4), 3.8 (supressão); depois, reescrever as fichas D1/D8/E3/I1 e fechar o relatório da fase. Pendentes do Felipe: Desvios 28 e 29; §11 de R8.3.1–R8.3.5
 
 ## Desvios do plano
 

@@ -6,9 +6,11 @@
 - PT1 log-OLS por `statsmodels` WLS; δ de Oster à mão a partir dos R² e β do WLS; RV por t²/(t² + gl); 1e-9.
 - R8.3.3: (d) por `statsmodels` WLS nas 6 combinações (1e-9); EP de r_d delta × bootstrap de escolas (10% relativo).
 - R8.3.4: Pearson/Spearman por `scipy`; disatenuada em SQL; hiatos com corte em SQL direto do microdado (1e-9).
+- R8.3.5: D1 contra o `h42_transicoes` publicado; taxas/diferenças de D2 e D3 e limites de Manski em SQL direto dos
+  pares; condicional de T2 (D2, D3) por `statsmodels` WLS (1e-9).
 
 Uso:
-    python -m src.auditoria.r8_f3_verif [--so 31 32 33 34]
+    python -m src.auditoria.r8_f3_verif [--so 31 32 33 34 35]
 """
 from __future__ import annotations
 
@@ -20,7 +22,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
-from src.auditoria.r8_f3_ppml import SAIDA, micro_f3
+from src.auditoria.r8_f3_ppml import REPO_ROOT, SAIDA, micro_f3
 from src.auditoria.r8_f3_pretrat import coorte, montar
 from src.processing.agregacoes_pnadc import DEFLATOR_PATH, PARQUET_GLOB
 from src.processing.bloco_d import BLOCOS, JANELAS, _amostra_p1, montar_x
@@ -183,6 +185,52 @@ def verif_34(con) -> None:
         registra(f"R8.3.4 hiato PNADC {modo} {rot} (SQL)", ct.loc[(modo, rot), "pnadc"], float(pz), 1e-9)
 
 
+def verif_35(con) -> None:
+    """R8.3.5: D1 contra o H4.2 publicado; D2/D3 e Manski em SQL direto dos pares; condicional de T2 por WLS."""
+    from src.auditoria.r8_f3_h42 import DEFS, PARES_R
+    from src.processing.bloco_integracao import _x_h42
+    tr = pd.read_csv(SAIDA / "r8_f3_h42_transicoes.csv")
+    mk = pd.read_csv(SAIDA / "r8_f3_h42_manski.csv")
+    tr = tr[tr["periodo"] == "2012–2026"].set_index(["definicao", "transicao", "raca", "medida"])["estimativa"]
+    mk = mk[mk["periodo"] == "2012–2026"].set_index(["definicao", "transicao", "raca"])
+    pub = pd.read_parquet(REPO_ROOT / "data" / "processed" / "h42_transicoes.parquet")
+    pub = pub[(pub["periodo"] == "2012–2026") & (pub["pesos"] == "V1028 de t")]
+    pub["tr"] = pub["transicao"].str[:2]
+    for _, r in pub[pub["tr"].isin(["T2", "T3"])].iterrows():
+        registra(f"R8.3.5 D1 {r['tr']} {r['raca']} {r['medida'][:20]} (H4.2 publicado)",
+                 tr.loc[("D1", r["tr"], r["raca"], r["medida"])], float(r["estimativa"]), 1e-9)
+    arq = (PARES_R / "[0-9]*.parquet").as_posix()
+    for dfn in ("D2", "D3"):
+        for t, (orig, dest) in DEFS[dfn].items():
+            o, s = ", ".join(f"'{x}'" for x in orig), ", ".join(f"'{x}'" for x in dest)
+            q = con.execute(f"""
+                SELECT raca, 100 * SUM(w * (estado1 IN ({s}))::INT) FILTER (WHERE estado1 IS NOT NULL)
+                                 / SUM(w) FILTER (WHERE estado1 IS NOT NULL) AS p,
+                       SUM(w) FILTER (WHERE estado1 IS NOT NULL) / SUM(w) AS f
+                FROM read_parquet('{arq}') WHERE estado0 IN ({o}) GROUP BY raca""").df().set_index("raca")
+            for r in ("Branca", "Negra", "Indígena"):
+                registra(f"R8.3.5 {dfn} {t} {r} taxa (SQL)", tr.loc[(dfn, t, r, "% que transita")], q.loc[r, "p"], 1e-9)
+            lo = {r: q.loc[r, "p"] * q.loc[r, "f"] for r in q.index}
+            hi = {r: lo[r] + 100 * (1 - q.loc[r, "f"]) for r in q.index}
+            for r in ("Negra", "Indígena"):
+                registra(f"R8.3.5 {dfn} {t} {r} − Branca bruta (SQL)", tr.loc[(dfn, t, f"{r} − Branca", "diferença bruta (p.p.)")],
+                         q.loc[r, "p"] - q.loc["Branca", "p"], 1e-9)
+                m = mk.loc[(dfn, t, f"{r} − Branca")]
+                registra(f"R8.3.5 {dfn} {t} {r} − Branca Manski inf. (à mão)", m["inferior"], lo[r] - hi["Branca"], 1e-9)
+                registra(f"R8.3.5 {dfn} {t} {r} − Branca Manski sup. (à mão)", m["superior"], hi[r] - lo["Branca"], 1e-9)
+            if t == "T2":
+                d = con.execute(f"SELECT * FROM read_parquet('{arq}') WHERE estado0 IN ({o}) AND estado1 IS NOT NULL").df()
+                anos, ufs = sorted(d["ano"].unique()), sorted(d["uf"].astype(str).unique())
+                X = _x_h42(d, anos, ufs)
+                y = 100 * d["estado1"].isin(dest).to_numpy(float)
+                b = sm.WLS(y, X, weights=d["w"].to_numpy(float)).fit().params
+                for j, r in ((1, "Negra"), (2, "Indígena")):
+                    registra(f"R8.3.5 {dfn} T2 {r} − Branca condicional (WLS)",
+                             tr.loc[(dfn, "T2", f"{r} − Branca", "diferença com idade, sexo, instrução, UF e ano (p.p.)")],
+                             float(b[j]), 1e-9)
+                del d, X
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--so", nargs="*", default=["31", "32", "33", "34"])
@@ -196,6 +244,8 @@ def main() -> None:
         verif_33()
     if "34" in so:
         verif_34(con)
+    if "35" in so:
+        verif_35(con)
     df = pd.DataFrame(LINHAS)
     arq = SAIDA / "r8_f3_verif.csv"
     if arq.exists() and so != {"31", "32", "33", "34"}:  # acrescenta, trocando os itens refeitos

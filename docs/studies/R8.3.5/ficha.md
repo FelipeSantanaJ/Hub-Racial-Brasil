@@ -93,11 +93,67 @@ PNAD Contínua trimestral v2, 2012T1–2026T2 (`pnadc_extraido_v2`), as variáve
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+Rodado em 13/11/2026 (código 120a7d6, commitado antes de rodar; `src/auditoria/r8_f3_h42.py`). Saídas:
+`docs/auditoria/r8_f3_h42_transicoes.csv`, `r8_f3_h42_manski.csv`, `r8_f3_h42_decisao.json`. Pares regerados em
+`data/raw/pnadc_pares_r835/` (fora do git), com todos os elegíveis de t e o estado em t+1 (nulo = não encontrado).
+
+**10.1 Diferença Negra − Branca, 2012–2026, p.p. (EP; q BH na família de 24)** [VERIFICADO]
+
+| | D1 | D2 | D3 |
+|---|---|---|---|
+| T2 bruta | −2,80 (0,12) | −2,63 (0,10) | −2,80 (0,10) |
+| T2 condicional | +0,46 (0,13; q 0,001) | +0,16 (0,10; q 0,16) | +0,22 (0,10; q 0,04) |
+| T3 bruta | +1,32 (0,05) | +1,46 (0,05) | +1,53 (0,05) |
+| T3 condicional | +0,18 (0,05) | +0,29 (0,05) | +0,33 (0,05) |
+
+Indígena − Branca, T2 bruta: −4,56 / −3,71 / −4,05 (EP 0,6–0,7); condicionais com IC incluindo 0 nas três.
+
+**10.2 Regra H1/H2:** as três diferenças brutas de T2 ficam a 0,17 p.p. umas das outras → **H2 (a definição não
+importa)** [VERIFICADO]. D1 reproduz o H4.2 publicado (diferença ≤ 1e-12): a regeração dos pares não mudou nada.
+
+**10.3 Manski (atrito; T2, Negra − Branca, 2012–2026)** — encontrados ≈ 82–83% dos elegíveis nas duas raças.
+
+| | D1 | D2 | D3 |
+|---|---|---|---|
+| Pior caso | [−17,97; 15,21] | [−17,26; 14,65] | [−17,42; 14,49] |
+| IC 95% Imbens–Manski (acréscimo, fora da regra) | [−18,20; 15,42] | [−17,46; 14,83] | [−17,62; 14,67] |
+| Limitada (½–2×, suposição) | [−6,19; 0,54] | [−5,47; 0,15] | [−5,78; 0,10] |
+
+**H3 refutada** (pior caso inclui 0) e **H4 refutada** (a versão limitada também inclui 0, por pouco: o limite
+superior fica em 0,10–0,54) → pela regra, **"o sinal não é identificado sem suposições fortes sobre o atrito"**
+[VERIFICADO]. Em T3 (sem regra pré-registrada, descritivo): pior caso [−13; 17]; limitada [−0,26; 3,08] em D1.
+
+**10.4 Leitura condicional do H4.2:** |condicional de T2| ≤ 1 p.p. em D2 (0,16) e D3 (0,22) → **mantida**
+("com as mesmas características observadas, a diferença quase desaparece") [VERIFICADO]. Em D2 ela deixa de ser
+significativa após FDR.
+
+**10.5 Sensibilidade sem 2020–2021** (pares com t em 2020T1–2021T4 excluídos): T2 bruta fica **mais negativa**
+(−3,08 / −2,90 / −3,10); condicionais quase iguais (0,46 / 0,12 / 0,19); T3 sobe pouco (1,36 / 1,51 / 1,59).
+Nenhuma leitura muda; a limitada de D3 vai a [−6,31; 0,03], ainda com 0 [VERIFICADO]. Que a janela do regime de
+coleta atenue a desvantagem bruta é [INFERIDO] (transições mais raras quando a ocupação é repetida; R8.2.11).
+
+**10.6 Verificação** (`r8_f3_verif.py --so 35`): 54 de 54 itens — D1 × `h42_transicoes` publicado (T2, T3; taxas,
+brutas, condicionais); taxas e brutas de D2/D3 e limites de Manski em SQL direto dos pares; condicional de T2 em
+D2/D3 por `statsmodels` WLS. Maior diferença 7,4e-13. Limitada: pontual, sem EP (não verificada por 2º caminho além
+da fórmula).
+
+**Cadeia de porquês (regra 10):** por que negros sem carteira passam menos para a carteira? Nível 1: a diferença
+bruta (−2,8) vira +0,2 a +0,5 com idade, sexo, instrução, UF e ano → está associada a esses observáveis (mediadoras;
+não "explicada"). Nível 2: por que a composição difere? Instrução e UF são consequências de processos ligados à raça
+(R8.3.2); o painel não tem como ir além. **Ponto de parada: limite do dado** (e o atrito de ~17%, que sozinho
+comporta diferenças de ±15 p.p.).
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+Propostas (aguardam o Felipe):
+
+- "Entre trabalhadores sem carteira, a passagem para a carteira no trimestre seguinte é cerca de 2,6 a 2,8 p.p.
+  menor para negros do que para brancos, com ou sem doméstico e setor público na definição (2012–2026, pessoas
+  reencontradas na visita seguinte)."
+- "Com idade, sexo, instrução, UF e ano iguais, a diferença fica entre +0,2 e +0,5 p.p.; essas características são
+  em parte consequência de processos ligados à raça, e o que sobra não é discriminação medida nem ausência dela."
+- "Cerca de 17% não são reencontrados; sem supor que essa perda é aleatória, os dados não identificam nem o sinal
+  da diferença."
 
 ## 12. Afirmações proibidas
 
@@ -109,6 +165,7 @@ PNAD Contínua trimestral v2, 2012T1–2026T2 (`pnadc_extraido_v2`), as variáve
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-13 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-11-13 | Claude Code | §10 resultados e §11 propostas; acréscimos fora da regra: IC de Imbens–Manski ao lado do pior caso; "sem 2020–2021" = t fora de 2020–2021 |
 
 ## 14. Decisões do Felipe
 
