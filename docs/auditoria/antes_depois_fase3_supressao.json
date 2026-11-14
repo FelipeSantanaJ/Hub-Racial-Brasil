@@ -1,0 +1,3377 @@
+{
+ "total": {
+  "publicaveis_antes": 883099,
+  "publicaveis_depois": 809946,
+  "saem_por_n_kish": 72519,
+  "saem_so_pelo_cv": 634,
+  "entram": 0,
+  "publicadas_com_n_kish_menor_30": 0
+ },
+ "sensibilidade_ep_h_sobre_h_hiatos": {
+  "publicaveis": 10300,
+  "mudam_de_marca": 6536
+ },
+ "tabelas_com_valor_mudado": [],
+ "passada_a_exploratorio": [
+  {
+   "populacao": "18+",
+   "celulas": 54,
+   "aprovadas_regra_antiga": 24,
+   "aprovadas_com_n_kish_menor_30": 9,
+   "aprovadas_regra_nova": 15,
+   "exemplos_n_e_n_kish": [
+    [
+     "51",
+     "Amarela",
+     37,
+     22.7
+    ],
+    [
+     "52",
+     "Amarela",
+     36,
+     27.7
+    ],
+    [
+     "29",
+     "Amarela",
+     44,
+     28.7
+    ],
+    [
+     "31",
+     "Indígena",
+     30,
+     23.8
+    ],
+    [
+     "33",
+     "Indígena",
+     41,
+     8.6
+    ],
+    [
+     "41",
+     "Indígena",
+     34,
+     24.0
+    ],
+    [
+     "21",
+     "Amarela",
+     43,
+     27.2
+    ],
+    [
+     "26",
+     "Amarela",
+     35,
+     29.9
+    ],
+    [
+     "43",
+     "Indígena",
+     31,
+     21.3
+    ]
+   ]
+  },
+  {
+   "populacao": "14+",
+   "celulas": 54,
+   "aprovadas_regra_antiga": 24,
+   "aprovadas_com_n_kish_menor_30": 9,
+   "aprovadas_regra_nova": 15,
+   "exemplos_n_e_n_kish": [
+    [
+     "43",
+     "Indígena",
+     32,
+     22.1
+    ],
+    [
+     "51",
+     "Amarela",
+     37,
+     22.7
+    ],
+    [
+     "21",
+     "Amarela",
+     43,
+     27.2
+    ],
+    [
+     "26",
+     "Amarela",
+     35,
+     29.9
+    ],
+    [
+     "29",
+     "Amarela",
+     45,
+     29.7
+    ],
+    [
+     "31",
+     "Indígena",
+     31,
+     24.8
+    ],
+    [
+     "33",
+     "Indígena",
+     41,
+     8.6
+    ],
+    [
+     "41",
+     "Indígena",
+     35,
+     24.9
+    ],
+    [
+     "52",
+     "Amarela",
+     36,
+     27.7
+    ]
+   ]
+  }
+ ],
+ "tabelas": [
+  {
+   "tabela": "habitacao_hiato_racial.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 144,
+   "n_linhas_depois": 144,
+   "colunas_novas": [
+    "cv_media",
+    "cv_razao",
+    "n_kish",
+    "n_kish_referencia",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 144,
+     "publicaveis_depois": 144,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "habitacao_hiato_racial_genero.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 288,
+   "n_linhas_depois": 288,
+   "colunas_novas": [
+    "cv_media",
+    "cv_razao",
+    "n_kish",
+    "n_kish_referencia",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 288,
+     "publicaveis_depois": 288,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "habitacao_hiato_regional.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 90,
+   "n_linhas_depois": 90,
+   "colunas_novas": [
+    "cv_media",
+    "cv_razao",
+    "n_kish",
+    "n_kish_referencia",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 90,
+     "publicaveis_depois": 90,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_arvore.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 13811,
+   "n_linhas_depois": 13811,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_outro",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 13811,
+     "publicaveis_depois": 12021,
+     "saem_por_n_kish": 1693,
+     "saem_so_pelo_cv": 97,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 8273,
+    "mudam_de_marca": 3748
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_arvore.py",
+     "linhas": [
+      397,
+      601
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "hiato_capital_interior.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 116,
+   "n_linhas_depois": 116,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 116,
+     "publicaveis_depois": 116,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 116,
+    "mudam_de_marca": 0
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_aprofundamentos.py",
+     "linhas": [
+      147
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "hiato_escolaridade_historico_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 406,
+   "n_linhas_depois": 406,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 406,
+     "publicaveis_depois": 406,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 7,
+    "mudam_de_marca": 399
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      1281,
+      3020
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "hiato_escolaridade_historico_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 406,
+   "n_linhas_depois": 406,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 406,
+     "publicaveis_depois": 406,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 395,
+    "mudam_de_marca": 11
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      1275,
+      3020
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "hiato_escolaridade_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 7,
+   "n_linhas_depois": 7,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 7,
+     "publicaveis_depois": 7,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 1,
+    "mudam_de_marca": 6
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_escolaridade_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 7,
+   "n_linhas_depois": 7,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 7,
+     "publicaveis_depois": 7,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 7,
+    "mudam_de_marca": 0
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_faixa_etaria_escolaridade_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 28,
+   "n_linhas_depois": 28,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 28,
+     "publicaveis_depois": 25,
+     "saem_por_n_kish": 3,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 1,
+    "mudam_de_marca": 24
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_faixa_etaria_escolaridade_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 28,
+   "n_linhas_depois": 28,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 28,
+     "publicaveis_depois": 27,
+     "saem_por_n_kish": 1,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 17,
+    "mudam_de_marca": 10
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_faixa_etaria_historico_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 232,
+   "n_linhas_depois": 232,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 232,
+     "publicaveis_depois": 232,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 20,
+    "mudam_de_marca": 212
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      1269,
+      3019
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "hiato_faixa_etaria_historico_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 232,
+   "n_linhas_depois": 232,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 232,
+     "publicaveis_depois": 232,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 232,
+    "mudam_de_marca": 0
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      1263,
+      3019
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "hiato_faixa_etaria_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 4,
+   "n_linhas_depois": 4,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 4,
+     "publicaveis_depois": 4,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 1,
+    "mudam_de_marca": 3
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_faixa_etaria_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 4,
+   "n_linhas_depois": 4,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 4,
+     "publicaveis_depois": 4,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 4,
+    "mudam_de_marca": 0
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_formal_informal.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 116,
+   "n_linhas_depois": 116,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 116,
+     "publicaveis_depois": 116,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 116,
+    "mudam_de_marca": 0
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_aprofundamentos.py",
+     "linhas": [
+      187
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "hiato_genero_escolaridade_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 14,
+   "n_linhas_depois": 14,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 14,
+     "publicaveis_depois": 14,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 2,
+    "mudam_de_marca": 12
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_genero_escolaridade_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 14,
+   "n_linhas_depois": 14,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 14,
+     "publicaveis_depois": 14,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 14,
+    "mudam_de_marca": 0
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_genero_faixa_etaria_escolaridade_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 56,
+   "n_linhas_depois": 56,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 56,
+     "publicaveis_depois": 46,
+     "saem_por_n_kish": 10,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 1,
+    "mudam_de_marca": 45
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_genero_faixa_etaria_escolaridade_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 56,
+   "n_linhas_depois": 56,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 56,
+     "publicaveis_depois": 51,
+     "saem_por_n_kish": 4,
+     "saem_so_pelo_cv": 1,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 30,
+    "mudam_de_marca": 21
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_genero_faixa_etaria_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 8,
+   "n_linhas_depois": 8,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 8,
+     "publicaveis_depois": 8,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 3,
+    "mudam_de_marca": 5
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_genero_faixa_etaria_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 8,
+   "n_linhas_depois": 8,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 8,
+     "publicaveis_depois": 8,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 8,
+    "mudam_de_marca": 0
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_genero_geracao_escolaridade_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 65,
+   "n_linhas_depois": 65,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 65,
+     "publicaveis_depois": 48,
+     "saem_por_n_kish": 17,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 3,
+    "mudam_de_marca": 45
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_genero_geracao_escolaridade_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 67,
+   "n_linhas_depois": 67,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 67,
+     "publicaveis_depois": 53,
+     "saem_por_n_kish": 13,
+     "saem_so_pelo_cv": 1,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 28,
+    "mudam_de_marca": 25
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_genero_geracao_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 10,
+   "n_linhas_depois": 10,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 10,
+     "publicaveis_depois": 8,
+     "saem_por_n_kish": 2,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 2,
+    "mudam_de_marca": 6
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_genero_geracao_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 10,
+   "n_linhas_depois": 10,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 10,
+     "publicaveis_depois": 9,
+     "saem_por_n_kish": 1,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 8,
+    "mudam_de_marca": 1
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_genero_historico_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 116,
+   "n_linhas_depois": 116,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 116,
+     "publicaveis_depois": 116,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 5,
+    "mudam_de_marca": 111
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      1257,
+      3018
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "hiato_genero_historico_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 116,
+   "n_linhas_depois": 116,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 116,
+     "publicaveis_depois": 116,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 116,
+    "mudam_de_marca": 0
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      1251,
+      3018
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "hiato_genero_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 2,
+   "n_linhas_depois": 2,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 2,
+     "publicaveis_depois": 2,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 2,
+    "mudam_de_marca": 0
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_genero_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 2,
+   "n_linhas_depois": 2,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 2,
+     "publicaveis_depois": 2,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 2,
+    "mudam_de_marca": 0
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_geracao_escolaridade_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 33,
+   "n_linhas_depois": 33,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 33,
+     "publicaveis_depois": 25,
+     "saem_por_n_kish": 8,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 3,
+    "mudam_de_marca": 22
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_geracao_escolaridade_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 34,
+   "n_linhas_depois": 34,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 34,
+     "publicaveis_depois": 28,
+     "saem_por_n_kish": 6,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 19,
+    "mudam_de_marca": 9
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_geracao_historico_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 220,
+   "n_linhas_depois": 220,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 220,
+     "publicaveis_depois": 220,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 19,
+    "mudam_de_marca": 201
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      1287,
+      3021
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "hiato_geracao_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 5,
+   "n_linhas_depois": 5,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 5,
+     "publicaveis_depois": 4,
+     "saem_por_n_kish": 1,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 2,
+    "mudam_de_marca": 2
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_geracao_todas.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 5,
+   "n_linhas_depois": 5,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 5,
+     "publicaveis_depois": 5,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 5,
+    "mudam_de_marca": 0
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_por_geracao.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 220,
+   "n_linhas_depois": 220,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 220,
+     "publicaveis_depois": 220,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 219,
+    "mudam_de_marca": 1
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      2993
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "hiato_regional.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 290,
+   "n_linhas_depois": 290,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 290,
+     "publicaveis_depois": 290,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 290,
+    "mudam_de_marca": 0
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      2985
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "hiato_regional_indigena.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 290,
+   "n_linhas_depois": 290,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_indigena",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 290,
+     "publicaveis_depois": 264,
+     "saem_por_n_kish": 21,
+     "saem_so_pelo_cv": 5,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 117,
+    "mudam_de_marca": 147
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_regional_pretaparda.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 1566,
+   "n_linhas_depois": 1566,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_parda",
+    "n_kish_preta",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 1566,
+     "publicaveis_depois": 1566,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 96,
+    "mudam_de_marca": 1470
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "hiato_setor_publico_privado.parquet",
+   "publica": "hiato",
+   "n_linhas_antes": 116,
+   "n_linhas_depois": 116,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish_branca",
+    "n_kish_negra",
+    "publicavel"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 116,
+     "publicaveis_depois": 116,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "sensibilidade_ep_h_sobre_h": {
+    "publicaveis": 116,
+    "mudam_de_marca": 0
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      2998
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "alfabetizacao.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 3344,
+   "n_linhas_depois": 3344,
+   "colunas_novas": [
+    "n_kish_alfabetizado"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_alfabetizado": {
+     "publicaveis_antes": 2944,
+     "publicaveis_depois": 2804,
+     "saem_por_n_kish": 140,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "por_nivel_e_raca": {
+    "brasil|Amarela": [
+     574,
+     505
+    ],
+    "brasil|Branca": [
+     580,
+     580
+    ],
+    "brasil|Ignorado": [
+     50,
+     35
+    ],
+    "brasil|Indígena": [
+     580,
+     524
+    ],
+    "brasil|Parda": [
+     580,
+     580
+    ],
+    "brasil|Preta": [
+     580,
+     580
+    ]
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      2990
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "desalento_subutilizacao.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 105969,
+   "n_linhas_depois": 105969,
+   "colunas_novas": [
+    "n_kish_desalento",
+    "n_kish_forca_potencial"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_desalento": {
+     "publicaveis_antes": 18062,
+     "publicaveis_depois": 17914,
+     "saem_por_n_kish": 148,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    },
+    "publicavel_forca_potencial": {
+     "publicaveis_antes": 31173,
+     "publicaveis_depois": 30532,
+     "saem_por_n_kish": 641,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "por_nivel_e_raca": {
+    "brasil|Amarela": [
+     7,
+     6
+    ],
+    "brasil|Branca": [
+     579,
+     579
+    ],
+    "brasil|Ignorado": [
+     0,
+     0
+    ],
+    "brasil|Indígena": [
+     38,
+     28
+    ],
+    "brasil|Parda": [
+     580,
+     580
+    ],
+    "brasil|Preta": [
+     566,
+     566
+    ],
+    "regiao|Amarela": [
+     3,
+     2
+    ],
+    "regiao|Branca": [
+     2004,
+     2004
+    ],
+    "regiao|Ignorado": [
+     0,
+     0
+    ],
+    "regiao|Indígena": [
+     10,
+     4
+    ],
+    "regiao|Parda": [
+     2239,
+     2239
+    ],
+    "regiao|Preta": [
+     826,
+     825
+    ],
+    "rm_sp|Amarela": [
+     0,
+     0
+    ],
+    "rm_sp|Branca": [
+     10,
+     10
+    ],
+    "rm_sp|Ignorado": [
+     0,
+     0
+    ],
+    "rm_sp|Indígena": [
+     0,
+     0
+    ],
+    "rm_sp|Parda": [
+     0,
+     0
+    ],
+    "rm_sp|Preta": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Amarela": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Branca": [
+     159,
+     159
+    ],
+    "sp_capital_interior|Ignorado": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Indígena": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Parda": [
+     54,
+     54
+    ],
+    "sp_capital_interior|Preta": [
+     0,
+     0
+    ],
+    "uf|Amarela": [
+     0,
+     0
+    ],
+    "uf|Branca": [
+     3437,
+     3383
+    ],
+    "uf|Ignorado": [
+     0,
+     0
+    ],
+    "uf|Indígena": [
+     0,
+     0
+    ],
+    "uf|Parda": [
+     6637,
+     6622
+    ],
+    "uf|Preta": [
+     913,
+     853
+    ]
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      2991
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "desocupacao_por_escolaridade.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 1218,
+   "n_linhas_depois": 1218,
+   "colunas_novas": [
+    "n_kish_desocupacao"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_desocupacao": {
+     "publicaveis_antes": 890,
+     "publicaveis_depois": 889,
+     "saem_por_n_kish": 1,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_aprofundamentos.py",
+     "linhas": [
+      160
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "escolaridade.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 544540,
+   "n_linhas_depois": 544540,
+   "colunas_novas": [
+    "n_kish_populacao"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_populacao": {
+     "publicaveis_antes": 223909,
+     "publicaveis_depois": 195583,
+     "saem_por_n_kish": 28326,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "por_nivel_e_raca": {
+    "brasil|Amarela": [
+     1141,
+     715
+    ],
+    "brasil|Branca": [
+     3808,
+     3733
+    ],
+    "brasil|Ignorado": [
+     23,
+     2
+    ],
+    "brasil|Indígena": [
+     990,
+     422
+    ],
+    "brasil|Parda": [
+     3824,
+     3768
+    ],
+    "brasil|Preta": [
+     3440,
+     3248
+    ],
+    "regiao|Amarela": [
+     622,
+     218
+    ],
+    "regiao|Branca": [
+     17119,
+     16296
+    ],
+    "regiao|Ignorado": [
+     2,
+     0
+    ],
+    "regiao|Indígena": [
+     425,
+     57
+    ],
+    "regiao|Parda": [
+     17212,
+     16456
+    ],
+    "regiao|Preta": [
+     12204,
+     10036
+    ],
+    "rm_sp|Amarela": [
+     17,
+     2
+    ],
+    "rm_sp|Branca": [
+     3886,
+     3215
+    ],
+    "rm_sp|Ignorado": [
+     0,
+     0
+    ],
+    "rm_sp|Indígena": [
+     0,
+     0
+    ],
+    "rm_sp|Parda": [
+     2707,
+     2100
+    ],
+    "rm_sp|Preta": [
+     615,
+     367
+    ],
+    "sp_capital_interior|Amarela": [
+     43,
+     2
+    ],
+    "sp_capital_interior|Branca": [
+     5270,
+     4744
+    ],
+    "sp_capital_interior|Ignorado": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Indígena": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Parda": [
+     4156,
+     3492
+    ],
+    "sp_capital_interior|Preta": [
+     1333,
+     943
+    ],
+    "uf|Amarela": [
+     312,
+     125
+    ],
+    "uf|Branca": [
+     55067,
+     47691
+    ],
+    "uf|Ignorado": [
+     0,
+     0
+    ],
+    "uf|Indígena": [
+     24,
+     1
+    ],
+    "uf|Parda": [
+     70414,
+     63869
+    ],
+    "uf|Preta": [
+     19255,
+     14081
+    ]
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_extremos.py",
+     "linhas": [
+      38
+     ],
+     "arquivo_usa_publicavel": false
+    },
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      1306,
+      1314,
+      2979
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "faixas_salario_minimo.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 174,
+   "n_linhas_depois": 174,
+   "colunas_novas": [
+    "n_kish_acima_3sm",
+    "n_kish_ate_1sm",
+    "n_kish_ate_2sm"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_ate_1sm": {
+     "publicaveis_antes": 174,
+     "publicaveis_depois": 174,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    },
+    "publicavel_ate_2sm": {
+     "publicaveis_antes": 174,
+     "publicaveis_depois": 174,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    },
+    "publicavel_acima_3sm": {
+     "publicaveis_antes": 174,
+     "publicaveis_depois": 174,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_aprofundamentos.py",
+     "linhas": [
+      200
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "horas_trabalhadas.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 105969,
+   "n_linhas_depois": 105969,
+   "colunas_novas": [
+    "n_kish_horas",
+    "n_kish_renda_hora"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_horas": {
+     "publicaveis_antes": 51957,
+     "publicaveis_depois": 48021,
+     "saem_por_n_kish": 3936,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    },
+    "publicavel_renda_hora": {
+     "publicaveis_antes": 50817,
+     "publicaveis_depois": 47246,
+     "saem_por_n_kish": 3571,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "por_nivel_e_raca": {
+    "brasil|Amarela": [
+     439,
+     326
+    ],
+    "brasil|Branca": [
+     580,
+     580
+    ],
+    "brasil|Ignorado": [
+     21,
+     12
+    ],
+    "brasil|Indígena": [
+     372,
+     261
+    ],
+    "brasil|Parda": [
+     580,
+     580
+    ],
+    "brasil|Preta": [
+     575,
+     570
+    ],
+    "regiao|Amarela": [
+     720,
+     382
+    ],
+    "regiao|Branca": [
+     2839,
+     2761
+    ],
+    "regiao|Ignorado": [
+     7,
+     3
+    ],
+    "regiao|Indígena": [
+     449,
+     196
+    ],
+    "regiao|Parda": [
+     2894,
+     2877
+    ],
+    "regiao|Preta": [
+     2449,
+     2302
+    ],
+    "rm_sp|Amarela": [
+     45,
+     17
+    ],
+    "rm_sp|Branca": [
+     931,
+     911
+    ],
+    "rm_sp|Ignorado": [
+     0,
+     0
+    ],
+    "rm_sp|Indígena": [
+     0,
+     0
+    ],
+    "rm_sp|Parda": [
+     889,
+     844
+    ],
+    "rm_sp|Preta": [
+     512,
+     436
+    ],
+    "sp_capital_interior|Amarela": [
+     154,
+     41
+    ],
+    "sp_capital_interior|Branca": [
+     1033,
+     1003
+    ],
+    "sp_capital_interior|Ignorado": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Indígena": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Parda": [
+     1000,
+     949
+    ],
+    "sp_capital_interior|Preta": [
+     688,
+     602
+    ],
+    "uf|Amarela": [
+     315,
+     183
+    ],
+    "uf|Branca": [
+     12356,
+     11754
+    ],
+    "uf|Ignorado": [
+     5,
+     2
+    ],
+    "uf|Indígena": [
+     93,
+     23
+    ],
+    "uf|Parda": [
+     13650,
+     13105
+    ],
+    "uf|Preta": [
+     8361,
+     7301
+    ]
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      2989
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "informalidade.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 105969,
+   "n_linhas_depois": 105969,
+   "colunas_novas": [
+    "n_kish_carteira",
+    "n_kish_estatutario_militar",
+    "n_kish_previdencia"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_carteira": {
+     "publicaveis_antes": 42799,
+     "publicaveis_depois": 39670,
+     "saem_por_n_kish": 3129,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    },
+    "publicavel_estatutario_militar": {
+     "publicaveis_antes": 27070,
+     "publicaveis_depois": 26310,
+     "saem_por_n_kish": 760,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    },
+    "publicavel_previdencia": {
+     "publicaveis_antes": 50562,
+     "publicaveis_depois": 47494,
+     "saem_por_n_kish": 3068,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "por_nivel_e_raca": {
+    "brasil|Amarela": [
+     322,
+     224
+    ],
+    "brasil|Branca": [
+     579,
+     579
+    ],
+    "brasil|Ignorado": [
+     15,
+     3
+    ],
+    "brasil|Indígena": [
+     288,
+     176
+    ],
+    "brasil|Parda": [
+     580,
+     580
+    ],
+    "brasil|Preta": [
+     556,
+     554
+    ],
+    "regiao|Amarela": [
+     249,
+     94
+    ],
+    "regiao|Branca": [
+     2612,
+     2564
+    ],
+    "regiao|Ignorado": [
+     0,
+     0
+    ],
+    "regiao|Indígena": [
+     99,
+     13
+    ],
+    "regiao|Parda": [
+     2724,
+     2709
+    ],
+    "regiao|Preta": [
+     2110,
+     1989
+    ],
+    "rm_sp|Amarela": [
+     0,
+     0
+    ],
+    "rm_sp|Branca": [
+     883,
+     821
+    ],
+    "rm_sp|Ignorado": [
+     0,
+     0
+    ],
+    "rm_sp|Indígena": [
+     0,
+     0
+    ],
+    "rm_sp|Parda": [
+     734,
+     692
+    ],
+    "rm_sp|Preta": [
+     440,
+     344
+    ],
+    "sp_capital_interior|Amarela": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Branca": [
+     1005,
+     973
+    ],
+    "sp_capital_interior|Ignorado": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Indígena": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Parda": [
+     892,
+     841
+    ],
+    "sp_capital_interior|Preta": [
+     597,
+     532
+    ],
+    "uf|Amarela": [
+     106,
+     19
+    ],
+    "uf|Branca": [
+     10393,
+     9752
+    ],
+    "uf|Ignorado": [
+     0,
+     0
+    ],
+    "uf|Indígena": [
+     1,
+     0
+    ],
+    "uf|Parda": [
+     11289,
+     10828
+    ],
+    "uf|Preta": [
+     6325,
+     5383
+    ]
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_aprofundamentos.py",
+     "linhas": [
+      279
+     ],
+     "arquivo_usa_publicavel": false
+    },
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      2988
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "ocupacao.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 105969,
+   "n_linhas_depois": 105969,
+   "colunas_novas": [
+    "n_kish_desocupacao"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_desocupacao": {
+     "publicaveis_antes": 34175,
+     "publicaveis_depois": 33421,
+     "saem_por_n_kish": 754,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "por_nivel_e_raca": {
+    "brasil|Amarela": [
+     81,
+     77
+    ],
+    "brasil|Branca": [
+     579,
+     579
+    ],
+    "brasil|Ignorado": [
+     1,
+     1
+    ],
+    "brasil|Indígena": [
+     78,
+     72
+    ],
+    "brasil|Parda": [
+     580,
+     580
+    ],
+    "brasil|Preta": [
+     561,
+     560
+    ],
+    "regiao|Amarela": [
+     9,
+     5
+    ],
+    "regiao|Branca": [
+     2517,
+     2505
+    ],
+    "regiao|Ignorado": [
+     0,
+     0
+    ],
+    "regiao|Indígena": [
+     8,
+     3
+    ],
+    "regiao|Parda": [
+     2618,
+     2615
+    ],
+    "regiao|Preta": [
+     1941,
+     1876
+    ],
+    "rm_sp|Amarela": [
+     0,
+     0
+    ],
+    "rm_sp|Branca": [
+     705,
+     669
+    ],
+    "rm_sp|Ignorado": [
+     0,
+     0
+    ],
+    "rm_sp|Indígena": [
+     0,
+     0
+    ],
+    "rm_sp|Parda": [
+     667,
+     634
+    ],
+    "rm_sp|Preta": [
+     139,
+     119
+    ],
+    "sp_capital_interior|Amarela": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Branca": [
+     864,
+     834
+    ],
+    "sp_capital_interior|Ignorado": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Indígena": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Parda": [
+     812,
+     787
+    ],
+    "sp_capital_interior|Preta": [
+     322,
+     311
+    ],
+    "uf|Amarela": [
+     0,
+     0
+    ],
+    "uf|Branca": [
+     7770,
+     7630
+    ],
+    "uf|Ignorado": [
+     0,
+     0
+    ],
+    "uf|Indígena": [
+     1,
+     1
+    ],
+    "uf|Parda": [
+     10800,
+     10605
+    ],
+    "uf|Preta": [
+     3122,
+     2958
+    ]
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_aprofundamentos.py",
+     "linhas": [
+      277
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "renda.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 105969,
+   "n_linhas_depois": 105969,
+   "colunas_novas": [
+    "n_kish_renda",
+    "n_kish_renda_efetiva"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_renda": {
+     "publicaveis_antes": 51158,
+     "publicaveis_depois": 47519,
+     "saem_por_n_kish": 3639,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    },
+    "publicavel_renda_efetiva": {
+     "publicaveis_antes": 50996,
+     "publicaveis_depois": 47419,
+     "saem_por_n_kish": 3577,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "por_nivel_e_raca": {
+    "brasil|Amarela": [
+     430,
+     320
+    ],
+    "brasil|Branca": [
+     580,
+     580
+    ],
+    "brasil|Ignorado": [
+     20,
+     11
+    ],
+    "brasil|Indígena": [
+     344,
+     255
+    ],
+    "brasil|Parda": [
+     580,
+     580
+    ],
+    "brasil|Preta": [
+     575,
+     570
+    ],
+    "regiao|Amarela": [
+     677,
+     376
+    ],
+    "regiao|Branca": [
+     2831,
+     2754
+    ],
+    "regiao|Ignorado": [
+     7,
+     3
+    ],
+    "regiao|Indígena": [
+     416,
+     184
+    ],
+    "regiao|Parda": [
+     2894,
+     2877
+    ],
+    "regiao|Preta": [
+     2429,
+     2289
+    ],
+    "rm_sp|Amarela": [
+     45,
+     17
+    ],
+    "rm_sp|Branca": [
+     911,
+     892
+    ],
+    "rm_sp|Ignorado": [
+     0,
+     0
+    ],
+    "rm_sp|Indígena": [
+     0,
+     0
+    ],
+    "rm_sp|Parda": [
+     875,
+     833
+    ],
+    "rm_sp|Preta": [
+     511,
+     436
+    ],
+    "sp_capital_interior|Amarela": [
+     146,
+     41
+    ],
+    "sp_capital_interior|Branca": [
+     1028,
+     1000
+    ],
+    "sp_capital_interior|Ignorado": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Indígena": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Parda": [
+     993,
+     944
+    ],
+    "sp_capital_interior|Preta": [
+     683,
+     601
+    ],
+    "uf|Amarela": [
+     303,
+     183
+    ],
+    "uf|Branca": [
+     12058,
+     11546
+    ],
+    "uf|Ignorado": [
+     5,
+     2
+    ],
+    "uf|Indígena": [
+     87,
+     22
+    ],
+    "uf|Parda": [
+     13518,
+     12993
+    ],
+    "uf|Preta": [
+     8212,
+     7210
+    ]
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_aprofundamentos.py",
+     "linhas": [
+      79
+     ],
+     "arquivo_usa_publicavel": false
+    },
+    {
+     "arquivo": "src/processing/graficos_arvore.py",
+     "linhas": [
+      396,
+      596
+     ],
+     "arquivo_usa_publicavel": false
+    },
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      155,
+      2978
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "renda_completa.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 20377,
+   "n_linhas_depois": 20377,
+   "colunas_novas": [
+    "n_kish_renda"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_renda": {
+     "publicaveis_antes": 11063,
+     "publicaveis_depois": 9935,
+     "saem_por_n_kish": 1128,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "por_nivel_e_raca": {
+    "brasil|Amarela": [
+     562,
+     331
+    ],
+    "brasil|Branca": [
+     3531,
+     3398
+    ],
+    "brasil|Ignorado": [
+     6,
+     0
+    ],
+    "brasil|Indígena": [
+     392,
+     134
+    ],
+    "brasil|Parda": [
+     3580,
+     3438
+    ],
+    "brasil|Preta": [
+     2992,
+     2634
+    ]
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_arvore.py",
+     "linhas": [
+      397,
+      599
+     ],
+     "arquivo_usa_publicavel": false
+    },
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      2981
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "renda_completa_geracao.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 20735,
+   "n_linhas_depois": 20735,
+   "colunas_novas": [
+    "n_kish_renda"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_renda": {
+     "publicaveis_antes": 10364,
+     "publicaveis_depois": 9169,
+     "saem_por_n_kish": 1195,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "por_nivel_e_raca": {
+    "brasil|Amarela": [
+     634,
+     270
+    ],
+    "brasil|Branca": [
+     3306,
+     3144
+    ],
+    "brasil|Ignorado": [
+     5,
+     0
+    ],
+    "brasil|Indígena": [
+     420,
+     114
+    ],
+    "brasil|Parda": [
+     3245,
+     3113
+    ],
+    "brasil|Preta": [
+     2754,
+     2528
+    ]
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_arvore.py",
+     "linhas": [
+      397,
+      600
+     ],
+     "arquivo_usa_publicavel": false
+    },
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      3005
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "renda_multidimensional_faixa.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 2869,
+   "n_linhas_depois": 2869,
+   "colunas_novas": [
+    "n_kish_renda"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_renda": {
+     "publicaveis_antes": 1440,
+     "publicaveis_depois": 1257,
+     "saem_por_n_kish": 183,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      3003
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "renda_multidimensional_geracao.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 2830,
+   "n_linhas_depois": 2830,
+   "colunas_novas": [
+    "n_kish_renda"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_renda": {
+     "publicaveis_antes": 1398,
+     "publicaveis_depois": 1220,
+     "saem_por_n_kish": 178,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      3004
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "renda_por_escolaridade.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 143157,
+   "n_linhas_depois": 143157,
+   "colunas_novas": [
+    "n_kish_renda",
+    "n_kish_renda_efetiva"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_renda": {
+     "publicaveis_antes": 70192,
+     "publicaveis_depois": 63645,
+     "saem_por_n_kish": 6547,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    },
+    "publicavel_renda_efetiva": {
+     "publicaveis_antes": 70129,
+     "publicaveis_depois": 63605,
+     "saem_por_n_kish": 6524,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "por_nivel_e_raca": {
+    "brasil|Amarela": [
+     486,
+     298
+    ],
+    "brasil|Branca": [
+     812,
+     812
+    ],
+    "brasil|Ignorado": [
+     21,
+     10
+    ],
+    "brasil|Indígena": [
+     448,
+     210
+    ],
+    "brasil|Parda": [
+     812,
+     812
+    ],
+    "brasil|Preta": [
+     811,
+     811
+    ],
+    "regiao|Amarela": [
+     517,
+     274
+    ],
+    "regiao|Branca": [
+     3993,
+     3924
+    ],
+    "regiao|Ignorado": [
+     6,
+     2
+    ],
+    "regiao|Indígena": [
+     304,
+     108
+    ],
+    "regiao|Parda": [
+     4052,
+     4028
+    ],
+    "regiao|Preta": [
+     3789,
+     3552
+    ],
+    "rm_sp|Amarela": [
+     100,
+     67
+    ],
+    "rm_sp|Branca": [
+     1282,
+     1197
+    ],
+    "rm_sp|Ignorado": [
+     0,
+     0
+    ],
+    "rm_sp|Indígena": [
+     0,
+     0
+    ],
+    "rm_sp|Parda": [
+     1274,
+     1111
+    ],
+    "rm_sp|Preta": [
+     499,
+     342
+    ],
+    "sp_capital_interior|Amarela": [
+     202,
+     87
+    ],
+    "sp_capital_interior|Branca": [
+     1427,
+     1350
+    ],
+    "sp_capital_interior|Ignorado": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Indígena": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Parda": [
+     1447,
+     1337
+    ],
+    "sp_capital_interior|Preta": [
+     837,
+     622
+    ],
+    "uf|Amarela": [
+     249,
+     151
+    ],
+    "uf|Branca": [
+     16654,
+     15206
+    ],
+    "uf|Ignorado": [
+     2,
+     1
+    ],
+    "uf|Indígena": [
+     62,
+     17
+    ],
+    "uf|Parda": [
+     20511,
+     19572
+    ],
+    "uf|Preta": [
+     9595,
+     7744
+    ]
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_aprofundamentos.py",
+     "linhas": [
+      98
+     ],
+     "arquivo_usa_publicavel": false
+    },
+    {
+     "arquivo": "src/processing/graficos_arvore.py",
+     "linhas": [
+      396,
+      597
+     ],
+     "arquivo_usa_publicavel": false
+    },
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      2980
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "renda_por_geracao.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 105569,
+   "n_linhas_depois": 105569,
+   "colunas_novas": [
+    "n_kish_renda"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_renda": {
+     "publicaveis_antes": 47614,
+     "publicaveis_depois": 44422,
+     "saem_por_n_kish": 3192,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "por_nivel_e_raca": {
+    "brasil|Amarela": [
+     403,
+     352
+    ],
+    "brasil|Branca": [
+     552,
+     549
+    ],
+    "brasil|Ignorado": [
+     23,
+     15
+    ],
+    "brasil|Indígena": [
+     349,
+     276
+    ],
+    "brasil|Parda": [
+     544,
+     536
+    ],
+    "brasil|Preta": [
+     507,
+     494
+    ],
+    "regiao|Amarela": [
+     660,
+     365
+    ],
+    "regiao|Branca": [
+     2512,
+     2463
+    ],
+    "regiao|Ignorado": [
+     10,
+     5
+    ],
+    "regiao|Indígena": [
+     406,
+     170
+    ],
+    "regiao|Parda": [
+     2471,
+     2421
+    ],
+    "regiao|Preta": [
+     2204,
+     2112
+    ],
+    "rm_sp|Amarela": [
+     16,
+     6
+    ],
+    "rm_sp|Branca": [
+     864,
+     833
+    ],
+    "rm_sp|Ignorado": [
+     0,
+     0
+    ],
+    "rm_sp|Indígena": [
+     0,
+     0
+    ],
+    "rm_sp|Parda": [
+     827,
+     802
+    ],
+    "rm_sp|Preta": [
+     596,
+     510
+    ],
+    "sp_capital_interior|Amarela": [
+     108,
+     17
+    ],
+    "sp_capital_interior|Branca": [
+     942,
+     912
+    ],
+    "sp_capital_interior|Ignorado": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Indígena": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Parda": [
+     868,
+     845
+    ],
+    "sp_capital_interior|Preta": [
+     725,
+     660
+    ],
+    "uf|Amarela": [
+     311,
+     187
+    ],
+    "uf|Branca": [
+     11239,
+     10795
+    ],
+    "uf|Ignorado": [
+     8,
+     3
+    ],
+    "uf|Indígena": [
+     83,
+     17
+    ],
+    "uf|Parda": [
+     11951,
+     11672
+    ],
+    "uf|Preta": [
+     8435,
+     7405
+    ]
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_arvore.py",
+     "linhas": [
+      396,
+      598
+     ],
+     "arquivo_usa_publicavel": false
+    },
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      2992
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "sobrequalificacao.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 23109,
+   "n_linhas_depois": 23109,
+   "colunas_novas": [
+    "n_kish_sobrequalificado"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel_sobrequalificado": {
+     "publicaveis_antes": 1461,
+     "publicaveis_depois": 1461,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "por_nivel_e_raca": {
+    "brasil|Amarela": [
+     0,
+     0
+    ],
+    "brasil|Branca": [
+     116,
+     116
+    ],
+    "brasil|Ignorado": [
+     0,
+     0
+    ],
+    "brasil|Indígena": [
+     0,
+     0
+    ],
+    "brasil|Parda": [
+     116,
+     116
+    ],
+    "brasil|Preta": [
+     76,
+     76
+    ],
+    "regiao|Amarela": [
+     0,
+     0
+    ],
+    "regiao|Branca": [
+     370,
+     370
+    ],
+    "regiao|Ignorado": [
+     0,
+     0
+    ],
+    "regiao|Indígena": [
+     0,
+     0
+    ],
+    "regiao|Parda": [
+     379,
+     379
+    ],
+    "regiao|Preta": [
+     21,
+     21
+    ],
+    "rm_sp|Amarela": [
+     0,
+     0
+    ],
+    "rm_sp|Branca": [
+     0,
+     0
+    ],
+    "rm_sp|Ignorado": [
+     0,
+     0
+    ],
+    "rm_sp|Indígena": [
+     0,
+     0
+    ],
+    "rm_sp|Parda": [
+     0,
+     0
+    ],
+    "rm_sp|Preta": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Amarela": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Branca": [
+     46,
+     46
+    ],
+    "sp_capital_interior|Ignorado": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Indígena": [
+     0,
+     0
+    ],
+    "sp_capital_interior|Parda": [
+     3,
+     3
+    ],
+    "sp_capital_interior|Preta": [
+     0,
+     0
+    ],
+    "uf|Amarela": [
+     0,
+     0
+    ],
+    "uf|Branca": [
+     258,
+     258
+    ],
+    "uf|Ignorado": [
+     0,
+     0
+    ],
+    "uf|Indígena": [
+     0,
+     0
+    ],
+    "uf|Parda": [
+     76,
+     76
+    ],
+    "uf|Preta": [
+     0,
+     0
+    ]
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_fase1.py",
+     "linhas": [
+      3000
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "t4_decimos_renda_domiciliar.parquet",
+   "publica": "nível",
+   "n_linhas_antes": 616,
+   "n_linhas_depois": 616,
+   "colunas_novas": [
+    "n_kish_no_decimo"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 556,
+     "publicaveis_depois": 548,
+     "saem_por_n_kish": 8,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_onda1.py",
+     "linhas": [
+      206
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "c123_racaxsexo_celulas.parquet",
+   "publica": "nível e diferença",
+   "n_linhas_antes": 7888,
+   "n_linhas_depois": 7888,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 7888,
+     "publicaveis_depois": 7888,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_onda2.py",
+     "linhas": [
+      141,
+      165
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "c5_trabalho_domestico.parquet",
+   "publica": "nível e diferença",
+   "n_linhas_antes": 1450,
+   "n_linhas_depois": 1450,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 1394,
+     "publicaveis_depois": 1367,
+     "saem_por_n_kish": 27,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_onda2.py",
+     "linhas": [
+      230
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "e1_escolarizacao_idade.parquet",
+   "publica": "nível e diferença",
+   "n_linhas_antes": 2118,
+   "n_linhas_depois": 2118,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 1934,
+     "publicaveis_depois": 1392,
+     "saem_por_n_kish": 48,
+     "saem_so_pelo_cv": 494,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": [
+    {
+     "arquivo": "src/processing/graficos_onda4.py",
+     "linhas": [
+      56
+     ],
+     "arquivo_usa_publicavel": false
+    }
+   ]
+  },
+  {
+   "tabela": "h1_corresidencia.parquet",
+   "publica": "nível e diferença",
+   "n_linhas_antes": 190,
+   "n_linhas_depois": 190,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 175,
+     "publicaveis_depois": 175,
+     "saem_por_n_kish": 0,
+     "saem_so_pelo_cv": 0,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": []
+  },
+  {
+   "tabela": "s03_perfil_fora_populacao_referencia.parquet",
+   "publica": "nível e diferença",
+   "n_linhas_antes": 1260,
+   "n_linhas_depois": 1260,
+   "colunas_novas": [
+    "cv_razao",
+    "n_kish"
+   ],
+   "colunas_que_sumiram": [],
+   "valores_que_mudaram": {},
+   "marcas": {
+    "publicavel": {
+     "publicaveis_antes": 1215,
+     "publicaveis_depois": 1160,
+     "saem_por_n_kish": 19,
+     "saem_so_pelo_cv": 36,
+     "entram": 0,
+     "publicadas_com_n_kish_menor_30": 0
+    }
+   },
+   "consumidores": []
+  }
+ ]
+}

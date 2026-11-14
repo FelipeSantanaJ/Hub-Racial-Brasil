@@ -2,10 +2,10 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "hiato_genero_historico_pretaparda.parquet",
   "n_linhas": 116,
-  "gerado_em": "2026-11-02T12:24:46.968712+00:00",
+  "gerado_em": "2026-11-14T20:18:34.654967+00:00",
   "codigo": {
-    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
-    "modulo": "__main__"
+    "commit": "9a20f2bcfe2cf187bb9aea72acc353be6e75e692",
+    "modulo": "src.processing.agregacoes_pnadc"
   },
   "insumos": {
     "chave": "trimestral_v2",
@@ -23,5 +23,12 @@
     "ano",
     "trimestre"
   ],
-  "alfa": 0.05
+  "alfa": 0.05,
+  "regra_supressao": {
+    "n_minimo": 30,
+    "cv_maximo": 0.3,
+    "n": "n_kish = (Σw)²/Σw² no denominador do indicador",
+    "descricao": "Estimativa publicável só se n efetivo de Kish ≥ 30 no denominador do indicador E CV design-based (linearização Estrato/UPA) do estimando publicado ≤ 30%: CV da estimativa para nível; CV da razão das duas médias (EP(R)/R) para hiato, com n_kish ≥ 30 nos dois grupos. Estimativa zero ou CV indefinido ⇒ não publicável. Valores não são apagados: filtrar pela coluna publicavel_<ind>.",
+    "decisao": "Ficha R8.3.8 (Rumo ao 8, Fase 3; CV da razão aceito pelo Felipe em 13/11/2026); substitui n ≥ 30 do Ponto de parada 3, 13/10/2026"
+  }
 }

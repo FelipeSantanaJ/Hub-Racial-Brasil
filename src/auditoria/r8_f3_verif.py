@@ -10,9 +10,10 @@
   pares; condicional de T2 (D2, D3) por `statsmodels` WLS (1e-9).
 - R8.3.6: preços (mediana ponderada) e médias/razões em DuckDB direto dos `.txt` da POF, com o leiaute do programa
   de leitura do IBGE (1e-9); EP da razão por bootstrap Rao–Wu de UPAs (200; 10% relativo).
+- R8.3.8: n_kish e CV da razão em DuckDB direto do microdado bruto (1e-9; 1e-6 relativo).
 
 Uso:
-    python -m src.auditoria.r8_f3_verif [--so 31 32 33 34 35 36]
+    python -m src.auditoria.r8_f3_verif [--so 31 32 33 34 35 36 37 38]
 """
 from __future__ import annotations
 
@@ -431,6 +432,65 @@ def verif_37(con) -> None:
              float(pub.loc["renda do setor: branca ÷ grupo 2 − 1, dentro do município (%)", "valor"]), 1e-9)
 
 
+def verif_38(con) -> None:
+    """R8.3.8: n_kish das células de nível e CV da razão das células de hiato, em DuckDB direto do microdado
+    bruto (sem a `base` do gerador), 2026T2. n_kish: `renda.parquet`, UF × {Indígena, Amarela} × sexo × faixa
+    (1e-9). CV da razão: `hiato_regional_pretaparda` (27 UFs) e `hiato_regional_indigena` (5 regiões), variância
+    de z_R por Estrato/UPA em SQL (1e-6 relativo) e por `variancia_linearizada` aplicada a z_R (1e-6 relativo)."""
+    from src.inference import variancia
+    proc = REPO_ROOT / "data" / "processed"
+    src = f"""read_parquet('{PARQUET_GLOB}', hive_partitioning = 1) m
+              JOIN read_parquet('{DEFLATOR_PATH}') d ON m.ano = d.ano AND m.trimestre = d.trimestre AND m.UF = d.UF"""
+    faixa = """CASE WHEN m.V2009 BETWEEN 14 AND 17 THEN '14-17' WHEN m.V2009 BETWEEN 18 AND 24 THEN '18-24'
+                    WHEN m.V2009 BETWEEN 25 AND 39 THEN '25-39' WHEN m.V2009 BETWEEN 40 AND 59 THEN '40-59'
+                    ELSE '60+' END"""
+    nk = con.execute(f"""
+        SELECT m.UF AS geografia, CASE m.V2010 WHEN '3' THEN 'Amarela' ELSE 'Indígena' END AS raca_cor,
+               CASE m.V2007 WHEN '1' THEN 'Homem' ELSE 'Mulher' END AS sexo, {faixa} AS faixa_etaria,
+               SUM(m.V1028) ^ 2 / SUM(m.V1028 ^ 2) AS nk
+        FROM {src}
+        WHERE m.ano = 2026 AND m.trimestre = 2 AND m.V2010 IN ('3', '5') AND {pop.REFERENCIA_14MAIS.sql('m')}
+        GROUP BY ALL""").df()
+    r = pd.read_parquet(proc / "renda.parquet")
+    r = r[(r["ano"] == 2026) & (r["trimestre"] == 2) & (r["nivel_geografico"] == "uf")
+          & r["raca_cor"].isin(["Indígena", "Amarela"]) & (r["n_renda"] > 0)]
+    j = r.merge(nk, on=["geografia", "raca_cor", "sexo", "faixa_etaria"], how="outer", indicator=True)
+    assert (j["_merge"] == "both").all(), "células de n_kish não casam"
+    dif = float((j["n_kish_renda"] - j["nk"]).abs().max())
+    registra(f"R8.3.8 n_kish UF × Indígena/Amarela × sexo × faixa 2026T2 ({len(j)} células; máx. dif.)",
+             float(j["n_kish_renda"].sum()), float(j["n_kish_renda"].sum()) + dif, 1e-9)
+    for tabela, geo_col, geo_sql, a, b, cods in (
+            ("hiato_regional_pretaparda", "UF", "m.UF", "Preta", "Parda", ("2", "4")),
+            ("hiato_regional_indigena", "regiao", None, "Branca", "Indígena", ("1", "5"))):
+        pub = pd.read_parquet(proc / f"{tabela}.parquet")
+        pub = pub[(pub["ano"] == 2026) & (pub["trimestre"] == 2)]
+        micro = con.execute(f"""
+            SELECT m.UF, m.V2010 AS cor, m.V1028 AS w, m.VD4016 * d.deflator_habitual AS y,
+                   CAST(m.UPA AS VARCHAR) AS upa, CAST(m.Estrato AS VARCHAR) AS est
+            FROM {src}
+            WHERE m.ano = 2026 AND m.trimestre = 2 AND m.V2010 IN ('{cods[0]}', '{cods[1]}')
+              AND {pop.REFERENCIA.sql('m')}""").df()
+        micro["regiao"] = micro["UF"].str[0].map({"1": "Norte", "2": "Nordeste", "3": "Sudeste", "4": "Sul",
+                                                  "5": "Centro-Oeste"})
+        micro["geo"] = micro["UF"] if geo_sql else micro["regiao"]
+        piores = {"sql": 0.0, "numpy": 0.0}
+        for _, lin in pub.iterrows():
+            c = micro[micro["geo"] == lin[geo_col]]
+            ia, ib = (c["cor"] == cods[0]).to_numpy(), (c["cor"] == cods[1]).to_numpy()
+            y, w = c["y"].to_numpy(float), c["w"].to_numpy(float)
+            ma, mb = np.average(y[ia], weights=w[ia]), np.average(y[ib], weights=w[ib])
+            z = (np.where(ia, w * (y - ma), 0.0) / w[ia].sum()) / ma - (np.where(ib, w * (y - mb), 0.0) / w[ib].sum()) / mb
+            cv_sql = np.sqrt(var_sql(con, z, c["upa"], c["est"]))
+            v_np, _ = variancia.variancia_linearizada(z, c["upa"].to_numpy(object), c["est"].to_numpy(object))
+            for k, v in (("sql", cv_sql), ("numpy", np.sqrt(v_np))):
+                piores[k] = max(piores[k], abs(v - lin["cv_razao"]) / lin["cv_razao"])
+            nka = w[ia].sum() ** 2 / (w[ia] ** 2).sum()
+            assert abs(nka - lin[f"n_kish_{a.lower().replace('í', 'i')}"]) < 1e-9 * max(nka, 1)
+        for k in ("sql", "numpy"):
+            registra(f"R8.3.8 CV da razão {tabela} 2026T2 ({len(pub)} células; {k}; máx. dif. relativa)",
+                     1.0, 1.0 + piores[k], 1e-6)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--so", nargs="*", default=["31", "32", "33", "34"])
@@ -450,6 +510,8 @@ def main() -> None:
         verif_36(con)
     if "37" in so:
         verif_37(con)
+    if "38" in so:
+        verif_38(con)
     df = pd.DataFrame(LINHAS)
     arq = SAIDA / "r8_f3_verif.csv"
     if arq.exists() and so != {"31", "32", "33", "34"}:  # acrescenta, trocando os itens refeitos
