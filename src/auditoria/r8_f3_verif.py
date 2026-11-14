@@ -124,6 +124,40 @@ def verif_32(con) -> None:
         registra(f"R8.3.2 RV (q = 1) {janela} (t²/(t² + gl))", pub_rv, rv, 1e-9)
 
 
+def rao_wu_rd(X_a: np.ndarray, X_d: np.ndarray, y: np.ndarray, w: np.ndarray, escola, estrato,
+              n_boot: int = 200, semente: int = 20261114) -> float:
+    """EP de r_d = (d)/(a) por bootstrap reescalado de Rao–Wu (Desvio 28, opção b, troca pós-resultado): em cada
+    estrato, n_h − 1 escolas sorteadas com reposição, peso × n_h/(n_h − 1) × vezes sorteada; estratos de escola única
+    juntados num só pseudoestrato."""
+    g, esc = pd.factorize(escola)
+    est = pd.factorize(pd.Series(estrato).groupby(g).first().to_numpy())[0]
+    n_h = np.bincount(est)
+    est = np.where(n_h[est] == 1, -1, est)  # pseudoestrato das escolas únicas
+    membros = [np.flatnonzero(est == h) for h in np.unique(est)]
+
+    def somas(X):
+        k = X.shape[1]
+        Xw = X * w[:, None]
+        G = np.zeros((len(esc), k, k))
+        for j in range(k):
+            for l in range(j, k):
+                G[:, j, l] = G[:, l, j] = np.bincount(g, weights=Xw[:, j] * X[:, l], minlength=len(esc))
+        v = np.column_stack([np.bincount(g, weights=Xw[:, j] * y, minlength=len(esc)) for j in range(k)])
+        return G, v
+    (Ga, va), (Gd, vd) = somas(X_a), somas(X_d)
+    rng = np.random.default_rng(semente)
+    r = []
+    for _ in range(n_boot):
+        mult = np.zeros(len(esc))
+        for mem in membros:
+            n = len(mem)
+            np.add.at(mult, rng.choice(mem, size=n - 1, replace=True), n / (n - 1))
+        ba = np.linalg.solve(np.einsum("s,sjk->jk", mult, Ga), mult @ va)
+        bd = np.linalg.solve(np.einsum("s,sjk->jk", mult, Gd), mult @ vd)
+        r.append(bd[1] / ba[1])
+    return float(np.std(r, ddof=1))
+
+
 def verif_33() -> None:
     from src.auditoria.r8_f3_saeb import especificacoes, ler
     from src.processing.bloco_eh_externos import SERIES
@@ -143,6 +177,11 @@ def verif_33() -> None:
             d = dec[(dec["serie"] == rot) & (dec["disciplina"] == disc)].iloc[0]
             registra(f"R8.3.3 EP r_d {rot} {disc}: delta × bootstrap de escolas no estrato", d["ep_r_d"],
                      d["ep_r_d_bootstrap"], 0.10, relativa=True)
+            Xs = especificacoes(sub, "inse_escola")
+            rw = rao_wu_rd(Xs["a"], Xs["d"], sub["prof"].to_numpy(float), sub["peso"].to_numpy(float),
+                           sub["escola"].to_numpy(), sub["estrato"].to_numpy())
+            registra(f"R8.3.3 EP r_d {rot} {disc}: delta × bootstrap Rao–Wu (Desvio 28 b)", d["ep_r_d"], rw, 0.10,
+                     relativa=True)
             if serie == "9EF" and disc == "LP":
                 registra("R8.3.3 (d) 9º LP × Passada B (0,207, arredondado)", pub["estimativa"], 0.207, 5e-4)
             del m, sub
