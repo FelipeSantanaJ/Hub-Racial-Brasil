@@ -19,7 +19,7 @@ Status possíveis: NAO_INICIADA · EM_ANDAMENTO · AGUARDANDO_APROVACAO · APROV
 | 0 | Baseline e ambiente | APROVADA | rumo8/fase0 · PR #17 | 01/11/2026 | 01/11/2026 | 01/11/2026: "aprovo a fase 0" — aprovada por Felipe |
 | 1 | Inferência e engenharia | APROVADA | rumo8/fase1 | 01/11/2026 | 02/11/2026 | 02/11/2026: "aprovo a fase 1" — aprovada por Felipe |
 | 2 | Estimando, população e rivais da queda de 2021 | APROVADA | rumo8/fase2 | 08/11/2026 | 08/11/2026 | 09/11/2026: "aprovo a Fase 2" — aprovada por Felipe |
-| 3 | Decomposição, mediadoras e escala | EM_ANDAMENTO | rumo8/fase3 | 13/11/2026 | | |
+| 3 | Decomposição, mediadoras e escala | AGUARDANDO_APROVACAO | rumo8/fase3 | 13/11/2026 | 14/11/2026 | |
 | 4 | Desenho causal (G1) | NAO_INICIADA | rumo8/fase4 | | | |
 | 5 | Trilha educacional (EF1–EF8) | NAO_INICIADA | rumo8/fase5 | | | |
 | 6 | Saúde, habitação e violência | NAO_INICIADA | rumo8/fase6 | | | |
@@ -110,12 +110,15 @@ Fase 3 (branch `rumo8/fase3`, a partir de `rumo8/fase2` @ d70dcc6; ver Desvio 26
 - Próximo (sessão nova): 3.6 (H3.4/INVENTARIO), 3.7 (D4.4), 3.8 (supressão); depois, reescrever as fichas D1/D8/E3/I1 e fechar o relatório da fase. Pendentes do Felipe: Desvio 29; §11 de R8.3.1–R8.3.5
 - 14/11/2026 · Desvio 28 (b) · 84fe34c + commit desta data · EP de r_d reverificado por Rao–Wu: 6/6 a 10% · nada
 - 14/11/2026 · integridade · — · hashes de 00_MESTRE, ANEXO_B, ANEXO_C conferem · nada
-- 14/11/2026 · 3.6 · cfbc56a (correspondência e código, antes de rodar; Desvio 30) + eff1730 · 32/32 bens com preço; razão do estoque de bens duráveis Branca ÷ Negra **1,627** (IC 1,591–1,662) → **H1 refutada pelo critério, vale H2** (menos desigual que a moradia); depreciação 1,633; sem veículos 1,348. Verificação 54/54 (SQL ≤ 1,1e-15; EP Rao–Wu ≤ 9,5%) · Felipe: §11 da R8.3.6
+- 14/11/2026 · 3.6 · cfbc56a (correspondência e código, antes de rodar; Desvio 30) + eff1730 · 32/32 bens com preço; razão do estoque de bens duráveis Branca ÷ Negra **1,627** (IC 1,591–1,662) → **H1 refutada pelo critério, vale H2** (menos desigual que a moradia); depreciação 1,633; sem veículos 1,348. Verificação 54/54 (SQL ≤ 1,1e-15; EP Rao–Wu ≤ 9,5%) [corrigido em 14/11: são 53 itens, todos ok; erro de contagem] · Felipe: §11 da R8.3.6
 - 14/11/2026 · 3.7 · 0a6efbc (código, antes de rodar) + commit dos resultados · amostra comum (2.216 municípios): D − aleatório setor 0,179 (~458 pessoas), subdistrito 0,076, distrito 0,065 → distrito/setor 0,36 → **H1 (separação local)**; renda do entorno +28,5% → +6,3% (0,22) → **H3 refutada**; ≥ 1 mi: 0,26/0,19/0,09 (≈ Passada B). Verificação 17/17 (SQL ≤ 1,7e-13; reproduz o D4.4 publicado) · Felipe: §11 da R8.3.7
 - Próximo (sessão nova): 3.8 (supressão por n_kish ≥ 30 e CV do estimando; regenerar com árvore limpa); depois reescrever as fichas D1/D8/E3/I1, `verificacoes_fase3.md` (a partir de `r8_f3_verif.csv`) e `relatorio_fase3.md`. Pendentes do Felipe: Desvio 29; §11 de R8.3.1–R8.3.7
 - 14/11/2026 · integridade · — · hashes de 00_MESTRE, ANEXO_B, ANEXO_C conferem · nada
 - 14/11/2026 · 3.8 · 2a33f02 (inventário, antes do código) + 9a20f2b (código, antes de regenerar) + fd6608c (62 tabelas regeneradas, árvore limpa) + 0c53535 (ficha) · **aceite passa**: 0 células publicáveis com n_kish < 30 (`tests/test_supressao_kish.py`, 62/62; suíte 253 passed). Só a marca muda (valores iguais a ≤ 1e-12). Publicáveis 883.099 → 809.946: saem 72.519 por n_kish e 634 só pelo CV (494 no E1); nenhuma entra. As 40 tabelas de hiato por célula ganham `publicavel` (19.242 → 17.358; Branca × Indígena na `hiato_arvore`: 1.961 de 3.470). Os 9 casos da Passada A reproduzidos à parte (54 células, 24 → 15 aprovadas; não estão em tabela publicada). Sensibilidade EP(H)/|H|: 10.300 hiatos publicáveis, 6.536 mudam. Verificação 5/5 (n_kish exato; CV da razão ≤ 1,8e-15 em SQL e NumPy). Achado: nenhum gráfico filtra `publicavel` (Desvio 31) · Felipe: §11 e §14 da R8.3.8; Desvio 31
 - Próximo (sessão nova): reescrever as fichas D1/D8/E3/I1 (aceite da fase), `verificacoes_fase3.md` (a partir de `r8_f3_verif.csv`) e `relatorio_fase3.md`; marcar AGUARDANDO_APROVACAO. Pendentes do Felipe: Desvios 29 e 31; §11 de R8.3.1–R8.3.8
+- 14/11/2026 · integridade · — · hashes de 00_MESTRE, ANEXO_B, ANEXO_C conferem · nada
+- 14/11/2026 · fechamento · 894c71c · `src/auditoria/r8_f3_relatorio.py` gera `relatorio_fase3.md`, `verificacoes_fase3.md` (180 de 183; as 3 falhas são o bootstrap original do Desvio 28, substituído), adendos 10B em D1 (PPML × log; D1.4 retirada como sensibilidade), D8 (tabela pré-tratamento × mediadora; D8.1 revisto), E3 (contexto da escola; H2/H3 "não refutadas com o contexto da escola"), I1 ("refutada pelo critério"; cortes de renda), remissões em H4.2/H3.4/D4.4 e §11 propostas de R8.3.6/R8.3.7. Arredondamentos digitados à mão corrigidos em R8.3.1 (EP 0,010 → 0,009) e R8.3.3 (0,248 → 0,247; 0,137 → 0,136). Aceite: 5 de 5 nas fichas/tabelas; "nenhuma célula publicada com n_kish < 30" vale para tabelas, não para gráficos (Desvio 31). Suíte 253 passed · Felipe: §11 de R8.3.1–R8.3.8 e propostas dos adendos; Desvios 26, 29, 31; "aprovo a Fase 3"
+- Fase 3 concluída; relatório em `docs/auditoria/relatorio_fase3.md` · AGUARDANDO_APROVACAO
 
 ## Desvios do plano
 
@@ -158,6 +161,9 @@ Fase 3 (branch `rumo8/fase3`, a partir de `rumo8/fase2` @ d70dcc6; ver Desvio 26
 ## Critérios de manchete disparados
 
 <!-- registrado pela Fase 2 e seguintes: critério, resultado, manchete resultante -->
+
+- C4, I1 (13/11/2026; registrado no fechamento da Fase 3): Pearson entre UFs 0,586 < 0,6 → **"H1 refutada pelo critério"**; disatenuada 0,78 só como ressalva (R8.3.4; ficha I1 §10 e adendo 10B).
+- C2, resíduo (14/11/2026): publicável só nas duas escalas (PPML 16,2% de renda média; log-OLS 9,9%), "associado a", sem "discriminação" (D1/D8, adendos 10B).
 
 - C5, Indígena (08/11/2026): discrepância não explicada pela regra pré-fixada (resíduo 12,2; IC 1,1 a 23,3; não proxy 47%) → **PNADC fora de toda peça sobre renda indígena**. Na ordem inversa, passaria; vale a pré-fixada, confirmada pelo Felipe em 13/11/2026 ("restante está aprovado").
 - C1, queda (08/11/2026; pontuais verificados; LI e EPs por bootstrap sem segundo cálculo): LI = 3,09, faixa [8,08; 12,48], IC [3,09; 17,20] → **degrau "mantida com par de contexto"**. Sensibilidades que trocam o degrau para "não afirmável": Manski; quem troca com a média da origem; parcela imputada oculta de 5% ou mais. Sem IC, seria "sem ressalva".
