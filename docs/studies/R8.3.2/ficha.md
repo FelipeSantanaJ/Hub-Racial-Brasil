@@ -157,7 +157,11 @@ bruto menor que em P1). Oster nessa subamostra (curto = E0, longo = PT2): δ = 6
 A regra da §8 não previu δ negativo. Lida literalmente, ela diz "parte relevante do hiato acompanha diferenças
 pré-tratamento" (H2) justamente quando os pré-tratamento **aumentam** o hiato. A regra não foi reinterpretada: o
 resultado literal está registrado (H2) e a questão vai ao Felipe como Desvio 27 (ESTADO.md). A proposta é ler a
-condição como |δ| > 1 ou δ < 0 (nenhuma omitida com seleção proporcional zera), o que daria H1.
+condição como δ > 1 ou δ < 0 (nenhuma omitida com seleção proporcional zera), o que daria H1.
+
+**Decisão (Felipe, 13/11/2026: "ler a condição"):** a condição passa a ser δ > 1 ou δ < 0. Nas duas janelas,
+PT1/E0 ≥ 0,90 e δ < 0 → **H1** (o hiato é robusto a confundidores pré-tratamento **observáveis**; vale a ressalva da
+§9 sobre omitidas de origem). A leitura literal (H2) fica registrada acima.
 
 **10.6 Exploratória (fora do FDR): + UF de residência.** O hiato cai para 0,312 (log-OLS; razão 0,73) e 0,437 (PPML;
 0,85). A UF de residência é mediadora contaminada (migração depende de renda) e não substitui a região de nascimento
@@ -198,3 +202,5 @@ Propostas; dependem do Felipe (§14) e do Desvio 27.
 
 - 13/11/2026, antes de rodar: "aceito as sugestões" — Desvio 24 aceito: modelo pré-tratamento = idade, sexo e coorte;
   educação dos pais só na subamostra corresidente; UF de residência só como exploratória.
+- 13/11/2026, depois de rodar: "ler a condição, pode seguir" — Desvio 27: condição de H1 lida como δ > 1 ou δ < 0;
+  resultado H1 nas duas janelas. Seção 11 ainda sem decisão.
