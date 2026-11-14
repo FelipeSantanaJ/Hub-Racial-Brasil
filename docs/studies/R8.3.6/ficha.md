@@ -83,7 +83,28 @@ o H3.4: registra que a razão ≈ 2 da moradia não é confirmada por outra prox
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+Rodado em 14/11/2026 (código e correspondência em cfbc56a, antes de rodar). Saídas: `docs/auditoria/r8_f3_pof_*.csv`,
+`r8_f3_pof_decisao.json`. Os 32 bens têm preço (0% de itens sem preço); menor base: máquina de lavar louças (30
+aquisições como novo). Automóvel R$ 33.933, motocicleta R$ 6.992 (mediana ponderada, R$ jan/2018).
+
+| Especificação | Branca (R$/pessoa) | Negra | Branca ÷ Negra (IC 95%) | Branca ÷ Indígena (IC 95%) |
+|---|---|---|---|---|
+| **Principal: preço de novo** | 15.316 | 9.416 | **1,627** (1,591–1,662) | 1,828 (1,571–2,085) |
+| Depreciação 15% a.a., piso 10% | 8.036 | 4.919 | 1,633 (1,592–1,675) | 1,817 (1,536–2,099) |
+| Sem veículos (regra literal, Desvio 30) | 5.860 | 4.346 | 1,348 (1,329–1,368) | 1,423 (1,287–1,559) |
+
+Médias aritméticas por pessoa (valor da UC ÷ moradores da UC), moradores da POF 2017–2018, pesos `PESO_FINAL`.
+
+- **Regra:** 1,627 < 1,7 → **H1 refutada pelo critério; vale H2** (bens duráveis menos desiguais que a moradia)
+  [VERIFICADO]. O IC inteiro fica abaixo de 1,7. A depreciação não muda a leitura (1,633).
+- Os veículos carregam a desigualdade do estoque: sem eles, a razão cai para 1,35 [VERIFICADO]. Que isso reflita
+  difusão do consumo durável antes do patrimônio é [HIPÓTESE].
+- O preço único nacional comprime a razão (§9); a direção do viés é contra H3 e **a favor** de H2, então o resultado
+  não descarta que a razão real em valor de mercado seja maior [INFERIDO].
+- Indígena: n = 888, IC largo; só ressalva.
+- **Verificação:** 32 preços, 9 médias e 6 razões em DuckDB direto dos `.txt` com o leiaute do programa de leitura
+  do IBGE (≤ 1,1e-15); EP das razões por bootstrap Rao–Wu de UPAs, 200 réplicas: 6/6 dentro de 10% (maior diferença
+  9,5%, Branca ÷ Negra principal; bootstrap maior).
 
 ## 11. Afirmações permitidas
 

@@ -1,0 +1,16 @@
+especificacao,grupo,medida,estimativa,ep,n,ic_inferior,ic_superior
+principal: preço de novo,Branca,valor médio do estoque por pessoa (R$ jan/2018),15316.082711842839,148.8615192734676,67774.0,15024.319495382928,15607.84592830275
+principal: preço de novo,Negra,valor médio do estoque por pessoa (R$ jan/2018),9416.4515339155,75.15777970556448,108485.0,9269.144992534599,9563.758075296402
+principal: preço de novo,Indígena,valor médio do estoque por pessoa (R$ jan/2018),8379.771277249733,596.7721599073927,888.0,7210.119336855065,9549.4232176444
+principal: preço de novo,Branca ÷ Negra,razão das médias,1.62652381915613,0.017997023924409765,,1.591250300435381,1.6617973378768789
+principal: preço de novo,Branca ÷ Indígena,razão das médias,1.8277447206016852,0.1311118999870028,,1.5707701186825422,2.0847193225208285
+"sensibilidade: depreciação 15% a.a., piso 10%",Branca,valor médio do estoque por pessoa (R$ jan/2018),8035.551500873003,93.3964134269927,67774.0,7852.497894270884,8218.605107475121
+"sensibilidade: depreciação 15% a.a., piso 10%",Negra,valor médio do estoque por pessoa (R$ jan/2018),4919.260942748219,44.68366473525486,108485.0,4831.682569169858,5006.839316326581
+"sensibilidade: depreciação 15% a.a., piso 10%",Indígena,valor médio do estoque por pessoa (R$ jan/2018),4421.416302358605,345.2492943422855,888.0,3744.7401197598574,5098.092484957353
+"sensibilidade: depreciação 15% a.a., piso 10%",Branca ÷ Negra,razão das médias,1.6334875491243652,0.02135106477325721,,1.5916402311371993,1.6753348671115311
+"sensibilidade: depreciação 15% a.a., piso 10%",Branca ÷ Indígena,razão das médias,1.8174157218777243,0.1435352564902864,,1.5360917886450438,2.0987396551104047
+sensibilidade (Desvio 30): sem veículos,Branca,valor médio do estoque por pessoa (R$ jan/2018),5860.0714241371,41.16312592360839,67774.0,5779.39317983574,5940.74966843846
+sensibilidade (Desvio 30): sem veículos,Negra,valor médio do estoque por pessoa (R$ jan/2018),4346.103236364197,21.060882155369235,108485.0,4304.8246658570315,4387.381806871363
+sensibilidade (Desvio 30): sem veículos,Indígena,valor médio do estoque por pessoa (R$ jan/2018),4118.512944118556,200.50742381759278,888.0,3725.525614803166,4511.500273433947
+sensibilidade (Desvio 30): sem veículos,Branca ÷ Negra,razão das médias,1.3483507191236068,0.010023249792287933,,1.328705510522674,1.3679959277245397
+sensibilidade (Desvio 30): sem veículos,Branca ÷ Indígena,razão das médias,1.422860994647492,0.06953977663795073,,1.2865655369441487,1.5591564523508352

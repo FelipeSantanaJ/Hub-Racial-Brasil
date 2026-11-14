@@ -8,9 +8,11 @@
 - R8.3.4: Pearson/Spearman por `scipy`; disatenuada em SQL; hiatos com corte em SQL direto do microdado (1e-9).
 - R8.3.5: D1 contra o `h42_transicoes` publicado; taxas/diferenças de D2 e D3 e limites de Manski em SQL direto dos
   pares; condicional de T2 (D2, D3) por `statsmodels` WLS (1e-9).
+- R8.3.6: preços (mediana ponderada) e médias/razões em DuckDB direto dos `.txt` da POF, com o leiaute do programa
+  de leitura do IBGE (1e-9); EP da razão por bootstrap Rao–Wu de UPAs (200; 10% relativo).
 
 Uso:
-    python -m src.auditoria.r8_f3_verif [--so 31 32 33 34 35]
+    python -m src.auditoria.r8_f3_verif [--so 31 32 33 34 35 36]
 """
 from __future__ import annotations
 
@@ -270,6 +272,102 @@ def verif_35(con) -> None:
                 del d, X
 
 
+POF_LEIAUTE = {  # programa de leitura do IBGE (Programas_de_Leitura_20230713.zip, R), só as colunas usadas
+    "MORADOR.txt": ([2, 4, 1, 9, 2, 1, 2, 2, 1, 2, 2, 4, 3, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                     1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 1, 2, 1, 2, 14, 14],
+                    {3: "upa", 4: "dom", 5: "uc", 14: "cor", 49: "w"}, {1: "est"}),
+    "INVENTARIO.txt": ([2, 4, 1, 9, 2, 1, 2, 2, 7, 2, 2, 4, 1], {3: "upa", 4: "dom", 5: "uc", 8: "cod", 9: "q", 11: "ano"}, {}),
+    "DESPESA_COLETIVA.txt": ([2, 4, 1, 9, 2, 1, 2, 2, 7, 2, 4, 10, 2, 2, 1, 10, 1, 12, 10, 10, 1, 1, 2, 14, 14],
+                             {6: "quadro", 8: "cod", 11: "v", 14: "estado", 18: "vd", 24: "w"}, {}),
+    "DESPESA_INDIVIDUAL.txt": ([2, 4, 1, 9, 2, 1, 2, 2, 2, 7, 2, 10, 2, 2, 1, 1, 1, 12, 10, 1, 2, 14, 14],
+                               {7: "quadro", 9: "cod", 11: "v", 14: "estado", 18: "vd", 22: "w"}, {}),
+}
+
+
+def _pof_sql(con, pasta, membro: str) -> str:
+    larg, cols, extra = POF_LEIAUTE[membro]
+    ini = np.concatenate([[1], 1 + np.cumsum(larg)])
+    sel = ", ".join(f"TRIM(SUBSTR(l, {ini[i]}, {larg[i]})) AS {n}" for i, n in {**cols, **extra}.items())
+    return f"(SELECT {sel} FROM read_csv('{(pasta / membro).as_posix()}', columns = {{'l': 'VARCHAR'}}, header = false, " \
+           f"delim = '{chr(1)}', quote = '', escape = '', encoding = 'latin-1'))"
+
+
+def verif_36(con) -> None:
+    """R8.3.6: preços e razões em DuckDB direto dos .txt (leiaute do IBGE); EP da razão por bootstrap Rao–Wu."""
+    import tempfile
+    import zipfile
+    from pathlib import Path
+    from src.ingestion.externos_educacao import EXT
+    corr = pd.read_csv(SAIDA / "r8_f3_pof_correspondencia.csv", dtype={"cod_inventario": str, "codigos_aquisicao": str})
+    raz = pd.read_csv(SAIDA / "r8_f3_pof_razoes.csv").set_index(["especificacao", "grupo"])
+    with tempfile.TemporaryDirectory() as tmp:
+        pasta = Path(tmp)
+        with zipfile.ZipFile(EXT / "pof_2017_18" / "Dados_20230713.zip") as z:
+            for membro in POF_LEIAUTE:
+                z.extract(membro, pasta)
+        con.execute(f"CREATE OR REPLACE TEMP TABLE aq AS SELECT cod, CAST(vd AS DOUBLE) AS vd, CAST(w AS DOUBLE) AS w FROM ("
+                    f"SELECT * FROM {_pof_sql(con, pasta, 'DESPESA_COLETIVA.txt')} WHERE quadro IN ('15','16','17','18') "
+                    f"UNION ALL SELECT * FROM {_pof_sql(con, pasta, 'DESPESA_INDIVIDUAL.txt')} WHERE quadro = '51') "
+                    f"WHERE estado = '1' AND CAST(v AS DOUBLE) < 9999999")
+        con.execute(f"CREATE OR REPLACE TEMP TABLE inv AS SELECT * FROM {_pof_sql(con, pasta, 'INVENTARIO.txt')}")
+        con.execute(f"CREATE OR REPLACE TEMP TABLE mor AS SELECT * FROM {_pof_sql(con, pasta, 'MORADOR.txt')}")
+        mapa = pd.DataFrame([(r.cod_inventario, c) for r in corr.itertuples() for c in r.codigos_aquisicao.split()],
+                            columns=["inv", "cod"])
+        con.register("mapa", mapa)
+        # mediana ponderada (inverted_cdf): menor valor com peso acumulado ≥ metade do total
+        precos = con.execute("""
+            WITH a AS (SELECT m.inv, aq.vd, aq.w FROM aq JOIN mapa m USING (cod)),
+                 c AS (SELECT inv, vd, SUM(w) OVER (PARTITION BY inv ORDER BY vd ROWS UNBOUNDED PRECEDING) AS cw,
+                              SUM(w) OVER (PARTITION BY inv) AS tw FROM a)
+            SELECT inv, MIN(vd) AS p FROM c WHERE cw >= 0.5 * tw GROUP BY inv""").df().set_index("inv")["p"]
+        for r in corr.itertuples():
+            registra(f"R8.3.6 preço {r.bem[:24]} (SQL)", r.preco, float(precos[r.cod_inventario]), 1e-9)
+        con.register("precos", precos.rename("p").reset_index())
+        pp = con.execute(f"""
+            WITH v AS (SELECT upa, dom, uc,
+                              SUM(CAST(q AS DOUBLE) * p) AS novo,
+                              SUM(CAST(q AS DOUBLE) * p * GREATEST(POWER(0.85, GREATEST({2018} - CAST(ano AS INT), 0)), 0.1)) AS dep,
+                              SUM(CASE WHEN inv.cod IN ('1403001','1403101','1403201') THEN 0 ELSE CAST(q AS DOUBLE) * p END) AS semv
+                       FROM inv JOIN precos ON inv.cod = precos.inv GROUP BY ALL),
+                 m AS (SELECT *, COUNT(*) OVER (PARTITION BY upa, dom, uc) AS nm,
+                              CASE WHEN cor = '1' THEN 'Branca' WHEN cor IN ('2','4') THEN 'Negra'
+                                   WHEN cor = '5' THEN 'Indígena' END AS g FROM mor)
+            SELECT m.est, m.upa, m.g, CAST(m.w AS DOUBLE) AS w, COALESCE(v.novo, 0) / nm AS novo,
+                   COALESCE(v.dep, 0) / nm AS dep, COALESCE(v.semv, 0) / nm AS semv
+            FROM m LEFT JOIN v USING (upa, dom, uc) WHERE m.g IS NOT NULL""").df()
+    esp = {"novo": "principal: preço de novo", "dep": "sensibilidade: depreciação 15% a.a., piso 10%",
+           "semv": "sensibilidade (Desvio 30): sem veículos"}
+    for col, nome in esp.items():
+        med = {g: np.average(pp.loc[pp["g"] == g, col], weights=pp.loc[pp["g"] == g, "w"]) for g in ("Branca", "Negra", "Indígena")}
+        for g in med:
+            registra(f"R8.3.6 {col} média {g} (SQL)", raz.loc[(nome, g), "estimativa"], med[g], 1e-9, relativa=True)
+        for g in ("Negra", "Indígena"):
+            registra(f"R8.3.6 {col} Branca ÷ {g} (SQL)", raz.loc[(nome, f"Branca ÷ {g}"), "estimativa"], med["Branca"] / med[g], 1e-9)
+    # Rao–Wu: em cada estrato, n_h − 1 UPAs sorteadas com reposição, multiplicador m·n_h/(n_h − 1)
+    rng = np.random.default_rng(20261114)
+    t = pp.assign(**{f"{c}_{g}": pp[c] * pp["w"] * (pp["g"] == g) for c in esp for g in ("Branca", "Negra", "Indígena")},
+                  **{f"w_{g}": pp["w"] * (pp["g"] == g) for g in ("Branca", "Negra", "Indígena")})
+    tot = t.drop(columns=["g", "w", *esp]).groupby(["est", "upa"]).sum()
+    est = tot.index.get_level_values("est").to_numpy()
+    reps = []
+    for _ in range(200):
+        mult = np.zeros(len(tot))
+        for h in np.unique(est):
+            idx = np.flatnonzero(est == h)
+            n = len(idx)
+            if n == 1:
+                mult[idx] = 1.0
+                continue
+            mult[idx] = np.bincount(rng.integers(0, n, n - 1), minlength=n) * n / (n - 1)
+        reps.append(tot.mul(mult, axis=0).sum())
+    reps = pd.DataFrame(reps)
+    for col, nome in esp.items():
+        for g in ("Negra", "Indígena"):
+            r = (reps[f"{col}_Branca"] / reps["w_Branca"]) / (reps[f"{col}_{g}"] / reps[f"w_{g}"])
+            registra(f"R8.3.6 {col} EP Branca ÷ {g} (Rao–Wu)", raz.loc[(nome, f"Branca ÷ {g}"), "ep"], float(r.std(ddof=1)),
+                     0.10, relativa=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--so", nargs="*", default=["31", "32", "33", "34"])
@@ -285,6 +383,8 @@ def main() -> None:
         verif_34(con)
     if "35" in so:
         verif_35(con)
+    if "36" in so:
+        verif_36(con)
     df = pd.DataFrame(LINHAS)
     arq = SAIDA / "r8_f3_verif.csv"
     if arq.exists() and so != {"31", "32", "33", "34"}:  # acrescenta, trocando os itens refeitos

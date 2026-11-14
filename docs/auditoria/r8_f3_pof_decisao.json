@@ -1,0 +1,15 @@
+{
+  "razao_principal": 1.62652381915613,
+  "ep": 0.017997023924409765,
+  "ic": [
+    1.591250300435381,
+    1.6617973378768789
+  ],
+  "limites": [
+    1.7,
+    2.3
+  ],
+  "resultado": "H1 refutada → H2",
+  "itens_sem_preco_pct": 0.0,
+  "bens_sem_preco": []
+}
