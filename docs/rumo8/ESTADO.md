@@ -109,6 +109,8 @@ Fase 3 (branch `rumo8/fase3`, a partir de `rumo8/fase2` @ d70dcc6; ver Desvio 26
 - 13/11/2026 · 3.5 · 120a7d6 (código, antes de rodar) + commit dos resultados · pares regerados com VD4009 aberto (`data/raw/pnadc_pares_r835/`, todos os elegíveis); D1 reproduz o H4.2 publicado. T2 bruta Negra − Branca −2,80 / −2,63 / −2,80 (D1/D2/D3) → **H2 (definição não importa)**; condicional +0,46 / +0,16 / +0,22 → leitura "quase desaparece" **mantida**; T3 bruta 1,32 / 1,46 / 1,53. Manski pior caso ≈ [−18; 15] e limitada (½–2×) [−6,2; 0,5] / [−5,5; 0,15] / [−5,8; 0,10] → **H3 e H4 refutadas: sinal não identificado sem suposições fortes sobre o atrito**. Sem 2020–21: bruta mais negativa (−3,1), nada muda. IC de Imbens–Manski acrescentado ao lado (fora da regra). Verificação 54/54 (≤ 7,4e-13) · Felipe: §11 da R8.3.5
 - Próximo (sessão nova): 3.6 (H3.4/INVENTARIO), 3.7 (D4.4), 3.8 (supressão); depois, reescrever as fichas D1/D8/E3/I1 e fechar o relatório da fase. Pendentes do Felipe: Desvio 29; §11 de R8.3.1–R8.3.5
 - 14/11/2026 · Desvio 28 (b) · 84fe34c + commit desta data · EP de r_d reverificado por Rao–Wu: 6/6 a 10% · nada
+- 14/11/2026 · integridade · — · hashes de 00_MESTRE, ANEXO_B, ANEXO_C conferem · nada
+- 14/11/2026 · 3.6 · cfbc56a (correspondência e código, antes de rodar; Desvio 30) + eff1730 · 32/32 bens com preço; razão do estoque de bens duráveis Branca ÷ Negra **1,627** (IC 1,591–1,662) → **H1 refutada pelo critério, vale H2** (menos desigual que a moradia); depreciação 1,633; sem veículos 1,348. Verificação 54/54 (SQL ≤ 1,1e-15; EP Rao–Wu ≤ 9,5%) · Felipe: §11 da R8.3.6
 
 ## Desvios do plano
 
