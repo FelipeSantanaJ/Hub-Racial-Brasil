@@ -104,3 +104,9 @@ o H3.4: registra que a razão ≈ 2 da moradia não é confirmada por outra prox
 
 - 13/11/2026, antes de rodar: "aceito as sugestões" — Desvio 25 aceito: preço = mediana ponderada das aquisições do
   mesmo bem como novo em `DESPESA_COLETIVA` (quadros 15–18); depreciação como sensibilidade.
+- 14/11/2026, antes de calcular qualquer preço ou razão: Desvio 30 (automóvel, motocicleta e bicicleta não estão nos
+  quadros 15–18; a compra fica no quadro 51 de `DESPESA_INDIVIDUAL`, que também tem `V9012`). Felipe escolheu "Incluir
+  quadro 51": veículos com preço = mediana ponderada das compras como novo no quadro 51, na especificação principal
+  (que decide a regra [1,7; 2,3]); a regra literal (sem veículos) sai ao lado como sensibilidade. Correspondência
+  gravada em `docs/auditoria/r8_f3_pof_correspondencia.csv` antes de rodar; valor ignorado (`V8000` = 9999999.99) sai;
+  todas as formas de aquisição entram (a ficha não restringia).
