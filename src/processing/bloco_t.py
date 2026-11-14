@@ -217,7 +217,10 @@ def t4(m: pd.DataFrame, ano: int, visita: int) -> list[dict]:
                            "prob_no_decimo_pct": 100 * prob, "prob_ic_inferior": 100 * (prob - Z95 * ep),
                            "prob_ic_superior": 100 * (prob + Z95 * ep), "n": int(sel.sum()),
                            "n_no_decimo": int((sel & (f > 0)).sum()),
-                           "publicavel": bool(precisao.publicavel((sel & (f > 0)).sum(), ep / prob if prob > 0 else np.nan))})
+                           "n_kish_no_decimo": precisao.n_kish(wd[sel & (f > 0)]),
+                           # R8.3.8: n efetivo de Kish de quem está no décimo (peso × fração)
+                           "publicavel": bool(precisao.publicavel(precisao.n_kish(wd[sel & (f > 0)]),
+                                                                  ep / prob if prob > 0 else np.nan))})
     for nome, f in (("topo10", fracs[9]), ("base10", fracs[0])):
         p, zs = {}, {}
         for g in grupos:

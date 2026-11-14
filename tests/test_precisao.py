@@ -92,3 +92,55 @@ def test_regra_supressao():
     n = np.array([29, 30, 500, 500, 500, np.nan])
     cv = np.array([0.1, 0.1, 0.30, 0.3001, np.nan, 0.1])
     assert precisao.publicavel(n, cv).tolist() == [False, True, True, False, False, False]
+
+
+# ----------------------------------------------------------------------------------------- #
+# R8.3.8 — n efetivo de Kish e CV da razão
+# ----------------------------------------------------------------------------------------- #
+def test_n_kish():
+    assert precisao.n_kish([1.0] * 40) == pytest.approx(40)
+    assert precisao.n_kish([1.0, 1.0, 2.0]) == pytest.approx(16 / 6)
+    assert precisao.n_kish([np.nan, 0.0, -1.0]) == 0.0
+
+
+def test_n_kish_de_totais_upa():
+    df = _amostra(seed=5)
+    dom = df["tem_y"].to_numpy()
+    t = _totais(df, ["raca"], dom, "y")
+    t = t.merge(df[dom].assign(w2=lambda x: x["w"] ** 2).groupby(["raca", "estrato", "upa"])["w2"].sum()
+                .rename("B2").reset_index(), on=["raca", "estrato", "upa"])
+    res = precisao.cv_de_totais_upa(t, ["raca"], _n_h(df))
+    for _, r in res.iterrows():
+        cel = (df["raca"] == r["raca"]).to_numpy() & dom
+        assert r["n_kish"] == pytest.approx(precisao.n_kish(df["w"][cel]), rel=1e-12)
+    assert precisao.cv_de_totais_upa(_totais(df, ["raca"], dom, "y"), ["raca"], _n_h(df))["n_kish"].isna().all()
+
+
+def test_cv_razao_bate_com_linearizacao_da_razao():
+    """CV da razão pela covariância das duas médias = EP de z_R = R·(z_a/M_a − z_b/M_b) ÷ R."""
+    df = _amostra(seed=6)
+    y, w, u, e = df["y"].to_numpy(), df["w"].to_numpy(), df["upa"].to_numpy(), df["estrato"].to_numpy()
+    da, db = (df["raca"] == "Branca").to_numpy(), (df["raca"] == "Indígena").to_numpy()
+    r = variancia.diferenca_medias_design(y, w, u, e, da, db)
+    cv = precisao.cv_razao(r["media_a"], r["media_b"], r["ep_a"] ** 2, r["ep_b"] ** 2, r["cov_ab"])
+    za, ma = variancia.influencia_media(y, w, da)
+    zb, mb = variancia.influencia_media(y, w, db)
+    var, _ = variancia.variancia_linearizada((ma / mb) * (za / ma - zb / mb), u, e)
+    assert cv == pytest.approx(np.sqrt(var) / (ma / mb), rel=1e-9)
+    assert np.isnan(precisao.cv_razao(0.0, 1.0, 1.0, 1.0, 0.0))
+
+
+def test_regra_hiato_exige_os_dois_grupos():
+    assert precisao.publicavel_hiato([31, 29, 31], [31, 31, 31], [0.1, 0.1, 0.31]).tolist() == [True, False, False]
+
+
+def test_tabela_hiatos_traz_supressao():
+    from src.utils import pnadc_core
+    df = _amostra(seed=7)
+    t = pnadc_core.tabela_hiatos_significancia(df, "y", "raca", "Negra", peso="w", upa="upa", estrato="estrato")
+    ind = t.loc["Indígena"]
+    assert ind["n_kish"] == pytest.approx(precisao.n_kish(df.loc[df["raca"] == "Indígena", "w"]))
+    assert ind["n_kish_referencia"] == pytest.approx(precisao.n_kish(df.loc[df["raca"] == "Negra", "w"]))
+    assert ind["publicavel"] == bool(precisao.publicavel_hiato(ind["n_kish"], ind["n_kish_referencia"], ind["cv_razao"]))
+    ref = t.loc["Negra"]
+    assert np.isnan(ref["cv_razao"]) and ref["publicavel"] == bool(precisao.publicavel(ref["n_kish"], ref["cv_media"]))

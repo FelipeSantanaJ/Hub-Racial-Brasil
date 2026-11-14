@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from src.inference import multiplicidade, variancia
+from src.inference import multiplicidade, precisao, variancia
 from src.inference.saida import salvar_tabela
 from src.processing.agregacoes_pnadc import DEFLATOR_PATH, OUTPUT_DIR, PARQUET_GLOB
 from src.processing.bloco_d import BLOCOS, ROTULO, Sistema, _dummies, ep_de, gelbach, montar_x
@@ -106,10 +106,25 @@ def _p(df: pd.DataFrame, col: str = "estimativa") -> pd.DataFrame:
     return df
 
 
+def _cv_razao(a: tuple, b: tuple, upa, est) -> float:
+    """CV da razão das médias a/b, com a = (média, z) e b = (média, z) do mesmo desenho:
+    EP(z_a/μ_a − z_b/μ_b) (linearização conjunta; R8.3.8)."""
+    if not a[0] or not b[0]:
+        return np.nan
+    return ep_de(a[1] / a[0] - b[1] / b[0], upa, est)
+
+
 def _publicavel(df: pd.DataFrame) -> pd.DataFrame:
+    """Regra R8.3.8: nível → n_kish ≥ 30 e CV ≤ 30%; diferença entre grupos (com `cv_razao`) →
+    n_kish ≥ 30 nos dois grupos e CV da razão ≤ 30%. Linhas sem n_kish (diferença de diferenças)
+    não são célula e ficam publicáveis, como antes."""
     with np.errstate(divide="ignore", invalid="ignore"):
         cv = df["ep"] / df["estimativa"].abs()
-    df["publicavel"] = (df["n"].fillna(1e9) >= 30) & ((cv <= 0.30) | df["estimativa"].abs().lt(1e-12) | df["n"].isna())
+    if "cv_razao" not in df.columns:
+        df["cv_razao"] = np.nan
+    eh_dif = df["cv_razao"].notna() | (df["raca"].astype(str).str.contains("−") & df["n_kish"].notna())
+    regra = np.where(eh_dif, precisao.publicavel(df["n_kish"], df["cv_razao"]), precisao.publicavel(df["n_kish"], cv))
+    df["publicavel"] = np.where(df["n_kish"].isna(), True, regra).astype(bool)
     return df
 
 
@@ -180,14 +195,16 @@ def e1(m: pd.DataFrame, periodo: str, guardar: bool = False) -> tuple[list[dict]
                 if d.sum() == 0:
                     continue
                 mu, z = prop(np.nan_to_num(v), w, d)
-                res[r] = (mu, z)
+                res[r] = (mu, z, precisao.n_kish(w[d]))
                 linhas.append({"periodo": periodo, "indicador": nome, "idade": rot, "raca": r, "estimativa": mu,
-                               "ep": ep_de(z, upa, est), "n": int(d.sum())})
+                               "ep": ep_de(z, upa, est), "n": int(d.sum()), "n_kish": res[r][2]})
             for r in ("Negra", "Indígena"):
                 if r in res and "Branca" in res:
                     dz = res["Branca"][1] - res[r][1]
                     linhas.append({"periodo": periodo, "indicador": nome, "idade": rot, "raca": f"Branca − {r}",
-                                   "estimativa": res["Branca"][0] - res[r][0], "ep": ep_de(dz, upa, est)})
+                                   "estimativa": res["Branca"][0] - res[r][0], "ep": ep_de(dz, upa, est),
+                                   "n_kish": min(res["Branca"][2], res[r][2]),
+                                   "cv_razao": _cv_razao(res["Branca"], res[r], upa, est)})
                     if guardar:
                         guard[(nome, rot, r)] = (res["Branca"][0] - res[r][0], dz)
     guard["upa"], guard["est"] = upa, est
@@ -302,11 +319,14 @@ def h1(m: pd.DataFrame, periodo: str) -> tuple[list[dict], list[dict], dict]:
         res = {}
         for r in RACAS:
             mu, z = prop(100.0 * cor, w, d0 & (raca == r))
-            res[r] = (mu, z)
+            res[r] = (mu, z, precisao.n_kish(w[d0 & (raca == r)]))
             corres.append({"periodo": periodo, "medida": "% que mora com pai/mãe", "idade": str(a), "raca": r,
-                           "estimativa": mu, "ep": ep_de(z, upa, est), "n": int((d0 & (raca == r)).sum())})
+                           "estimativa": mu, "ep": ep_de(z, upa, est), "n": int((d0 & (raca == r)).sum()),
+                           "n_kish": res[r][2]})
         corres.append({"periodo": periodo, "medida": "% que mora com pai/mãe", "idade": str(a), "raca": "Branca − Negra",
-                       "estimativa": res["Branca"][0] - res["Negra"][0], "ep": ep_de(res["Branca"][1] - res["Negra"][1], upa, est)})
+                       "estimativa": res["Branca"][0] - res["Negra"][0], "ep": ep_de(res["Branca"][1] - res["Negra"][1], upa, est),
+                       "n_kish": min(res["Branca"][2], res["Negra"][2]),
+                       "cv_razao": _cv_razao(res["Branca"], res["Negra"], upa, est)})
     for nome, (y, faixa) in desfechos_h1(m).items():
         if not all((faixa & cor & (raca == r)).any() for r in ("Branca", "Negra")):
             continue
@@ -318,14 +338,16 @@ def h1(m: pd.DataFrame, periodo: str) -> tuple[list[dict], list[dict], dict]:
                 if not (mask & (raca == r)).any():
                     continue
                 mu, z = prop(y, w, mask & (raca == r))
-                res[r] = (mu, z)
+                res[r] = (mu, z, precisao.n_kish(w[mask & (raca == r)]))
                 corres.append({"periodo": periodo, "medida": f"{nome}", "idade": amostra, "raca": r, "estimativa": mu,
-                               "ep": ep_de(z, upa, est), "n": int((mask & (raca == r)).sum())})
+                               "ep": ep_de(z, upa, est), "n": int((mask & (raca == r)).sum()), "n_kish": res[r][2]})
             if "Branca" not in res or "Negra" not in res:
                 continue
             dif[amostra] = (res["Branca"][0] - res["Negra"][0], res["Branca"][1] - res["Negra"][1])
             corres.append({"periodo": periodo, "medida": nome, "idade": amostra, "raca": "Branca − Negra",
-                           "estimativa": dif[amostra][0], "ep": ep_de(dif[amostra][1], upa, est)})
+                           "estimativa": dif[amostra][0], "ep": ep_de(dif[amostra][1], upa, est),
+                           "n_kish": min(res["Branca"][2], res["Negra"][2]),
+                           "cv_razao": _cv_razao(res["Branca"], res["Negra"], upa, est)})
         if "corresidentes" in dif and "todos" in dif:
             v = dif["corresidentes"][0] - dif["todos"][0]
             corres.append({"periodo": periodo, "medida": nome, "idade": "viés: corresidentes − todos",

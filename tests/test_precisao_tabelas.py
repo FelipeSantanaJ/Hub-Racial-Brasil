@@ -57,8 +57,10 @@ def test_colunas_e_regra(saidas, gerador):
     arq, inds, valor = TABELAS[gerador]
     df = dfs[arq]
     for ind in inds:
-        assert {f"n_{ind}", f"cv_{ind}", f"publicavel_{ind}"} <= set(df.columns)
-        esperado = (df[f"n_{ind}"] >= 30) & (df[f"cv_{ind}"] <= 0.30) & df[f"cv_{ind}"].notna()
+        assert {f"n_{ind}", f"n_kish_{ind}", f"cv_{ind}", f"publicavel_{ind}"} <= set(df.columns)
+        # R8.3.8: a regra usa o n efetivo de Kish, que nunca passa do n bruto
+        assert (df[f"n_kish_{ind}"] <= df[f"n_{ind}"] + 1e-9).all()
+        esperado = (df[f"n_kish_{ind}"] >= 30) & (df[f"cv_{ind}"] <= 0.30) & df[f"cv_{ind}"].notna()
         assert (df[f"publicavel_{ind}"] == esperado).all()
         assert (df[f"cv_{ind}"].dropna() >= 0).all()
     assert (df["publicavel"] == df[f"publicavel_{inds[0]}"]).all()

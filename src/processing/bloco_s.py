@@ -89,7 +89,7 @@ def medias_dominios(y: np.ndarray, w: np.ndarray, upa, estrato, dominios: dict[s
         d = dominios[nome] & np.isfinite(y)
         z, media = variancia.influencia_media(np.where(d, y, 0.0), w, d)
         zs.append(z)
-        linhas.append({"dominio": nome, "estimativa": media, "n": int(d.sum())})
+        linhas.append({"dominio": nome, "estimativa": media, "n": int(d.sum()), "n_kish": precisao.n_kish(w[d])})
     eps = []
     for i in range(0, len(zs), lote):
         cov, _ = variancia.variancia_linearizada(np.column_stack(zs[i:i + lote]), upa, estrato)
@@ -131,17 +131,19 @@ def perfis_s03(m: pd.DataFrame, rotulo_janela: str) -> pd.DataFrame:
         res = medias_dominios(y, w, upa, est, {k: v for k, v in doms.items()})
         for (g, s, c), (_, r) in zip(doms, res.iterrows()):
             linhas.append({"janela": rotulo_janela, "indicador": ind, "condicao": c, "raca": g, "sexo": s,
-                           "estimativa": r["estimativa"], "ep": r["ep"], "n": r["n"]})
+                           "estimativa": r["estimativa"], "ep": r["ep"], "n": r["n"], "n_kish": r["n_kish"]})
         # diferenças Negra − Branca e Indígena − Branca na mesma condição e sexo
         for s in ("Total", "Homem", "Mulher"):
             for c, cm in conds.items():
                 for alvo in ("Negra", "Indígena"):
-                    d = variancia.diferenca_medias_design(np.where(np.isfinite(y), y, 0.0), w, upa, est,
-                                                          grupos[(alvo, s)] & cm & np.isfinite(y),
-                                                          grupos[("Branca", s)] & cm & np.isfinite(y))
+                    da, db = grupos[(alvo, s)] & cm & np.isfinite(y), grupos[("Branca", s)] & cm & np.isfinite(y)
+                    d = variancia.diferenca_medias_design(np.where(np.isfinite(y), y, 0.0), w, upa, est, da, db)
                     linhas.append({"janela": rotulo_janela, "indicador": ind, "condicao": c,
                                    "raca": f"{alvo} − Branca", "sexo": s, "estimativa": d["diferenca"],
-                                   "ep": d["ep_diferenca"], "n": min(d["n_a"], d["n_b"])})
+                                   "ep": d["ep_diferenca"], "n": min(d["n_a"], d["n_b"]),
+                                   "n_kish": min(precisao.n_kish(w[da]), precisao.n_kish(w[db])),
+                                   "cv_razao": precisao.cv_razao(d["media_a"], d["media_b"], d["ep_a"] ** 2,
+                                                                 d["ep_b"] ** 2, d["cov_ab"])})
     df = pd.DataFrame(linhas)
     df["ic_inferior"] = df["estimativa"] - Z95 * df["ep"]
     df["ic_superior"] = df["estimativa"] + Z95 * df["ep"]
@@ -149,7 +151,9 @@ def perfis_s03(m: pd.DataFrame, rotulo_janela: str) -> pd.DataFrame:
     with np.errstate(invalid="ignore", divide="ignore"):
         cv = np.where(nivel, df["ep"] / df["estimativa"].abs(), np.nan)
     df["cv"] = cv
-    df["publicavel"] = np.where(nivel, precisao.publicavel(df["n"], cv), df["n"] >= precisao.N_MINIMO)
+    # R8.3.8: n efetivo de Kish; diferença → CV da razão das duas médias e n_kish ≥ 30 nos dois grupos
+    df["publicavel"] = np.where(nivel, precisao.publicavel(df["n_kish"], cv),
+                                precisao.publicavel(df["n_kish"], df["cv_razao"]))
     df["descricao_indicador"] = df["indicador"].map(INDICADORES_S03)
     df["descricao_condicao"] = df["condicao"].map(CONDICOES | {"z_fora_de_p1": "Fora de P1 (todas as condições)"})
     return df
@@ -163,7 +167,7 @@ def gerar_s03(con) -> pd.DataFrame:
     df = pd.concat(partes, ignore_index=True)
     salvar_tabela(df, OUTPUT_DIR / "s03_perfil_fora_populacao_referencia.parquet", se_metodo=variancia.SE_METODO,
                   regra_supressao=precisao.REGRA_SUPRESSAO,
-                  nota="Diferenças (raca com '−'): publicavel = n ≥ 30 nos dois grupos (CV não se aplica a diferenças)")
+                  nota="Diferenças (raca com '−'): publicavel = n_kish ≥ 30 nos dois grupos e CV da razão das médias ≤ 30% (R8.3.8)")
     return df
 
 

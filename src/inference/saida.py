@@ -30,6 +30,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.inference.multiplicidade import ALFA_PADRAO, adicionar_fdr
+from src.inference.precisao import REGRA_SUPRESSAO
 from src.inference.variancia import SE_METODO
 from src.utils.catalogo_tabelas import entrada
 
@@ -161,7 +162,10 @@ def salvar_tabela(df: pd.DataFrame, destino: Path, **meta) -> pd.DataFrame:
 
 def salvar_com_inferencia(df: pd.DataFrame, destino: Path, familia: list[str] | None,
                           coluna_p: str = "p_valor", se_metodo: str = SE_METODO, **meta_extra) -> pd.DataFrame:
-    """Acrescenta FDR por família (se houver `coluna_p`), grava o parquet e o `_meta.json`."""
+    """Acrescenta FDR por família (se houver `coluna_p`), grava o parquet e o `_meta.json`. Tabela
+    com coluna `publicavel` leva a regra de supressão (R8.3.8) no `_meta.json`."""
+    if "publicavel" in df.columns:
+        meta_extra.setdefault("regra_supressao", REGRA_SUPRESSAO)
     tem_p = coluna_p in df.columns and len(df)
     if tem_p:
         prefixo = "" if coluna_p == "p_valor" else coluna_p.replace("p_valor", "").strip("_") + "_"

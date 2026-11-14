@@ -204,7 +204,7 @@ def celulas_c123(y: np.ndarray, w: np.ndarray, raca, sexo, dom_base, upa, est, c
     for (r, s), sig in SIGLA.items():
         n = int(doms[sig].sum())
         linhas.append({**chaves, "bloco": "C1", "metrica": f"média {sig}", "celula": sig, "escala": "R$",
-                       "estimativa": mz[sig][0], "n": n})
+                       "estimativa": mz[sig][0], "n": n, "n_kish": precisao.n_kish(w[doms[sig]])})
     # C1: razão para HB em log, % da renda de HB e diferença em R$
     c1_log = {f"C1 log HB/{k}": {"HB": 1, k: -1} for k in SIGLA.values() if k != "HB"}
     c1_rs = {f"C1 R$ HB − {k}": {"HB": 1, k: -1} for k in SIGLA.values() if k != "HB"}
@@ -221,6 +221,13 @@ def celulas_c123(y: np.ndarray, w: np.ndarray, raca, sexo, dom_base, upa, est, c
         linhas[[ln["celula"] for ln in linhas].index(sig)]["ep"] = float(np.sqrt(max(v, 0.0)))
     df = pd.concat(partes, ignore_index=True)
     df["bloco"] = df["metrica"].str[:2]
+    # R8.3.8: hiato C1 entre HB e a célula k → n_kish dos dois e CV da razão HB/k, que pelo
+    # método delta é o EP do log da razão (a linha "C1 log HB/k"); vale também para "C1 R$ HB − k"
+    nk = {ln["celula"]: ln["n_kish"] for ln in linhas}
+    cv_log = {m.removeprefix("C1 log HB/"): e for m, e in zip(df["metrica"], df["ep"]) if m.startswith("C1 log HB/")}
+    alvo_c1 = df["metrica"].str.extract(r"^C1 (?:log HB/|R\$ HB − )(\w+)$")[0]
+    df["n_kish"] = [min(nk["HB"], nk[k]) if isinstance(k, str) else np.nan for k in alvo_c1]
+    df["cv_razao"] = [cv_log.get(k, np.nan) if isinstance(k, str) else np.nan for k in alvo_c1]
     out = pd.DataFrame(linhas)
     out = pd.concat([out, df.assign(**chaves)], ignore_index=True)
     return out.to_dict("records")
@@ -273,9 +280,12 @@ def gerar_c123(con) -> pd.DataFrame:
         print(f"C1–C3 {a}T{t}", flush=True)
     df = _ic(pd.DataFrame(linhas))
     nivel = df["metrica"].str.startswith("média")
+    hiato = df["cv_razao"].notna()
     with np.errstate(invalid="ignore", divide="ignore"):
         df["cv"] = np.where(nivel, df["ep"] / df["estimativa"].abs(), np.nan)
-    df["publicavel"] = np.where(nivel, precisao.publicavel(df["n"], df["cv"]), True)
+    # R8.3.8: nível → n_kish e CV; hiato C1 → n_kish dos dois e CV da razão; C2/C3 (combinações) fora
+    df["publicavel"] = np.where(nivel, precisao.publicavel(df["n_kish"], df["cv"]),
+                                np.where(hiato, precisao.publicavel(df["n_kish"], df["cv_razao"]), True))
     b = _ic(pd.DataFrame(betas))
     b["p_valor"] = 2 * stats.norm.sf(np.abs(b["estimativa"] / b["ep"]))
     b = multiplicidade.adicionar_fdr(b.assign(p_valor=np.where(b["termo"].str.contains("×"), b["p_valor"], np.nan)),
@@ -443,7 +453,7 @@ def c5_trimestre(m: pd.DataFrame, a: int, t: int) -> list[dict]:
     dom = m["posicao"].isin(["03", "04"]).to_numpy() & m["ocupado"].fillna(False).to_numpy(bool)
     cart = (m["posicao"] == "03").to_numpy()
     raca = m["raca"].to_numpy(object)
-    theta, Z, nomes, linhas, ns = [], [], [], [], []
+    theta, Z, nomes, linhas, ns, nks = [], [], [], [], [], []
 
     def add(nome, yy, d):
         z, mu = variancia.influencia_media(np.where(d, yy, 0.0), w, d)
@@ -451,6 +461,7 @@ def c5_trimestre(m: pd.DataFrame, a: int, t: int) -> list[dict]:
         Z.append(z)
         nomes.append(nome)
         ns.append(int(d.sum()))
+        nks.append(precisao.n_kish(w[d]))
     for r in ("Branca", "Negra", "Indígena"):
         g = mulher & (raca == r)
         add(f"pct_domesticas_entre_ocupadas_p1|{r}", 100 * dom.astype(float), g & p1)
@@ -462,9 +473,10 @@ def c5_trimestre(m: pd.DataFrame, a: int, t: int) -> list[dict]:
     theta = np.array(theta)
     Z = np.column_stack(Z)
     ix = {n: i for i, n in enumerate(nomes)}
-    for n, v, nn in zip(nomes, theta, ns):
+    for n, v, nn, nk in zip(nomes, theta, ns, nks):
         k, r = n.split("|")
-        linhas.append({"ano": a, "trimestre": t, "indicador": k, "raca": r, "estimativa": float(v), "n": nn})
+        linhas.append({"ano": a, "trimestre": t, "indicador": k, "raca": r, "estimativa": float(v), "n": nn,
+                       "n_kish": nk})
     # EP dos níveis
     cov, _ = variancia.variancia_linearizada(Z, upa, est)
     for i, ln in enumerate(linhas):
@@ -490,9 +502,18 @@ def c5_trimestre(m: pd.DataFrame, a: int, t: int) -> list[dict]:
                                                          / th[ix["renda_media_domesticas|Negra"]] - 1),
     }
     dk = delta_generico(f, theta, Z, upa, est)
+    # R8.3.8: as duas razões entre grupos levam n_kish dos dois e o CV da razão (razão: EP/R;
+    # hiato % = 100·(R − 1): EP/(100 + hiato)); Kitagawa e contrafactual são decomposição, fora
+    pares = {"razao_pct_domesticas_negra_sobre_branca": "pct_domesticas_entre_ocupadas_p1",
+             "hiato_pct_dentro_domesticas": "renda_media_domesticas"}
     for _, r in dk.iterrows():
-        linhas.append({"ano": a, "trimestre": t, "indicador": r["metrica"], "raca": "Branca − Negra (mulheres)",
-                       "estimativa": r["estimativa"], "ep": r["ep"]})
+        ln = {"ano": a, "trimestre": t, "indicador": r["metrica"], "raca": "Branca − Negra (mulheres)",
+              "estimativa": r["estimativa"], "ep": r["ep"]}
+        if r["metrica"] in pares:
+            b = pares[r["metrica"]]
+            ln["n_kish"] = min(nks[ix[f"{b}|Branca"]], nks[ix[f"{b}|Negra"]])
+            ln["cv_razao"] = r["ep"] / abs(r["estimativa"] if r["metrica"].startswith("razao") else 100 + r["estimativa"])
+        linhas.append(ln)
     return linhas
 
 
@@ -503,9 +524,11 @@ def gerar_c5(con) -> pd.DataFrame:
         print(f"C5 {a}T{t}", flush=True)
     df = _ic(pd.DataFrame(linhas))
     nivel = df["n"].notna()
+    hiato = df["cv_razao"].notna()
     with np.errstate(invalid="ignore", divide="ignore"):
         df["cv"] = np.where(nivel, df["ep"] / df["estimativa"].abs(), np.nan)
-    df["publicavel"] = np.where(nivel, precisao.publicavel(df["n"], df["cv"]), True)
+    df["publicavel"] = np.where(nivel, precisao.publicavel(df["n_kish"], df["cv"]),
+                                np.where(hiato, precisao.publicavel(df["n_kish"], df["cv_razao"]), True))
     salvar_tabela(df, OUTPUT_DIR / "c5_trabalho_domestico.parquet", se_metodo=variancia.SE_METODO,
                   regra_supressao=precisao.REGRA_SUPRESSAO,
                   nota="Mulheres 18+; doméstico = VD4009 03/04; Kitagawa com duas posições (doméstica × outras)")

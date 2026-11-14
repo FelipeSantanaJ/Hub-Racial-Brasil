@@ -15,7 +15,7 @@ import statsmodels.formula.api as smf
 from scipy import stats
 from scipy.stats import gaussian_kde
 
-from src.inference import variancia
+from src.inference import precisao, variancia
 
 COLUNA_PESO = 'V1028'
 # V2010/V2007/UF/Capital/RM_RIDE são lidos do layout fixo do IBGE como TEXTO (largura
@@ -209,6 +209,11 @@ def tabela_hiatos_significancia(df, coluna_valor, col_grupo, grupo_referencia, p
     DOMÍNIO dentro dele (as UPAs sem ninguém do grupo continuam no cálculo com
     contribuição zero) e o EP da diferença inclui a covariância entre as duas médias
     (grupos diferentes dividem UPAs) — ver `src.inference.variancia.diferenca_medias_design`.
+
+    Regra de supressão (R8.3.8): cada linha traz `n_kish` do grupo, `cv_media` (EP ÷ média) e,
+    fora da referência, `n_kish_referencia` e `cv_razao` (CV de média_grupo ÷ média_referência,
+    linearização conjunta). `publicavel`: referência → n_kish ≥ 30 e cv_media ≤ 30%; demais →
+    n_kish ≥ 30 nos dois grupos e cv_razao ≤ 30% (`precisao.publicavel_hiato`).
     """
     if upa is None or estrato is None:
         raise ValueError(
@@ -224,6 +229,8 @@ def tabela_hiatos_significancia(df, coluna_valor, col_grupo, grupo_referencia, p
     u, e = df[upa].to_numpy(dtype=object), df[estrato].to_numpy(dtype=object)
     em_ref = (df[col_grupo] == grupo_referencia).to_numpy()
     ep_ref = variancia.erro_padrao_media_design(y, w, u, e, dominio=em_ref)
+    valido = ~np.isnan(y) & ~np.isnan(w)
+    nk_ref = precisao.n_kish(w[em_ref & valido])
 
     resultados = []
     for grupo in grupos:
@@ -236,12 +243,14 @@ def tabela_hiatos_significancia(df, coluna_valor, col_grupo, grupo_referencia, p
             ic_superior = 0.0
             significativo = False
             ep_media, ep_hiato, df_welch = ep_ref, 0.0, np.nan
+            cv_r = np.nan
         else:
             r = variancia.diferenca_medias_design(y, w, u, e, em_grupo, em_ref)
             hiato_media = r["diferenca"]
             ep_media, ep_ref_d, ep_diferenca = r["ep_a"], r["ep_b"], r["ep_diferenca"]
             ep_hiato = ep_diferenca
             n1, n2 = r["n_a"], r["n_b"]
+            cv_r = precisao.cv_razao(r["media_a"], r["media_b"], ep_media**2, ep_ref_d**2, r["cov_ab"])
 
             # Graus de liberdade de Welch-Satterthwaite com o EP da MÉDIA (corrige o E2: a
             # versão antiga dividia ep² por n de novo) e n EFETIVO de desenho
@@ -277,9 +286,16 @@ def tabela_hiatos_significancia(df, coluna_valor, col_grupo, grupo_referencia, p
 
             significativo = p_valor < (1 - nivel_confianca) if not np.isnan(p_valor) else False
 
+        media_g = media_ponderada(df[df[col_grupo] == grupo][coluna_valor], df[df[col_grupo] == grupo][peso])
+        nk = precisao.n_kish(w[em_grupo & valido])
+        cv_m = ep_media / abs(media_g) if media_g else np.nan
+        if grupo == grupo_referencia:
+            pub = bool(precisao.publicavel(nk, cv_m))
+        else:
+            pub = bool(precisao.publicavel_hiato(nk, nk_ref, cv_r))
         resultados.append({
             col_grupo: grupo,
-            'media': media_ponderada(df[df[col_grupo] == grupo][coluna_valor], df[df[col_grupo] == grupo][peso]),
+            'media': media_g,
             'hiato_media': hiato_media,
             'p_valor': p_valor,
             'ic_inferior': ic_inferior,
@@ -289,6 +305,11 @@ def tabela_hiatos_significancia(df, coluna_valor, col_grupo, grupo_referencia, p
             'ep_hiato': ep_hiato,
             'gl_welch': df_welch,
             'n_amostra': n_grupo,
+            'n_kish': nk,
+            'cv_media': cv_m,
+            'n_kish_referencia': nk_ref,
+            'cv_razao': cv_r,
+            'publicavel': pub,
         })
 
     return pd.DataFrame(resultados).set_index(col_grupo)

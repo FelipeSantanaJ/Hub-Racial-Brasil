@@ -5,6 +5,17 @@ calculá-lo: data, o quê, por quê, impacto. Mais recente primeiro.
 
 ---
 
+## 14/11/2026 — Rumo ao 8, Fase 3, R8.3.8: supressão por n efetivo de Kish e CV do estimando (branch `rumo8/fase3`)
+
+- **Regra nova** (`src/inference/precisao.py`; ficha `docs/studies/R8.3.8/ficha.md`): publicável ⇔ n_kish ≥ 30 no
+  denominador **e** CV do estimando publicado ≤ 30% (nível: CV da estimativa; hiato: CV da razão das duas médias por
+  linearização conjunta, com n_kish ≥ 30 nos dois grupos). Substitui n bruto ≥ 30 (Ponto de parada 3, 13/10/2026).
+- Nenhum valor muda: as tabelas ganham `n_kish*` (e `cv_razao` nos hiatos) e só a marca `publicavel` muda. As 40
+  tabelas de hiato por célula passam a ter `publicavel` (antes não tinham).
+- Golden sintético regerado: `esperado_renda` ganha `n_kish_renda`/`n_kish_renda_efetiva`; 10 marcas mudam.
+
+---
+
 ## 20/10/2026 — Depois do plano: gráficos da Onda 6 e Rambachan–Roth no G1 (branch `pos-plano/graficos-onda6-g1`)
 
 - **Decisões do Felipe (20/10/2026):** PR #16 liberado; Censo 2022 com acesso controlado não será pedido; LAI do G3 e

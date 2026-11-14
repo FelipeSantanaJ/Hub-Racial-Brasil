@@ -319,6 +319,7 @@ def _precisao_celulas(con: duckdb.DuckDBPyConnection, indicadores: list[Indicado
     agregados = ", ".join(
         (f"SUM(peso * ({ind.y_sql})) FILTER (WHERE {ind.dominio_sql}) AS A_{i}, " if ind.y_sql else "")
         + f"SUM(peso) FILTER (WHERE {ind.dominio_sql}) AS B_{i}, "
+        + f"SUM(peso * peso) FILTER (WHERE {ind.dominio_sql}) AS B2_{i}, "
         + f"COUNT(*) FILTER (WHERE {ind.dominio_sql}) AS n_{i}"
         for i, ind in enumerate(indicadores))
     partes = []
@@ -336,12 +337,13 @@ def _precisao_celulas(con: duckdb.DuckDBPyConnection, indicadores: list[Indicado
             cel_chaves = ["geografia", *chaves]
             res = None
             for i, ind in enumerate(indicadores):
-                t = tot[tot[f"n_{i}"] > 0].rename(columns={f"B_{i}": "B", f"n_{i}": "n"})
+                t = tot[tot[f"n_{i}"] > 0].rename(columns={f"B_{i}": "B", f"B2_{i}": "B2", f"n_{i}": "n"})
                 if ind.y_sql:
                     t = t.rename(columns={f"A_{i}": "A"})
                 r = precisao.cv_de_totais_upa(t, cel_chaves, n_h, tipo="media" if ind.y_sql else "total")
-                r = r[[*cel_chaves, "n", "cv", "peso"]].rename(
-                    columns={"n": f"n_{ind.nome}", "cv": f"cv_{ind.nome}", "peso": f"peso_{ind.nome}"})
+                r = r[[*cel_chaves, "n", "n_kish", "cv", "peso"]].rename(
+                    columns={"n": f"n_{ind.nome}", "n_kish": f"n_kish_{ind.nome}", "cv": f"cv_{ind.nome}",
+                             "peso": f"peso_{ind.nome}"})
                 res = r if res is None else res.merge(r, on=cel_chaves, how="outer")
             res.insert(0, "nivel_geografico", nivel)
             if per:
@@ -355,7 +357,8 @@ def _anexar_precisao(df: pd.DataFrame, prec: pd.DataFrame, indicadores: list[Ind
     no denominador do indicador) é o peso para combinar células — NÃO `populacao_estimada`, que
     conta a célula inteira (quem não entra no indicador também). `publicavel` (sem
     sufixo) é o do PRIMEIRO indicador da lista, o principal da tabela. Célula sem ninguém
-    no denominador: n = 0, CV indefinido, não publicável. Nenhum valor é apagado."""
+    no denominador: n = 0, CV indefinido, não publicável. A regra usa o n efetivo de Kish
+    (R8.3.8). Nenhum valor é apagado."""
     chaves = [c for c in prec.columns if c in df.columns and not c.startswith(("n_", "cv_", "peso_"))]
     for c in ("ano", "trimestre"):
         if c in chaves:
@@ -363,14 +366,26 @@ def _anexar_precisao(df: pd.DataFrame, prec: pd.DataFrame, indicadores: list[Ind
     out = df.merge(prec, on=chaves, how="left", validate="one_to_one")
     for ind in indicadores:
         out[f"n_{ind.nome}"] = out[f"n_{ind.nome}"].fillna(0).astype("int64")
+        out[f"n_kish_{ind.nome}"] = out[f"n_kish_{ind.nome}"].fillna(0.0)
         out[f"peso_{ind.nome}"] = out[f"peso_{ind.nome}"].fillna(0.0)
-        out[f"publicavel_{ind.nome}"] = precisao.publicavel(out[f"n_{ind.nome}"], out[f"cv_{ind.nome}"])
+        out[f"publicavel_{ind.nome}"] = precisao.publicavel(out[f"n_kish_{ind.nome}"], out[f"cv_{ind.nome}"])
     out["publicavel"] = out[f"publicavel_{indicadores[0].nome}"]
     return out
 
 
 def _chaves(*nomes: str, **exprs: str) -> dict[str, str]:
     return {**{n: n for n in nomes}, **exprs}
+
+
+def _slug(grupo: str) -> str:
+    return grupo.lower().replace("í", "i")
+
+
+def _supressao_hiato(linha: pd.Series, grupo: str, referencia: str) -> dict:
+    """Colunas da regra de supressão (R8.3.8) para uma linha de hiato de
+    `tabela_hiatos_significancia`: n_kish dos dois grupos, CV da razão das médias e `publicavel`."""
+    return {f"n_kish_{_slug(grupo)}": linha["n_kish"], f"n_kish_{_slug(referencia)}": linha["n_kish_referencia"],
+            "cv_razao": linha["cv_razao"], "publicavel": bool(linha["publicavel"])}
 
 
 def gerar_renda(con: duckdb.DuckDBPyConnection) -> None:
@@ -488,6 +503,7 @@ def gerar_hiato_por_geracao(con: duckdb.DuckDBPyConnection) -> None:
             "hiato_absoluto": linha_branca["hiato_media"],
             "hiato_percentual": 100 * linha_branca["hiato_media"] / media_negra if media_negra else None,
             "p_valor": linha_branca["p_valor"], "significativo": linha_branca["significativo"],
+            **_supressao_hiato(linha_branca, "Branca", "Negra"),
         })
 
     df = pd.DataFrame(resultados)
@@ -1406,6 +1422,7 @@ def gerar_hiatos_arvore(con: duckdb.DuckDBPyConnection) -> None:
                         "hiato_percentual": 100 * lb["hiato_media"] / media_outro if media_outro else None,
                         "p_valor": lb["p_valor"], "significativo": bool(lb["significativo"]),
                         "n_branca": len(brancos), "n_outro": len(outro),
+                        **_supressao_hiato(lb, "Branca", "outro"),
                     })
                     linhas.append(reg)
 
@@ -1454,6 +1471,7 @@ def gerar_hiato_regional(con: duckdb.DuckDBPyConnection) -> None:
             "hiato_absoluto": linha_branca["hiato_media"],
             "hiato_percentual": 100 * linha_branca["hiato_media"] / media_negra if media_negra else None,
             "p_valor": linha_branca["p_valor"], "significativo": linha_branca["significativo"],
+            **_supressao_hiato(linha_branca, "Branca", "Negra"),
         })
 
     df = pd.DataFrame(resultados)
@@ -1500,6 +1518,7 @@ def gerar_hiato_regional_indigena(con: duckdb.DuckDBPyConnection) -> None:
             "hiato_absoluto": linha_branca["hiato_media"],
             "hiato_percentual": 100 * linha_branca["hiato_media"] / media_indigena if media_indigena else None,
             "p_valor": linha_branca["p_valor"], "significativo": linha_branca["significativo"],
+            **_supressao_hiato(linha_branca, "Branca", "Indígena"),
         })
 
     df = pd.DataFrame(resultados)
@@ -1542,6 +1561,7 @@ def gerar_hiato_regional_preta_parda(con: duckdb.DuckDBPyConnection) -> None:
             "hiato_absoluto": linha_preta["hiato_media"],
             "hiato_percentual": 100 * linha_preta["hiato_media"] / media_parda if media_parda else None,
             "p_valor": linha_preta["p_valor"], "significativo": linha_preta["significativo"],
+            **_supressao_hiato(linha_preta, "Preta", "Parda"),
         })
 
     df = pd.DataFrame(resultados)
@@ -1589,6 +1609,7 @@ def gerar_hiato_setor_publico_privado(con: duckdb.DuckDBPyConnection) -> None:
             "hiato_absoluto": linha_branca["hiato_media"],
             "hiato_percentual": 100 * linha_branca["hiato_media"] / media_negra if media_negra else None,
             "p_valor": linha_branca["p_valor"], "significativo": linha_branca["significativo"],
+            **_supressao_hiato(linha_branca, "Branca", "Negra"),
         })
 
     df = pd.DataFrame(resultados)
@@ -2256,6 +2277,7 @@ def _gerar_hiato_multidimensional_para_escopo(
                 "hiato_percentual": 100 * linha["hiato_media"] / media_ref if media_ref else None,
                 "p_valor": linha["p_valor"],
                 "significativo": linha["significativo"],
+                **_supressao_hiato(linha, grupo_nao_referencia, grupo_referencia),
             })
             resultados.append(linha_resultado)
 
@@ -2347,6 +2369,7 @@ def gerar_hiato_historico_por_categoria(
             "hiato_absoluto": linha["hiato_media"],
             "hiato_percentual": 100 * linha["hiato_media"] / media_ref if media_ref else None,
             "p_valor": linha["p_valor"], "significativo": linha["significativo"],
+            **_supressao_hiato(linha, grupo_nao_referencia, grupo_referencia),
         })
 
     df = pd.DataFrame(resultados)
@@ -2663,7 +2686,8 @@ def gerar_hiato_capital_interior(con: duckdb.DuckDBPyConnection) -> None:
                     "renda_media_branca": lb["media"], "renda_media_negra": mn,
                     "hiato_absoluto": lb["hiato_media"],
                     "hiato_percentual": 100 * lb["hiato_media"] / mn if mn else None,
-                    "p_valor": lb["p_valor"], "significativo": lb["significativo"]})
+                    "p_valor": lb["p_valor"], "significativo": lb["significativo"],
+                    **_supressao_hiato(lb, "Branca", "Negra")})
     df = pd.DataFrame(res)
     df = salvar_com_inferencia(df, OUTPUT_DIR / "hiato_capital_interior.parquet", familia=["ano", "trimestre"])
     print(f"hiato_capital_interior.parquet: {len(df):,} linhas".replace(",", "."), flush=True)
@@ -2728,7 +2752,8 @@ def gerar_hiato_formal_informal(con: duckdb.DuckDBPyConnection) -> None:
                     "renda_media_branca": lb["media"], "renda_media_negra": mn,
                     "hiato_absoluto": lb["hiato_media"],
                     "hiato_percentual": 100 * lb["hiato_media"] / mn if mn else None,
-                    "p_valor": lb["p_valor"], "significativo": lb["significativo"]})
+                    "p_valor": lb["p_valor"], "significativo": lb["significativo"],
+                    **_supressao_hiato(lb, "Branca", "Negra")})
     df = pd.DataFrame(res)
     df = salvar_com_inferencia(df, OUTPUT_DIR / "hiato_formal_informal.parquet", familia=["ano", "trimestre"])
     print(f"hiato_formal_informal.parquet: {len(df):,} linhas".replace(",", "."), flush=True)
