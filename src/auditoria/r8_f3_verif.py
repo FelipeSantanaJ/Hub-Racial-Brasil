@@ -368,6 +368,69 @@ def verif_36(con) -> None:
                      0.10, relativa=True)
 
 
+def verif_37(con) -> None:
+    """R8.3.7: D dentro do município e razão de renda por escala em DuckDB direto dos CSV do Censo; setor em todos
+    os municípios contra o `d44_segregacao_residencial` publicado."""
+    import tempfile
+    import zipfile
+    from pathlib import Path
+    from src.ingestion.externos_educacao import EXT
+    esc = pd.read_csv(SAIDA / "r8_f3_d44_escalas.csv").set_index(["amostra", "escala"])
+    orig = EXT / "censo_2022"
+    num = "TRY_CAST(REPLACE({c}, ',', '.') AS DOUBLE)"
+    with tempfile.TemporaryDirectory() as tmp:
+        arq = {}
+        for k, z in (("bas", "Agregados_por_setores_basico_BR_20260520.zip"), ("cor", "Agregados_por_setores_cor_ou_raca_BR.zip"),
+                     ("ren", "Agregados_por_setores_renda_responsavel_BR_20260508_csv.zip")):
+            # o leitor latin-1 do DuckDB recusa bytes 0x80–0x9F; recodifica para UTF-8 antes
+            with zipfile.ZipFile(orig / z) as zf, zf.open(next(n for n in zf.namelist() if n.lower().endswith(".csv"))) as fh, \
+                    open(Path(tmp) / f"{k}.csv", "w", encoding="utf-8", newline="") as out:
+                for bloco in iter(lambda: fh.read(1 << 24), b""):
+                    out.write(bloco.decode("latin-1"))
+            arq[k] = (Path(tmp) / f"{k}.csv").as_posix()
+        rd = "read_csv('{}', delim = ';', quote = '\"', header = true, all_varchar = true)"
+        con.execute(f"""CREATE OR REPLACE TEMP TABLE st AS
+            SELECT b.CD_SETOR AS setor, b.CD_MUN AS mun, b.CD_DIST AS distrito, b.CD_SUBDIST AS subdistrito,
+                   {num.format(c='c.V01317')} AS br, {num.format(c='c.V01318')} + {num.format(c='c.V01320')} AS ng,
+                   {num.format(c='r.V06001')} AS resp, {num.format(c='r.V06004')} AS renda
+            FROM {rd.format(arq['bas'])} b JOIN {rd.format(arq['cor'])} c USING (CD_SETOR)
+            LEFT JOIN {rd.format(arq['ren'])} r USING (CD_SETOR)
+            WHERE {num.format(c='c.V01317')} IS NOT NULL AND {num.format(c='c.V01318')} IS NOT NULL
+              AND {num.format(c='c.V01320')} IS NOT NULL""")
+    con.execute("""CREATE OR REPLACE TEMP TABLE nu AS SELECT mun, COUNT(DISTINCT setor) AS ns,
+                   COUNT(DISTINCT distrito) AS nd, COUNT(DISTINCT subdistrito) AS nsd, SUM(br + ng) AS bn FROM st GROUP BY mun""")
+    filtros = {"(i) comum": "ns >= 2 AND nd >= 2 AND nsd >= 2", "(iii) ≥ 1 milhão de brancos + negros": "bn >= 1e6",
+               "todos os municípios": "TRUE"}
+    for amostra, f in filtros.items():
+        for e in (["setor"] if amostra == "todos os municípios" else ["setor", "subdistrito", "distrito"]):
+            if e == "setor":
+                un = f"SELECT mun, setor AS u, br, ng, CASE WHEN renda > 0 THEN renda END AS r FROM st WHERE mun IN (SELECT mun FROM nu WHERE {f})"
+            else:
+                un = f"""SELECT mun, {e} AS u, SUM(br) AS br, SUM(ng) AS ng,
+                            SUM(resp * renda) FILTER (WHERE renda > 0 AND resp > 0)
+                              / NULLIF(SUM(resp) FILTER (WHERE renda > 0 AND resp > 0), 0) AS r
+                         FROM st WHERE mun IN (SELECT mun FROM nu WHERE {f}) GROUP BY mun, {e}"""
+            d, rz = con.execute(f"""
+                WITH un AS ({un}),
+                     m AS (SELECT mun, SUM(br) AS bm, SUM(ng) AS nm FROM un GROUP BY mun),
+                     dm AS (SELECT mun, 0.5 * SUM(ABS(br / bm - ng / nm)) AS d, ANY_VALUE(bm + nm) AS p
+                            FROM un JOIN m USING (mun) WHERE bm > 0 AND nm > 0 GROUP BY mun),
+                     rm AS (SELECT mun, (SUM(br * r) / SUM(br)) / (SUM(ng * r) / SUM(ng)) AS q, SUM(br) + SUM(ng) AS p
+                            FROM un WHERE r > 0 GROUP BY mun HAVING SUM(br) > 0 AND SUM(ng) > 0 AND SUM(ng * r) > 0)
+                SELECT (SELECT SUM(d * p) / SUM(p) FROM dm), (SELECT 100 * (SUM(q * p) / SUM(p) - 1) FROM rm)""").fetchone()
+            registra(f"R8.3.7 {amostra[:12]} {e} D dentro (SQL)", esc.loc[(amostra, e), "D_dentro"], d, 1e-9)
+            registra(f"R8.3.7 {amostra[:12]} {e} renda dentro (SQL)", esc.loc[(amostra, e), "renda_razao_dentro_pct"], rz, 1e-9)
+    pub = pd.read_parquet(REPO_ROOT / "data" / "processed" / "d44_segregacao_residencial.parquet")
+    pub = pub[(pub["amostra"] == "todos os setores") & (pub["comparacao"] == "Branca × Negra") & (pub["recorte"] == "Brasil")]
+    pub = pub.set_index("medida")
+    t = esc.loc[("todos os municípios", "setor")]
+    dm = pub.loc["Duncan D dentro do município (média ponderada)"]
+    registra("R8.3.7 setor D dentro (d44 publicado)", t["D_dentro"], float(dm["valor"]), 1e-9)
+    registra("R8.3.7 setor D aleatório (d44 publicado, mesma semente)", t["D_aleatorio"], float(dm["valor_aleatorio"]), 1e-9)
+    registra("R8.3.7 setor renda dentro (d44 publicado)", t["renda_razao_dentro_pct"],
+             float(pub.loc["renda do setor: branca ÷ grupo 2 − 1, dentro do município (%)", "valor"]), 1e-9)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--so", nargs="*", default=["31", "32", "33", "34"])
@@ -385,6 +448,8 @@ def main() -> None:
         verif_35(con)
     if "36" in so:
         verif_36(con)
+    if "37" in so:
+        verif_37(con)
     df = pd.DataFrame(LINHAS)
     arq = SAIDA / "r8_f3_verif.csv"
     if arq.exists() and so != {"31", "32", "33", "34"}:  # acrescenta, trocando os itens refeitos

@@ -79,7 +79,37 @@ unidades maiores.
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+Rodado em 14/11/2026 (código em 0a6efbc, antes de rodar). Saídas: `docs/auditoria/r8_f3_d44_escalas.csv`,
+`r8_f3_d44_decisao.json`. Contagens do universo (sem EP). D de Duncan dentro do município, média ponderada pela
+população Branca + Negra; renda = renda média do responsável na unidade, razão Branca ÷ Negra − 1 dentro do município.
+
+| Amostra | Escala | Municípios | Unidades | Pessoas/unidade (média; mediana) | D | D aleat. | **D − aleat.** | Renda dentro do mun. |
+|---|---|---|---|---|---|---|---|---|
+| **(i) comum** | setor | 2.216 | 239.147 | 458; 436 | 0,218 | 0,039 | **0,179** | +28,5% |
+| (i) comum | subdistrito | 2.216 | 7.692 | 14.238; 2.678 | 0,080 | 0,004 | **0,076** | +8,0% |
+| (i) comum | distrito | 2.216 | 7.278 | 15.048; 2.508 | 0,068 | 0,003 | **0,065** | +6,3% |
+| (iii) ≥ 1 mi B + N | setor | 15 | 80.187 | 500; 477 | 0,296 | 0,037 | 0,259 | +73,3% |
+| (iii) ≥ 1 mi B + N | subdistrito | 15 | 319 | 125.568; 90.149 | 0,188 | 0,002 | 0,186 | +30,9% |
+| (iii) ≥ 1 mi B + N | distrito | 15 | 127 | 315.403; 112.505 | 0,090 | 0,001 | 0,090 | +14,3% |
+| todos os municípios | setor | 5.570 | 426.811 | 466; 443 | 0,2126 | 0,0390 | 0,174 | +29,8% |
+| (ii) cada escala | subdistrito | 2.237 | 7.895 | 16.900; 2.787 | 0,096 | 0,003 | 0,093 | +11,4% |
+| exploratória | setor | 42 | 53.908 | 501; 481 | 0,287 | 0,037 | 0,250 | +67,1% |
+| exploratória | bairro | 42 | 2.227 | 12.139; 6.197 | 0,228 | 0,006 | 0,221 | +45,2% |
+
+Na (ii), setor e distrito coincidem com "todos os municípios" e com a (i), respectivamente.
+
+- **H1 × H2 (amostra comum):** distrito ÷ setor em D − aleatório = 0,065 ÷ 0,179 = **0,36 < 0,5 → H1** (a separação
+  é sobretudo local) [VERIFICADO].
+- **H3:** renda dentro do município no distrito ÷ setor = 6,3 ÷ 28,5 = **0,22 < 0,5 → H3 refutada** [VERIFICADO].
+- A amostra (iii) reproduz a ordem de grandeza da Passada B (0,26 / 0,19 / 0,09 contra 0,24 / 0,18 / 0,08); o corte
+  dela não era conhecido, então a diferença não é avaliada.
+- Na amostra comum, o subdistrito quase coincide com o distrito (municípios com subdistrito único por distrito); a
+  queda está no salto do setor (~460 pessoas) para unidades de milhares.
+- Bairro (exploratória, 42 municípios grandes onde todo setor tem bairro): D − aleatório 0,22 contra 0,25 no setor;
+  entre bairros a separação se mantém em boa parte. Não entra na regra.
+- **Verificação:** D e renda por escala em DuckDB direto dos CSV do Censo (amostras i, iii e todos), 14/14 a 1e-9; o
+  setor em todos os municípios reproduz o `d44_segregacao_residencial` publicado (D 0,2126, aleatório 0,0390 com a
+  mesma semente, renda +29,8%), 3/3.
 
 ## 11. Afirmações permitidas
 
