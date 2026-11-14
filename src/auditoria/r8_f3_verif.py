@@ -4,11 +4,16 @@
 - β de Negra em PPML (E0, E4, E8; 2026T2) por `statsmodels` GLM Poisson (Newton, outro motor); 1e-9.
 - EP de E8 PPML (2026T2): ψ por `score_obs` e `hessian` do statsmodels; variância por Estrato/UPA em SQL; 1e-6 relativo.
 - PT1 log-OLS por `statsmodels` WLS; δ de Oster à mão a partir dos R² e β do WLS; RV por t²/(t² + gl); 1e-9.
+- R8.3.3: (d) por `statsmodels` WLS nas 6 combinações (1e-9); EP de r_d delta × bootstrap de escolas (10% relativo).
+- R8.3.4: Pearson/Spearman por `scipy`; disatenuada em SQL; hiatos com corte em SQL direto do microdado (1e-9).
 
 Uso:
-    python -m src.auditoria.r8_f3_verif
+    python -m src.auditoria.r8_f3_verif [--so 31 32 33 34]
 """
 from __future__ import annotations
+
+import argparse
+import json
 
 import duckdb
 import numpy as np
@@ -117,12 +122,86 @@ def verif_32(con) -> None:
         registra(f"R8.3.2 RV (q = 1) {janela} (t²/(t² + gl))", pub_rv, rv, 1e-9)
 
 
+def verif_33() -> None:
+    from src.auditoria.r8_f3_saeb import especificacoes, ler
+    from src.processing.bloco_eh_externos import SERIES
+    tab = pd.read_csv(SAIDA / "r8_f3_saeb.csv")
+    dec = pd.DataFrame(json.loads((SAIDA / "r8_f3_saeb_decisao.json").read_text(encoding="utf-8")))
+    for serie, rot in SERIES.items():
+        for disc in ("LP", "MT"):
+            m = ler(serie, disc)
+            ok = m["raca"].isin(["Branca", "Preta", "Parda", "Indígena"]).to_numpy() & np.isfinite(m["inse"].to_numpy(float))
+            sub = m[ok].reset_index(drop=True)
+            X = especificacoes(sub, "inse_escola")["d"]
+            r = sm.WLS(sub["prof"].to_numpy(float), X, weights=sub["peso"].to_numpy(float)).fit()
+            t = tab[(tab["serie"] == rot) & (tab["disciplina"] == disc)]
+            pub = t[t["medida"] == "(d) + INSE + INSE médio da escola"].iloc[0]
+            registra(f"R8.3.3 (d) {rot} {disc} em DP (statsmodels WLS)", pub["estimativa"],
+                     -float(r.params[1]) / pub["dp_serie"], 1e-9)
+            d = dec[(dec["serie"] == rot) & (dec["disciplina"] == disc)].iloc[0]
+            registra(f"R8.3.3 EP r_d {rot} {disc}: delta × bootstrap de escolas no estrato", d["ep_r_d"],
+                     d["ep_r_d_bootstrap"], 0.10, relativa=True)
+            if serie == "9EF" and disc == "LP":
+                registra("R8.3.3 (d) 9º LP × Passada B (0,207, arredondado)", pub["estimativa"], 0.207, 5e-4)
+            del m, sub
+
+
+def verif_34(con) -> None:
+    from scipy import stats as st
+    from src.processing.bloco_integracao import PESSOAS
+    u = pd.read_csv(SAIDA / "r8_f3_i1_ufs.csv")
+    dec = json.loads((SAIDA / "r8_f3_i1_decisao.json").read_text(encoding="utf-8"))
+    c, p = u["Censo 2022"].to_numpy(), u["PNADC 2022T3"].to_numpy()
+    registra("R8.3.4 Pearson entre UFs (scipy)", dec["pearson"], float(st.pearsonr(c, p)[0]), 1e-9)
+    registra("R8.3.4 Spearman entre UFs (scipy)", dec["spearman"], float(st.spearmanr(c, p)[0]), 1e-9)
+    con.register("u", u.rename(columns={"Censo 2022": "c", "PNADC 2022T3": "p", "Censo 2022_ep": "ec",
+                                        "PNADC 2022T3_ep": "ep"}))
+    dis = con.execute("""SELECT CORR(c, p) / SQRT((1 - AVG(ec * ec) / VAR_SAMP(c)) * (1 - AVG(ep * ep) / VAR_SAMP(p)))
+                         FROM u""").fetchone()[0]
+    registra("R8.3.4 correlação disatenuada (SQL)", dec["disatenuada"], float(dis), 1e-9)
+    ct = pd.read_csv(SAIDA / "r8_f3_i1_cortes.csv").set_index(["modo", "corte"])
+    for modo, corte in [("—", None)] + [(m_, c_) for m_ in ("exclusão", "truncamento") for c_ in (10_000, 20_000, 30_000, 50_000)]:
+        y = "renda" if corte is None or modo == "exclusão" else f"LEAST(renda, {corte})"
+        f_c = f"AND TRY_CAST(P1080 AS DOUBLE) <= {corte}" if modo == "exclusão" else ""
+        f_p = f"AND VD4019 <= {corte}" if modo == "exclusão" else ""
+        cz = con.execute(f"""
+            WITH t AS (SELECT CAST(P0110 AS DOUBLE) AS w, P0210 AS r, TRY_CAST(P1080 AS DOUBLE) AS renda
+                       FROM read_parquet('{(PESSOAS / '*.parquet').as_posix()}')
+                       WHERE P0130 IN ('01','05') AND P0180 BETWEEN '05' AND '17' AND P0950 = '1'
+                         AND TRY_CAST(P1080 AS DOUBLE) > 0 AND P0210 IN ('1','2','4') {f_c})
+            SELECT 100 * ((SUM(w * {y}) FILTER (WHERE r = '1') / SUM(w) FILTER (WHERE r = '1'))
+                        / (SUM(w * {y}) FILTER (WHERE r <> '1') / SUM(w) FILTER (WHERE r <> '1')) - 1) FROM t""").fetchone()[0]
+        pz = con.execute(f"""
+            WITH t AS (SELECT V1028 AS w, V2010 AS r, VD4019 AS renda
+                       FROM read_parquet('{PARQUET_GLOB}', hive_partitioning = 1)
+                       WHERE ano = 2022 AND trimestre = 3 AND V2009 >= 20 AND VD4002 = '1' AND VD4019 > 0
+                         AND V2010 IN ('1','2','4') {f_p})
+            SELECT 100 * ((SUM(w * {y}) FILTER (WHERE r = '1') / SUM(w) FILTER (WHERE r = '1'))
+                        / (SUM(w * {y}) FILTER (WHERE r <> '1') / SUM(w) FILTER (WHERE r <> '1')) - 1) FROM t""").fetchone()[0]
+        rot = "sem corte" if corte is None else f"R$ {corte // 1000} mil"
+        registra(f"R8.3.4 hiato Censo {modo} {rot} (SQL)", ct.loc[(modo, rot), "censo"], float(cz), 1e-9)
+        registra(f"R8.3.4 hiato PNADC {modo} {rot} (SQL)", ct.loc[(modo, rot), "pnadc"], float(pz), 1e-9)
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--so", nargs="*", default=["31", "32", "33", "34"])
+    so = set(ap.parse_args().so)
     con = duckdb.connect()
-    verif_31(con)
-    verif_32(con)
+    if "31" in so:
+        verif_31(con)
+    if "32" in so:
+        verif_32(con)
+    if "33" in so:
+        verif_33()
+    if "34" in so:
+        verif_34(con)
     df = pd.DataFrame(LINHAS)
-    df.to_csv(SAIDA / "r8_f3_verif.csv", index=False)
+    arq = SAIDA / "r8_f3_verif.csv"
+    if arq.exists() and so != {"31", "32", "33", "34"}:  # acrescenta, trocando os itens refeitos
+        velho = pd.read_csv(arq)
+        df = pd.concat([velho[~velho["item"].isin(df["item"])], df], ignore_index=True)
+    df.to_csv(arq, index=False)
     print(f"{int(df['passa'].sum())} de {len(df)} passam", flush=True)
 
 

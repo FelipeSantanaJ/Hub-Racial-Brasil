@@ -1,0 +1,17 @@
+{
+ "n_ufs": 27,
+ "pearson": 0.585503089433603,
+ "spearman": 0.6043956043956045,
+ "lambda_censo": 0.9393110862819328,
+ "lambda_pnadc": 0.5958768690818668,
+ "disatenuada": 0.7826114603794614,
+ "brasil_censo": 69.67733973486378,
+ "brasil_pnadc": 66.35420455273797,
+ "dif_brasil": 3.32313518212581,
+ "ep_dif_brasil": 2.3163405365454506,
+ "emd_dif_brasil": 6.489425407301597,
+ "H1_do_I1": "refutada pelo critério",
+ "motivo": "correlação < 0,6",
+ "H5": "não refutada",
+ "H5_truncamento": "não refutada"
+}
