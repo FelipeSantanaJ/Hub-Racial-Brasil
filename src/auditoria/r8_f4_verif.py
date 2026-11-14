@@ -118,7 +118,7 @@ def verif_47() -> None:
         nome = r["rodada"]
         dados = x10 if "10%" in nome else x
         if nome.startswith("sem "):
-            dados = dados[dados["CO_IES"] != int(nome.split()[-1])]
+            dados = dados[dados["CO_IES"].astype(str) != nome.split()[-1]]
         dif = 0.0
         for y in ("Y1", "Y1b", "Y1c"):
             delta, v = es_statsmodels(dados, y, bool(r["pesos"]))
@@ -229,8 +229,8 @@ FROM m d JOIN m a ON d.CO_IES = a.CO_IES AND d.jan = 'd' AND a.jan = 'a'
 
 def verif_46() -> None:
     from src.auditoria.r8_f4_dose import MODELOS
-    base = pd.read_csv(SAIDA / "r8_f4_dose_base.csv")
-    sql = duckdb.sql(SQL_DOSE.format(p=str(PAINEL_SUPERIOR).replace("\\", "/"))).df()
+    base = pd.read_csv(SAIDA / "r8_f4_dose_base.csv", dtype={"CO_IES": str})
+    sql = duckdb.sql(SQL_DOSE.format(p=str(PAINEL_SUPERIOR).replace("\\", "/"))).df().astype({"CO_IES": str})
     registrar("R8.4.6 nº de tratadas (DuckDB)", float(len(base)), float(len(sql)), 0.0)
     j = base.merge(sql, on="CO_IES", suffixes=("", "_sql"))
     for c in ("dY1", "dY1b", "dY3", "S"):
