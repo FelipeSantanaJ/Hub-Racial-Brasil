@@ -15,6 +15,13 @@
 > **níveis** de 2014 e 2023 das federais presenciais já tinham sido vistos no E6 (51,2% e 49,9% de negros entre os
 > declarados); nem a tendência antes da lei nem o grupo de comparação foram vistos.
 > Substitui o desenho antigo com coortes da PNADC (`did_cotas_universitarias*`, R2 da auditoria).
+>
+> **Rumo ao 8, Fase 4 (14/11/2026):** a regra de decisão (seções 5 e 8) e o número principal são substituídos pelo
+> pré-registro da [R8.4.1](../R8.4.1/ficha.md): identificação parcial pelo critério C3 (limites [Y1b, Y1c] juntos),
+> base = média pré-lei 2009–2011, curva de poder da regra e retrodesign. Co-principal escalonado na
+> [R8.4.4](../R8.4.4/ficha.md); HonestDiD no lugar do M̄ da seção 10b na [R8.4.5](../R8.4.5/ficha.md); dose-resposta
+> na [R8.4.6](../R8.4.6/ficha.md); sensibilidades na [R8.4.7](../R8.4.7/ficha.md). As seções 10–12 abaixo valem até o
+> adendo da Fase 4.
 
 ## 1. Pergunta
 
