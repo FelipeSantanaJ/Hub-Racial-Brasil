@@ -1,0 +1,63 @@
+tabela,gerador,n_linhas,indicadores,publica,tem_publicavel_hoje,tem_n_kish_hoje
+habitacao_hiato_racial.parquet,src/processing/agregacoes_habitacao.py:main,144,renda (hiato),hiato,False,False
+habitacao_hiato_racial_genero.parquet,src/processing/agregacoes_habitacao.py:main,288,renda (hiato),hiato,False,False
+habitacao_hiato_regional.parquet,src/processing/agregacoes_habitacao.py:main,90,renda (hiato),hiato,False,False
+hiato_arvore.parquet,src/processing/agregacoes_pnadc.py:gerar_hiatos_arvore,13811,renda (hiato),hiato,False,False
+hiato_capital_interior.parquet,src/processing/agregacoes_pnadc.py:gerar_hiato_capital_interior,116,renda (hiato),hiato,False,False
+hiato_escolaridade_historico_pretaparda.parquet,src/processing/agregacoes_pnadc.py:gerar_hiatos_historicos_por_categoria,406,renda (hiato),hiato,False,False
+hiato_escolaridade_historico_todas.parquet,src/processing/agregacoes_pnadc.py:gerar_hiatos_historicos_por_categoria,406,renda (hiato),hiato,False,False
+hiato_escolaridade_pretaparda.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,7,renda (hiato),hiato,False,False
+hiato_escolaridade_todas.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,7,renda (hiato),hiato,False,False
+hiato_faixa_etaria_escolaridade_pretaparda.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,28,renda (hiato),hiato,False,False
+hiato_faixa_etaria_escolaridade_todas.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,28,renda (hiato),hiato,False,False
+hiato_faixa_etaria_historico_pretaparda.parquet,src/processing/agregacoes_pnadc.py:gerar_hiatos_historicos_por_categoria,232,renda (hiato),hiato,False,False
+hiato_faixa_etaria_historico_todas.parquet,src/processing/agregacoes_pnadc.py:gerar_hiatos_historicos_por_categoria,232,renda (hiato),hiato,False,False
+hiato_faixa_etaria_pretaparda.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,4,renda (hiato),hiato,False,False
+hiato_faixa_etaria_todas.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,4,renda (hiato),hiato,False,False
+hiato_formal_informal.parquet,src/processing/agregacoes_pnadc.py:gerar_hiato_formal_informal,116,renda (hiato),hiato,False,False
+hiato_genero_escolaridade_pretaparda.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,14,renda (hiato),hiato,False,False
+hiato_genero_escolaridade_todas.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,14,renda (hiato),hiato,False,False
+hiato_genero_faixa_etaria_escolaridade_pretaparda.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,56,renda (hiato),hiato,False,False
+hiato_genero_faixa_etaria_escolaridade_todas.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,56,renda (hiato),hiato,False,False
+hiato_genero_faixa_etaria_pretaparda.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,8,renda (hiato),hiato,False,False
+hiato_genero_faixa_etaria_todas.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,8,renda (hiato),hiato,False,False
+hiato_genero_geracao_escolaridade_pretaparda.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,65,renda (hiato),hiato,False,False
+hiato_genero_geracao_escolaridade_todas.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,67,renda (hiato),hiato,False,False
+hiato_genero_geracao_pretaparda.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,10,renda (hiato),hiato,False,False
+hiato_genero_geracao_todas.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,10,renda (hiato),hiato,False,False
+hiato_genero_historico_pretaparda.parquet,src/processing/agregacoes_pnadc.py:gerar_hiatos_historicos_por_categoria,116,renda (hiato),hiato,False,False
+hiato_genero_historico_todas.parquet,src/processing/agregacoes_pnadc.py:gerar_hiatos_historicos_por_categoria,116,renda (hiato),hiato,False,False
+hiato_genero_pretaparda.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,2,renda (hiato),hiato,False,False
+hiato_genero_todas.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,2,renda (hiato),hiato,False,False
+hiato_geracao_escolaridade_pretaparda.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,33,renda (hiato),hiato,False,False
+hiato_geracao_escolaridade_todas.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,34,renda (hiato),hiato,False,False
+hiato_geracao_historico_pretaparda.parquet,src/processing/agregacoes_pnadc.py:gerar_hiatos_historicos_por_categoria,220,renda (hiato),hiato,False,False
+hiato_geracao_pretaparda.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,5,renda (hiato),hiato,False,False
+hiato_geracao_todas.parquet,src/processing/agregacoes_pnadc.py:_gerar_hiato_multidimensional_para_escopo,5,renda (hiato),hiato,False,False
+hiato_por_geracao.parquet,src/processing/agregacoes_pnadc.py:gerar_hiato_por_geracao,220,renda (hiato),hiato,False,False
+hiato_regional.parquet,src/processing/agregacoes_pnadc.py:gerar_hiato_regional,290,renda (hiato),hiato,False,False
+hiato_regional_indigena.parquet,src/processing/agregacoes_pnadc.py:gerar_hiato_regional_indigena,290,renda (hiato),hiato,False,False
+hiato_regional_pretaparda.parquet,src/processing/agregacoes_pnadc.py:gerar_hiato_regional_preta_parda,1566,renda (hiato),hiato,False,False
+hiato_setor_publico_privado.parquet,src/processing/agregacoes_pnadc.py:gerar_hiato_setor_publico_privado,116,renda (hiato),hiato,False,False
+alfabetizacao.parquet,src/processing/agregacoes_pnadc.py:gerar_alfabetizacao,3344,alfabetizado,nível,True,False
+desalento_subutilizacao.parquet,src/processing/agregacoes_pnadc.py:gerar_desalento_subutilizacao,105969,desalento;forca_potencial,nível,True,False
+desocupacao_por_escolaridade.parquet,src/processing/agregacoes_pnadc.py:gerar_desocupacao_por_escolaridade,1218,desocupacao,nível,True,False
+escolaridade.parquet,src/processing/agregacoes_pnadc.py:gerar_escolaridade,544540,populacao,nível,True,False
+faixas_salario_minimo.parquet,src/processing/agregacoes_pnadc.py:gerar_faixas_salario_minimo,174,ate_1sm;ate_2sm;acima_3sm,nível,True,False
+horas_trabalhadas.parquet,src/processing/agregacoes_pnadc.py:gerar_horas_trabalhadas,105969,horas;renda_hora,nível,True,False
+informalidade.parquet,src/processing/agregacoes_pnadc.py:gerar_informalidade,105969,carteira;estatutario_militar;previdencia,nível,True,False
+ocupacao.parquet,src/processing/agregacoes_pnadc.py:gerar_ocupacao,105969,desocupacao,nível,True,False
+renda.parquet,src/processing/agregacoes_pnadc.py:gerar_renda,105969,renda;renda_efetiva,nível,True,False
+renda_completa.parquet,src/processing/agregacoes_pnadc.py:gerar_renda_completa,20377,renda,nível,True,False
+renda_completa_geracao.parquet,src/processing/agregacoes_pnadc.py:gerar_renda_completa_geracao,20735,renda,nível,True,False
+renda_multidimensional_faixa.parquet,src/processing/agregacoes_pnadc.py:gerar_renda_multidimensional_faixa,2869,renda,nível,True,False
+renda_multidimensional_geracao.parquet,src/processing/agregacoes_pnadc.py:gerar_renda_multidimensional_geracao,2830,renda,nível,True,False
+renda_por_escolaridade.parquet,src/processing/agregacoes_pnadc.py:gerar_renda_por_escolaridade,143157,renda;renda_efetiva,nível,True,False
+renda_por_geracao.parquet,src/processing/agregacoes_pnadc.py:gerar_renda_por_geracao,105569,renda,nível,True,False
+sobrequalificacao.parquet,src/processing/agregacoes_pnadc.py:gerar_sobrequalificacao,23109,sobrequalificado,nível,True,False
+t4_decimos_renda_domiciliar.parquet,src/processing/bloco_t.py:main,616,principal,nível,True,False
+c123_racaxsexo_celulas.parquet,src/processing/bloco_c.py:gerar_c123,7888,principal,nível e diferença,True,False
+c5_trabalho_domestico.parquet,src/processing/bloco_c.py:gerar_c5,1450,principal,nível e diferença,True,False
+e1_escolarizacao_idade.parquet,src/processing/bloco_eh.py:gerar,2118,principal,nível e diferença,True,False
+h1_corresidencia.parquet,src/processing/bloco_eh.py:gerar,190,principal,nível e diferença,True,False
+s03_perfil_fora_populacao_referencia.parquet,src/processing/bloco_s.py:gerar_s03,1260,principal,nível e diferença,True,False
