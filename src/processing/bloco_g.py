@@ -43,6 +43,10 @@ LIMIAR_RESERVA = 0.05
 MIN_ING = 30
 JANELAS_G1 = {"2013–2015": [2013, 2014, 2015], "2016–2019": [2016, 2017, 2018, 2019], "2020–2023": [2020, 2021, 2022, 2023]}
 JANELA_PRINCIPAL = "2016–2019"
+# bases do contraste (Rumo ao 8, R8.4.1): anos cujos δ são subtraídos; "2012" = o ano omitido do event study
+BASES_G1 = {"média 2009–2011": [2009, 2010, 2011], "2012": [], "2011": [2011]}
+BASE_PRINCIPAL = "média 2009–2011"
+BASES_CS = {"média pré-adoção": 3, "g−1": 1}  # nº de anos antes da coorte na base do Callaway–Sant'Anna (R8.4.4)
 DESFECHOS_G1 = {"Y1": "% negra entre declarados", "Y1b": "% negra, não declarados como negros (conservador)",
                 "Y1c": "% negra, não declarados como não negros (limite)", "Y2": "% de escola pública",
                 "Y3": "% sem cor/raça declarada"}
@@ -205,8 +209,16 @@ def event_study(df: pd.DataFrame, y: str, pesos: bool = True) -> dict:
     return {"anos": anos_d, "delta": b[-k:], "V": v[-k:, -k:], "n": len(x), "n_unid": int(unid.max()) + 1}
 
 
-def contraste(res: dict, anos: list[int]) -> tuple[float, float]:
-    c = np.array([1.0 / len(anos) if a in anos else 0.0 for a in res["anos"]])
+def pesos_contraste(anos_d: list[int], anos: list[int], base: list[int] = ()) -> np.ndarray:
+    """c tal que c'δ = média dos δ em `anos` − média dos δ em `base` (vazia = contra 2012, o ano omitido)."""
+    c = np.array([1.0 / len(anos) if a in anos else 0.0 for a in anos_d])
+    if len(base):
+        c -= np.array([1.0 / len(base) if a in base else 0.0 for a in anos_d])
+    return c
+
+
+def contraste(res: dict, anos: list[int], base: list[int] = ()) -> tuple[float, float]:
+    c = pesos_contraste(res["anos"], anos, base)
     return float(c @ res["delta"]), float(np.sqrt(c @ res["V"] @ c))
 
 
@@ -217,22 +229,31 @@ def wald_pre(res: dict, anos: list[int]) -> float:
     return float(stats.chi2.sf(d @ np.linalg.pinv(v) @ d, len(idx)))
 
 
-def bootstrap_es(df: pd.DataFrame, y: str, janelas: dict, pesos: bool = True, n_boot: int = N_BOOT,
-                 semente: int = SEMENTE) -> dict[str, np.ndarray]:
-    """Bootstrap por instituição, estratificado por tratada/controle: distribuição de cada contraste."""
+def bootstrap_deltas(df: pd.DataFrame, ys: list[str], pesos: bool = True, n_boot: int = N_BOOT,
+                     semente: int = SEMENTE) -> dict[str, np.ndarray]:
+    """Bootstrap por instituição, estratificado por tratada/controle: δ de cada réplica (n_boot × anos), com as
+    mesmas reamostragens para todos os desfechos (distribuição conjunta; R8.4.1)."""
     rng = np.random.default_rng(semente)
     blocos = {u: g for u, g in df.groupby("CO_IES")}
     estratos = [df.loc[df["tratada"] == t, "CO_IES"].unique() for t in (1, 0)]
-    saida = {j: np.empty(n_boot) for j in janelas}
-    for r in range(n_boot):
+    saida = {y: [] for y in ys}
+    for _ in range(n_boot):
         partes = []
         for est in estratos:
-            for i, u in enumerate(rng.choice(est, size=len(est), replace=True)):
+            for u in rng.choice(est, size=len(est), replace=True):
                 partes.append(blocos[u].assign(_u=f"{u}#{len(partes)}"))
-        res = event_study(pd.concat(partes, ignore_index=True), y, pesos)
-        for j, anos in janelas.items():
-            saida[j][r] = contraste(res, anos)[0]
-    return saida
+        amostra = pd.concat(partes, ignore_index=True)
+        for y in ys:
+            saida[y].append(event_study(amostra, y, pesos)["delta"])
+    return {y: np.vstack(v) for y, v in saida.items()}
+
+
+def bootstrap_es(df: pd.DataFrame, y: str, janelas: dict, pesos: bool = True, n_boot: int = N_BOOT,
+                 semente: int = SEMENTE) -> dict[str, np.ndarray]:
+    """Bootstrap por instituição, estratificado por tratada/controle: distribuição de cada contraste (base 2012)."""
+    d = bootstrap_deltas(df, [y], pesos, n_boot, semente)[y]
+    anos_d = [a for a in sorted(df["ano"].unique()) if a != BASE]
+    return {j: d @ pesos_contraste(anos_d, anos) for j, anos in janelas.items()}
 
 
 def amostra_principal(g: pd.DataFrame) -> pd.DataFrame:
@@ -245,8 +266,9 @@ def amostra_principal(g: pd.DataFrame) -> pd.DataFrame:
 # ========================================================================================================= #
 # G1 — Callaway–Sant'Anna (sensibilidade escalonada)
 # ========================================================================================================= #
-def cs_att(df: pd.DataFrame, y: str, controle: str = "nunca", pesos: bool = True) -> pd.DataFrame:
-    """ATT(g,t) com base universal g−1 e controles 'nunca' (coorte 0) ou 'ainda_nao' (coorte > max(t, g−1)).
+def cs_att(df: pd.DataFrame, y: str, controle: str = "nunca", pesos: bool = True, n_base: int = 1) -> pd.DataFrame:
+    """ATT(g,t) com controles 'nunca' (coorte 0) ou 'ainda_nao' (coorte > max(t, g−1)). Base: Y em g−1 (`n_base` = 1,
+    a publicada) ou a média de Y nos anos g−n_base a g−1 disponíveis (R8.4.4: `n_base` = 3, média pré-adoção).
     Unidades com coorte = primeiro ano (sem período anterior) saem."""
     p = df.pivot(index="CO_IES", columns="ano", values=y)
     coorte = df.groupby("CO_IES")["coorte"].first().reindex(p.index).to_numpy()
@@ -256,14 +278,16 @@ def cs_att(df: pd.DataFrame, y: str, controle: str = "nunca", pesos: bool = True
     linhas = []
     for gc in sorted(c for c in np.unique(coorte) if c > anos[0]):
         tr = coorte == gc
-        b = anos.index(gc - 1)
+        idx_b = [anos.index(a) for a in range(gc - n_base, gc) if a in anos]
+        with np.errstate(all="ignore"):
+            yb = yv[:, idx_b[0]] if len(idx_b) == 1 else np.nanmean(yv[:, idx_b], axis=1)
         for t in anos:
-            if t == gc - 1:
+            if n_base == 1 and t == gc - 1:
                 continue
             k = anos.index(t)
             ctl = (coorte == 0) if controle == "nunca" else ((coorte == 0) | (coorte > max(t, gc - 1)))
             ctl &= ~tr
-            dy = yv[:, k] - yv[:, b]
+            dy = yv[:, k] - yb
             mt, mc = tr & ~np.isnan(dy), ctl & ~np.isnan(dy)
             if mt.sum() == 0 or mc.sum() == 0:
                 continue
@@ -279,22 +303,28 @@ def cs_agregado(att: pd.DataFrame) -> dict[str, float]:
         out[f"e={e}"] = float(np.average(x["att"], weights=x["peso_coorte"]))
     pos = att[(att["e"] >= 0) & (att["ano"] <= 2019)]
     out["pós (t ≥ g, até 2019)"] = float(np.average(pos["att"], weights=pos["peso_coorte"])) if len(pos) else np.nan
+    tarde = att[att["e"] >= 6]
+    out["e ≥ 6 (média)"] = float(np.average(tarde["att"], weights=tarde["peso_coorte"])) if len(tarde) else np.nan
     return out
 
 
-def cs_bootstrap(df: pd.DataFrame, y: str, controle: str, n_boot: int = N_BOOT, semente: int = SEMENTE
-                 ) -> tuple[dict, dict]:
-    est = cs_agregado(cs_att(df, y, controle))
+def cs_bootstrap(df: pd.DataFrame, ys: list[str], controle: str, n_base: int = 1, n_boot: int = N_BOOT,
+                 semente: int = SEMENTE) -> dict[str, tuple[dict, dict]]:
+    """Agregados do Callaway–Sant'Anna e sua distribuição bootstrap por instituição, com as mesmas reamostragens para
+    todos os desfechos: {y: (estimativas, distribuições)}."""
+    est = {y: cs_agregado(cs_att(df, y, controle, n_base=n_base)) for y in ys}
     rng = np.random.default_rng(semente)
     ies = df["CO_IES"].unique()
     blocos = {u: g for u, g in df.groupby("CO_IES")}
-    dist = {k: [] for k in est}
+    dist = {y: {k: [] for k in est[y]} for y in ys}
     for _ in range(n_boot):
         partes = [blocos[u].assign(CO_IES=f"{u}#{i}") for i, u in enumerate(rng.choice(ies, len(ies), replace=True))]
-        ag = cs_agregado(cs_att(pd.concat(partes, ignore_index=True), y, controle))
-        for k in est:
-            dist[k].append(ag.get(k, np.nan))
-    return est, {k: np.array(v) for k, v in dist.items()}
+        amostra = pd.concat(partes, ignore_index=True)
+        for y in ys:
+            ag = cs_agregado(cs_att(amostra, y, controle, n_base=n_base))
+            for k in est[y]:
+                dist[y][k].append(ag.get(k, np.nan))
+    return {y: (est[y], {k: np.array(v) for k, v in dist[y].items()}) for y in ys}
 
 
 # ========================================================================================================= #
@@ -488,45 +518,58 @@ def gerar_g1() -> None:
     nunca = x[~((x["grupo"] == "controle") & (x["coorte"] > 0))]
     especs["controle: nunca adotou até 2023"] = (nunca, True)
     for nome, (dados, pesos) in especs.items():
-        ys = DESFECHOS_G1 if nome == "principal" else {"Y1": DESFECHOS_G1["Y1"], "Y1b": DESFECHOS_G1["Y1b"]}
+        ys = DESFECHOS_G1 if nome == "principal" else {y: DESFECHOS_G1[y] for y in ("Y1", "Y1b", "Y1c")}
+        boot = bootstrap_deltas(dados, list(ys), pesos)
         for y, rot in ys.items():
             res = event_study(dados, y, pesos)
-            boot = bootstrap_es(dados, y, JANELAS_G1, pesos)
             p_pre = wald_pre(res, [2009, 2010, 2011])
-            for jan, anos in {**{str(a): [a] for a in res["anos"]}, **JANELAS_G1}.items():
-                est, ep = contraste(res, anos)
+            comum = {"especificacao": nome, "desfecho": y, "rotulo": rot, "n": res["n"], "n_instituicoes": res["n_unid"],
+                     "p_pre_tendencia_2009_2011": p_pre}
+            for a in res["anos"]:
+                est, ep = contraste(res, [a])
                 lo, hi = _ic(est, ep)
-                linha = {"especificacao": nome, "desfecho": y, "rotulo": rot, "periodo": jan, "estimativa": est,
-                         "ep_cr1": ep, "ic_inferior": lo, "ic_superior": hi, "n": res["n"], "n_instituicoes": res["n_unid"],
-                         "p_pre_tendencia_2009_2011": p_pre}
-                if jan in JANELAS_G1:
-                    b = boot[jan]
-                    linha |= {"ep_boot": float(np.nanstd(b, ddof=1)), "ic_boot_inferior": float(np.nanpercentile(b, 2.5)),
-                              "ic_boot_superior": float(np.nanpercentile(b, 97.5))}
-                    ep_max = max(ep, linha["ep_boot"])
-                    linha["ep"] = ep_max
-                    linha["ic_inferior"], linha["ic_superior"] = _ic(est, ep_max)
-                    linha["p_valor"] = float(2 * stats.norm.sf(abs(est / ep_max)))
-                linhas.append(linha)
+                linhas.append(comum | {"base": "2012", "periodo": str(a), "estimativa": est, "ep_cr1": ep,
+                                       "ic_inferior": lo, "ic_superior": hi})
+            for base, anos_b in BASES_G1.items():
+                for jan, anos in JANELAS_G1.items():
+                    est, ep = contraste(res, anos, anos_b)
+                    b = boot[y] @ pesos_contraste(res["anos"], anos, anos_b)
+                    ep_boot = float(np.nanstd(b, ddof=1))
+                    ep_max = max(ep, ep_boot)
+                    lo, hi = _ic(est, ep_max)
+                    linhas.append(comum | {"base": base, "periodo": jan, "estimativa": est, "ep_cr1": ep,
+                                           "ep_boot": ep_boot, "ic_boot_inferior": float(np.nanpercentile(b, 2.5)),
+                                           "ic_boot_superior": float(np.nanpercentile(b, 97.5)), "ep": ep_max,
+                                           "ic_inferior": lo, "ic_superior": hi,
+                                           "p_valor": float(2 * stats.norm.sf(abs(est / ep_max)))})
             print(f"G1 {nome} {y}: ok", flush=True)
-    # sensibilidade escalonada (Callaway–Sant'Anna), todas as instituições públicas balanceadas
-    for controle in ("nunca", "ainda_nao"):
-        est, dist = cs_bootstrap(g, "Y1", controle)
-        for k, v in est.items():
-            ep = float(np.nanstd(dist[k], ddof=1))
-            lo, hi = _ic(v, ep)
-            linhas.append({"especificacao": f"Callaway–Sant'Anna, controle {controle.replace('_', ' ')}",
-                           "desfecho": "Y1", "rotulo": DESFECHOS_G1["Y1"], "periodo": k, "estimativa": v, "ep": ep,
-                           "ic_inferior": lo, "ic_superior": hi, "n_instituicoes": g["CO_IES"].nunique()})
+    # escalonado (Callaway–Sant'Anna; co-principal na R8.4.4), todas as instituições públicas balanceadas
+    for controle in ("ainda_nao", "nunca"):
+        for base, n_base in BASES_CS.items():
+            for y, (est, dist) in cs_bootstrap(g, ["Y1", "Y1b", "Y1c", "Y3"], controle, n_base).items():
+                for k, v in est.items():
+                    ep = float(np.nanstd(dist[k], ddof=1))
+                    lo, hi = _ic(v, ep)
+                    linhas.append({"especificacao": f"Callaway–Sant'Anna, controle {controle.replace('_', ' ')}",
+                                   "base": base, "desfecho": y, "rotulo": DESFECHOS_G1[y], "periodo": k, "estimativa": v,
+                                   "ep": ep, "ic_inferior": lo, "ic_superior": hi,
+                                   "p_valor": float(2 * stats.norm.sf(abs(v / ep))) if ep > 0 else np.nan,
+                                   "n_instituicoes": g["CO_IES"].nunique()})
+            print(f"G1 CS {controle} {base}: ok", flush=True)
     df = pd.DataFrame(linhas)
-    fam = (df["especificacao"] == "principal") & df["periodo"].isin(JANELAS_G1) & df["desfecho"].isin(["Y1", "Y1b", "Y2", "Y3"])
-    df["familia_fdr"] = np.where(fam, "principal", None)
-    df["p_valor_sem_fdr"] = df["p_valor"].where(~fam)
-    df.loc[~fam, "p_valor"] = np.nan
+    janela = df["periodo"].isin(JANELAS_G1)
+    fam = (df["especificacao"] == "principal") & (df["base"] == BASE_PRINCIPAL) & janela
+    fam_cs = ((df["especificacao"] == "Callaway–Sant'Anna, controle ainda nao") & (df["base"] == "média pré-adoção")
+              & (df["periodo"] == "pós (t ≥ g, até 2019)") & df["desfecho"].isin(["Y1", "Y1b", "Y1c"]))
+    df["familia_fdr"] = np.select([fam, fam_cs], ["principal (base média 2009–2011)", "Callaway–Sant'Anna"], None)
+    tem_familia = fam | fam_cs
+    df["p_valor_sem_fdr"] = df["p_valor"].where(~tem_familia)
+    df.loc[~tem_familia, "p_valor"] = np.nan
     df = multiplicidade.adicionar_fdr(df, ["familia_fdr"])
     salvar_tabela(df, OUTPUT_DIR / "g1_cotas_federais.parquet", se_metodo="cr1_instituicao_e_bootstrap_instituicao",
                   familia_fdr=["familia_fdr"],
-                  nota="δ em p.p. relativos a 2012; ep = maior entre CR1 e bootstrap (999) nas janelas")
+                  nota="δ anuais em p.p. relativos a 2012; janelas contra três bases (média 2009–2011 = principal, 2012, "
+                       "2011); ep = maior entre CR1 e bootstrap (999) nas janelas; Y1b e Y1c = limites (R8.4.1)")
     ser = (g.melt(id_vars=["CO_IES", "ano", "grupo", "peso"], value_vars=list(DESFECHOS_G1),
                               var_name="desfecho", value_name="valor").dropna(subset=["valor"])
            .groupby(["grupo", "desfecho", "ano"])
@@ -583,7 +626,7 @@ def rr_magnitudes_relativas(delta_pre: dict[int, float], theta: float, ep: float
 
 def gerar_g1_rr() -> pd.DataFrame:
     g1 = pd.read_parquet(OUTPUT_DIR / "g1_cotas_federais.parquet")
-    x = g1[g1["especificacao"] == "principal"]
+    x = g1[(g1["especificacao"] == "principal") & (g1["base"] == "2012")]
     linhas = []
     for y in ("Y1", "Y1b"):
         s = x[x["desfecho"] == y]

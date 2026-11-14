@@ -78,6 +78,20 @@ def test_callaway_santanna_recupera_efeito_escalonado():
     ag = G.cs_agregado(att)
     assert ag["pós (t ≥ g, até 2019)"] == pytest.approx(3.0, abs=0.3)
     assert ag["e=-2"] == pytest.approx(0.0, abs=0.3)
+    media = G.cs_agregado(G.cs_att(pd.DataFrame(linhas), "Y1", "ainda_nao", n_base=3))  # base média pré-adoção (R8.4.4)
+    assert media["pós (t ≥ g, até 2019)"] == pytest.approx(3.0, abs=0.3)
+
+
+def test_contraste_base_media_e_identidade_dos_limites():
+    df = _painel_es(4.0)
+    df["Y3"] = 10.0 - 0.5 * df["tratada"] * (df["ano"] >= 2013) + np.random.default_rng(5).normal(0, 0.2, len(df))
+    df["Y1c"] = df["Y1"] - 0.3 * df["Y3"]
+    df["Y1b"] = df["Y1c"] + df["Y3"]
+    jan, base = G.JANELAS_G1["2016–2019"], G.BASES_G1[G.BASE_PRINCIPAL]
+    th = {y: G.contraste(G.event_study(df, y), jan, base)[0] for y in ("Y1b", "Y1c", "Y3")}
+    assert th["Y1b"] - th["Y1c"] == pytest.approx(th["Y3"], abs=1e-9)
+    res = G.event_study(df, "Y1")
+    assert G.contraste(res, jan, base)[0] == pytest.approx(G.contraste(res, jan)[0] - G.contraste(res, base)[0], abs=1e-12)
 
 
 def test_g4_recupera_beta():
