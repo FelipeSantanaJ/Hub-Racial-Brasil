@@ -79,11 +79,70 @@ Não se aplica (regra). O que se reporta: quantas células saem por n_kish, quan
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+Rodado em 14/11/2026. Inventário em 2a33f02 (antes do código); código em 9a20f2b (antes de regenerar); 62 tabelas
+regeneradas com árvore limpa (commit 9a20f2b, sem "-modificado") em fd6608c. Números de
+`src/auditoria/r8_f3_supressao_antes_depois.py` → `docs/auditoria/antes_depois_fase3_supressao.json`.
+
+**10.1 Escopo.** 62 tabelas: 17 de nível, 5 de nível e diferença (C1, C5, E1, H1, S0.3) e 40 de hiato por célula feito
+com `tabela_hiatos_significancia` (antes **sem** marca `publicavel`). Os 3 hiatos nacionais (`hiato_racial`,
+`hiato_preta_parda`, `hiato_branca_indigena`) e as tabelas de modelo (regressão, decomposição, C2/C3, Kitagawa)
+ficaram fora, como no inventário [VERIFICADO].
+
+**10.2 Aceite.** Nenhuma célula com `publicavel = True` e n_kish < 30 em nenhuma das 62 tabelas;
+`tests/test_supressao_kish.py` falha se houver (62/62 passam). Suíte: 253 passed [VERIFICADO].
+
+**10.3 Só a marca muda.** Colunas comuns iguais antes e depois em todas as 62 tabelas (|dif| ≤ 1e-12 ou relativa
+≤ 1e-9, linhas alinhadas pelas chaves); 6 tabelas que os blocos regeraram junto (C2, C5 tendência, H1 transmissão,
+Theil C1) iguais ao HEAD a ≤ 1,5e-11 [VERIFICADO].
+
+| Tipo | Publicáveis antes | Depois | Saem por n_kish | Saem só pelo CV | Entram |
+|---|---|---|---|---|---|
+| Nível (17 tabelas, todos os indicadores) | 851.251 | 780.606 | 70.645 | 0 | 0 |
+| Nível e diferença (5) | 12.606 | 11.982 | 94 | 530 | 0 |
+| Hiato por célula (40; "antes" = todas as linhas) | 19.242 | 17.358 | 1.780 | 104 | 0 |
+| **Total** | **883.099** | **809.946** | **72.519** | **634** | **0** |
+
+Nas tabelas de nível nada sai pelo CV porque o CV não mudou (só o n). As 530 de "nível e diferença" que saem pelo
+CV são quase todas do E1 (494): diferenças Branca − grupo cuja razão tem CV > 30% (proporções perto de zero) e
+proporções iguais a zero, que a regra antiga do bloco EH publicava e a nova não (CV indefinido). Maiores perdas
+entre os hiatos: `hiato_arvore` 13.811 → 12.021 (Branca × Indígena: 1.961 de 3.470 publicáveis; Branca × Negra:
+10.060 de 10.341) e `hiato_regional_indigena` 290 → 264 [VERIFICADO].
+
+**10.4 Os 9 casos da Passada A.** As 54 células "Indígena e Amarela × UF, 2026T2" não estão em nenhuma tabela
+publicada (todas cruzam sexo, idade, geração ou instrução). Recalculadas à parte direto do microdado (renda habitual,
+universo do trimestre): 54 células, 24 aprovadas pela regra antiga, **9 com n_kish < 30** (ex.: RS Indígena n = 31,
+n_kish = 21,3; RJ Indígena n = 41, n_kish = 8,6), igual à Passada A; pela regra nova ficam **15**, e as 9 saem. Igual em
+18+ e 14+ [VERIFICADO; exploratório, fora das tabelas].
+
+**10.5 Sensibilidade pré-registrada (EP(H)/|H| em vez do CV da razão).** Nos hiatos, 10.300 células seriam
+publicáveis (contra 17.358) e 6.536 mudariam de marca, concentradas onde o hiato é pequeno, que é a censura que a
+escolha do CV da razão quis evitar [VERIFICADO].
+
+**10.6 Verificação independente** (`r8_f3_verif.py --so 38`; registrada em `r8_f3_verif.csv`): n_kish de
+`renda.parquet`, 2026T2 × UF × {Indígena, Amarela} × sexo × faixa (364 células), em DuckDB direto do microdado bruto:
+dif. máx. 0 (tol. 1e-9). CV da razão de `hiato_regional_pretaparda` (27 UFs) e `hiato_regional_indigena` (5 regiões),
+2026T2: variância de z_R por Estrato/UPA em SQL, dif. relativa máx. 1,3e-15, e por `variancia_linearizada` aplicada a
+z_R, 1,8e-15 (tol. 1e-6). 5/5 [VERIFICADO].
+
+**10.7 Achado fora da regra.** Nenhum dos 7 scripts de gráfico que leem estas tabelas (`graficos_fase1`,
+`graficos_aprofundamentos`, `graficos_arvore`, `graficos_onda1`, `graficos_onda2`, `graficos_onda4`,
+`graficos_extremos`) usa `publicavel`; a frase de `LIMITACOES_E_METODOLOGIA.md` ("gráficos e textos filtram por
+`publicavel`") não vale para o código atual [VERIFICADO: busca textual]. Registrado em `pendencias_textuais.md`; a
+correção dos gráficos é da Fase 8.
+
+**10.8 Mudanças de método no caminho.** (i) n_kish no T4 sobre o peso × fração do décimo (quem está no décimo), na
+mesma convenção do `n` atual; (ii) linhas C1 do bloco C (log e R$ HB − k): CV da razão = EP do log da razão
+(método delta); (iii) C5: as duas razões entre grupos levam o CV da razão, Kitagawa e contrafactual ficam fora;
+(iv) as linhas de diferença de diferenças do H1 (sem n_kish) seguem publicáveis, como antes.
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+*Propostas; dependem da decisão do Felipe (§14).*
+
+- "Cada célula publicada tem n efetivo de Kish de pelo menos 30 e CV de até 30% no estimando publicado; nos hiatos, o
+  CV é o da razão das duas médias, e os dois grupos precisam de n efetivo ≥ 30." [VERIFICADO]
+- "A troca de regra retirou 73.153 das 883.099 células antes publicáveis, sobretudo por n efetivo pequeno; nenhum
+  valor mudou." [VERIFICADO]
 
 ## 12. Afirmações proibidas
 
@@ -94,6 +153,7 @@ Não se aplica (regra). O que se reporta: quantas células saem por n_kish, quan
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-13 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-11-14 | Claude Code | §10 (resultados) e §11 (propostas); estado segue Bloqueado até a decisão do Felipe |
 
 ## 14. Decisões do Felipe
 

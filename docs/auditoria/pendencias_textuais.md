@@ -1322,3 +1322,21 @@ Gerado por `r8_f2_relatorio.py`. Aplicação só na Fase 8 e depois da decisão 
 | README.md | 175 | no trabalho (Censo: 69,7%; PNADC: 66,4%). Para indígenas, o Censo mostra uma diferença bem maior (+117%) que a PNADC, | C5: comparação Censo × PNADC com a PNADC como fonte de renda indígena | A PNADC não é usada para renda indígena; o Censo 2022 é a referência, com detalhamento só por UF. |
 
 Outros textos a revisar pelo mesmo C5 (a varredura é por ficha, sem frase proposta individual): fichas A, B1, D1, D2, S1, S1.3, S1.4, S1.5 (comparações Branca × Indígena com PNADC) e tabelas `hiato_branca_indigena*`. Gráfico: `docs/img/onda6_i1_censo_pnadc.png`. A frase sobre reclassificação proposta é: Com 0 a 3 p.p. de troca de classificação, a queda fica entre 8,6 e 9,9 p.p. se quem troca ganha como quem foi observado trocando, e entre 2,1 e 8,6 p.p. se ganha como a média da população branca.
+
+## Fase 3, R8.3.8 (14/11/2026): supressão por n efetivo de Kish, nada aplicado
+
+Fonte: `docs/studies/R8.3.8/ficha.md` §10 e `docs/auditoria/antes_depois_fase3_supressao.json` (campo `consumidores`).
+Aplicação só na Fase 8 e depois da decisão do Felipe.
+
+| Arquivo | Linha | Frase atual | Por quê | Frase proposta |
+|---|---|---|---|---|
+| docs/LIMITACOES_E_METODOLOGIA.md | 37 | ## Regra de supressão: n < 30 ou CV > 30% não se publica | Regra trocada pela R8.3.8 | ## Regra de supressão: n efetivo de Kish < 30 ou CV do estimando > 30% não se publica |
+| docs/LIMITACOES_E_METODOLOGIA.md | 43 | Uma estimativa de célula é publicável só se tiver **n ≥ 30 observações no | n bruto → n_kish; hiato usa o CV da razão | Uma estimativa de célula é publicável só se tiver n efetivo de Kish ≥ 30 no denominador e CV ≤ 30% no estimando publicado; nos hiatos, CV da razão das duas médias e n_kish ≥ 30 nos dois grupos |
+| docs/LIMITACOES_E_METODOLOGIA.md | 57–58 | gráficos e textos filtram por `publicavel` | Falso no código atual: nenhum script de gráfico usa `publicavel` (R8.3.8 §10.7) | (depois de corrigir os gráficos) gráficos e textos filtram por `publicavel`; o lint da Fase 8 confere |
+| docs/LIMITACOES_E_METODOLOGIA.md | 65 | `hiato_arvore` tem corte próprio de n ≥ 30. | Agora tem `publicavel` pela regra geral | `hiato_arvore` segue a regra geral (`publicavel`) |
+
+Gráficos que leem tabelas do inventário sem filtrar `publicavel` (a corrigir na Fase 8; regenerar os PNG depois):
+`src/processing/graficos_fase1.py` (23 leituras), `graficos_aprofundamentos.py` (8), `graficos_arvore.py` (6),
+`graficos_onda2.py` (2), `graficos_onda1.py`, `graficos_onda4.py`, `graficos_extremos.py` (1 cada). Linhas exatas no
+JSON. Tabelas de hiato que mais perdem células: `hiato_arvore` (Branca × Indígena: 1.961 de 3.470 publicáveis) e
+`hiato_regional_indigena` (264 de 290).
