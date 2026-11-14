@@ -106,7 +106,7 @@ PNADC tem IC largos (amostra estadual pequena).
 
 **Leitura das hipóteses**
 
-- **H1 (as fontes concordam): confirmada no Brasil, refutada nas UFs** — diferença nacional de 3,3 p.p. (≤ 5:
+- **H1 (as fontes concordam): refutada pelo critério** (correlação entre UFs < 0,6; ver adendo 10B). Redação original, que partia o critério em dois: "confirmada no Brasil, refutada nas UFs" — diferença nacional de 3,3 p.p. (≤ 5:
   "concordam"), mas a correlação entre UFs (0,59) fica abaixo do limiar pré-registrado de 0,6. Leitura: o hiato
   nacional da PNADC é validado pelo Censo; hiatos por UF da PNADC num único trimestre não devem ser lidos isoladamente.
 - **H2 (Censo capta mais o topo): compatível** — a diferença cai de 3,3 para 0,8 p.p. ao cortar no P99,9.
@@ -114,6 +114,47 @@ PNADC tem IC largos (amostra estadual pequena).
   calibrados após o Censo).
 - **H4 (indígenas diferentes): confirmada** — o Censo mostra um hiato Branca × Indígena de 117%, quase o triplo do da
   PNADC (40%, com 958 indígenas na amostra). Os números indígenas de renda da PNADC são frágeis.
+
+<!-- r8f3:inicio -->
+### 10B. Adendo Rumo ao 8, Fase 3 (14/11/2026): critério e cortes de renda
+
+Origem: R8.3.4 (`r8_f3_i1_decisao.json`, `r8_f3_i1_cortes.csv`). **Correção da leitura de H1 (acima):** a seção 8
+diz que H1 é refutada se a diferença Brasil for > 10 p.p. **ou** a correlação entre UFs < 0,6. A correlação foi
+0,586. Logo, **H1 é refutada pelo critério** (anexo C, C4). A redação anterior ("confirmada no Brasil,
+refutada nas UFs") partia o critério em dois e não vale.
+
+| Medida | Valor | Limiar | Resultado |
+|---|---|---|---|
+| Diferença Brasil (Censo − PNADC) | 3,3 p.p. (EMD 6,5) | ≤ 10 p.p. | passa |
+| Pearson entre 27 UFs | **0,586** | ≥ 0,6 | **falha** |
+
+Ressalvas à parte, sem limiar e sem mudar o resultado: Spearman 0,604; correlação disatenuada
+0,783 (confiabilidade λ Censo 0,94, PNADC 0,60).
+
+**Âncora da validação: cortes de renda (Brasil, hiato Branca × Negra, razão − 1, %).** Por exclusão (como a Passada
+B; Desvio 29) e por truncamento:
+
+| Corte | Censo / PNADC (exclusão) | Dif. (IC 95%) | Censo / PNADC (truncamento) |
+|---|---|---|---|
+| R$ 10 mil | 39,1 / 40,2 | −1,1 (−3,1 a 0,9) | 50,7 / 51,2 |
+| R$ 20 mil | 53,4 / 53,8 | −0,3 (−3,2 a 2,5) | 61,1 / 60,7 |
+| R$ 30 mil | 60,3 / 59,4 | 1,0 (−2,5 a 4,4) | 64,4 / 63,9 |
+| R$ 50 mil | 64,8 / 64,0 | 0,8 (−3,0 a 4,6) | 66,6 / 66,0 |
+
+Com qualquer corte entre R$ 10 e 50 mil, as fontes ficam a no máximo 1,1 p.p.; nenhuma diferença
+é significativa (BH). A diferença sem corte vem da cauda de renda alta [VERIFICADO no ponto; INFERIDO na origem].
+
+**Proposta de nova redação da seção 11** (aguarda decisão do Felipe; a seção 11 abaixo segue valendo até lá; texto público só na Fase 8)
+
+- Sai: "O Censo 2022 confirma o hiato de renda medido pela PNAD Contínua" (vira afirmação proibida).
+- Entra: "Pelo critério fixado antes da comparação, a validação Censo × PNADC falhou nas UFs: a correlação entre os
+  estados foi 0,586, abaixo do limiar de 0,6. Corrigida pelo ruído amostral da PNADC por UF, seria
+  0,78, o que não muda o resultado do critério."
+- Entra: "No Brasil, as duas fontes ficam a 3,3 p.p. uma da outra (sem diferença detectada; menor
+  diferença detectável ≈ 6,5 p.p.); entre quem ganha até R$ 50 mil, a distância cai para no máximo
+  1,1 p.p."
+- A frase sobre indígenas: ver R8.2.9 e C5 (PNADC fora de peças de renda indígena).
+<!-- r8f3:fim -->
 
 ## 11. Afirmações permitidas
 
@@ -134,3 +175,4 @@ PNADC tem IC largos (amostra estadual pequena).
 |---|---|---|
 | 2026-10-20 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-20 | Claude Code | resultados; desvio: 18+ → 20+ (idade em faixas no Censo público) |
+| 2026-11-14 | Claude Code | Rumo ao 8, Fase 3: H1 "refutada pelo critério" (§10); adendo 10B (cortes de renda); proposta de §11 |

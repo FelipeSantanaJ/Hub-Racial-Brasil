@@ -161,6 +161,8 @@ como no B1); a E8 oscila entre 0,089 e 0,103 sem tendência.
 
 **D1.4 / D8.1 — sensibilidade a variáveis omitidas** (Branca × Negra, E8; janela recente, 2012 entre parênteses)
 
+> **Retirada como sensibilidade na Fase 3 (tarefa 3.2; adendo 10B):** calculada com mediadoras no modelo. Fica como registro.
+
 | Medida | Valor |
 |---|---|
 | Oster: δ que zeraria o coeficiente (R²max = 1,3 R̃ = 0,74) | **0,85** (0,82) |
@@ -192,7 +194,7 @@ bruta 2,5; completa −1,1.
   não muda; a contribuição da instrução cai). Mas a série mostra um descompasso: a convergência educacional foi
   gradual desde 2012 e não reduziu o hiato bruto até 2021; o degrau de 2022 aparece sobretudo em vínculo, ocupação e
   horas (recomposição do mercado depois da pandemia) — leitura descritiva, sem IC ano a ano.
-- **H6 (fragilidade a omitidas):** **confirmada** pelo critério fixado: δ de Oster < 1. Uma variável omitida tão
+- **H6 (fragilidade a omitidas):** ~~confirmada~~ **sem leitura válida (mediadoras; adendo 10B)**. Leitura original: confirmada pelo critério fixado: δ de Oster < 1. Uma variável omitida tão
   forte quanto o território eliminaria a parte não associada; uma tão forte quanto a instrução a reduziria de 0,094
   para 0,058. Ou seja: a parte não associada (~9 lp, ~10% de renda) **não é robusta** a omitidas da mesma ordem das
   observadas — nem para concluir que existe, nem que é zero.
@@ -219,6 +221,87 @@ banda × 1)
 comprime a distribuição, não porque haja igualdade. Em massas de probabilidade a densidade estimada depende da banda
 e o bootstrap de quantis fica preso aos valores redondos: os IC da banda × 1 (ex.: P90 0,436–0,467) **subestimam** a
 incerteza e não devem ser citados sozinhos. A conclusão por quantil é só a que sobrevive às três bandas.
+
+<!-- r8f3:inicio -->
+### 10B. Adendo Rumo ao 8, Fase 3 (14/11/2026): escala da manchete e mediadoras
+
+Origem: R8.3.1 (PPML × log-OLS) e R8.3.2 (pré-tratamento). Números de `r8_f3_d1_*.csv` e `r8_f3_pt_*`.
+
+**Escala.** Tudo o que está acima (D1.1–D1.3) está em **log-pontos de ln renda**: diferença de médias geométricas. A
+manchete do Hub é razão de **médias aritméticas** (H = M_B/M_N − 1). A decomposição na escala da manchete usa PPML
+(Poisson ponderado, mesmas covariáveis, mesmo universo P1); o E0 do PPML é, por construção, ln(M_B/M_N).
+
+| Trimestre | E0 PPML | ln(M_B/M_N) | Diferença | H da manchete |
+|---|---|---|---|---|
+| 2012T1 | 0,555292 | 0,555292 | 1e-16 | 74,25% |
+| 2026T2 | 0,504788 | 0,504788 | 2e-16 | 65,66% |
+
+Aceite da tarefa 3.1 (tolerância 1e-6): **passa** [VERIFICADO: SQL].
+
+**E0 → E8 nas duas escalas (Branca × Negra, lp; EP)**
+
+| Amostra | log-OLS E0 | log-OLS E8 | % associada (log) | PPML E0 | PPML E8 | % associada (PPML) |
+|---|---|---|---|---|---|---|
+| 2012 (4 tri.) | 0,464 (0,007) | 0,101 (0,003) | 78,2 | 0,559 (0,012) | 0,158 (0,005) | 71,7 |
+| 2025T3–2026T2 | 0,427 (0,006) | 0,094 (0,003) | 77,9 | 0,511 (0,009) | 0,150 (0,006) | 70,6 |
+| 2012T1 | 0,457 (0,008) | 0,104 (0,004) | 77,2 | 0,555 (0,014) | 0,158 (0,008) | 71,5 |
+| 2026T2 | 0,422 (0,007) | 0,090 (0,004) | 78,7 | 0,505 (0,011) | 0,146 (0,007) | 71,1 |
+
+Na escala da manchete, a parte associada às covariáveis é **70,6%** (2025T3–2026T2), contra 77,9% em log:
+diferença −7,3 p.p. (IC −8,7 a
+−6,0). A parte não associada em E8 equivale a **16,2% de renda média** (PPML) e a
+9,9% em médias geométricas (log-OLS). O "78%" e o "~9 lp" desta ficha são da escala log [VERIFICADO].
+
+**Blocos (Shapley, % do bruto de cada escala, 2025T3–2026T2)**
+
+| Bloco | log-OLS | PPML | PPML 2012 |
+|---|---|---|---|
+| Instrução (VD3004) | 21,0 | 21,7 | 27,4 |
+| Ocupação (grupamento VD4011) | 17,8 | 19,6 | 18,0 |
+| Vínculo (posição, previdência) | 12,3 | 12,0 | 11,4 |
+| Território (UF, urbano, tipo de área) | 20,4 | 10,1 | 8,8 |
+| Atividade (grupamento VD4010) | 3,6 | 4,1 | 3,1 |
+| Idade (faixas de 5 anos) | 1,2 | 2,7 | 3,2 |
+| Horas habituais (ln) | 2,5 | 1,2 | 0,8 |
+| Sexo | −0,8 | −0,8 | −1,0 |
+
+Em PPML os maiores blocos são instrução, ocupação e vínculo; o território cai para cerca de metade do peso que tem em
+log (R8.3.1, H3 refutada). Mudança 2012 → 2025–26 na escala da manchete: instrução 27,4 →
+21,7% do bruto; ocupação 18,0 → 19,6%.
+
+**Mediadoras e a D1.4 (tarefa 3.2).** Instrução, território, horas, vínculo, ocupação e atividade são **mediadoras**
+(regra 4; tabela em D8, adendo 10B). A D1.4 (Oster e Cinelli-Hazlett sobre a E8) foi calculada com mediadoras no
+modelo: a queda do coeficiente ali é parte associada (decomposição descritiva), **não** teste de robustez a omitidas.
+A tabela D1.4 e a leitura de H6 ("fragilidade a omitidas") **deixam de valer** como sensibilidade. Ficam como
+registro histórico.
+
+A sensibilidade a omitidas passa a ser feita só com pré-tratamento (R8.3.2; idade, sexo e coorte, Desvio 24):
+
+| Janela | PT1/E0 log-OLS | PT1/E0 PPML | δ de Oster (1,3 R̃) | RV (q = 1) | Leitura (Desvio 27) |
+|---|---|---|---|---|---|
+| 2012 (4 tri.) | 1,017 | 0,991 | −92,6 | 24,2% | H1 |
+| 2025T3–2026T2 | 1,008 | 0,986 | −188,5 | 22,6% | H1 |
+
+Idade, sexo e coorte não reduzem o hiato. Para zerá-lo, uma omitida teria de explicar cerca de 23% da
+variância residual da raça e da renda. Idade e sexo são referências fracas para omitidas de origem familiar (R8.3.2
+§10.3) [VERIFICADO no ponto; INFERIDO na leitura]. Este resultado é sobre o **hiato bruto**; sobre a parte não
+associada da E8 não há teste de robustez válido, porque ela condiciona em mediadoras.
+
+**Proposta de nova redação da seção 11** (aguarda decisão do Felipe; a seção 11 abaixo segue valendo até lá; texto público só na Fase 8)
+
+- "Na escala da manchete (razão de médias), cerca de 71% do hiato de renda entre brancos e negros ocupados
+  está **associado** a idade, sexo, instrução, território, horas, vínculo, ocupação e atividade (2025–26). Os
+  29% restantes equivalem a cerca de 16% de renda média e não são medida de discriminação nem de
+  sua ausência."
+- "Em médias geométricas (log), a parte associada é 78%; a escala muda a leitura em cerca de
+  7 p.p." O "78%" e o "~9 lp" só aparecem com "(médias geométricas, log-OLS)".
+- "Na escala da manchete, instrução, ocupação e vínculo são os blocos com maior parte associada. Desde 2012, a parte
+  associada à instrução caiu de 27% para 22% do hiato."
+- Sai: "Ela não é robusta: uma variável omitida tão associada à raça e à renda quanto o território a eliminaria"
+  (Oster/C-H com mediadoras). Entra: "Idade, sexo e coorte não reduzem o hiato; para anulá-lo, uma característica
+  omitida teria de explicar cerca de 23% da variância residual da cor e da renda."
+- A frase sobre P4 (extensiva) não muda.
+<!-- r8f3:fim -->
 
 ## 11. Afirmações permitidas
 

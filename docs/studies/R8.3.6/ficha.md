@@ -108,7 +108,14 @@ Médias aritméticas por pessoa (valor da UC ÷ moradores da UC), moradores da P
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+Propostas; dependem do Felipe (§14).
+
+- "Entre moradores da POF 2017–2018, o valor médio por pessoa dos bens duráveis do domicílio (a preço de novo) de
+  pessoas brancas é 1,63 vez o de pessoas negras (IC 1,59–1,66); sem
+  veículos, 1,35. Bens duráveis não são riqueza total." [VERIFICADO]
+- "Pelo critério fixado antes da conta (razão entre 1,7 e 2,3), os bens duráveis não confirmam a razão de cerca de 2
+  da moradia (H3.4): são menos desiguais. A frase do H3.4 passa a citar as duas proxies."
+- Indígena (1,83; IC 1,57–2,08) só como ressalva, com o n.
 
 ## 12. Afirmações proibidas
 
@@ -120,6 +127,7 @@ Médias aritméticas por pessoa (valor da UC ÷ moradores da UC), moradores da P
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-13 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-11-14 | Claude Code | §10 depois de rodar; §11 (propostas) gerada por `r8_f3_relatorio.py` |
 
 ## 14. Decisões do Felipe
 

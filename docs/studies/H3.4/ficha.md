@@ -109,6 +109,17 @@ Incluindo "própria, ainda pagando" (sem descontar a dívida): razão 2,05 e −
   zero; p-BH < 0,001).
 - **H3 (casa própria comum, valor não): confirmada** — mesma % em casa própria quitada (66,6% × 66,6%), metade do valor.
 
+<!-- r8f3:inicio -->
+### Adendo Rumo ao 8, Fase 3 (14/11/2026): validação com o INVENTARIO
+
+Refeito na R8.3.6. Regra pré-fixada: razão de bens duráveis fora de 2,0 ± 0,3 refuta a convergência das duas proxies.
+Razão do estoque de bens duráveis Branca ÷ Negra (preço de novo): **1,627** (IC
+1,591–1,662) → **H1 refutada → H2**: os bens duráveis são menos desiguais que a moradia
+(2,03 com *cap rate* fixo; 2,20 com *cap rate* variável, que é suposição).
+A razão ≈ 2 da moradia não é confirmada por outra proxy; a refutação não derruba esta ficha. Detalhes:
+`docs/studies/R8.3.6/ficha.md`.
+<!-- r8f3:fim -->
+
 ## 11. Afirmações permitidas
 
 - "Pessoas brancas e negras moram em casa própria quitada na mesma proporção (67%), mas o valor estimado da moradia

@@ -34,6 +34,8 @@ Ver D1 (H6) e D3 (H2'). Armadilha central: tratar o resíduo como medida de disc
 
 **D8.1 — faixa plausível do resíduo (Branca × Negra, ocupados com renda, 2025T3–2026T2, log-pontos)**
 
+> **Revista na Fase 3 (adendo 10B):** as linhas de Oster e Cinelli-Hazlett usam mediadoras e saem da faixa; a escala é log (médias geométricas).
+
 | Comparação | Parte não associada |
 |---|---|
 | E8 (grupamento de ocupação) | 0,094 (0,089–0,100) |
@@ -67,6 +69,64 @@ explicações concorrentes, que a PNAD Contínua não separa:
 O que os dados mostram com segurança é a **estrutura** do hiato: ~78% está associado a diferenças de instrução, lugar,
 ocupação e vínculo — diferenças que são elas mesmas resultado de desigualdades anteriores (D3.4) — e essa estrutura
 mudou desde 2012 (menos instrução, mais ocupação), enquanto o resíduo ficou parado.
+
+<!-- r8f3:inicio -->
+### 10B. Adendo Rumo ao 8, Fase 3 (14/11/2026): pré-tratamento × mediadoras
+
+**Tabela D8 (tarefa 3.2; `r8_f3_d8_classificacao.csv`)**
+
+| Covariável | Classe | Por quê | O que a queda do coeficiente mede |
+|---|---|---|---|
+| Idade (faixas de 5 anos) | pré-tratamento | fixada no nascimento | robustez a omitidas |
+| Sexo | pré-tratamento | fixado no nascimento | robustez a omitidas |
+| Coorte (década de nascimento, V20082) | pré-tratamento | fixada no nascimento | robustez a omitidas |
+| Escolaridade dos pais (corresidentes) | pré-tratamento | anterior à trajetória da pessoa; observada só para quem mora com os pais (viés de corresidência, H1) | robustez a omitidas, só na subamostra |
+| Instrução própria (VD3004) | mediadora | acesso e permanência escolar dependem de raça e origem | parte associada (decomposição descritiva) |
+| Território de residência (UF, urbano, tipo de área) | mediadora | migração e local de moradia dependem de renda e história racial | parte associada (decomposição descritiva) |
+| Horas habituais (ln) | mediadora | escolha e restrição no mercado de trabalho | parte associada (decomposição descritiva) |
+| Vínculo (posição, previdência) | mediadora | acesso a emprego formal depende de raça | parte associada (decomposição descritiva) |
+| Ocupação (VD4011) | mediadora | segregação ocupacional é um dos processos estudados | parte associada (decomposição descritiva) |
+| Atividade (VD4010) | mediadora | segregação setorial | parte associada (decomposição descritiva) |
+
+**O que muda no D8.1.** As linhas "Omitida k× instrução", "1× território" e "Oster δ = 0,85" da tabela acima foram
+calculadas com mediadoras no modelo. Condicionar em mediadoras não é controle de confusão: a queda do coeficiente é
+decomposição descritiva, e uma "omitida tão forte quanto a instrução" não tem leitura de robustez [INFERIDO: regra 4
+e R8.3.2]. Essas linhas saem da faixa plausível. A faixa "entre 0 e ~9 lp conforme omitidas" deixa de valer.
+
+**D8.1 revisado (Branca × Negra, ocupados com renda, 2025T3–2026T2)**
+
+| Medida | Valor | Escala |
+|---|---|---|
+| Parte não associada, E8, PPML | 0,150 lp (16,2% de renda média) | razão de médias (manchete) |
+| Parte não associada, E8, log-OLS | 0,094 lp (9,9%) | médias geométricas |
+| % do hiato associada às covariáveis | 70,6% (PPML) × 77,9% (log) | — |
+| Hiato com só pré-tratamento ÷ bruto (PT1/E0) | 0,986 (PPML) × 1,008 (log) | — |
+| RV de Cinelli-Hazlett, modelo pré-tratamento | 22,6% | log |
+| Escolaridade dos pais (corresidentes): redução do hiato | 33,2% (PPML) × 28,3% (log) | subamostra |
+
+**Leitura revisada.** A parte não associada às covariáveis incluídas é de cerca de 16% de renda média na
+escala da manchete (10% em médias geométricas). Não há teste válido de robustez dessa parte a omitidas,
+porque o modelo condiciona em mediadoras. O teste válido é sobre o hiato bruto: idade, sexo e coorte não o reduzem,
+e uma omitida precisaria explicar ~23% da variância residual para anulá-lo. Entre quem mora com os
+pais, a escolaridade dos pais está associada a cerca de 28–33%
+do hiato, o que indica que a origem social, ausente da PNADC para a maioria, pesa [INFERIDO]. As quatro explicações
+concorrentes do D8.3 continuam valendo.
+
+**Cadeia de porquês (regra 10).** Por que sobra uma parte não associada? Nível 1: as covariáveis são mediadoras;
+parte do que sobra pode ser o caminho da raça por elas, parte o que elas não captam (dado: E8 nas duas escalas;
+refutaria: E8 ≈ 0). Nível 2: origem social é candidata (dado: PT2 nos corresidentes; refutaria: redução ≈ 0; não
+refutada). Nível 3: discriminação, qualidade da educação ou erro de medida (D8.3); a PNADC não separa. **Ponto de
+parada: limite do dado** (sem origem social para não corresidentes, sem RAIS identificada).
+
+**Proposta de nova redação da seção 11** (aguarda decisão do Felipe; a seção 11 abaixo segue valendo até lá; texto público só na Fase 8)
+
+- "Comparando pessoas com as mesmas características observáveis, sobra uma diferença de cerca de 16% na
+  renda média (10% em médias geométricas) que não está associada a essas características. Várias delas
+  (instrução, ocupação, vínculo, lugar) são em parte consequência de processos ligados à raça. A sobra pode refletir
+  discriminação, qualidade da educação, origem social ou erro de medida; os dados da PNAD não separam essas causas,
+  e ela não é medida de discriminação nem de sua ausência."
+- Sai: "uma diferença de até ≈ 10%" (escala log, sem dizer a escala).
+<!-- r8f3:fim -->
 
 ## 11. Afirmações permitidas
 

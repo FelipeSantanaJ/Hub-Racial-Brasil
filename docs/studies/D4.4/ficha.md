@@ -111,6 +111,17 @@ setores urbanos 0,21; municípios com ≥ 20 setores 0,22 — a leitura não mud
 - A segregação dentro dos municípios **não é efeito do tamanho dos setores**: D − acaso = 0,17 (regra da seção 8:
   > 0,05).
 
+<!-- r8f3:inicio -->
+### Adendo Rumo ao 8, Fase 3 (14/11/2026): três escalas
+
+Refeito na R8.3.7 (amostra comum de 2216 municípios). D − aleatório: setor
+0,179 (~458 pessoas por unidade), subdistrito
+0,076, distrito 0,065 → distrito ÷ setor
+0,362: **H1 (separação local)**. Renda do entorno dentro do
+município: 28,5% no setor, 6,3% no distrito
+→ H3 refutada. Todo D citado passa a dizer a escala. Detalhes: `docs/studies/R8.3.7/ficha.md`.
+<!-- r8f3:fim -->
+
 ## 11. Afirmações permitidas
 
 - "Dentro da mesma cidade, a renda média dos responsáveis pelos domicílios nos setores censitários onde moram pessoas

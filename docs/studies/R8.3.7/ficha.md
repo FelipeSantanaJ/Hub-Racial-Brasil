@@ -113,7 +113,16 @@ Na (ii), setor e distrito coincidem com "todos os municípios" e com a (i), resp
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+Propostas; dependem do Felipe (§14).
+
+- "Dentro dos municípios, a separação residencial entre pessoas brancas e negras é maior na escala do setor censitário
+  (cerca de 458 pessoas): índice de dissimilaridade acima do aleatório de
+  0,179. Em unidades de milhares de pessoas (distrito) cai para
+  0,065: a separação é sobretudo de vizinhança." [VERIFICADO]
+- "A renda média do entorno de pessoas brancas é 28% maior que a de
+  pessoas negras no setor e 6% maior no distrito, dentro do mesmo
+  município."
+- Sempre com a escala; "bairro" só para a exploratória dos 42 municípios.
 
 ## 12. Afirmações proibidas
 
@@ -125,6 +134,7 @@ Na (ii), setor e distrito coincidem com "todos os municípios" e com a (i), resp
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-13 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-11-14 | Claude Code | §10 depois de rodar; §11 (propostas) gerada por `r8_f3_relatorio.py` |
 
 ## 14. Decisões do Felipe
 

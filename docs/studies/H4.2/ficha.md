@@ -119,6 +119,16 @@ a 3,5), na pandemia. T1: tendência −0,13 p.p./ano (−0,20 a −0,06). T3: se
 - **H4 (atrito seletivo): refutada como fonte de viés** — o atrito difere por raça em 1,6–3,6 p.p., mas o ajuste não muda
   as diferenças.
 
+<!-- r8f3:inicio -->
+### Adendo Rumo ao 8, Fase 3 (14/11/2026): três definições e atrito
+
+Refeito na R8.3.5. Diferença Negra − Branca de T2 (bruta, p.p.): D1 −2,80; D2
+−2,63; D3 −2,80 → **H2 (a definição não importa)**. Condicional:
+0,46 / 0,16 / 0,22 → leitura "quase
+desaparece" **mantida**. Com limites de Manski para quem não é reencontrado, **sinal não identificado sem suposições fortes sobre o atrito**
+nas três definições. Detalhes, tabelas e propostas de redação: `docs/studies/R8.3.5/ficha.md`.
+<!-- r8f3:fim -->
+
 ## 11. Afirmações permitidas
 
 - "De um trimestre para o outro, trabalhadores negros sem carteira conseguem carteira assinada menos vezes que brancos

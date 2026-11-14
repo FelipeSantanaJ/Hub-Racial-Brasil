@@ -117,10 +117,59 @@ Em pontos, 9º ano LP: bruta 21,8 (21,1–22,5); + INSE 14,7 (14,2–15,2); dent
 
 - **H1 (acúmulo):** **em parte** — a diferença cresce do 5º ao 9º ano (+0,10 a +0,13 DP), mas não do 9º ao médio. A
   estabilidade no médio é compatível com a seleção de quem chega lá (E1: a diferença de etapa adequada aparece aos 15).
-- **H2 (é sobretudo nível socioeconômico):** **refutada** — com o mesmo INSE sobram 50% a 70% da diferença.
-- **H3 (é sobretudo a escola):** **refutada** — dentro da mesma escola sobram 52% a 72% da diferença condicional ao INSE. No 5º ano em matemática as duas razões (0,50 e 0,52) têm IC que inclui a metade: ali H2 e H3 ficam no limite.
+- **H2 (é sobretudo nível socioeconômico):** ~~refutada~~ **não refutada com o contexto da escola (adendo 10B)**. Leitura original, só com o INSE do aluno: com o mesmo INSE sobram 50% a 70% da diferença.
+- **H3 (é sobretudo a escola):** ~~refutada~~ **não refutada com o contexto da escola (adendo 10B)**. Leitura original, contra o INSE do aluno: dentro da mesma escola sobram 52% a 72% da diferença condicional ao INSE. No 5º ano em matemática as duas razões (0,50 e 0,52) têm IC que inclui a metade: ali H2 e H3 ficam no limite.
 - **H4 (pretos e pardos diferem):** **confirmada** — pretos têm proficiência menor que pardos em todas as séries, com o
   mesmo INSE; a distância diminui da 5ª série ao médio (e a não declaração é maior no 5º ano).
+
+<!-- r8f3:inicio -->
+### 10B. Adendo Rumo ao 8, Fase 3 (14/11/2026): contexto da escola (INSE médio)
+
+Origem: R8.3.3 (`r8_f3_saeb.csv`, `r8_f3_saeb_decisao.json`). Acrescentadas (d) INSE do aluno + INSE médio da escola,
+sem efeito fixo, e (e) (d) + rede, lugar e UF; (f) é o "dentro da escola" desta ficha.
+
+**Diferença Branca − Negra (DP da série)**
+
+| Série × disciplina | (a) bruta | (b) + INSE | (c) + lugar | (d) + INSE escola | (e) (d) + lugar | (f) dentro da escola |
+|---|---|---|---|---|---|---|
+| 5º ano EF LP | 0,293 | 0,155 | 0,111 | **0,082** | 0,092 | 0,087 |
+| 5º ano EF MT | 0,316 | 0,159 | 0,113 | **0,085** | 0,091 | 0,083 |
+| 9º ano EF LP | 0,424 | 0,286 | 0,244 | **0,207** | 0,221 | 0,205 |
+| 9º ano EF MT | 0,412 | 0,240 | 0,192 | **0,152** | 0,164 | 0,141 |
+| 3ª/4ª série EM LP | 0,422 | 0,297 | 0,247 | **0,197** | 0,215 | 0,184 |
+| 3ª/4ª série EM MT | 0,420 | 0,258 | 0,212 | **0,149** | 0,172 | 0,136 |
+
+**Razões como limites, não partição.** r_k = (k)/(a); a parte associada a nível socioeconômico fica entre 1 − r_b e
+1 − r_d (ex.: 9º LP entre 33% e 51%; 5º LP entre 47% e
+72%).
+
+| Série × disciplina | r_b | r_d (EP) | r_f | (f) − (d) DP (EP) | H2 | H3 |
+|---|---|---|---|---|---|---|
+| 5º ano EF LP | 0,53 | 0,279 (0,011) | 0,30 | 0,006 (0,002) | H2' (r_d < 0,5) | H3' (contexto) |
+| 5º ano EF MT | 0,50 | 0,270 (0,012) | 0,26 | −0,002 (0,002) | H2' (r_d < 0,5) | H3' (contexto) |
+| 9º ano EF LP | 0,67 | 0,488 (0,010) | 0,48 | −0,002 (0,002) | não distinguível de metade | H3' (contexto) |
+| 9º ano EF MT | 0,58 | 0,370 (0,012) | 0,34 | −0,011 (0,002) | H2' (r_d < 0,5) | H3' (contexto) |
+| 3ª/4ª série EM LP | 0,70 | 0,467 (0,020) | 0,44 | −0,013 (0,004) | não distinguível de metade | H3' (contexto) |
+| 3ª/4ª série EM MT | 0,61 | 0,354 (0,022) | 0,32 | −0,012 (0,003) | H2' (r_d < 0,5) | H3' (contexto) |
+
+**Leitura das hipóteses, com o contexto da escola (substitui "H2 refutada" e "H3 refutada" acima):**
+
+- **H2 (é sobretudo nível socioeconômico): não refutada com o contexto da escola** em 4 de 6 combinações (r_d <
+  0,5 com IC abaixo de 0,5); **não distinguível de metade** em 9º LP e EM LP. Com só o INSE do aluno (b), a leitura
+  antiga se mantinha; ela dependia de não incluir o nível socioeconômico da escola [VERIFICADO].
+- **H3 (é sobretudo a escola): não refutada com o contexto da escola** em 6 de 6 combinações (H3': |(f) − (d)| <
+  0,02 DP): comparar alunos da mesma escola dá praticamente o mesmo que considerar o INSE médio da escola. A pergunta "escola × nível socioeconômico" não se separa
+  com estes dados: o que a escola capta é, em boa parte, o seu nível socioeconômico [INFERIDO].
+- EP de r_d verificado por bootstrap de Rao–Wu (Desvio 28 b; 6/6); a verificação original falhou em 3 (registrada).
+
+**Proposta de redação adicional na seção 11** (aguarda decisão do Felipe; a seção 11 abaixo segue valendo até lá; texto público só na Fase 8)
+
+- "Com o nível socioeconômico do aluno e o médio da escola, a diferença de proficiência entre alunos brancos e negros
+  cai para 0,27 a 0,49 da diferença bruta, conforme série e disciplina. O que sobra
+  (0,08 a 0,21 DP) não é discriminação medida nem ausência dela."
+- "Comparar alunos da mesma escola dá praticamente o mesmo que considerar o nível socioeconômico médio da escola."
+- A frase atual do 9º ano (0,4 → 0,2 DP) continua correta ((a) = 0,424; (f) = 0,205 DP).
+<!-- r8f3:fim -->
 
 ## 11. Afirmações permitidas
 

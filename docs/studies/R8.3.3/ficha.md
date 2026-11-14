@@ -109,8 +109,8 @@ Passada B: (a) 0,4236, (b) 0,2857, (f) 0,2050, (d) 0,2067 × 0,207]
 | 5º EF MT | 0,316 | 0,159 | 0,113 | **0,085** | 0,091 | 0,083 |
 | 9º EF LP | 0,424 | 0,286 | 0,244 | **0,207** | 0,221 | 0,205 |
 | 9º EF MT | 0,412 | 0,240 | 0,192 | **0,152** | 0,164 | 0,141 |
-| EM LP | 0,422 | 0,297 | 0,248 | **0,197** | 0,215 | 0,184 |
-| EM MT | 0,420 | 0,258 | 0,212 | **0,149** | 0,172 | 0,137 |
+| EM LP | 0,422 | 0,297 | 0,247 | **0,197** | 0,215 | 0,184 |
+| EM MT | 0,420 | 0,258 | 0,212 | **0,149** | 0,172 | 0,136 |
 
 **10.2 Razões (limites, não partição) e decisões.**
 
@@ -170,6 +170,7 @@ Propostas; dependem do Felipe (§14).
 | 2026-11-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-11-13 | Claude Code | seções 10–11 depois de rodar; Desvio 28 (bootstrap) |
 | 2026-11-14 | Claude Code | reverificação do EP de r_d por Rao–Wu (Desvio 28 b) |
+| 2026-11-14 | Claude Code | §10.1: (c) EM LP 0,247 e (f) EM MT 0,136 (arredondados à mão como 0,248 e 0,137; CSV é a fonte) |
 
 ## 14. Decisões do Felipe
 
