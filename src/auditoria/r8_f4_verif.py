@@ -7,14 +7,17 @@
   pela função de influência das médias ponderadas contra o bootstrap (tolerância 10%).
 - R8.4.6: ΔY e S em DuckDB direto do parquet; WLS HC1 do `statsmodels` contra a álgebra em numpy.
 - R8.4.7: pontos de cada rodada pelo `statsmodels`.
+- R8.4.9: hiato UF × ano de 2002 e 2015 em DuckDB direto do texto bruto (posições do dicionário em Excel); DP do
+  estimador pela fórmula AR(1) contra simulação (±25%, a checagem da G6); SM de setembro pela moda de V4718.
 
 Uso:
-    python -m src.auditoria.r8_f4_verif [--so 41 44 46 47]
+    python -m src.auditoria.r8_f4_verif [--so 41 44 46 47 49]
 """
 from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 
 import duckdb
 import numpy as np
@@ -249,11 +252,65 @@ def verif_46() -> None:
                     registrar(f"R8.4.6 EP HC1 {m} {y} {c} {'com' if pesos else 'sem'} pesos", float(p["ep"]), 10 * float(r.bse[c]), TOL_EP, "relativa")
 
 
+# --------------------------------------------------------------------------------------------------------- #
+# R8.4.9 — hiato UF × ano direto do texto bruto (DuckDB); DP fórmula × simulação; SM pela massa de V4718
+# --------------------------------------------------------------------------------------------------------- #
+# posições (1-based, largura) dos dicionários em Excel de 2002 e 2015, não do input SAS que a ingestão lê
+POS_DIC = {2002: {"UF": (5, 2), "V8005": (27, 3), "V0404": (33, 1), "OCUP": (669, 1), "V4718": (688, 12),
+                  "V4728": (767, 1), "V4729": (768, 5)},
+           2015: {"UF": (5, 2), "V8005": (27, 3), "V0404": (33, 1), "OCUP": (706, 1), "V4718": (725, 12),
+                  "V4728": (790, 1), "V4729": (791, 5)}}
+
+
+def _hiato_bruto(ano: int, tmp: str) -> pd.DataFrame:
+    import zipfile
+    from src.ingestion import pnad_anual as PA
+    z_dados, _ = PA.zips_do_ano(ano)
+    with zipfile.ZipFile(z_dados) as z:
+        nome = next(n for n in z.namelist() if n.upper().endswith(f"PES{ano}.TXT"))
+        txt = z.extract(nome, tmp)
+    s = {k: f"TRY_CAST(TRIM(SUBSTR(l, {i}, {w})) AS DOUBLE)" for k, (i, w) in POS_DIC[ano].items()}
+    return duckdb.sql(f"""
+        WITH b AS (SELECT {s['UF']} AS uf, {s['V8005']} AS idade, {s['V0404']} AS raca, {s['OCUP']} AS ocup,
+                          {s['V4718']} AS renda, {s['V4728']} AS sit, {s['V4729']} AS peso
+                   FROM read_csv('{Path(txt).as_posix()}', columns = {{'l': 'VARCHAR'}}, header = false,
+                                 delim = '\x01', quote = '', escape = '', encoding = 'latin-1'))
+        SELECT uf, SUM(CASE WHEN raca = 2 THEN peso * LN(renda) END) / SUM(CASE WHEN raca = 2 THEN peso END)
+             - SUM(CASE WHEN raca <> 2 THEN peso * LN(renda) END) / SUM(CASE WHEN raca <> 2 THEN peso END) AS hiato
+        FROM b
+        WHERE ocup = 1 AND idade BETWEEN 18 AND 120 AND raca IN (2, 4, 8) AND renda > 0 AND renda < 999999999999
+          AND peso > 0 AND NOT (uf BETWEEN 11 AND 16 AND sit >= 4)
+        GROUP BY uf""").df()
+
+
+def verif_49() -> None:
+    import tempfile
+    from src.auditoria import r8_f4_g4 as G4
+    p = pd.read_csv(SAIDA / "r8_f4_g4_painel.csv")
+    p = p[p["especificacao"] == "principal (área comparável; E 2002)"]
+    with tempfile.TemporaryDirectory() as tmp:
+        for ano in (2002, 2015):
+            b = _hiato_bruto(ano, tmp).merge(p[p["ano"] == ano][["uf", "hiato"]], on="uf", suffixes=("_ind", "_pub"))
+            dif = (b["hiato_pub"] - b["hiato_ind"]).abs()
+            registrar(f"R8.4.9 hiato UF × {ano}: texto bruto em DuckDB, posições do dicionário (máx. |dif|, "
+                      f"{len(b)} UFs)", float(dif.max()), 0.0, TOL_P)
+    emd = pd.read_csv(SAIDA / "r8_f4_g4_emd.csv")
+    for _, r in emd[emd["fonte"].str.startswith("PNAD anual")].iterrows():
+        registrar(f"R8.4.9 DP fórmula × simulação: {r['especificacao']}, ρ = {r['rho']:g}", float(r["dp"]),
+                  float(r["dp_simulado"]), 0.25, "relativa")
+    d = duckdb.sql(f"""SELECT ano, renda, SUM(peso) AS w FROM read_parquet('{G4.PARQUET.as_posix()}')
+                       WHERE ocupacao = 1 AND idade BETWEEN 18 AND 120 AND renda > 0 GROUP BY ALL""").df()
+    for ano, sm in G4.SM_SETEMBRO.items():
+        x = d[(d["ano"] == ano) & d["renda"].between(0.5 * sm, 2 * sm)]
+        registrar(f"R8.4.9 SM de setembro de {ano} = moda ponderada de V4718 entre 0,5 e 2 SM", float(sm),
+                  float(x.loc[x["w"].idxmax(), "renda"]), 0.0)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--so", nargs="*", default=["41", "44", "46", "47"])
     so = set(ap.parse_args().so)
-    for k, f in (("41", verif_41), ("44", verif_44), ("46", verif_46), ("47", verif_47)):
+    for k, f in (("41", verif_41), ("44", verif_44), ("46", verif_46), ("47", verif_47), ("49", verif_49)):
         if k in so:
             f()
             print(f"verificação {k}: ok", flush=True)
