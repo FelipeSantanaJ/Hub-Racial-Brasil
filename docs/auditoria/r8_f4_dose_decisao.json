@@ -1,0 +1,32 @@
+{
+ "n_tratadas": 73,
+ "n_modelo": 60,
+ "corr_ponderada_S_dY3": -0.2599826534994223,
+ "vif_M3": 1.0724906974080357,
+ "corr_sem_pesos": -0.25737874512013187,
+ "separaveis": true,
+ "saida_Y1": "indeterminado",
+ "saida_Y1b": "indeterminado",
+ "descritivas": {
+  "dY1": {
+   "media_ponderada": 13.713888518798381,
+   "min": -29.665520446801054,
+   "max": 64.32688355957923
+  },
+  "dY1b": {
+   "media_ponderada": -14.44970973723601,
+   "min": -74.39493487866056,
+   "max": 27.222647820309206
+  },
+  "dY3": {
+   "media_ponderada": -43.01697714275372,
+   "min": -97.43254337502152,
+   "max": 28.941234027201055
+  },
+  "S": {
+   "media_ponderada": 20.222360071583985,
+   "min": 0.0,
+   "max": 38.908219982827966
+  }
+ }
+}

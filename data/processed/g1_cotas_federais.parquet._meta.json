@@ -1,10 +1,10 @@
 {
   "esquema": "hub-racial-meta/1",
   "arquivo": "g1_cotas_federais.parquet",
-  "n_linhas": 308,
-  "gerado_em": "2026-11-02T11:26:12.497471+00:00",
+  "n_linhas": 927,
+  "gerado_em": "2026-11-15T00:31:30.268577+00:00",
   "codigo": {
-    "commit": "a70baa718caa12ce856565bdac22614a1b0c5657",
+    "commit": "0b2f7548346914db280d32179bbbbbcf99c40bd2",
     "modulo": "__main__"
   },
   "insumos": {
@@ -19,5 +19,5 @@
   "familia_fdr": [
     "familia_fdr"
   ],
-  "nota": "δ em p.p. relativos a 2012; ep = maior entre CR1 e bootstrap (999) nas janelas"
+  "nota": "δ anuais em p.p. relativos a 2012; janelas contra três bases (média 2009–2011 = principal, 2012, 2011); ep = maior entre CR1 e bootstrap (999) nas janelas; Y1b e Y1c = limites (R8.4.1)"
 }

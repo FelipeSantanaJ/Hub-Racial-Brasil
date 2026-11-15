@@ -88,11 +88,57 @@ Os do G1 (Censo da Educação Superior 2009–2023). Nada novo.
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+Rodado em 14/11/2026 (código c478409, antes de rodar; `src/auditoria/r8_f4_cs.py`; saídas `docs/auditoria/r8_f4_cs_*`).
+
+**10.1 Implantação gradual da lei.** Lei 12.711/2012, art. 8º (planalto.gov.br, lido em 14/11/2026, sem emenda no
+artigo): "As instituições de que trata o art. 1º desta Lei deverão implementar, no mínimo, 25% (vinte e cinco por
+cento) da reserva de vagas prevista nesta Lei, a cada ano, e terão o prazo máximo de 4 (quatro) anos, a partir da data
+de sua publicação, para o cumprimento integral do disposto nesta Lei." [VERIFICADO] O art. 3º (subcota PPI pela
+proporção da UF no último Censo) foi alterado pelas Leis 13.409/2016 (pessoas com deficiência) e 14.723/2023
+(quilombolas) [VERIFICADO: mesma página].
+
+**10.2 Coortes** (`r8_f4_cs_coortes.csv`): tratadas 2013 (30), 2014 (16), 2015 (12), 2016–2023 (13), nunca (2);
+controles 2013 (5), 2014 (1), 2015 (3), 2016–2023 (6), nunca (25); com reserva prévia (≤ 2012): 19 federais e 25
+estaduais/municipais [VERIFICADO].
+
+**10.3 Agregado pós (t ≥ g, até 2019), EP bootstrap (999):**
+
+| Controle | Base | Y1 | Y1b | Y1c | Y3 | Saída C3 |
+|---|---|---|---|---|---|---|
+| **ainda não** | **média pré-adoção (co-principal)** | 9,6 (5,1 a 14,1) | −5,9 (−14,5 a 2,6) | 16,0 (8,7 a 23,2) | −21,9 | **C** |
+| ainda não | g−1 | 8,7 (4,3 a 13,1) | −2,9 (−12,8 a 7,0) | 13,8 (6,5 a 21,1) | −16,7 | C |
+| nunca | média pré-adoção | 7,5 (3,9 a 11,0) | −9,8 (−18,3 a −1,3) | 13,1 (7,1 a 19,1) | −22,9 | C |
+| nunca | g−1 | 6,4 (3,1 a 9,7) | −7,6 (−15,6 a 0,5) | 11,5 (5,3 a 17,7) | −19,0 | C |
+
+A base g−1 reproduz o publicado no G1 (Y1 +8,7 e +6,4) [VERIFICADO]. Identidade Y1b − Y1c = Y3 em todos os agregados
+(máx. 2e-14).
+
+- **H1 (mesma saída que a R8.4.1): não refutada.** Co-principal = C; R8.4.1 = C → **manchete C** (regra da R8.4.1).
+- **H2 refutada:** a saída não muda; Y1c do CS (16,0) fica acima do event study (14,6), mas o conjunto continua
+  incluindo 0 e valores altos.
+- **H3 (efeito transitório), Y1: não refutada.** ATT por e (co-principal): 7,1 (e=0), 10,4 (1), 9,9 (2), 10,0 (3),
+  7,2 (4), 7,4 (5), 4,2 (6); e ≥ 6 (média) 2,6 (IC −2,2 a 7,4). Em Y1c o máximo está em e = 4 (16,7) e e ≥ 6 = 8,8
+  (−1,8 a 19,4): H3 nem refutada nem prevista. Em Y1b, a regra literal dá "refutada" (o "pico" é o maior valor, −0,7
+  em e = 1, e e ≥ 6 = −12,4, IC −24,0 a −0,8, mesmo sinal); a leitura é que Y1b não tem pico positivo, e a regra de H3
+  não se aplica a ele [INFERIDO].
+- **Pré-tendência (e ∈ {−4, −3, −2}, base g−1, Wald com covariância bootstrap):** "ainda não": p = 0,23 (Y1), 0,41
+  (Y1b), 0,49 (Y1c); "nunca": 0,55, 0,44, 0,63. Não rejeitada; os coeficientes de Y1 são todos negativos (−2,5 a
+  −3,1), o que, se real, puxa o ATT com base g−1 para cima em relação à base média [INFERIDO].
+- **FDR** (3 testes, co-principal): Y1 e Y1c significativos (q < 0,001); Y1b não (q = 0,17).
+
+**10.4 Verificação** (`r8_f4_verif.csv`): ATT(g, t) por DiD 2×2 empilhado com EF de unidade (`statsmodels`), 209–210
+células por desfecho, máx. |dif| 4e-13; EP do agregado pós pela função de influência (pesos de coorte aleatórios)
+× bootstrap: Y1 2,24 × 2,30 (2,7%), Y1b 4,23 × 4,37 (3,2%), Y1c 3,692 × 3,692 (0,01%), dentro de 10%.
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+(Proposta, aguarda o Felipe.)
+
+- "Com a data em que cada instituição passou a ter reserva étnica, a % de negros entre ingressantes ficou entre −6 e
+  +16 p.p. em relação aos três anos antes da adoção, dependendo de como se contam os sem cor; o conjunto inclui zero."
+- "O desenho escalonado chega à mesma conclusão que o event study: não identificado."
+- "Entre quem declarou cor, o aumento é maior 1 a 3 anos depois da adoção e menor a partir do 6º ano; isso pode ser
+  efeito transitório ou mudança na declaração."
 
 ## 12. Afirmações proibidas
 

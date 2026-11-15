@@ -124,11 +124,90 @@ novo a baixar.
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+Rodado em 14/11/2026 (código c478409, antes de rodar; base média com anos estimados em 0b2f754, Desvio 36;
+`src/auditoria/r8_f4_g1.py`; saídas `docs/auditoria/r8_f4_g1_*`; tabela `g1_cotas_federais` regenerada).
+
+**10.1 Contrastes, janela 2016–2019** (EP = maior entre CR1 e bootstrap; IC 95%):
+
+| Desfecho | Base média 2009–2011 (principal) | Base 2012 | Base 2011 |
+|---|---|---|---|
+| Y1 | **4,89** (−1,37 a 11,14) | 9,04 (2,67 a 15,41) | 6,19 (0,02 a 12,35) |
+| Y1b (limite inferior) | **−3,44** (−19,10 a 12,22) | −5,02 (−21,35 a 11,31) | −1,17 (−16,87 a 14,53) |
+| Y1c (limite superior) | **14,63** (4,40 a 24,86) | 17,46 (9,25 a 25,68) | 16,20 (5,07 a 27,33) |
+| Y2 | 21,79 (−0,24 a 43,81) | 17,09 (−4,82 a 39,01) | 12,83 (−12,91 a 38,57) |
+| Y3 | −18,07 (−38,94 a 2,80) | −22,48 (−40,64 a −4,32) | −17,37 (−40,44 a 5,70) |
+
+A base 2012 reproduz o G1 publicado (Y1 9,0; Y1b −5,0; Y1c +17,5; Y3 −22,5) e a média pré-lei reproduz a Passada B
+(Y1 +4,9, IC −1,4 a 11,1) [VERIFICADO]. Identidade θ_Y1b − θ_Y1c = θ_Y3 em todas as bases e janelas (máx. 4e-13).
+EP de Y1 na base média: CR1 3,19, bootstrap 3,00 (vale o CR1).
+
+**10.2 Regra C3 (base média, 2016–2019): saída C — "não identificado: o conjunto identificado inclui 0 e +24,9 p.p."**
+LI95(Y1b) = −19,10 (não > 0); LS95(Y1c) = 24,86 (não < 2). Conjunto em ponto: [−3,4; 14,6]; IC de Imbens–Manski
+[−16,6; 23,2] (c = 1,65), ao lado. **Todas as 9 combinações base × janela dão C.** O co-principal escalonado (R8.4.4)
+também dá C → **manchete C** [VERIFICADO].
+
+**10.3 Limites de pior caso (q livre por célula; só reportados):** [−68,3; 79,5] na base média, 2016–2019. Sem a
+hipótese de q constante, o dado não diz quase nada sobre T [VERIFICADO: pesos lineares conferidos, a'y = θ̂ a 1e-9].
+
+**10.4 Curva de poder da regra** (`r8_f4_g1_poder.csv`; covariância bootstrap conjunta: DP 7,28 e 5,05, correlação
+−0,25; EPs da regra 7,99 e 5,22). P(A) / P(B) / P(C), q = 0,5 (com θ_u = 0, q não importa):
+
+| θ_u | τ = 0 | τ = 2 | τ = 5 | τ = 9 |
+|---|---|---|---|---|
+| 0 | 0,013 / 0,049 / 0,938 | 0,028 / 0,019 / 0,952 | 0,071 / 0,003 / 0,926 | 0,180 / 0,000 / 0,820 |
+| −10 | 0,002 / 0,004 / 0,993 | 0,005 / 0,001 / 0,994 | 0,016 / 0,000 / 0,984 | 0,055 / 0,000 / 0,945 |
+| θ̂_Y3 = −18,1 | 0,000 / 0,000 / 0,999 | 0,001 / 0,000 / 0,999 | 0,003 / 0,000 / 0,997 | 0,016 / 0,000 / 0,984 |
+
+Na grade inteira (36 pontos): máximo de P(A) 0,180 (τ = 9, θ_u = 0); com θ_u = θ̂_Y3, máximo 0,062 (τ = 9, q = 0,75).
+**Máximo de P(B) = 0,049 (τ = 0, θ_u = 0): a saída B não chega a 5% em nenhum ponto → pelo critério da §5, "B não pode
+ocorrer"** [VERIFICADO; CDF bivariada × simulação de 10⁶, máx. |dif| ≤ 0,005]. Motivo: com EP(Y1c) = 5,2, LS95 < 2 exige
+θ̂_Y1c < −8,2; mesmo com efeito nulo e sem mudança de declaração isso acontece em ~5% das amostras. Registrado como
+**Desvio 35** para o Felipe; o C3 não foi alterado. A também é rara (≤ 18%) mesmo com τ = 9: na prática, com estes
+dados, a regra quase sempre dá C.
+
+**10.5 EMD pelo EP realizado** (80% de poder, 5% bilateral): Y1 **8,9** p.p.; Y1b 22,4; Y1c 14,6. Substitui o 8,5 da
+G6 (simulação com 2009–2012); para Y1 quase igual, para os limites muito maior.
+
+**10.6 Retrodesign** (`r8_f4_g1_retrodesign.csv`; poder / erro de sinal / exagero M se significativo):
+
+| D (p.p.) | Y1 (EP 3,19) | Y1b (EP 7,99) | Y1c (EP 5,22) |
+|---|---|---|---|
+| 2 | 0,10 / 0,050 / 3,86 | 0,06 / 0,237 / 9,41 | 0,07 / 0,143 / 6,20 |
+| 3 | 0,16 / 0,012 / 2,64 | 0,07 / 0,147 / 6,32 | 0,09 / 0,063 / 4,19 |
+| 4 | 0,24 / 0,003 / 2,03 | 0,08 / 0,088 / 4,78 | 0,12 / 0,027 / 3,19 |
+| 5 | 0,35 / 0,001 / 1,68 | 0,10 / 0,051 / 3,86 | 0,16 / 0,011 / 2,59 |
+| 6 | 0,47 / 0,000 / 1,45 | 0,12 / 0,029 / 3,25 | 0,21 / 0,004 / 2,20 |
+| 7 | 0,59 / 0,000 / 1,30 | 0,14 / 0,016 / 2,81 | 0,27 / 0,002 / 1,92 |
+| 8 | 0,71 / 0,000 / 1,19 | 0,17 / 0,009 / 2,49 | 0,34 / 0,001 / 1,71 |
+| 9 | 0,81 / 0,000 / 1,12 | 0,20 / 0,005 / 2,24 | 0,41 / 0,000 / 1,55 |
+| 10 | 0,88 / 0,000 / 1,07 | 0,24 / 0,003 / 2,04 | 0,48 / 0,000 / 1,43 |
+
+Se o efeito verdadeiro em Y1 fosse 5 p.p., uma estimativa significativa exageraria em média 68% [VERIFICADO: integral ×
+simulação, máx. 1% relativo].
+
+**10.7 Pré-tendência** (`r8_f4_g1_pretendencia.csv`, CR1): Y1 δ₂₀₀₉..₂₀₁₁ = 5,0 / 4,6 / 2,9; Wald = 0: p = 0,30; Wald
+"iguais à média": p = 0,76; δ₂₀₁₂ − média pré-lei = −4,15 (EP 2,20). Y1b: p = 0,43 e 0,25; Y1c: p = 0,41 e 0,27.
+
+**10.8 H4 (base 2012 atípica): não refutada.** θ_pre(Y1) = 4,89 ≤ 9,04 − 3 = 6,04 e igualdade pré-lei não rejeitada
+(p = 0,76) → **o +9,0 vem em boa parte do ano-base** (2012 fica 4,2 p.p. abaixo da média 2009–2011) [VERIFICADO].
+H1 e H2 refutadas pela regra (saída C); **H3 é a saída**.
+
+**10.9 FDR** (15 testes, base média, BH): nenhum significativo; menor q = 0,076 (Y1c, 2016–2019; p nominal 0,005).
+
+**10.10 Verificação** (`verificacoes_fase4.md`): δ_k e EP CR1 pelo `statsmodels` (dummies montadas pelo pandas),
+contrastes refeitos a partir deles, identidade, pesos lineares, curva de poder e retrodesign por simulação.
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+(Proposta, aguarda o Felipe.)
+
+- "Contra a média de 2009–2011, a parcela de negros entre ingressantes das federais tratadas mudou entre −3 e +15 p.p.
+  em 2016–2019, conforme se contem os ingressantes sem cor como negros ou não; com a incerteza, o conjunto vai de −19
+  a +25 p.p. e inclui zero. Não é possível afirmar que a lei aumentou nem que não aumentou." (C3, saída C)
+- "Entre quem declarou cor, o aumento foi de +4,9 p.p. (IC −1,4 a 11,1) contra a média pré-lei; o +9,0 publicado usava
+  2012, ano abaixo da média, como base."
+- "Com estes dados, o desenho só detectaria com 80% de chance um efeito de cerca de 9 p.p. entre declarados e de 15 a
+  22 p.p. nos limites."
 
 ## 12. Afirmações proibidas
 

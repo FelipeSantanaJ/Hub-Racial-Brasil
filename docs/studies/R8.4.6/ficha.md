@@ -80,11 +80,45 @@ hipótese correspondente e vai relatado.
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+Rodado em 14/11/2026 (código c478409; `src/auditoria/r8_f4_dose.py`; saídas `docs/auditoria/r8_f4_dose_*`).
+
+**Amostra.** 73 tratadas; ΔY1 existe em **60** (13 têm menos de 2 anos com ≥ 30 declarados em 2009–2011, quando a
+maioria não declarava cor); ΔY1b em 73. Médias ponderadas: ΔY1 +13,7, ΔY1b −14,4, ΔY3 −43,0 p.p., S = 20,2%
+(0 a 38,9) [VERIFICADO].
+
+**Separabilidade.** Correlação ponderada S × ΔY3 = −0,26 (sem pesos −0,26); VIF 1,07 → separáveis; a regra se aplica.
+
+**M3, com pesos (por 10 p.p.; EP HC1):**
+
+| Desfecho | β_ΔY3 (IC 95%) | β_S (IC 95%) | EMD β_ΔY3 / β_S | q (BH, 4 testes) | Saída |
+|---|---|---|---|---|---|
+| ΔY1 (principal; n = 60) | −0,56 (−1,82 a 0,70) | +3,67 (−0,54 a 7,89) | 1,8 / 6,0 | 0,38 / 0,12 | **indeterminado** |
+| ΔY1b (secundário; n = 73) | +6,07 (4,84 a 7,29) | +7,99 (4,22 a 11,75) | 1,7 / 5,4 | < 0,001 / < 0,001 | **indeterminado** |
+
+- **ΔY1:** nenhum dos dois coeficientes exclui 0. H1 e H2 não são refutadas nem confirmadas; com EMD de 6 p.p. por 10
+  p.p. de S, um efeito de reserva menor que isso não seria detectado [VERIFICADO].
+- **ΔY1b:** β_ΔY3 > 0 (sinal contrário ao previsto para "artefato") é em grande parte **mecânico**: Y1b = Y1c + Y3, então
+  ΔY1b = ΔY1c + ΔY3 carrega ΔY3 com coeficiente 1 por p.p. (10 por 10 p.p.); o estimado, 0,61 por p.p., é menor
+porque ΔY1c sobe onde ΔY3 cai [INFERIDO pela identidade]. A regra
+  literal dá "indeterminado" (β_ΔY3 exclui 0 com o sinal contrário). β_S > 0 com IC excluindo 0: **controlando ΔY3, as
+  tratadas com mais reserva étnica têm ΔY1b maior** [VERIFICADO]; não identifica efeito (S carrega a % PPI da UF;
+  ficha §9).
+- **Sensibilidade sem pesos (fora da regra):** ΔY1, β_S +2,71 (0,02 a 5,39), por pouco excluindo 0; β_ΔY3 −0,46
+  (−1,42 a 0,50). Sem pesos, a leitura seria "efeito real" no limite; com pesos (a pré-registrada), "indeterminado".
+
+**Verificação** (`r8_f4_verif.csv`): ΔY1, ΔY1b, ΔY3 e S por instituição recalculados em DuckDB direto do parquet (máx.
+|dif| ≤ 1e-9; mesmos faltantes; 73 tratadas); β e EP HC1 de M1–M3, com e sem pesos, pelo `statsmodels` (≤ 1e-9 e
+1e-6 relativo).
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+(Proposta, aguarda o Felipe.)
+
+- "Entre as federais tratadas, não dá para dizer se o aumento da % de negros entre declarados acompanha mais a queda
+  dos sem cor ou a parcela de vagas com reserva étnica: os dois coeficientes têm IC que inclui zero."
+- "Considerando os sem cor como possíveis negros (Y1b), as instituições com mais reserva étnica aumentaram mais a
+  parcela de negros, comparando instituições com a mesma queda de não declarados; é associação entre instituições, não
+  efeito da reserva."
 
 ## 12. Afirmações proibidas
 

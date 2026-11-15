@@ -67,11 +67,37 @@ H1 refutada se qualquer rodada mudar a saída.
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+Rodado em 14/11/2026 (código c478409; `src/auditoria/r8_f4_g1.py --so 47`; `docs/auditoria/r8_f4_g1_sensibilidade.csv`).
+Base média 2009–2011, janela 2016–2019; EP = maior entre CR1 e bootstrap.
+
+| Rodada | Instit. (tratadas) | Y1 | Y1b (LI95) | Y1c (LS95) | Saída |
+|---|---|---|---|---|---|
+| principal | 113 (73) | 4,89 | −3,44 (−19,10) | 14,63 (24,86) | C |
+| sem tratada 572 | 112 (72) | 4,82 | −4,79 (−20,44) | 15,76 (26,04) | C |
+| sem tratada 586 | 112 (72) | 4,20 | −4,66 (−20,34) | 15,04 (25,52) | C |
+| sem tratada 569 | 112 (72) | 5,30 | −4,56 (−20,26) | 15,36 (25,80) | C |
+| sem tratada 570 | 112 (72) | 4,63 | −3,18 (−18,99) | 14,10 (24,46) | C |
+| sem tratada 588 | 112 (72) | 4,76 | −4,00 (−19,78) | 15,37 (25,70) | C |
+| sem controle 55 | 112 (73) | 2,95 | −2,42 (−19,81) | 11,63 (20,80) | C |
+| sem controle 56 | 112 (73) | 5,70 | −9,76 (−20,08) | 15,27 (25,97) | C |
+| sem controle 3172 | 112 (73) | 4,42 | −2,48 (−19,01) | 14,08 (24,80) | C |
+| sem controle 1036 | 112 (73) | 4,54 | −4,27 (−20,82) | 14,94 (25,55) | C |
+| sem controle 550 | 112 (73) | 4,83 | −2,66 (−18,89) | 14,50 (25,07) | C |
+| limiar 5%, sem pesos | 113 (73) | 3,43 | 3,93 (−7,20) | 12,38 (19,01) | C |
+| limiar 10%, com pesos | 125 (80) | 3,21 | 0,88 (−14,00) | 9,48 (19,39) | C |
+| limiar 10%, sem pesos | 125 (80) | 2,54 | 6,28 (−4,47) | 10,30 (16,55) | C |
+
+- **H1 (saída estável): não refutada.** C nas 13 rodadas [VERIFICADO]. θ(Y1) vai de 2,54 a 5,70.
+- O que mais move Y1 é tirar o controle 55 (−1,9 p.p.); sem pesos e com limiar de 10%, Y1 cai e Y1b sobe (o conjunto
+  se estreita: sem pesos com limiar 10%, [6,3; 10,3] em ponto, LI95 de Y1b −4,5) — ainda C.
+
+**Verificação:** pontos de cada rodada (Y1, Y1b, Y1c) pelo `statsmodels` (ver `verificacoes_fase4.md`).
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+(Proposta, aguarda o Felipe.)
+
+- "A conclusão 'não identificado' não depende de nenhuma instituição grande, do limiar de 5% ou 10% nem dos pesos."
 
 ## 12. Afirmações proibidas
 
