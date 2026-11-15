@@ -364,3 +364,26 @@ Zips baixados para extrair V4033, V40331, V403311, V403312, V40332, V403321, V40
 | pnadc_extraido_v2/rendimento_compl/ano=2020/trimestre=3/ | partição parquet | 155649822 | 2026-11-08 | PNADC_032020_20250815.zip (Last-Modified Fri, 15 Aug 2025 13:22:53 GMT) | `a29076899ec7068ac37dcb646d2e3cd5a531f2d28993485328d4786dbcaf05f5` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2020/PNADC_032020_20250815.zip |
 | pnadc_extraido_v2/rendimento_compl/ano=2021/trimestre=4/ | partição parquet | 196239264 | 2026-11-08 | PNADC_042021_20250815.zip (Last-Modified Fri, 15 Aug 2025 13:23:07 GMT) | `73d047eb54f6b94d98ad531bdb278a98e34b75e4234b3c08c65025d338de1a16` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2021/PNADC_042021_20250815.zip |
 | pnadc_extraido_v2/rendimento_compl/ano=2026/trimestre=2/ | partição parquet | 233417777 | 2026-11-08 | PNADC_022026.zip (Last-Modified Fri, 14 Aug 2026 12:00:10 GMT) | `53f813034dc6d18268e8962716a05a1b374e3f23fc2f596fafc7146cf3bb0b0a` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2026/PNADC_022026.zip |
+
+## Fase 4 do Rumo ao 8 (14/11/2026, ficha R8.4.9) — PNAD anual 2002–2015 sem 2010 (Desvio 33)
+Baixados em 14/11/2026 para `pnad_anual/` (nome local = caminho no FTP com `/` → `__`), mantidos como zip (não extraídos). Vintage: 2002–2012 da pasta `reponderacao_2001_2012` (pesos refeitos com a projeção pós-Censo 2010; a pasta `reponderacao_2001_2009` é a versão anterior e não foi baixada); 2013–2015 da pasta do ano. Data na coluna Versão = data do arquivo no FTP. Base das URLs: `https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_anual/microdados/`.
+
+| Item | Bytes | Data local | Versão (FTP) | SHA-256 | Caminho no FTP |
+|---|---|---|---|---|---|
+| PNAD_reponderado_2002.zip | 25018210 | 2026-11-14 | 2016-08-17 | `7c990b42a5ef01ce7461d090faa2a0a593b8109764630214f57e6edb8ab47073` | reponderacao_2001_2012/PNAD_reponderado_2002.zip |
+| PNAD_reponderado_2003_20150814.zip | 29056598 | 2026-11-14 | 2016-08-17 | `f332a8eecb5837e4ccbfbc34347a0544dddbe6f877f87f8d7785194a5173458f` | reponderacao_2001_2012/PNAD_reponderado_2003_20150814.zip |
+| PNAD_reponderado_2004.zip | 28799328 | 2026-11-14 | 2017-12-14 | `b72b4ef15f0585e336d642a8f4c79fc5339d7b7d0485c8bbf48ac4489990e2f6` | reponderacao_2001_2012/PNAD_reponderado_2004.zip |
+| PNAD_reponderado_2005.zip | 28291017 | 2026-11-14 | 2018-07-04 | `ebf2ef88f67448b9bb79c1c6fd23da7506139fbb62359fc5534635b4ee052442` | reponderacao_2001_2012/PNAD_reponderado_2005.zip |
+| PNAD_reponderado_2006.zip | 28080952 | 2026-11-14 | 2016-08-17 | `a063a5d3d76dde3cf63644cc442282a242753b19959f56487a4eb9bad3da17fd` | reponderacao_2001_2012/PNAD_reponderado_2006.zip |
+| PNAD_reponderado_2007_20150814.zip | 34448726 | 2026-11-14 | 2016-08-17 | `6e35588a7bd46aae191f3eeea0bc8bcf9decc99b03738f9597a890cae1e11184` | reponderacao_2001_2012/PNAD_reponderado_2007_20150814.zip |
+| PNAD_reponderado_2008.zip | 44672482 | 2026-11-14 | 2016-08-17 | `95b105944c5327c56f40f60c621de0be32573e0fdb8df3e87628383bbcbbd4e1` | reponderacao_2001_2012/PNAD_reponderado_2008.zip |
+| PNAD_reponderado_2009_20171228.zip | 39994727 | 2026-11-14 | 2017-12-28 | `7fc120d31e50a06fb6c90d15355928e34d7ee5e01458df2ce003b65484b9fca9` | reponderacao_2001_2012/PNAD_reponderado_2009_20171228.zip |
+| PNAD_reponderado_2011_20150814.zip | 32230643 | 2026-11-14 | 2016-08-17 | `d5ac2e9fd438dc9cebc8137fb8a500254fff37e4cabb858aa4be4f611594307b` | reponderacao_2001_2012/PNAD_reponderado_2011_20150814.zip |
+| PNAD_reponderado_2012_20150814.zip | 31066419 | 2026-11-14 | 2016-08-17 | `0c6f0eb5b17a291fc62d47d1daa6a377cccaabc0970d34aa4a1a4f531b33c89b` | reponderacao_2001_2012/PNAD_reponderado_2012_20150814.zip |
+| nota_tecnica.pdf (reponderação) | 104901 | 2026-11-14 | 2016-08-17 | `62dfb50b7a51ac498bffc7f05435aea420690935528c637ebea424dc3e1c720b` | reponderacao_2001_2012/nota_tecnica.pdf |
+| Dados_20170807.zip (2013) | 28485816 | 2026-11-14 | 2017-08-07 | `df47aed5c4bde3ed017a95270ee292b4482d807adc4cfb6887ffa33f20dbd116` | 2013/Dados_20170807.zip |
+| Dicionarios_e_input_20170807.zip (2013) | 133895 | 2026-11-14 | 2017-08-07 | `2cf5e58f408460038d59a0c35cfe9ce91c941c9b4707099d3167069ad4fc5e0f` | 2013/Dicionarios_e_input_20170807.zip |
+| Dados_20170323.zip (2014) | 32856069 | 2026-11-14 | 2017-03-23 | `f7b97aef17806717c0744b2ded20bc6fe14e9ec32ab4d30675220ffa4c5c9477` | 2014/Dados_20170323.zip |
+| Dicionarios_e_input_20170323.zip (2014) | 212392 | 2026-11-14 | 2017-03-23 | `dc085a2339029dd3f2977e7cd5dd70a7c02bdb1d2dea727269eea533ef6fcb20` | 2014/Dicionarios_e_input_20170323.zip |
+| Dados_20170517.zip (2015) | 30597147 | 2026-11-14 | 2017-05-17 | `10498a90ab7d45d5367b2a40447afb5c8c64becd97c6c9f2fd0ee8fb9b142743` | 2015/Dados_20170517.zip |
+| Dicionarios_e_input_20170517.zip (2015) | 162795 | 2026-11-14 | 2017-05-17 | `88105f26694b2165e7413cab6163fce1e052b35e4924abce8d7bbcc2640c6e6f` | 2015/Dicionarios_e_input_20170517.zip |
