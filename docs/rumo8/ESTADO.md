@@ -20,7 +20,7 @@ Status possíveis: NAO_INICIADA · EM_ANDAMENTO · AGUARDANDO_APROVACAO · APROV
 | 1 | Inferência e engenharia | APROVADA | rumo8/fase1 | 01/11/2026 | 02/11/2026 | 02/11/2026: "aprovo a fase 1" — aprovada por Felipe |
 | 2 | Estimando, população e rivais da queda de 2021 | APROVADA | rumo8/fase2 | 08/11/2026 | 08/11/2026 | 09/11/2026: "aprovo a Fase 2" — aprovada por Felipe |
 | 3 | Decomposição, mediadoras e escala | APROVADA | rumo8/fase3 | 13/11/2026 | 14/11/2026 | 14/11/2026: "aprovo a fase 3" — aprovada por Felipe |
-| 4 | Desenho causal (G1) | AGUARDANDO_APROVACAO | rumo8/fase4 | 14/11/2026 | 14/11/2026 | |
+| 4 | Desenho causal (G1) | APROVADA | rumo8/fase4 | 14/11/2026 | 14/11/2026 | 14/11/2026: "aprovo a fase 4" — aprovada por Felipe |
 | 5 | Trilha educacional (EF1–EF8) | NAO_INICIADA | rumo8/fase5 | | | |
 | 6 | Saúde, habitação e violência | NAO_INICIADA | rumo8/fase6 | | | |
 | 7 | Dados que chegam (condicional) | NAO_INICIADA | rumo8/fase7 | | | |
@@ -139,6 +139,7 @@ Fase 4 (branch `rumo8/fase4`, a partir de `rumo8/fase3` a0815a9; Desvio 34):
 - Próximo (sessão nova): `relatorio_fase4.md` e `verificacoes_fase4.md` (gerados por script a partir de `r8_f4_*.csv`, como na Fase 3) e AGUARDANDO_APROVACAO. Pendentes do Felipe: Desvio 36 (informativo); §11 de R8.4.1/4/6/7/9
 - 14/11/2026 · integridade · — · hashes de 00_MESTRE, ANEXO_B, ANEXO_C conferem · nada
 - 14/11/2026 · fechamento · 7e40e6f · `src/auditoria/r8_f4_relatorio.py` gera `relatorio_fase4.md`, `verificacoes_fase4.md` (162 de 162), adendo 10c no G1 (tabela das três bases + CS; C3 = **C**, "inclui 0 e +24,9 p.p."; +9,0 vem do ano-base; EMD 8,9; seção 10b/M̄ fora de publicação; proposta de §11 com os dois limites), adendo 10b no G4 (EMD pior caso 1,43 × 3,41) e seção da Fase 4 em `pendencias_textuais.md` (README 194–195, PPTX slide 3, PROXIMOS_PASSOS, PAUTAS P21, CHANGELOG, gráfico do event study); rerrodar é idempotente. Aceite: 5 de 5 (observação: 2 frases propostas citam Y1 sozinho — R8.4.1 §11 e R8.4.4 §11). Achado: a ficha do G1 diz M̄ de ruptura 0,19, a tabela `g1_sensibilidade_rr` regenerada na Fase 1 dá 0,17 (sai de publicação de qualquer forma). Suíte 255 passed · Felipe: §11 de R8.4.1/4/6/7/9 e adendos 10c/10b; frases com Y1 sozinho; Desvios 34 e 36; "aprovo a Fase 4"
+- Fase 4 concluída; relatório em `docs/auditoria/relatorio_fase4.md` · APROVADA em 14/11/2026 ("aprovo a fase 4"). As decisões específicas do relatório (§11 de R8.4.1/4/6/7/9, propostas dos adendos 10c do G1 e 10b do G4, frases que citam Y1 sozinho, Desvios 34 e 36, merge das Fases 1–4) não foram respondidas nessa mensagem e seguem pendentes. Texto público só na Fase 8
 
 ## Desvios do plano
 
