@@ -224,4 +224,6 @@ contrastes refeitos a partir deles, identidade, pesos lineares, curva de poder e
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 14/11/2026, Desvio 35 ("decisão 1: a"): o C3 fica como está. Com o EP realizado do G1, a regra só alcança as saídas
+  A ou C; a saída B ("não aumentaram de forma relevante") fica como possibilidade teórica (P(B) ≤ 0,049 na grade).
+- §11: _pendente_.
