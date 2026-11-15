@@ -6,7 +6,7 @@
 | Onda | Rumo ao 8, Fase 4 |
 | Responsável | Felipe Santana (execução: Claude Code) |
 | Criada em / atualizada em | 2026-11-14 / 2026-11-14 |
-| Estado de publicação | **Bloqueado** (pré-registro; dado não local — Desvio 33) |
+| Estado de publicação | **Bloqueado (por poder)** — EMD pior caso 1,43 > 1 (§10) |
 | PR | `rumo8/fase4` |
 
 > Seções 1–9 escritas **antes** de rodar (14/11/2026). Conheço o EMD do G4 com a PNADC 2012–2026 (G6): DP de β
@@ -75,11 +75,43 @@ A regra da seção 5, no pior caso da grade de ρ, sem trocar a grade depois de 
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+Rodado em 14/11/2026 (código 2148282, antes de rodar; `src/auditoria/r8_f4_g4.py`; saídas
+`docs/auditoria/r8_f4_g4_emd.csv` e `r8_f4_g4_painel.csv`). Dado: 13 edições baixadas do FTP do IBGE (MANIFEST,
+seção da Fase 4); 2002–2012 com os pesos reponderados após o Censo 2010 (`reponderacao_2001_2012`), 2013–2015 da
+pasta do ano. Ingestão `src/ingestion/pnad_anual.py`.
+
+**Implementação (fixada antes de rodar o EMD):** ocupação na semana = `V4705` em 2002–2006 e `V4805` de 2007 em
+diante [VERIFICADO: dicionários; o input SAS de 2013–2015 rotula `V4805` como "365 dias", o dicionário diz "semana de
+referência"]; renda = `V4718` (999 999 999 999 → ausente); SM nominal de setembro {200, 240, 260, 300, 350, 380, 415,
+465, 545, 622, 678, 724, 788} [VERIFICADO: é a moda ponderada de `V4718` entre 0,5 e 2 SM nos 13 anos]; INPC de
+setembro, SIDRA tabela 1736 (número-índice). Peso das UFs = população de P1 (Branca + Negra) no ano da exposição.
+Na sensibilidade "todas as áreas" a exposição é de 2004 (primeiro ano com a área rural do Norte), não de 2002.
+
+| Especificação | UF × ano válidos | ρ̂ | EMD ρ = 0 | EMD ρ̂ | EMD ρ = 0,5 | EMD ρ = 0,8 | **Pior caso** | Regra |
+|---|---|---|---|---|---|---|---|---|
+| Principal (área comparável; E 2002) | 350 de 351 | 0,207 | 0,85 | 1,00 | 1,25 | 1,43 | **1,43** | H2 |
+| E 2002–2003 (área comparável) | 350 de 351 | 0,207 | 0,91 | 1,07 | 1,33 | 1,52 | **1,52** | H2 |
+| Todas as áreas, 2004–2015 (E 2004) | 297 de 297 | 0,221 | 1,36 | 1,58 | 1,89 | 2,06 | **2,06** | H2 |
+| PNADC 2012–2026 (G6, publicado) | — | 0,507 | 1,45 | 2,31 | 2,30 | 3,41 | **3,41** | não roda |
+
+**Pela regra da §5 (pior caso da grade de ρ), H2: a PNAD anual não dá poder; o G4 segue "Bloqueado (por poder)".**
+[VERIFICADO] A PNAD anual reduz o EMD do pior caso de 3,41 para 1,43 (−58%), mas não chega a 1. Com o ρ estimado
+(0,21), o EMD é 1,0003, encostado no limiar; com erros independentes (ρ = 0), 0,85. A regra usa o pior caso e não foi
+trocada depois de ver.
+
+Verificação (regra 3; `r8_f4_verif.csv`, itens R8.4.9): hiato UF × ano de 2002 e 2015 recalculado em DuckDB direto do
+texto bruto, com as posições do dicionário em Excel (máx. |dif| 5,6e-13 e 2,3e-13; tolerância 1e-9); DP pela fórmula
+AR(1) contra 2.000 simulações nas 12 combinações (máx. 2,4%; tolerância 25%); SM nos 13 anos (exato). 27 de 27.
+
+Não verificado: a vintage de 2013–2015 (pesos originais) é a mesma projeção da reponderação de 2002–2012
+[INFERIDO pela nota técnica da reponderação, não lida por inteiro; a confirmar]. Nenhum β foi estimado.
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+Propostas (aguardam o Felipe):
+- "Com a PNAD anual 2002–2015, o menor efeito detectável do salário mínimo sobre o hiato seria de 1,4 (pior caso),
+  contra 3,4 na PNAD Contínua; o desenho segue sem poder pelo critério pré-fixado (≤ 1)."
+- "O G4 não foi estimado: não detectar não seria evidência de ausência de efeito."
 
 ## 12. Afirmações proibidas
 
@@ -91,6 +123,7 @@ A regra da seção 5, no pior caso da grade de ρ, sem trocar a grade depois de 
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-14 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-11-14 | Claude Code | §10 e §11 (proposta) depois de rodar; estado segue Bloqueado (por poder) |
 
 ## 14. Decisões do Felipe
 

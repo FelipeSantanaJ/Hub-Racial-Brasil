@@ -387,3 +387,11 @@ Baixados em 14/11/2026 para `pnad_anual/` (nome local = caminho no FTP com `/` �
 | Dicionarios_e_input_20170323.zip (2014) | 212392 | 2026-11-14 | 2017-03-23 | `dc085a2339029dd3f2977e7cd5dd70a7c02bdb1d2dea727269eea533ef6fcb20` | 2014/Dicionarios_e_input_20170323.zip |
 | Dados_20170517.zip (2015) | 30597147 | 2026-11-14 | 2017-05-17 | `10498a90ab7d45d5367b2a40447afb5c8c64becd97c6c9f2fd0ee8fb9b142743` | 2015/Dados_20170517.zip |
 | Dicionarios_e_input_20170517.zip (2015) | 162795 | 2026-11-14 | 2017-05-17 | `88105f26694b2165e7413cab6163fce1e052b35e4924abce8d7bbcc2640c6e6f` | 2015/Dicionarios_e_input_20170517.zip |
+
+Deflator do salário mínimo (mesma ficha), em `externos/`:
+
+| Item | Bytes | Data local | Versão | SHA-256 | URL |
+|---|---|---|---|---|---|
+| sidra_1736_inpc_setembro_2002_2015.json | 4311 | 2026-11-14 | SIDRA tabela 1736, variável 2289 (INPC, número-índice), setembro de 2002–2009 e 2011–2015 | `dfae8d986010b301db8b704b792a9084e2169a4e2938ac447e7421f3a07f43cf` | https://apisidra.ibge.gov.br/values/t/1736/n1/all/v/2289/p/200209,200309,200409,200509,200609,200709,200809,200909,201109,201209,201309,201409,201509 |
+
+Derivado local (não é download): `pnad_anual/parquet/pes_<ano>.parquet` (`src/ingestion/pnad_anual.py`).
