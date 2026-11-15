@@ -1340,3 +1340,22 @@ Gráficos que leem tabelas do inventário sem filtrar `publicavel` (a corrigir n
 `graficos_onda2.py` (2), `graficos_onda1.py`, `graficos_onda4.py`, `graficos_extremos.py` (1 cada). Linhas exatas no
 JSON. Tabelas de hiato que mais perdem células: `hiato_arvore` (Branca × Indígena: 1.961 de 3.470 publicáveis) e
 `hiato_regional_indigena` (264 de 290).
+
+<!-- r8f4:inicio -->
+## Fase 4 (14/11/2026): G1 (C3) e G4, nada aplicado
+
+Fonte: adendos 10c do `G1` e 10b do `G4`, fichas R8.4.1/R8.4.5/R8.4.9. Gerado por `src/auditoria/r8_f4_relatorio.py`.
+Aplicação só na Fase 8 e depois da decisão do Felipe sobre as seções 11.
+
+| Arquivo | Linha | Frase atual | Por quê | Frase proposta |
+|---|---|---|---|---|
+| README.md | 194–195 | A Lei de Cotas (Onda 5, G1) não tem efeito afirmável com os dados públicos: a proporção de negros nas federais subiu junto com o registro de cor ... | C3 pede os dois limites na mesma tela | Lei de Cotas (G1): contra a média de 2009–2011, a % de negros entre ingressantes das federais mudou entre −3 e +15 p.p. em 2016–2019, conforme se contem os sem cor como negros ou não; com a incerteza, de −19 a +25 p.p. Não é possível afirmar que a lei aumentou nem que não aumentou. |
+| docs/Datahub_Racial_Brasil_Fase1.pptx | slide 3 | Onda 5 (Lei de Cotas): sem efeito afirmável (ficha G1). | Idem | Onda 5 (Lei de Cotas): não identificado — entre −3 e +15 p.p. (de −19 a +25 p.p. com a incerteza; ficha G1). |
+| docs/PROXIMOS_PASSOS.md | 33–34 | G1 — Rambachan–Roth ... não resiste a violações de tendência maiores que 0,19 × a maior variação pré-lei. | M̄ saiu de publicação (R8.4.5; Desvio 32) | G1 — o M̄ conservador (Rambachan–Roth simplificado) saiu de publicação na Fase 4 do Rumo ao 8: ele cai mecanicamente com o horizonte. O HonestDiD ficou bloqueado por ambiente (R não instalado). |
+| docs/PROXIMOS_PASSOS.md | 43 | G4 com mais unidades (microrregiões) ou com a PNAD anual 2002–2015 ... | PNAD anual avaliada (R8.4.9) | G4 com a PNAD anual 2002–2015: avaliado na Fase 4 do Rumo ao 8; EMD no pior caso 1,43 (> 1), segue sem poder. Microrregiões não avaliadas. |
+| conteudo/PAUTAS.md | 71 (P21) | Cotas universitárias: resultado nulo com tendências paralelas sustentadas; falta poder estatístico, não prova de ausência | Usa o desenho antigo (coortes da PNADC), substituído pelo G1 | Cotas nas federais (G1): não identificado; o conjunto vai de −19 a +25 p.p. O desenho só detectaria ~9 p.p. entre declarados. Não detectar não é prova de ausência. |
+| docs/CHANGELOG_METODOLOGICO.md | 25–26, 70–74 | M̄ de ruptura 0,98 / 0,19 ...; G1 +9,0 p.p. (IC 3,0 a 15,1) | Registro histórico | Não reescrever; acrescentar entrada da Fase 4 (base média pré-lei, C3 = C, M̄ retirado). |
+| docs/img/onda5_g1_event_study.png | — | event study com base 2012 | Base 2012 e Y1 sem os limites | Regenerar com a base média 2009–2011 e Y1b/Y1c na mesma figura. |
+
+Tabela `g1_sensibilidade_rr` (M̄) segue em `data/processed`; sai das peças públicas junto com a seção 10b.
+<!-- r8f4:fim -->

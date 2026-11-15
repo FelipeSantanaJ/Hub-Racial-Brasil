@@ -182,6 +182,67 @@ conhecido e viés acumulado M̄·Δmax·h somado ao IC (o FLCI do artigo é mais
 2016–2019 não resiste nem a um quinto dela. Reforça a seção 10: não há efeito afirmável em 2016–2019. Y1b (conservador)
 tem IC contendo zero já com M̄ = 0.
 
+<!-- r8f4:inicio -->
+### 10c. Adendo da Fase 4 (Rumo ao 8, 14/11/2026): identificação parcial, base pré-lei e retirada do M̄
+
+Gerado por `src/auditoria/r8_f4_relatorio.py`. Substitui a leitura da seção 10 e a seção 10b. Detalhes:
+[R8.4.1](../R8.4.1/ficha.md) (regra C3, poder, retrodesign), [R8.4.4](../R8.4.4/ficha.md) (Callaway–Sant'Anna
+co-principal), [R8.4.5](../R8.4.5/ficha.md) (HonestDiD, bloqueada), [R8.4.6](../R8.4.6/ficha.md) (dose-resposta),
+[R8.4.7](../R8.4.7/ficha.md) (sensibilidades). Verificação: `docs/auditoria/verificacoes_fase4.md`.
+
+**Contrastes em 2016–2019 (p.p.; IC 95%; EP = maior entre CR1 e bootstrap)**
+
+| Desfecho | Base média 2009–2011 (principal) | Base 2012 (seção 10; IC com o CR1 completo da Fase 1) | Base 2011 | CS, média pré-adoção, até 2019 (co-principal) |
+|---|---|---|---|---|
+| Y1 · % negra entre declarados | **+4,9 (−1,4 a 11,1)** | +9,0 (2,7 a 15,4) | +6,2 (0,0 a 12,3) | +9,6 (5,1 a 14,1) |
+| Y1b · sem cor como negros (limite inferior) | **−3,4 (−19,1 a 12,2)** | −5,0 (−21,3 a 11,3) | −1,2 (−16,9 a 14,5) | −5,9 (−14,5 a 2,6) |
+| Y1c · sem cor como não negros (limite superior) | **+14,6 (4,4 a 24,9)** | +17,5 (9,3 a 25,7) | +16,2 (5,1 a 27,3) | +16,0 (8,7 a 23,2) |
+| Y3 · % sem cor declarada | **−18,1 (−38,9 a 2,8)** | −22,5 (−40,6 a −4,3) | −17,4 (−40,4 a 5,7) | −21,9 (−33,7 a −10,1) |
+
+- **Critério C3 (anexo C): saída C — "não identificado: o conjunto identificado inclui 0 e +24,9 p.p."**
+  LI95(Y1b) = −19,1 (não > 0) e LS95(Y1c) = 24,9 (não < 2). Conjunto em ponto [−3,4; 14,6]. Saída C
+  em 9 de 9 combinações base × janela; o co-principal escalonado também dá C →
+  **manchete C** [VERIFICADO]. Sem a hipótese de q constante, pior caso
+  [−68,3; 79,5].
+- **O +9,0 da seção 10 vinha do ano-base.** 2012 fica 4,2 p.p. abaixo da média
+  2009–2011 em Y1 (EP 2,19); igualdade dos δ pré-lei não rejeitada (p = 0,76).
+  Contra a média pré-lei, Y1 = +4,9 (IC −1,4 a 11,1), como na
+  Passada B [VERIFICADO].
+- **EMD pelo EP realizado** (80%, 5% bilateral): Y1 8,9 p.p.; Y1b 22,4; Y1c 14,6
+  (substitui o 8,5 da G6). Retrodesign: com efeito verdadeiro de 5 p.p. em Y1, poder 0,35 e, se
+  significativo, exagero médio de 1,68×.
+- **Curva de poder da regra:** P(A) no máximo 0,18; P(B) no máximo 0,049 → a saída
+  B ("não aumentaram de forma relevante") não é alcançável com o EP deste desenho; fica como teórica (Desvio 35,
+  decisão (a) do Felipe).
+- **Seção 10b (M̄) sai de publicação.** O viés admitido cresce com o horizonte, então o M̄ de ruptura cai com a
+  janela qualquer que seja o dado; o HonestDiD
+  (R8.4.5) está "Bloqueado (por ambiente)" (R não instalado; Desvio 32, decisão (a)). A leitura "não resiste nem a um
+  quinto" deixa de valer; nenhuma frase deve depender dela.
+- **Dose-resposta (R8.4.6): indeterminado.** Entre 60 tratadas com dado, ΔY1 em ΔY3
+  −0,56 (IC −1,82 a 0,70) e
+  na parcela de reserva étnica +3,67 (IC −0,54 a
+  7,88), por 10 p.p.
+- **Sensibilidades (R8.4.7):** saída C em 13 de 13 rodadas (leave-one-out dos 5 maiores controles e das 5
+  maiores tratadas, limiar 5%/10%, com e sem pesos); θ(Y1) entre 2,54 e
+  5,70.
+
+**Proposta de nova seção 11** (aguarda decisão do Felipe; a seção 11 abaixo segue valendo até lá; texto público só na Fase 8):
+
+- "Contra a média de 2009–2011, a parcela de negros entre os ingressantes das federais tratadas mudou entre
+  −3 e +15 p.p. em 2016–2019, conforme se contem os ingressantes sem cor como
+  negros ou não; com a incerteza, o conjunto vai de −19 a +25 p.p. e inclui zero. Não é possível afirmar que a lei aumentou nem
+  que não aumentou a presença negra nas federais." (C3, saída C)
+- "Antes da lei, mais da metade dos ingressantes das federais não tinha cor registrada; a lei mudou o registro ao
+  mesmo tempo que as vagas, e este desenho não separa as duas coisas."
+- "Com estes dados, o desenho só detectaria com 80% de chance um efeito de cerca de 9 p.p. entre
+  declarados e de 15 a 22 p.p. nos limites."
+- Sai a segunda frase atual ("~9 pontos a mais ... entre 2012 e 2016–2019"): usa 2012 como base e Y1 sem os limites.
+
+**Proposta para a seção 12** (acrescentar): o +9,0 (base 2012) como número principal; Y1 sem Y1b e Y1c na mesma
+tela; qualquer frase com o M̄ da seção 10b. Estado de publicação proposto: segue "Aprovado com ressalvas", com a
+manchete na saída C do C3.
+<!-- r8f4:fim -->
+
 ## 11. Afirmações permitidas
 
 - "Com dados por instituição do Censo da Educação Superior, não é possível separar o efeito da Lei de Cotas sobre a

@@ -95,6 +95,30 @@ ao dado real. Estado: **Bloqueado por poder** (proposto).
 Caminhos que poderiam dar poder (decisão do Felipe, não feitos): exposição por microrregião/estrato (mais unidades,
 mais ruído); período 2002–2015 com a PNAD anual (valorização forte do mínimo; outra pesquisa, fora do escopo atual).
 
+<!-- r8f4:inicio -->
+### 10b. Adendo da Fase 4 (Rumo ao 8, 14/11/2026): PNAD anual 2002–2015
+
+Gerado por `src/auditoria/r8_f4_relatorio.py` a partir de `r8_f4_g4_emd.csv`; detalhes na
+[R8.4.9](../R8.4.9/ficha.md). Pergunta da tarefa 4.9: a PNAD anual (2002–2015, sem 2010; valorização
+forte do salário mínimo) dá poder? Regra pré-fixada: EMD de β no pior caso da grade de ρ ≤ 1.
+
+| Especificação | UF × ano válidos | ρ̂ | EMD com ρ̂ | EMD pior caso | Regra |
+|---|---|---|---|---|---|
+| principal (área comparável; E 2002) | 350 de 351 | 0,207 | 1,00 | **1,43** | H2: não dá poder; G4 segue Bloqueado (por poder) |
+| E 2002–2003 (área comparável) | 350 de 351 | 0,207 | 1,07 | **1,52** | H2: não dá poder; G4 segue Bloqueado (por poder) |
+| todas as áreas, 2004–2015 (E 2004) | 297 de 297 | 0,221 | 1,58 | **2,06** | H2: não dá poder; G4 segue Bloqueado (por poder) |
+| PNADC 2012–2026 (G6, publicado) | — | 0,507 | 2,31 | **3,41** | não roda |
+
+**Não dá poder pela regra: o G4 segue "Bloqueado (por poder)"** [VERIFICADO]. A PNAD anual reduz o EMD do pior caso
+de 3,41 para 1,43, mas não chega a 1. Nenhum β foi estimado.
+
+**Proposta de nova seção 11** (aguarda decisão do Felipe; a seção 11 abaixo segue valendo até lá; texto público só na Fase 8):
+
+- "Com a PNAD anual 2002–2015, o menor efeito detectável do salário mínimo sobre o hiato seria de
+  1,4 (pior caso), contra 3,4 na PNAD Contínua; o desenho segue sem
+  poder pelo critério pré-fixado (≤ 1). Não estimar não é evidência de ausência de efeito."
+<!-- r8f4:fim -->
+
 ## 11. Afirmações permitidas
 
 - "O Hub não consegue medir, com a PNAD Contínua por UF, se a valorização do salário mínimo reduziu o hiato racial:
