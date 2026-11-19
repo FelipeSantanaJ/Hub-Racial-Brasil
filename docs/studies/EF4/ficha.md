@@ -1,0 +1,136 @@
+# Ficha de pesquisa — `EF4` · Origem e território: a diferença de escolaridade persiste com a mesma origem?
+
+| Campo | Valor |
+|---|---|
+| ID no plano | `EF4` (`docs/rumo8/FASE_5_trilha_educacional.md`) |
+| Onda | Rumo ao 8, Fase 5 |
+| Responsável | Felipe Santana (execução: Claude Code) |
+| Criada em / atualizada em | 2026-11-15 / 2026-11-15 |
+| Estado de publicação | **Bloqueado** (pré-registro) |
+| PR | `rumo8/fase5` |
+
+> Seções 1–9 e 12 escritas **antes** de rodar (15/11/2026). Fonte principal de origem = Suplemento de Mobilidade
+> Sócio-Ocupacional da PNAD 2014 (Desvio 40, "Usar"). Da PNAD 2014 só li o input de leitura (posições e rótulos).
+> Conheço os resultados publicados do H1/H2 (corresidentes, PNADC).
+
+## 1. Pergunta
+
+Entre pessoas cujos pais tinham a mesma escolaridade e ocupação quando elas tinham 15 anos, que moravam na mesma UF e no
+mesmo tipo de área, a diferença Branca × Negra de escolaridade persiste? Quanto sobra — em limites, não em partição — e
+quanto a subamostra de corresidentes da PNADC (H1) distorce essa resposta?
+
+## 2. Tipo
+
+`C`. Diferenças condicionais por reponderação. Origem e território são, em parte, resultado de processos ligados à raça
+(regra 4): "sobra" não é discriminação medida nem ausência dela.
+
+## 3. Estimando
+
+**EF4.1 — PNAD 2014, Suplemento de Mobilidade (principal):**
+- Pessoas selecionadas para o suplemento (`V0305`), 25–64 anos [faixa a confirmar com a seleção do suplemento].
+- Desfechos: médio completo; superior completo; anos de estudo [variáveis de nível e anos de estudo da PNAD 2014 a
+  confirmar no dicionário].
+- Origem aos 15 anos: escolaridade do pai e da mãe (`V32012`/`V32013`/`V32014`, `V32026`/`V32027`/`V32028`;
+  maior dos dois, 5 grupos: sem instrução/não sabe; fundamental incompleto; fundamental completo; médio completo;
+  superior completo), ocupação do pai e da mãe (`V32019`, `V32033`; grandes grupos), morava com pai/mãe (`V32010`,
+  `V32024`), UF e área urbana/rural aos 15 (`V32001`/`V32002`, `V32004`).
+- Diferença Branca − Negra em p.p.: bruta (Δ0) e condicional pelos conjuntos aninhados S1 = escolaridade dos pais;
+  S2 = S1 + ocupação dos pais; S3 = S2 + UF e área aos 15; S4 = S3 + idade (5 anos) e sexo. Estimador principal:
+  reponderação DFL (negros com a distribuição de covariáveis dos brancos); segunda especificação: MQO linear com as
+  mesmas variáveis.
+- **"Sobra" em limites:** [min, max] dos limites dos IC 95% de Δ_S4 entre DFL e MQO e entre as duas codificações de
+  origem (pai e mãe separados × máximo dos dois): "sobra entre X e Y p.p. não associada a esses fatores".
+- Por coorte (25–34, 35–44, 45–64) como descritivo.
+
+**EF4.2 — PNADC (corresidentes, H1/H2 revistos) ao lado:**
+- 18–24 e 25–29 corresidentes; desfechos do H1; condicional a escolaridade máxima de responsável/cônjuge, décimo da
+  renda domiciliar per capita sem a renda do jovem (T4), UF, área (`V1022`, `V1023`). Janela 2025T3–2026T2.
+- **Viés de corresidência:** com a PNAD 2014 é possível medir o que a PNADC não mede: em 2014, comparar Δ_S1 entre
+  todos e entre os que moravam com os pais no momento da entrevista (variáveis de relação com o responsável da PNAD
+  2014 [a confirmar]) — a diferença é o viés de restringir a corresidentes, em 2014, nas mesmas idades.
+
+**EF4.3 — território (ecológico, reuso):** segregação residencial (D4.4, R8.3.7) e escolar (E7) por UF ao lado de Δ
+condicional por UF da PNADC — descritivo, sem regra.
+
+## 4. População
+
+- **EF4.1:** PNAD 2014, selecionados do suplemento, 25–64, Branca × Negra (Preta, Parda secundárias; Indígena só se
+  n_kish ≥ 30). Peso do suplemento [a confirmar se há peso próprio; senão `V4729`].
+- **EF4.2:** PNADC trimestral, corresidentes (`V2005` 04/05/06).
+
+## 5. Método
+
+- **Incerteza:** PNAD 2014: linearização com estrato e UPA da PNAD (`V4617`, `V4618`) [a confirmar]; DFL com
+  bootstrap de Rao–Wu (200). PNADC: linearização Estrato/UPA.
+- **Regra (pré-fixada, por desfecho, EF4.1):** com R = Δ_S4 ÷ Δ0:
+  - **"some com origem e território"** se o IC de Δ_S4 incluir 0 **e** R ≤ 0,25;
+  - **"persiste"** se o IC excluir 0 **e** R ≥ 0,5;
+  - **"parcial"** nos demais casos.
+- **Viés de corresidência (2014):** **"relevante"** se |Δ_S1(corresidentes) − Δ_S1(todos)| ≥ 2 p.p. com IC excluindo
+  0; **"não detectado"** se o IC incluir 0 (com EMD).
+- **Família de testes (FDR):** {Δ0, Δ_S4} × {médio, superior} (EF4.1) + viés de corresidência × 2 desfechos = 6, BH.
+- **EMD:** 2,80 × EP realizado.
+- **Supressão:** n_kish ≥ 30, CV ≤ 30%; células de origem com < 30 negros ou brancos saem do suporte comum da DFL (%
+  fora do suporte relatada).
+- **Verificação independente:** Δ0 e Δ_S1 por DuckDB SQL direto do arquivo da PNAD 2014 (contagens ponderadas, 1e-9);
+  pesos DFL por logit em `statsmodels` contra estimação por células (frequências), que coincidem com S1 saturado (1e-9);
+  totais da PNAD 2014 (população por raça) contra o publicado pelo IBGE na SIDRA [tabela a confirmar], tolerância 0,5%.
+
+## 6. Dados
+
+| Fonte | Variáveis | Período | Extrato / arquivo | Acesso |
+|---|---|---|---|---|
+| PNAD 2014 (pessoas) | `V0305`, `V32001`–`V32033`, `V0302`, `V8005`, `V0404`, nível/anos de estudo, relação com o responsável, peso, estrato/UPA [a confirmar] | 2014 | `data/raw/pnad_anual/2014__Dados_20170323.zip` (ingestão nova, largura fixa) | público |
+| PNADC trimestral | as do H1/H2 | 2025T3–2026T2 | `pnadc_extraido_v2` | público |
+| D4.4, E7 | tabelas publicadas | — | `data/processed` | — |
+
+## 7. Hipóteses concorrentes
+
+| # | Hipótese | O que ela prevê nos dados |
+|---|---|---|
+| H1 | **Origem e território observados acompanham a maior parte da diferença** | "some com origem e território" |
+| H2 | **A diferença persiste com a mesma origem e território observados** | "persiste" |
+| H3 | **Restringir a corresidentes distorce** (PNADC subestima ou superestima) | viés de corresidência "relevante" |
+
+## 8. O que refutaria
+
+- H1 refutada se "persiste"; H2 refutada se "some com origem e território"; "parcial" não refuta nenhuma.
+- H3 refutada se o viés for "não detectado" com EMD ≤ 2 p.p.; com EMD > 2, "não detectado" não refuta.
+- Se o suplemento não tiver peso utilizável ou a seleção não for documentada, EF4.1 fica "Bloqueado (por dado)" e o
+  desvio é registrado.
+
+## 9. Armadilhas
+
+- **Um único ano (2014)** e lembrança retrospectiva (escolaridade dos pais aos 15, declarada pelo filho; erro maior para
+  quem não morava com os pais).
+- **Origem é mediadora** do processo racial entre gerações (regra 4).
+- **Reclassificação** entre 2014 e hoje; raça é a de 2014.
+- **Pesos da PNAD 2014** não reponderados pós-Censo 2010 como 2002–2012? [a confirmar na nota técnica]; comparação de
+  níveis com a PNADC só qualitativa.
+- **Suporte comum:** combinações raras de origem; DFL sensível a pesos extremos (aparar em 1%/99% como sensibilidade).
+- **Corresidência** (PNADC): seleção conhecida (H1); por isso a PNAD 2014 é a principal.
+
+## 10. Resultados
+
+(Preenchido depois de rodar.)
+
+## 11. Afirmações permitidas
+
+(Depois dos resultados.)
+
+## 12. Afirmações proibidas
+
+- "A diferença de escolaridade é explicada pela origem" ou "é só socioeconômica".
+- "A sobra é discriminação" ou "não há discriminação".
+- Partição exata ("X% é origem, Y% é raça"): só limites.
+- Comparar o nível de 2014 com o de 2025–26 como tendência.
+
+## 13. Revisão
+
+| Data | Quem | O que mudou |
+|---|---|---|
+| 2026-11-15 | Claude Code | criação (seções 1–9 e 12 antes de rodar) |
+
+## 14. Decisões do Felipe
+
+(Só com o que o Felipe disser.)
