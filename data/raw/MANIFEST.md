@@ -395,3 +395,85 @@ Deflator do salário mínimo (mesma ficha), em `externos/`:
 | sidra_1736_inpc_setembro_2002_2015.json | 4311 | 2026-11-14 | SIDRA tabela 1736, variável 2289 (INPC, número-índice), setembro de 2002–2009 e 2011–2015 | `dfae8d986010b301db8b704b792a9084e2169a4e2938ac447e7421f3a07f43cf` | https://apisidra.ibge.gov.br/values/t/1736/n1/all/v/2289/p/200209,200309,200409,200509,200609,200709,200809,200909,201109,201209,201309,201409,201509 |
 
 Derivado local (não é download): `pnad_anual/parquet/pes_<ano>.parquet` (`src/ingestion/pnad_anual.py`).
+
+## Fase 5 do Rumo ao 8 (19/11/2026) — trilha educacional (EF1–EF5)
+
+### PNADC anual, Trimestre 2 (Educação) e Visita 5 (trabalho de crianças e adolescentes)
+Baixados por `src/ingestion/extrator_pnadc_f5.py` (todas as variáveis menos pesos replicados); zip apagado depois da conversão para `pnadc_f5/{trimestre2,visita5}/parquet/ano=AAAA/`. Registro bruto: `pnadc_f5/_downloads.csv`.
+
+| Módulo | Ano | Arquivo | Bytes | Last-Modified | SHA-256 | Linhas |
+|---|---|---|---|---|---|---|
+| visita5 | 2016 | PNADC_2016_visita5_20260520.zip | 194134856 | Wed, 20 May 2026 15:45:42 GMT | `3b671044c87d195ebfc72b769eb2b3f362cbb7a9fd233b911dac2b97e840884e` | 447334 |
+| visita5 | 2017 | PNADC_2017_visita5_20260520.zip | 195212486 | Wed, 20 May 2026 15:53:42 GMT | `eaf030a7d7212ffd467715001782bc9d91754a90d59a71f70e5c8088a3c92895` | 445385 |
+| trimestre2 | 2016 | PNADC_2016_trimestre2_20260619.zip | 257406940 | Fri, 19 Jun 2026 13:00:02 GMT | `29b2c6dab2af95bdb67f36d312a4c645736b9bb1005cd55928dec7b50738d9a9` | 570653 |
+| visita5 | 2018 | PNADC_2018_visita5_20250822.zip | 194472466 | Thu, 21 Aug 2025 18:37:30 GMT | `7957595ca4726f37c76b8f66214cc408396f11faedc2d78a6e8c1f14d5badeaa` | 438591 |
+| trimestre2 | 2017 | PNADC_2017_trimestre2_20260619.zip | 258471333 | Fri, 19 Jun 2026 13:00:25 GMT | `42f77f0c00a51990d22cef9dda4264336e29607d3c3a43d452cd71af880c25f6` | 568313 |
+| visita5 | 2019 | PNADC_2019_visita5_20250822.zip | 193777285 | Thu, 21 Aug 2025 18:37:34 GMT | `6f25ab95db13d8173d4fcf99689bfb60e95e79bd2caf0c90694dc901f67e6349` | 433535 |
+| visita5 | 2022 | PNADC_2022_visita5_20250822.zip | 176133996 | Thu, 21 Aug 2025 18:37:45 GMT | `73c573ad2f7ac59638efa5c0374ffa6228921eb50b7aeb5e1a3c0602c5d8eb3d` | 380928 |
+| trimestre2 | 2018 | PNADC_2018_trimestre2_20260619.zip | 256446017 | Fri, 19 Jun 2026 13:00:51 GMT | `54de29cff904bf52ef2a33ead12d92e03ca3c5f8288eb3001dfa8712229c4d8b` | 556186 |
+| visita5 | 2023 | PNADC_2023_visita5_20250822.zip | 174578392 | Thu, 21 Aug 2025 18:37:46 GMT | `0059fdc229040ad3ee7f1a4c65854aa51b3f60746efb66d6fe4156f542f08975` | 377794 |
+| trimestre2 | 2019 | PNADC_2019_trimestre2_20260619.zip | 256455276 | Fri, 19 Jun 2026 13:01:10 GMT | `a192c7d9fbddd5bf79cc181c7dc15ce6e5d7f5a9eeb125eb771e89e6d32974e8` | 551348 |
+| visita5 | 2024 | PNADC_2024_visita5.zip | 180106169 | Mon, 01 Sep 2025 11:42:09 GMT | `0cbcbbd7982dccad6257ec7b7fd9cf45b043cd895e809f018bbb06d0f02e26da` | 381581 |
+| visita5 | 2025 | PNADC_2025_visita5_20261016.zip | 178259071 | Fri, 16 Oct 2026 13:00:05 GMT | `c99529ef09c02675e2962484b2c650922c69669cb727023a479b5de54a3f6443` | 373974 |
+| trimestre2 | 2022 | PNADC_2022_trimestre2_20260619.zip | 281587837 | Fri, 19 Jun 2026 13:01:39 GMT | `0a4bf1fe528d3976ad0d5ed3331dee4a92ab1792f6e64c0bf6ebf73ec8b26a36` | 482118 |
+| trimestre2 | 2023 | PNADC_2023_trimestre2_20260619.zip | 232310830 | Fri, 19 Jun 2026 13:02:10 GMT | `524f0677e98d9293e8e12b4a08c33e69ea7b917760099cd022fcc5113eab40e3` | 474575 |
+| trimestre2 | 2024 | PNADC_2024_trimestre2_20260619.zip | 239187003 | Fri, 19 Jun 2026 13:02:30 GMT | `44b39853f2c2ef42742956ec99f18939ec21648e0d9b3da280d03ddc698bf480` | 479986 |
+| trimestre2 | 2025 | PNADC_2025_trimestre2_20260619.zip | 240023981 | Fri, 19 Jun 2026 13:02:57 GMT | `796ca109205c1e81d78959f59df4bf96030d37383aaad1d112f2e1aef805c80b` | 475590 |
+
+Documentação (inputs SAS e dicionários) em `pnadc_f5/_doc/`:
+
+| Arquivo | Bytes | SHA-256 |
+|---|---|---|
+| dicionario_PNADC_microdados_2016_visita5_20260921.xls | 284672 | `978ed6a71a78bdc68168be38758c2e59de7305d9363962eda3f4ddb7f6acf0ac` |
+| dicionario_PNADC_microdados_2024_visita5_24092025.xls | 285696 | `9874db97284b31e0b12e1eb5106dfde494d810159ed6a1e642426553f223b19f` |
+| dicionario_PNADC_microdados_trimestre2_20260619.xls | 528896 | `9e50864b76a7e8be6ecaf8dbbddbdacd84252f188921b7b78b6f480625604ae2` |
+| input_PNADC_2016_visita5_20231222.txt | 30765 | `8608b0dca727da5a349a33c13f5f6d3be857a0cfdced6998d89fab092bbd6b33` |
+| input_PNADC_2019_visita5_20231222.txt | 32190 | `6063d0ae2bc1723a68df6795900cc77de76cfcd9c08d169f14a586db899753c9` |
+| input_PNADC_2022_visita5_20231222.txt | 32190 | `6063d0ae2bc1723a68df6795900cc77de76cfcd9c08d169f14a586db899753c9` |
+| input_PNADC_2024_visita5.txt | 32246 | `7ef4d07cd3ec93a2ae42f1b2fc2857f81a092023584e75233edfb4d1f7b1323b` |
+| input_PNADC_2025_visita5_20261016.txt | 34469 | `e51c600ede97a4fe1a0d18c4f09fdd87bbd1c6ea7f06d9d9cc6c10b1e216af4e` |
+| input_PNADC_trimestre2_20260619.txt | 48548 | `ac0cdb4080f60bc2386b928037bb3fa579899023e87e1b06883bac651a779e24` |
+
+### SIM e SINASC (DATASUS, FTP `ftp.datasus.gov.br/dissemin/publicos/`), 2015–2024
+Baixados e lidos por `src/ingestion/datasus_f5.py` no venv separado `~/.venvs/r8_datasus` (Desvio 39; pyreaddbc 2.0.4). `.dbc` mantido em `externos/datasus/{sim,sinasc}/dbc/`; parquet derivado com colunas selecionadas.
+
+| Fonte | Ano | Arquivo | Bytes | SHA-256 | Linhas |
+|---|---|---|---|---|---|
+| sim | 2015 | DOBR2015.dbc | 116986741 | `910cb570709a0a09a24882c6cebec74ca13a2b8761b0531ba2c165b2936da906` | 1264175 |
+| sim | 2016 | DOBR2016.dbc | 134856658 | `0184758761329f9ae8bf5ac92a564789b9034493b7d8652a2be240c10a9b82ad` | 1309774 |
+| sim | 2017 | DOBR2017.dbc | 130537318 | `66d3f08a9fa1ab7c0ad765381f6cc605c198bbf45a138c63da0b5efee22f1289` | 1312663 |
+| sim | 2018 | DOBR2018.dbc | 105417747 | `88e9b7fe3a852ad381f3daef6da5c8b76a906d7618a95ef15f4ccd7bcb22335e` | 1316719 |
+| sim | 2019 | DOBR2019.dbc | 108439772 | `31f195d204230bed798ed8f012601aeb85242e7941e398cf6d0725e24aae474f` | 1349801 |
+| sim | 2020 | DOBR2020.dbc | 133027280 | `e51538d0836f7344d3c7e78966c73d45b96ae4ef15881270f936319598666cc1` | 1556824 |
+| sim | 2021 | DOBR2021.dbc | 147289435 | `a11c48f43c207d8b76a5a0601cfb013c02a3fedad7f1395320110e76da826b8d` | 1832649 |
+| sim | 2022 | DOBR2022.dbc | 125953335 | `bce7076c45f800bb0890692c252cf2dd06c81b0183c3fa61f8b706d5e02b67bc` | 1544266 |
+| sim | 2023 | DOBR2023.dbc | 130355169 | `dbb9739014b7289726d681ed52f67dc88424236bc3209c504d2ae654ff6d333f` | 1465610 |
+| sim | 2024 | DOBR2024.dbc | 137713772 | `bd5cbcd32e249a8d2851a479e389b05ec20648fc8d67d0e00c028316fbc4d0e0` | 1532015 |
+| sinasc | 2015 | DNBR2015.dbc | 209991929 | `7bac846f65bc051eae4f88fad8eda87a90da62321c2213d7b1e1b28a977cc73b` | 3017668 |
+| sinasc | 2016 | DNBR2016.dbc | 140543220 | `f9ec52e49b2db03142d3488debc447b2bdd839640ddb3c819b764f7374855d62` | 2857800 |
+| sinasc | 2017 | DNBR2017.dbc | 207510277 | `fa0d5cdf350e5140ac0cd9fcae635eb29c3304be07d50f0a9a01e9c5e2e313f3` | 2923535 |
+| sinasc | 2018 | DNBR2018.dbc | 145084576 | `d0305bd7096325b1ce9dacd90036929b0e5f997c63c23574cb3fa46c0ee9b020` | 2944932 |
+| sinasc | 2019 | DNBR2019.dbc | 140032877 | `7b7a1c30b7e6c6fa13014cb03ea5aa33e16944934dc7fd699ca84dcd65745769` | 2849146 |
+| sinasc | 2020 | DNBR2020.dbc | 134429338 | `8285434639a2fcf1f3fe175bace80e3cda479313d1554c38533cd3cee07884b8` | 2730145 |
+| sinasc | 2021 | DNBR2021.dbc | 131594988 | `366a6d3b9b01d95ba24132f55b86e7304ef13701400685bbd49be94e6a48813e` | 2677101 |
+| sinasc | 2022 | DNBR2022.dbc | 126589728 | `48ba72b875b0f7310c041c1528f3e8fda82ea7436b86244b86592919b92de5ce` | 2561922 |
+| sinasc | 2023 | DNBR2023.dbc | 125549172 | `6fd6070d5effbdc87f9a3118c66507febc3aaaddf13d3ad648e7c8357abf83a9` | 2537576 |
+| sinasc | 2024 | DNBR2024.dbc | 117643243 | `5c45cc4b1952d3c0095b200d71541b861d4856e45ac041e2a55dded0ebc3f82c` | 2389325 |
+
+### INEP (download.inep.gov.br; curl, por falha de cadeia de certificado no `requests`)
+
+| Arquivo | Bytes | Last-Modified | SHA-256 | URL |
+|---|---|---|---|---|
+| microdados_censo_escolar_2019.zip | 26219731 | Wed, 08 Mar 2023 20:18:00 GMT | `ff023a2fccab4402772a1e1d87426cf5d35e10fcf2d13749a8bcb862d86894e7` | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2019.zip |
+| microdados_censo_escolar_2020.zip | 26033386 | Wed, 08 Mar 2023 20:18:00 GMT | `1e4bd258c08906908438bbc0fbcf7e6a378919c467f11afb4785e3fd4b098f04` | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2020.zip |
+| microdados_censo_escolar_2021.zip | 25942916 | Wed, 08 Mar 2023 20:18:00 GMT | `b4083b55058ba19d7e45982239e5d6f3e843786da210b657e77c653e5558b1f2` | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2021.zip |
+| microdados_censo_escolar_2022.zip | 26394408 | Mon, 06 Feb 2023 22:19:00 GMT | `450d6f60d3447a8ca926b58d64eb5a0c4da823da07f045e129c3c8f154253a39` | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2022.zip |
+| microdados_censo_escolar_2023.zip | 32094587 | Mon, 19 Feb 2024 21:11:24 GMT | `8ed0db8c557137593727b0574d5c99d0abb52491cd7c5769f8cefa98e1fa9e66` | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2023.zip |
+| tx_rend_escolas_2024.zip | 69731077 | Mon, 11 Aug 2025 18:58:15 GMT | `f6697abec0930917b47f80439c996020fd019a2b8096507831d3de10d312d5d7` | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2024/tx_rend_escolas_2024.zip |
+| TDI_2024_ESCOLAS.zip | 34988097 | Thu, 27 Mar 2025 17:57:59 GMT | `8018c5af4d3ac95fd9bc7a169c63fcd06c64894e075f1f7a44ad8ae61b68b3ac` | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2024/TDI_2024_ESCOLAS.zip |
+
+### Censo 2022 (SIDRA tabela 9606), denominador do EF5
+
+| Arquivo | Bytes | SHA-256 | URL |
+|---|---|---|---|
+| sidra_9606_censo2022_uf_cor_sexo_15a29.json | 328109 | `d340c17f3a85b095d3a3fd7157c5606d2b95dea809fc426346b41b7d7f122d5a` | https://apisidra.ibge.gov.br/values/t/9606/n1/all/n3/all/v/93/p/2022/c86/2776,2777,2778,2779,2780/c2/4,5/c287/93086,93087,93088 |
