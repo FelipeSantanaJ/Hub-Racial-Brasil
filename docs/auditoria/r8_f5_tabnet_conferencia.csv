@@ -1,0 +1,649 @@
+fonte,recorte,uf,raca_nome,tabnet,raca,n,dif
+sim,todas,11,Branca,3656,1,3656.0,0.0
+sim,todas,11,Preta,701,2,701.0,0.0
+sim,todas,11,Amarela,51,3,51.0,0.0
+sim,todas,11,Parda,5661,4,5661.0,0.0
+sim,todas,11,Indígena,58,5,58.0,0.0
+sim,todas,11,Ignorado,150,ign,150.0,0.0
+sim,todas,12,Branca,845,1,845.0,0.0
+sim,todas,12,Preta,163,2,163.0,0.0
+sim,todas,12,Amarela,16,3,16.0,0.0
+sim,todas,12,Parda,2862,4,2862.0,0.0
+sim,todas,12,Indígena,125,5,125.0,0.0
+sim,todas,12,Ignorado,148,ign,148.0,0.0
+sim,todas,13,Branca,3231,1,3231.0,0.0
+sim,todas,13,Preta,507,2,507.0,0.0
+sim,todas,13,Amarela,78,3,78.0,0.0
+sim,todas,13,Parda,14825,4,14825.0,0.0
+sim,todas,13,Indígena,1147,5,1147.0,0.0
+sim,todas,13,Ignorado,367,ign,367.0,0.0
+sim,todas,14,Branca,596,1,596.0,0.0
+sim,todas,14,Preta,143,2,143.0,0.0
+sim,todas,14,Amarela,2,3,2.0,0.0
+sim,todas,14,Parda,1885,4,1885.0,0.0
+sim,todas,14,Indígena,539,5,539.0,0.0
+sim,todas,14,Ignorado,81,ign,81.0,0.0
+sim,todas,15,Branca,8287,1,8287.0,0.0
+sim,todas,15,Preta,3049,2,3049.0,0.0
+sim,todas,15,Amarela,158,3,158.0,0.0
+sim,todas,15,Parda,33200,4,33200.0,0.0
+sim,todas,15,Indígena,255,5,255.0,0.0
+sim,todas,15,Ignorado,550,ign,550.0,0.0
+sim,todas,16,Branca,700,1,700.0,0.0
+sim,todas,16,Preta,301,2,301.0,0.0
+sim,todas,16,Amarela,25,3,25.0,0.0
+sim,todas,16,Parda,2629,4,2629.0,0.0
+sim,todas,16,Indígena,38,5,38.0,0.0
+sim,todas,16,Ignorado,153,ign,153.0,0.0
+sim,todas,17,Branca,2198,1,2198.0,0.0
+sim,todas,17,Preta,919,2,919.0,0.0
+sim,todas,17,Amarela,72,3,72.0,0.0
+sim,todas,17,Parda,5860,4,5860.0,0.0
+sim,todas,17,Indígena,96,5,96.0,0.0
+sim,todas,17,Ignorado,225,ign,225.0,0.0
+sim,todas,21,Branca,7466,1,7466.0,0.0
+sim,todas,21,Preta,4220,2,4220.0,0.0
+sim,todas,21,Amarela,134,3,134.0,0.0
+sim,todas,21,Parda,27140,4,27140.0,0.0
+sim,todas,21,Indígena,275,5,275.0,0.0
+sim,todas,21,Ignorado,701,ign,701.0,0.0
+sim,todas,22,Branca,5180,1,5180.0,0.0
+sim,todas,22,Preta,2211,2,2211.0,0.0
+sim,todas,22,Amarela,77,3,77.0,0.0
+sim,todas,22,Parda,15784,4,15784.0,0.0
+sim,todas,22,Indígena,16,5,16.0,0.0
+sim,todas,22,Ignorado,1075,ign,1075.0,0.0
+sim,todas,23,Branca,16920,1,16920.0,0.0
+sim,todas,23,Preta,2140,2,2140.0,0.0
+sim,todas,23,Amarela,160,3,160.0,0.0
+sim,todas,23,Parda,44735,4,44735.0,0.0
+sim,todas,23,Indígena,105,5,105.0,0.0
+sim,todas,23,Ignorado,604,ign,604.0,0.0
+sim,todas,24,Branca,9520,1,9520.0,0.0
+sim,todas,24,Preta,1246,2,1246.0,0.0
+sim,todas,24,Amarela,80,3,80.0,0.0
+sim,todas,24,Parda,12387,4,12387.0,0.0
+sim,todas,24,Indígena,36,5,36.0,0.0
+sim,todas,24,Ignorado,950,ign,950.0,0.0
+sim,todas,25,Branca,9106,1,9106.0,0.0
+sim,todas,25,Preta,1377,2,1377.0,0.0
+sim,todas,25,Amarela,109,3,109.0,0.0
+sim,todas,25,Parda,20057,4,20057.0,0.0
+sim,todas,25,Indígena,73,5,73.0,0.0
+sim,todas,25,Ignorado,1683,ign,1683.0,0.0
+sim,todas,26,Branca,23749,1,23749.0,0.0
+sim,todas,26,Preta,4813,2,4813.0,0.0
+sim,todas,26,Amarela,113,3,113.0,0.0
+sim,todas,26,Parda,42151,4,42151.0,0.0
+sim,todas,26,Indígena,270,5,270.0,0.0
+sim,todas,26,Ignorado,915,ign,915.0,0.0
+sim,todas,27,Branca,4949,1,4949.0,0.0
+sim,todas,27,Preta,1131,2,1131.0,0.0
+sim,todas,27,Amarela,65,3,65.0,0.0
+sim,todas,27,Parda,15707,4,15707.0,0.0
+sim,todas,27,Indígena,76,5,76.0,0.0
+sim,todas,27,Ignorado,1194,ign,1194.0,0.0
+sim,todas,28,Branca,3885,1,3885.0,0.0
+sim,todas,28,Preta,1455,2,1455.0,0.0
+sim,todas,28,Amarela,32,3,32.0,0.0
+sim,todas,28,Parda,9095,4,9095.0,0.0
+sim,todas,28,Indígena,13,5,13.0,0.0
+sim,todas,28,Ignorado,311,ign,311.0,0.0
+sim,todas,29,Branca,21640,1,21640.0,0.0
+sim,todas,29,Preta,17437,2,17437.0,0.0
+sim,todas,29,Amarela,339,3,339.0,0.0
+sim,todas,29,Parda,63876,4,63876.0,0.0
+sim,todas,29,Indígena,247,5,247.0,0.0
+sim,todas,29,Ignorado,4102,ign,4102.0,0.0
+sim,todas,31,Branca,80795,1,80795.0,0.0
+sim,todas,31,Preta,18237,2,18237.0,0.0
+sim,todas,31,Amarela,517,3,517.0,0.0
+sim,todas,31,Parda,59993,4,59993.0,0.0
+sim,todas,31,Indígena,182,5,182.0,0.0
+sim,todas,31,Ignorado,2891,ign,2891.0,0.0
+sim,todas,32,Branca,11418,1,11418.0,0.0
+sim,todas,32,Preta,2773,2,2773.0,0.0
+sim,todas,32,Amarela,63,3,63.0,0.0
+sim,todas,32,Parda,10434,4,10434.0,0.0
+sim,todas,32,Indígena,41,5,41.0,0.0
+sim,todas,32,Ignorado,3263,ign,3263.0,0.0
+sim,todas,33,Branca,77750,1,77750.0,0.0
+sim,todas,33,Preta,24177,2,24177.0,0.0
+sim,todas,33,Amarela,245,3,245.0,0.0
+sim,todas,33,Parda,47444,4,47444.0,0.0
+sim,todas,33,Indígena,106,5,106.0,0.0
+sim,todas,33,Ignorado,1084,ign,1084.0,0.0
+sim,todas,35,Branca,247131,1,247131.0,0.0
+sim,todas,35,Preta,25036,2,25036.0,0.0
+sim,todas,35,Amarela,5134,3,5134.0,0.0
+sim,todas,35,Parda,72702,4,72702.0,0.0
+sim,todas,35,Indígena,184,5,184.0,0.0
+sim,todas,35,Ignorado,3869,ign,3869.0,0.0
+sim,todas,41,Branca,67645,1,67645.0,0.0
+sim,todas,41,Preta,3624,2,3624.0,0.0
+sim,todas,41,Amarela,868,3,868.0,0.0
+sim,todas,41,Parda,16150,4,16150.0,0.0
+sim,todas,41,Indígena,150,5,150.0,0.0
+sim,todas,41,Ignorado,1371,ign,1371.0,0.0
+sim,todas,42,Branca,45541,1,45541.0,0.0
+sim,todas,42,Preta,1507,2,1507.0,0.0
+sim,todas,42,Amarela,100,3,100.0,0.0
+sim,todas,42,Parda,3293,4,3293.0,0.0
+sim,todas,42,Indígena,84,5,84.0,0.0
+sim,todas,42,Ignorado,792,ign,792.0,0.0
+sim,todas,43,Branca,90903,1,90903.0,0.0
+sim,todas,43,Preta,6215,2,6215.0,0.0
+sim,todas,43,Amarela,169,3,169.0,0.0
+sim,todas,43,Parda,6084,4,6084.0,0.0
+sim,todas,43,Indígena,218,5,218.0,0.0
+sim,todas,43,Ignorado,507,ign,507.0,0.0
+sim,todas,50,Branca,9527,1,9527.0,0.0
+sim,todas,50,Preta,940,2,940.0,0.0
+sim,todas,50,Amarela,176,3,176.0,0.0
+sim,todas,50,Parda,9059,4,9059.0,0.0
+sim,todas,50,Indígena,624,5,624.0,0.0
+sim,todas,50,Ignorado,108,ign,108.0,0.0
+sim,todas,51,Branca,7908,1,7908.0,0.0
+sim,todas,51,Preta,1893,2,1893.0,0.0
+sim,todas,51,Amarela,182,3,182.0,0.0
+sim,todas,51,Parda,11273,4,11273.0,0.0
+sim,todas,51,Indígena,323,5,323.0,0.0
+sim,todas,51,Ignorado,152,ign,152.0,0.0
+sim,todas,52,Branca,20170,1,20170.0,0.0
+sim,todas,52,Preta,3552,2,3552.0,0.0
+sim,todas,52,Amarela,204,3,204.0,0.0
+sim,todas,52,Parda,22241,4,22241.0,0.0
+sim,todas,52,Indígena,38,5,38.0,0.0
+sim,todas,52,Ignorado,1065,ign,1065.0,0.0
+sim,todas,53,Branca,6647,1,6647.0,0.0
+sim,todas,53,Preta,1238,2,1238.0,0.0
+sim,todas,53,Amarela,92,3,92.0,0.0
+sim,todas,53,Parda,5942,4,5942.0,0.0
+sim,todas,53,Indígena,24,5,24.0,0.0
+sim,todas,53,Ignorado,514,ign,514.0,0.0
+sim,15-29,11,Branca,190,1,190.0,0.0
+sim,15-29,11,Preta,31,2,31.0,0.0
+sim,15-29,11,Amarela,1,3,1.0,0.0
+sim,15-29,11,Parda,384,4,384.0,0.0
+sim,15-29,11,Indígena,4,5,4.0,0.0
+sim,15-29,11,Ignorado,2,ign,2.0,0.0
+sim,15-29,12,Branca,35,1,35.0,0.0
+sim,15-29,12,Preta,12,2,12.0,0.0
+sim,15-29,12,Amarela,0,3,0.0,0.0
+sim,15-29,12,Parda,230,4,230.0,0.0
+sim,15-29,12,Indígena,10,5,10.0,0.0
+sim,15-29,12,Ignorado,7,ign,7.0,0.0
+sim,15-29,13,Branca,193,1,193.0,0.0
+sim,15-29,13,Preta,21,2,21.0,0.0
+sim,15-29,13,Amarela,20,3,20.0,0.0
+sim,15-29,13,Parda,1563,4,1563.0,0.0
+sim,15-29,13,Indígena,133,5,133.0,0.0
+sim,15-29,13,Ignorado,15,ign,15.0,0.0
+sim,15-29,14,Branca,32,1,32.0,0.0
+sim,15-29,14,Preta,10,2,10.0,0.0
+sim,15-29,14,Amarela,0,3,0.0,0.0
+sim,15-29,14,Parda,203,4,203.0,0.0
+sim,15-29,14,Indígena,81,5,81.0,0.0
+sim,15-29,14,Ignorado,3,ign,3.0,0.0
+sim,15-29,15,Branca,403,1,403.0,0.0
+sim,15-29,15,Preta,227,2,227.0,0.0
+sim,15-29,15,Amarela,6,3,6.0,0.0
+sim,15-29,15,Parda,2965,4,2965.0,0.0
+sim,15-29,15,Indígena,31,5,31.0,0.0
+sim,15-29,15,Ignorado,46,ign,46.0,0.0
+sim,15-29,16,Branca,32,1,32.0,0.0
+sim,15-29,16,Preta,9,2,9.0,0.0
+sim,15-29,16,Amarela,0,3,0.0,0.0
+sim,15-29,16,Parda,405,4,405.0,0.0
+sim,15-29,16,Indígena,0,5,0.0,0.0
+sim,15-29,16,Ignorado,7,ign,7.0,0.0
+sim,15-29,17,Branca,102,1,102.0,0.0
+sim,15-29,17,Preta,66,2,66.0,0.0
+sim,15-29,17,Amarela,4,3,4.0,0.0
+sim,15-29,17,Parda,457,4,457.0,0.0
+sim,15-29,17,Indígena,10,5,10.0,0.0
+sim,15-29,17,Ignorado,8,ign,8.0,0.0
+sim,15-29,21,Branca,289,1,289.0,0.0
+sim,15-29,21,Preta,217,2,217.0,0.0
+sim,15-29,21,Amarela,11,3,11.0,0.0
+sim,15-29,21,Parda,1975,4,1975.0,0.0
+sim,15-29,21,Indígena,30,5,30.0,0.0
+sim,15-29,21,Ignorado,18,ign,18.0,0.0
+sim,15-29,22,Branca,179,1,179.0,0.0
+sim,15-29,22,Preta,96,2,96.0,0.0
+sim,15-29,22,Amarela,1,3,1.0,0.0
+sim,15-29,22,Parda,912,4,912.0,0.0
+sim,15-29,22,Indígena,1,5,1.0,0.0
+sim,15-29,22,Ignorado,33,ign,33.0,0.0
+sim,15-29,23,Branca,490,1,490.0,0.0
+sim,15-29,23,Preta,59,2,59.0,0.0
+sim,15-29,23,Amarela,5,3,5.0,0.0
+sim,15-29,23,Parda,3147,4,3147.0,0.0
+sim,15-29,23,Indígena,4,5,4.0,0.0
+sim,15-29,23,Ignorado,18,ign,18.0,0.0
+sim,15-29,24,Branca,231,1,231.0,0.0
+sim,15-29,24,Preta,35,2,35.0,0.0
+sim,15-29,24,Amarela,0,3,0.0,0.0
+sim,15-29,24,Parda,951,4,951.0,0.0
+sim,15-29,24,Indígena,2,5,2.0,0.0
+sim,15-29,24,Ignorado,22,ign,22.0,0.0
+sim,15-29,25,Branca,238,1,238.0,0.0
+sim,15-29,25,Preta,39,2,39.0,0.0
+sim,15-29,25,Amarela,2,3,2.0,0.0
+sim,15-29,25,Parda,1045,4,1045.0,0.0
+sim,15-29,25,Indígena,1,5,1.0,0.0
+sim,15-29,25,Ignorado,73,ign,73.0,0.0
+sim,15-29,26,Branca,797,1,797.0,0.0
+sim,15-29,26,Preta,185,2,185.0,0.0
+sim,15-29,26,Amarela,0,3,0.0,0.0
+sim,15-29,26,Parda,2657,4,2657.0,0.0
+sim,15-29,26,Indígena,4,5,4.0,0.0
+sim,15-29,26,Ignorado,38,ign,38.0,0.0
+sim,15-29,27,Branca,94,1,94.0,0.0
+sim,15-29,27,Preta,37,2,37.0,0.0
+sim,15-29,27,Amarela,5,3,5.0,0.0
+sim,15-29,27,Parda,1246,4,1246.0,0.0
+sim,15-29,27,Indígena,7,5,7.0,0.0
+sim,15-29,27,Ignorado,31,ign,31.0,0.0
+sim,15-29,28,Branca,102,1,102.0,0.0
+sim,15-29,28,Preta,70,2,70.0,0.0
+sim,15-29,28,Amarela,1,3,1.0,0.0
+sim,15-29,28,Parda,731,4,731.0,0.0
+sim,15-29,28,Indígena,1,5,1.0,0.0
+sim,15-29,28,Ignorado,3,ign,3.0,0.0
+sim,15-29,29,Branca,677,1,677.0,0.0
+sim,15-29,29,Preta,1119,2,1119.0,0.0
+sim,15-29,29,Amarela,15,3,15.0,0.0
+sim,15-29,29,Parda,5132,4,5132.0,0.0
+sim,15-29,29,Indígena,12,5,12.0,0.0
+sim,15-29,29,Ignorado,119,ign,119.0,0.0
+sim,15-29,31,Branca,1702,1,1702.0,0.0
+sim,15-29,31,Preta,665,2,665.0,0.0
+sim,15-29,31,Amarela,8,3,8.0,0.0
+sim,15-29,31,Parda,2710,4,2710.0,0.0
+sim,15-29,31,Indígena,10,5,10.0,0.0
+sim,15-29,31,Ignorado,75,ign,75.0,0.0
+sim,15-29,32,Branca,278,1,278.0,0.0
+sim,15-29,32,Preta,162,2,162.0,0.0
+sim,15-29,32,Amarela,1,3,1.0,0.0
+sim,15-29,32,Parda,834,4,834.0,0.0
+sim,15-29,32,Indígena,1,5,1.0,0.0
+sim,15-29,32,Ignorado,88,ign,88.0,0.0
+sim,15-29,33,Branca,1621,1,1621.0,0.0
+sim,15-29,33,Preta,1200,2,1200.0,0.0
+sim,15-29,33,Amarela,3,3,3.0,0.0
+sim,15-29,33,Parda,2994,4,2994.0,0.0
+sim,15-29,33,Indígena,2,5,2.0,0.0
+sim,15-29,33,Ignorado,20,ign,20.0,0.0
+sim,15-29,35,Branca,4940,1,4940.0,0.0
+sim,15-29,35,Preta,748,2,748.0,0.0
+sim,15-29,35,Amarela,41,3,41.0,0.0
+sim,15-29,35,Parda,3686,4,3686.0,0.0
+sim,15-29,35,Indígena,10,5,10.0,0.0
+sim,15-29,35,Ignorado,90,ign,90.0,0.0
+sim,15-29,41,Branca,2316,1,2316.0,0.0
+sim,15-29,41,Preta,139,2,139.0,0.0
+sim,15-29,41,Amarela,11,3,11.0,0.0
+sim,15-29,41,Parda,1078,4,1078.0,0.0
+sim,15-29,41,Indígena,28,5,28.0,0.0
+sim,15-29,41,Ignorado,28,ign,28.0,0.0
+sim,15-29,42,Branca,1266,1,1266.0,0.0
+sim,15-29,42,Preta,74,2,74.0,0.0
+sim,15-29,42,Amarela,2,3,2.0,0.0
+sim,15-29,42,Parda,222,4,222.0,0.0
+sim,15-29,42,Indígena,13,5,13.0,0.0
+sim,15-29,42,Ignorado,20,ign,20.0,0.0
+sim,15-29,43,Branca,2093,1,2093.0,0.0
+sim,15-29,43,Preta,267,2,267.0,0.0
+sim,15-29,43,Amarela,6,3,6.0,0.0
+sim,15-29,43,Parda,358,4,358.0,0.0
+sim,15-29,43,Indígena,28,5,28.0,0.0
+sim,15-29,43,Ignorado,6,ign,6.0,0.0
+sim,15-29,50,Branca,295,1,295.0,0.0
+sim,15-29,50,Preta,35,2,35.0,0.0
+sim,15-29,50,Amarela,2,3,2.0,0.0
+sim,15-29,50,Parda,459,4,459.0,0.0
+sim,15-29,50,Indígena,108,5,108.0,0.0
+sim,15-29,50,Ignorado,5,ign,5.0,0.0
+sim,15-29,51,Branca,371,1,371.0,0.0
+sim,15-29,51,Preta,98,2,98.0,0.0
+sim,15-29,51,Amarela,8,3,8.0,0.0
+sim,15-29,51,Parda,919,4,919.0,0.0
+sim,15-29,51,Indígena,23,5,23.0,0.0
+sim,15-29,51,Ignorado,8,ign,8.0,0.0
+sim,15-29,52,Branca,650,1,650.0,0.0
+sim,15-29,52,Preta,181,2,181.0,0.0
+sim,15-29,52,Amarela,5,3,5.0,0.0
+sim,15-29,52,Parda,1409,4,1409.0,0.0
+sim,15-29,52,Indígena,1,5,1.0,0.0
+sim,15-29,52,Ignorado,23,ign,23.0,0.0
+sim,15-29,53,Branca,168,1,168.0,0.0
+sim,15-29,53,Preta,55,2,55.0,0.0
+sim,15-29,53,Amarela,1,3,1.0,0.0
+sim,15-29,53,Parda,329,4,329.0,0.0
+sim,15-29,53,Indígena,3,5,3.0,0.0
+sim,15-29,53,Ignorado,17,ign,17.0,0.0
+sinasc,todas,11,Branca,4576,1,4576.0,0.0
+sinasc,todas,11,Preta,925,2,925.0,0.0
+sinasc,todas,11,Amarela,135,3,135.0,0.0
+sinasc,todas,11,Parda,18330,4,18330.0,0.0
+sinasc,todas,11,Indígena,399,5,399.0,0.0
+sinasc,todas,11,Ignorado,536,ign,536.0,0.0
+sinasc,todas,12,Branca,804,1,804.0,0.0
+sinasc,todas,12,Preta,258,2,258.0,0.0
+sinasc,todas,12,Amarela,92,3,92.0,0.0
+sinasc,todas,12,Parda,12181,4,12181.0,0.0
+sinasc,todas,12,Indígena,908,5,908.0,0.0
+sinasc,todas,12,Ignorado,240,ign,240.0,0.0
+sinasc,todas,13,Branca,3676,1,3676.0,0.0
+sinasc,todas,13,Preta,750,2,750.0,0.0
+sinasc,todas,13,Amarela,116,3,116.0,0.0
+sinasc,todas,13,Parda,58787,4,58787.0,0.0
+sinasc,todas,13,Indígena,8593,5,8593.0,0.0
+sinasc,todas,13,Ignorado,597,ign,597.0,0.0
+sinasc,todas,14,Branca,1240,1,1240.0,0.0
+sinasc,todas,14,Preta,375,2,375.0,0.0
+sinasc,todas,14,Amarela,24,3,24.0,0.0
+sinasc,todas,14,Parda,8141,4,8141.0,0.0
+sinasc,todas,14,Indígena,3297,5,3297.0,0.0
+sinasc,todas,14,Ignorado,14,ign,14.0,0.0
+sinasc,todas,15,Branca,8380,1,8380.0,0.0
+sinasc,todas,15,Preta,3493,2,3493.0,0.0
+sinasc,todas,15,Amarela,358,3,358.0,0.0
+sinasc,todas,15,Parda,112989,4,112989.0,0.0
+sinasc,todas,15,Indígena,1533,5,1533.0,0.0
+sinasc,todas,15,Ignorado,1247,ign,1247.0,0.0
+sinasc,todas,16,Branca,1609,1,1609.0,0.0
+sinasc,todas,16,Preta,886,2,886.0,0.0
+sinasc,todas,16,Amarela,22,3,22.0,0.0
+sinasc,todas,16,Parda,10720,4,10720.0,0.0
+sinasc,todas,16,Indígena,293,5,293.0,0.0
+sinasc,todas,16,Ignorado,85,ign,85.0,0.0
+sinasc,todas,17,Branca,2756,1,2756.0,0.0
+sinasc,todas,17,Preta,1787,2,1787.0,0.0
+sinasc,todas,17,Amarela,315,3,315.0,0.0
+sinasc,todas,17,Parda,17066,4,17066.0,0.0
+sinasc,todas,17,Indígena,494,5,494.0,0.0
+sinasc,todas,17,Ignorado,131,ign,131.0,0.0
+sinasc,todas,21,Branca,7600,1,7600.0,0.0
+sinasc,todas,21,Preta,4669,2,4669.0,0.0
+sinasc,todas,21,Amarela,212,3,212.0,0.0
+sinasc,todas,21,Parda,79651,4,79651.0,0.0
+sinasc,todas,21,Indígena,1457,5,1457.0,0.0
+sinasc,todas,21,Ignorado,4375,ign,4375.0,0.0
+sinasc,todas,22,Branca,3440,1,3440.0,0.0
+sinasc,todas,22,Preta,1628,2,1628.0,0.0
+sinasc,todas,22,Amarela,192,3,192.0,0.0
+sinasc,todas,22,Parda,35414,4,35414.0,0.0
+sinasc,todas,22,Indígena,38,5,38.0,0.0
+sinasc,todas,22,Ignorado,1535,ign,1535.0,0.0
+sinasc,todas,23,Branca,10957,1,10957.0,0.0
+sinasc,todas,23,Preta,1871,2,1871.0,0.0
+sinasc,todas,23,Amarela,333,3,333.0,0.0
+sinasc,todas,23,Parda,85378,4,85378.0,0.0
+sinasc,todas,23,Indígena,304,5,304.0,0.0
+sinasc,todas,23,Ignorado,13465,ign,13465.0,0.0
+sinasc,todas,24,Branca,10996,1,10996.0,0.0
+sinasc,todas,24,Preta,1317,2,1317.0,0.0
+sinasc,todas,24,Amarela,162,3,162.0,0.0
+sinasc,todas,24,Parda,27017,4,27017.0,0.0
+sinasc,todas,24,Indígena,42,5,42.0,0.0
+sinasc,todas,24,Ignorado,503,ign,503.0,0.0
+sinasc,todas,25,Branca,5746,1,5746.0,0.0
+sinasc,todas,25,Preta,761,2,761.0,0.0
+sinasc,todas,25,Amarela,100,3,100.0,0.0
+sinasc,todas,25,Parda,40003,4,40003.0,0.0
+sinasc,todas,25,Indígena,334,5,334.0,0.0
+sinasc,todas,25,Ignorado,3948,ign,3948.0,0.0
+sinasc,todas,26,Branca,21838,1,21838.0,0.0
+sinasc,todas,26,Preta,7666,2,7666.0,0.0
+sinasc,todas,26,Amarela,349,3,349.0,0.0
+sinasc,todas,26,Parda,85019,4,85019.0,0.0
+sinasc,todas,26,Indígena,1183,5,1183.0,0.0
+sinasc,todas,26,Ignorado,1382,ign,1382.0,0.0
+sinasc,todas,27,Branca,3205,1,3205.0,0.0
+sinasc,todas,27,Preta,558,2,558.0,0.0
+sinasc,todas,27,Amarela,105,3,105.0,0.0
+sinasc,todas,27,Parda,41158,4,41158.0,0.0
+sinasc,todas,27,Indígena,193,5,193.0,0.0
+sinasc,todas,27,Ignorado,523,ign,523.0,0.0
+sinasc,todas,28,Branca,2938,1,2938.0,0.0
+sinasc,todas,28,Preta,2633,2,2633.0,0.0
+sinasc,todas,28,Amarela,233,3,233.0,0.0
+sinasc,todas,28,Parda,22452,4,22452.0,0.0
+sinasc,todas,28,Indígena,53,5,53.0,0.0
+sinasc,todas,28,Ignorado,215,ign,215.0,0.0
+sinasc,todas,29,Branca,13623,1,13623.0,0.0
+sinasc,todas,29,Preta,26265,2,26265.0,0.0
+sinasc,todas,29,Amarela,757,3,757.0,0.0
+sinasc,todas,29,Parda,124359,4,124359.0,0.0
+sinasc,todas,29,Indígena,903,5,903.0,0.0
+sinasc,todas,29,Ignorado,7917,ign,7917.0,0.0
+sinasc,todas,31,Branca,75988,1,75988.0,0.0
+sinasc,todas,31,Preta,24020,2,24020.0,0.0
+sinasc,todas,31,Amarela,1766,3,1766.0,0.0
+sinasc,todas,31,Parda,128147,4,128147.0,0.0
+sinasc,todas,31,Indígena,500,5,500.0,0.0
+sinasc,todas,31,Ignorado,4642,ign,4642.0,0.0
+sinasc,todas,32,Branca,13025,1,13025.0,0.0
+sinasc,todas,32,Preta,4794,2,4794.0,0.0
+sinasc,todas,32,Amarela,316,3,316.0,0.0
+sinasc,todas,32,Parda,32718,4,32718.0,0.0
+sinasc,todas,32,Indígena,216,5,216.0,0.0
+sinasc,todas,32,Ignorado,660,ign,660.0,0.0
+sinasc,todas,33,Branca,58022,1,58022.0,0.0
+sinasc,todas,33,Preta,28043,2,28043.0,0.0
+sinasc,todas,33,Amarela,835,3,835.0,0.0
+sinasc,todas,33,Parda,89158,4,89158.0,0.0
+sinasc,todas,33,Indígena,183,5,183.0,0.0
+sinasc,todas,33,Ignorado,4128,ign,4128.0,0.0
+sinasc,todas,35,Branca,271573,1,271573.0,0.0
+sinasc,todas,35,Preta,39181,2,39181.0,0.0
+sinasc,todas,35,Amarela,2636,3,2636.0,0.0
+sinasc,todas,35,Parda,196918,4,196918.0,0.0
+sinasc,todas,35,Indígena,599,5,599.0,0.0
+sinasc,todas,35,Ignorado,1613,ign,1613.0,0.0
+sinasc,todas,41,Branca,98434,1,98434.0,0.0
+sinasc,todas,41,Preta,4096,2,4096.0,0.0
+sinasc,todas,41,Amarela,512,3,512.0,0.0
+sinasc,todas,41,Parda,35723,4,35723.0,0.0
+sinasc,todas,41,Indígena,464,5,464.0,0.0
+sinasc,todas,41,Ignorado,1408,ign,1408.0,0.0
+sinasc,todas,42,Branca,76305,1,76305.0,0.0
+sinasc,todas,42,Preta,4413,2,4413.0,0.0
+sinasc,todas,42,Amarela,291,3,291.0,0.0
+sinasc,todas,42,Parda,15505,4,15505.0,0.0
+sinasc,todas,42,Indígena,378,5,378.0,0.0
+sinasc,todas,42,Ignorado,1310,ign,1310.0,0.0
+sinasc,todas,43,Branca,95131,1,95131.0,0.0
+sinasc,todas,43,Preta,9288,2,9288.0,0.0
+sinasc,todas,43,Amarela,162,3,162.0,0.0
+sinasc,todas,43,Parda,15262,4,15262.0,0.0
+sinasc,todas,43,Indígena,848,5,848.0,0.0
+sinasc,todas,43,Ignorado,251,ign,251.0,0.0
+sinasc,todas,50,Branca,13726,1,13726.0,0.0
+sinasc,todas,50,Preta,1367,2,1367.0,0.0
+sinasc,todas,50,Amarela,141,3,141.0,0.0
+sinasc,todas,50,Parda,22871,4,22871.0,0.0
+sinasc,todas,50,Indígena,2137,5,2137.0,0.0
+sinasc,todas,50,Ignorado,243,ign,243.0,0.0
+sinasc,todas,51,Branca,13868,1,13868.0,0.0
+sinasc,todas,51,Preta,4121,2,4121.0,0.0
+sinasc,todas,51,Amarela,378,3,378.0,0.0
+sinasc,todas,51,Parda,37422,4,37422.0,0.0
+sinasc,todas,51,Indígena,2018,5,2018.0,0.0
+sinasc,todas,51,Ignorado,362,ign,362.0,0.0
+sinasc,todas,52,Branca,21690,1,21690.0,0.0
+sinasc,todas,52,Preta,5572,2,5572.0,0.0
+sinasc,todas,52,Amarela,932,3,932.0,0.0
+sinasc,todas,52,Parda,59733,4,59733.0,0.0
+sinasc,todas,52,Indígena,83,5,83.0,0.0
+sinasc,todas,52,Ignorado,1735,ign,1735.0,0.0
+sinasc,todas,53,Branca,9961,1,9961.0,0.0
+sinasc,todas,53,Preta,2822,2,2822.0,0.0
+sinasc,todas,53,Amarela,247,3,247.0,0.0
+sinasc,todas,53,Parda,19614,4,19614.0,0.0
+sinasc,todas,53,Indígena,58,5,58.0,0.0
+sinasc,todas,53,Ignorado,3226,ign,3226.0,0.0
+sinasc,mae 15-19,11,Branca,470,1,470.0,0.0
+sinasc,mae 15-19,11,Preta,109,2,109.0,0.0
+sinasc,mae 15-19,11,Amarela,13,3,13.0,0.0
+sinasc,mae 15-19,11,Parda,2676,4,2676.0,0.0
+sinasc,mae 15-19,11,Indígena,97,5,97.0,0.0
+sinasc,mae 15-19,11,Ignorado,43,ign,43.0,0.0
+sinasc,mae 15-19,12,Branca,108,1,108.0,0.0
+sinasc,mae 15-19,12,Preta,36,2,36.0,0.0
+sinasc,mae 15-19,12,Amarela,19,3,19.0,0.0
+sinasc,mae 15-19,12,Parda,2444,4,2444.0,0.0
+sinasc,mae 15-19,12,Indígena,268,5,268.0,0.0
+sinasc,mae 15-19,12,Ignorado,39,ign,39.0,0.0
+sinasc,mae 15-19,13,Branca,518,1,518.0,0.0
+sinasc,mae 15-19,13,Preta,101,2,101.0,0.0
+sinasc,mae 15-19,13,Amarela,20,3,20.0,0.0
+sinasc,mae 15-19,13,Parda,11433,4,11433.0,0.0
+sinasc,mae 15-19,13,Indígena,2187,5,2187.0,0.0
+sinasc,mae 15-19,13,Ignorado,57,ign,57.0,0.0
+sinasc,mae 15-19,14,Branca,193,1,193.0,0.0
+sinasc,mae 15-19,14,Preta,54,2,54.0,0.0
+sinasc,mae 15-19,14,Amarela,4,3,4.0,0.0
+sinasc,mae 15-19,14,Parda,1402,4,1402.0,0.0
+sinasc,mae 15-19,14,Indígena,808,5,808.0,0.0
+sinasc,mae 15-19,14,Ignorado,0,ign,0.0,0.0
+sinasc,mae 15-19,15,Branca,1081,1,1081.0,0.0
+sinasc,mae 15-19,15,Preta,640,2,640.0,0.0
+sinasc,mae 15-19,15,Amarela,55,3,55.0,0.0
+sinasc,mae 15-19,15,Parda,22108,4,22108.0,0.0
+sinasc,mae 15-19,15,Indígena,426,5,426.0,0.0
+sinasc,mae 15-19,15,Ignorado,244,ign,244.0,0.0
+sinasc,mae 15-19,16,Branca,236,1,236.0,0.0
+sinasc,mae 15-19,16,Preta,131,2,131.0,0.0
+sinasc,mae 15-19,16,Amarela,2,3,2.0,0.0
+sinasc,mae 15-19,16,Parda,1921,4,1921.0,0.0
+sinasc,mae 15-19,16,Indígena,72,5,72.0,0.0
+sinasc,mae 15-19,16,Ignorado,19,ign,19.0,0.0
+sinasc,mae 15-19,17,Branca,274,1,274.0,0.0
+sinasc,mae 15-19,17,Preta,249,2,249.0,0.0
+sinasc,mae 15-19,17,Amarela,41,3,41.0,0.0
+sinasc,mae 15-19,17,Parda,2803,4,2803.0,0.0
+sinasc,mae 15-19,17,Indígena,159,5,159.0,0.0
+sinasc,mae 15-19,17,Ignorado,17,ign,17.0,0.0
+sinasc,mae 15-19,21,Branca,1115,1,1115.0,0.0
+sinasc,mae 15-19,21,Preta,740,2,740.0,0.0
+sinasc,mae 15-19,21,Amarela,34,3,34.0,0.0
+sinasc,mae 15-19,21,Parda,15640,4,15640.0,0.0
+sinasc,mae 15-19,21,Indígena,370,5,370.0,0.0
+sinasc,mae 15-19,21,Ignorado,708,ign,708.0,0.0
+sinasc,mae 15-19,22,Branca,353,1,353.0,0.0
+sinasc,mae 15-19,22,Preta,227,2,227.0,0.0
+sinasc,mae 15-19,22,Amarela,41,3,41.0,0.0
+sinasc,mae 15-19,22,Parda,5108,4,5108.0,0.0
+sinasc,mae 15-19,22,Indígena,9,5,9.0,0.0
+sinasc,mae 15-19,22,Ignorado,230,ign,230.0,0.0
+sinasc,mae 15-19,23,Branca,878,1,878.0,0.0
+sinasc,mae 15-19,23,Preta,227,2,227.0,0.0
+sinasc,mae 15-19,23,Amarela,49,3,49.0,0.0
+sinasc,mae 15-19,23,Parda,11133,4,11133.0,0.0
+sinasc,mae 15-19,23,Indígena,53,5,53.0,0.0
+sinasc,mae 15-19,23,Ignorado,1088,ign,1088.0,0.0
+sinasc,mae 15-19,24,Branca,1034,1,1034.0,0.0
+sinasc,mae 15-19,24,Preta,133,2,133.0,0.0
+sinasc,mae 15-19,24,Amarela,22,3,22.0,0.0
+sinasc,mae 15-19,24,Parda,3498,4,3498.0,0.0
+sinasc,mae 15-19,24,Indígena,6,5,6.0,0.0
+sinasc,mae 15-19,24,Ignorado,56,ign,56.0,0.0
+sinasc,mae 15-19,25,Branca,536,1,536.0,0.0
+sinasc,mae 15-19,25,Preta,87,2,87.0,0.0
+sinasc,mae 15-19,25,Amarela,11,3,11.0,0.0
+sinasc,mae 15-19,25,Parda,5537,4,5537.0,0.0
+sinasc,mae 15-19,25,Indígena,71,5,71.0,0.0
+sinasc,mae 15-19,25,Ignorado,628,ign,628.0,0.0
+sinasc,mae 15-19,26,Branca,2134,1,2134.0,0.0
+sinasc,mae 15-19,26,Preta,1009,2,1009.0,0.0
+sinasc,mae 15-19,26,Amarela,51,3,51.0,0.0
+sinasc,mae 15-19,26,Parda,12625,4,12625.0,0.0
+sinasc,mae 15-19,26,Indígena,219,5,219.0,0.0
+sinasc,mae 15-19,26,Ignorado,190,ign,190.0,0.0
+sinasc,mae 15-19,27,Branca,301,1,301.0,0.0
+sinasc,mae 15-19,27,Preta,55,2,55.0,0.0
+sinasc,mae 15-19,27,Amarela,14,3,14.0,0.0
+sinasc,mae 15-19,27,Parda,6927,4,6927.0,0.0
+sinasc,mae 15-19,27,Indígena,49,5,49.0,0.0
+sinasc,mae 15-19,27,Ignorado,82,ign,82.0,0.0
+sinasc,mae 15-19,28,Branca,307,1,307.0,0.0
+sinasc,mae 15-19,28,Preta,346,2,346.0,0.0
+sinasc,mae 15-19,28,Amarela,28,3,28.0,0.0
+sinasc,mae 15-19,28,Parda,3204,4,3204.0,0.0
+sinasc,mae 15-19,28,Indígena,7,5,7.0,0.0
+sinasc,mae 15-19,28,Ignorado,30,ign,30.0,0.0
+sinasc,mae 15-19,29,Branca,1384,1,1384.0,0.0
+sinasc,mae 15-19,29,Preta,3028,2,3028.0,0.0
+sinasc,mae 15-19,29,Amarela,117,3,117.0,0.0
+sinasc,mae 15-19,29,Parda,17075,4,17075.0,0.0
+sinasc,mae 15-19,29,Indígena,197,5,197.0,0.0
+sinasc,mae 15-19,29,Ignorado,1017,ign,1017.0,0.0
+sinasc,mae 15-19,31,Branca,5382,1,5382.0,0.0
+sinasc,mae 15-19,31,Preta,2347,2,2347.0,0.0
+sinasc,mae 15-19,31,Amarela,163,3,163.0,0.0
+sinasc,mae 15-19,31,Parda,14233,4,14233.0,0.0
+sinasc,mae 15-19,31,Indígena,88,5,88.0,0.0
+sinasc,mae 15-19,31,Ignorado,457,ign,457.0,0.0
+sinasc,mae 15-19,32,Branca,859,1,859.0,0.0
+sinasc,mae 15-19,32,Preta,540,2,540.0,0.0
+sinasc,mae 15-19,32,Amarela,41,3,41.0,0.0
+sinasc,mae 15-19,32,Parda,3960,4,3960.0,0.0
+sinasc,mae 15-19,32,Indígena,28,5,28.0,0.0
+sinasc,mae 15-19,32,Ignorado,63,ign,63.0,0.0
+sinasc,mae 15-19,33,Branca,4442,1,4442.0,0.0
+sinasc,mae 15-19,33,Preta,3396,2,3396.0,0.0
+sinasc,mae 15-19,33,Amarela,85,3,85.0,0.0
+sinasc,mae 15-19,33,Parda,11149,4,11149.0,0.0
+sinasc,mae 15-19,33,Indígena,16,5,16.0,0.0
+sinasc,mae 15-19,33,Ignorado,265,ign,265.0,0.0
+sinasc,mae 15-19,35,Branca,18471,1,18471.0,0.0
+sinasc,mae 15-19,35,Preta,3290,2,3290.0,0.0
+sinasc,mae 15-19,35,Amarela,85,3,85.0,0.0
+sinasc,mae 15-19,35,Parda,19791,4,19791.0,0.0
+sinasc,mae 15-19,35,Indígena,74,5,74.0,0.0
+sinasc,mae 15-19,35,Ignorado,138,ign,138.0,0.0
+sinasc,mae 15-19,41,Branca,8722,1,8722.0,0.0
+sinasc,mae 15-19,41,Preta,316,2,316.0,0.0
+sinasc,mae 15-19,41,Amarela,36,3,36.0,0.0
+sinasc,mae 15-19,41,Parda,4341,4,4341.0,0.0
+sinasc,mae 15-19,41,Indígena,114,5,114.0,0.0
+sinasc,mae 15-19,41,Ignorado,128,ign,128.0,0.0
+sinasc,mae 15-19,42,Branca,5789,1,5789.0,0.0
+sinasc,mae 15-19,42,Preta,300,2,300.0,0.0
+sinasc,mae 15-19,42,Amarela,25,3,25.0,0.0
+sinasc,mae 15-19,42,Parda,1885,4,1885.0,0.0
+sinasc,mae 15-19,42,Indígena,83,5,83.0,0.0
+sinasc,mae 15-19,42,Ignorado,138,ign,138.0,0.0
+sinasc,mae 15-19,43,Branca,7197,1,7197.0,0.0
+sinasc,mae 15-19,43,Preta,879,2,879.0,0.0
+sinasc,mae 15-19,43,Amarela,19,3,19.0,0.0
+sinasc,mae 15-19,43,Parda,1869,4,1869.0,0.0
+sinasc,mae 15-19,43,Indígena,170,5,170.0,0.0
+sinasc,mae 15-19,43,Ignorado,19,ign,19.0,0.0
+sinasc,mae 15-19,50,Branca,1435,1,1435.0,0.0
+sinasc,mae 15-19,50,Preta,161,2,161.0,0.0
+sinasc,mae 15-19,50,Amarela,27,3,27.0,0.0
+sinasc,mae 15-19,50,Parda,3322,4,3322.0,0.0
+sinasc,mae 15-19,50,Indígena,513,5,513.0,0.0
+sinasc,mae 15-19,50,Ignorado,37,ign,37.0,0.0
+sinasc,mae 15-19,51,Branca,1278,1,1278.0,0.0
+sinasc,mae 15-19,51,Preta,521,2,521.0,0.0
+sinasc,mae 15-19,51,Amarela,46,3,46.0,0.0
+sinasc,mae 15-19,51,Parda,5446,4,5446.0,0.0
+sinasc,mae 15-19,51,Indígena,527,5,527.0,0.0
+sinasc,mae 15-19,51,Ignorado,40,ign,40.0,0.0
+sinasc,mae 15-19,52,Branca,1717,1,1717.0,0.0
+sinasc,mae 15-19,52,Preta,644,2,644.0,0.0
+sinasc,mae 15-19,52,Amarela,101,3,101.0,0.0
+sinasc,mae 15-19,52,Parda,7517,4,7517.0,0.0
+sinasc,mae 15-19,52,Indígena,13,5,13.0,0.0
+sinasc,mae 15-19,52,Ignorado,214,ign,214.0,0.0
+sinasc,mae 15-19,53,Branca,509,1,509.0,0.0
+sinasc,mae 15-19,53,Preta,234,2,234.0,0.0
+sinasc,mae 15-19,53,Amarela,15,3,15.0,0.0
+sinasc,mae 15-19,53,Parda,1706,4,1706.0,0.0
+sinasc,mae 15-19,53,Indígena,6,5,6.0,0.0
+sinasc,mae 15-19,53,Ignorado,296,ign,296.0,0.0
