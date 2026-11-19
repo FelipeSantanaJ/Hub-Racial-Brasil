@@ -1,0 +1,121 @@
+{
+ "regra_EF2.2": [
+  {
+   "janela": 2016,
+   "idade": "14–17",
+   "bruta": 0.8159497601112647,
+   "ic_bruta": [
+    -0.2592676393026977,
+    1.8911671595252275
+   ],
+   "condicional_iii": 1.431229220965352,
+   "ic_cond": [
+    -0.2780167454622232,
+    3.1404751873929277
+   ],
+   "R": 1.754065373792357,
+   "classe": "sem diferença bruta detectada"
+  },
+  {
+   "janela": 2016,
+   "idade": "18–19",
+   "bruta": -3.2768372612910044,
+   "ic_bruta": [
+    -5.929443059719379,
+    -0.6242314628626306
+   ],
+   "condicional_iii": -2.4825359408302106,
+   "ic_cond": [
+    -6.059306387095444,
+    1.094234505435023
+   ],
+   "R": 0.7576012303559293,
+   "classe": "parcial"
+  },
+  {
+   "janela": 2025,
+   "idade": "14–17",
+   "bruta": 1.3559157116105809,
+   "ic_bruta": [
+    0.0093727850287854,
+    2.702458638192376
+   ],
+   "condicional_iii": 2.6495951989741267,
+   "ic_cond": [
+    1.0162834091026054,
+    4.282906988845648
+   ],
+   "R": 1.9541002263532243,
+   "classe": "persiste"
+  },
+  {
+   "janela": 2025,
+   "idade": "18–19",
+   "bruta": -3.1724248451572845,
+   "ic_bruta": [
+    -6.533497855917974,
+    0.1886481656034049
+   ],
+   "condicional_iii": 1.310229349590647,
+   "ic_cond": [
+    -2.648015865365517,
+    5.268474564546811
+   ],
+   "R": -0.4130056387594857,
+   "classe": "sem diferença bruta detectada"
+  }
+ ],
+ "regra_EF2.3": [
+  {
+   "janela": "pré-2020 (2016T1–2019T4)",
+   "trabalho_precede_saida": true,
+   "sem_ordem_detectada_por_raca": {
+    "Branca": false,
+    "Negra": false
+   },
+   "c_maior_que_a_por_raca": {
+    "Branca": true,
+    "Negra": true
+   }
+  },
+  {
+   "janela": "pós-2022 (2022T2–2026T2)",
+   "trabalho_precede_saida": true,
+   "sem_ordem_detectada_por_raca": {
+    "Branca": false,
+    "Negra": false
+   },
+   "c_maior_que_a_por_raca": {
+    "Branca": true,
+    "Negra": true
+   }
+  }
+ ],
+ "H5": [
+  {
+   "serie": "2016–18 (V3034)",
+   "dif_n_b": -2.298027417035492,
+   "ic": [
+    -3.2963044960036694,
+    -1.2997503380673143
+   ],
+   "H5": "refutada"
+  },
+  {
+   "serie": "2019–25 (V3034C)",
+   "dif_n_b": -1.436452881622935,
+   "ic": [
+    -2.4445358491963187,
+    -0.4283699140495509
+   ],
+   "H5": "refutada"
+  }
+ ],
+ "hipoteses": {
+  "H1 (pobreza do domicílio)": "refutada em 2025 14–17 (células: 2016 14–17: sem diferença bruta detectada; 2016 18–19: parcial; 2025 14–17: persiste; 2025 18–19: sem diferença bruta detectada)",
+  "H2 (além de renda e origem)": "não refutada em nenhuma célula",
+  "nota_H1_H2": "regra §5 sobre (iii) e a bruta dos corresidentes; q BH da bruta 14–17 2025 = 0.070",
+  "H3 (trabalho precede saída)": "não refutada: b1 − b0 > 0 (IC excluindo 0) nas duas raças em 2 de 2 janelas",
+  "H4 (saída precede trabalho)": "c > a (IC excluindo 0) em 4 de 4 raça × janela; a outra parte da previsão (b1 − b0 com IC incluindo 0) não ocorre: as duas ordens coexistem"
+ }
+}

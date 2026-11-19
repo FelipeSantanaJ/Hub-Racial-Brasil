@@ -294,7 +294,196 @@ log), porque quem frequenta pós já tem `VD3004` = 7.
     escrever("EF1", sec10, sec11)
 
 
-FICHAS = {"EF1": ef1}
+def ef2() -> None:
+    P = "r8_f5_ef2_"
+    sit = pd.read_csv(A / f"{P}situacao.csv")
+    cond = pd.read_csv(A / f"{P}condicional.csv")
+    cor = pd.read_csv(A / f"{P}corresidencia.csv")
+    pai = pd.read_csv(A / f"{P}painel.csv")
+    con = pd.read_csv(A / f"{P}painel_contrastes.csv")
+    atr = pd.read_csv(A / f"{P}painel_atrito.csv")
+    mot = pd.read_csv(A / f"{P}motivo.csv")
+    ti = pd.read_csv(A / f"{P}trabalho_infantil.csv")
+    fdr = pd.read_csv(A / f"{P}fdr.csv").set_index("teste")["q_bh"]
+    ver = pd.read_csv(A / f"{P}verif.csv")
+    rw = pd.read_csv(A / f"{P}ep_rao_wu.csv")
+    dec = json.loads((A / f"{P}decisao.json").read_text(encoding="utf-8"))
+
+    s = sit[sit["secundaria"].isna() & (sit["sexo"] == "Total") & sit["idade"].isin(["14–17", "18–19"])]
+    l1 = [[JAN.get(r["janela"], r["janela"]), r["idade"], r["medida"], f(r["branca"]), f(r["negra"]),
+           f(r["dif_n_b"]), ic(r["ic_inferior"], r["ic_superior"], 1), f(r["emd"])] for _, r in s.iterrows()]
+    sx = sit[sit["secundaria"].isna() & (sit["sexo"] != "Total") & (sit["idade"] == "18–19") &
+             sit["medida"].isin(["só trabalha", "nem estuda nem trabalha", "estuda e trabalha"])]
+    l1s = [[JAN.get(r["janela"], r["janela"]), r["sexo"], r["medida"], f(r["branca"]), f(r["negra"]), f(r["dif_n_b"]),
+            ic(r["ic_inferior"], r["ic_superior"], 1)] for _, r in sx.iterrows()]
+
+    l2 = []
+    for _, r in cond.iterrows():
+        q = ""
+        if r["especificacao"] == "(iii)":
+            q = f(fdr.get(f"EF2.2 condicional (iii) {r['idade']} {r['janela']}", np.nan), 3)
+        elif r["universo"] == "corresidentes":
+            q = f(fdr.get(f"EF2.2 bruta {r['idade']} {r['janela']}", np.nan), 3)
+        l2.append([r["janela"], r["idade"], r["universo"], r["especificacao"], r["estimador"], f(r["dif_n_b"], 2),
+                   ic(r["ic_inferior"], r["ic_superior"], 2), f(r["emd"], 2),
+                   f(r["R"], 2) if pd.notna(r.get("R")) else "—",
+                   f(r["mqo_coef"], 2) if pd.notna(r.get("mqo_coef")) else "—", q])
+    l2r = [[d["janela"], d["idade"], f(d["bruta"], 2), ic(*d["ic_bruta"], 2), f(d["condicional_iii"], 2),
+            ic(*d["ic_cond"], 2), f(d["R"], 2), f"**{d['classe']}**"] for d in dec["regra_EF2.2"]]
+    l2c = [[r["janela"], r["idade"], r["raca"], f(r["pct_corresidente"]), f(r["trabalha_corresidente"]),
+            f(r["trabalha_nao_corresidente"]), f(r["dif_cor_menos_nao"]) + " ± " + f(Z95 * r["ep_dif"])]
+           for _, r in cor.iterrows()]
+
+    l3 = [[r["janela"], r["raca"], r["medida"], f(r["estimativa"], 2), f(r["ep"], 2), int(r["n"]),
+           "sim" if r["publicavel"] else "não"] for _, r in pai.iterrows()]
+    l3c = [[r["janela"], r["raca"], r["contraste"], f(r["estimativa"], 2), ic(r["ic_inferior"], r["ic_superior"], 2),
+            f(r["emd"], 2), f(fdr.get(f"EF2.3 {r['contraste']} {r['raca']} {r['janela']}", np.nan), 3)]
+           for _, r in con.iterrows()]
+    l3a = [[r["janela"], r["raca"], int(r["n0"]), f(r["pareados_pct_n"]), f(r["pareados_pct_ponderado"])]
+           for _, r in atr.iterrows()]
+
+    m = mot[mot["secundaria"].isna() & ~mot["serie"].str.contains("·") & (mot["sexo"] != "Homem")]
+    l4 = [[r["serie"], r["sexo"], r["motivo"], f(r["branca"]), f(r["negra"]), f(r["dif_n_b"]),
+           ic(r["ic_inferior"], r["ic_superior"], 1)] for _, r in m.iterrows()]
+    l4h = [[d["serie"], f(d["dif_n_b"], 2), ic(*d["ic"], 2), f"**{d['H5']}**"] for d in dec["H5"]]
+
+    t = ti[ti["secundaria"].isna()]
+    l5 = [[int(r["ano"]), r["idade"], f(r["branca"], 2), f(r["negra"], 2), f(r["dif_n_b"], 2),
+           ic(r["ic_inferior"], r["ic_superior"], 2)] for _, r in t[t["idade"] == "5–17"].iterrows()]
+    l5f = [[int(r["ano"]), r["idade"], f(r["branca"], 2), f(r["negra"], 2), f(r["dif_n_b"], 2),
+            ic(r["ic_inferior"], r["ic_superior"], 2)]
+           for _, r in t[t["idade"].isin(["14–15", "16–17"]) & t["ano"].isin([2016, 2025])].iterrows()]
+
+    h = dec["hipoteses"]
+    lh = [[k, f"**{v}**"] for k, v in h.items() if not k.startswith("nota")]
+    l23 = [[d["janela"], "sim" if d["trabalho_precede_saida"] else "não",
+            "; ".join(f"{k}: {'inclui 0' if v else 'exclui 0'}" for k, v in d["sem_ordem_detectada_por_raca"].items()),
+            "; ".join(f"{k}: {'c > a' if v else 'não'}" for k, v in d["c_maior_que_a_por_raca"].items())]
+           for d in dec["regra_EF2.3"]]
+    pv = ver[ver["tolerancia"] == 1e-9]
+    ev = ver[ver["tolerancia"] == 1e-6]
+
+    sec10 = f"""
+Rodado em 19/11/2026 (`src/auditoria/r8_f5_ef2.py`; verificação `src/auditoria/r8_f5_ef2_verif.py`; tabelas em
+`docs/auditoria/r8_f5_ef2_*.csv`; regras em `r8_f5_ef2_decisao.json`). Leituras fixadas antes de rodar: seção 13
+(0e6fdf3). Desvios 42 (EF2.2 na Visita 5, 2016 e 2025) e 43 (EF2.4 em duas séries), decididos pelo Felipe antes de
+qualquer resultado. Proporções em %, diferenças Negra − Branca em p.p.; EMD = 2,80 × EP.
+
+**Hipóteses (§7–§8)**
+
+{tab(["Hipótese", "Resultado pela regra"], lh)}
+
+**EF2.1 — situação aos 14–17 e 18–19 (PNADC trimestral; sexo total)**
+
+{tab(["Janela", "Idade", "Medida", "Branca", "Negra", "N − B", "IC 95%", "EMD"], l1)}
+
+Por sexo, 18–19:
+
+{tab(["Janela", "Sexo", "Situação", "Branca", "Negra", "N − B", "IC 95%"], l1s)}
+
+**EF2.2 — diferença em Pr(trabalha), bruta e condicional (Visita 5; DFL com EP Rao–Wu, 200 réplicas)**
+
+{tab(["Ano", "Idade", "Universo", "Espec.", "Estimador", "N − B (p.p.)", "IC 95%", "EMD", "R", "MQO (p.p.)", "q BH"], l2)}
+
+Regra §5 (sobre (iii) e a bruta dos corresidentes):
+
+{tab(["Ano", "Idade", "Bruta", "IC", "Condicional (iii)", "IC", "R", "Classe"], l2r)}
+
+Viés de corresidência (% corresidente e Pr(trabalha) entre corresidentes × não):
+
+{tab(["Ano", "Idade", "Raça", "% corresidente", "Trabalha (cores.)", "Trabalha (não cores.)", "Dif. ± 1,96 EP"], l2c)}
+
+EP da bruta (corresidentes), Rao–Wu ÷ linearização: {", ".join(f(x, 3) for x in rw["razao_rw_taylor"])}.
+
+**EF2.3 — ordem temporal no painel (14–17 em t; pares t → t+1)**
+
+{tab(["Janela", "Raça", "Medida", "%", "EP", "n", "Publicável"], l3)}
+
+{tab(["Janela", "Raça", "Contraste", "p.p.", "IC 95%", "EMD", "q BH"], l3c)}
+
+{tab(["Janela", "Trabalho precede saída (b1 − b0 > 0 nas duas raças)", "b1 − b0", "c − a"], l23)}
+
+Atrito (pessoas de 14–17 em t com visita ≤ 4, pareadas em t+1):
+
+{tab(["Janela", "Raça", "n em t", "% pareado (n)", "% pareado (peso)"], l3a)}
+
+**EF2.4 — motivo de não frequentar (14–29, fora da escola, sem médio; Trimestre 2; Desvio 43)**
+
+{tab(["Série", "Sexo", "Motivo", "Branca", "Negra", "N − B", "IC 95%"], l4)}
+
+H5 ("trabalho" pesa mais para negros):
+
+{tab(["Série", "N − B em trabalho (p.p.)", "IC 95%", "H5"], l4h)}
+
+Séries não comparáveis em nível através de 2019 (redação e códigos mudam). `V3034B` (motivo de ter deixado a escola)
+só exploratória: `r8_f5_ef2_motivo_v3034b_exploratoria.csv`.
+
+**EF2.5 — trabalho infantil (`SD06004`, Nota técnica 01/2020; Visita 5)**
+
+{tab(["Ano", "Idade", "Branca", "Negra", "N − B", "IC 95%"], l5)}
+
+{tab(["Ano", "Idade", "Branca", "Negra", "N − B", "IC 95%"], l5f)}
+
+**Verificação (regra 3):** {int(ver["passa"].sum())} de {len(ver)}; pontuais {int(pv["passa"].sum())}/{len(pv)}
+(máx. {sci(pv["diferenca"].max())}); EPs {int(ev["passa"].sum())}/{len(ev)} (máx. rel. {sci(ev["diferenca"].max())}).
+"""
+    def g(jan, fx, med, col="dif_n_b"):
+        r = sit[(sit["janela"] == jan) & (sit["idade"] == fx) & (sit["medida"] == med) & (sit["sexo"] == "Total") &
+                sit["secundaria"].isna()].iloc[0]
+        return r
+    J = "2025T3-2026T2"
+    so_t, nn, est = g(J, "18–19", "só trabalha"), g(J, "18–19", "nem estuda nem trabalha"), g(J, "18–19", "só estuda")
+    et = g(J, "18–19", "estuda e trabalha")
+    nn16 = g("2016", "14–17", "nem estuda nem trabalha")
+    r22 = {(d["janela"], d["idade"]): d for d in dec["regra_EF2.2"]}
+    a25, b16 = r22[(2025, "14–17")], r22[(2016, "18–19")]
+    q25 = fdr["EF2.2 bruta 14–17 2025"]
+    bb = con[con["contraste"] == "b1 − b0"]
+    ca = con[con["contraste"] == "c − a"]
+    mt = {d["serie"]: d for d in dec["H5"]}
+    af = mot[mot["secundaria"].isna() & (mot["motivo"] == "afazeres/cuidado") & ~mot["serie"].str.contains("·")]
+    afm = af[af["sexo"] == "Mulher"]
+    t517 = t[t["idade"] == "5–17"]
+    sec11 = f"""
+{PROPOSTA}
+
+- "Aos 18–19 anos (PNAD Contínua, 2025T3–2026T2), a parcela de jovens negros que só trabalha é
+  {f(so_t['dif_n_b'])} p.p. maior que a de brancos ({f(so_t['negra'])}% × {f(so_t['branca'])}%) e a que nem estuda nem
+  trabalha, {f(nn['dif_n_b'])} p.p. maior ({f(nn['negra'])}% × {f(nn['branca'])}%); a que estuda (só estuda ou estuda e
+  trabalha) é menor ({f(est['dif_n_b'] + et['dif_n_b'])} p.p.)." Aos 14–17, as diferenças ficam abaixo de 1 p.p. na janela
+  recente (em 2016, nem-nem {f(nn16['dif_n_b'])} p.p.). Descritivo. [VERIFICADO: SQL independente]
+- "Trabalhar não é, de forma robusta, mais frequente entre jovens negros: aos 18–19, negros trabalham menos que brancos
+  (diferença bruta {f(b16['bruta'])} p.p. em 2016, IC {ic(*b16['ic_bruta'], 1)}); aos 14–17, a diferença bruta é de
+  {f(a25['bruta'])} p.p. em 2025 (IC {ic(*a25['ic_bruta'], 1)}; q BH {f(q25, 3)}, não sobrevive à correção) e de
+  {f(r22[(2016, '14–17')]['bruta'])} p.p. em 2016 (IC inclui 0)." A diferença racial aos 18–19 está em **não estudar**,
+  não em trabalhar. [VERIFICADO]
+- Regra EF2.2: "persiste" só em 2025, 14–17 (condicional {f(a25['condicional_iii'])} p.p., IC
+  {ic(*a25['ic_cond'], 1)}, R = {f(a25['R'], 2)}): entre jovens de 14–17 com a mesma renda domiciliar per capita (sem a
+  renda deles), a mesma escolaridade dos pais, UF, área, idade e sexo, a diferença não diminui. Frase permitida só com a
+  bruta frágil ao lado e "no dado disponível"; nunca "não é pobreza". [INFERIDO: associação; covariáveis ligadas à raça
+  (regra 4)]
+- "No painel, entre quem frequenta a escola aos 14–17, quem trabalha sai da escola no trimestre seguinte com mais
+  frequência ({f(bb['estimativa'].min())} a {f(bb['estimativa'].max())} p.p. a mais, nas duas raças e nas duas janelas),
+  e quem já está fora da escola começa a trabalhar mais do que quem está dentro ({f(ca['estimativa'].min())} a
+  {f(ca['estimativa'].max())} p.p.). As duas ordens aparecem juntas; a diferença racial em b1 − b0 é pequena." Proibido
+  "abandonam porque trabalham" (choque comum não separado; atrito do painel 2–3 p.p. maior entre negros). [INFERIDO]
+- "Entre jovens de 14–29 fora da escola sem o médio, 'precisa trabalhar' é motivo declarado com frequência um pouco
+  **menor** entre negros ({f(mt['2016–18 (V3034)']['dif_n_b'])} p.p. em 2016–18; {f(mt['2019–25 (V3034C)']['dif_n_b'])}
+  p.p. em 2019–25): H5 refutada pelo sinal. Afazeres domésticos e cuidado são mais declarados por negros
+  ({f(af[af['sexo'] == 'Total']['dif_n_b'].min())} a {f(af[af['sexo'] == 'Total']['dif_n_b'].max())} p.p.), sobretudo
+  por mulheres negras ({f(afm['dif_n_b'].min())} a {f(afm['dif_n_b'].max())} p.p.)." Motivo declarado (muitas vezes
+  por outro morador) não é causa; liga-se ao R1 do EF5. [VERIFICADO: SQL independente para "trabalho"]
+- "O trabalho infantil (conceito da Nota técnica 01/2020 do IBGE) atinge entre {f(t517['dif_n_b'].min(), 2)} e
+  {f(t517['dif_n_b'].max(), 2)} p.p. a mais de crianças e adolescentes negros de 5–17 do que brancos, em todos os anos de
+  2016 a 2025." [VERIFICADO]
+"""
+    if "EF2" in APROVADA:
+        sec11 = sec11.replace(PROPOSTA, APROVADA["EF2"])
+    escrever("EF2", sec10, sec11)
+
+
+Z95 = 1.959963984540054
+FICHAS = {"EF1": ef1, "EF2": ef2}
 
 if __name__ == "__main__":
     for nome in (sys.argv[1:] or list(FICHAS)):
