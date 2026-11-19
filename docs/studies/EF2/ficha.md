@@ -137,6 +137,7 @@ escola, ou o contrário?
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-15 | Claude Code | criação (seções 1–9 e 12 antes de rodar) |
+| 2026-11-19 | Claude Code | **Leituras fixadas antes de rodar** (nenhum número do EF2 visto): (1) Desvio 42 (a): EF2.2 na Visita 5 de 2016 e 2025, peso `V1032`; renda sem o jovem = (`VD5007` − `VD4019` − Σ`V500xA2` do jovem, mínimo 0) ÷ moradores fora de `V2005` 17–19 (o jovem conta no denominador); décimos = limiares nacionais ponderados do `VD5008` do ano (todas as pessoas com `VD5008`), aplicados à renda sem o jovem. (2) Escolaridade dos pais = máximo de `VD3004` entre responsável e cônjuge, 4 grupos do H1 (`ORIGEM`); corresidente = `V2005` 04–06 com pais de escolaridade conhecida. (3) R = condicional ÷ bruta **no mesmo universo**: (i) em todos; (ii) e (iii) nos corresidentes; a regra §5 usa (iii) e a bruta dos corresidentes; a bruta de todos vai ao lado. (4) DFL: logit Branca × Negra com efeitos principais (dummies de décimo, origem, UF, `V1022`, `V1023`, idade simples, sexo), ponderado; Negra reponderada por [p/(1−p)]·[P(N)/P(B)]. (5) Trabalha = `VD4002` = 1 (vazio = não ocupado); frequenta = `V3002` = 1. (6) Painel: pares t → t+1 com t de 2016T1 a 2019T3 e de 2022T2 a 2026T1, 14–17 em t, visita ≤ 4, chaves do H4.2; raça e peso de t. (7) EF2.4 (Desvio 43): duas séries, cada uma empilhada com peso ÷ nº de anos; H5 na série inteira, sexo total; `V3034B` exploratória. (8) EF2.5: `SD06004` = 1, peso `V1032`, por ano. |
 
 ## 14. Decisões do Felipe
 
