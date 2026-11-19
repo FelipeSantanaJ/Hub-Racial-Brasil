@@ -6,8 +6,9 @@
 (c) EP das 10 ln-razões confirmatórias por linearização reescrita linha a linha (pandas groupby por Estrato/UPA, estrato
     de UPA única centrado na média geral), contra o EP publicado (matriz de covariância dos totais). Tolerância 1e-6
     relativa.
-(d) EP por pesos replicados do IBGE (200, `V1028001`…) contra Taylor no trimestre 2026T2 (Desvio 41: a ficha diz
-    2025T2, que não tem replicados locais): razão em [0,9; 1,1], como na R8.1.1.
+(d) EP por pesos replicados do IBGE (200, `V1028001`…) contra Taylor em 2025T2, como a ficha pede (replicados
+    baixados em 19/11/2026 pela decisão (b) do Desvio 41), e em 2026T2 (a 1ª rodada, mantida ao lado): razão em
+    [0,9; 1,1], como na R8.1.1.
 
 Uso:
     python -m src.auditoria.r8_f5_ef1_verif
@@ -138,9 +139,9 @@ def verif_ep(tab: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(sens)
 
 
-def verif_replicados() -> pd.DataFrame:
-    tris = [(2026, 2)]
-    rep_glob = (ext.OUTPUT_DIR_REPLICADOS / "ano=2026" / "trimestre=2" / "*.parquet").as_posix()
+def verif_replicados(ano: int, tri: int) -> pd.DataFrame:
+    tris = [(ano, tri)]
+    rep_glob = (ext.OUTPUT_DIR_REPLICADOS / f"ano={ano}" / f"trimestre={tri}" / "*.parquet").as_posix()
     m = micro_sql(tris, 15, 29)
     r = duckdb.sql(f"SELECT * FROM read_parquet('{rep_glob}')").df()
     x = m.merge(r.rename(columns={"V1028": "V1028_zip"}), on=ext.CHAVES_LIGACAO, how="left", validate="1:1")
@@ -162,8 +163,8 @@ def verif_replicados() -> pd.DataFrame:
         th = lnT[("Branca", cn)] - lnT[("Branca", cd)] - lnT[("Negra", cn)] + lnT[("Negra", cd)]
         ep_rep = float(np.sqrt(np.sum((th[1:] - th[0]) ** 2) / (R - 1)))
         lr, ep_t = tt.comb({("Branca", f, cn): 1, ("Branca", f, cd): -1, ("Negra", f, cn): -1, ("Negra", f, cd): 1})
-        registrar(f"EF1 2026T2 {k} ln(τ_B/τ_N): ponto replicados (r = 0) × Hub", lr, float(th[0]), TOL_P)
-        out.append({"elo": k, "ln_razao": lr, "ep_taylor": ep_t, "ep_replicados": ep_rep, "razao": ep_rep / ep_t,
+        registrar(f"EF1 {ano}T{tri} {k} ln(τ_B/τ_N): ponto replicados (r = 0) × Hub", lr, float(th[0]), TOL_P)
+        out.append({"trimestre": f"{ano}T{tri}", "elo": k, "ln_razao": lr, "ep_taylor": ep_t, "ep_replicados": ep_rep, "razao": ep_rep / ep_t,
                     "dentro_10pct": bool(0.9 <= ep_rep / ep_t <= 1.1)})
     return pd.DataFrame(out)
 
@@ -173,7 +174,7 @@ def main() -> None:
     part = pd.read_csv(SAIDA / "r8_f5_ef1_particao.csv")
     verif_pontos(tab, part)
     verif_ep(tab).to_csv(SAIDA / "r8_f5_ef1_ep_universo.csv", index=False)
-    rep = verif_replicados()
+    rep = pd.concat([verif_replicados(2025, 2), verif_replicados(2026, 2)], ignore_index=True)
     rep.to_csv(SAIDA / "r8_f5_ef1_replicados.csv", index=False)
     v = pd.DataFrame(LINHAS)
     v.to_csv(SAIDA / "r8_f5_ef1_verif.csv", index=False)

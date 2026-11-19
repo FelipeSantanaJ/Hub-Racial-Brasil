@@ -293,13 +293,17 @@ log), porque quem frequenta pós já tem `VD3004` = 7.
 #### 10.7 Verificação independente (regra 3)
 
 - Pontuais (N_k, τ_k, ln-razões e parcelas de 2016 e 2025T3–2026T2) em DuckDB SQL direto do parquet com os códigos
-  brutos: 66 de 66 dentro de 1e-9 (maior diferença 3,6e−13).
+  brutos: 72 de 72 dentro de 1e-9 (maior diferença 3,6e−13).
 - EP das 10 ln-razões confirmatórias por linearização reescrita linha a linha: 10 de 10
   dentro de 1e-6 relativo (maior 2,6e−14), **no mesmo universo de linhas** (6–34, com Indígena).
   Na primeira rodada a verificação lia 15–29 sem Indígena e divergia até 6,4e-5: o conjunto de UPAs por estrato muda
   n_h e a média das UPAs únicas. Não é erro de fórmula; a diferença fica em `r8_f5_ef1_ep_universo.csv`.
-- Pesos replicados do IBGE em 2026T2 (a ficha dizia 2025T2, sem replicados locais; Desvio 41): razão EP replicados ÷
-  Taylor de 0,965 a 1,043 nos 6 itens (τ1–τ4, P, N4), todos em [0,9; 1,1].
+- Pesos replicados do IBGE contra Taylor, razão EP replicados ÷ Taylor nos 6 itens (τ1–τ4, P, N4), regra [0,9; 1,1]:
+  **2025T2** (o trimestre da ficha; replicados baixados em 19/11/2026 pela decisão (b) do Desvio 41)
+  0,952 a 1,032,
+  6 de 6 dentro; 2026T2 (1ª rodada, mantida ao lado)
+  0,965 a 1,043,
+  6 de 6 dentro.
 
 #### 10.8 Decisões pela regra pré-registrada
 
@@ -330,7 +334,7 @@ log), porque quem frequenta pós já tem `VD3004` = 7.
 ## 11. Afirmações permitidas
 
 <!-- r8f5:ef1:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF1 aprovada"; ver seção 14). Texto público só na Fase 8.
 
 - "Entre jovens de 25 a 29 anos (PNAD Contínua, 2025T3–2026T2), 34,8% dos brancos e
   16,3% dos negros têm superior completo. Na razão entre esses dois números, cerca de
@@ -360,7 +364,10 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 |---|---|---|
 | 2026-11-15 | Claude Code | criação (seções 1–9 e 12 antes de rodar) |
 | 2026-11-19 | Claude Code | seção 10 (resultados, gerada por `r8_f5_fichas.py`) e proposta da seção 11; seções 1–9 inalteradas |
+| 2026-11-19 | Claude Code | decisões do Felipe (§14); §10.7 com os replicados de 2025T2 (Desvio 41 (b)); §11 marcada como aprovada |
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 19/11/2026: "seção 11 do EF1 aprovada" — as três afirmações da seção 11 aprovadas como redigidas.
+- 19/11/2026: "na vdd desvio 41: b" (corrigindo um "a" enviado antes) — baixar os replicados de 2025T2 e repetir a
+  checagem do EP. Feito: replicados ÷ Taylor em 2025T2 dentro de [0,9; 1,1] nos 6 itens (§10.7).

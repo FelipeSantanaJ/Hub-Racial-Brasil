@@ -354,6 +354,16 @@ Zips baixados para extrair V1028001–V1028200 e apagados após a extração (SH
 | pnadc_extraido_v2/pesos_replicados/ano=2019/trimestre=4/ | partição parquet | 5 | 282550474 | 2026-11-01 | PNADC_042019_20250815.zip (Last-Modified Fri, 15 Aug 2025 13:22:41 GMT) | `e561fd999e9e8a35d0ccbabfdbb1c85f38495c9d2a3739ca98debf7644124b1a` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2019/PNADC_042019_20250815.zip |
 | pnadc_extraido_v2/pesos_replicados/ano=2026/trimestre=2/ | partição parquet | 5 | 285564563 | 2026-11-01 | PNADC_022026.zip (Last-Modified Fri, 14 Aug 2026 12:00:10 GMT) | `204870bd99de2925b2510fb7917901658ae6d5c067bc0f5013abd4d6dfa97906` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2026/PNADC_022026.zip |
 
+**Fase 5 (19/11/2026, EF1, Desvio 41 (b))** — replicados de 2025T2 para a verificação do EP do EF1, mesmo extrator e mesmo método de hash de partição (conferido: reproduz o hash de 2026T2 acima).
+
+| Arquivo | URL | Data | Bytes | SHA-256 |
+|---|---|---|---|---|
+| PNADC_022025.zip | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2025/PNADC_022025.zip | 2026-11-19 | 214254416 | `f6edbe24a17ad7b126a5dbb4377b673b016ab8dfbd7f40135ec0f962daaa0fba` |
+
+| Item | Tipo | Arquivos | Bytes | Data local | Versão | SHA-256 | URL |
+|---|---|---|---|---|---|---|---|
+| pnadc_extraido_v2/pesos_replicados/ano=2025/trimestre=2/ | partição parquet | 5 | 260506724 | 2026-11-19 | PNADC_022025.zip (Last-Modified Mon, 25 Aug 2025 12:00:07 GMT) | `073a68b6db55e28cecbcfc5b781067e90d2538842b0b1e54ce219a6a57ad74a2` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/2025/PNADC_022025.zip |
+
 ## Fase 2 do Rumo ao 8 (08/11/2026, ficha R8.2.1) — variáveis V4033*
 Zips baixados para extrair V4033, V40331, V403311, V403312, V40332, V403321, V403322 e V40333 e apagados após a extração. O SHA-256 abaixo é o do zip (também em `_fonte.json`). Gerado por `src/auditoria/r8_f2_v4033.py`. Derivados locais, sem download novo: `pnadc_pares_r824/` (`r8_f2_painel.py`) e `externos/parquet/censo2022_r829/` (`r8_f2_indigena.py`, a partir dos zips do Censo já registrados).
 

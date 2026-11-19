@@ -20,6 +20,9 @@ R = Path(__file__).resolve().parents[2]
 A = R / "docs" / "auditoria"
 E = R / "docs" / "studies"
 PROPOSTA = "Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8."
+# §11 aprovada pelo Felipe (texto citado da mensagem); ficha fora daqui continua com PROPOSTA
+APROVADA = {"EF1": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF1 aprovada"; ver seção 14). Texto público só na '
+                   "Fase 8."}
 JAN = {"2012": "2012", "2016": "2016", "2025T3-2026T2": "2025T3–2026T2"}
 
 
@@ -240,8 +243,12 @@ log), porque quem frequenta pós já tem `VD3004` = 7.
   dentro de 1e-6 relativo (maior {sci(ve['diferenca'].max())}), **no mesmo universo de linhas** (6–34, com Indígena).
   Na primeira rodada a verificação lia 15–29 sem Indígena e divergia até 6,4e-5: o conjunto de UPAs por estrato muda
   n_h e a média das UPAs únicas. Não é erro de fórmula; a diferença fica em `r8_f5_ef1_ep_universo.csv`.
-- Pesos replicados do IBGE em 2026T2 (a ficha dizia 2025T2, sem replicados locais; Desvio 41): razão EP replicados ÷
-  Taylor de {f(rpl["razao"].min(), 3)} a {f(rpl["razao"].max(), 3)} nos 6 itens (τ1–τ4, P, N4), todos em [0,9; 1,1].
+- Pesos replicados do IBGE contra Taylor, razão EP replicados ÷ Taylor nos 6 itens (τ1–τ4, P, N4), regra [0,9; 1,1]:
+  **2025T2** (o trimestre da ficha; replicados baixados em 19/11/2026 pela decisão (b) do Desvio 41)
+  {f(rpl[rpl["trimestre"] == "2025T2"]["razao"].min(), 3)} a {f(rpl[rpl["trimestre"] == "2025T2"]["razao"].max(), 3)},
+  {int(rpl[rpl["trimestre"] == "2025T2"]["dentro_10pct"].sum())} de 6 dentro; 2026T2 (1ª rodada, mantida ao lado)
+  {f(rpl[rpl["trimestre"] == "2026T2"]["razao"].min(), 3)} a {f(rpl[rpl["trimestre"] == "2026T2"]["razao"].max(), 3)},
+  {int(rpl[rpl["trimestre"] == "2026T2"]["dentro_10pct"].sum())} de 6 dentro.
 
 #### 10.8 Decisões pela regra pré-registrada
 
@@ -269,7 +276,7 @@ log), porque quem frequenta pós já tem `VD3004` = 7.
   aprendizado) não são vistos pela PNADC. Por que τ3 difere é a pergunta de EF2–EF6.
 """
     sec11 = f"""
-{PROPOSTA}
+{APROVADA["EF1"]}
 
 - "Entre jovens de 25 a 29 anos (PNAD Contínua, 2025T3–2026T2), {f(r26['N4_Branca_pct'])}% dos brancos e
   {f(r26['N4_rival_pct'])}% dos negros têm superior completo. Na razão entre esses dois números, cerca de
