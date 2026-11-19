@@ -1,0 +1,295 @@
+"""Rumo ao 8, Fase 5: escreve a seção 10 (resultados) das fichas EF a partir dos CSVs da auditoria; nenhum número é
+digitado à mão. Cada ficha recebe um bloco entre `<!-- r8f5:<id>:inicio -->` e `<!-- r8f5:<id>:fim -->`, no lugar do
+texto "(Preenchido depois de rodar.)"; rerrodar substitui o bloco (idempotente). A seção 11 recebe só uma PROPOSTA,
+que vale com a decisão do Felipe.
+
+Uso:
+    python -m src.auditoria.r8_f5_fichas [EF1 ...]
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+R = Path(__file__).resolve().parents[2]
+A = R / "docs" / "auditoria"
+E = R / "docs" / "studies"
+PROPOSTA = "Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8."
+JAN = {"2012": "2012", "2016": "2016", "2025T3-2026T2": "2025T3–2026T2"}
+
+
+def f(x, n: int = 1) -> str:
+    return f"{float(x):.{n}f}".replace(".", ",").replace("-", "−")
+
+
+def sci(x) -> str:
+    return f"{float(x):.1e}".replace(".", ",").replace("-", "−")
+
+
+def tab(cab: list[str], linhas: list[list]) -> str:
+    esc = lambda x: str(x).replace("|", "\\|")  # noqa: E731
+    out = ["| " + " | ".join(map(esc, cab)) + " |", "|" + "---|" * len(cab)]
+    out += ["| " + " | ".join(map(esc, li)) + " |" for li in linhas]
+    return "\n".join(out)
+
+
+def ic(lo, hi, n: int = 3) -> str:
+    return f"[{f(lo, n)}; {f(hi, n)}]"
+
+
+def escrever(ficha: str, sec10: str, sec11: str) -> None:
+    p = E / ficha / "ficha.md"
+    s = p.read_text(encoding="utf-8")
+    ini, fim = f"<!-- r8f5:{ficha.lower()}:inicio -->", f"<!-- r8f5:{ficha.lower()}:fim -->"
+    bloco = f"{ini}\n{sec10.strip()}\n{fim}"
+    if ini in s:
+        s = re.sub(re.escape(ini) + r".*?" + re.escape(fim), lambda m: bloco, s, flags=re.S)
+    else:
+        s = s.replace("## 10. Resultados\n\n(Preenchido depois de rodar.)", f"## 10. Resultados\n\n{bloco}", 1)
+    ini11, fim11 = f"<!-- r8f5:{ficha.lower()}:s11:inicio -->", f"<!-- r8f5:{ficha.lower()}:s11:fim -->"
+    b11 = f"{ini11}\n{sec11.strip()}\n{fim11}"
+    if ini11 in s:
+        s = re.sub(re.escape(ini11) + r".*?" + re.escape(fim11), lambda m: b11, s, flags=re.S)
+    else:
+        s = s.replace("## 11. Afirmações permitidas\n\n(Depois dos resultados.)", f"## 11. Afirmações permitidas\n\n{b11}", 1)
+    assert ini in s and ini11 in s, f"{ficha}: marcadores não inseridos"
+    p.write_text(s, encoding="utf-8")
+
+
+# ===================================================================================================== #
+def ef1() -> None:
+    t = pd.read_csv(A / "r8_f5_ef1_niveis_elos.csv")
+    p = pd.read_csv(A / "r8_f5_ef1_particao.csv")
+    inc = pd.read_csv(A / "r8_f5_ef1_inclinacoes.csv")
+    co = pd.read_csv(A / "r8_f5_ef1_coortes.csv")
+    rep = pd.read_csv(A / "r8_f5_ef1_reproducao_e1.csv")
+    rpl = pd.read_csv(A / "r8_f5_ef1_replicados.csv")
+    ver = pd.read_csv(A / "r8_f5_ef1_verif.csv")
+    dec = json.loads((A / "r8_f5_ef1_decisao.json").read_text(encoding="utf-8"))
+    res = {(r["janela"], r["rival"], r["faixa"], r["def_ingresso"]): r for r in dec["resumos_todos"]}
+
+    def val(jan, medida, comp, col="estimativa"):
+        s = t[(t["janela"] == jan) & (t["medida"] == medida) & (t["comparacao"] == comp)]
+        return s[col].iloc[0]
+
+    # 10.1 reprodução
+    l1 = [[r["medida"], r["raca"], f(r["e1_publicado"], 6), f(r["ef1"], 6), sci(r["dif_abs"]),
+           "passa" if r["passa_1e-9"] else "**falha**"] for _, r in rep.iterrows()]
+    # 10.2 níveis e elos Branca × Negra
+    linhas = []
+    for jan in ("2016", "2025T3-2026T2"):
+        for tipo, med in [("nível", m) for m in ("N1 EF completo aos 16", "N2 EM completo aos 19",
+                                                   "N3 ingressou no superior, 18–24", "N4 superior completo aos 25–29")] + \
+                         [("elo no tempo", m) for m in t[t["tipo"] == "elo no tempo"]["medida"].unique()]:
+            s = t[(t["janela"] == jan) & (t["medida"] == med) & (t["comparacao"] == "Branca / Negra")].iloc[0]
+            fam = "sim" if str(s.get("familia", "")).startswith("EF1 conf") else "—"
+            q = f(s["p_valor_bh"], 4) if fam == "sim" else "—"
+            linhas.append([JAN[jan], med, f(val(jan, med, "Branca")), f(val(jan, med, "Negra")), f(s["dif_pp"]),
+                           f(s["estimativa"], 3), ic(s["ic_inferior"], s["ic_superior"]), f(s["emd"], 3), q,
+                           s["classe"] if tipo == "elo no tempo" else "—"])
+    # 10.3 partição
+    lp = []
+    for jan in ("2012", "2016", "2025T3-2026T2"):
+        q = p[(p["janela"] == jan) & (p["rival"] == "Negra") & (p["faixa"] == "25–29") & (p["def_ingresso"] == "c3")]
+        for _, r in q.iterrows():
+            lp.append([JAN[jan], r["elo"], f(r["ln_razao"], 3), f(r["parcela"] * 100), ic(100 * r["ic_inferior"],
+                       100 * r["ic_superior"], 1), f(r["ep_parcela"] * 100, 2), f(r["ep_parcela_rao_wu"] * 100, 2),
+                       f(r["shapley_pp"], 2), f(r["ep_shapley_pp"], 2)])
+    ls = []
+    for jan in ("2012", "2016", "2025T3-2026T2"):
+        r = res[(jan, "Negra", "25–29", "c3")]
+        h2, h3 = r["somas"]["H2 τ1+τ2"], r["somas"]["H3 τ3+τ4"]
+        ls.append([JAN[jan], f(r["N4_Branca_pct"]), f(r["N4_rival_pct"]), f(r["L_total"], 3), f(r["ep_L"], 3),
+                   f(100 * h2["soma"]) + " " + ic(100 * h2["ic_inferior"], 100 * h2["ic_superior"], 1),
+                   f(100 * h3["soma"]) + " " + ic(100 * h3["ic_inferior"], 100 * h3["ic_superior"], 1),
+                   r["dominante"], r["decisao_H2_H3"]])
+    rw = p.dropna(subset=["razao_rw_delta"])
+    # 10.4 coortes
+    lc = []
+    for amostra in inc["amostra"].unique():
+        for _, r in inc[inc["amostra"] == amostra].iterrows():
+            lc.append([amostra, r["elo"], f(r["inclinacao_por_5anos"], 4), ic(r["ic_inferior"], r["ic_superior"], 4),
+                       "converge" if r["converge"] else ("diverge" if r["diverge"] else "IC inclui 0")])
+    c25 = co[(co["amostra"].str.startswith("principal")) & (co["faixa"] == "25–29") & (co["comparacao"] == "Branca / Negra")]
+    lcc = []
+    for c in c25["coorte"].unique():
+        g = c25[c25["coorte"] == c].set_index("elo")
+        lcc.append([c, g.loc["N4", "anos_observados"].replace(",", ", "), f(g.loc["N4", "tau_Branca_pct"]),
+                    f(g.loc["N4", "tau_rival_pct"])] + [f(g.loc[k, "ln_razao"], 3) for k in ("τ1", "τ2", "τ3", "τ4", "N4")])
+    # 10.5 secundárias
+    lsec = []
+    for jan in ("2016", "2025T3-2026T2"):
+        for rv in ("Preta", "Parda", "Indígena"):
+            for k in ("τ1", "τ2", "τ3", "τ4", "P"):
+                s = t[(t["janela"] == jan) & (t["tipo"] == "elo no tempo") & (t["elo_id"] == k) &
+                      (t["comparacao"] == f"Branca / {rv}")].iloc[0]
+                lsec.append([JAN[jan], f"Branca / {rv}", k, f(s["estimativa"], 3), ic(s["ic_inferior"], s["ic_superior"]),
+                             f(s["p_valor_bh"], 3), s["classe"], "sim" if s["publicavel"] else "**não**"])
+    lpar = []
+    for jan in ("2016", "2025T3-2026T2"):
+        for rv in ("Preta", "Parda", "Indígena"):
+            r = res[(jan, rv, "25–29", "c3")]
+            lpar.append([JAN[jan], rv, f(100 * r["somas"]["H3 τ3+τ4"]["soma"]),
+                         ic(100 * r["somas"]["H3 τ3+τ4"]["ic_inferior"], 100 * r["somas"]["H3 τ3+τ4"]["ic_superior"], 1),
+                         r["dominante"], r["decisao_H2_H3"].split(" (")[0]])
+    # 10.6 sensibilidades
+    lsen = []
+    for jan in ("2016", "2025T3-2026T2"):
+        for k, med30 in (("τ3", "τ3 ingresso | EM, 30–34"), ("τ4", "τ4 superior | ingresso, 30–34")):
+            s = t[(t["janela"] == jan) & (t["medida"] == med30) & (t["comparacao"] == "Branca / Negra")].iloc[0]
+            lsen.append([JAN[jan], med30, f(s["estimativa"], 3), ic(s["ic_inferior"], s["ic_superior"]), s["classe"]])
+        r30 = res[(jan, "Negra", "30–34", "c3")]
+        lsen.append([JAN[jan], "partição aos 30–34: τ3+τ4", f(100 * r30["somas"]["H3 τ3+τ4"]["soma"]) + "%",
+                     ic(100 * r30["somas"]["H3 τ3+τ4"]["ic_inferior"], 100 * r30["somas"]["H3 τ3+τ4"]["ic_superior"], 1),
+                     r30["decisao_H2_H3"].split(" (")[0]])
+    so_grad = t[t["medida"].str.contains("só graduação") & (t["comparacao"] == "Branca / Negra")]
+    base = t[t["medida"].isin(["τ3 ingresso | EM, 18–24", "τ4 superior | ingresso, 25–29"]) &
+             (t["comparacao"] == "Branca / Negra")]
+    dif_grad = float(np.max(np.abs(np.sort(so_grad["estimativa"].to_numpy()) - np.sort(base["estimativa"].to_numpy()))))
+    conf = t[t["familia"].fillna("").str.startswith("EF1 conf")]
+    n_dif = int((conf["classe"] == "difere").sum())
+    igual = conf[conf["classe"] == "igual"]
+    vp = ver[ver["tolerancia"] == 1e-9]
+    ve = ver[ver["tolerancia"] == 1e-6]
+    r26 = res[("2025T3-2026T2", "Negra", "25–29", "c3")]
+    r16 = res[("2016", "Negra", "25–29", "c3")]
+    p26 = p[(p["janela"] == "2025T3-2026T2") & (p["rival"] == "Negra") & (p["faixa"] == "25–29") &
+            (p["def_ingresso"] == "c3")].set_index("elo")
+    i_pr = inc[inc["amostra"].str.startswith("principal")].set_index("elo")
+    sup = t[~t["publicavel"].astype(bool)]
+
+    sec10 = f"""
+Rodado em 19/11/2026 (`src/auditoria/r8_f5_ef1.py`; verificação `src/auditoria/r8_f5_ef1_verif.py`; tabelas em
+`docs/auditoria/r8_f5_ef1_*.csv`). Tudo abaixo sai dos CSVs (`src/auditoria/r8_f5_fichas.py`). Proporções em % do
+universo da idade indicada; ln-razão = ln(τ_Branca/τ_Negra); IC 95% por linearização Estrato/UPA (método delta);
+EMD = 2,80 × EP. Coorte = ano da entrevista − idade (aproximada; corte repetido, não painel).
+
+**Leituras fixadas antes de rodar** (a §5 não dizia; nenhuma depois de ver número): (i) a família confirmatória de 10
+testes usa os elos "no tempo" da tabela da §3 (τ1 aos 16, τ2 aos 19, τ3 aos 18–24, τ4 aos 25–29, P aos 15–17); as
+versões aos 25–29 entram só na partição; (ii) T0 é relatado, fora da família (a §5 não o lista); (iii) as famílias
+secundárias (Branca/Preta, Branca/Parda, Branca/Indígena) usam os mesmos 5 elos × 2 janelas; (iv) o ingresso (c3) é
+definido dentro de quem tem EM completo, para a cadeia ser aninhada e a identidade exata; (v) estimativas de janela
+empilham os 4 trimestres com o peso `V1028`, como o E1; (vi) a coorte 1980–84 aos 25–29 só tem os nascidos em
+1983–84 (28–29 anos em 2012–13): parcial, mas dentro da regra da §3 ("algum trimestre"), então entra; está marcada
+na tabela.
+
+#### 10.1 Reprodução do E1 (aceite)
+
+{tab(["medida", "raça", "E1 publicado", "EF1", "dif. absoluta", "tolerância 1e-9"], l1)}
+
+#### 10.2 Níveis e elos, Branca × Negra
+
+{tab(["janela", "medida", "Branca %", "Negra %", "dif. p.p.", "ln-razão", "IC 95%", "EMD", "q (BH, 10)", "regra §5"], linhas)}
+
+Regra §5 nos 10 testes confirmatórios: **{n_dif} "difere"**, {len(igual)} "igual"
+({", ".join(f"{r['elo_id']} em {JAN[r['janela']]}" for _, r in igual.iterrows())}: IC dentro de ±0,05 em log),
+{int((conf["classe"] == "indeterminado").sum())} "indeterminado". Maior q entre os "difere":
+{f(conf[conf["classe"] == "difere"]["p_valor_bh"].max(), 4)}. Acesso aos 6–14 (T0) é quase universal nos dois grupos (fora da
+família; ln-razão {f(val("2025T3-2026T2", "T0 frequenta (6–14)", "Branca / Negra"), 3)} em 2025T3–2026T2).
+
+#### 10.3 Partição multiplicativa aos 25–29 (identidade exata) e Shapley aditivo
+
+{tab(["janela", "elo", "ln-razão", "parcela %", "IC 95% (delta)", "EP delta (p.p.)", "EP Rao–Wu (p.p.)", "Shapley p.p.", "EP"], lp)}
+
+{tab(["janela", "N4 Branca %", "N4 Negra %", "ln(N4_B/N4_N)", "EP", "τ1+τ2 % [IC]", "τ3+τ4 % [IC]", "elo dominante", "H2 × H3"], ls)}
+
+Soma das parcelas = 1 e soma do Shapley = N4_B − N4_N em todas as janelas (checagem por construção, não verificação).
+Rao–Wu (200 réplicas, semente fixa, estratos de UPA única num pseudoestrato) ÷ delta: de {f(rw["razao_rw_delta"].min(), 2)}
+a {f(rw["razao_rw_delta"].max(), 2)} nas 12 parcelas.
+
+#### 10.4 Coortes aparentes (B4) e H4
+
+Aos 25–29, sem 2020T2–2021T4 (principal):
+
+{tab(["coorte", "anos observados", "N4 Branca %", "N4 Negra %", "ln τ1", "ln τ2", "ln τ3", "ln τ4", "ln N4"], lcc)}
+
+Inclinação de ln(τ_B/τ_N) por grupo de 5 anos de nascimento (contraste OLS não ponderado nos pontos médios; EP pelo
+desenho, com a covariância entre coortes que dividem UPAs):
+
+{tab(["amostra", "elo", "inclinação", "IC 95%", "leitura"], lc)}
+
+Aos 30–34 e 35–39 (coortes 1970–74 a 1995–99), só sensibilidade: `r8_f5_ef1_coortes.csv`.
+
+#### 10.5 Preta, Parda e Indígena (famílias próprias, descritivas)
+
+{tab(["janela", "comparação", "elo", "ln-razão", "IC 95%", "q (BH, família)", "regra §5", "publicável"], lsec)}
+
+{tab(["janela", "rival", "τ3+τ4 %", "IC 95%", "elo dominante", "H2 × H3"], lpar)}
+
+Células suprimidas pela regra R8.3.8 (n_kish ≥ 30 e CV ≤ 30%): {len(sup)} linhas
+({"; ".join(f"{JAN[j]}: {n}" for j, n in sup.groupby("janela").size().items())}); comparações envolvidas:
+{", ".join(sorted(sup["comparacao"].unique()))}; medidas: {", ".join(sorted(sup["medida"].unique()))}.
+
+#### 10.6 Sensibilidades obrigatórias (§4)
+
+{tab(["janela", "medida", "estimativa", "IC 95%", "regra / decisão"], lsen)}
+
+"Frequenta graduação excluindo pós" (c3 só com graduação): idêntico à principal (maior diferença {sci(dif_grad)} em
+log), porque quem frequenta pós já tem `VD3004` = 7.
+
+#### 10.7 Verificação independente (regra 3)
+
+- Pontuais (N_k, τ_k, ln-razões e parcelas de 2016 e 2025T3–2026T2) em DuckDB SQL direto do parquet com os códigos
+  brutos: {int(vp["passa"].sum())} de {len(vp)} dentro de 1e-9 (maior diferença {sci(vp['diferenca'].max())}).
+- EP das 10 ln-razões confirmatórias por linearização reescrita linha a linha: {int(ve["passa"].sum())} de {len(ve)}
+  dentro de 1e-6 relativo (maior {sci(ve['diferenca'].max())}), **no mesmo universo de linhas** (6–34, com Indígena).
+  Na primeira rodada a verificação lia 15–29 sem Indígena e divergia até 6,4e-5: o conjunto de UPAs por estrato muda
+  n_h e a média das UPAs únicas. Não é erro de fórmula; a diferença fica em `r8_f5_ef1_ep_universo.csv`.
+- Pesos replicados do IBGE em 2026T2 (a ficha dizia 2025T2, sem replicados locais; Desvio 41): razão EP replicados ÷
+  Taylor de {f(rpl["razao"].min(), 3)} a {f(rpl["razao"].max(), 3)} nos 6 itens (τ1–τ4, P, N4), todos em [0,9; 1,1].
+
+#### 10.8 Decisões pela regra pré-registrada
+
+- **H1 (acesso inicial / herança de nível): {"refutada" if n_dif else "não refutada"}.** {n_dif} de 10 elos "difere"
+  ({", ".join(f"{r['elo_id']} em {JAN[r['janela']]}" for _, r in conf[conf["classe"] == "difere"].iterrows())}). A
+  permanência aos 15–17 (P) é "igual" pela regra; as transições de conclusão e ingresso, não.
+- **H2 × H3:** τ3 + τ4 = {f(100 * r16["somas"]["H3 τ3+τ4"]["soma"])}% (2016) e
+  {f(100 * r26["somas"]["H3 τ3+τ4"]["soma"])}% (2025T3–2026T2) de ln(N4_B/N4_N); decisão: 2016 "{r16["decisao_H2_H3"]}",
+  2025T3–2026T2 "{r26["decisao_H2_H3"]}". **Elo dominante: {r16["dominante"]} (2016) e {r26["dominante"]}
+  (2025T3–2026T2)**; parcela de τ3 = {f(100 * p26.loc["τ3", "parcela"])}% em 2025T3–2026T2 (τ3 = ingresso no superior
+  dado o médio completo).
+- **H4: {dec["H4"]["principal (sem 2020T2–2021T4)"]}** (com 2020–21: {dec["H4"]["sensibilidade (com 2020–21)"]}).
+  Entre as coortes 1980–84 e 1995–99 (aos 25–29), inclinação de ln(τ_B/τ_N) por 5 anos: τ1
+  {f(i_pr.loc["τ1", "inclinacao_por_5anos"], 3)}, τ2 {f(i_pr.loc["τ2", "inclinacao_por_5anos"], 3)}, τ3
+  {f(i_pr.loc["τ3", "inclinacao_por_5anos"], 3)}, τ4 {f(i_pr.loc["τ4", "inclinacao_por_5anos"], 3)} (ICs na tabela 10.4).
+- **Escalas lado a lado (descritivo, sem IC da mudança entre janelas):** de 2016 para 2025T3–2026T2, a parcela de
+  τ3 + τ4 subiu e ln τ1 aos 25–29 foi de
+  {f(p[(p["janela"] == "2016") & (p["rival"] == "Negra") & (p["faixa"] == "25–29") & (p["def_ingresso"] == "c3") & (p["elo"] == "τ1")]["ln_razao"].iloc[0], 3)}
+  para {f(p26.loc["τ1", "ln_razao"], 3)}; a parcela é relativa, então ela sobe no superior também quando os elos da
+  básica encolhem. Em N4, a razão caiu (ln {f(r16["L_total"], 3)} → {f(r26["L_total"], 3)}) e a diferença em p.p. foi
+  de {f(r16["N4_Branca_pct"] - r16["N4_rival_pct"])} para {f(r26["N4_Branca_pct"] - r26["N4_rival_pct"])}. As duas escalas
+  ficam juntas em qualquer frase.
+- **Limites (§9):** razões de estoques, não trajetórias; a convergência por coorte pode ser composição de quem se
+  declara negro (Fase 2: reclassificação) [HIPÓTESE, não testada aqui]; elos anteriores ao fundamental (pré-escola,
+  aprendizado) não são vistos pela PNADC. Por que τ3 difere é a pergunta de EF2–EF6.
+"""
+    sec11 = f"""
+{PROPOSTA}
+
+- "Entre jovens de 25 a 29 anos (PNAD Contínua, 2025T3–2026T2), {f(r26['N4_Branca_pct'])}% dos brancos e
+  {f(r26['N4_rival_pct'])}% dos negros têm superior completo. Na razão entre esses dois números, cerca de
+  {f(100 * p26.loc['τ3', 'parcela'], 0)}% está associada à passagem do médio completo ao ingresso no superior e cerca de
+  {f(100 * r26['somas']['H2 τ1+τ2']['soma'], 0)}% à conclusão do fundamental e do médio" — decomposição contábil
+  multiplicativa, com a escala dita. [VERIFICADO: pontos por SQL independente]
+- "Em cada transição de conclusão e ingresso observada, do fundamental à conclusão do superior, a proporção de quem
+  passa é maior entre brancos do que entre negros. O acesso à escola dos 6 aos 14 anos e a frequência aos 15–17 de
+  quem está entre o fundamental e o médio completos são praticamente iguais nos dois grupos (diferença dentro de ±5%,
+  com o IC)." Sem "a diferença nasce em": elos anteriores ao fundamental não são vistos. [VERIFICADO]
+- "Entre os nascidos em 1980–84 e em 1995–99, a razão branco/negro diminuiu em todas as transições, inclusive no
+  ingresso e na conclusão do superior." Sempre com a ressalva: coorte aproximada em corte repetido; parte pode ser
+  mudança de quem se declara negro. [INFERIDO]
+"""
+    escrever("EF1", sec10, sec11)
+
+
+FICHAS = {"EF1": ef1}
+
+if __name__ == "__main__":
+    for nome in (sys.argv[1:] or list(FICHAS)):
+        FICHAS[nome]()
+        print(f"{nome}: seções 10 e 11 escritas", flush=True)

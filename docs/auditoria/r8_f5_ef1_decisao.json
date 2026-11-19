@@ -1,0 +1,1362 @@
+{
+  "reproducao_e1_passa": true,
+  "elos_confirmatorios": [
+    {
+      "janela": "2016",
+      "elo_id": "τ1",
+      "estimativa": 0.1905852712270466,
+      "ic_inferior": 0.16910211816395135,
+      "ic_superior": 0.21206842429014186,
+      "emd": 0.030690782611897238,
+      "p_valor_bh": 3.415056024996181e-67,
+      "classe": "difere"
+    },
+    {
+      "janela": "2016",
+      "elo_id": "τ2",
+      "estimativa": 0.20196169688278331,
+      "ic_inferior": 0.17331624183859526,
+      "ic_superior": 0.23060715192697137,
+      "emd": 0.040922830601169864,
+      "p_valor_bh": 4.927341516374032e-43,
+      "classe": "difere"
+    },
+    {
+      "janela": "2016",
+      "elo_id": "τ3",
+      "estimativa": 0.4503976601786448,
+      "ic_inferior": 0.42003028538753745,
+      "ic_superior": 0.48076503496975215,
+      "emd": 0.04338276115571295,
+      "p_valor_bh": 4.367814385602179e-185,
+      "classe": "difere"
+    },
+    {
+      "janela": "2016",
+      "elo_id": "τ4",
+      "estimativa": 0.2014191290613887,
+      "ic_inferior": 0.17116545698946614,
+      "ic_superior": 0.23167280113331126,
+      "emd": 0.0432203257149453,
+      "p_valor_bh": 1.2910555192077762e-38,
+      "classe": "difere"
+    },
+    {
+      "janela": "2016",
+      "elo_id": "P",
+      "estimativa": 0.015961455361544807,
+      "ic_inferior": 0.011057146562023636,
+      "ic_superior": 0.02086576416106598,
+      "emd": 0.007006284170003149,
+      "p_valor_bh": 1.9824017917161099e-10,
+      "classe": "igual"
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "elo_id": "τ1",
+      "estimativa": 0.08078241665292474,
+      "ic_inferior": 0.06457133151468025,
+      "ic_superior": 0.09699350179116922,
+      "emd": 0.023159118608874076,
+      "p_valor_bh": 1.9536516052875315e-22,
+      "classe": "difere"
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "elo_id": "τ2",
+      "estimativa": 0.13790791350135656,
+      "ic_inferior": 0.11437944990377973,
+      "ic_superior": 0.1614363770989334,
+      "emd": 0.033612708495087566,
+      "p_valor_bh": 2.165913126417342e-30,
+      "classe": "difere"
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "elo_id": "τ3",
+      "estimativa": 0.43036967728935593,
+      "ic_inferior": 0.4015202260212168,
+      "ic_superior": 0.4592191285574951,
+      "emd": 0.04121425913331055,
+      "p_valor_bh": 6.323722442366325e-187,
+      "classe": "difere"
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "elo_id": "τ4",
+      "estimativa": 0.17992883332213694,
+      "ic_inferior": 0.1508041190767529,
+      "ic_superior": 0.20905354756752098,
+      "emd": 0.041607499183824316,
+      "p_valor_bh": 1.5886997760060094e-33,
+      "classe": "difere"
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "elo_id": "P",
+      "estimativa": 0.005874689885541073,
+      "ic_inferior": -0.004968879504781996,
+      "ic_superior": 0.016718259275864143,
+      "emd": 0.015491098067309469,
+      "p_valor_bh": 0.2883064483238311,
+      "classe": "igual"
+    }
+  ],
+  "H1": "refutada (8 de 10 elos 'difere')",
+  "particao_principal": [
+    {
+      "janela": "2012",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Negra",
+      "L_total": 1.1058426306311446,
+      "ep_L": 0.02780001336785125,
+      "N4_Branca_pct": 23.083136466939933,
+      "N4_rival_pct": 7.638946471152315,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.3046686256328649,
+      "ep_dif": 0.02169103990204592,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.2764105689062807,
+          "ep": 0.0076196377190689635,
+          "ic_inferior": 0.2614763534016626,
+          "ic_superior": 0.2913447844108988,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7235894310937193,
+          "ep": 0.007619637719068963,
+          "ic_inferior": 0.7086552155891013,
+          "ic_superior": 0.7385236465983374,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 15.444189995787621
+    },
+    {
+      "janela": "2016",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Negra",
+      "L_total": 0.9546501674597767,
+      "ep_L": 0.026066361470841157,
+      "N4_Branca_pct": 27.421015394094162,
+      "N4_rival_pct": 10.555631797268306,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.29460810394601944,
+      "ep_dif": 0.022882033802616483,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.2834171540448868,
+          "ep": 0.008704301259331342,
+          "ic_inferior": 0.26635703706601077,
+          "ic_superior": 0.30047727102376287,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7165828459551131,
+          "ep": 0.00870430125933134,
+          "ic_inferior": 0.699522728976237,
+          "ic_superior": 0.7336429629339892,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 16.86538359682585
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Negra",
+      "L_total": 0.7582213063660994,
+      "ep_L": 0.022967995549755482,
+      "N4_Branca_pct": 34.80487292836618,
+      "N4_rival_pct": 16.306048250307736,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.3229659999054225,
+      "ep_dif": 0.031456526650789046,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.20242630492316233,
+          "ep": 0.008217096223459917,
+          "ic_inferior": 0.1863210922676808,
+          "ic_superior": 0.21853151757864386,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7975736950768377,
+          "ep": 0.008217096223459917,
+          "ic_inferior": 0.7814684824213562,
+          "ic_superior": 0.8136789077323192,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 18.498824678058448
+    }
+  ],
+  "H4": {
+    "principal (sem 2020T2–2021T4)": "H4 refutada: τ3 e/ou τ4 também convergem",
+    "sensibilidade (com 2020–21)": "H4 refutada: τ3 e/ou τ4 também convergem"
+  },
+  "resumos_todos": [
+    {
+      "janela": "2012",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Negra",
+      "L_total": 1.1058426306311446,
+      "ep_L": 0.02780001336785125,
+      "N4_Branca_pct": 23.083136466939933,
+      "N4_rival_pct": 7.638946471152315,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.3046686256328649,
+      "ep_dif": 0.02169103990204592,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.2764105689062807,
+          "ep": 0.0076196377190689635,
+          "ic_inferior": 0.2614763534016626,
+          "ic_superior": 0.2913447844108988,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7235894310937193,
+          "ep": 0.007619637719068963,
+          "ic_inferior": 0.7086552155891013,
+          "ic_superior": 0.7385236465983374,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 15.444189995787621
+    },
+    {
+      "janela": "2012",
+      "faixa": "25–29",
+      "def_ingresso": "c3s",
+      "rival": "Negra",
+      "L_total": 1.1058426306311446,
+      "ep_L": 0.02780001336785125,
+      "N4_Branca_pct": 23.083136466939933,
+      "N4_rival_pct": 7.638946471152315,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.3046686256328649,
+      "ep_dif": 0.02169103990204592,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.2764105689062807,
+          "ep": 0.0076196377190689635,
+          "ic_inferior": 0.2614763534016626,
+          "ic_superior": 0.2913447844108988,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7235894310937193,
+          "ep": 0.007619637719068963,
+          "ic_inferior": 0.7086552155891013,
+          "ic_superior": 0.7385236465983374,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 15.444189995787621
+    },
+    {
+      "janela": "2012",
+      "faixa": "30–34",
+      "def_ingresso": "c3",
+      "rival": "Negra",
+      "L_total": 1.0836467543477166,
+      "ep_L": 0.027052711166807582,
+      "N4_Branca_pct": 24.286507353061275,
+      "N4_rival_pct": 8.217567073744682,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.2749550415567981,
+      "ep_dif": 0.013817681978754553,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.3317333008192707,
+          "ep": 0.008778093023897511,
+          "ic_inferior": 0.3145285546394893,
+          "ic_superior": 0.3489380469990521,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.6682666991807293,
+          "ep": 0.008778093023897511,
+          "ic_inferior": 0.6510619530009479,
+          "ic_superior": 0.6854714453605107,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 16.068940279316593
+    },
+    {
+      "janela": "2012",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Preta",
+      "L_total": 1.196210531701059,
+      "ep_L": 0.06296343577310388,
+      "N4_Branca_pct": 23.083136466939933,
+      "N4_rival_pct": 6.978903384222428,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.25454202097431106,
+      "ep_dif": 0.052031553718523776,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.23964760367306287,
+          "ep": 0.015012913721851037,
+          "ic_inferior": 0.21022283347522766,
+          "ic_superior": 0.2690723738708981,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7603523963269372,
+          "ep": 0.015012913721851035,
+          "ic_inferior": 0.730927626129102,
+          "ic_superior": 0.7897771665247724,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 16.10423308271751
+    },
+    {
+      "janela": "2012",
+      "faixa": "25–29",
+      "def_ingresso": "c3s",
+      "rival": "Preta",
+      "L_total": 1.196210531701059,
+      "ep_L": 0.06296343577310388,
+      "N4_Branca_pct": 23.083136466939933,
+      "N4_rival_pct": 6.978903384222428,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.25454202097431106,
+      "ep_dif": 0.05203155371852377,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.23964760367306287,
+          "ep": 0.015012913721851037,
+          "ic_inferior": 0.21022283347522766,
+          "ic_superior": 0.2690723738708981,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7603523963269372,
+          "ep": 0.015012913721851035,
+          "ic_inferior": 0.730927626129102,
+          "ic_superior": 0.7897771665247724,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 16.10423308271751
+    },
+    {
+      "janela": "2012",
+      "faixa": "30–34",
+      "def_ingresso": "c3",
+      "rival": "Preta",
+      "L_total": 1.1143160941351464,
+      "ep_L": 0.05871192023255508,
+      "N4_Branca_pct": 24.286507353061275,
+      "N4_rival_pct": 7.969365264499769,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.23859927785465712,
+      "ep_dif": 0.04969888921055527,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.24947768149902153,
+          "ep": 0.016558467690775992,
+          "ic_inferior": 0.21702368118593046,
+          "ic_superior": 0.2819316818121126,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7505223185009785,
+          "ep": 0.016558467690775992,
+          "ic_inferior": 0.7180683181878874,
+          "ic_superior": 0.7829763188140696,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 16.317142088561503
+    },
+    {
+      "janela": "2012",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Parda",
+      "L_total": 1.091565558613624,
+      "ep_L": 0.028244724989524808,
+      "N4_Branca_pct": 23.083136466939933,
+      "N4_rival_pct": 7.748790519926292,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.3129342136437077,
+      "ep_dif": 0.022516256898971933,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.2829545939323102,
+          "ep": 0.008052449813561765,
+          "ic_inferior": 0.2671720823104129,
+          "ic_superior": 0.2987371055542075,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7170454060676897,
+          "ep": 0.008052449813561765,
+          "ic_inferior": 0.7012628944457924,
+          "ic_superior": 0.7328279176895871,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 15.334345947013642
+    },
+    {
+      "janela": "2012",
+      "faixa": "25–29",
+      "def_ingresso": "c3s",
+      "rival": "Parda",
+      "L_total": 1.091565558613624,
+      "ep_L": 0.028244724989524808,
+      "N4_Branca_pct": 23.083136466939933,
+      "N4_rival_pct": 7.748790519926292,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.3129342136437077,
+      "ep_dif": 0.02251625689897193,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.2829545939323102,
+          "ep": 0.008052449813561765,
+          "ic_inferior": 0.2671720823104129,
+          "ic_superior": 0.2987371055542075,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7170454060676897,
+          "ep": 0.008052449813561765,
+          "ic_inferior": 0.7012628944457924,
+          "ic_superior": 0.7328279176895871,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 15.334345947013642
+    },
+    {
+      "janela": "2012",
+      "faixa": "30–34",
+      "def_ingresso": "c3",
+      "rival": "Parda",
+      "L_total": 1.078414379254232,
+      "ep_L": 0.027608731782050106,
+      "N4_Branca_pct": 24.286507353061275,
+      "N4_rival_pct": 8.260677152727459,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.26308730368479877,
+      "ep_dif": 0.014236747015613085,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.34711812578060197,
+          "ep": 0.009203190683381986,
+          "ic_inferior": 0.32908020349831874,
+          "ic_superior": 0.3651560480628852,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.652881874219398,
+          "ep": 0.009203190683381986,
+          "ic_inferior": 0.6348439519371147,
+          "ic_superior": 0.6709197965016813,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 16.02583020033381
+    },
+    {
+      "janela": "2012",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Indígena",
+      "L_total": 1.5803146715150742,
+      "ep_L": 0.47239859291665903,
+      "N4_Branca_pct": 23.083136466939933,
+      "N4_rival_pct": 4.753055414162181,
+      "soma_parcelas": 1.0,
+      "dominante": "empate entre τ3 e τ4",
+      "dif_maior_segunda": 0.16050249673358474,
+      "ep_dif": 0.20299033896012064,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.18347770206681546,
+          "ep": 0.06393524311803574,
+          "ic_inferior": 0.05816692821265307,
+          "ic_superior": 0.30878847592097786,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.8165222979331845,
+          "ep": 0.06393524311803575,
+          "ic_inferior": 0.6912115240790221,
+          "ic_superior": 0.941833071787347,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 18.330081052777754
+    },
+    {
+      "janela": "2012",
+      "faixa": "25–29",
+      "def_ingresso": "c3s",
+      "rival": "Indígena",
+      "L_total": 1.5803146715150742,
+      "ep_L": 0.47239859291665903,
+      "N4_Branca_pct": 23.083136466939933,
+      "N4_rival_pct": 4.753055414162181,
+      "soma_parcelas": 1.0,
+      "dominante": "empate entre τ3 e τ4",
+      "dif_maior_segunda": 0.16050249673358474,
+      "ep_dif": 0.20299033896012061,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.18347770206681546,
+          "ep": 0.06393524311803574,
+          "ic_inferior": 0.05816692821265307,
+          "ic_superior": 0.30878847592097786,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.8165222979331845,
+          "ep": 0.06393524311803575,
+          "ic_inferior": 0.6912115240790221,
+          "ic_superior": 0.941833071787347,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 18.330081052777754
+    },
+    {
+      "janela": "2012",
+      "faixa": "30–34",
+      "def_ingresso": "c3",
+      "rival": "Indígena",
+      "L_total": 0.8045762387916344,
+      "ep_L": 0.2140820092622631,
+      "N4_Branca_pct": 24.286507353061275,
+      "N4_rival_pct": 10.862806476648842,
+      "soma_parcelas": 1.0,
+      "dominante": "empate entre τ4 e τ1",
+      "dif_maior_segunda": 0.11149864773575902,
+      "ep_dif": 0.34803834432501685,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.4271445945461498,
+          "ep": 0.14548477189875297,
+          "ic_inferior": 0.141999681325569,
+          "ic_superior": 0.7122895077667306,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.5728554054538502,
+          "ep": 0.14548477189875297,
+          "ic_inferior": 0.2877104922332694,
+          "ic_superior": 0.8580003186744309,
+          "decide": false
+        }
+      },
+      "decisao_H2_H3": "não decidido (nenhuma soma ≥ 50% com IC excluindo 50%)",
+      "soma_shapley_pp": 13.423700876412433
+    },
+    {
+      "janela": "2016",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Negra",
+      "L_total": 0.9546501674597767,
+      "ep_L": 0.026066361470841157,
+      "N4_Branca_pct": 27.421015394094162,
+      "N4_rival_pct": 10.555631797268306,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.29460810394601944,
+      "ep_dif": 0.022882033802616483,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.2834171540448868,
+          "ep": 0.008704301259331342,
+          "ic_inferior": 0.26635703706601077,
+          "ic_superior": 0.30047727102376287,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7165828459551131,
+          "ep": 0.00870430125933134,
+          "ic_inferior": 0.699522728976237,
+          "ic_superior": 0.7336429629339892,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 16.86538359682585
+    },
+    {
+      "janela": "2016",
+      "faixa": "25–29",
+      "def_ingresso": "c3s",
+      "rival": "Negra",
+      "L_total": 0.9546501674597767,
+      "ep_L": 0.026066361470841157,
+      "N4_Branca_pct": 27.421015394094162,
+      "N4_rival_pct": 10.555631797268306,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.29460810394601944,
+      "ep_dif": 0.022882033802616487,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.2834171540448868,
+          "ep": 0.008704301259331342,
+          "ic_inferior": 0.26635703706601077,
+          "ic_superior": 0.30047727102376287,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7165828459551131,
+          "ep": 0.00870430125933134,
+          "ic_inferior": 0.699522728976237,
+          "ic_superior": 0.7336429629339892,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 16.86538359682585
+    },
+    {
+      "janela": "2016",
+      "faixa": "30–34",
+      "def_ingresso": "c3",
+      "rival": "Negra",
+      "L_total": 0.9343663606552113,
+      "ep_L": 0.028523426185211517,
+      "N4_Branca_pct": 29.841969714700006,
+      "N4_rival_pct": 11.722961286238684,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.31355925019561504,
+      "ep_dif": 0.014509595775400843,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.3283732509520474,
+          "ep": 0.009364656290209326,
+          "ic_inferior": 0.31001886189564065,
+          "ic_superior": 0.34672764000845413,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.6716267490479526,
+          "ep": 0.009364656290209326,
+          "ic_inferior": 0.6532723599915459,
+          "ic_superior": 0.6899811381043593,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 18.11900842846132
+    },
+    {
+      "janela": "2016",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Preta",
+      "L_total": 1.0196610284092493,
+      "ep_L": 0.0741229218704866,
+      "N4_Branca_pct": 27.421015394094162,
+      "N4_rival_pct": 9.891231683861145,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.21749071020188643,
+      "ep_dif": 0.05459133198330763,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.2455599333581185,
+          "ep": 0.018889804149173673,
+          "ic_inferior": 0.20853659755072282,
+          "ic_superior": 0.2825832691655142,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7544400666418815,
+          "ep": 0.01888980414917367,
+          "ic_inferior": 0.7174167308344858,
+          "ic_superior": 0.7914634024492772,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 17.52978371023302
+    },
+    {
+      "janela": "2016",
+      "faixa": "25–29",
+      "def_ingresso": "c3s",
+      "rival": "Preta",
+      "L_total": 1.0196610284092493,
+      "ep_L": 0.0741229218704866,
+      "N4_Branca_pct": 27.421015394094162,
+      "N4_rival_pct": 9.891231683861145,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.21749071020188643,
+      "ep_dif": 0.05459133198330764,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.2455599333581185,
+          "ep": 0.018889804149173673,
+          "ic_inferior": 0.20853659755072282,
+          "ic_superior": 0.2825832691655142,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7544400666418815,
+          "ep": 0.01888980414917367,
+          "ic_inferior": 0.7174167308344858,
+          "ic_superior": 0.7914634024492772,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 17.52978371023302
+    },
+    {
+      "janela": "2016",
+      "faixa": "30–34",
+      "def_ingresso": "c3",
+      "rival": "Preta",
+      "L_total": 0.895087198722921,
+      "ep_L": 0.04901164445211536,
+      "N4_Branca_pct": 29.841969714700006,
+      "N4_rival_pct": 12.192592358998446,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.2843253581497993,
+      "ep_dif": 0.04835940739096339,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.2578484007108434,
+          "ep": 0.01869197775177698,
+          "ic_inferior": 0.22121279751753656,
+          "ic_superior": 0.29448400390415025,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7421515992891565,
+          "ep": 0.018691977751776983,
+          "ic_inferior": 0.7055159960958497,
+          "ic_superior": 0.7787872024824634,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 17.649377355701553
+    },
+    {
+      "janela": "2016",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Parda",
+      "L_total": 0.9431875651382047,
+      "ep_L": 0.02721235568996703,
+      "N4_Branca_pct": 27.421015394094162,
+      "N4_rival_pct": 10.677322922876593,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.30923282146003594,
+      "ep_dif": 0.023700544597894984,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.29082681717191394,
+          "ep": 0.00900556781356493,
+          "ic_inferior": 0.27317622859699353,
+          "ic_superior": 0.30847740574683435,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7091731828280861,
+          "ep": 0.00900556781356493,
+          "ic_inferior": 0.6915225942531656,
+          "ic_superior": 0.7268237714030065,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 16.74369247121757
+    },
+    {
+      "janela": "2016",
+      "faixa": "25–29",
+      "def_ingresso": "c3s",
+      "rival": "Parda",
+      "L_total": 0.9431875651382047,
+      "ep_L": 0.02721235568996703,
+      "N4_Branca_pct": 27.421015394094162,
+      "N4_rival_pct": 10.677322922876593,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.30923282146003594,
+      "ep_dif": 0.023700544597894987,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.29082681717191394,
+          "ep": 0.00900556781356493,
+          "ic_inferior": 0.27317622859699353,
+          "ic_superior": 0.30847740574683435,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7091731828280861,
+          "ep": 0.00900556781356493,
+          "ic_inferior": 0.6915225942531656,
+          "ic_superior": 0.7268237714030065,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 16.74369247121757
+    },
+    {
+      "janela": "2016",
+      "faixa": "30–34",
+      "def_ingresso": "c3",
+      "rival": "Parda",
+      "L_total": 0.9416740609303069,
+      "ep_L": 0.02944021977206124,
+      "N4_Branca_pct": 29.841969714700006,
+      "N4_rival_pct": 11.637605655355825,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.30565508539501723,
+      "ep_dif": 0.014844596473195198,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.34118086949343535,
+          "ep": 0.009893845077078594,
+          "ic_inferior": 0.3217892894737424,
+          "ic_superior": 0.3605724495131283,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.6588191305065647,
+          "ep": 0.009893845077078594,
+          "ic_inferior": 0.6394275504868717,
+          "ic_superior": 0.6782107105262577,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 18.20436405934418
+    },
+    {
+      "janela": "2016",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Indígena",
+      "L_total": 1.4621198903713388,
+      "ep_L": 0.31333068405548176,
+      "N4_Branca_pct": 27.421015394094162,
+      "N4_rival_pct": 6.35466897403032,
+      "soma_parcelas": 1.0,
+      "dominante": "empate entre τ3 e τ4",
+      "dif_maior_segunda": 0.1790850252798687,
+      "ep_dif": 0.21389415986780136,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.24616482389805877,
+          "ep": 0.06244699535500168,
+          "ic_inferior": 0.12377096205951543,
+          "ic_superior": 0.3685586857366021,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7538351761019413,
+          "ep": 0.06244699535500168,
+          "ic_inferior": 0.6314413142633979,
+          "ic_superior": 0.8762290379404847,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 21.06634642006384
+    },
+    {
+      "janela": "2016",
+      "faixa": "25–29",
+      "def_ingresso": "c3s",
+      "rival": "Indígena",
+      "L_total": 1.4621198903713388,
+      "ep_L": 0.31333068405548176,
+      "N4_Branca_pct": 27.421015394094162,
+      "N4_rival_pct": 6.35466897403032,
+      "soma_parcelas": 1.0,
+      "dominante": "empate entre τ3 e τ4",
+      "dif_maior_segunda": 0.1790850252798687,
+      "ep_dif": 0.2138941598678014,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.24616482389805877,
+          "ep": 0.06244699535500168,
+          "ic_inferior": 0.12377096205951543,
+          "ic_superior": 0.3685586857366021,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7538351761019413,
+          "ep": 0.06244699535500168,
+          "ic_inferior": 0.6314413142633979,
+          "ic_superior": 0.8762290379404847,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 21.06634642006384
+    },
+    {
+      "janela": "2016",
+      "faixa": "30–34",
+      "def_ingresso": "c3",
+      "rival": "Indígena",
+      "L_total": 0.5885872340154084,
+      "ep_L": 0.1894253976781396,
+      "N4_Branca_pct": 29.841969714700006,
+      "N4_rival_pct": 16.565604842187316,
+      "soma_parcelas": 0.9999999999999999,
+      "dominante": "empate entre τ3 e τ1",
+      "dif_maior_segunda": 0.36727507607455645,
+      "ep_dif": 0.1987189163875002,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.34949334702716145,
+          "ep": 0.12866997408465103,
+          "ic_inferior": 0.09730483192954331,
+          "ic_superior": 0.6016818621247796,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.6505066529728385,
+          "ep": 0.12866997408465103,
+          "ic_inferior": 0.39831813787522036,
+          "ic_superior": 0.9026951680704567,
+          "decide": false
+        }
+      },
+      "decisao_H2_H3": "não decidido (nenhuma soma ≥ 50% com IC excluindo 50%)",
+      "soma_shapley_pp": 13.276364872512689
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Negra",
+      "L_total": 0.7582213063660994,
+      "ep_L": 0.022967995549755482,
+      "N4_Branca_pct": 34.80487292836618,
+      "N4_rival_pct": 16.306048250307736,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.3229659999054225,
+      "ep_dif": 0.031456526650789046,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.20242630492316233,
+          "ep": 0.008217096223459917,
+          "ic_inferior": 0.1863210922676808,
+          "ic_superior": 0.21853151757864386,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7975736950768377,
+          "ep": 0.008217096223459917,
+          "ic_inferior": 0.7814684824213562,
+          "ic_superior": 0.8136789077323192,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 18.498824678058448
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "25–29",
+      "def_ingresso": "c3s",
+      "rival": "Negra",
+      "L_total": 0.7582213063660994,
+      "ep_L": 0.022967995549755482,
+      "N4_Branca_pct": 34.80487292836618,
+      "N4_rival_pct": 16.306048250307736,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.3229659999054225,
+      "ep_dif": 0.03145652665078905,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.20242630492316233,
+          "ep": 0.008217096223459917,
+          "ic_inferior": 0.1863210922676808,
+          "ic_superior": 0.21853151757864386,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7975736950768377,
+          "ep": 0.008217096223459917,
+          "ic_inferior": 0.7814684824213562,
+          "ic_superior": 0.8136789077323192,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 18.498824678058448
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "30–34",
+      "def_ingresso": "c3",
+      "rival": "Negra",
+      "L_total": 0.7328267434976006,
+      "ep_L": 0.02344552745705336,
+      "N4_Branca_pct": 39.86492290430349,
+      "N4_rival_pct": 19.157036100493112,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.4250526730696922,
+      "ep_dif": 0.023020672011313404,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.24738130771419978,
+          "ep": 0.009425592810871982,
+          "ic_inferior": 0.22890748527195104,
+          "ic_superior": 0.2658551301564485,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7526186922858003,
+          "ep": 0.009425592810871982,
+          "ic_inferior": 0.7341448698435515,
+          "ic_superior": 0.771092514728049,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 20.707886803810375
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Preta",
+      "L_total": 0.8222352825847707,
+      "ep_L": 0.0433716433338561,
+      "N4_Branca_pct": 34.80487292836618,
+      "N4_rival_pct": 15.294941014443955,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.26213151207438146,
+      "ep_dif": 0.055711574226460545,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.17866234331229577,
+          "ep": 0.013622558583438483,
+          "ic_inferior": 0.15196261911146935,
+          "ic_superior": 0.2053620675131222,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.8213376566877042,
+          "ep": 0.013622558583438481,
+          "ic_inferior": 0.7946379324868778,
+          "ic_superior": 0.8480373808885306,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 19.509931913922227
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "25–29",
+      "def_ingresso": "c3s",
+      "rival": "Preta",
+      "L_total": 0.8222352825847707,
+      "ep_L": 0.0433716433338561,
+      "N4_Branca_pct": 34.80487292836618,
+      "N4_rival_pct": 15.294941014443955,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.26213151207438146,
+      "ep_dif": 0.055711574226460545,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.17866234331229577,
+          "ep": 0.013622558583438483,
+          "ic_inferior": 0.15196261911146935,
+          "ic_superior": 0.2053620675131222,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.8213376566877042,
+          "ep": 0.013622558583438481,
+          "ic_inferior": 0.7946379324868778,
+          "ic_superior": 0.8480373808885306,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 19.509931913922227
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "30–34",
+      "def_ingresso": "c3",
+      "rival": "Preta",
+      "L_total": 0.7151804814428502,
+      "ep_L": 0.040490896976780606,
+      "N4_Branca_pct": 39.86492290430349,
+      "N4_rival_pct": 19.498086461796664,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.3636261105182901,
+      "ep_dif": 0.04557349477002161,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.21176058290430147,
+          "ep": 0.016026543462122282,
+          "ic_inferior": 0.18034913492187593,
+          "ic_superior": 0.243172030886727,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7882394170956986,
+          "ep": 0.016026543462122286,
+          "ic_inferior": 0.756827969113273,
+          "ic_superior": 0.8196508650781241,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 20.366836442506827
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Parda",
+      "L_total": 0.7432406660419133,
+      "ep_L": 0.024414657914114107,
+      "N4_Branca_pct": 34.80487292836618,
+      "N4_rival_pct": 16.55216216354629,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.33834865738499786,
+      "ep_dif": 0.034049313316465005,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.20867064295446472,
+          "ep": 0.009009718911526318,
+          "ic_inferior": 0.19101191837704373,
+          "ic_superior": 0.2263293675318857,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7913293570455353,
+          "ep": 0.00900971891152632,
+          "ic_inferior": 0.7736706324681143,
+          "ic_superior": 0.8089880816229563,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 18.25271076481989
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "25–29",
+      "def_ingresso": "c3s",
+      "rival": "Parda",
+      "L_total": 0.7432406660419133,
+      "ep_L": 0.024414657914114107,
+      "N4_Branca_pct": 34.80487292836618,
+      "N4_rival_pct": 16.55216216354629,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.33834865738499786,
+      "ep_dif": 0.034049313316465005,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.20867064295446472,
+          "ep": 0.009009718911526318,
+          "ic_inferior": 0.19101191837704373,
+          "ic_superior": 0.2263293675318857,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7913293570455353,
+          "ep": 0.00900971891152632,
+          "ic_inferior": 0.7736706324681143,
+          "ic_superior": 0.8089880816229563,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 18.25271076481989
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "30–34",
+      "def_ingresso": "c3",
+      "rival": "Parda",
+      "L_total": 0.7372553446877799,
+      "ep_L": 0.025606646013146887,
+      "N4_Branca_pct": 39.86492290430349,
+      "N4_rival_pct": 19.072384809374434,
+      "soma_parcelas": 1.0,
+      "dominante": "τ3",
+      "dif_maior_segunda": 0.44061265517838244,
+      "ep_dif": 0.024446559565847525,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.25613150945802393,
+          "ep": 0.010199312394718997,
+          "ic_inferior": 0.23614122449730174,
+          "ic_superior": 0.2761217944187461,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.7438684905419761,
+          "ep": 0.010199312394718997,
+          "ic_inferior": 0.7238782055812539,
+          "ic_superior": 0.7638587755026983,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 20.792538094929053
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "25–29",
+      "def_ingresso": "c3",
+      "rival": "Indígena",
+      "L_total": 1.0659586986218539,
+      "ep_L": 0.2725580959523625,
+      "N4_Branca_pct": 34.80487292836618,
+      "N4_rival_pct": 11.986712025469462,
+      "soma_parcelas": 1.0,
+      "dominante": "empate entre τ3 e τ4",
+      "dif_maior_segunda": 0.11811208509222243,
+      "ep_dif": 0.1951310672873902,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.1389187034813241,
+          "ep": 0.04409237356139425,
+          "ic_inferior": 0.052499239308105294,
+          "ic_superior": 0.2253381676545429,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.8610812965186759,
+          "ep": 0.044092373561394255,
+          "ic_inferior": 0.7746618323454572,
+          "ic_superior": 0.9475007606918947,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 22.818160902896715
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "25–29",
+      "def_ingresso": "c3s",
+      "rival": "Indígena",
+      "L_total": 1.0659586986218539,
+      "ep_L": 0.2725580959523625,
+      "N4_Branca_pct": 34.80487292836618,
+      "N4_rival_pct": 11.986712025469462,
+      "soma_parcelas": 1.0,
+      "dominante": "empate entre τ3 e τ4",
+      "dif_maior_segunda": 0.11811208509222243,
+      "ep_dif": 0.1951310672873902,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.1389187034813241,
+          "ep": 0.04409237356139425,
+          "ic_inferior": 0.052499239308105294,
+          "ic_superior": 0.2253381676545429,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.8610812965186759,
+          "ep": 0.044092373561394255,
+          "ic_inferior": 0.7746618323454572,
+          "ic_superior": 0.9475007606918947,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 22.818160902896715
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "faixa": "30–34",
+      "def_ingresso": "c3",
+      "rival": "Indígena",
+      "L_total": 1.1823879423704717,
+      "ep_L": 0.1840870563282806,
+      "N4_Branca_pct": 39.86492290430349,
+      "N4_rival_pct": 12.220426679982483,
+      "soma_parcelas": 1.0,
+      "dominante": "empate entre τ3 e τ4",
+      "dif_maior_segunda": 0.2834585747625729,
+      "ep_dif": 0.15407204532163096,
+      "somas": {
+        "H2 τ1+τ2": {
+          "soma": 0.18297100786205953,
+          "ep": 0.05004389385912781,
+          "ic_inferior": 0.08488677825202384,
+          "ic_superior": 0.2810552374720952,
+          "decide": false
+        },
+        "H3 τ3+τ4": {
+          "soma": 0.8170289921379404,
+          "ep": 0.05004389385912781,
+          "ic_inferior": 0.7189447625279047,
+          "ic_superior": 0.9151132217479762,
+          "decide": true
+        }
+      },
+      "decisao_H2_H3": "H3 (elos do superior ≥ 50%)",
+      "soma_shapley_pp": 27.644496224321006
+    }
+  ]
+}
