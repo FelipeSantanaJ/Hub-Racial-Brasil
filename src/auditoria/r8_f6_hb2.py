@@ -38,9 +38,9 @@ def indicadores(d: pd.DataFrame) -> dict[str, np.ndarray]:
     """Cada indicador: array float com NaN onde o quesito está em branco (fora do denominador, contado)."""
     def cat(col, sim, validos=None):
         v = d[col].astype("string").fillna("").str.strip()
-        y = v.isin(sim).astype(float).to_numpy()
+        y = np.array(v.isin(sim).to_numpy(dtype=bool), dtype=float)
         ok = (v != "") if validos is None else v.isin(validos)
-        y[~ok.to_numpy()] = np.nan
+        y[~ok.to_numpy(dtype=bool)] = np.nan
         return y
 
     out = {"I1": cat("D0260", ["1"]), "I1b": cat("D0300", ["1"]),

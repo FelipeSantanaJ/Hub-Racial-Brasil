@@ -6,6 +6,7 @@ Uso: python -m src.auditoria.r8_f6_fichas [SA0 HB0 VI0]
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -842,9 +843,115 @@ correspondente lá; a limitação agora está no `_meta.json` (`indicadores`, `q
 Z = 1.959963984540054
 FATOR_EMD = 2.80
 
+HB2_NOME = {"I1": "água da rede geral", "I1b": "água encanada dentro de casa", "I2": "esgoto adequado (sobre todos)",
+            "I2s": "esgoto adequado (só com banheiro/sanitário)", "I3": "banheiro exclusivo com chuveiro e vaso",
+            "I4": "lixo coletado", "I5": "parede de alvenaria ou taipa com revestimento",
+            "I6": "adensamento > 2 por dormitório", "I7": "próprio", "I7b": "alugado", "I7c": "cedido ou outra"}
+
+
+def hb2() -> None:
+    a = pd.read_csv(A / "r8_f6_hb2_amostra.csv", dtype={"nivel": str})
+    fdr = pd.read_csv(A / "r8_f6_hb2_fdr.csv")
+    u = pd.read_csv(A / "r8_f6_hb2_universo.csv", dtype={"nivel": str})
+    dc = pd.read_csv(A / "r8_f6_hb2_universo_decomp.csv")
+    ps = pd.read_csv(A / "r8_f6_hb2_pessoas.csv", dtype={"nivel": str, "cor": str})
+    dec = json.loads((A / "r8_f6_hb2_decisao.json").read_text(encoding="utf-8"))
+    br = a[a.nivel == "BR"].set_index(["ind", "est"])
+    pp = lambda v, n=1: f(100 * v, n)  # noqa: E731
+    q = fdr.set_index("teste")["q"]
+
+    lin = []
+    for j, nome in HB2_NOME.items():
+        dfr = br.loc[(j, "dif")]
+        lin.append([f"{j} {nome}", pp(br.loc[(j, "B"), "valor"]), pp(br.loc[(j, "P"), "valor"]),
+                    pp(br.loc[(j, "Pa"), "valor"]), pp(br.loc[(j, "N"), "valor"]), pp(br.loc[(j, "I"), "valor"]),
+                    f"{pp(dfr.valor)} [{pp(dfr.ic_lo)}; {pp(dfr.ic_hi)}]", pp(FATOR_EMD * dfr.ep, 2),
+                    f(q[f"dif {j}"], 3) if f"dif {j}" in q.index else "—"])
+    tab_nac = tab(["indicador", "Branca", "Preta", "Parda", "Negra", "Indígena", "N − B (p.p.) [IC]", "EMD (p.p.)",
+                   "q BH"], lin)
+    lin = []
+    for j in ("I1", "I2", "I3", "I4"):
+        w = dec["W"][j]
+        lin.append([f"{j} {HB2_NOME[j]}", pp(br.loc[(j, 'delta'), 'valor']), pp(br.loc[(j, 'entre'), 'valor']),
+                    pp(br.loc[(j, 'dentro'), 'valor']), f"{f(w['W'], 3)} [{f(w['lo'], 3)}; {f(w['hi'], 3)}]",
+                    f(q[f"W {j}"], 3), f"**{w['classe']}**"])
+    tab_w = tab(["indicador", "Δ N − B (p.p.)", "entre células", "dentro das células", "W [IC 95%]", "q BH (W = 0,5)",
+                 "regra §5"], lin)
+    lin = []
+    for j in ("I1", "I2", "I3", "I4"):
+        for versao in ("responsavel", "exposicao_pop"):
+            r1 = dc[(dc.ind == j) & (dc.versao == versao) & (dc.X == 1)].iloc[0]
+            r2 = dc[(dc.ind == j) & (dc.versao == versao) & (dc.X == 2)].iloc[0]
+            faixa = lambda k, n=1: f"{pp(r1[k], n)} / {pp(r2[k], n)}"  # noqa: E731
+            lin.append([f"{j} {HB2_NOME[j]}", "domicílios (cor do resp.)" if versao == "responsavel"
+                        else "exposição (população)", faixa("delta"), faixa("entre_mun"), faixa("entre_setor"),
+                        faixa("dentro_setor"), f"{f(r1.W_mun, 3)} / {f(r2.W_mun, 3)}"])
+    tab_u = tab(["indicador", "versão", "Δ N − B (p.p.)", "entre municípios", "entre setores do município",
+                 "dentro do setor", "W_mun"], lin)
+    ecol = dec["H3_ecologico"]
+    tab_e = tab(["indicador", "W_mun X = 1", "W_mun X = 2", "classe (§5, Desvio 66 a)"],
+                [[f"{j} {HB2_NOME[j]}", f(v["W_mun_X1"], 3), f(v["W_mun_X2"], 3), f"**{v['classe']}**"]
+                 for j, v in ecol.items()])
+    ub = u[u.nivel == "BR"]
+    tab_ub = tab(["indicador", "X", "Branca", "Preta", "Parda", "Negra", "N − B (p.p.)"],
+                 [[f"{r.ind} {HB2_NOME[r.ind]}", r.X, pp(r.p_B), pp(r.p_P), pp(r.p_Pa), pp(r.p_N), pp(r.dif)]
+                  for r in ub.itertuples()])
+    uf = a[(a.nivel != "BR") & (a.est == "dif") & a.ind.isin(["I1", "I2", "I4", "I7"])]
+    piv = uf.assign(txt=[pp(v) if p else "s" for v, p in zip(uf.valor, uf.publicavel)]).pivot(
+        index="nivel", columns="ind", values="txt")
+    tab_uf = tab(["UF", "I1 N − B", "I2 N − B", "I4 N − B", "I7 N − B"],
+                 [[SIGLA.get(i, i), *[piv.loc[i, j] for j in ("I1", "I2", "I4", "I7")]] for i in piv.index])
+    pb = ps[ps.nivel == "BR"].pivot(index="ind", columns="cor", values="p")
+    tab_p = tab(["indicador (pessoas, própria cor)", "Branca", "Preta", "Parda", "Indígena"],
+                [[f"{j} {HB2_NOME[j]}", pp(pb.loc[j, '1']), pp(pb.loc[j, '2']), pp(pb.loc[j, '4']), pp(pb.loc[j, '5'])]
+                 for j in ("I1", "I2", "I7")])
+    ma, mb = dec["meta_amostra"], dec["meta_universo"]
+    s10 = f"""**Rodada em 20/11/2026** (leituras da §13 em f3cd65f/9333954; Desvios 65 (a) e 66 (a) decididos antes de rodar;
+código e verificação em 407dda3, antes de qualquer resultado). Gerador: `src/auditoria/r8_f6_hb2.py`.
+
+**Amostra pública** [VERIFICADO]: {mil(ma['dom_amostra'])} domicílios particulares permanentes ocupados,
+{mil(ma['dom_com_cor_resp'])} com cor do responsável declarada; {ma['celulas']} células UF × situação × tipo de setor.
+EP por bootstrap de domicílios dentro de UF × situação ({dec['B_REP']} réplicas) = **piso** (sem conglomerado).
+Proporção de domicílios pela cor do responsável (%); diferença Negra − Branca em p.p.:
+
+{tab_nac}
+
+**Entre × dentro das células UF × situação × tipo de setor (regra §5)** [VERIFICADO]:
+
+{tab_w}
+
+**Universo (agregados por setor, cor do responsável), Brasil, X = 1 e X = 2** [VERIFICADO]:
+
+{tab_ub}
+
+**Decomposição do universo em 3 níveis** (X = 1 / X = 2; Desvio 65 (a)). Ecológico no sentido de usar contagens agregadas
+por setor; as parcelas são exatas dentro de cada ponta, exceto pelo sigilo (Desvio 66):
+
+{tab_u}
+
+{tab_e}
+
+**Por UF, amostra (N − B em p.p.; "s" = suprimido por n_kish < 30 ou CV > 30%), descritivo:**
+
+{tab_uf}
+
+**Sensibilidade por pessoas (própria cor), Brasil (%):**
+
+{tab_p}
+
+Universo: {mil(mb['setores'])} setores.
+
+{verif('r8_f6_verif_hb2.csv', 'HB2')}
+"""
+    s11 = f"""{PROPOSTA}
+
+_(a redigir depois dos resultados)_
+"""
+    escrever("HB2", s10, s11)
+
 
 def main(ids: list[str]) -> None:
-    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1, "SA2": sa2, "SA3": sa3, "HB1": hb1}
+    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1, "SA2": sa2, "SA3": sa3, "HB1": hb1, "HB2": hb2}
     for i in ids or list(fun):
         fun[i]()
         print(i, "ok")
