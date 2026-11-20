@@ -330,15 +330,18 @@ def pnadc_ano(ano: int, ufs_fora: set[str]) -> tuple[pd.DataFrame, int]:
     return df, k
 
 
-def serie_pnadc(tot) -> pd.DataFrame:
+def serie_pnadc(tot, recorte: str = "todas", filtro=None) -> pd.DataFrame:
+    """Série (iii). `recorte`: chave da SA0/VI0 para as UFs fora; `filtro(d) -> máscara` restringe a causa (VI1)."""
     w = tot.groupby(["a", "sexo"])["v"].sum().reindex(CEL_AS).to_numpy(float)
     w = w / w.sum()
     fora = fora_sa0()
     linhas = []
     for ano in range(2015, 2025):
-        excl = fora.get(("todas", ano), set())
+        excl = fora.get((recorte, ano), set())
         ufs = [u for u in UFS if u not in excl]
         d = validos(obitos([ano]))
+        if filtro is not None:
+            d = d[filtro(d)]
         m, k = pnadc_ano(ano, excl)
         m["col"] = m["raca"] + "|" + m["a"].astype(str) + "|" + m["sexo"]
         cols = [f"{r}|{a}|{s}" for r in ("Negra", "Branca") for a, s in CEL_AS]
