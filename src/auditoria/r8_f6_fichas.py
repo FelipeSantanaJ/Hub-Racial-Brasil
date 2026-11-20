@@ -626,12 +626,100 @@ um deles como < 1 ano por outro campo [HIPÓTESE]). As cinco cores batem exatame
     escrever("SA2", s10, s11)
 
 
+# --------------------------------------------------------------------------------------------------- SA3
+NOME_A = {"A1": "A1 autoavaliação ruim/muito ruim", "A2": "A2 consultou médico (12 meses)", "A3": "A3 plano de saúde médico"}
+
+
+def sa3() -> None:
+    r = pd.read_csv(A / "r8_f6_sa3_resultados.csv")
+    ds = pd.read_csv(A / "r8_f6_sa3_descartes.csv")
+    pp = lambda v, n=1: f(100 * v, n)  # noqa: E731
+
+    def row(ano, a, raca="Negra", padr="idade x sexo x UF"):
+        return r[(r.ano == ano) & (r.A == a) & (r.raca == raca) & (r.padronizacao == padr)].iloc[0]
+
+    lin = []
+    for a in ("A1", "A2", "A3"):
+        x = row(2019, a)
+        lin.append([NOME_A[a], pp(x.p_a), pp(x.p_b), f"{pp(x.delta_b)} [{pp(x.b_inf)}; {pp(x.b_sup)}]",
+                    f"{pp(x.delta_p)} [{pp(x.p_inf)}; {pp(x.p_sup)}]", f"{f(x.R, 2)} [{f(x.R_inf, 2)}; {f(x.R_sup, 2)}]",
+                    f"{x.q_bh:.1e}", pp(x.emd_pp, 2), f"**{x.saida}**"])
+    tab_r = tab(["quesito (2019, 18+)", "% Negra", "% Branca", "Δ_b [IC] (p.p.)", "Δ_p [IC] (p.p.)", "R = Δ_p ÷ Δ_b [IC]",
+                 "q (BH, 3)", "EMD (p.p.)", "saída"], lin)
+    lin_g = []
+    for ano in (2019, 2013):
+        for a in ("A1", "A2", "A3"):
+            for raca in ("Preta", "Parda", "Indigena"):
+                x = row(ano, a, raca)
+                lin_g.append([ano, a, raca.replace("Indigena", "Indígena"), pp(x.p_a), pp(x.delta_b), pp(x.delta_p),
+                              "sim" if x.publicavel else "não"])
+    tab_g = tab(["ano", "quesito", "grupo (÷ Branca)", "%", "Δ_b (p.p.)", "Δ_p (p.p.)", "publicável"], lin_g)
+    lin_m = []
+    for ano in (2019, 2013):
+        for a in ("A1", "A2", "A3"):
+            x, m = row(ano, a), row(ano, a, padr="idade x sexo x UF x escolaridade x renda")
+            lin_m.append([ano, a, pp(x.delta_b), pp(x.delta_p), f"{pp(m.delta_p)} [{pp(m.p_inf)}; {pp(m.p_sup)}]",
+                          int(m.estratos_fora)])
+    tab_m = tab(["ano", "quesito", "Δ_b", "Δ_p (idade × sexo × UF)", "com escolaridade e renda [IC]", "estratos fora"],
+                lin_m)
+    a1_13, a1_19 = row(2013, "A1"), row(2019, "A1")
+    a2, a3 = row(2019, "A2"), row(2019, "A3")
+    s10 = f"""**Rodada em 20/11/2026** (`src/auditoria/r8_f6_sa3.py`; leituras da §13 em 50cf0ad; código em 3fb4242). Linhas
+válidas 2019: A1 {mil(ds[(ds.ano == 2019) & (ds.A == 'A1')].linhas_validas.iloc[0])} adultos selecionados; A2/A3
+{mil(ds[(ds.ano == 2019) & (ds.A == 'A2')].linhas_validas.iloc[0])} moradores 18+; nenhuma resposta ignorada nos três
+quesitos. Nenhum estrato de UPA única.
+
+**Regras pré-fixadas (2019, Negra − Branca, padronização direta por idade × sexo × UF)** [VERIFICADO]:
+
+{tab_r}
+
+- **A1:** {pp(a1_19.p_a)}% dos adultos negros avaliam a saúde como ruim ou muito ruim, contra {pp(a1_19.p_b)}% dos brancos; a
+  diferença quase não muda com idade, sexo e UF (R {f(a1_19.R, 2)}) → **"persiste"**, H1 não refutada. É percepção
+  declarada (viés de reporte possível), não estado de saúde medido.
+- **A2:** a diferença de consulta médica ({pp(a2.delta_b)} p.p.) cai a {pp(a2.delta_p)} p.p. entre pessoas de mesma idade,
+  sexo e UF (R {f(a2.R, 2)}, IC abaixo de 0,5) → **"acompanha a composição"**, H2 não refutada; a diferença
+  padronizada que sobra ainda exclui 0.
+- **A3:** plano de saúde médico: {pp(a3.p_a)}% × {pp(a3.p_b)}%; {pp(a3.delta_b)} → {pp(a3.delta_p)} p.p. (R {f(a3.R, 2)})
+  → **"persiste"**.
+- **H3** (descritiva): |Δ_p| do plano ({pp(abs(a3.delta_p))} p.p.) é {f(abs(a3.delta_p) / abs(a2.delta_p), 0)} vezes o da consulta
+  ({pp(abs(a2.delta_p))} p.p.) — o padrão que H3 prevê; não identifica o papel do SUS.
+
+**Preta, Parda e Indígena ÷ Branca** (fora da regra) [VERIFICADO]:
+
+{tab_g}
+
+**Com escolaridade e quintil de renda domiciliar per capita (mediadoras; fora da regra)** — a diferença fica **associada a**
+escolaridade e renda; o que sobra não é discriminação medida nem ausência dela [VERIFICADO]:
+
+{tab_m}
+
+**2013 × 2019** (só A1, redação igual): Δ_p {pp(a1_13.delta_p)} p.p. (2013) e {pp(a1_19.delta_p)} p.p. (2019); os ICs se
+sobrepõem — não se afirma mudança. A2 e A3 de 2013 aparecem nas tabelas só como descrição (quesitos diferentes; A3 2013 =
+plano "médico ou odontológico").
+
+{verif('r8_f6_verif_sa3.csv', 'SA3')} Inclui 16 âncoras do IBGE (SIDRA 4756, 5061, 7573; cópia da resposta em
+`docs/auditoria/r8_f6_sa3_sidra.json`), todas dentro de 0,05 p.p. do valor publicado.
+"""
+    s11 = f"""{PROPOSTA}
+
+1. "Na PNS 2019, {pp(a1_19.p_a, 0)}% dos adultos negros e {pp(a1_19.p_b, 0)}% dos brancos avaliavam a própria saúde como
+   ruim ou muito ruim; a diferença se mantém entre pessoas de mesma idade, sexo e UF." (sempre "avaliavam"; nunca
+   "têm saúde pior")
+2. "{pp(a3.p_a, 0)}% dos adultos negros e {pp(a3.p_b, 0)}% dos brancos tinham plano de saúde médico em 2019; entre pessoas de
+   mesma idade, sexo e UF, a diferença ainda é de {pp(abs(a3.delta_p), 0)} pontos."
+3. "A diferença na consulta ao médico nos últimos 12 meses ({pp(abs(a2.delta_b), 1)} pontos) cai para {pp(abs(a2.delta_p), 1)}
+   entre pessoas de mesma idade, sexo e UF." (sem "o SUS iguala")
+4. Com escolaridade e renda: só "associado a", ao lado, nunca como explicação.
+"""
+    escrever("SA3", s10, s11)
+
+
 Z = 1.959963984540054
 FATOR_EMD = 2.80
 
 
 def main(ids: list[str]) -> None:
-    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1, "SA2": sa2}
+    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1, "SA2": sa2, "SA3": sa3}
     for i in ids or list(fun):
         fun[i]()
         print(i, "ok")

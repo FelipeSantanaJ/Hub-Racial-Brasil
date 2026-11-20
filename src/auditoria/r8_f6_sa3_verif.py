@@ -56,7 +56,7 @@ con.sql(f"""create table p as
 select {s('V0001')} uf, {s('V0024')} est, {s('UPA_PNS')} upa, {s('C006')} sexo, try_cast({s('C008')} as int) idade,
        {s('C009')} cor, {s('M001')} m001, try_cast({s('V00281')} as double) w1, try_cast({s('V00291')} as double) ws,
        {s('N001')} n001, {s('J01101')} j, {s('I00102')} i
-from read_csv('{txt.as_posix()}', columns = {{'l': 'VARCHAR'}}, header = false, delim = '\\x01', quote = '',
+from read_csv('{txt.as_posix()}', columns = {{'l': 'VARCHAR'}}, header = false, delim = '{chr(1)}', quote = '',
               encoding = 'latin-1')""")
 con.sql("""create table u as
 select 'A1' a, uf, est, upa, sexo, idade, cor, ws w, (n001 in ('4','5'))::double y from p
