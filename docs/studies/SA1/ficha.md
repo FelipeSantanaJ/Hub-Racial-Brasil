@@ -110,7 +110,7 @@ saiu por população zero. Todos os números desta seção são [VERIFICADO] (sc
 | Grupo | % cor ign. | óbitos Negra | óbitos Branca | R_b | R_as | R_asu | IC 95% R_asu | q (BH) | EMD ln R_asu | UF fora (SA0) | regra | hipótese |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | todas as causas | 1,9 | 698.842 | 775.575 | 0,708 | 0,953 | 0,947 | [0,944; 0,950] | 6.5e-197 | 0,005 | ES | **persiste** | H3 |
-| circulatórias | 1,7 | 180.864 | 202.257 | 0,703 | 0,996 | 0,992 | [0,986; 0,999] | 3.9e-02 | 0,010 | ES | **persiste** | H3 |
+| circulatórias | 1,7 | 180.864 | 202.257 | 0,703 | 0,996 | 0,992 | [0,986; 0,999] | 3.9e-02 | 0,010 | ES | **persiste, dentro da margem de ±5%** | nenhuma (Desvio 59) |
 | neoplasias | 1,8 | 98.980 | 134.667 | 0,578 | 0,764 | 0,803 | [0,795; 0,810] | 0.0e+00 | 0,013 | ES | **persiste** | H3 |
 | externas | 1,4 | 91.318 | 57.143 | 1,251 | 1,305 | 1,268 | [1,254; 1,282] | 0.0e+00 | 0,016 | — | **persiste** | H1 |
 | infecciosas (inclui covid) | 2,1 | 57.267 | 68.512 | 0,657 | 0,897 | 0,905 | [0,894; 0,916] | 3.6e-57 | 0,017 | ES | **persiste** | H3 |
@@ -129,10 +129,13 @@ saiu por população zero. Todos os números desta seção são [VERIFICADO] (sc
 - **Endócrinas:** "acompanha a composição" (H2): a bruta 0,757 vira 1,074
   com idade × sexo (troca de sinal) e 1,003 com UF.
 - **Circulatórias — sobreposição na regra (Desvio 59):** IC da R_asu [0,9855; 0,9994] exclui 1
-  **e** cabe em [0,95; 1,05]. O §5 não diz qual saída prevalece; o código aplicou "persiste" primeiro (ordem do texto).
-  Além disso, a sensibilidade (i) troca o lado de 1 (R_asu 1,015).
-  Leitura de H para circulatórias fica **pendente do Felipe**.
-- **Neoplasias, respiratórias, infecciosas:** "persiste" com R_asu < 1 (H3) em todas as sensibilidades.
+  **e** cabe em [0,95; 1,05]. O §5 não diz qual saída prevalece. Desvio 59 decidido pelo Felipe
+  (20/11/2026, "siga com suas recomendações") → (c): rótulo próprio "persiste, dentro da margem de ±5%", **sem
+  H1/H2/H3** e sem frase pública. **Ajuste da regra feito depois de ver o resultado** (marcado); vale para principal e
+  sensibilidades, e não muda a saída de nenhuma outra causa no principal. A sensibilidade (i) troca o lado de 1 (R_asu
+  1,015).
+- **Neoplasias, respiratórias, infecciosas:** "persiste" com R_asu < 1 (H3); nas sensibilidades,
+  sempre abaixo de 1 (infecciosas (i) e todas as causas (i), 2022–2024, caem na margem de ±5%).
 
 **Outras raças ÷ Branca (nacional; Indígena só nacional):**
 
@@ -161,14 +164,14 @@ Negra 6,16%, Preta 6,94%, Parda
 
 | Grupo | Sensibilidade | R_as | R_asu | IC 95% R_asu | regra (sem FDR) |
 |---|---|---|---|---|---|
-| todas as causas | (i) óbitos 2022–2024 ÷ 3 × Censo | 0,972 | 0,967 | [0,963; 0,970] | persiste |
+| todas as causas | (i) óbitos 2022–2024 ÷ 3 × Censo | 0,972 | 0,967 | [0,963; 0,970] | persiste, dentro da margem de ±5% |
 | todas as causas | (ii) ignorados repartidos | 0,958 | 0,948 | [0,945; 0,952] | persiste |
 | todas as causas | com UFs fora pela SA0 | 0,954 | 0,949 | [0,945; 0,952] | persiste |
 | todas as causas | só 5 anos ou mais | 0,948 | 0,943 | [0,940; 0,946] | persiste |
-| circulatórias | (i) óbitos 2022–2024 ÷ 3 × Censo | 1,021 | 1,015 | [1,008; 1,023] | persiste |
+| circulatórias | (i) óbitos 2022–2024 ÷ 3 × Censo | 1,021 | 1,015 | [1,008; 1,023] | persiste, dentro da margem de ±5% |
 | circulatórias | (ii) ignorados repartidos | 1,002 | 0,994 | [0,987; 1,001] | acompanha a composição |
 | circulatórias | com UFs fora pela SA0 | 0,997 | 0,994 | [0,987; 1,001] | acompanha a composição |
-| circulatórias | só 5 anos ou mais | 0,996 | 0,993 | [0,986; 0,999] | persiste |
+| circulatórias | só 5 anos ou mais | 0,996 | 0,993 | [0,986; 0,999] | persiste, dentro da margem de ±5% |
 | neoplasias | (i) óbitos 2022–2024 ÷ 3 × Censo | 0,795 | 0,832 | [0,825; 0,840] | persiste |
 | neoplasias | (ii) ignorados repartidos | 0,768 | 0,804 | [0,796; 0,811] | persiste |
 | neoplasias | com UFs fora pela SA0 | 0,765 | 0,804 | [0,797; 0,811] | persiste |
@@ -177,7 +180,7 @@ Negra 6,16%, Preta 6,94%, Parda
 | externas | (ii) ignorados repartidos | 1,308 | 1,269 | [1,255; 1,284] | persiste |
 | externas | com UFs fora pela SA0 | 1,305 | 1,268 | [1,254; 1,282] | persiste |
 | externas | só 5 anos ou mais | 1,308 | 1,270 | [1,256; 1,285] | persiste |
-| infecciosas (inclui covid) | (i) óbitos 2022–2024 ÷ 3 × Censo | 0,985 | 0,982 | [0,968; 0,996] | persiste |
+| infecciosas (inclui covid) | (i) óbitos 2022–2024 ÷ 3 × Censo | 0,985 | 0,982 | [0,968; 0,996] | persiste, dentro da margem de ±5% |
 | infecciosas (inclui covid) | (ii) ignorados repartidos | 0,902 | 0,906 | [0,895; 0,917] | persiste |
 | infecciosas (inclui covid) | com UFs fora pela SA0 | 0,897 | 0,906 | [0,896; 0,918] | persiste |
 | infecciosas (inclui covid) | só 5 anos ou mais | 0,891 | 0,902 | [0,891; 0,913] | persiste |
@@ -259,7 +262,7 @@ afirmação de queda ou alta). [VERIFICADO os valores; INFERIDO a leitura]
 3. **Ponto de parada: limite do dado** — sem linkage óbito × autodeclaração (ou estudo de concordância), (a) e (b) não se
    separam. Não é "fim da explicação".
 
-Verificação independente (`r8_f6_verif_sa1.csv`): **18 de 18** dentro da tolerância (maior diferença 1.4e-15). Inclui as contagens nacionais de óbitos por raça de 2022 conferidas com o
+Verificação independente (`r8_f6_verif_sa1.csv`): **18 de 18** dentro da tolerância (maior diferença 1.3e-15). Inclui as contagens nacionais de óbitos por raça de 2022 conferidas com o
 TabNet/DATASUS (tolerância 0; cópia em `docs/auditoria/r8_f6_sa1_tabnet_2022.txt`).
 <!-- r8f6:sa1:fim -->
 
@@ -277,7 +280,7 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
    (27% padronizando também por UF); entre pardos, 44% maior." (com a % de cor ignorada ao lado; sem causa)
 3. "A razão padronizada Negra ÷ Branca varia entre UFs, de 0,54 a 1,66: abaixo de 1 em todas
    as UFs do Sul e do Sudeste e acima em todas as do Nordeste." (descritivo; nunca como efeito da região)
-4. Circulatórias: nenhuma frase até o Felipe decidir o Desvio 59.
+4. Circulatórias: nenhuma frase pública (Desvio 59 → (c)).
 <!-- r8f6:sa1:s11:fim -->
 
 ## 12. Afirmações proibidas
@@ -297,4 +300,6 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 ## 14. Decisões do Felipe
 
-_(só com o que ele disser)_
+- 20/11/2026 — Desvio 59 (sobreposição de "persiste" e "acompanha a composição" no §5): "siga com suas recomendações" →
+  (c) rótulo próprio "persiste, dentro da margem de ±5%", sem H1/H2/H3 e sem frase pública (circulatórias). Decisão tomada
+  depois de ver o resultado; marcada como tal. §11 segue como proposta (sem aprovação explícita).

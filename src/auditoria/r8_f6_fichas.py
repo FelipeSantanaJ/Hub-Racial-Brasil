@@ -361,10 +361,13 @@ saiu por população zero. Todos os números desta seção são [VERIFICADO] (sc
 - **Endócrinas:** "acompanha a composição" (H2): a bruta {f(p.loc['endocrinas', 'r_b'], 3)} vira {f(p.loc['endocrinas', 'r_as'], 3)}
   com idade × sexo (troca de sinal) e {f(p.loc['endocrinas', 'r_asu'], 3)} com UF.
 - **Circulatórias — sobreposição na regra (Desvio 59):** IC da R_asu {ic(circ.r_asu_ic_inf, circ.r_asu_ic_sup, 4)} exclui 1
-  **e** cabe em [0,95; 1,05]. O §5 não diz qual saída prevalece; o código aplicou "persiste" primeiro (ordem do texto).
-  Além disso, a sensibilidade (i) troca o lado de 1 (R_asu {f(se[(se.grupo == 'circulatorias') & se.sensibilidade.str.startswith('(i)')].r_asu.iloc[0], 3)}).
-  Leitura de H para circulatórias fica **pendente do Felipe**.
-- **Neoplasias, respiratórias, infecciosas:** "persiste" com R_asu < 1 (H3) em todas as sensibilidades.
+  **e** cabe em [0,95; 1,05]. O §5 não diz qual saída prevalece. Desvio 59 decidido pelo Felipe
+  (20/11/2026, "siga com suas recomendações") → (c): rótulo próprio "persiste, dentro da margem de ±5%", **sem
+  H1/H2/H3** e sem frase pública. **Ajuste da regra feito depois de ver o resultado** (marcado); vale para principal e
+  sensibilidades, e não muda a saída de nenhuma outra causa no principal. A sensibilidade (i) troca o lado de 1 (R_asu
+  {f(se[(se.grupo == 'circulatorias') & se.sensibilidade.str.startswith('(i)')].r_asu.iloc[0], 3)}).
+- **Neoplasias, respiratórias, infecciosas:** "persiste" com R_asu < 1 (H3); nas sensibilidades,
+  sempre abaixo de 1 (infecciosas (i) e todas as causas (i), 2022–2024, caem na margem de ±5%).
 
 **Outras raças ÷ Branca (nacional; Indígena só nacional):**
 
@@ -429,7 +432,7 @@ TabNet/DATASUS (tolerância 0; cópia em `docs/auditoria/r8_f6_sa1_tabnet_2022.t
    ({f(100 * (ex.r_asu - 1), 0)}% padronizando também por UF); entre pardos, {f(100 * (pr[(pr.grupo == 'externas') & (pr.raca == 'Parda')].r_as.iloc[0] - 1), 0)}% maior." (com a % de cor ignorada ao lado; sem causa)
 3. "A razão padronizada Negra ÷ Branca varia entre UFs, de {f(pub.r_as.min(), 2)} a {f(pub.r_as.max(), 2)}: abaixo de 1 em todas
    as UFs do Sul e do Sudeste e acima em todas as do Nordeste." (descritivo; nunca como efeito da região)
-4. Circulatórias: nenhuma frase até o Felipe decidir o Desvio 59.
+4. Circulatórias: nenhuma frase pública (Desvio 59 → (c)).
 """
     escrever("SA1", s10, s11)
 

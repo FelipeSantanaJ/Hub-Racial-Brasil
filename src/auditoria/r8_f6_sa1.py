@@ -189,6 +189,8 @@ def regra(r_asu: dict, r_as: float, q: float) -> str:
     lo, hi = r_asu["ic_inf"], r_asu["ic_sup"]
     exclui = lo > 1 or hi < 1
     mesmo_lado = (r_asu["razao"] > 1) == (r_as > 1)
+    if exclui and mesmo_lado and lo >= 0.95 and hi <= 1.05:  # Desvio 59 (c), decidido depois de ver o resultado
+        return "persiste, dentro da margem de ±5%" if q < 0.05 else "indeterminado (FDR)"
     if exclui and mesmo_lado:
         return "persiste" if q < 0.05 else "indeterminado (FDR)"
     if lo >= 0.95 and hi <= 1.05:
@@ -236,7 +238,9 @@ def principal(v22, pop, tot, fora) -> pd.DataFrame:
                    for r in df.itertuples()]
     df["hipotese"] = np.select([(df["regra"] == "persiste") & (df["r_asu"] > 1),
                                 (df["regra"] == "persiste") & (df["r_asu"] < 1),
-                                df["regra"] == "acompanha a composição"], ["H1", "H3", "H2"], "nenhuma (indeterminado)")
+                                df["regra"] == "acompanha a composição",
+                                df["regra"].str.contains("margem")], ["H1", "H3", "H2", "nenhuma (Desvio 59)"],
+                               "nenhuma (indeterminado)")
     return df
 
 
