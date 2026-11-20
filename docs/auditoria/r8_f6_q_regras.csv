@@ -1,0 +1,181 @@
+fonte,recorte,ano,n,pct_ignorado,ufs_acima_10,ufs_com_dado,nacional_acima_10,mais_de_1_3_ufs,decisao
+SIM,15-29,2015,75692,4.2606880515774455,1,27,False,False,utilizável
+SIM,15-29,2016,77431,3.304877891283853,1,27,False,False,utilizável
+SIM,15-29,2017,77266,1.8960474205989697,0,27,False,False,utilizável
+SIM,15-29,2018,71054,2.0125538322965633,1,27,False,False,utilizável
+SIM,15-29,2019,65563,1.7037048335189056,0,27,False,False,utilizável
+SIM,15-29,2020,69595,1.7975429269344063,1,27,False,False,utilizável
+SIM,15-29,2021,72420,1.5921016293841481,0,27,False,False,utilizável
+SIM,15-29,2022,66182,1.243540539723792,0,27,False,False,utilizável
+SIM,15-29,2023,63131,1.1008854603918836,0,27,False,False,utilizável
+SIM,15-29,2024,63285,1.0065576360907007,0,27,False,False,utilizável
+SIM,<1 ano,2015,37501,9.391749553345244,11,27,False,True,nacional não avaliável (> 1/3 das UFs fora)
+SIM,<1 ano,2016,36344,8.204930662557782,12,27,False,True,nacional não avaliável (> 1/3 das UFs fora)
+SIM,<1 ano,2017,36217,7.83609906949775,10,27,False,True,nacional não avaliável (> 1/3 das UFs fora)
+SIM,<1 ano,2018,35857,7.867362021362635,11,27,False,True,nacional não avaliável (> 1/3 das UFs fora)
+SIM,<1 ano,2019,35293,7.514237950868444,11,27,False,True,nacional não avaliável (> 1/3 das UFs fora)
+SIM,<1 ano,2020,31432,7.95049630949351,12,27,False,True,nacional não avaliável (> 1/3 das UFs fora)
+SIM,<1 ano,2021,31850,7.660910518053376,10,27,False,True,nacional não avaliável (> 1/3 das UFs fora)
+SIM,<1 ano,2022,32257,6.079300616920358,12,27,False,True,nacional não avaliável (> 1/3 das UFs fora)
+SIM,<1 ano,2023,32016,6.10944527736132,9,27,False,False,utilizável
+SIM,<1 ano,2024,30020,5.479680213191206,8,27,False,False,utilizável
+SIM,circulatorias,2015,349642,3.9174355483608947,2,27,False,False,utilizável
+SIM,circulatorias,2016,362091,3.4502376474422176,2,27,False,False,utilizável
+SIM,circulatorias,2017,358882,2.8193110827514336,2,27,False,False,utilizável
+SIM,circulatorias,2018,357770,2.5879755149956676,2,27,False,False,utilizável
+SIM,circulatorias,2019,364132,2.3919897180143463,2,27,False,False,utilizável
+SIM,circulatorias,2020,357741,2.3354885238203056,2,27,False,False,utilizável
+SIM,circulatorias,2021,382507,2.1445359169897547,2,27,False,False,utilizável
+SIM,circulatorias,2022,400154,1.681352679218501,1,27,False,False,utilizável
+SIM,circulatorias,2023,388177,1.40837813677781,0,27,False,False,utilizável
+SIM,circulatorias,2024,398605,1.1768542792990555,0,27,False,False,utilizável
+SIM,endocrinas,2015,76235,4.580573227520168,4,27,False,False,utilizável
+SIM,endocrinas,2016,78075,4.204931155939802,2,27,False,False,utilizável
+SIM,endocrinas,2017,79662,3.2411940448394465,2,27,False,False,utilizável
+SIM,endocrinas,2018,81365,2.9447551158360477,2,27,False,False,utilizável
+SIM,endocrinas,2019,83485,2.6879080074264836,2,27,False,False,utilizável
+SIM,endocrinas,2020,92749,2.515391001520232,2,27,False,False,utilizável
+SIM,endocrinas,2021,96818,2.274370468301349,2,27,False,False,utilizável
+SIM,endocrinas,2022,93841,1.8659221449046792,1,27,False,False,utilizável
+SIM,endocrinas,2023,87967,1.502836290881808,0,27,False,False,utilizável
+SIM,endocrinas,2024,90178,1.4305041140854753,0,27,False,False,utilizável
+SIM,externas,2015,152136,4.472314245149077,1,27,False,False,utilizável
+SIM,externas,2016,155861,3.4890062299099838,1,27,False,False,utilizável
+SIM,externas,2017,158657,1.982263625304903,0,27,False,False,utilizável
+SIM,externas,2018,150814,2.111209834630737,1,27,False,False,utilizável
+SIM,externas,2019,142800,1.7086834733893557,0,27,False,False,utilizável
+SIM,externas,2020,146038,1.8851257891781592,1,27,False,False,utilizável
+SIM,externas,2021,149322,1.7003522588767896,1,27,False,False,utilizável
+SIM,externas,2022,152945,1.4266566412762758,0,27,False,False,utilizável
+SIM,externas,2023,154199,1.2769213808131052,0,27,False,False,utilizável
+SIM,externas,2024,159534,1.126405656474482,0,27,False,False,utilizável
+SIM,homicidio,2015,59080,5.228503723764387,1,27,False,False,utilizável
+SIM,homicidio,2016,62517,3.661404098085321,1,27,False,False,utilizável
+SIM,homicidio,2017,65602,2.048718026889424,0,27,False,False,utilizável
+SIM,homicidio,2018,57956,2.3069224929256675,1,27,False,False,utilizável
+SIM,homicidio,2019,45503,1.8020789838032658,0,27,False,False,utilizável
+SIM,homicidio,2020,49868,1.8929975134354697,1,27,False,False,utilizável
+SIM,homicidio,2021,47847,1.713796058269066,1,27,False,False,utilizável
+SIM,homicidio,2022,46409,1.4415307375724535,0,27,False,False,utilizável
+SIM,homicidio,2023,45747,1.3683957417972763,0,27,False,False,utilizável
+SIM,homicidio,2024,42590,1.258511387649683,0,27,False,False,utilizável
+SIM,homicidio 15-29,2015,31264,5.207267144319345,1,27,False,False,utilizável
+SIM,homicidio 15-29,2016,33590,3.3045549270616257,1,27,False,False,utilizável
+SIM,homicidio 15-29,2017,35783,1.7242824805075037,0,27,False,False,utilizável
+SIM,homicidio 15-29,2018,30873,1.8559906714604995,1,27,False,False,utilizável
+SIM,homicidio 15-29,2019,23327,1.3460796501907661,0,27,False,False,utilizável
+SIM,homicidio 15-29,2020,25814,1.5263035562098086,1,27,False,False,utilizável
+SIM,homicidio 15-29,2021,24217,1.2594458438287153,0,27,False,False,utilizável
+SIM,homicidio 15-29,2022,22864,0.9840797760671799,0,27,False,False,utilizável
+SIM,homicidio 15-29,2023,21856,1.0020131771595902,0,27,False,False,utilizável
+SIM,homicidio 15-29,2024,19801,0.8837937477905157,0,27,False,False,utilizável
+SIM,indeterminada Y10-Y34,2015,9810,7.594291539245668,3,27,False,False,utilizável
+SIM,indeterminada Y10-Y34,2016,10274,5.859451041463889,3,27,False,False,utilizável
+SIM,indeterminada Y10-Y34,2017,9799,2.837024186141443,2,27,False,False,utilizável
+SIM,indeterminada Y10-Y34,2018,12310,2.7782290820471163,4,27,False,False,utilizável
+SIM,indeterminada Y10-Y34,2019,16648,1.7539644401729937,2,27,False,False,utilizável
+SIM,indeterminada Y10-Y34,2020,14038,2.6641971790853396,3,27,False,False,utilizável
+SIM,indeterminada Y10-Y34,2021,13843,2.20327963591707,2,27,False,False,utilizável
+SIM,indeterminada Y10-Y34,2022,15533,1.8090516963883345,0,27,False,False,utilizável
+SIM,indeterminada Y10-Y34,2023,13896,1.8134715025906736,2,27,False,False,utilizável
+SIM,indeterminada Y10-Y34,2024,17207,1.371534840471901,0,27,False,False,utilizável
+SIM,infecciosas,2015,55022,4.627240013085675,4,27,False,False,utilizável
+SIM,infecciosas,2016,57188,4.394278519969224,2,27,False,False,utilizável
+SIM,infecciosas,2017,54874,3.4697671028173636,2,27,False,False,utilizável
+SIM,infecciosas,2018,54679,3.317544212586185,2,27,False,False,utilizável
+SIM,infecciosas,2019,56666,2.751208837751032,2,27,False,False,utilizável
+SIM,infecciosas,2020,267287,3.0401777864243305,2,27,False,False,utilizável
+SIM,infecciosas,2021,486667,2.4277380631931074,2,27,False,False,utilizável
+SIM,infecciosas,2022,131800,2.0576631259484066,1,27,False,False,utilizável
+SIM,infecciosas,2023,73442,1.5604150213774135,0,27,False,False,utilizável
+SIM,infecciosas,2024,75370,1.348016452169298,0,27,False,False,utilizável
+SIM,intervencao legal Y35,2015,942,1.2738853503184713,0,17,False,False,utilizável
+SIM,intervencao legal Y35,2016,1374,1.7467248908296944,1,20,False,False,utilizável
+SIM,intervencao legal Y35,2017,1854,1.0787486515641855,2,22,False,False,utilizável
+SIM,intervencao legal Y35,2018,2042,1.9588638589618022,1,25,False,False,utilizável
+SIM,intervencao legal Y35,2019,1470,1.6326530612244898,0,20,False,False,utilizável
+SIM,intervencao legal Y35,2020,2188,1.3254113345521024,0,23,False,False,utilizável
+SIM,intervencao legal Y35,2021,2285,1.0065645514223194,1,24,False,False,utilizável
+SIM,intervencao legal Y35,2022,2041,0.9799118079372856,1,23,False,False,utilizável
+SIM,intervencao legal Y35,2023,2304,0.9548611111111112,0,26,False,False,utilizável
+SIM,intervencao legal Y35,2024,2644,0.7186081694402421,1,26,False,False,utilizável
+SIM,mal definidas,2015,71713,6.976419895974231,3,27,False,False,utilizável
+SIM,mal definidas,2016,75869,5.817922998853287,1,27,False,False,utilizável
+SIM,mal definidas,2017,71822,4.66152432402328,2,27,False,False,utilizável
+SIM,mal definidas,2018,70505,3.243741578611446,1,27,False,False,utilizável
+SIM,mal definidas,2019,74972,2.8824094328549323,2,27,False,False,utilizável
+SIM,mal definidas,2020,90345,2.8247274337262716,2,27,False,False,utilizável
+SIM,mal definidas,2021,94134,2.482631142838932,2,27,False,False,utilizável
+SIM,mal definidas,2022,82597,2.3463321912418125,1,27,False,False,utilizável
+SIM,mal definidas,2023,71128,1.9584411202339445,1,27,False,False,utilizável
+SIM,mal definidas,2024,69088,1.7832329782306624,0,27,False,False,utilizável
+SIM,materno,2015,1707,3.5735207967193907,3,27,False,False,utilizável
+SIM,materno,2016,1647,2.8536733454766243,3,27,False,False,utilizável
+SIM,materno,2017,1698,2.2968197879858656,2,27,False,False,utilizável
+SIM,materno,2018,1639,2.2574740695546063,3,27,False,False,utilizável
+SIM,materno,2019,1561,2.3062139654067906,2,27,False,False,utilizável
+SIM,materno,2020,1964,2.6476578411405294,2,27,False,False,utilizável
+SIM,materno,2021,3024,1.8187830687830688,1,27,False,False,utilizável
+SIM,materno,2022,1368,1.6812865497076024,3,27,False,False,utilizável
+SIM,materno,2023,1318,0.7587253414264037,0,27,False,False,utilizável
+SIM,materno,2024,1326,0.7541478129713424,1,27,False,False,utilizável
+SIM,neoplasias,2015,209780,4.078081799980932,3,27,False,False,utilizável
+SIM,neoplasias,2016,215217,3.76689573779023,2,27,False,False,utilizável
+SIM,neoplasias,2017,221821,2.987093196766762,2,27,False,False,utilizável
+SIM,neoplasias,2018,227920,2.742190242190242,2,27,False,False,utilizável
+SIM,neoplasias,2019,235301,2.4441035099723334,2,27,False,False,utilizável
+SIM,neoplasias,2020,229300,2.4068905364151765,2,27,False,False,utilizável
+SIM,neoplasias,2021,235805,2.2255677360530948,2,27,False,False,utilizável
+SIM,neoplasias,2022,244009,1.779442561544861,1,27,False,False,utilizável
+SIM,neoplasias,2023,255037,1.5076243839129224,1,27,False,False,utilizável
+SIM,neoplasias,2024,264845,1.2429911835224376,0,27,False,False,utilizável
+SIM,respiratorias,2015,149541,4.386088096241164,4,27,False,False,utilizável
+SIM,respiratorias,2016,158041,3.9825108674331346,2,27,False,False,utilizável
+SIM,respiratorias,2017,155620,3.0124662639763526,2,27,False,False,utilizável
+SIM,respiratorias,2018,155190,2.786262001417617,2,27,False,False,utilizável
+SIM,respiratorias,2019,162005,2.525847967655319,2,27,False,False,utilizável
+SIM,respiratorias,2020,148773,2.5562434043811715,2,27,False,False,utilizável
+SIM,respiratorias,2021,142468,2.118370441081506,2,27,False,False,utilizável
+SIM,respiratorias,2022,176073,1.8265151386072822,1,27,False,False,utilizável
+SIM,respiratorias,2023,170132,1.485905061951896,0,27,False,False,utilizável
+SIM,respiratorias,2024,194063,1.248563610786188,0,27,False,False,utilizável
+SIM,todas,2015,1264175,4.5024620800126565,2,27,False,False,utilizável
+SIM,todas,2016,1309774,3.979388810588697,2,27,False,False,utilizável
+SIM,todas,2017,1312663,3.0964535451978152,2,27,False,False,utilizável
+SIM,todas,2018,1316719,2.827634445922023,2,27,False,False,utilizável
+SIM,todas,2019,1349801,2.5524503241588947,2,27,False,False,utilizável
+SIM,todas,2020,1556824,2.6101858655827503,2,27,False,False,utilizável
+SIM,todas,2021,1832649,2.310808016155849,2,27,False,False,utilizável
+SIM,todas,2022,1544266,1.8665825706193104,1,27,False,False,utilizável
+SIM,todas,2023,1465610,1.5750438384017575,1,27,False,False,utilizável
+SIM,todas,2024,1532015,1.3305352754379036,0,27,False,False,utilizável
+SINASC,mae,2015,3017668,5.126508283880136,4,27,False,False,utilizável
+SINASC,mae,2016,2857800,4.723388620617258,4,27,False,False,utilizável
+SINASC,mae,2017,2923535,4.2193782526975045,4,27,False,False,utilizável
+SINASC,mae,2018,2944932,3.621170200194775,3,27,False,False,utilizável
+SINASC,mae,2019,2849146,3.4979604414796572,3,27,False,False,utilizável
+SINASC,mae,2020,2730145,3.356708160189294,2,27,False,False,utilizável
+SINASC,mae,2021,2677101,3.334876046888033,3,27,False,False,utilizável
+SINASC,mae,2022,2561922,2.5959416406900755,1,27,False,False,utilizável
+SINASC,mae,2023,2537576,2.0692582212316006,1,27,False,False,utilizável
+SINASC,mae,2024,2389325,1.9089073273832569,1,27,False,False,utilizável
+SINASC,mae 15-19,2015,520864,5.008025127480494,4,27,False,False,utilizável
+SINASC,mae 15-19,2016,477246,4.685214752978548,5,27,False,False,utilizável
+SINASC,mae 15-19,2017,458777,4.202259485545265,4,27,False,False,utilizável
+SINASC,mae 15-19,2018,434956,3.6199063813351238,2,27,False,False,utilizável
+SINASC,mae 15-19,2019,399922,3.545691409824916,3,27,False,False,utilizável
+SINASC,mae 15-19,2020,364074,3.464680257310327,2,27,False,False,utilizável
+SINASC,mae 15-19,2021,347278,3.4868318753275473,3,27,False,False,utilizável
+SINASC,mae 15-19,2022,301313,2.6294915917998893,2,27,False,False,utilizável
+SINASC,mae 15-19,2023,289340,2.2133130573028272,1,27,False,False,utilizável
+SINASC,mae 15-19,2024,261206,1.9589902222766704,0,27,False,False,utilizável
+SINASC,recem-nascido,2015,3017668,4.44860070756624,4,27,False,False,utilizável
+SINASC,recem-nascido,2016,2857800,4.251312198194415,3,27,False,False,utilizável
+SINASC,recem-nascido,2017,2923535,3.7138601042915513,3,27,False,False,utilizável
+SINASC,recem-nascido,2018,2944932,3.188664458126707,2,27,False,False,utilizável
+SINASC,recem-nascido,2019,2849146,2.631911456976933,2,27,False,False,utilizável
+SINASC,recem-nascido,2020,2730145,2.596235731069229,2,27,False,False,utilizável
+SINASC,recem-nascido,2021,2677101,2.4347232323322876,2,27,False,False,utilizável
+SINASC,recem-nascido,2022,2561922,2.1972175577554665,1,27,False,False,utilizável
+SINASC,recem-nascido,2023,2537576,1.812044250103248,1,27,False,False,utilizável
+SINASC,recem-nascido,2024,2389325,1.4995867033576429,0,27,False,False,utilizável
