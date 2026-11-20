@@ -50,16 +50,16 @@ def sql_base(tmp: Path) -> str:
     duckdb.sql(f"CREATE OR REPLACE TABLE dom AS SELECT {cols(pd_)} FROM {rd.format((tmp / 'DOM2014.TXT').as_posix())}")
 
     def g(c, k, s):  # grupos da §13, reescritos
-        return f"""CASE WHEN CAST({c} AS INT) IN (1,2,3,11,12) THEN 1
-                        WHEN CAST({c} AS INT) IN (4,7) AND {s} = '2' THEN 1
-                        WHEN CAST({c} AS INT) = 4 THEN 2
-                        WHEN CAST({c} AS INT) IN (5,7) THEN CASE WHEN {k} = '1' THEN 3 ELSE 2 END
-                        WHEN CAST({c} AS INT) IN (6,8) THEN CASE WHEN {k} = '1' THEN 4 ELSE 3 END
-                        WHEN CAST({c} AS INT) = 9 THEN CASE WHEN {k} = '1' THEN 5 ELSE 4 END
-                        WHEN CAST({c} AS INT) = 10 THEN 5 END"""
+        return f"""CASE WHEN TRY_CAST({c} AS INT) IN (1,2,3,11,12) THEN 1
+                        WHEN TRY_CAST({c} AS INT) IN (4,7) AND {s} = '2' THEN 1
+                        WHEN TRY_CAST({c} AS INT) = 4 THEN 2
+                        WHEN TRY_CAST({c} AS INT) IN (5,7) THEN CASE WHEN {k} = '1' THEN 3 ELSE 2 END
+                        WHEN TRY_CAST({c} AS INT) IN (6,8) THEN CASE WHEN {k} = '1' THEN 4 ELSE 3 END
+                        WHEN TRY_CAST({c} AS INT) = 9 THEN CASE WHEN {k} = '1' THEN 5 ELSE 4 END
+                        WHEN TRY_CAST({c} AS INT) = 10 THEN 5 END"""
     duckdb.sql(f"""CREATE OR REPLACE TABLE s AS
         SELECT CAST(p.V8005 AS INT) AS idade, CASE WHEN p.V0404 = '2' THEN 1 ELSE 0 END AS branca,
-               CASE WHEN CAST(p.V4745 AS INT) >= 5 THEN 1.0 ELSE 0.0 END AS medio,
+               CASE WHEN TRY_CAST(p.V4745 AS INT) >= 5 THEN 1.0 ELSE 0.0 END AS medio,
                CASE WHEN p.V4745 = '7' THEN 1.0 ELSE 0.0 END AS superior,
                CAST(p.V32039 AS DOUBLE) AS w, p.V0402 = '3' AS filho,
                (p.V32010 = '1' OR p.V32024 = '1') AS morava_algum,
