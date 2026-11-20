@@ -537,3 +537,12 @@ Baixados em 20/11/2026 (curl, FTP do IBGE). Só documentação; nenhum microdado
 | dicionario_PNADC_microdados_2024_visita1_20251119.xls | 267264 | `b47d2dd73d4d13e83fd006a83b0e8377fb32315d067d77a1049c6bbef5581de0` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Documentacao/dicionario_PNADC_microdados_2024_visita1_20251119.xls |
 | dicionario_PNADC_microdados_2025_visita1_20260923.xls | 267264 | `fcc3070313cd3218fa4b004e8197598d453601cc5c1cfbc855438c60c49005f7` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Documentacao/dicionario_PNADC_microdados_2025_visita1_20260923.xls |
 | Observacoes_PNADC_2015_2016_visita1.pdf | 115186 | `fefd7462aa70b38bac6258a3c6795e2a97dd13ce3dedc6d379ed5132ee12644d` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Documentacao/Observacoes_PNADC_2015_2016_visita1.pdf |
+
+### PNADC anual, Visita 1 — pesos replicados V1032001–200, 2019 e 2024 (HB1 item 4) — `pnadc_anual_visita1_rep/`
+
+Baixados em 20/11/2026 por `src/ingestion/pnadc_visita1_replicados.py` (zip apagado após a leitura; só chaves, V1032 e réplicas). Mesma versão da extração v1 (linhas iguais).
+
+| Arquivo | Bytes | SHA-256 | Linhas | Origem (zip; bytes; SHA-256) |
+|---|---|---|---|---|
+| ano=2019/replicados.parquet | 226675858 | `e744e12755abc2981145db6ad94ff5456ac247c7f55551d2504be787e42b8db0` | 443790 | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Dados/PNADC_2019_visita1_20250822.zip; 193339990; f2350f5bd6799f2403c4a0b18b2efb3525594a60250b7ae189a892e87cad4d2e |
+| ano=2024/replicados.parquet | 206571197 | `5f4aede644a76850c8e1781c020555e27ac8cae105dad1444214407143ba776f` | 381815 | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Dados/PNADC_2024_visita1_20251119.zip; 177508095; e6f631a6ecf55f16a486f12f56409be50ca522488ea52dd2b6446de3f63c8b52 |

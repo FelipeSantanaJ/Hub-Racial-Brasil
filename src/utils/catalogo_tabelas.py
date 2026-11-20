@@ -180,7 +180,11 @@ CATALOGO: list[tuple[str, str, str]] = [
      "aluguel estimado, dividido pelos moradores do domicílio", "ibge_pof_2017_18"),
     (r"^(h42_transicoes|h42_atrito_tendencia)$", "Pessoas de 18+ (Branca, Negra, Indígena) observadas em dois trimestres "
      "consecutivos do painel da PNAD Contínua (ligação por UPA, domicílio, grupo de rotação, ordem, sexo e nascimento)", T),
-    (r"^habitacao_.*$", "Moradores (pessoas) da PNAD Contínua anual, Visita 1, tema Habitação: 2016–2019 e 2022–2025",
+    (r"^habitacao_.*_domicilio$", "Domicílios da PNAD Contínua anual, Visita 1, tema Habitação: 2016–2019 e 2022–2025; "
+     "um registro por domicílio (pessoa responsável, V2005 = 01), raça do responsável (V2010), peso V1032",
+     INSUMO_ANUAL_VISITA1_V1),
+    (r"^habitacao_.*$", "Moradores (pessoas) da PNAD Contínua anual, Visita 1, tema Habitação: 2016–2019 e 2022–2025; "
+     "cada morador herda o atributo do domicílio e entra pela própria raça (V2010), peso V1032",
      INSUMO_ANUAL_VISITA1_V1),
     (r"^deflator_ibge$", "Não se aplica (deflatores oficiais do IBGE por UF × trimestre)", "ibge_deflator"),
     (r"^linhas_pobreza_ppc$", "Não se aplica (linhas internacionais de pobreza do Banco Mundial, PPC 2021, convertidas "

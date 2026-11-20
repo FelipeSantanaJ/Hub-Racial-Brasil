@@ -3,8 +3,14 @@
 Constrói indicadores binários/contínuos de precariedade habitacional a partir das
 variáveis S01xxx extraídas por `src/ingestion/extrator_pnadc_visita_anual.py`, e calcula
 o hiato racial (recorte 1: Branca/Preta/Parda/Negra/Indígena) e racial×gênero
-(recorte 2: 10 grupos) desses indicadores, ano a ano, com significância Welch — mesma
-metodologia já usada em toda a Fase 1 (renda/educação/ocupação).
+(recorte 2: 10 grupos) desses indicadores, ano a ano. Inferência design-based
+(`tabela_hiatos_significancia`: linearização de Taylor estrato/UPA, domínios; graus de liberdade
+de Welch–Satterthwaite com n efetivo só no IC e no p) — ver E1 e HB1 (Rumo ao 8, Fase 6).
+
+Unidade e estimando (HB1, regra 5): nas tabelas de pessoas, cada morador herda o atributo do
+domicílio e entra pela PRÓPRIA raça; na tabela `_domicilio`, um registro por domicílio, pela raça
+do responsável. `media` = proporção (fração 0–1) do grupo; `hiato_media` = diferença de
+proporções grupo − referência, em fração (× 100 = p.p.).
 
 Uso:
     python -m src.processing.agregacoes_habitacao
@@ -71,29 +77,46 @@ def construir_indicadores(df: pd.DataFrame) -> pd.DataFrame:
     adequado_antigo = s01012 == "1"
     adequado_novo = s01012a.isin(["1", "2"])
     tem_dado = s01012.notna() | s01012a.notna()
-    df["esgoto_adequado"] = np.where(tem_dado, (adequado_antigo | adequado_novo).astype(float), np.nan)
+    # Universo antigo (até HB1): só quem respondeu o escoadouro, isto é, quem tem banheiro,
+    # sanitário ou buraco. Fica como sensibilidade.
+    df["esgoto_adequado_com_banheiro"] = np.where(
+        tem_dado, (adequado_antigo | adequado_novo).astype(float), np.nan)
+    # Principal (HB1, Desvio 62 b, 20/11/2026): todos. "Não aplicável" (vazio) com ausência de
+    # banheiro e de sanitário/buraco no ano = 0 (não adequado). Vazio com banheiro ou sanitário
+    # declarado continua vazio (falta de resposta, contada no HB1).
+    num = lambda c: pd.to_numeric(df.get(c, col_vazia), errors="coerce")  # noqa: E731
+    sem_inst_2016 = df["ano"].astype(int).eq(2016) & num("S01011").eq(0)
+    sem_inst_novo = (df["ano"].astype(int).ge(2017) & num("S01011A").eq(0)
+                     & num("S01011B").fillna(0).eq(0) & ~df.get("S01011C", col_vazia).eq("1"))
+    sem_instalacao = (sem_inst_2016 | sem_inst_novo) & ~tem_dado
+    df["sem_banheiro_nem_sanitario"] = sem_instalacao.astype(float)
+    df["esgoto_adequado"] = np.where(
+        tem_dado, (adequado_antigo | adequado_novo).astype(float),
+        np.where(sem_instalacao, 0.0, np.nan))
 
     # --- Água de rede geral de distribuição (idêntico em todos os anos, sem harmonização)
     df["agua_rede_geral"] = np.where(df["S01007"].isna(), np.nan, (df["S01007"] == "1").astype(float))
 
     # --- Parede de alvenaria (com ou sem revestimento) vs. taipa/madeira/outro
-    # (idêntico em todos os anos, sem harmonização)
+    # (idêntico em todos os anos, sem harmonização). ATENÇÃO (HB1): o código 1 do dicionário é
+    # "Alvenaria com revestimento / taipa com revestimento" — o indicador INCLUI taipa revestida,
+    # que não é separável; o nome da coluna ficou por compatibilidade, o _meta.json declara.
     df["parede_alvenaria"] = np.where(df["S01002"].isna(), np.nan, df["S01002"].isin(["1", "2"]).astype(float))
 
     # --- Imóvel próprio (pago ou ainda pagando) vs. alugado/cedido/outra condição
     # (idêntico em todos os anos, sem harmonização)
     df["imovel_proprio"] = np.where(df["S01017"].isna(), np.nan, df["S01017"].isin(["1", "2"]).astype(float))
 
-    # --- Tem banheiro de uso exclusivo dos moradores. S01011 (até 2016) conta
-    # "banheiros, sanitários OU buracos para dejeções" numa única pergunta; S01011A
-    # (2017+) conta só banheiro de verdade (chuveiro/vaso), com "usa buraco" separado em
-    # S01011C. Ou seja: só em 2016 esse indicador pode incluir um domicílio com buraco
-    # mas sem banheiro de verdade como "tem banheiro" — diferença pequena (1 de 8 anos),
-    # documentada aqui e em LIMITACOES_E_METODOLOGIA.md, não escondida.
-    banheiro_antigo = pd.to_numeric(df.get("S01011"), errors="coerce")
-    banheiro_novo = pd.to_numeric(df.get("S01011A"), errors="coerce")
-    banheiro = banheiro_antigo.combine_first(banheiro_novo) if banheiro_antigo is not None else banheiro_novo
-    df["tem_banheiro_exclusivo"] = np.where(banheiro.isna(), np.nan, (banheiro >= 1).astype(float))
+    # --- Tem banheiro de uso exclusivo dos moradores. S01011 (só 2016) conta
+    # "banheiros, sanitários OU buracos para dejeções"; S01011A (2017+) conta só banheiro com
+    # chuveiro e vaso, e S01011C (sanitário/buraco) não diz "exclusivo" — não há recodificação
+    # de 2017+ que reproduza o conceito de 2016. HB1, Desvio 63 (a), 20/11/2026: a série
+    # `tem_banheiro_exclusivo` é só 2017+; 2016 vai para um indicador próprio, fora da série.
+    banheiro_2016 = pd.to_numeric(df.get("S01011", col_vazia), errors="coerce")
+    banheiro_novo = pd.to_numeric(df.get("S01011A", col_vazia), errors="coerce")
+    df["tem_banheiro_exclusivo"] = np.where(banheiro_novo.isna(), np.nan, (banheiro_novo >= 1).astype(float))
+    df["tem_banheiro_ou_sanitario_2016"] = np.where(
+        banheiro_2016.isna(), np.nan, (banheiro_2016 >= 1).astype(float))
 
     # --- Adensamento: moradores por cômodo-dormitório. V2001 = pessoas no domicílio,
     # S01006 = cômodos servindo de dormitório (0 tratado como NaN pra evitar divisão por
@@ -113,7 +136,29 @@ def construir_indicadores(df: pd.DataFrame) -> pd.DataFrame:
 INDICADORES = [
     "esgoto_adequado", "agua_rede_geral", "parede_alvenaria",
     "imovel_proprio", "tem_banheiro_exclusivo", "adensamento_excessivo",
+    # HB1 (20/11/2026): sensibilidade do esgoto (universo antigo) e banheiro de 2016 fora da série
+    "esgoto_adequado_com_banheiro", "tem_banheiro_ou_sanitario_2016",
 ]
+
+# Regra 5 (HB1): unidade, estimando e definição de cada indicador, gravados no _meta.json.
+ESTIMANDO = ("media = proporção ponderada (fração 0–1) do grupo; hiato_media = diferença de proporções "
+             "grupo − referência, em fração (× 100 = p.p.); EP por linearização de Taylor estrato/UPA")
+DEFINICOES = {
+    "esgoto_adequado": "rede geral/pluvial ou fossa ligada à rede (S01012 = 1 em 2016–2018; S01012A ∈ {1, 2} em "
+                       "2019+), sobre TODOS; sem banheiro nem sanitário/buraco = 0 (Desvio 62 b)",
+    "esgoto_adequado_com_banheiro": "mesma regra, só entre quem tem banheiro, sanitário ou buraco (universo até "
+                                    "HB1; sensibilidade)",
+    "agua_rede_geral": "S01007 = 1 (rede geral de distribuição)",
+    "parede_alvenaria": "S01002 ∈ {1, 2}: alvenaria com ou sem revestimento OU TAIPA COM REVESTIMENTO (código 1 "
+                        "do IBGE junta as duas)",
+    "imovel_proprio": "S01017 ∈ {1, 2} (próprio já pago ou pagando)",
+    "tem_banheiro_exclusivo": "S01011A ≥ 1 (banheiro com chuveiro e vaso, uso exclusivo), só 2017+",
+    "tem_banheiro_ou_sanitario_2016": "S01011 ≥ 1 (banheiro, sanitário ou buraco de uso exclusivo), só 2016; "
+                                      "conceito diferente, fora da série (Desvio 63 a)",
+    "adensamento_excessivo": "V2001 ÷ S01006 > 2 moradores por dormitório (S01006 = 0 → vazio)",
+}
+QUEBRAS = ("sem 2020–2021 (sem Visita 1); esgoto troca S01012 → S01012A em 2019 (harmonizado); "
+           "banheiro: 2016 fora da série; 2016–2019 × 2022–2025 atravessa a pandemia")
 
 
 def hiato_por_ano(df: pd.DataFrame, col_grupo: str, grupo_referencia: str) -> pd.DataFrame:
@@ -134,13 +179,14 @@ def hiato_por_ano(df: pd.DataFrame, col_grupo: str, grupo_referencia: str) -> pd
     return pd.concat(linhas, ignore_index=True)
 
 
-def _salvar(tabela: pd.DataFrame, destino, familia: list[str]) -> None:
+def _salvar(tabela: pd.DataFrame, destino, familia: list[str], **meta) -> None:
     """Grava com FDR por família e _meta.json (B2/B3 da auditoria). A linha do grupo de
     referência não é um teste (hiato 0, p = 1 por convenção): o p-valor dela vira NaN para
     não entrar no tamanho da família do Benjamini-Hochberg."""
     tabela = tabela.copy()
     tabela.loc[tabela["hiato_media"] == 0, "p_valor"] = np.nan
-    salvar_com_inferencia(tabela, destino, familia=familia)
+    salvar_com_inferencia(tabela, destino, familia=familia, estimando=ESTIMANDO,
+                          indicadores=DEFINICOES, quebras_de_serie=QUEBRAS, **meta)
 
 
 def main() -> None:
@@ -182,7 +228,14 @@ def main() -> None:
             tabela["indicador"] = indicador
             linhas_regiao.append(tabela)
     hiato_regiao = pd.concat(linhas_regiao, ignore_index=True)
-    _salvar(hiato_regiao, OUT_DIR / "habitacao_hiato_regional.parquet", familia=["regiao", "indicador"])
+    _salvar(hiato_regiao, OUT_DIR / "habitacao_hiato_regional.parquet", familia=["regiao", "indicador"],
+            agregacao_temporal=("pooled 2016–2019 e 2022–2025: soma de V1032 dos anos (média dos anos ponderada "
+                                "pela população); UPA repetida entre anos = mesmo conglomerado; banheiro só 2017+"))
+
+    print("Calculando hiato racial por domicílio (raça do responsável)...")
+    dom = df[pd.to_numeric(df["V2005"], errors="coerce") == 1]
+    hiato_dom = hiato_por_ano(dom, col_grupo="raca_cor", grupo_referencia="Branca")
+    _salvar(hiato_dom, OUT_DIR / "habitacao_hiato_racial_domicilio.parquet", familia=["ano", "indicador"])
 
     print("\nResumo 2025, recorte racial (Branca = referência):")
     print(
