@@ -30,7 +30,9 @@ APROVADA = {"EF1": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF1 aprov
             "EF4": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF4 aprovada"; item do EF4.3 incluído com "proposta '
                    'do EF4.3 aprovada, pode incluir na seção 11"; ver seção 14). Texto público só na Fase 8.',
             "EF5": 'Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF5 aprovada"; ver seção 14). Texto público só na '
-                   "Fase 8."}
+                   "Fase 8.",
+            "EF6": 'Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF6 aprovada"; Desvio 51 (a); ver seção 14). Texto '
+                   "público só na Fase 8."}
 JAN = {"2012": "2012", "2016": "2016", "2025T3-2026T2": "2025T3–2026T2"}
 
 
@@ -1171,8 +1173,8 @@ D, limites cruzados, variantes k ± 1 e "ausente = 0", recortes por rede, t e k.
   declarados, a razão é {f(ag['R_N/R_B central'], 2)}, mas, conforme se contem os sem cor, vai de
   {f(dec['R_N/R_B N+'], 2)} a {f(dec['R_N/R_B B+'], 2)}." Nunca "taxa de conclusão". [VERIFICADO]
 - Cotas: só a saída C do C3 (anexo C): "não identificado: o conjunto identificado inclui 0 e +24,9 p.p.", com os dois
-  limites; nenhuma frase de efeito das cotas sobre ingresso ou conclusão (Desvio 51: a §11 nova do G1 ainda não foi
-  aprovada).
+  limites; nenhuma frase de efeito das cotas sobre ingresso ou conclusão (Desvio 51 (a): até o Felipe decidir a §11
+  nova do G1).
 - Ponto de parada: o Censo Superior não acompanha o aluno (sem trajetória individual nem cor estável entre ingresso
   e conclusão); a PNADC não separa abandono de transferência nem diz o curso. Seria preciso o painel de alunos do
   INEP (trajetória por aluno, acesso restrito [a confirmar]) com a cor do ingresso fixada.

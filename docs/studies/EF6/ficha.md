@@ -203,7 +203,7 @@ D, limites cruzados, variantes k ± 1 e "ausente = 0", recortes por rede, t e k.
 ## 11. Afirmações permitidas
 
 <!-- r8f5:ef6:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF6 aprovada"; Desvio 51 (a); ver seção 14). Texto público só na Fase 8.
 
 - Acesso × evasão: "Entre jovens de 25 a 29 anos que terminaram o médio, cerca de 70%
   da diferença Branca × Negra no superior completo (em log) está no ingresso e cerca de
@@ -216,8 +216,8 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
   declarados, a razão é 0,94, mas, conforme se contem os sem cor, vai de
   0,65 a 1,35." Nunca "taxa de conclusão". [VERIFICADO]
 - Cotas: só a saída C do C3 (anexo C): "não identificado: o conjunto identificado inclui 0 e +24,9 p.p.", com os dois
-  limites; nenhuma frase de efeito das cotas sobre ingresso ou conclusão (Desvio 51: a §11 nova do G1 ainda não foi
-  aprovada).
+  limites; nenhuma frase de efeito das cotas sobre ingresso ou conclusão (Desvio 51 (a): até o Felipe decidir a §11
+  nova do G1).
 - Ponto de parada: o Censo Superior não acompanha o aluno (sem trajetória individual nem cor estável entre ingresso
   e conclusão); a PNADC não separa abandono de transferência nem diz o curso. Seria preciso o painel de alunos do
   INEP (trajetória por aluno, acesso restrito [a confirmar]) com a cor do ingresso fixada.
@@ -287,4 +287,7 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 20/11/2026 (antes de rodar): Desvio 50 → (a) "Desvio 50: a" — k da pseudo-coorte pelo grau acadêmico (tecnológico 3,
+  licenciatura 4, bacharelado 5, Medicina 6), com k ± 1 como sensibilidade.
+- 20/11/2026: "seção 11 do EF6 aprovada" — §11 aprovada como redigida (fd2a8c5).
+- 20/11/2026: "Desvio 51: a" — no EF6, as cotas ficam só com a saída C do C3 do anexo C até o Felipe decidir a §11 do G1.
