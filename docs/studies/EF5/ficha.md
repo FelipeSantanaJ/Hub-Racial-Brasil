@@ -335,7 +335,7 @@ sensibilidades de 2016 e com π da Negra.
 ## 11. Afirmações permitidas
 
 <!-- r8f5:ef5:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF5 aprovada"; ver seção 14). Texto público só na Fase 8.
 
 - R1: "Em 2022, a taxa de nascimentos de mães de 15 a 19 anos foi 2,2 vezes maior entre negras do que
   entre brancas (25 UFs; registro de nascimento ÷ Censo, fontes diferentes)" e "entre mulheres de 15 a 29 anos fora da
@@ -378,4 +378,5 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 19/11/2026 (antes de rodar): Desvio 49 → (a) "Seguir a §3: 7 testes" — família BH do EF5 com os 7 testes da §3.
+- 20/11/2026: "seção 11 do EF5 aprovada" — §11 aprovada como redigida (c424c27).
