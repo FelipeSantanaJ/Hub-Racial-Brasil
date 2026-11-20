@@ -141,3 +141,5 @@ condicional por UF da PNADC — descritivo, sem regra.
   morava" como categoria) são principais; a sobra em limites cobre também essa escolha.
 - 19/11/2026: "Desvio 47: (a) Visita 5 de 2025" — EF4.2 com a Visita 5 (renda sem o jovem como no EF2), janela recente
   = ano de 2025.
+- 19/11/2026: "Desvio 48: a" — colunas linearmente dependentes removidas antes do ajuste (QR com pivoteamento;
+  mesmo espaço de colunas), MQO de verificação por `lstsq`; rodada 1 relatada como descartada por bug, com os números ao lado.
