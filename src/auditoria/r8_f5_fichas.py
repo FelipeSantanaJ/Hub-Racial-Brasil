@@ -484,8 +484,170 @@ só exploratória: `r8_f5_ef2_motivo_v3034b_exploratoria.csv`.
     escrever("EF2", sec10, sec11)
 
 
+# ===================================================================================================== #
+def ef3() -> None:
+    P = "r8_f5_ef3_"
+    ser = pd.read_csv(A / f"{P}series.csv")
+    et = pd.read_csv(A / f"{P}etapas.csv")
+    den = pd.read_csv(A / f"{P}dentro.csv")
+    exc = pd.read_csv(A / f"{P}exclusoes.csv")
+    eco = pd.read_csv(A / f"{P}ecologico.csv")
+    qual = pd.read_csv(A / f"{P}ecologico_qualidade.csv")
+    ver = pd.read_csv(A / f"{P}verif.csv")
+    dec = json.loads((A / f"{P}decisao.json").read_text(encoding="utf-8"))
+    pp = lambda x: f(100 * x)  # noqa: E731
+    icp = lambda lo, hi: ic(100 * lo, 100 * hi, 1)  # noqa: E731
+
+    l_ser = [[JAN[r["janela"]], r["recorte"], pp(r["p_branca"]), pp(r["p_negra"]), pp(r["dif_negra_menos_branca"]),
+              icp(r["ic_inferior"], r["ic_superior"]), f(r["p_valor_bh"], 3), "sim" if r["publicavel"] else "não"]
+             for _, r in ser.iterrows()]
+    l_ra = [[JAN[d["janela"]], d["serie_aparecimento"] or "—", f"**{d['classe']}**"] for d in dec["regra_A"]]
+    l_rv = [[JAN[d["janela"]], d["serie_aparecimento"] or "—", d["classe"]] for d in dec["regra_A_v2009_exploratoria"]]
+    l_den = [[JAN[r["janela"]], r["etapa"], pp(r["bruta"]), pp(r["dentro"]), f(r["R"], 2),
+              ic(*json.loads(r["ic_R"]), 2), f(r["pct_negros_fora"], 2), f"**{r['classe']}**"] for _, r in den.iterrows()]
+    l_et = [[JAN[r["janela"]], r["recorte"], pp(r["p_branca"]), pp(r["p_negra"]), pp(r["dif_negra_menos_branca"]),
+             icp(r["ic_inferior"], r["ic_superior"])] for _, r in et.iterrows() if r["grupo"] != "transição"]
+    l_tr = [[JAN[r["janela"]], pp(r["p_branca"]), pp(r["p_negra"]), pp(r["dif_negra_menos_branca"]),
+             icp(r["ic_inferior"], r["ic_superior"])] for _, r in et.iterrows() if r["grupo"] == "transição"]
+    l_ex = [[JAN[r["janela"]], r["raca"], f(r["pct_sem_data_nascimento"], 2), f(r["pct_sem_serie_valida"], 2)]
+            for _, r in exc.iterrows()]
+    pr = eco[eco["amostra"] == "principal (≥ 50% declaradas)"]
+    l_b = [[r["etapa"], r["desfecho"], r["especificacao"], f(r["beta"], 2), ic(r["ic_inferior"], r["ic_superior"], 2),
+            f(r["p_valor_bh"], 3) if pd.notna(r["p_valor_bh"]) else "—", f(r["emd"], 2), f(r["media_y"], 1),
+            f"{int(r['escolas']):,}".replace(",", ".")] for _, r in pr.iterrows()]
+    l_rb = [[d["etapa"], d["desfecho"], f"**{d['classe']}**"] for d in dec["regra_B"]
+            if d["amostra"].startswith("principal")]
+    sens = eco[~eco["amostra"].str.startswith("principal") & (eco["especificacao"] == "b2") &
+               eco["desfecho"].isin(["reprovação", "abandono", "TDI"])]
+    l_sb = [[r["amostra"], r["etapa"], r["desfecho"], f(r["beta"], 2), ic(r["ic_inferior"], r["ic_superior"], 2)]
+            for _, r in sens.iterrows()]
+    l_q = [[r["etapa"], f"{int(r['escolas_com_30+']):,}".replace(",", "."), f(r["pct_escolas_filtro_50"]),
+            f(r["pct_nd_matriculas_todas"]), f(r["pct_nd_matriculas_filtro_50"]), f(r["corr_pct_nd_pct_negra"], 3)]
+           for _, r in qual.iterrows()]
+    pv, ev = ver[ver["tipo"] == "absoluta"], ver[ver["tipo"] == "relativa"]
+    ok = ver["resultado"] == "ok"
+    sec10 = f"""
+Rodado em 19/11/2026 (`src/auditoria/r8_f5_ef3.py`; verificação `src/auditoria/r8_f5_ef3_verif.py`; tabelas em
+`docs/auditoria/r8_f5_ef3_*.csv`; regras em `r8_f5_ef3_decisao.json`). Leituras fixadas antes de rodar: seção 13
+(79cae22); código commitado antes de rodar (84102f9). Desvio 45 (método da verificação do b2) registrado antes de rodar.
+
+**Parte A — distorção idade-série (2+ anos; idade em 31/03), PNADC trimestral, frequenta EF/EM regular, 6–19 anos.**
+Percentuais de quem está em cada série (corte repetido: quem já saiu da escola não entra).
+
+{tab(["Janela", "Série", "Branca %", "Negra %", "N − B (p.p.)", "IC 95%", "q BH (24)", "Publicável"], l_ser)}
+
+Regra A (§5; leitura 4 da §13):
+
+{tab(["Janela", "Série de aparecimento", "Classe"], l_ra)}
+
+Exclusões (% de quem frequenta EF/EM regular): sem data de nascimento e sem série válida (EM 4ª série, não seriado,
+EF de 8 anos em 2016).
+
+{tab(["Janela", "Raça", "Sem data de nascimento %", "Sem série válida %"], l_ex)}
+
+Sensibilidade exploratória (fora do FDR): idade `V2009` para todos, inclusive quem não tem data de nascimento.
+
+{tab(["Janela", "Série de aparecimento", "Classe"], l_rv)}
+
+**Dentro de rede × área × UF (108 células), por etapa.** D_dentro = média das diferenças nas células ponderada pelos
+estudantes negros; R = D_dentro ÷ bruta.
+
+{tab(["Janela", "Etapa", "Bruta (p.p.)", "Dentro (p.p.)", "R", "IC 95% de R", "% negros fora", "Classe"], l_den)}
+
+Por rede e área (descritivo):
+
+{tab(["Janela", "Recorte", "Branca %", "Negra %", "N − B (p.p.)", "IC 95%"], l_et)}
+
+**Transição EF → EM (15–17; frequenta EM ou tem EM completo | EF completo):**
+
+{tab(["Janela", "Branca %", "Negra %", "N − B (p.p.)", "IC 95%"], l_tr)}
+
+**Parte B — ecológica, escola a escola, 2024 (Censo Escolar + indicadores do INEP).** β = p.p. da taxa da escola por
+10 p.p. a mais de matrículas negras (entre as declaradas, Educação Básica inteira); ponderado pelas matrículas da etapa;
+EP CR1 por município. Não há amostra: o EP trata as escolas como realização de uma superpopulação. **Associação entre
+escolas, não diferença entre alunos.**
+
+{tab(["Etapa", "Desfecho", "Esp.", "β", "IC 95%", "q BH (18)", "EMD", "Média da taxa %", "Escolas"], l_b)}
+
+Regra B (§5):
+
+{tab(["Etapa", "Desfecho", "Classe"], l_rb)}
+
+Sensibilidades de filtro (b2; exploratórias):
+
+{tab(["Amostra", "Etapa", "Desfecho", "β", "IC 95%"], l_sb)}
+
+Qualidade do campo cor/raça na amostra analítica (escolas em atividade com ≥ 30 matrículas na etapa):
+
+{tab(["Etapa", "Escolas", "% com ≥ 50% declaradas", "% matrículas sem cor (todas)", "% sem cor (filtro 50%)",
+      "Correlação % sem cor × % negra"], l_q)}
+
+**Hipóteses:** H1 (atraso cedo) {dec['H1']['2016']} em 2016 e {dec['H1']['2025T3-2026T2']} em 2025T3–2026T2; H2
+(atraso tardio) {dec['H2']['2016']} em 2016 e {dec['H2']['2025T3-2026T2']} em 2025T3–2026T2; H3 (onde se estuda):
+"concentrado" em {sum(v == 'não refutada' for v in dec['H3'].values())} de 6 combinações etapa × janela, "persiste
+dentro" em {sum(v == 'refutada' for v in dec['H3'].values())}, indeterminado nas demais; H4 (ecológica): {dec['H4']}.
+O teste da fase "a diferença some dentro da mesma escola e série" não é executável (Desvio 38): **ponto de parada**.
+
+**Verificação (regra 3):** {int(ok.sum())} de {len(ver)}; absolutas {int((pv['resultado'] == 'ok').sum())}/{len(pv)}
+(máx. {sci(pv['diferenca'].max())}); relativas {int((ev['resultado'] == 'ok').sum())}/{len(ev)} (máx.
+{sci(ev['diferenca'].max())}).
+"""
+    s = {(r["janela"], r["s"]): r for _, r in ser.iterrows()}
+    J = "2025T3-2026T2"
+    d = {(r["janela"], r["etapa"]): r for _, r in den.iterrows()}
+    tr = {r["janela"]: r for _, r in et[et["grupo"] == "transição"].iterrows()}
+    b2 = {(r["etapa"], r["desfecho"]): r for _, r in pr[pr["especificacao"] == "b2"].iterrows()}
+    rv = {x["janela"]: x for x in dec["regra_A_v2009_exploratoria"]}
+    e16, e25 = et[(et["grupo"] == "etapa") & (et["janela"] == "2016")], et[(et["grupo"] == "etapa") & (et["janela"] == J)]
+    sec11 = f"""
+{PROPOSTA}
+
+- "Entre estudantes de 6 a 19 anos do ensino regular (PNAD Contínua), a parcela com 2 anos ou mais de atraso em relação
+  à série é maior entre negros em quase todas as séries; em 2025T3–2026T2 a diferença fica entre
+  {pp(ser[ser['janela'] == J]['dif_negra_menos_branca'].min())} e {pp(ser[ser['janela'] == J]['dif_negra_menos_branca'].max())}
+  p.p. (em 2016, entre {pp(ser[ser['janela'] == '2016']['dif_negra_menos_branca'].min())} e
+  {pp(ser[ser['janela'] == '2016']['dif_negra_menos_branca'].max())} p.p.)." Por etapa, a diferença caiu de
+  {pp(e16['dif_negra_menos_branca'].min())}–{pp(e16['dif_negra_menos_branca'].max())} p.p. (2016) para
+  {pp(e25['dif_negra_menos_branca'].min())}–{pp(e25['dif_negra_menos_branca'].max())} p.p. Corte repetido: cada série tem
+  alunos diferentes, e quem saiu da escola não entra. [VERIFICADO: SQL independente em 3 séries]
+- "Pela regra pré-fixada (3 p.p.), a diferença aparece no {dec['regra_A'][0]['serie_aparecimento']} em 2016 (anos
+  iniciais) e no {dec['regra_A'][1]['serie_aparecimento']} em 2025T3–2026T2 (anos finais)." Obrigatório ao lado: no 4º e
+  no 5º ano de 2025T3–2026T2 a diferença é {pp(s[(J, 4)]['dif_negra_menos_branca'])} e
+  {pp(s[(J, 5)]['dif_negra_menos_branca'])} p.p., logo abaixo do limiar, e com a idade `V2009` (sensibilidade
+  exploratória) a série de aparecimento recente passa a {rv[J]['serie_aparecimento']} (anos iniciais). Leitura permitida:
+  "em 2016 o atraso já se formava nos anos iniciais; na janela recente ele é menor e cruza 3 p.p. por volta da passagem
+  para os anos finais, com o limiar sensível à definição de idade". Proibido "o problema começa nos anos finais".
+  [INFERIDO: depende do limiar]
+- "Dentro da mesma rede, área e UF, a diferença de distorção nos anos iniciais e finais de 2016 é cerca de
+  {f(d[('2016', 'anos iniciais')]['R'] * 100, 0)}% e {f(d[('2016', 'anos finais')]['R'] * 100, 0)}% da diferença bruta
+  (a maior parte acompanha onde se estuda); no médio de 2016 e em todas as etapas da janela recente, a parcela que fica
+  dentro ({f(min(d[(J, e)]['R'] for e in ('anos iniciais', 'anos finais', 'médio')) * 100, 0)}% a
+  {f(max(d[(J, e)]['R'] for e in ('anos iniciais', 'anos finais', 'médio')) * 100, 0)}% em 2025T3–2026T2) não se
+  distingue de metade." Rede, área e UF são mediadoras ligadas à raça (regra 4): "acompanha", nunca "explicado por".
+  [INFERIDO]
+- "A passagem do fundamental para o médio aos 15–17 quase não difere: entre quem concluiu o fundamental,
+  {pp(tr[J]['p_negra'])}% dos negros e {pp(tr[J]['p_branca'])}% dos brancos estão no médio ou já o concluíram
+  (2025T3–2026T2; diferença {pp(tr[J]['dif_negra_menos_branca'])} p.p., IC {icp(tr[J]['ic_inferior'], tr[J]['ic_superior'])};
+  em 2016, {pp(tr['2016']['dif_negra_menos_branca'])} p.p., IC {icp(tr['2016']['ic_inferior'], tr['2016']['ic_superior'])})."
+  [INFERIDO: descritivo sem segundo cálculo; fica fora de publicação até ser verificado]
+- "Dentro do mesmo município, escolas com mais estudantes negros têm taxas maiores de reprovação, abandono e distorção:
+  10 p.p. a mais de matrículas negras acompanham {f(b2[('anos finais', 'TDI')]['beta'], 1)} p.p. a mais de distorção nos
+  anos finais e {f(b2[('médio', 'TDI')]['beta'], 1)} p.p. no médio (2024; associação entre escolas)." Obrigatório: "não
+  mostra que o aluno negro reprova ou abandona mais (falácia ecológica); a cor/raça é da Educação Básica inteira da
+  escola, e {f(qual['pct_nd_matriculas_todas'].min(), 0)}–{f(qual['pct_nd_matriculas_todas'].max(), 0)}% das matrículas
+  dessas escolas não têm cor declarada". [VERIFICADO: β e EP por caminho independente (Desvio 45)]
+- Ponto de parada: o fluxo individual por raça (reprovação, abandono, transição série a série do mesmo aluno) e a
+  comparação dentro da mesma escola e série não existem no dado público (Desvio 38). O que seria preciso: microdado de
+  matrícula com cor/raça e identificador de aluno (INEP, acesso restrito/SEDAP [a confirmar]). Disciplina, expectativa de
+  professores e discriminação na escola não são observadas: lacuna, não ausência (EF5-R6).
+"""
+    if "EF3" in APROVADA:
+        sec11 = sec11.replace(PROPOSTA, APROVADA["EF3"])
+    escrever("EF3", sec10, sec11)
+
+
 Z95 = 1.959963984540054
-FICHAS = {"EF1": ef1, "EF2": ef2}
+FICHAS = {"EF1": ef1, "EF2": ef2, "EF3": ef3}
 
 if __name__ == "__main__":
     for nome in (sys.argv[1:] or list(FICHAS)):

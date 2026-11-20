@@ -1,0 +1,337 @@
+{
+  "regra_A": [
+    {
+      "janela": "2016",
+      "serie_aparecimento": "3º EF",
+      "s": 3,
+      "classe": "atraso se forma nos anos iniciais",
+      "publicavel_serie_decisiva": true
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "serie_aparecimento": "6º EF",
+      "s": 6,
+      "classe": "nos anos finais",
+      "publicavel_serie_decisiva": true
+    }
+  ],
+  "regra_A_v2009_exploratoria": [
+    {
+      "janela": "2016",
+      "serie_aparecimento": "1º EF",
+      "s": 1,
+      "classe": "atraso se forma nos anos iniciais",
+      "publicavel_serie_decisiva": true
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "serie_aparecimento": "4º EF",
+      "s": 4,
+      "classe": "atraso se forma nos anos iniciais",
+      "publicavel_serie_decisiva": true
+    }
+  ],
+  "H1": {
+    "2016": "não refutada",
+    "2025T3-2026T2": "refutada"
+  },
+  "H2": {
+    "2016": "refutada",
+    "2025T3-2026T2": "não refutada"
+  },
+  "regra_A_dentro": [
+    {
+      "janela": "2016",
+      "etapa": "anos iniciais",
+      "bruta": 0.058027103507012616,
+      "ep_bruta": 0.002622922071191619,
+      "ic_bruta": [
+        0.05288627071322184,
+        0.06316793630080339
+      ],
+      "dentro": 0.022966425179650363,
+      "ep_dentro": 0.0032733595367735982,
+      "ic_dentro": [
+        0.016550758379123395,
+        0.02938209198017733
+      ],
+      "R": 0.39578789551118737,
+      "ep_R": 0.045160383033174455,
+      "ic_R": [
+        0.3072751712381317,
+        0.48430061978424305
+      ],
+      "celulas": 108,
+      "celulas_validas": 106,
+      "pct_negros_fora": 0.003096792647083735,
+      "classe": "concentrado em rede/área"
+    },
+    {
+      "janela": "2016",
+      "etapa": "anos finais",
+      "bruta": 0.08867279550278483,
+      "ep_bruta": 0.004288987439413429,
+      "ic_bruta": [
+        0.08026653459138984,
+        0.09707905641417981
+      ],
+      "dentro": 0.03389661928260279,
+      "ep_dentro": 0.005507663270946416,
+      "ic_dentro": [
+        0.023101797632573747,
+        0.04469144093263183
+      ],
+      "R": 0.38226627558548376,
+      "ep_R": 0.04960211116715619,
+      "ic_R": [
+        0.2850479241407056,
+        0.4794846270302619
+      ],
+      "celulas": 106,
+      "celulas_validas": 104,
+      "pct_negros_fora": 0.00396556486650379,
+      "classe": "concentrado em rede/área"
+    },
+    {
+      "janela": "2016",
+      "etapa": "médio",
+      "bruta": 0.06771545111838836,
+      "ep_bruta": 0.003916223810811666,
+      "ic_bruta": [
+        0.060039793493799294,
+        0.07539110874297743
+      ],
+      "dentro": 0.0345817847991914,
+      "ep_dentro": 0.004669293400625282,
+      "ic_dentro": [
+        0.025430137900715293,
+        0.0437334316976675
+      ],
+      "R": 0.5106926739472107,
+      "ep_R": 0.047018801098411445,
+      "ic_R": [
+        0.418537517198072,
+        0.6028478306963495
+      ],
+      "celulas": 105,
+      "celulas_validas": 102,
+      "pct_negros_fora": 0.003934847029951616,
+      "classe": "indeterminado"
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "etapa": "anos iniciais",
+      "bruta": 0.019312608475720246,
+      "ep_bruta": 0.0022650135943792296,
+      "ic_bruta": [
+        0.014873263406243342,
+        0.02375195354519715
+      ],
+      "dentro": 0.008779903696493091,
+      "ep_dentro": 0.002483546573053469,
+      "ic_dentro": [
+        0.003912241859380418,
+        0.013647565533605764
+      ],
+      "R": 0.4546202915847002,
+      "ep_R": 0.09046764804041123,
+      "ic_R": [
+        0.27730695965944857,
+        0.6319336235099517
+      ],
+      "celulas": 108,
+      "celulas_validas": 104,
+      "pct_negros_fora": 0.005973186501340155,
+      "classe": "indeterminado"
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "etapa": "anos finais",
+      "bruta": 0.03584166378495881,
+      "ep_bruta": 0.0027748953450788,
+      "ic_bruta": [
+        0.030402968847736515,
+        0.0412803587221811
+      ],
+      "dentro": 0.013229516464398045,
+      "ep_dentro": 0.004063955498242491,
+      "ic_dentro": [
+        0.005264310053069231,
+        0.021194722875726858
+      ],
+      "R": 0.36910999845799286,
+      "ep_R": 0.09294958046383453,
+      "ic_R": [
+        0.18693216837076937,
+        0.5512878285452163
+      ],
+      "celulas": 106,
+      "celulas_validas": 104,
+      "pct_negros_fora": 0.004916436619295528,
+      "classe": "indeterminado"
+    },
+    {
+      "janela": "2025T3-2026T2",
+      "etapa": "médio",
+      "bruta": 0.030325304597314647,
+      "ep_bruta": 0.002877677709147371,
+      "ic_bruta": [
+        0.02468515992827207,
+        0.035965449266357225
+      ],
+      "dentro": 0.01738805886956178,
+      "ep_dentro": 0.0037620751363637646,
+      "ic_dentro": [
+        0.010014527095155192,
+        0.02476159064396837
+      ],
+      "R": 0.5733844754555746,
+      "ep_R": 0.08510111727111432,
+      "ic_R": [
+        0.40658935056007095,
+        0.7401796003510782
+      ],
+      "celulas": 103,
+      "celulas_validas": 101,
+      "pct_negros_fora": 0.002446608520700888,
+      "classe": "indeterminado"
+    }
+  ],
+  "H3": {
+    "2016 anos iniciais": "não refutada",
+    "2016 anos finais": "não refutada",
+    "2016 médio": "indeterminado",
+    "2025T3-2026T2 anos iniciais": "indeterminado",
+    "2025T3-2026T2 anos finais": "indeterminado",
+    "2025T3-2026T2 médio": "indeterminado"
+  },
+  "regra_B": [
+    {
+      "amostra": "principal (≥ 50% declaradas)",
+      "etapa": "anos finais",
+      "desfecho": "reprovação",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "principal (≥ 50% declaradas)",
+      "etapa": "anos finais",
+      "desfecho": "abandono",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "principal (≥ 50% declaradas)",
+      "etapa": "anos finais",
+      "desfecho": "TDI",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "principal (≥ 50% declaradas)",
+      "etapa": "médio",
+      "desfecho": "reprovação",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "principal (≥ 50% declaradas)",
+      "etapa": "médio",
+      "desfecho": "abandono",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "principal (≥ 50% declaradas)",
+      "etapa": "médio",
+      "desfecho": "TDI",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "sem filtro de declaração",
+      "etapa": "anos finais",
+      "desfecho": "reprovação",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "sem filtro de declaração",
+      "etapa": "anos finais",
+      "desfecho": "abandono",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "sem filtro de declaração",
+      "etapa": "anos finais",
+      "desfecho": "TDI",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "sem filtro de declaração",
+      "etapa": "médio",
+      "desfecho": "reprovação",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "sem filtro de declaração",
+      "etapa": "médio",
+      "desfecho": "abandono",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "sem filtro de declaração",
+      "etapa": "médio",
+      "desfecho": "TDI",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "≥ 80% declaradas",
+      "etapa": "anos finais",
+      "desfecho": "reprovação",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "≥ 80% declaradas",
+      "etapa": "anos finais",
+      "desfecho": "abandono",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "≥ 80% declaradas",
+      "etapa": "anos finais",
+      "desfecho": "TDI",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "≥ 80% declaradas",
+      "etapa": "médio",
+      "desfecho": "reprovação",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "≥ 80% declaradas",
+      "etapa": "médio",
+      "desfecho": "abandono",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    },
+    {
+      "amostra": "≥ 80% declaradas",
+      "etapa": "médio",
+      "desfecho": "TDI",
+      "classe": "dentro do município",
+      "b2_negativo_ic_exclui_0": false
+    }
+  ],
+  "H4": "não refutada (6 de 6 'dentro do município')"
+}

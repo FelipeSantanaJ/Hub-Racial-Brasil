@@ -1,0 +1,62 @@
+item,publicado,independente,diferenca,tolerancia,tipo,caminho,resultado
+A1 % distorção 1º EF Branca 2016,0.0399158190855471,0.03991581908554711,6.938893903907228e-18,1e-09,absoluta,DuckDB SQL reescrito,ok
+A1 % distorção 1º EF Negra 2016,0.0645100571348204,0.06451005713482064,2.3592239273284576e-16,1e-09,absoluta,DuckDB SQL reescrito,ok
+A1 % distorção 6º EF Branca 2016,0.119400074807601,0.11940007480760108,8.326672684688674e-17,1e-09,absoluta,DuckDB SQL reescrito,ok
+A1 % distorção 6º EF Negra 2016,0.2184842879257178,0.21848428792571797,1.6653345369377348e-16,1e-09,absoluta,DuckDB SQL reescrito,ok
+A1 % distorção 1ª EM Branca 2016,0.1037179097563428,0.10371790975634311,3.0531133177191805e-16,1e-09,absoluta,DuckDB SQL reescrito,ok
+A1 % distorção 1ª EM Negra 2016,0.1859799337412178,0.18597993374121738,4.163336342344337e-16,1e-09,absoluta,DuckDB SQL reescrito,ok
+A2 EP dif. 6º EF 2016,0.0072053696801096,0.007205369680109696,1.3241484533694755e-14,1e-06,relativa,influência por pessoa (diferenca_medias_design),ok
+A2 EP dif. 1ª EM 2016,0.0065289898512929,0.006528989851292923,3.586889773009741e-15,1e-06,relativa,influência por pessoa (diferenca_medias_design),ok
+A3 D_dentro anos iniciais 2016,0.0229664251796503,0.02296642517965038,7.979727989493313e-17,1e-09,absoluta,pandas groupby,ok
+A3 D_dentro anos finais 2016,0.0338966192826027,0.03389661928260287,1.6653345369377348e-16,1e-09,absoluta,pandas groupby,ok
+A3 D_dentro médio 2016,0.0345817847991914,0.03458178479919142,2.0816681711721685e-17,1e-09,absoluta,pandas groupby,ok
+A1 % distorção 1º EF Branca 2025T3-2026T2,0.0343885432172698,0.0343885432172699,9.71445146547012e-17,1e-09,absoluta,DuckDB SQL reescrito,ok
+A1 % distorção 1º EF Negra 2025T3-2026T2,0.0486829506635318,0.04868295066353179,1.3877787807814457e-17,1e-09,absoluta,DuckDB SQL reescrito,ok
+A1 % distorção 6º EF Branca 2025T3-2026T2,0.0495145435694782,0.04951454356947817,3.469446951953614e-17,1e-09,absoluta,DuckDB SQL reescrito,ok
+A1 % distorção 6º EF Negra 2025T3-2026T2,0.0871188897369773,0.08711888973697723,6.938893903907228e-17,1e-09,absoluta,DuckDB SQL reescrito,ok
+A1 % distorção 1ª EM Branca 2025T3-2026T2,0.0442809492462284,0.04428094924622848,8.326672684688674e-17,1e-09,absoluta,DuckDB SQL reescrito,ok
+A1 % distorção 1ª EM Negra 2025T3-2026T2,0.0899121762735959,0.08991217627359574,1.6653345369377348e-16,1e-09,absoluta,DuckDB SQL reescrito,ok
+A2 EP dif. 6º EF 2025T3-2026T2,0.0051884542407538,0.005188454240753893,1.788735173489276e-14,1e-06,relativa,influência por pessoa (diferenca_medias_design),ok
+A2 EP dif. 1ª EM 2025T3-2026T2,0.0047089759030525,0.004708975903052593,1.9708681436360385e-14,1e-06,relativa,influência por pessoa (diferenca_medias_design),ok
+A3 D_dentro anos iniciais 2025T3-2026T2,0.008779903696493,0.008779903696493079,7.806255641895632e-17,1e-09,absoluta,pandas groupby,ok
+A3 D_dentro anos finais 2025T3-2026T2,0.013229516464398,0.013229516464398036,3.642919299551295e-17,1e-09,absoluta,pandas groupby,ok
+A3 D_dentro médio 2025T3-2026T2,0.0173880588695617,0.01738805886956178,8.326672684688674e-17,1e-09,absoluta,pandas groupby,ok
+B1 β b2 reprovação anos finais,0.8129242135115989,0.8129242135115993,4.097145857530724e-16,1e-09,relativa,LSQR esparso + statsmodels WLS,ok
+B1 EP b2 reprovação anos finais,0.1078451003391442,0.1078451003391442,0.0,1e-06,relativa,LSQR esparso + statsmodels cluster (k com dummies),ok
+B1 β b2 abandono anos finais,0.2255036843395376,0.22550368433953769,3.69247744624488e-16,1e-09,relativa,LSQR esparso + statsmodels WLS,ok
+B1 EP b2 abandono anos finais,0.0188416052542553,0.018841605254255368,3.49861337171529e-15,1e-06,relativa,LSQR esparso + statsmodels cluster (k com dummies),ok
+B1 β b2 TDI anos finais,2.5378807558032004,2.5378807558032017,5.249528081663338e-16,1e-09,relativa,LSQR esparso + statsmodels WLS,ok
+B1 EP b2 TDI anos finais,0.2085352975920575,0.2085352975920579,1.9964660133886642e-15,1e-06,relativa,LSQR esparso + statsmodels cluster (k com dummies),ok
+B1 β b2 reprovação médio,1.0813690356355206,1.0813690356355194,1.0266828326304705e-15,1e-09,relativa,LSQR esparso + statsmodels WLS,ok
+B1 EP b2 reprovação médio,0.1672675105580663,0.16726751055806593,2.1571582060337873e-15,1e-06,relativa,LSQR esparso + statsmodels cluster (k com dummies),ok
+B1 β b2 abandono médio,1.0183629972066055,1.0183629972066048,6.541221711730642e-16,1e-09,relativa,LSQR esparso + statsmodels WLS,ok
+B1 EP b2 abandono médio,0.0850542462990799,0.08505424629907973,1.9579675435390345e-15,1e-06,relativa,LSQR esparso + statsmodels cluster (k com dummies),ok
+B1 β b2 TDI médio,3.4007512310271717,3.400751231027165,1.9587843082950032e-15,1e-09,relativa,LSQR esparso + statsmodels WLS,ok
+B1 EP b2 TDI médio,0.2324273723215675,0.23242737232156635,4.896061031341745e-15,1e-06,relativa,LSQR esparso + statsmodels cluster (k com dummies),ok
+B2 % não declarada UF 21,22.263239444533287,22.263239444533287,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 33,31.527650102959896,31.527650102959896,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 25,18.76254444883445,18.762544448834454,3.552713678800501e-15,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 12,28.074816783442056,28.074816783442056,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 41,16.638141501094655,16.638141501094655,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 15,34.038736292243634,34.038736292243634,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 52,15.08822700269458,15.08822700269458,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 53,33.903807697989016,33.903807697989016,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 29,19.4465233778295,19.4465233778295,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 28,15.863557497731527,15.863557497731527,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 14,15.683760913943456,15.683760913943456,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 22,23.575822525251677,23.575822525251674,3.552713678800501e-15,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 42,14.789012671337812,14.789012671337812,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 17,9.486720978336756,9.486720978336756,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 16,13.203750842254998,13.203750842254998,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 43,16.731539867278904,16.731539867278904,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 50,7.194715684024038,7.194715684024038,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 11,5.921338859812061,5.921338859812061,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 27,16.68966762838473,16.68966762838473,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 31,10.573414060082106,10.573414060082106,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 35,18.218596635496148,18.218596635496148,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 24,29.6428708231719,29.6428708231719,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 51,18.238651414274297,18.238651414274297,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 23,14.399461024110453,14.399461024110451,1.7763568394002505e-15,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 26,25.988075142062456,25.988075142062456,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 13,12.789372465512772,12.789372465512773,1.7763568394002505e-15,1e-09,absoluta,DuckDB direto do CSV,ok
+B2 % não declarada UF 32,6.37144444482786,6.37144444482786,0.0,1e-09,absoluta,DuckDB direto do CSV,ok
