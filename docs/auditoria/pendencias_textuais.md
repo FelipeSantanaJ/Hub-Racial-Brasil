@@ -1359,3 +1359,15 @@ Aplicação só na Fase 8 e depois da decisão do Felipe sobre as seções 11.
 
 Tabela `g1_sensibilidade_rr` (M̄) segue em `data/processed`; sai das peças públicas junto com a seção 10b.
 <!-- r8f4:fim -->
+
+## Fase 5, EF6 (20/11/2026): definição de Medicina do E6, nada aplicado
+
+A palavra-chave do E6 para Medicina (`NO_CURSO` contém MEDICINA e não VETERIN) também pega Biomedicina (rótulo CINE
+0914B01). No EF6, a razão negros ÷ brancos em Medicina (% dos ingressantes declarados, 2023) é 0,68 pela palavra-chave
+e 0,50 com Medicina = CINE detalhada 0912 (`docs/auditoria/r8_f5_ef6_alto_retorno.csv`). Os percentuais do E6 citados
+abaixo não foram recalculados com a definição CINE; a direção (Medicina menos negra que o total) não muda no EF6.
+
+| Arquivo | Linha | Frase | Por quê | Frase proposta |
+|---|---|---|---|---|
+| README.md | 161 | "...mas em Medicina são 32% ([E6](docs/studies/E6/ficha.md))" | Medicina por palavra-chave inclui Biomedicina | Recalcular o E6 com Medicina = CINE 0912 (curso de Medicina, sem Biomedicina) antes da Fase 8 e citar o novo número. |
+| docs/studies/E6/ficha.md | 84, 88, 104, 114 | "Em Medicina, 32% dos estudantes são negros..." | Idem | Idem; acrescentar à §9 do E6 a armadilha da palavra-chave. |

@@ -1064,8 +1064,126 @@ sensibilidades de 2016 e com π da Negra.
     escrever("EF5", sec10, sec11)
 
 
+def ef6() -> None:
+    pn = pd.read_csv(A / "r8_f5_ef6_pnadc.csv")
+    seg = pd.read_csv(A / "r8_f5_ef6_segmentacao.csv")
+    ar = pd.read_csv(A / "r8_f5_ef6_alto_retorno.csv")
+    dc = pd.read_csv(A / "r8_f5_ef6_declaracao.csv")
+    pc = pd.read_csv(A / "r8_f5_ef6_pseudocoorte.csv")
+    ver = pd.read_csv(A / "r8_f5_ef6_verif.csv")
+    dec = json.loads((A / "r8_f5_ef6_decisao.json").read_text(encoding="utf-8"))
+    ok = ver["passa"].astype(bool)
+
+    l_pn = [[JAN[r["janela"]], f(r["L3"], 3), f(r["L4"], 3), f(r["L3_mais_L4"], 3), f(r["s3_parcela_acesso"], 3),
+             f(r["ep_s3"], 3), ic(r["ic_inferior"], r["ic_superior"]), r["classe"]] for _, r in pn.iterrows()]
+    l_seg = [[int(r["ano"]), r["recorte"], int(r["celulas"]), f(r["D"], 3), ic(r["estab_p2_5"], r["estab_p97_5"])]
+             for _, r in seg.iterrows()]
+    l_ar = [[int(r["ano"]), r["grupo"], f(r["pct_dos_ing_negros"], 1), f(r["pct_dos_ing_brancos"], 1),
+             f(r["razao_N_sobre_B"], 2)] for _, r in ar.iterrows()]
+    piv = dc.pivot_table(index="ano", columns=["fluxo", "rede"], values="pct_nao_declarada")
+    l_dc = [[a] + [f(piv.loc[a, (fl, rd)], 1) for fl in ("ingressantes", "concluintes")
+                   for rd in ("Total", "federal", "estadual/municipal", "privada")] for a in piv.index]
+    cols = ["R_N central", "R_B central", "R_N/R_B central", "R_N/R_B N+", "R_N/R_B B+", "R_N/R_B cruzado min",
+            "R_N/R_B cruzado max"]
+    l_pc = [[r["variante"], r["recorte"], r["grupo"], int(r["cursos_ano"]), f(r["pct_ing_mantidos_presentes"], 1)] +
+            [f(r[c], 2) for c in cols] + [r["classe"]] for _, r in pc.iterrows()]
+    ag = pc[(pc["variante"] == "principal (k da §13)") & (pc["recorte"] == "agregado")].iloc[0]
+    nd_i = 100 * ag["ING_ND"] / (ag["ING_B"] + ag["ING_N"] + ag["ING_ND"])
+    nd_c = 100 * ag["CONC_ND"] / (ag["CONC_B"] + ag["CONC_N"] + ag["CONC_ND"])
+    p_rec = pn[pn["janela"] == "2025T3-2026T2"].iloc[0]
+    s23 = seg[(seg["ano"] == 2023) & (seg["recorte"] == "todas as modalidades")].iloc[0]
+    s23p = seg[(seg["ano"] == 2023) & (seg["recorte"] == "só presencial")].iloc[0]
+    s14 = seg[(seg["ano"] == 2014) & (seg["recorte"] == "todas as modalidades")].iloc[0]
+    tr23 = ar[(ar["ano"] == 2023) & (ar["grupo"] == "Três cursos (E6)")].iloc[0]
+    me23 = ar[(ar["ano"] == 2023) & (ar["grupo"] == "Medicina (CINE 0912, sensibilidade)")].iloc[0]
+    sec10 = f"""
+Gerado por `src/auditoria/r8_f5_fichas.py` a partir de `docs/auditoria/r8_f5_ef6_*.csv` (código e verificação
+commitados antes de rodar: 4a2eb57; leituras L1–L12 na §13: a262391). Censo Superior = contagens administrativas, sem
+erro amostral; as faixas de "estabilidade" do D não são IC.
+
+**A. Acesso × evasão (PNADC, 25–29, Branca × Negra; L10).** s3 = L3 ÷ (L3 + L4), L_k = ln(τk_B/τk_N); EP delta com a
+covariância dos totais do EF1.
+
+{tab(["Janela", "L3 (ingresso | EM)", "L4 (conclusão | ingresso)", "L3 + L4", "s3", "EP", "IC 95%", "Classe (§5)"], l_pn)}
+
+**B. Tipo de curso/IES (Censo Superior, ingressantes declarados; L4).** D de Duncan entre Negros e Brancos nas células
+rede × modalidade × área geral CINE (células sem ingressante declarado não aparecem).
+
+{tab(["Ano", "Recorte", "Células", "D", "Estabilidade (1.000 réplicas de cursos)"], l_seg)}
+
+Cursos de alto retorno (% dos ingressantes declarados de cada raça; definição do E6 por nome, L5):
+
+{tab(["Ano", "Grupo", "% dos negros", "% dos brancos", "Negros ÷ brancos"], l_ar)}
+
+A definição do E6 por nome pega também Biomedicina (L5); com Medicina = CINE 0912, a razão de 2023 é
+{f(me23['razao_N_sobre_B'], 2)} (contra {f(ar[(ar['ano'] == 2023) & (ar['grupo'] == 'Medicina (E6: nome)')].iloc[0]['razao_N_sobre_B'], 2)}).
+
+**C. Declaração de cor (L9).** % sem cor declarada:
+
+{tab(["Ano", "Ing. total", "Ing. federal", "Ing. est./mun.", "Ing. privada", "Conc. total", "Conc. federal",
+      "Conc. est./mun.", "Conc. privada"], l_dc)}
+
+**D. Pseudo-coorte (L6–L8; k pelo grau, Desvio 50 (a)).** R_r = Σ concluintes_r(t + k) ÷ Σ ingressantes_r(t) nos
+mesmos cursos. **Não é taxa de conclusão:** mistura evasão, transferência, retenção, ingressantes de outros anos e
+mudança de declaração. Limites: N+ = sem cor somados a Negra (ingresso e conclusão); B+ = somados a Branca; cruzados =
+sem cor do ingresso para uma raça e o da conclusão para a outra (fora da regra). No agregado principal, {f(nd_i, 1)}%
+dos ingressantes e {f(nd_c, 1)}% dos concluintes dos pares estão sem cor.
+
+{tab(["Variante", "Recorte", "Grupo", "Cursos-ano", "% ing. com curso presente em t + k", "R_N", "R_B", "R_N ÷ R_B",
+      "N+", "B+", "cruzado mín.", "cruzado máx.", "Classe (§5)"], l_pc)}
+
+**Regras da §5 e hipóteses (§7–§8).**
+
+- Acesso × evasão: **{dec['acesso_evasao_principal']}** (s3 {f(dec['s3_principal'], 2)}, IC
+  {ic(p_rec['ic_inferior'], p_rec['ic_superior'], 2)}); em 2016 também "{dec['acesso_evasao_2016']}".
+- Segmentação: D 2023 = {f(dec['D_2023'], 3)} → **{dec['segmentacao']}** (só presencial {f(s23p['D'], 3)}; 2014
+  {f(s14['D'], 3)}). A queda de 2014 para 2023 vem quase toda do recorte com EaD (só presencial:
+  {f(seg[(seg['ano'] == 2014) & (seg['recorte'] == 'só presencial')].iloc[0]['D'], 3)} → {f(s23p['D'], 3)}); por quê,
+  não foi testado. [INFERIDO]
+- Evasão no registro: R_N ÷ R_B {f(ag['R_N/R_B central'], 2)} entre declarados, mas {f(dec['R_N/R_B N+'], 2)} (N+) e
+  {f(dec['R_N/R_B B+'], 2)} (B+) → **{dec['evasao_registro']}**, em todas as variantes, todos os t, todas as redes e
+  todos os k.
+- **H1 (acesso): {dec['H1']}. H2 (evasão): {dec['H2']}** (s3 dá "acesso domina"; e R_N ÷ R_B ≥ 0,9 no limite B+).
+  **H3 (tipo): {dec['H3']}** (D {f(dec['D_2023'], 3)} < 0,10).
+- Ao lado da regra, descritivo: a diferença de presença em cursos de alto retorno existe e diminuiu (três cursos:
+  negros ÷ brancos {f(tr23['razao_N_sobre_B'], 2)} em 2023); Medicina (CINE) segue com a metade da proporção.
+
+**FDR:** nenhum teste novo (§5); a regra de s3 usa IC, não p-valor. **EMD:** herdado do EF1.
+
+**Verificação (regra 3):** {int(ok.sum())} de {len(ver)} dentro da tolerância (maior diferença pontual
+{sci(ver.loc[ver['tolerancia'] == 1e-9, 'diferenca'].max())}; EP relativo
+{sci(ver.loc[ver['tolerancia'] == 1e-6, 'diferenca'].max())}): D 2014/2023 e % de alto retorno em DuckDB SQL direto do
+CSV do INEP; R_N, R_B e razões (central, N+, B+) de t = 2014 e do agregado em SQL; ingressantes Brancos e Negros = E6
+publicado; L3, L4 e s3 por totais SQL e EP por linearização reescrita. Sem segundo cálculo: faixas de estabilidade do
+D, limites cruzados, variantes k ± 1 e "ausente = 0", recortes por rede, t e k.
+"""
+    sec11 = f"""
+{PROPOSTA}
+
+- Acesso × evasão: "Entre jovens de 25 a 29 anos que terminaram o médio, cerca de {f(100 * p_rec['s3_parcela_acesso'], 0)}%
+  da diferença Branca × Negra no superior completo (em log) está no ingresso e cerca de
+  {f(100 * p_rec['s4_parcela_evasao'], 0)}% na conclusão de quem ingressou (2025T3–2026T2; em 2016, o mesmo)." A
+  diferença no superior é sobretudo de **acesso** pela regra pré-fixada; a conclusão também difere. [VERIFICADO]
+- Tipo: "Ingressantes negros e brancos se distribuem de forma parecida entre redes, modalidades e áreas (D
+  {f(dec['D_2023'], 2)} em 2023; segmentação baixa pelo limiar pré-fixado)." Ao lado: em cursos de alto retorno,
+  negros ainda estão menos presentes (Medicina com cerca da metade da proporção dos brancos). [VERIFICADO]
+- Evasão: "Pelo registro do INEP não é possível dizer se estudantes negros concluem menos do que os brancos: entre os
+  declarados, a razão é {f(ag['R_N/R_B central'], 2)}, mas, conforme se contem os sem cor, vai de
+  {f(dec['R_N/R_B N+'], 2)} a {f(dec['R_N/R_B B+'], 2)}." Nunca "taxa de conclusão". [VERIFICADO]
+- Cotas: só a saída C do C3 (anexo C): "não identificado: o conjunto identificado inclui 0 e +24,9 p.p.", com os dois
+  limites; nenhuma frase de efeito das cotas sobre ingresso ou conclusão (Desvio 51: a §11 nova do G1 ainda não foi
+  aprovada).
+- Ponto de parada: o Censo Superior não acompanha o aluno (sem trajetória individual nem cor estável entre ingresso
+  e conclusão); a PNADC não separa abandono de transferência nem diz o curso. Seria preciso o painel de alunos do
+  INEP (trajetória por aluno, acesso restrito [a confirmar]) com a cor do ingresso fixada.
+"""
+    if "EF6" in APROVADA:
+        sec11 = sec11.replace(PROPOSTA, APROVADA["EF6"])
+    escrever("EF6", sec10, sec11)
+
+
 Z95 = 1.959963984540054
-FICHAS = {"EF1": ef1, "EF2": ef2, "EF3": ef3, "EF4": ef4, "EF5": ef5}
+FICHAS = {"EF1": ef1, "EF2": ef2, "EF3": ef3, "EF4": ef4, "EF5": ef5, "EF6": ef6}
 
 if __name__ == "__main__":
     for nome in (sys.argv[1:] or list(FICHAS)):

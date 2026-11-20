@@ -91,11 +91,137 @@ D < 0,10. As três podem coexistir (acesso + segmentação).
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+<!-- r8f5:ef6:inicio -->
+Gerado por `src/auditoria/r8_f5_fichas.py` a partir de `docs/auditoria/r8_f5_ef6_*.csv` (código e verificação
+commitados antes de rodar: 4a2eb57; leituras L1–L12 na §13: a262391). Censo Superior = contagens administrativas, sem
+erro amostral; as faixas de "estabilidade" do D não são IC.
+
+**A. Acesso × evasão (PNADC, 25–29, Branca × Negra; L10).** s3 = L3 ÷ (L3 + L4), L_k = ln(τk_B/τk_N); EP delta com a
+covariância dos totais do EF1.
+
+| Janela | L3 (ingresso \| EM) | L4 (conclusão \| ingresso) | L3 + L4 | s3 | EP | IC 95% | Classe (§5) |
+|---|---|---|---|---|---|---|---|
+| 2016 | 0,483 | 0,201 | 0,684 | 0,706 | 0,016 | [0,673; 0,738] | acesso domina |
+| 2025T3–2026T2 | 0,425 | 0,180 | 0,605 | 0,702 | 0,020 | [0,663; 0,742] | acesso domina |
+
+**B. Tipo de curso/IES (Censo Superior, ingressantes declarados; L4).** D de Duncan entre Negros e Brancos nas células
+rede × modalidade × área geral CINE (células sem ingressante declarado não aparecem).
+
+| Ano | Recorte | Células | D | Estabilidade (1.000 réplicas de cursos) |
+|---|---|---|---|---|
+| 2014 | todas as modalidades | 55 | 0,096 | [0,087; 0,120] |
+| 2014 | só presencial | 33 | 0,095 | [0,086; 0,104] |
+| 2023 | todas as modalidades | 62 | 0,051 | [0,047; 0,074] |
+| 2023 | só presencial | 33 | 0,088 | [0,081; 0,096] |
+
+Cursos de alto retorno (% dos ingressantes declarados de cada raça; definição do E6 por nome, L5):
+
+| Ano | Grupo | % dos negros | % dos brancos | Negros ÷ brancos |
+|---|---|---|---|---|
+| 2014 | Medicina (E6: nome) | 1,3 | 2,0 | 0,66 |
+| 2014 | Medicina (CINE 0912, sensibilidade) | 0,6 | 1,3 | 0,48 |
+| 2014 | Direito (E6: nome) | 8,2 | 9,1 | 0,91 |
+| 2014 | Engenharias (E6: nome) | 11,9 | 14,3 | 0,84 |
+| 2014 | Três cursos (E6) | 21,4 | 25,3 | 0,85 |
+| 2023 | Medicina (E6: nome) | 2,7 | 4,0 | 0,68 |
+| 2023 | Medicina (CINE 0912, sensibilidade) | 0,8 | 1,6 | 0,50 |
+| 2023 | Direito (E6: nome) | 5,0 | 4,5 | 1,11 |
+| 2023 | Engenharias (E6: nome) | 6,4 | 6,6 | 0,97 |
+| 2023 | Três cursos (E6) | 14,1 | 15,1 | 0,93 |
+
+A definição do E6 por nome pega também Biomedicina (L5); com Medicina = CINE 0912, a razão de 2023 é
+0,50 (contra 0,68).
+
+**C. Declaração de cor (L9).** % sem cor declarada:
+
+| Ano | Ing. total | Ing. federal | Ing. est./mun. | Ing. privada | Conc. total | Conc. federal | Conc. est./mun. | Conc. privada |
+|---|---|---|---|---|---|---|---|---|
+| 2014 | 43,1 | 34,1 | 36,8 | 44,7 | 49,9 | 35,8 | 46,7 | 52,5 |
+| 2015 | 34,4 | 24,1 | 30,3 | 36,2 | 38,5 | 30,9 | 42,2 | 39,3 |
+| 2016 | 30,1 | 17,8 | 24,4 | 32,2 | 33,4 | 24,2 | 36,1 | 34,6 |
+| 2017 | 26,5 | 13,8 | 18,7 | 28,9 | 29,5 | 21,8 | 31,4 | 30,5 |
+| 2018 | 21,5 | 13,1 | 25,7 | 22,2 | 23,4 | 18,4 | 22,3 | 24,2 |
+| 2019 | 19,5 | 10,9 | 18,0 | 20,6 | 17,9 | 13,2 | 20,2 | 18,3 |
+| 2020 | 24,6 | 10,3 | 14,6 | 26,6 | 15,4 | 11,7 | 16,4 | 15,7 |
+| 2021 | 25,9 | 11,7 | 12,5 | 27,8 | 13,6 | 9,0 | 13,2 | 14,1 |
+| 2022 | 28,0 | 9,3 | 11,2 | 30,1 | 13,7 | 8,4 | 12,7 | 14,6 |
+| 2023 | 20,5 | 7,9 | 12,5 | 21,9 | 14,9 | 6,9 | 11,7 | 16,3 |
+
+**D. Pseudo-coorte (L6–L8; k pelo grau, Desvio 50 (a)).** R_r = Σ concluintes_r(t + k) ÷ Σ ingressantes_r(t) nos
+mesmos cursos. **Não é taxa de conclusão:** mistura evasão, transferência, retenção, ingressantes de outros anos e
+mudança de declaração. Limites: N+ = sem cor somados a Negra (ingresso e conclusão); B+ = somados a Branca; cruzados =
+sem cor do ingresso para uma raça e o da conclusão para a outra (fora da regra). No agregado principal, 31,4%
+dos ingressantes e 14,2% dos concluintes dos pares estão sem cor.
+
+| Variante | Recorte | Grupo | Cursos-ano | % ing. com curso presente em t + k | R_N | R_B | R_N ÷ R_B | N+ | B+ | cruzado mín. | cruzado máx. | Classe (§5) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| principal (k da §13) | agregado | Total (t 2014–2017) | 16723 | 99,1 | 0,45 | 0,48 | 0,94 | 0,65 | 1,35 | 0,37 | 2,40 | não identificado pela declaração |
+| ausente = 0 concluintes | agregado | Total (t 2014–2017) | 16978 | 100,0 | 0,45 | 0,47 | 0,94 | 0,65 | 1,35 | 0,37 | 2,40 | não identificado pela declaração |
+| principal (k da §13) | por t | 2014 | 3784 | 99,0 | 0,41 | 0,44 | 0,92 | 0,65 | 1,31 | 0,28 | 2,99 | não identificado pela declaração |
+| principal (k da §13) | por t | 2015 | 4001 | 99,0 | 0,49 | 0,52 | 0,95 | 0,65 | 1,36 | 0,35 | 2,54 | não identificado pela declaração |
+| principal (k da §13) | por t | 2016 | 4262 | 99,3 | 0,46 | 0,48 | 0,95 | 0,63 | 1,41 | 0,39 | 2,26 | não identificado pela declaração |
+| principal (k da §13) | por t | 2017 | 4676 | 99,1 | 0,45 | 0,47 | 0,95 | 0,68 | 1,33 | 0,44 | 2,07 | não identificado pela declaração |
+| principal (k da §13) | rede × modalidade | estadual/municipal · EaD | 67 | 100,0 | 0,21 | 0,20 | 1,05 | 1,18 | 0,93 | 0,41 | 2,68 | não identificado pela declaração |
+| principal (k da §13) | rede × modalidade | estadual/municipal · presencial | 744 | 99,2 | 0,44 | 0,46 | 0,95 | 0,88 | 1,01 | 0,66 | 1,35 | não identificado pela declaração |
+| principal (k da §13) | rede × modalidade | federal · EaD | 221 | 99,4 | 0,22 | 0,24 | 0,93 | 0,83 | 1,11 | 0,28 | 3,27 | não identificado pela declaração |
+| principal (k da §13) | rede × modalidade | federal · presencial | 2016 | 99,3 | 0,43 | 0,47 | 0,90 | 0,86 | 0,96 | 0,61 | 1,36 | não identificado pela declaração |
+| principal (k da §13) | rede × modalidade | privada · EaD | 2260 | 99,8 | 0,52 | 0,56 | 0,94 | 0,54 | 1,62 | 0,26 | 3,32 | não identificado pela declaração |
+| principal (k da §13) | rede × modalidade | privada · presencial | 11415 | 98,5 | 0,41 | 0,43 | 0,96 | 0,75 | 1,21 | 0,48 | 1,88 | não identificado pela declaração |
+| principal (k da §13) | por k | 3 | 2849 | 99,6 | 0,43 | 0,47 | 0,92 | 0,69 | 1,24 | 0,28 | 3,01 | não identificado pela declaração |
+| principal (k da §13) | por k | 4 | 2054 | 99,0 | 0,58 | 0,58 | 1,01 | 0,59 | 1,65 | 0,33 | 2,95 | não identificado pela declaração |
+| principal (k da §13) | por k | 5 | 11524 | 98,9 | 0,41 | 0,44 | 0,93 | 0,66 | 1,30 | 0,42 | 2,07 | não identificado pela declaração |
+| principal (k da §13) | por k | 6 | 296 | 99,3 | 0,85 | 0,85 | 1,00 | 0,89 | 1,09 | 0,71 | 1,36 | não identificado pela declaração |
+| k − 1 | agregado | Total (t 2014–2017) | 16809 | 99,4 | 0,42 | 0,46 | 0,91 | 0,69 | 1,22 | 0,33 | 2,55 | não identificado pela declaração |
+| k + 1 | agregado | Total (t 2014–2017) | 16508 | 98,7 | 0,47 | 0,49 | 0,96 | 0,63 | 1,44 | 0,39 | 2,34 | não identificado pela declaração |
+
+**Regras da §5 e hipóteses (§7–§8).**
+
+- Acesso × evasão: **acesso domina** (s3 0,70, IC
+  [0,66; 0,74]); em 2016 também "acesso domina".
+- Segmentação: D 2023 = 0,051 → **baixa** (só presencial 0,088; 2014
+  0,096). A queda de 2014 para 2023 vem quase toda do recorte com EaD (só presencial:
+  0,095 → 0,088); por quê,
+  não foi testado. [INFERIDO]
+- Evasão no registro: R_N ÷ R_B 0,94 entre declarados, mas 0,65 (N+) e
+  1,35 (B+) → **não identificado pela declaração**, em todas as variantes, todos os t, todas as redes e
+  todos os k.
+- **H1 (acesso): não refutada. H2 (evasão): refutada** (s3 dá "acesso domina"; e R_N ÷ R_B ≥ 0,9 no limite B+).
+  **H3 (tipo): refutada** (D 0,051 < 0,10).
+- Ao lado da regra, descritivo: a diferença de presença em cursos de alto retorno existe e diminuiu (três cursos:
+  negros ÷ brancos 0,93 em 2023); Medicina (CINE) segue com a metade da proporção.
+
+**FDR:** nenhum teste novo (§5); a regra de s3 usa IC, não p-valor. **EMD:** herdado do EF1.
+
+**Verificação (regra 3):** 46 de 46 dentro da tolerância (maior diferença pontual
+6,9e−15; EP relativo
+5,1e−15): D 2014/2023 e % de alto retorno em DuckDB SQL direto do
+CSV do INEP; R_N, R_B e razões (central, N+, B+) de t = 2014 e do agregado em SQL; ingressantes Brancos e Negros = E6
+publicado; L3, L4 e s3 por totais SQL e EP por linearização reescrita. Sem segundo cálculo: faixas de estabilidade do
+D, limites cruzados, variantes k ± 1 e "ausente = 0", recortes por rede, t e k.
+<!-- r8f5:ef6:fim -->
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+<!-- r8f5:ef6:s11:inicio -->
+Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+
+- Acesso × evasão: "Entre jovens de 25 a 29 anos que terminaram o médio, cerca de 70%
+  da diferença Branca × Negra no superior completo (em log) está no ingresso e cerca de
+  30% na conclusão de quem ingressou (2025T3–2026T2; em 2016, o mesmo)." A
+  diferença no superior é sobretudo de **acesso** pela regra pré-fixada; a conclusão também difere. [VERIFICADO]
+- Tipo: "Ingressantes negros e brancos se distribuem de forma parecida entre redes, modalidades e áreas (D
+  0,05 em 2023; segmentação baixa pelo limiar pré-fixado)." Ao lado: em cursos de alto retorno,
+  negros ainda estão menos presentes (Medicina com cerca da metade da proporção dos brancos). [VERIFICADO]
+- Evasão: "Pelo registro do INEP não é possível dizer se estudantes negros concluem menos do que os brancos: entre os
+  declarados, a razão é 0,94, mas, conforme se contem os sem cor, vai de
+  0,65 a 1,35." Nunca "taxa de conclusão". [VERIFICADO]
+- Cotas: só a saída C do C3 (anexo C): "não identificado: o conjunto identificado inclui 0 e +24,9 p.p.", com os dois
+  limites; nenhuma frase de efeito das cotas sobre ingresso ou conclusão (Desvio 51: a §11 nova do G1 ainda não foi
+  aprovada).
+- Ponto de parada: o Censo Superior não acompanha o aluno (sem trajetória individual nem cor estável entre ingresso
+  e conclusão); a PNADC não separa abandono de transferência nem diz o curso. Seria preciso o painel de alunos do
+  INEP (trajetória por aluno, acesso restrito [a confirmar]) com a cor do ingresso fixada.
+<!-- r8f5:ef6:s11:fim -->
 
 ## 12. Afirmações proibidas
 
