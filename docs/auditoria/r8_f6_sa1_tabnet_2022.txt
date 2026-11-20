@@ -1,0 +1,18 @@
+# TabNet/DATASUS, 20/11/2026: tabcgi.exe?sim/cnv/obt10uf.def; Linha=Cor/raca; Obitos p/Residenc; obtuf22.dbf; todas as UFs
+"Cor/raça";"Óbitos p/Residênc"
+
+"Branca";787363
+
+"Preta";131005
+
+"Amarela";9261
+
+"Parda";582469
+
+"Indígena";5343
+
+"Ignorado";28825
+
+"Total";1544266
+
+&

@@ -293,8 +293,149 @@ Nenhuma UF-ano passa de 1%; nacional muito abaixo de 5%. Domicílio = `UPA` + `V
     escrever("HB0", s10, s11)
 
 
+# --------------------------------------------------------------------------------------------------- SA1
+NOME_GRUPO = {"todas": "todas as causas", "circulatorias": "circulatórias", "neoplasias": "neoplasias",
+              "externas": "externas", "infecciosas": "infecciosas (inclui covid)", "respiratorias": "respiratórias",
+              "endocrinas": "endócrinas e metabólicas"}
+
+
+def ic(a, b, n: int = 3) -> str:
+    return f"[{f(a, n)}; {f(b, n)}]"
+
+
+def sa1() -> None:
+    p = pd.read_csv(A / "r8_f6_sa1_principal.csv").set_index("grupo")
+    pr = pd.read_csv(A / "r8_f6_sa1_por_raca.csv")
+    se = pd.read_csv(A / "r8_f6_sa1_sensibilidades.csv")
+    uf = pd.read_csv(A / "r8_f6_sa1_por_uf.csv", dtype={"uf": str})
+    md = pd.read_csv(A / "r8_f6_sa1_mal_definidas.csv").set_index("raca")
+    sr = pd.read_csv(A / "r8_f6_sa1_serie_pnadc.csv")
+    ds = pd.read_csv(A / "r8_f6_sa1_descartes.csv").set_index("ano")
+    comp = pd.read_csv(A / "r8_f6_q_regras.csv")
+    ign22 = comp[(comp.fonte == "SIM") & (comp.ano == 2022)].set_index("recorte")["pct_ignorado"]
+    t = p.loc["todas"]
+
+    l1 = [[NOME_GRUPO[g], f(ign22[g], 1), mil(r.obitos_negra), mil(r.obitos_branca), f(r.r_b, 3), f(r.r_as, 3),
+           f(r.r_asu, 3), ic(r.r_asu_ic_inf, r.r_asu_ic_sup), f"{r.q_bh:.1e}", f(r.emd_log_r_asu, 3), r.ufs_fora_sa0,
+           f"**{r.regra}**", r.hipotese] for g, r in p.iterrows()]
+    t1 = tab(["Grupo", "% cor ign.", "óbitos Negra", "óbitos Branca", "R_b", "R_as", "R_asu", "IC 95% R_asu", "q (BH)",
+              "EMD ln R_asu", "UF fora (SA0)", "regra", "hipótese"], l1)
+    l2 = [[NOME_GRUPO[r.grupo], r.raca.replace("Indigena", "Indígena"), mil(r.obitos), f(r.tp, 1), f(r.r_b, 3),
+           f(r.r_as, 3), ic(r.r_as_ic_inf, r.r_as_ic_sup)]
+          for r in pr[pr.grupo.isin(["todas", "externas"])].itertuples()]
+    t2 = tab(["Grupo", "Raça", "óbitos", "TP (100 mil)", "R_b ÷ Branca", "R_as ÷ Branca", "IC 95% R_as"], l2)
+    l3 = [[NOME_GRUPO[r.grupo], r.sensibilidade, f(r.r_as, 3), f(r.r_asu, 3), ic(r.r_asu_ic_inf, r.r_asu_ic_sup),
+           r.regra_sem_fdr] for r in se.itertuples()]
+    t3 = tab(["Grupo", "Sensibilidade", "R_as", "R_asu", "IC 95% R_asu", "regra (sem FDR)"], l3)
+    ut = uf[uf.grupo == "todas"].sort_values("r_as")
+    l4 = [[r.sigla, f(r.pct_raca_ignorada, 1), f(r.tp_negra, 0), f(r.tp_branca, 0), f(r.r_as, 2),
+           ic(r.r_as_ic_inf, r.r_as_ic_sup, 2), "sim" if r.publicavel else ("não (fora pela SA0)" if r.fora_sa0 else "não")]
+          for r in ut.itertuples()]
+    t4 = tab(["UF", "% cor ign.", "TP Negra", "TP Branca", "R_as", "IC 95%", "publica"], l4)
+    l5 = [[int(r.ano), f(r.r_as, 3), ic(r.ic_inf, r.ic_sup), f(r.ep_log_poisson, 4), f(r.ep_log_populacao, 4),
+           r.ufs_fora_sa0, "covid" if r.covid else ""] for r in sr.itertuples()]
+    t5 = tab(["Ano", "R_as (den. PNADC)", "IC 95%", "EP ln (Poisson)", "EP ln (população)", "UF fora", ""], l5)
+    pub = ut[ut.publicavel]
+    acima = pub[pub.r_as_ic_inf > 1]
+    abaixo = pub[pub.r_as_ic_sup < 1]
+    circ = p.loc["circulatorias"]
+    s22 = sr.set_index("ano")
+    s10 = f"""**Rodada em 20/11/2026** (`src/auditoria/r8_f6_sa1.py`; leituras da §13 em 8a97535). Óbitos de 2022: {mil(ds.loc[2022, 'obitos'])};
+fora por idade ignorada {mil(ds.loc[2022, 'idade_ignorada'])} e por sexo ignorado {mil(ds.loc[2022, 'sexo_ignorado'])}; UF de
+residência inválida: {mil(ds.loc[2022, 'uf_invalida'])}. Denominador: Censo 2022 (universo, SIDRA 9606). Nenhum estrato da R_asu
+saiu por população zero. Todos os números desta seção são [VERIFICADO] (script + verificação abaixo); leituras marcadas.
+
+**Principal (2022, Negra ÷ Branca; R_b bruta, R_as padronizada por idade × sexo, R_asu por idade × sexo × UF):**
+
+{t1}
+
+- **Todas as causas:** TP Negra {f(t.tp_negra, 1)} {ic(t.tp_negra_ic_inf, t.tp_negra_ic_sup, 1)} × Branca {f(t.tp_branca, 1)}
+  {ic(t.tp_branca_ic_inf, t.tp_branca_ic_sup, 1)} por 100 mil (estrutura do Brasil 2022). A bruta ({f(t.r_b, 3)}) fica muito
+  abaixo de 1 porque a população negra é mais jovem; padronizar leva a razão para {f(t.r_as, 3)}, e a UF quase não muda
+  ({f(t.r_asu, 3)}). **A taxa padronizada negra fica abaixo da branca, e a regra dá "persiste" com R_asu < 1 → H3; H1
+  refutada para todas as causas.** A ficha não separa as duas leituras de H3 (sub-registro de raça no óbito × mortalidade
+  de fato menor) — ver a cadeia abaixo.
+- **Externas:** única causa com H1 (R_asu {f(p.loc['externas', 'r_asu'], 3)}); a diferença vem dos pardos (R_as
+  {f(pr[(pr.grupo == 'externas') & (pr.raca == 'Parda')].r_as.iloc[0], 3)}); entre pretos a R_as é
+  {f(pr[(pr.grupo == 'externas') & (pr.raca == 'Preta')].r_as.iloc[0], 3)}.
+- **Endócrinas:** "acompanha a composição" (H2): a bruta {f(p.loc['endocrinas', 'r_b'], 3)} vira {f(p.loc['endocrinas', 'r_as'], 3)}
+  com idade × sexo (troca de sinal) e {f(p.loc['endocrinas', 'r_asu'], 3)} com UF.
+- **Circulatórias — sobreposição na regra (Desvio 59):** IC da R_asu {ic(circ.r_asu_ic_inf, circ.r_asu_ic_sup, 4)} exclui 1
+  **e** cabe em [0,95; 1,05]. O §5 não diz qual saída prevalece; o código aplicou "persiste" primeiro (ordem do texto).
+  Além disso, a sensibilidade (i) troca o lado de 1 (R_asu {f(se[(se.grupo == 'circulatorias') & se.sensibilidade.str.startswith('(i)')].r_asu.iloc[0], 3)}).
+  Leitura de H para circulatórias fica **pendente do Felipe**.
+- **Neoplasias, respiratórias, infecciosas:** "persiste" com R_asu < 1 (H3) em todas as sensibilidades.
+
+**Outras raças ÷ Branca (nacional; Indígena só nacional):**
+
+{t2}
+
+Pretos ficam mais abaixo de 1 que pardos em todas as causas e nas externas. [INFERIDO] É o padrão esperado se parte dos
+óbitos de pessoas que se declaram pretas no Censo for registrada como parda ou branca no atestado (cor informada por
+terceiros); o dado não tem linkage para medir isso.
+
+**Mal definidas (R00–R99), % dos óbitos de cada raça, 2022:** Branca {f(md.loc['Branca', 'pct_mal_definidas'], 2)}%,
+Negra {f(md.loc['Negra', 'pct_mal_definidas'], 2)}%, Preta {f(md.loc['Preta', 'pct_mal_definidas'], 2)}%, Parda
+{f(md.loc['Parda', 'pct_mal_definidas'], 2)}%, Indígena {f(md.loc['Indigena', 'pct_mal_definidas'], 2)}%. Causa mal definida
+é mais comum nos óbitos de pessoas negras, o que subestima as taxas por causa específica delas frente às de brancos
+[INFERIDO].
+
+**Sensibilidades (sem FDR):**
+
+{t3}
+
+**Por UF, todas as causas (R_as Negra ÷ Branca, pesos do Brasil; ≥ {20} óbitos por raça):**
+
+{t4}
+
+R_as com IC acima de 1 em {len(acima)} UFs ({', '.join(acima.sigla)}) e abaixo de 1 em {len(abaixo)}
+({', '.join(abaixo.sigla)}). Todas as UFs publicáveis do Sul e do Sudeste ficam abaixo de 1; todas as do Nordeste, acima;
+no Norte, a maioria acima (RO abaixo); no Centro-Oeste, perto de 1.
+[INFERIDO] Isso é compatível tanto com mortalidade de fato diferente entre regiões quanto com classificação de cor no
+óbito que varia por região (pardos registrados como brancos onde a população branca é maioria); a ficha não separa as duas.
+Padronizar por UF é descrição, não "controle de confusão regional"; território é em parte mediador (regra 4).
+
+**Série (iii), todas as causas, denominador PNADC (sensibilidade; Desvio 53 b):**
+
+{t5}
+
+O EP vem quase todo da população estimada pela PNADC. Em 2022 a R_as com a PNADC ({f(s22.loc[2022, 'r_as'], 3)}) fica
+abaixo da com o Censo ({f(t.r_as, 3)}): as duas fontes classificam a cor de forma diferente. A SA0 deu "robusta à
+completude" para todas as causas, mas a ficha não pré-registrou teste de tendência: a série é **descritiva** (sem
+afirmação de queda ou alta). [VERIFICADO os valores; INFERIDO a leitura]
+
+**Cadeia de porquês (regra 10), todas as causas:**
+1. Por que a taxa bruta negra é menor? Composição etária (população mais jovem). Dado: SIDRA 9606. Refutaria: R_as ≈ R_b.
+   Não refutada (R_b {f(t.r_b, 3)} → R_as {f(t.r_as, 3)}).
+2. Por que, padronizada, ainda fica abaixo de 1? Hipóteses: (a) mortalidade negra de fato menor; (b) cor registrada no
+   óbito (por terceiros) mais "branca" que a autodeclarada no Censo; (c) mais causa mal definida e mais cor ignorada nos
+   óbitos de negros. Dado: SIM + Censo, sem linkage. Refutaria (b): R_as igual em pretos e pardos e sem gradiente
+   regional — os dois aparecem, o que não confirma (b) mas a mantém de pé.
+3. **Ponto de parada: limite do dado** — sem linkage óbito × autodeclaração (ou estudo de concordância), (a) e (b) não se
+   separam. Não é "fim da explicação".
+
+{verif('r8_f6_verif_sa1.csv', 'SA1')} Inclui as contagens nacionais de óbitos por raça de 2022 conferidas com o
+TabNet/DATASUS (tolerância 0; cópia em `docs/auditoria/r8_f6_sa1_tabnet_2022.txt`).
+"""
+    ex = p.loc["externas"]
+    s11 = f"""{PROPOSTA}
+
+1. "Em 2022, a taxa de mortalidade (todas as causas) registrada para pessoas negras foi {f(100 * (1 - t.r_as), 0)}% menor que a
+   de pessoas brancas depois de padronizar por idade e sexo (razão {f(t.r_as, 2)}); sem padronizar, {f(100 * (1 - t.r_b), 0)}%
+   menor, porque a população negra é mais jovem. A cor no óbito é informada por terceiros e a do Censo pelo morador;
+   essa diferença pode puxar a razão para baixo. {f(ign22['todas'], 1)}% dos óbitos não têm cor." (sempre com as três
+   frases juntas; nunca "negros morrem menos")
+2. "Por causas externas, a taxa padronizada de pessoas negras foi {f(100 * (ex.r_as - 1), 0)}% maior que a de brancas em 2022
+   ({f(100 * (ex.r_asu - 1), 0)}% padronizando também por UF); entre pardos, {f(100 * (pr[(pr.grupo == 'externas') & (pr.raca == 'Parda')].r_as.iloc[0] - 1), 0)}% maior." (com a % de cor ignorada ao lado; sem causa)
+3. "A razão padronizada Negra ÷ Branca varia entre UFs, de {f(pub.r_as.min(), 2)} a {f(pub.r_as.max(), 2)}: abaixo de 1 em todas
+   as UFs do Sul e do Sudeste e acima em todas as do Nordeste." (descritivo; nunca como efeito da região)
+4. Circulatórias: nenhuma frase até o Felipe decidir o Desvio 59.
+"""
+    escrever("SA1", s10, s11)
+
+
 def main(ids: list[str]) -> None:
-    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0}
+    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1}
     for i in ids or list(fun):
         fun[i]()
         print(i, "ok")
