@@ -34,7 +34,9 @@ APROVADA = {"EF1": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF1 aprov
             "EF6": 'Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF6 aprovada"; Desvio 51 (a); ver seção 14). Texto '
                    "público só na Fase 8.",
             "EF7": 'Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF7 aprovada"; ver seção 14). Texto público só na '
-                   "Fase 8."}
+                   "Fase 8.",
+            "EF8": 'Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF8 aprovada; vale a leitura principal"; ver seção '
+                   "14). Texto público só na Fase 8."}
 JAN = {"2012": "2012", "2016": "2016", "2025T3-2026T2": "2025T3–2026T2"}
 
 
@@ -1497,6 +1499,8 @@ de origem já tinham segundo cálculo nas fichas EF1–EF7."""
   a lista do que exige dado novo vai junto em qualquer versão pública do mapa (§12).
 - Proibido (§12): "o funil explica o hiato de renda"; somar elos de escalas diferentes; omitir as colunas de classe ou
   de ponto de parada; fechar qualquer ramo com "isso é/não é racismo"; "fator mais associado" como causa."""
+    if "EF8" in APROVADA:
+        sec11 = sec11.replace(PROPOSTA, APROVADA["EF8"])
     escrever("EF8", sec10, sec11)
 
 

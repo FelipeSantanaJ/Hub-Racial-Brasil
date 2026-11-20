@@ -228,7 +228,7 @@ de origem já tinham segundo cálculo nas fichas EF1–EF7.
 ## 11. Afirmações permitidas
 
 <!-- r8f5:ef8:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF8 aprovada; vale a leitura principal"; ver seção 14). Texto público só na Fase 8.
 
 - Mapa: "Na trajetória escolar (PNAD Contínua, 2025T3–2026T2), o acesso à escola aos 6–14 anos e a frequência aos
   15–17 de quem está entre o fundamental e o médio são praticamente iguais entre brancos e negros. A diferença aparece
@@ -326,4 +326,7 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 20/11/2026 — "seção 11 do EF8 aprovada; vale a leitura principal". A §11 vale como redigida (a13b496). Para a
+  decisão H1/H2 vale a leitura principal da L7: conflitos com o EF7 (pergunta sobre renda) ficam listados, mas não
+  bloqueiam. Resultado: H2 refutada, H1 não refutada (τ3 dominante, classe associacional). A leitura alternativa
+  ("não decidido") continua registrada na §10.
