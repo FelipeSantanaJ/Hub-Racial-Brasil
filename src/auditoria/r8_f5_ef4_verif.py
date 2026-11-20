@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
-from src.auditoria.r8_f5_ef4 import CORRES, colunas, matriz, micro_2014, micro_v5_faixa, out, suporte
+from src.auditoria.r8_f5_ef4 import CORRES, colunas, matriz_bruta, micro_2014, micro_v5_faixa, out, suporte
 from src.ingestion.pnad2014_mobilidade import VARS_DOM, VARS_PES, Z_DADOS, layout
 
 TOL_P, TOL_EP, TOL_SIDRA = 1e-9, 1e-6, 0.005
@@ -119,20 +119,24 @@ def parte2_3(r: pd.DataFrame) -> None:
         dm &= m["raca"].isin(["Branca", "Preta", "Parda"]).to_numpy()
         s = m[dm]
         s = s[suporte(s, "max")].reset_index(drop=True)
-        X = matriz(s, colunas("max", "S4"))
+        # Desvio 48 (a): matriz SEM a redução de posto do script principal; coeficiente por lstsq (norma mínima; o
+        # coeficiente de "branca" é identificado porque "branca" não está no espaço das dummies) e CR1 com pseudo-inversa
+        # e k = posto numérico — caminho distinto do QR com pivoteamento + statsmodels.
+        X = matriz_bruta(s, colunas("max", "S4"))
         b = s["raca"].eq("Branca").to_numpy(float)
         Z = np.column_stack([X, b])
         w = s["w"].to_numpy(float)
         g = pd.factorize(s["estrato"].astype(str) + "|" + s["upa"].astype(str))[0]
+        sw = np.sqrt(w)
         for y in ("medio", "superior"):
             yy = s[y].to_numpy(float)
             A = Z.T @ (Z * w[:, None])
-            beta = np.linalg.solve(A, Z.T @ (w * yy))
+            beta = np.linalg.lstsq(Z * sw[:, None], yy * sw, rcond=None)[0]
             e = yy - Z @ beta
             U = np.zeros((g.max() + 1, Z.shape[1]))
             np.add.at(U, g, Z * (w * e)[:, None])
-            Ainv = np.linalg.inv(A)
-            G, n, k = g.max() + 1, len(yy), Z.shape[1]
+            Ainv = np.linalg.pinv(A, hermitian=True)
+            G, n, k = g.max() + 1, len(yy), int(np.linalg.matrix_rank(Z))
             V = Ainv @ (U.T @ U) @ Ainv * (G / (G - 1)) * ((n - 1) / (n - k))
             q = r[(r["versao"] == v) & (r["codigo"] == "max") & (r["spec"] == "S4") & (r["estimador"] == "MQO")
                   & (r["desfecho"] == y) & (r["grupo"] == "25–64") & (r["comparacao"] == "Branca − Negra")].iloc[0]

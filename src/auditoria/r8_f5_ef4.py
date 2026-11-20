@@ -122,12 +122,28 @@ def colunas(codigo: str, s: str) -> list[str]:
     return c
 
 
-def matriz(d: pd.DataFrame, cols: list[str]) -> np.ndarray:
+def matriz_bruta(d: pd.DataFrame, cols: list[str]) -> np.ndarray:
+    """Intercepto + dummies (drop_first) de cada coluna; pode ter colunas linearmente dependentes (Desvio 48)."""
     blocos = [np.ones((len(d), 1))]
     for c in cols:
         if d[c].nunique() > 1:
             blocos.append(pd.get_dummies(d[c].astype(str), drop_first=True, dtype=float).to_numpy())
     return np.column_stack(blocos)
+
+
+def posto_completo(X: np.ndarray, tol: float = 1e-9) -> np.ndarray:
+    """Desvio 48 (a): remove colunas linearmente dependentes por QR com pivoteamento, antes do ajuste. O espaço de
+    colunas (e, portanto, as probabilidades ajustadas e o estimando) não muda; a ordem original das colunas mantidas
+    é preservada."""
+    from scipy.linalg import qr
+    _, R, piv = qr(X, mode="economic", pivoting=True)
+    d = np.abs(np.diag(R))
+    posto = int((d > tol * d[0]).sum())
+    return X[:, np.sort(piv[:posto])]
+
+
+def matriz(d: pd.DataFrame, cols: list[str]) -> np.ndarray:
+    return posto_completo(matriz_bruta(d, cols))
 
 
 def suporte(d: pd.DataFrame, codigo: str) -> np.ndarray:
@@ -414,7 +430,7 @@ def ef42() -> None:
                                "estimador": "bruta", "n": int(mk.sum()), "branca": 100 * R[0], "negra": 100 * R[1],
                                "delta": 100 * dd, "ep": 100 * ep, "ic_inf": 100 * lo_, "ic_sup": 100 * hi_})
             s = m[cor].reset_index(drop=True)
-            X = desenho(s, "iii")
+            X = posto_completo(desenho(s, "iii"))
             bs, ws, ys_ = (s["raca"] == "Branca").to_numpy(), s["w"].to_numpy(float), s[yv].to_numpy(float)
             beta = fit_sm(X, bs, ws)
             dd = deltas(ys_[:, None], bs, ws, psi_dfl(X, bs, ws, beta))[0]
