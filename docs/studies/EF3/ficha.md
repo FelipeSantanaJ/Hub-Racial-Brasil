@@ -312,7 +312,7 @@ O teste da fase "a diferença some dentro da mesma escola e série" não é exec
 ## 11. Afirmações permitidas
 
 <!-- r8f5:ef3:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF3 aprovada"; ver seção 14). Texto público só na Fase 8.
 
 - "Entre estudantes de 6 a 19 anos do ensino regular (PNAD Contínua), a parcela com 2 anos ou mais de atraso em relação
   à série é maior entre negros em quase todas as séries; em 2025T3–2026T2 a diferença fica entre
@@ -371,4 +371,7 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 19/11/2026: "Desvio 45: a" — verificação do b2 por LSQR esparso + `statsmodels` (EP de cluster com k das dummies)
+  aceita no lugar das dummies densas.
+- 19/11/2026: "seção 11 do EF3 aprovada" — as afirmações da seção 11 aprovadas como redigidas, incluindo a fragilidade
+  da regra A em 2025T3–2026T2 ao lado da série de aparecimento.
