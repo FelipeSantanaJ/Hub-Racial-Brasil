@@ -169,7 +169,8 @@ linhas (todas ligadas; V1032 do arquivo de replicados idêntico ao da extração
 **8 de 12** dentro do critério pré-fixado → item 4 **falha**. Nas 4 que falham, o EP de Taylor é
 **maior** que o dos replicados (Taylor conservador); o esgoto de 2019 concentra 3 das 4. Explicação candidata: os
 replicados do IBGE refazem a calibração dos pesos e a linearização não [HIPÓTESE; a confirmar na nota metodológica dos
-replicados da Visita 1]. Na Fase 1 (trimestral), 18/18 passaram. Decisão no Desvio 64.
+replicados da Visita 1]. Na Fase 1 (trimestral), 18/18 passaram. Desvio 64 → (a), decidido pelo Felipe em
+20/11/2026: o EP de Taylor fica nas tabelas; item 4 registrado como falha no sentido conservador, sem ajuste do critério.
 
 **Vintage de 2025:** a extração v1 (input 20260508) e a v2 (20260923) têm as mesmas 408.364 linhas e
 0 diferenças em 12 variáveis (`V1032`, `V2010`, `V2005`, `V2001`, S01xxx) → mesma versão dos dados
@@ -215,7 +216,7 @@ Verificação independente (`r8_f6_verif_hb1.csv`): **11 de 11** dentro da toler
 ## 11. Afirmações permitidas
 
 <!-- r8f6:hb1:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("§11 do HB1 aprovada"; ver seção 14). Texto público só na Fase 8.
 
 1. "Em 2025, 63% das pessoas negras e 77% das brancas viviam em domicílio
    com esgoto ligado à rede geral ou a fossa ligada à rede (PNAD Contínua, Visita 1; cada morador pela própria cor)."
@@ -242,3 +243,4 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 - 20/11/2026, antes de rodar: Desvio 62 → "(b) Todos, sem banheiro = 0": `esgoto_adequado` passa a ter como universo todas as pessoas (e domicílios); "não aplicável" em `S01012`/`S01012A` com ausência de banheiro e sanitário/buraco no ano (2016: `S01011` = 0; 2017+: `S01011A` = 0, `S01011B` = 0 ou vazio e `S01011C` ≠ 1) = 0; vazio com banheiro ou sanitário declarado segue vazio (contado); o universo antigo vira `esgoto_adequado_com_banheiro` (sensibilidade).
 - 20/11/2026, antes de rodar: Desvio 63 → "(a) 2016 em indicador próprio": `tem_banheiro_exclusivo` = `S01011A` ≥ 1 só 2017+; 2016 em `tem_banheiro_ou_sanitario_2016` (`S01011` ≥ 1), fora da série.
+- 20/11/2026, depois de rodar: "Desvio 64: a; §11 do HB1 aprovada" → Desvio 64 (a): EP de Taylor mantido nas tabelas, item 4 = falha no sentido conservador (Taylor maior que replicados em 4 de 12), critério sem ajuste; §11 aprovada como redigida (a7440fb).

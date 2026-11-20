@@ -17,7 +17,9 @@ R = Path(__file__).resolve().parents[2]
 A = R / "docs" / "auditoria"
 E = R / "docs" / "studies"
 PROPOSTA = "Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8."
-APROVADA: dict[str, str] = {}
+APROVADA: dict[str, str] = {
+    "HB1": 'Aprovada pelo Felipe em 20/11/2026 ("§11 do HB1 aprovada"; ver seção 14). Texto público só na Fase 8.',
+}
 SIGLA = {"11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO", "21": "MA", "22": "PI",
          "23": "CE", "24": "RN", "25": "PB", "26": "PE", "27": "AL", "28": "SE", "29": "BA", "31": "MG", "32": "ES",
          "33": "RJ", "35": "SP", "41": "PR", "42": "SC", "43": "RS", "50": "MS", "51": "MT", "52": "GO", "53": "DF"}
@@ -794,7 +796,8 @@ linhas (todas ligadas; V1032 do arquivo de replicados idêntico ao da extração
 **{ok_rp} de {n_rp}** dentro do critério pré-fixado → item 4 **falha**. Nas {n_rp - ok_rp} que falham, o EP de Taylor é
 **maior** que o dos replicados (Taylor conservador); o esgoto de 2019 concentra 3 das 4. Explicação candidata: os
 replicados do IBGE refazem a calibração dos pesos e a linearização não [HIPÓTESE; a confirmar na nota metodológica dos
-replicados da Visita 1]. Na Fase 1 (trimestral), 18/18 passaram. Decisão no Desvio 64.
+replicados da Visita 1]. Na Fase 1 (trimestral), 18/18 passaram. Desvio 64 → (a), decidido pelo Felipe em
+20/11/2026: o EP de Taylor fica nas tabelas; item 4 registrado como falha no sentido conservador, sem ajuste do critério.
 
 **Vintage de 2025:** a extração v1 (input 20260508) e a v2 (20260923) têm as mesmas {mil(vt.v1.iloc[0])} linhas e
 {dif_vt} diferenças em {len(vt) - 1} variáveis (`V1032`, `V2010`, `V2005`, `V2001`, S01xxx) → mesma versão dos dados
@@ -827,6 +830,8 @@ correspondente lá; a limitação agora está no `_meta.json` (`indicadores`, `q
 4. Banheiro: série só de 2017 em diante; 2016 só com o próprio rótulo ("banheiro, sanitário ou buraco").
 5. EP de Taylor conservador frente aos replicados no esgoto de 2019 (Desvio 64): nenhuma frase depende disso hoje.
 """
+    if "HB1" in APROVADA:
+        s11 = s11.replace(PROPOSTA, APROVADA["HB1"])
     escrever("HB1", s10, s11)
 
 
