@@ -103,4 +103,5 @@ _(proposta depois dos resultados; decisão do Felipe)_
 
 ## 14. Decisões do Felipe
 
-_(só com o que ele disser)_
+- 20/11/2026, antes de rodar: Desvio 62 → "(b) Todos, sem banheiro = 0": `esgoto_adequado` passa a ter como universo todas as pessoas (e domicílios); "não aplicável" em `S01012`/`S01012A` com ausência de banheiro e sanitário/buraco no ano (2016: `S01011` = 0; 2017+: `S01011A` = 0, `S01011B` = 0 ou vazio e `S01011C` ≠ 1) = 0; vazio com banheiro ou sanitário declarado segue vazio (contado); o universo antigo vira `esgoto_adequado_com_banheiro` (sensibilidade).
+- 20/11/2026, antes de rodar: Desvio 63 → "(a) 2016 em indicador próprio": `tem_banheiro_exclusivo` = `S01011A` ≥ 1 só 2017+; 2016 em `tem_banheiro_ou_sanitario_2016` (`S01011` ≥ 1), fora da série.
