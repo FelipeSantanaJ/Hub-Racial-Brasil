@@ -21,7 +21,7 @@ Status possíveis: NAO_INICIADA · EM_ANDAMENTO · AGUARDANDO_APROVACAO · APROV
 | 2 | Estimando, população e rivais da queda de 2021 | APROVADA | rumo8/fase2 | 08/11/2026 | 08/11/2026 | 09/11/2026: "aprovo a Fase 2" — aprovada por Felipe |
 | 3 | Decomposição, mediadoras e escala | APROVADA | rumo8/fase3 | 13/11/2026 | 14/11/2026 | 14/11/2026: "aprovo a fase 3" — aprovada por Felipe |
 | 4 | Desenho causal (G1) | APROVADA | rumo8/fase4 | 14/11/2026 | 14/11/2026 | 14/11/2026: "aprovo a fase 4" — aprovada por Felipe |
-| 5 | Trilha educacional (EF1–EF8) | AGUARDANDO_APROVACAO | rumo8/fase5 | 14/11/2026 | 20/11/2026 | |
+| 5 | Trilha educacional (EF1–EF8) | APROVADA | rumo8/fase5 | 14/11/2026 | 20/11/2026 | 20/11/2026: "aprovo a Fase 5" — aprovada por Felipe |
 | 6 | Saúde, habitação e violência | NAO_INICIADA | rumo8/fase6 | | | |
 | 7 | Dados que chegam (condicional) | NAO_INICIADA | rumo8/fase7 | | | |
 | 8 | Fechamento dos textos públicos | NAO_INICIADA | rumo8/fase8 | | | |
@@ -177,6 +177,7 @@ Fase 5 (branch `rumo8/fase5`, a partir de `rumo8/fase4` @ ca30049; Desvio 37):
 - 20/11/2026 · EF8, decisões do Felipe · commit desta data · "seção 11 do EF8 aprovada; vale a leitura principal" → §11 aprovada como redigida (a13b496); L7 principal: H2 refutada, H1 não refutada; leitura alternativa segue registrada na §10; registrado na §14 da ficha e no gerador (`APROVADA["EF8"]`) · nada pendente no EF8 além do gate da fase · próximo: `relatorio_fase5.md` e `verificacoes_fase5.md` por script, aceite da fase, AGUARDANDO_APROVACAO
 - 20/11/2026 · integridade · — · hashes de 00_MESTRE, ANEXO_B, ANEXO_C conferem · nada
 - 20/11/2026 · fechamento da Fase 5 · commit desta data · gerador `src/auditoria/r8_f5_relatorio.py` (lê só os CSV/JSON `r8_f5_*`, o git e as fichas; nada estimado de novo; idempotente) escreve `docs/auditoria/relatorio_fase5.md` e `verificacoes_fase5.md`. Verificação consolidada **877 de 877** (EF1 82, EF2 92, EF3 61, EF4.1/4.2 64, EF4.3 201, EF5 135, EF6 46, EF7 61, EF8 135). Aceite da FASE_5 **5 de 5**: fichas EF1–EF8 em d056ab8 (só fichas) antes do 1º resultado (47e8c0b); lint C6 nas §10–§11 sem uso afirmativo de "explicado por"/"devido à escolaridade" (2 ocorrências só citam a regra); EF8 com ponto de parada nos 7 elos e 8 itens de dado novo; qualidade do campo raça em f09b3e0 antes dos resultados; `_meta.json` "-modificado" = 0. `r8_f5_ef4_rodada1_descartada/…replicas.csv.gz` segue fora do commit. Status → AGUARDANDO_APROVACAO · Felipe: "aprovo a Fase 5" (as §11 de EF1–EF8 já aprovadas); Desvio 37 (informativo, merge é dele) · próximo: só com a aprovação → Fase 6
+- 20/11/2026 · aprovação da Fase 5 · commit desta data · "aprovo a Fase 5" — aprovada por Felipe · pendentes informativos: Desvio 37 (merge é dele); §11 do G1 (herdado da Fase 4) · próximo: Fase 6 (saúde, habitação e violência) em sessão nova
 
 ## Desvios do plano
 
