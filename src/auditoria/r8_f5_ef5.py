@@ -63,6 +63,11 @@ def out(nome: str):
     return SAIDA / f"{PREFIXO}_{nome}"
 
 
+def v5(ano: int) -> str:
+    """Parquets da Visita 5 de um ano (os anos têm esquemas diferentes; não unir)."""
+    return V5_GLOB.replace("*/*.parquet", f"ano={ano}/*.parquet")
+
+
 # ===================================================================================================== #
 # utilidades
 # ===================================================================================================== #
@@ -214,15 +219,15 @@ def r1b() -> list[dict]:
 # ===================================================================================================== #
 # R1(c) — afazeres e cuidados 14–17 (Visita 5 2025; descritivo)
 # ===================================================================================================== #
-def r1c() -> list[dict]:
+def r1c(ano: int = 2025) -> list[dict]:
     horas = " + ".join(f"COALESCE(TRY_CAST(m.{v} AS DOUBLE), 0)" for v in HORAS_V5)
     fez = " OR ".join(f"m.{v} = '1'" for v in FEZ_V5)
     m = duckdb.sql(f"""
         SELECT CASE WHEN m.V2010 = '1' THEN 'Branca' WHEN m.V2010 = '2' THEN 'Preta' WHEN m.V2010 = '4' THEN 'Parda'
                END AS raca, m.V2007 AS sexo, COALESCE({fez}, FALSE) AS fez, {horas} AS horas,
                m.V1032 AS w, m.UPA AS upa, m.Estrato AS estrato
-        FROM read_parquet('{V5_GLOB}', hive_partitioning = 1) m
-        WHERE m.ano = 2025 AND m.V2009 BETWEEN 14 AND 17 AND m.V2010 IN ('1','2','4') AND m.V2007 IN ('1','2')
+        FROM read_parquet('{v5(ano)}') m
+        WHERE m.V2009 BETWEEN 14 AND 17 AND m.V2010 IN ('1','2','4') AND m.V2007 IN ('1','2')
           AND m.V4120A IS NOT NULL""").df()
     up, est = ids(m)
     rc = racas_mask(m["raca"].astype(object).to_numpy())
@@ -383,22 +388,22 @@ ELOS_R4 = [("τ1 EF completo aos 16", 16, 16, "c1", "c0"), ("τ2 EM | EF, aos 19
 
 
 def limiares_tercos(ano: int) -> np.ndarray:
-    thr = duckdb.sql(f"SELECT m.VD5008 AS x, m.V1032 AS w FROM read_parquet('{V5_GLOB}', hive_partitioning = 1) m "
-                     f"WHERE m.ano = {ano} AND m.VD5008 IS NOT NULL AND m.V2005 NOT IN ('17','18','19')").df()
+    thr = duckdb.sql(f"SELECT m.VD5008 AS x, m.V1032 AS w FROM read_parquet('{v5(ano)}') m "
+                     f"WHERE m.VD5008 IS NOT NULL AND m.V2005 NOT IN ('17','18','19')").df()
     o = np.argsort(thr["x"].to_numpy(), kind="stable")
     x, cw = thr["x"].to_numpy()[o], np.cumsum(thr["w"].to_numpy()[o])
     return np.array([x[np.searchsorted(cw, q * cw[-1])] for q in (1 / 3, 2 / 3)])
 
 
 def micro_r4(ano: int) -> pd.DataFrame:
-    cols = duckdb.sql(f"SELECT * FROM read_parquet('{V5_GLOB}', hive_partitioning = 1) LIMIT 0").columns
+    cols = duckdb.sql(f"SELECT * FROM read_parquet('{v5(ano)}') LIMIT 0").columns
     v3003 = "m.V3003" if "V3003" in cols else "NULL"
     m = duckdb.sql(f"""
         SELECT CAST(m.V2009 AS INTEGER) AS idade, CASE WHEN m.V2010 = '1' THEN 'Branca' ELSE 'Negra' END AS raca,
                TRY_CAST(m.VD3004 AS DOUBLE) AS instr, m.V3002 AS v3002, m.V3003A AS v3003a, {v3003} AS v3003,
                m.VD5008 AS rpc, m.V1032 AS w, m.UPA AS upa, m.Estrato AS estrato
-        FROM read_parquet('{V5_GLOB}', hive_partitioning = 1) m
-        WHERE m.ano = {ano} AND m.V2009 BETWEEN 16 AND 24 AND m.V2010 IN ('1','2','4') AND m.V2007 IN ('1','2')
+        FROM read_parquet('{v5(ano)}') m
+        WHERE m.V2009 BETWEEN 16 AND 24 AND m.V2010 IN ('1','2','4') AND m.V2007 IN ('1','2')
           AND m.VD5008 IS NOT NULL""").df()
     lim = limiares_tercos(ano)
     m["terco"] = np.searchsorted(lim, m["rpc"].to_numpy(float), side="right") + 1
@@ -408,8 +413,9 @@ def micro_r4(ano: int) -> pd.DataFrame:
 def indicadores_c(m: pd.DataFrame) -> dict[str, np.ndarray]:
     """Cadeia c0–c3 do EF1 (VD3004; NaN = não completou)."""
     instr = m["instr"].to_numpy(float)
-    a, b = m["v3003a"].astype(object).to_numpy(), m["v3003"].astype(object).to_numpy()
-    tem_a = pd.notna(a)
+    tem_a = m["v3003a"].notna().to_numpy()
+    a = m["v3003a"].astype(object).fillna("").to_numpy()
+    b = m["v3003"].astype(object).fillna("").to_numpy()
     freq = m["v3002"].astype(object).to_numpy() == "1"
     grad = freq & np.where(tem_a, a == "08", b == "07")
     pos = freq & np.where(tem_a, np.isin(a, ["09", "10", "11"]), np.isin(b, ["08", "09"]))

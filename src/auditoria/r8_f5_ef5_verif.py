@@ -138,8 +138,8 @@ def verif_r1b_r1c() -> None:
         SELECT CASE WHEN V2010 = '1' THEN 'B' ELSE 'N' END AS g, SUM(V1032 * ({hs})) / SUM(V1032) AS h,
                SUM(CASE WHEN V4117C = '1' OR V4119A = '1' OR V4120A = '1' OR V4121C = '1' THEN V1032 ELSE 0 END)
                  / SUM(V1032) AS f
-        FROM read_parquet('{EF.V5_GLOB}', hive_partitioning = 1)
-        WHERE ano = 2025 AND V2009 BETWEEN 14 AND 17 AND V2010 IN ('1','2','4') AND V2007 IN ('1','2')
+        FROM read_parquet('{EF.v5(2025)}')
+        WHERE V2009 BETWEEN 14 AND 17 AND V2010 IN ('1','2','4') AND V2007 IN ('1','2')
           AND V4120A IS NOT NULL GROUP BY 1""").df().set_index("g")
     t = pub[pub["sexo"] == "Total"].set_index("indicador")
     registrar("R1(c) horas Negra", t.loc["horas semanais (todos)", "negra"], r.loc["N", "h"], TOL_P)
@@ -185,8 +185,8 @@ def verif_r3() -> None:
 def verif_r4() -> None:
     pub = pd.read_csv(SAIDA / "r8_f5_ef5_r4.csv")
     pub = pub[pub["papel"] == "principal"].set_index("elo")
-    thr = duckdb.sql(f"""SELECT VD5008 AS x, V1032 AS w FROM read_parquet('{EF.V5_GLOB}', hive_partitioning = 1)
-                         WHERE ano = 2025 AND VD5008 IS NOT NULL AND V2005 NOT IN ('17','18','19')
+    thr = duckdb.sql(f"""SELECT VD5008 AS x, V1032 AS w FROM read_parquet('{EF.v5(2025)}')
+                         WHERE VD5008 IS NOT NULL AND V2005 NOT IN ('17','18','19')
                          ORDER BY VD5008""").df()
     cw = thr["w"].cumsum().to_numpy()
     lim = [float(thr["x"].iloc[int(np.argmax(cw >= q * cw[-1]))]) for q in (1 / 3, 2 / 3)]
@@ -194,8 +194,8 @@ def verif_r4() -> None:
         SELECT Estrato, UPA, V1032 AS w, CAST(V2009 AS INTEGER) AS idade, CASE WHEN V2010 = '1' THEN 'B' ELSE 'N' END
                AS g, COALESCE(TRY_CAST(VD3004 AS INTEGER), -1) AS ins, V3002 = '1' AND V3003A IN ('08','09','10','11')
                AS freq_sup, CASE WHEN VD5008 < {lim[0]} THEN 1 WHEN VD5008 < {lim[1]} THEN 2 ELSE 3 END AS t
-        FROM read_parquet('{EF.V5_GLOB}', hive_partitioning = 1)
-        WHERE ano = 2025 AND V2009 BETWEEN 16 AND 24 AND V2010 IN ('1','2','4') AND V2007 IN ('1','2')
+        FROM read_parquet('{EF.v5(2025)}')
+        WHERE V2009 BETWEEN 16 AND 24 AND V2010 IN ('1','2','4') AND V2007 IN ('1','2')
           AND VD5008 IS NOT NULL""").df()
     w, ins, idade = m["w"].to_numpy(float), m["ins"].to_numpy(), m["idade"].to_numpy()
     fs = m["freq_sup"].fillna(False).to_numpy(bool)
