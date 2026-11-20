@@ -880,8 +880,190 @@ def ef43_sec11() -> str:
   regra) [INFERIDO; números verificados, 201 de 201]"""
 
 
+# ===================================================================================================== #
+def ef5() -> None:
+    P = "r8_f5_ef5_"
+    dec = json.loads((A / f"{P}decisao.json").read_text(encoding="utf-8"))
+    a_uf = pd.read_csv(A / f"{P}r1a_uf.csv", dtype={"uf": str})
+    serie = pd.read_csv(A / f"{P}r1a_serie_contagem.csv")
+    r1b = pd.read_csv(A / f"{P}r1b.csv")
+    r1c = pd.read_csv(A / f"{P}r1c.csv")
+    r2 = pd.read_csv(A / f"{P}r2_uf.csv", dtype={"uf": str})
+    cor = pd.read_csv(A / f"{P}r2_correlacoes.csv")
+    r3 = pd.read_csv(A / f"{P}r3.csv")
+    r4 = pd.read_csv(A / f"{P}r4.csv")
+    fdr = pd.read_csv(A / f"{P}fdr.csv")
+    ver = pd.read_csv(A / f"{P}verificacao.csv")
+    a, n2 = dec["R1"]["a"], dec["R2"]["nacional"]
+    b = r1b[r1b["papel"] == "principal"].iloc[0]
+
+    l_a = [[q["sigla"], f(q["taxa_negra_por_mil"], 1), f(q["taxa_branca_por_mil"], 1),
+            f"{f(q['razao'], 2)} {ic(q['razao_ic_inf'], q['razao_ic_sup'], 2)}" if q["publicavel"] else
+            ("fora (Passo 0)" if q["fora_passo0"] else "supr."), f(q["pct_raca_mae_ignorada"], 1)]
+           for _, q in a_uf.iterrows()]
+    l_serie = [[int(q["ano"]), f"{int(q['nasc_branca']):,}".replace(",", "."), f"{int(q['nasc_negra']):,}".replace(",", "."),
+                f"{int(q['nasc_ignorada']):,}".replace(",", ".")] for _, q in serie.iterrows()]
+    l_b = [[q["serie"], q["papel"], f(q["branca"], 1), f(q["negra"], 1), f(q["dif_n_b"], 1),
+            ic(q["ic_inferior"], q["ic_superior"], 1), f(q["emd"], 1)] for _, q in r1b.iterrows()]
+    l_c = [[q["sexo"], q["indicador"], f(q["branca"], 1), f(q["negra"], 1), f(q["dif_n_b"], 2),
+            ic(q["ic_inferior"], q["ic_superior"], 2)] for _, q in r1c.iterrows()]
+    l_2 = [[q["sigla"], f(q["taxa_negra_100mil"], 1), f(q["taxa_branca_100mil"], 1),
+            f"{f(q['razao'], 2)} {ic(q['razao_ic_inf'], q['razao_ic_sup'], 2)}" if q["publicavel"] else "supr.",
+            f(q["pct_raca_ignorada_hom"], 1), f(q["dif_b_n_pp"], 1) if q["n2_publicavel"] else "supr.",
+            f(q["D_res_menos_aleatorio"], 3)] for _, q in r2.iterrows()]
+    sup2 = ", ".join(r2[~r2["publicavel"]]["sigla"])
+    l_cor = [[q["correlacao"], int(q["n_ufs"]), f(q["r_ponderado"], 2), ic(q["ic_inferior"], q["ic_superior"], 2),
+              f(q["r_spearman"], 2), q["leitura"]] for _, q in cor.iterrows()]
+    l_3 = [[JAN[q["janela"]], q["papel"], q["desfecho"], f(q["hiato_urbana"], 1), f(q["hiato_rural"], 1),
+            f(q["D_rural_menos_urbano"], 1), ic(q["ic_inferior"], q["ic_superior"], 1), f(q["emd"], 1),
+            f"**{q['classe']}**" if q["papel"] == "principal" else q["classe"]] for _, q in r3.iterrows()]
+    l_3c = [[JAN[q["janela"]], q["desfecho"]] + [f(q[f"{r}_{ar}"], 1) for ar in ("urbana", "rural")
+                                                for r in ("branca", "negra")] for _, q in r3.iterrows()]
+    l_4 = [[int(q["ano"]), "conjunta" if q["peso_pi"] == "conjunta" else "Negra", q["elo"], f(q["bruta_pp"], 1),
+            f(q["dentro_pp"], 1), f(q["razao_W_B"], 2), ic(q["ic_inferior"], q["ic_superior"], 2),
+            f"**{q['classe']}**" if q["papel"] == "principal" else q["classe"]] for _, q in r4.iterrows()]
+    p4 = r4[r4["papel"] == "principal"]
+    l_4t = [[q["elo"]] + [f(q[f"tau_{r}_t{t}"], 1) for t in (1, 2, 3) for r in ("branca", "negra")] +
+            [" / ".join(f(q[f"pi_t{t}"], 2) for t in (1, 2, 3))] for _, q in p4.iterrows()]
+    l_f = [[q["teste"], sci(q["p"]) if q["p"] < 1e-4 else f(q["p"], 4), sci(q["q_bh"]) if q["q_bh"] < 1e-4 else
+            f(q["q_bh"], 4), "sim" if q["rejeita"] else "não"] for _, q in fdr.iterrows()]
+    lim = dec["R4_limiares_tercos"]
+    ok = ver["passa"].astype(bool)
+    sec10 = f"""
+Leituras fixadas na seção 13 antes de rodar (0a6383b; Desvio 49 (a): família de 7 testes). Código e verificação
+commitados antes de rodar (78d5dc4); depois disso só correções de leitura que não mudam o estimando (cada ano da
+Visita 5 lido do seu próprio diretório, porque os esquemas diferem; `V3003` ausente tratado como vazio), feitas antes
+de qualquer resultado ser lido. Script: `src/auditoria/r8_f5_ef5.py`; tabelas `docs/auditoria/{P}*.csv`.
+
+**Passo 0 (qualidade do campo raça; `docs/auditoria/r8_f5_qualidade_raca.md`):** SIM 2022, óbitos 15–29 com raça
+ignorada 1,24%, nenhuma UF acima de 10%; SINASC 2022, mães 15–19 com raça ignorada 2,63%, CE e DF acima de 10% (fora
+das taxas do R1(a)). A regra de 1/3 das UFs não dispara: R1(a) e R2 avaliáveis.
+
+**R1(a) — fecundidade adolescente (SINASC 2022 ÷ Censo 2022; {a['ufs']} UFs).** Nascidos vivos de mães de 15–19 por
+mil mulheres de 15–19 da mesma raça: Negra {f(a['taxa_negra_por_mil'], 1)}, Branca {f(a['taxa_branca_por_mil'], 1)};
+razão Negra ÷ Branca **{f(a['razao'], 2)}** {ic(a['ic_inferior'], a['ic_superior'], 2)} (Poisson, denominadores fixos)
+→ (a) **{"passa" if dec['R1']['a_passa'] else "não passa"}** (≥ 1,2 com IC excluindo 1). Numerador (raça da mãe na
+declaração de nascido vivo) e denominador (Censo) vêm de fontes diferentes (§9); o IC só cobre a variação da contagem.
+
+{tab(["UF", "Negra (‰)", "Branca (‰)", "Razão N÷B [IC 95%]", "% raça da mãe ignorada"], l_a)}
+
+As razões por UF variam de {f(a_uf['razao'].min(), 2)} a {f(a_uf['razao'].max(), 2)}; as maiores estão onde nascem
+poucos filhos de mães brancas (Norte e Nordeste), e é aí que a diferença de classificação entre registro e Censo pesa
+mais [HIPÓTESE]. Série em contagem (sem denominador anual por raça; não é taxa):
+
+{tab(["Ano", "Mãe Branca", "Mãe Negra", "Raça ignorada"], l_serie)}
+
+**R1(b) — motivo de não frequentar "gravidez" ou "afazeres/cuidado", mulheres 15–29 fora da escola sem médio
+(Trimestre 2).** Principal = série 2019–25 (`V3034C`):
+
+{tab(["Série", "Papel", "Branca (%)", "Negra (%)", "N − B (p.p.)", "IC 95%", "EMD"], l_b)}
+
+(b) **{"passa" if dec['R1']['b_passa'] else "não passa"}** (> 0 com IC excluindo 0). **R1 = {dec['R1']['classe']}**
+pela regra (a e b). Motivo é o declarado por quem respondeu (pode ser outro morador).
+
+**R1(c) — afazeres domésticos e cuidados aos 14–17 (Visita 5 2025; descritivo, fora da regra).** Horas semanais =
+soma das horas declaradas (quem não fez = 0):
+
+{tab(["Sexo", "Indicador", "Branca", "Negra", "N − B", "IC 95%"], l_c)}
+
+**R2 — homicídio 15–29 (SIM 2022; descritivo).** Taxa por 100 mil: Negra {f(n2['taxa_negra_100mil'], 1)}, Branca
+{f(n2['taxa_branca_100mil'], 1)}; razão {f(n2['razao'], 2)} {ic(n2['ic_inferior'], n2['ic_superior'], 2)}; raça
+ignorada em {f(n2['pct_raca_ignorada_hom'], 1)}% dos homicídios 15–29. UFs com menos de 20 homicídios de brancos (razão
+não publicada, fora das correlações): {sup2}. Dif. N2 = EM completo aos 19, Branca − Negra, PNADC 2025T3–2026T2 (ano
+diferente do SIM).
+
+{tab(["UF", "Negra /100 mil", "Branca /100 mil", "Razão N÷B [IC 95%]", "% raça ignorada (homicídios)",
+      "Dif. N2 B−N (p.p.)", "D − aleat. resid."], l_2)}
+
+Correlações entre UFs (Pearson ponderado pela população negra 15–29; IC por Fisher z; ecológico, 27 pontos no
+máximo):
+
+{tab(["Par", "UFs", "r", "IC 95%", "Spearman", "Leitura"], l_cor)}
+
+O sinal é negativo nos dois pares: onde a razão de homicídio é maior, o hiato de EM aos 19 e a segregação residencial
+tendem a ser menores. No segundo par o IC exclui 0 por pouco e o Spearman é {f(cor['r_spearman'].iloc[1], 2)}. Não é
+efeito de nada sobre nada (§12) [INFERIDO].
+
+**R3 — rural × urbano (PNADC; hiato = Branca − Negra em p.p.; D = hiato rural − hiato urbano).**
+
+{tab(["Janela", "Papel", "Desfecho", "Hiato urbano", "Hiato rural", "D", "IC 95%", "EMD", "Classe"], l_3)}
+
+Níveis (%):
+
+{tab(["Janela", "Desfecho", "Branca urbana", "Negra urbana", "Branca rural", "Negra rural"], l_3c)}
+
+Infraestrutura (E7 §10, Censo Escolar, exposição; já publicada e verificada, nada novo): a diferença Branca − Negra
+cai muito dentro do município (ex.: esgoto 18,0 → 2,5 p.p.; laboratório de ciências 8,5 → 4,8) e quase some dentro do
+município na rede pública.
+
+**R4 — τ1–τ3 dentro dos terços nacionais de renda domiciliar per capita (`VD5008`, domicílio atual; Visita 5).**
+Limiares dos terços (R$ de 2025): {f(lim['2025'][0], 0)} e {f(lim['2025'][1], 0)}. W ÷ B = diferença média dentro dos
+terços ÷ diferença bruta; π = peso dos terços.
+
+{tab(["Ano", "π", "Elo", "Bruta (p.p.)", "Dentro (p.p.)", "W ÷ B", "IC 95%", "Classe"], l_4)}
+
+τ por terço, 2025 (%; t1 = terço mais pobre) e π da base conjunta:
+
+{tab(["Elo", "B t1", "N t1", "B t2", "N t2", "B t3", "N t3", "π t1 / t2 / t3"], l_4t)}
+
+**R5 — qualidade da escola.** Sem nova estimação: R8.3.3 (Fase 3, aprovada) dá H2' em 4 das 6 combinações série ×
+disciplina do SAEB (com o INSE médio da escola, a diferença restante é menos da metade da bruta) e H3' em todas (o passo
+"dentro da escola" é do tamanho do contexto socioeconômico); E7 dá H2 "confirmada pelo critério" na infraestrutura.
+
+**R6 — discriminação na escola** (disciplina, suspensão, expectativa docente, material didático): **não testável**;
+nenhuma base disponível observa. Seria preciso: registro escolar de ocorrências disciplinares por cor/raça (Censo
+Escolar não coleta) ou pesquisa com alunos e professores com essas perguntas.
+
+**FDR (BH 5%, 7 testes; Desvio 49 (a)).** p de R1(a) contra razão 1, R1(b) e R3 contra 0, R4 contra 0,5:
+
+{tab(["Teste", "p", "q (BH)", "Rejeita"], l_f)}
+
+Nenhuma classe depende de teste não rejeitado: os "não relevante" e "indeterminado" do R3/R4 não exigem rejeição.
+
+**Verificação (regra 3):** {int(ok.sum())} de {len(ver)} dentro da tolerância (maior diferença relativa
+{sci(ver['diferenca'].max())}): taxas e razões nacionais e por UF (R1(a), R2) em DuckDB SQL; R1(b), R1(c), R3, R4 em SQL;
+EPs de R1(b), R3 e W ÷ B por linearização analítica reescrita; correlações por `statsmodels` WLS. Contagens SIM/SINASC
+× TabNet: 648 células, 0 diferenças (696fd64). Sem segundo cálculo: IC de Poisson das taxas por UF, IC de Fisher z,
+sensibilidades de 2016 e com π da Negra.
+"""
+    c_b = r1b[r1b["papel"] == "principal"].iloc[0]
+    p3 = {q["desfecho"]: q for _, q in r3[r3["papel"] == "principal"].iterrows()}
+    t3 = p4[p4["elo"].str.startswith("τ3")].iloc[0]
+    cm = r1c[(r1c["sexo"] == "Mulher") & (r1c["indicador"].str.startswith("horas"))].iloc[0]
+    sec11 = f"""
+{PROPOSTA}
+
+- R1: "Em 2022, a taxa de nascimentos de mães de 15 a 19 anos foi {f(a['razao'], 1)} vezes maior entre negras do que
+  entre brancas (25 UFs; registro de nascimento ÷ Censo, fontes diferentes)" e "entre mulheres de 15 a 29 anos fora da
+  escola sem o médio, {f(c_b['negra'], 0)}% das negras e {f(c_b['branca'], 0)}% das brancas dizem não estudar por
+  gravidez ou por afazeres e cuidado (2019–2025)". Gravidez e cuidado pesam mais para meninas negras pela regra
+  pré-fixada; é associação, não causa do abandono (parte das mães já tinha saído da escola). Ao lado: meninas negras de
+  14–17 fazem {f(cm['dif_n_b'], 1)} h a mais por semana de afazeres e cuidado (2025). [VERIFICADO: números; leitura
+  INFERIDO]
+- R2: "A taxa de homicídio de jovens negros de 15 a 29 anos foi {f(n2['razao'], 1)} vezes a de jovens brancos em 2022
+  (raça ignorada em {f(n2['pct_raca_ignorada_hom'], 1)}% dos casos)." Entre UFs, não se detectou co-variação com o hiato
+  de médio completo; com a segregação residencial a correlação é negativa e frágil. Proibido ligar homicídio a
+  escolaridade como causa. [VERIFICADO: taxas; correlações INFERIDO]
+- R3: "A diferença Branca − Negra na passagem do fundamental para o médio não é maior no campo do que na cidade (D
+  {f(p3['transição EF→EM (15–17)']['D_rural_menos_urbano'], 1)} p.p., IC dentro de ±3)"; no médio completo aos 19 o
+  dado não distingue (indeterminado). [VERIFICADO]
+- R4: "Comparando jovens na mesma faixa de renda familiar (terços), a diferença de ingresso no superior entre quem
+  terminou o médio continua em cerca de {f(100 * t3['razao_W_B'], 0)}% da diferença bruta" (não suficiente: a renda
+  atual da família não acompanha a maior parte); no fundamental e no médio o dado não distingue. Renda do domicílio
+  atual pode ser consequência da trajetória (§9). [VERIFICADO]
+- R5: só as afirmações já aprovadas da R8.3.3 e do E7. R6: "o dado não observa discriminação na escola" — nunca "não
+  há discriminação na escola".
+- Ponto de parada: nenhuma rival é testada causalmente; um "relevante" não exclui os outros nem se soma a eles; faltam
+  registro escolar de disciplina por cor/raça, gravidez com data relativa ao abandono (painel) e homicídio no entorno
+  da escola (lacuna, não fim da explicação).
+"""
+    if "EF5" in APROVADA:
+        sec11 = sec11.replace(PROPOSTA, APROVADA["EF5"])
+    escrever("EF5", sec10, sec11)
+
+
 Z95 = 1.959963984540054
-FICHAS = {"EF1": ef1, "EF2": ef2, "EF3": ef3, "EF4": ef4}
+FICHAS = {"EF1": ef1, "EF2": ef2, "EF3": ef3, "EF4": ef4, "EF5": ef5}
 
 if __name__ == "__main__":
     for nome in (sys.argv[1:] or list(FICHAS)):

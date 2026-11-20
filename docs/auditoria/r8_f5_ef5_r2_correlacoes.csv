@@ -1,0 +1,3 @@
+correlacao,n_ufs,r_ponderado,ic_inferior,ic_superior,r_spearman,leitura
+razão homicídio N÷B × dif. N2 B−N (p.p.),22,-0.4063499362433888,-0.7068589142003843,0.018413043683523294,-0.2930547713156409,co-variação não detectada (IC inclui 0)
+razão homicídio N÷B × segregação residencial (D − aleatório),22,-0.4354321714505711,-0.7241075853732811,-0.016932162904442834,-0.22303783173348396,co-variam entre UFs

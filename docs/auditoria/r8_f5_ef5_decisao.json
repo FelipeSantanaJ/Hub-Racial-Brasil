@@ -1,0 +1,315 @@
+{
+ "R1": {
+  "classe": "relevante",
+  "a": {
+   "ufs": 25,
+   "nasc_negra": 206342.0,
+   "nasc_branca": 65085.0,
+   "pop_negra": 3872209.0,
+   "pop_branca": 2684705.0,
+   "taxa_negra_por_mil": 53.28792944802308,
+   "taxa_branca_por_mil": 24.2428870211066,
+   "razao": 2.1980851291196863,
+   "ep_log": 0.004495647496227013,
+   "ic_inferior": 2.1788022044847897,
+   "ic_superior": 2.2175387122850867,
+   "p_valor_vs_1": 0.0,
+   "passa_a": true
+  },
+  "b_principal": {
+   "branca": 33.731777571534785,
+   "negra": 41.50064834233114,
+   "dif_n_b": 7.768870770796349,
+   "ic_inferior": 6.306628470375268,
+   "ic_superior": 9.231113071217429
+  },
+  "a_passa": true,
+  "b_passa": true,
+  "b_dentro_2pp": false
+ },
+ "R2": {
+  "classe": "descritivo",
+  "nacional": {
+   "hom_negra": 18550.0,
+   "hom_branca": 3954.0,
+   "pop_negra": 26963850.0,
+   "pop_branca": 17870130.0,
+   "taxa_negra_100mil": 68.7958136542074,
+   "taxa_branca_100mil": 22.126307978733227,
+   "pct_raca_ignorada_hom": 0.9840797760671799,
+   "razao": 3.1092314958433516,
+   "ep_log": 0.017516186883488164,
+   "ic_inferior": 3.0042996905912305,
+   "ic_superior": 3.217828276260218,
+   "p_valor_vs_1": 0.0
+  },
+  "correlacoes": [
+   {
+    "correlacao": "razão homicídio N÷B × dif. N2 B−N (p.p.)",
+    "n_ufs": 22,
+    "r_ponderado": -0.4063499362433888,
+    "ic_inferior": -0.7068589142003843,
+    "ic_superior": 0.018413043683523294,
+    "r_spearman": -0.2930547713156409,
+    "leitura": "co-variação não detectada (IC inclui 0)"
+   },
+   {
+    "correlacao": "razão homicídio N÷B × segregação residencial (D − aleatório)",
+    "n_ufs": 22,
+    "r_ponderado": -0.4354321714505711,
+    "ic_inferior": -0.7241075853732811,
+    "ic_superior": -0.016932162904442834,
+    "r_spearman": -0.22303783173348396,
+    "leitura": "co-variam entre UFs"
+   }
+  ]
+ },
+ "R3": [
+  {
+   "janela": "2025T3-2026T2",
+   "papel": "principal",
+   "desfecho": "transição EF→EM (15–17)",
+   "hiato_urbana": 0.42331671473108123,
+   "hiato_rural": 0.7283919003394868,
+   "D_rural_menos_urbano": 0.3050751856084055,
+   "ic_inferior": -1.3587660655163187,
+   "ic_superior": 1.9689164367331298,
+   "classe": "não relevante"
+  },
+  {
+   "janela": "2025T3-2026T2",
+   "papel": "principal",
+   "desfecho": "N2 EM completo aos 19",
+   "hiato_urbana": 12.15855437999428,
+   "hiato_rural": 11.438675499420203,
+   "D_rural_menos_urbano": -0.7198788805740763,
+   "ic_inferior": -5.673662154681694,
+   "ic_superior": 4.233904393533542,
+   "classe": "indeterminado"
+  },
+  {
+   "janela": "2016",
+   "papel": "sensibilidade",
+   "desfecho": "transição EF→EM (15–17)",
+   "hiato_urbana": 1.43861998839927,
+   "hiato_rural": 0.29110921954697,
+   "D_rural_menos_urbano": -1.1475107688523,
+   "ic_inferior": -2.486535167394064,
+   "ic_superior": 0.19151362968946395,
+   "classe": "não relevante"
+  },
+  {
+   "janela": "2016",
+   "papel": "sensibilidade",
+   "desfecho": "N2 EM completo aos 19",
+   "hiato_urbana": 16.012607684592417,
+   "hiato_rural": 18.227833075216417,
+   "D_rural_menos_urbano": 2.2152253906239983,
+   "ic_inferior": -1.9401958714405296,
+   "ic_superior": 6.370646652688526,
+   "classe": "indeterminado"
+  }
+ ],
+ "R4": [
+  {
+   "ano": 2025,
+   "papel": "principal",
+   "peso_pi": "conjunta",
+   "elo": "τ1 EF completo aos 16",
+   "bruta_pp": 6.130539617543917,
+   "dentro_pp": 3.685752536738629,
+   "razao_W_B": 0.6012117638373985,
+   "ic_inferior": 0.388694779743215,
+   "ic_superior": 0.813728747931582,
+   "classe": "indeterminado"
+  },
+  {
+   "ano": 2025,
+   "papel": "sensibilidade",
+   "peso_pi": "Negra",
+   "elo": "τ1 EF completo aos 16",
+   "bruta_pp": 6.130539617543917,
+   "dentro_pp": 3.9953452079936294,
+   "razao_W_B": 0.6517118324396846,
+   "ic_inferior": 0.4096024967965799,
+   "ic_superior": 0.8938211680827892,
+   "classe": "indeterminado"
+  },
+  {
+   "ano": 2025,
+   "papel": "principal",
+   "peso_pi": "conjunta",
+   "elo": "τ2 EM | EF, aos 19",
+   "bruta_pp": 8.103043025265155,
+   "dentro_pp": 3.9309848909613456,
+   "razao_W_B": 0.4851245240466574,
+   "ic_inferior": 0.2331600728388789,
+   "ic_superior": 0.7370889752544358,
+   "classe": "indeterminado"
+  },
+  {
+   "ano": 2025,
+   "papel": "sensibilidade",
+   "peso_pi": "Negra",
+   "elo": "τ2 EM | EF, aos 19",
+   "bruta_pp": 8.103043025265155,
+   "dentro_pp": 4.160269366921847,
+   "razao_W_B": 0.5134206191365633,
+   "ic_inferior": 0.2228101048689503,
+   "ic_superior": 0.8040311334041763,
+   "classe": "indeterminado"
+  },
+  {
+   "ano": 2025,
+   "papel": "principal",
+   "peso_pi": "conjunta",
+   "elo": "τ3 ingresso | EM, 18–24",
+   "bruta_pp": 18.04051780000752,
+   "dentro_pp": 12.023127409537029,
+   "razao_W_B": 0.6664513481720583,
+   "ic_inferior": 0.6223888293160575,
+   "ic_superior": 0.7105138670280591,
+   "classe": "não suficiente"
+  },
+  {
+   "ano": 2025,
+   "papel": "sensibilidade",
+   "peso_pi": "Negra",
+   "elo": "τ3 ingresso | EM, 18–24",
+   "bruta_pp": 18.04051780000752,
+   "dentro_pp": 11.67373622399629,
+   "razao_W_B": 0.6470843217145033,
+   "ic_inferior": 0.5975479197620167,
+   "ic_superior": 0.6966207236669898,
+   "classe": "não suficiente"
+  },
+  {
+   "ano": 2016,
+   "papel": "sensibilidade",
+   "peso_pi": "conjunta",
+   "elo": "τ1 EF completo aos 16",
+   "bruta_pp": 13.383370636287761,
+   "dentro_pp": 7.355115503531441,
+   "razao_W_B": 0.5495712330934579,
+   "ic_inferior": 0.43035440087872073,
+   "ic_superior": 0.668788065308195,
+   "classe": "indeterminado"
+  },
+  {
+   "ano": 2016,
+   "papel": "sensibilidade",
+   "peso_pi": "Negra",
+   "elo": "τ1 EF completo aos 16",
+   "bruta_pp": 13.383370636287761,
+   "dentro_pp": 7.3621857568689,
+   "razao_W_B": 0.5500995195415884,
+   "ic_inferior": 0.4046763531239851,
+   "ic_superior": 0.6955226859591918,
+   "classe": "indeterminado"
+  },
+  {
+   "ano": 2016,
+   "papel": "sensibilidade",
+   "peso_pi": "conjunta",
+   "elo": "τ2 EM | EF, aos 19",
+   "bruta_pp": 12.678258218488892,
+   "dentro_pp": 5.884533621719169,
+   "razao_W_B": 0.4641436954752717,
+   "ic_inferior": 0.30223945941282854,
+   "ic_superior": 0.6260479315377148,
+   "classe": "indeterminado"
+  },
+  {
+   "ano": 2016,
+   "papel": "sensibilidade",
+   "peso_pi": "Negra",
+   "elo": "τ2 EM | EF, aos 19",
+   "bruta_pp": 12.678258218488892,
+   "dentro_pp": 6.5332151470734265,
+   "razao_W_B": 0.515308572714345,
+   "ic_inferior": 0.3336466756356363,
+   "ic_superior": 0.6969704697930538,
+   "classe": "indeterminado"
+  },
+  {
+   "ano": 2016,
+   "papel": "sensibilidade",
+   "peso_pi": "conjunta",
+   "elo": "τ3 ingresso | EM, 18–24",
+   "bruta_pp": 17.59041834697549,
+   "dentro_pp": 9.6963169650158,
+   "razao_W_B": 0.5512271950418389,
+   "ic_inferior": 0.5016083870629001,
+   "ic_superior": 0.6008460030207777,
+   "classe": "não suficiente"
+  },
+  {
+   "ano": 2016,
+   "papel": "sensibilidade",
+   "peso_pi": "Negra",
+   "elo": "τ3 ingresso | EM, 18–24",
+   "bruta_pp": 17.59041834697549,
+   "dentro_pp": 8.960348746680804,
+   "razao_W_B": 0.509388041258351,
+   "ic_inferior": 0.45548097978184304,
+   "ic_superior": 0.563295102734859,
+   "classe": "indeterminado"
+  }
+ ],
+ "R4_limiares_tercos": {
+  "2025": [
+   948.0,
+   1900.0
+  ],
+  "2016": [
+   450.0,
+   983.0
+  ]
+ },
+ "R5": "classificação da R8.3.3 (aprovada na Fase 3); nada novo",
+ "R6": "não testável",
+ "fdr": [
+  {
+   "teste": "R1(a)",
+   "p": 0.0,
+   "q_bh": 0.0,
+   "rejeita": true
+  },
+  {
+   "teste": "R1(b)",
+   "p": 2.1570950279489306e-25,
+   "q_bh": 7.549832597821257e-25,
+   "rejeita": true
+  },
+  {
+   "teste": "R3 · transição EF→EM (15–17)",
+   "p": 0.7193175294212428,
+   "q_bh": 0.9050790340136021,
+   "rejeita": false
+  },
+  {
+   "teste": "R3 · N2 EM completo aos 19",
+   "p": 0.7757820291545161,
+   "q_bh": 0.9050790340136021,
+   "rejeita": false
+  },
+  {
+   "teste": "R4 · τ1 EF completo aos 16",
+   "p": 0.35059390852528327,
+   "q_bh": 0.6135393399192458,
+   "rejeita": false
+  },
+  {
+   "teste": "R4 · τ2 EM | EF, aos 19",
+   "p": 0.9078805232920468,
+   "q_bh": 0.9078805232920468,
+   "rejeita": false
+  },
+  {
+   "teste": "R4 · τ3 ingresso | EM, 18–24",
+   "p": 1.3214789222145118e-13,
+   "q_bh": 3.0834508185005277e-13,
+   "rejeita": true
+  }
+ ]
+}

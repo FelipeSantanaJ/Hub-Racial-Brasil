@@ -120,11 +120,247 @@ regra. R2 e R6 não têm refutação possível com estes dados, e isso é dito. 
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+<!-- r8f5:ef5:inicio -->
+Leituras fixadas na seção 13 antes de rodar (0a6383b; Desvio 49 (a): família de 7 testes). Código e verificação
+commitados antes de rodar (78d5dc4); depois disso só correções de leitura que não mudam o estimando (cada ano da
+Visita 5 lido do seu próprio diretório, porque os esquemas diferem; `V3003` ausente tratado como vazio), feitas antes
+de qualquer resultado ser lido. Script: `src/auditoria/r8_f5_ef5.py`; tabelas `docs/auditoria/r8_f5_ef5_*.csv`.
+
+**Passo 0 (qualidade do campo raça; `docs/auditoria/r8_f5_qualidade_raca.md`):** SIM 2022, óbitos 15–29 com raça
+ignorada 1,24%, nenhuma UF acima de 10%; SINASC 2022, mães 15–19 com raça ignorada 2,63%, CE e DF acima de 10% (fora
+das taxas do R1(a)). A regra de 1/3 das UFs não dispara: R1(a) e R2 avaliáveis.
+
+**R1(a) — fecundidade adolescente (SINASC 2022 ÷ Censo 2022; 25 UFs).** Nascidos vivos de mães de 15–19 por
+mil mulheres de 15–19 da mesma raça: Negra 53,3, Branca 24,2;
+razão Negra ÷ Branca **2,20** [2,18; 2,22] (Poisson, denominadores fixos)
+→ (a) **passa** (≥ 1,2 com IC excluindo 1). Numerador (raça da mãe na
+declaração de nascido vivo) e denominador (Censo) vêm de fontes diferentes (§9); o IC só cobre a variação da contagem.
+
+| UF | Negra (‰) | Branca (‰) | Razão N÷B [IC 95%] | % raça da mãe ignorada |
+|---|---|---|---|---|
+| RO | 67,2 | 26,8 | 2,50 [2,27; 2,76] | 1,3 |
+| AC | 89,6 | 12,3 | 7,27 [6,00; 8,82] | 1,3 |
+| AM | 88,4 | 15,3 | 5,76 [5,27; 6,29] | 0,4 |
+| RR | 82,7 | 35,5 | 2,33 [2,01; 2,71] | 0,0 |
+| PA | 79,4 | 14,8 | 5,35 [5,03; 5,69] | 2,7 |
+| AP | 81,6 | 31,5 | 2,59 [2,27; 2,97] | 0,8 |
+| TO | 65,0 | 19,6 | 3,31 [2,93; 3,75] | 0,8 |
+| MA | 67,3 | 18,8 | 3,58 [3,37; 3,80] | 5,4 |
+| PI | 55,6 | 11,9 | 4,67 [4,19; 5,20] | 3,9 |
+| CE | 48,8 | 9,5 | fora (Passo 0) | 11,2 |
+| RN | 50,7 | 22,1 | 2,30 [2,14; 2,46] | 1,2 |
+| PB | 61,0 | 10,4 | 5,85 [5,35; 6,39] | 9,2 |
+| PE | 61,4 | 19,2 | 3,20 [3,06; 3,35] | 1,2 |
+| AL | 79,2 | 8,0 | 9,91 [8,83; 11,12] | 1,1 |
+| SE | 56,2 | 14,2 | 3,96 [3,53; 4,45] | 0,8 |
+| BA | 47,6 | 13,5 | 3,51 [3,33; 3,71] | 5,0 |
+| MG | 39,5 | 21,4 | 1,85 [1,79; 1,91] | 2,5 |
+| ES | 54,4 | 19,8 | 2,75 [2,55; 2,96] | 1,8 |
+| RJ | 47,6 | 23,2 | 2,06 [1,99; 2,13] | 1,4 |
+| SP | 37,4 | 24,1 | 1,55 [1,52; 1,58] | 0,4 |
+| PR | 34,1 | 36,6 | 0,93 [0,90; 0,97] | 2,1 |
+| SC | 34,4 | 33,9 | 1,02 [0,97; 1,07] | 1,7 |
+| RS | 33,6 | 29,4 | 1,14 [1,09; 1,19] | 0,2 |
+| MS | 66,7 | 36,6 | 1,82 [1,71; 1,94] | 0,7 |
+| MT | 66,8 | 31,7 | 2,10 [1,98; 2,24] | 1,7 |
+| GO | 50,0 | 19,9 | 2,51 [2,38; 2,64] | 2,1 |
+| DF | 30,1 | 13,4 | fora (Passo 0) | 10,7 |
+
+As razões por UF variam de 0,93 a 9,91; as maiores estão onde nascem
+poucos filhos de mães brancas (Norte e Nordeste), e é aí que a diferença de classificação entre registro e Censo pesa
+mais [HIPÓTESE]. Série em contagem (sem denominador anual por raça; não é taxa):
+
+| Ano | Mãe Branca | Mãe Negra | Raça ignorada |
+|---|---|---|---|
+| 2015 | 132.723 | 354.938 | 26.085 |
+| 2016 | 118.497 | 329.199 | 22.360 |
+| 2017 | 111.285 | 320.503 | 19.279 |
+| 2018 | 101.678 | 309.153 | 15.745 |
+| 2019 | 90.881 | 286.801 | 14.180 |
+| 2020 | 80.194 | 263.532 | 12.614 |
+| 2021 | 73.530 | 253.151 | 12.109 |
+| 2022 | 66.462 | 219.245 | 7.923 |
+| 2023 | 63.779 | 210.921 | 6.404 |
+| 2024 | 57.694 | 190.616 | 5.117 |
+
+**R1(b) — motivo de não frequentar "gravidez" ou "afazeres/cuidado", mulheres 15–29 fora da escola sem médio
+(Trimestre 2).** Principal = série 2019–25 (`V3034C`):
+
+| Série | Papel | Branca (%) | Negra (%) | N − B (p.p.) | IC 95% | EMD |
+|---|---|---|---|---|---|---|
+| 2016–18 (V3034) | sensibilidade | 38,8 | 46,3 | 7,5 | [6,1; 8,9] | 2,0 |
+| 2019–25 (V3034C) | principal | 33,7 | 41,5 | 7,8 | [6,3; 9,2] | 2,1 |
+
+(b) **passa** (> 0 com IC excluindo 0). **R1 = relevante**
+pela regra (a e b). Motivo é o declarado por quem respondeu (pode ser outro morador).
+
+**R1(c) — afazeres domésticos e cuidados aos 14–17 (Visita 5 2025; descritivo, fora da regra).** Horas semanais =
+soma das horas declaradas (quem não fez = 0):
+
+| Sexo | Indicador | Branca | Negra | N − B | IC 95% |
+|---|---|---|---|---|---|
+| Total | % fez afazeres/cuidados | 62,6 | 62,7 | 0,11 | [−1,87; 2,09] |
+| Total | horas semanais (todos) | 6,0 | 6,7 | 0,70 | [0,08; 1,32] |
+| Homem | % fez afazeres/cuidados | 54,4 | 52,0 | −2,40 | [−5,22; 0,41] |
+| Homem | horas semanais (todos) | 4,2 | 4,2 | −0,03 | [−0,80; 0,73] |
+| Mulher | % fez afazeres/cuidados | 70,5 | 74,5 | 4,06 | [1,50; 6,61] |
+| Mulher | horas semanais (todos) | 7,8 | 9,5 | 1,78 | [1,01; 2,54] |
+
+**R2 — homicídio 15–29 (SIM 2022; descritivo).** Taxa por 100 mil: Negra 68,8, Branca
+22,1; razão 3,11 [3,00; 3,22]; raça
+ignorada em 1,0% dos homicídios 15–29. UFs com menos de 20 homicídios de brancos (razão
+não publicada, fora das correlações): AC, RR, AP, AL, SE. Dif. N2 = EM completo aos 19, Branca − Negra, PNADC 2025T3–2026T2 (ano
+diferente do SIM).
+
+| UF | Negra /100 mil | Branca /100 mil | Razão N÷B [IC 95%] | % raça ignorada (homicídios) | Dif. N2 B−N (p.p.) | D − aleat. resid. |
+|---|---|---|---|---|---|---|
+| RO | 63,5 | 43,8 | 1,45 [1,05; 2,01] | 0,0 | 16,0 | 0,106 |
+| AC | 56,7 | 23,5 | supr. | 2,7 | 14,5 | 0,103 |
+| AM | 109,1 | 34,5 | 3,16 [2,45; 4,06] | 0,5 | 8,3 | 0,141 |
+| RR | 66,2 | 15,2 | supr. | 1,0 | 12,9 | 0,109 |
+| PA | 78,6 | 26,4 | 2,98 [2,44; 3,64] | 1,2 | 14,5 | 0,133 |
+| AP | 140,4 | 11,9 | supr. | 0,9 | 24,2 | 0,092 |
+| TO | 64,2 | 25,5 | 2,52 [1,59; 4,00] | 1,5 | 22,4 | 0,121 |
+| MA | 57,9 | 19,7 | 2,94 [2,28; 3,79] | 0,6 | 8,1 | 0,133 |
+| PI | 57,7 | 22,0 | 2,62 [1,87; 3,68] | 2,1 | 13,0 | 0,130 |
+| CE | 101,0 | 20,2 | 5,01 [4,13; 6,07] | 0,4 | 1,2 | 0,143 |
+| RN | 113,9 | 17,8 | 6,40 [4,80; 8,53] | 1,2 | 20,2 | 0,107 |
+| PB | 72,6 | 17,5 | 4,14 [3,11; 5,51] | 6,6 | 12,1 | 0,119 |
+| PE | 101,2 | 45,2 | 2,24 [1,97; 2,54] | 1,2 | 14,1 | 0,134 |
+| AL | 120,7 | 3,3 | supr. | 1,2 | 5,8 | 0,107 |
+| SE | 106,1 | 12,8 | supr. | 0,2 | 2,9 | 0,119 |
+| BA | 145,5 | 41,5 | 3,50 [3,07; 3,99] | 0,9 | 1,6 | 0,178 |
+| MG | 35,1 | 14,4 | 2,44 [2,12; 2,82] | 1,1 | 9,4 | 0,172 |
+| ES | 92,0 | 25,4 | 3,63 [2,82; 4,66] | 3,6 | 13,2 | 0,199 |
+| RJ | 78,8 | 30,1 | 2,62 [2,34; 2,93] | 0,2 | 12,1 | 0,213 |
+| SP | 14,5 | 9,2 | 1,58 [1,40; 1,78] | 0,8 | 12,7 | 0,215 |
+| PR | 52,0 | 41,5 | 1,25 [1,11; 1,41] | 0,6 | 14,4 | 0,171 |
+| SC | 12,3 | 13,3 | 0,92 [0,68; 1,24] | 0,9 | 14,4 | 0,177 |
+| RS | 45,9 | 34,7 | 1,32 [1,14; 1,53] | 0,1 | 12,7 | 0,201 |
+| MS | 36,7 | 19,8 | 1,85 [1,33; 2,58] | 0,0 | 22,7 | 0,150 |
+| MT | 65,7 | 35,5 | 1,85 [1,47; 2,33] | 0,4 | 14,1 | 0,165 |
+| GO | 57,5 | 29,2 | 1,97 [1,65; 2,35] | 0,5 | 4,8 | 0,127 |
+| DF | 29,1 | 11,0 | 2,65 [1,74; 4,05] | 2,6 | 17,8 | 0,229 |
+
+Correlações entre UFs (Pearson ponderado pela população negra 15–29; IC por Fisher z; ecológico, 27 pontos no
+máximo):
+
+| Par | UFs | r | IC 95% | Spearman | Leitura |
+|---|---|---|---|---|---|
+| razão homicídio N÷B × dif. N2 B−N (p.p.) | 22 | −0,41 | [−0,71; 0,02] | −0,29 | co-variação não detectada (IC inclui 0) |
+| razão homicídio N÷B × segregação residencial (D − aleatório) | 22 | −0,44 | [−0,72; −0,02] | −0,22 | co-variam entre UFs |
+
+O sinal é negativo nos dois pares: onde a razão de homicídio é maior, o hiato de EM aos 19 e a segregação residencial
+tendem a ser menores. No segundo par o IC exclui 0 por pouco e o Spearman é −0,22. Não é
+efeito de nada sobre nada (§12) [INFERIDO].
+
+**R3 — rural × urbano (PNADC; hiato = Branca − Negra em p.p.; D = hiato rural − hiato urbano).**
+
+| Janela | Papel | Desfecho | Hiato urbano | Hiato rural | D | IC 95% | EMD | Classe |
+|---|---|---|---|---|---|---|---|---|
+| 2025T3–2026T2 | principal | transição EF→EM (15–17) | 0,4 | 0,7 | 0,3 | [−1,4; 2,0] | 2,4 | **não relevante** |
+| 2025T3–2026T2 | principal | N2 EM completo aos 19 | 12,2 | 11,4 | −0,7 | [−5,7; 4,2] | 7,1 | **indeterminado** |
+| 2016 | sensibilidade | transição EF→EM (15–17) | 1,4 | 0,3 | −1,1 | [−2,5; 0,2] | 1,9 | não relevante |
+| 2016 | sensibilidade | N2 EM completo aos 19 | 16,0 | 18,2 | 2,2 | [−1,9; 6,4] | 5,9 | indeterminado |
+
+Níveis (%):
+
+| Janela | Desfecho | Branca urbana | Negra urbana | Branca rural | Negra rural |
+|---|---|---|---|---|---|
+| 2025T3–2026T2 | transição EF→EM (15–17) | 96,8 | 96,4 | 95,0 | 94,2 |
+| 2025T3–2026T2 | N2 EM completo aos 19 | 82,4 | 70,3 | 67,5 | 56,0 |
+| 2016 | transição EF→EM (15–17) | 97,1 | 95,7 | 92,6 | 92,3 |
+| 2016 | N2 EM completo aos 19 | 68,5 | 52,5 | 52,2 | 34,0 |
+
+Infraestrutura (E7 §10, Censo Escolar, exposição; já publicada e verificada, nada novo): a diferença Branca − Negra
+cai muito dentro do município (ex.: esgoto 18,0 → 2,5 p.p.; laboratório de ciências 8,5 → 4,8) e quase some dentro do
+município na rede pública.
+
+**R4 — τ1–τ3 dentro dos terços nacionais de renda domiciliar per capita (`VD5008`, domicílio atual; Visita 5).**
+Limiares dos terços (R$ de 2025): 948 e 1900. W ÷ B = diferença média dentro dos
+terços ÷ diferença bruta; π = peso dos terços.
+
+| Ano | π | Elo | Bruta (p.p.) | Dentro (p.p.) | W ÷ B | IC 95% | Classe |
+|---|---|---|---|---|---|---|---|
+| 2025 | conjunta | τ1 EF completo aos 16 | 6,1 | 3,7 | 0,60 | [0,39; 0,81] | **indeterminado** |
+| 2025 | Negra | τ1 EF completo aos 16 | 6,1 | 4,0 | 0,65 | [0,41; 0,89] | indeterminado |
+| 2025 | conjunta | τ2 EM \| EF, aos 19 | 8,1 | 3,9 | 0,49 | [0,23; 0,74] | **indeterminado** |
+| 2025 | Negra | τ2 EM \| EF, aos 19 | 8,1 | 4,2 | 0,51 | [0,22; 0,80] | indeterminado |
+| 2025 | conjunta | τ3 ingresso \| EM, 18–24 | 18,0 | 12,0 | 0,67 | [0,62; 0,71] | **não suficiente** |
+| 2025 | Negra | τ3 ingresso \| EM, 18–24 | 18,0 | 11,7 | 0,65 | [0,60; 0,70] | não suficiente |
+| 2016 | conjunta | τ1 EF completo aos 16 | 13,4 | 7,4 | 0,55 | [0,43; 0,67] | indeterminado |
+| 2016 | Negra | τ1 EF completo aos 16 | 13,4 | 7,4 | 0,55 | [0,40; 0,70] | indeterminado |
+| 2016 | conjunta | τ2 EM \| EF, aos 19 | 12,7 | 5,9 | 0,46 | [0,30; 0,63] | indeterminado |
+| 2016 | Negra | τ2 EM \| EF, aos 19 | 12,7 | 6,5 | 0,52 | [0,33; 0,70] | indeterminado |
+| 2016 | conjunta | τ3 ingresso \| EM, 18–24 | 17,6 | 9,7 | 0,55 | [0,50; 0,60] | não suficiente |
+| 2016 | Negra | τ3 ingresso \| EM, 18–24 | 17,6 | 9,0 | 0,51 | [0,46; 0,56] | indeterminado |
+
+τ por terço, 2025 (%; t1 = terço mais pobre) e π da base conjunta:
+
+| Elo | B t1 | N t1 | B t2 | N t2 | B t3 | N t3 | π t1 / t2 / t3 |
+|---|---|---|---|---|---|---|---|
+| τ1 EF completo aos 16 | 83,3 | 79,2 | 91,8 | 86,3 | 93,5 | 93,7 | 0,49 / 0,31 / 0,20 |
+| τ2 EM \| EF, aos 19 | 70,2 | 66,1 | 81,7 | 76,2 | 88,2 | 86,8 | 0,37 / 0,37 / 0,26 |
+| τ3 ingresso \| EM, 18–24 | 30,1 | 20,4 | 41,6 | 30,1 | 64,9 | 50,5 | 0,28 / 0,36 / 0,36 |
+
+**R5 — qualidade da escola.** Sem nova estimação: R8.3.3 (Fase 3, aprovada) dá H2' em 4 das 6 combinações série ×
+disciplina do SAEB (com o INSE médio da escola, a diferença restante é menos da metade da bruta) e H3' em todas (o passo
+"dentro da escola" é do tamanho do contexto socioeconômico); E7 dá H2 "confirmada pelo critério" na infraestrutura.
+
+**R6 — discriminação na escola** (disciplina, suspensão, expectativa docente, material didático): **não testável**;
+nenhuma base disponível observa. Seria preciso: registro escolar de ocorrências disciplinares por cor/raça (Censo
+Escolar não coleta) ou pesquisa com alunos e professores com essas perguntas.
+
+**FDR (BH 5%, 7 testes; Desvio 49 (a)).** p de R1(a) contra razão 1, R1(b) e R3 contra 0, R4 contra 0,5:
+
+| Teste | p | q (BH) | Rejeita |
+|---|---|---|---|
+| R1(a) | 0,0e+00 | 0,0e+00 | sim |
+| R1(b) | 2,2e−25 | 7,5e−25 | sim |
+| R3 · transição EF→EM (15–17) | 0,7193 | 0,9051 | não |
+| R3 · N2 EM completo aos 19 | 0,7758 | 0,9051 | não |
+| R4 · τ1 EF completo aos 16 | 0,3506 | 0,6135 | não |
+| R4 · τ2 EM \| EF, aos 19 | 0,9079 | 0,9079 | não |
+| R4 · τ3 ingresso \| EM, 18–24 | 1,3e−13 | 3,1e−13 | sim |
+
+Nenhuma classe depende de teste não rejeitado: os "não relevante" e "indeterminado" do R3/R4 não exigem rejeição.
+
+**Verificação (regra 3):** 135 de 135 dentro da tolerância (maior diferença relativa
+1,8e−10): taxas e razões nacionais e por UF (R1(a), R2) em DuckDB SQL; R1(b), R1(c), R3, R4 em SQL;
+EPs de R1(b), R3 e W ÷ B por linearização analítica reescrita; correlações por `statsmodels` WLS. Contagens SIM/SINASC
+× TabNet: 648 células, 0 diferenças (696fd64). Sem segundo cálculo: IC de Poisson das taxas por UF, IC de Fisher z,
+sensibilidades de 2016 e com π da Negra.
+<!-- r8f5:ef5:fim -->
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+<!-- r8f5:ef5:s11:inicio -->
+Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+
+- R1: "Em 2022, a taxa de nascimentos de mães de 15 a 19 anos foi 2,2 vezes maior entre negras do que
+  entre brancas (25 UFs; registro de nascimento ÷ Censo, fontes diferentes)" e "entre mulheres de 15 a 29 anos fora da
+  escola sem o médio, 42% das negras e 34% das brancas dizem não estudar por
+  gravidez ou por afazeres e cuidado (2019–2025)". Gravidez e cuidado pesam mais para meninas negras pela regra
+  pré-fixada; é associação, não causa do abandono (parte das mães já tinha saído da escola). Ao lado: meninas negras de
+  14–17 fazem 1,8 h a mais por semana de afazeres e cuidado (2025). [VERIFICADO: números; leitura
+  INFERIDO]
+- R2: "A taxa de homicídio de jovens negros de 15 a 29 anos foi 3,1 vezes a de jovens brancos em 2022
+  (raça ignorada em 1,0% dos casos)." Entre UFs, não se detectou co-variação com o hiato
+  de médio completo; com a segregação residencial a correlação é negativa e frágil. Proibido ligar homicídio a
+  escolaridade como causa. [VERIFICADO: taxas; correlações INFERIDO]
+- R3: "A diferença Branca − Negra na passagem do fundamental para o médio não é maior no campo do que na cidade (D
+  0,3 p.p., IC dentro de ±3)"; no médio completo aos 19 o
+  dado não distingue (indeterminado). [VERIFICADO]
+- R4: "Comparando jovens na mesma faixa de renda familiar (terços), a diferença de ingresso no superior entre quem
+  terminou o médio continua em cerca de 67% da diferença bruta" (não suficiente: a renda
+  atual da família não acompanha a maior parte); no fundamental e no médio o dado não distingue. Renda do domicílio
+  atual pode ser consequência da trajetória (§9). [VERIFICADO]
+- R5: só as afirmações já aprovadas da R8.3.3 e do E7. R6: "o dado não observa discriminação na escola" — nunca "não
+  há discriminação na escola".
+- Ponto de parada: nenhuma rival é testada causalmente; um "relevante" não exclui os outros nem se soma a eles; faltam
+  registro escolar de disciplina por cor/raça, gravidez com data relativa ao abandono (painel) e homicídio no entorno
+  da escola (lacuna, não fim da explicação).
+<!-- r8f5:ef5:s11:fim -->
 
 ## 12. Afirmações proibidas
 
