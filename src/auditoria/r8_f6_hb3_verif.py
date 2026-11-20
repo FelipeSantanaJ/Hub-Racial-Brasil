@@ -66,7 +66,7 @@ def h34_razao(dom: pd.DataFrame, mor: pd.DataFrame) -> float:
 
 
 def populacao(dom: pd.DataFrame, mor: pd.DataFrame) -> pd.DataFrame:
-    pr = mor[(mor["NUM_UC"] == "1") & (mor["V0306"] == "01")].drop_duplicates(["UPA", "DOM"])
+    pr = mor[(pd.to_numeric(mor["NUM_UC"]) == 1) & (pd.to_numeric(mor["V0306"]) == 1)].drop_duplicates(["UPA", "DOM"])
     d = dom.merge(pr[["UPA", "DOM", "V0405"]], on=["UPA", "DOM"], how="inner")
     d["g"] = d["V0405"].map({"1": "B", "2": "N", "4": "N"})
     d = d[(d["V0217"] == "1") & (d["v"] > 0) & d["g"].notna()].copy()

@@ -42,6 +42,7 @@ def base() -> tuple[pd.DataFrame, dict]:
     mor = pd.read_parquet(PQ / "pof_morador.parquet", columns=CHAVE + ["NUM_UC", "V0306", "V0405"])
     for c in ("NUM_UC", "V0306", "V0405"):
         mor[c] = mor[c].astype("string").str.strip()
+    mor["V0306"] = mor["V0306"].str.zfill(2)                       # parquet guarda sem zero à esquerda
     if not mor["V0306"].isin(["01"]).any():
         raise SystemExit("V0306 sem o código '01' — conferir leitura (desvio)")
     n_uc = mor.groupby(CHAVE)["NUM_UC"].nunique().rename("n_uc").reset_index()
