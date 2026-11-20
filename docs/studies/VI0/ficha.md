@@ -90,6 +90,7 @@ _(proposta depois dos resultados; decisão do Felipe)_
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-20 | Claude Code | criação (pré-registro) |
+| 2026-11-20 | Claude Code | **Leituras fixadas antes de rodar** (nada por raça calculado). Convenções de ano, UF e ignorado iguais às da SA0 §13. Causas pelos 3 primeiros caracteres de `CAUSABAS`: homicídio = X85–Y09 ou Y35–Y36 (como o EF5 R2); intervenção legal = Y35; indeterminada = Y10–Y34. `ESC` ignorada = `ESC` ∉ {1,…,5}; 15–29 = `IDADE` 415–429. Peso da indeterminada por ano × UF = Y10–Y34 ÷ (homicídio + Y10–Y34), sem raça. Limite de reclassificação: razão de contagens N ÷ B (N = 2 + 4, B = 1) de homicídios com 0% e com 100% dos Y10–Y34 da mesma raça somados, por ano, Brasil. Regra de 20%: UF-ano listada. Y35: contagem nacional por raça (Branca, Preta, Parda, Negra, Indígena) por ano; célula < 20 → triênios 2016–18, 2019–21, 2022–24 (2015 sozinho fica fora). **Verificação:** completude nacional 2022 em homicídio, Y35 e Y10–Y34, peso da indeterminada 2022 e `ESC` ignorada 2022 em DuckDB SQL escrito à parte (1e-9); % ignorada dos homicídios 15–29 por UF em 2022 reproduz a coluna do EF5 R2 (1e-9). |
 
 ## 14. Decisões do Felipe
 
