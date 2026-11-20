@@ -27,8 +27,8 @@ APROVADA = {"EF1": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF1 aprov
                    "Fase 8.",
             "EF3": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF3 aprovada"; ver seção 14). Texto público só na '
                    "Fase 8.",
-            "EF4": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF4 aprovada"; ver seção 14). Texto público só na '
-                   "Fase 8."}
+            "EF4": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF4 aprovada"; item do EF4.3 incluído com "proposta '
+                   'do EF4.3 aprovada, pode incluir na seção 11"; ver seção 14). Texto público só na Fase 8.'}
 JAN = {"2012": "2012", "2016": "2016", "2025T3-2026T2": "2025T3–2026T2"}
 
 
@@ -811,6 +811,7 @@ entre as rodadas, em todas as linhas: {f(dmax, 3)} p.p. Nenhuma classe da regra 
   idade e sexo é {f(c42[(2025, 'medio')]['delta'], 1)} p.p. no médio completo (19–24) e
   {f(c42[(2025, 'superior')]['delta'], 1)} p.p. no superior completo (25–29)." Descritivo, corresidentes, sem regra;
   proibido comparar com 2014 como tendência. [INFERIDO: Δ0 verificado; DFL do EF4.2 sem segundo cálculo]
+{ef43_sec11()}
 - Ponto de parada: a PNAD 2014 não observa qualidade da escola, rede, renda dos pais aos 15 nem discriminação; o
   suplemento só existe em 2014. O que seria preciso: um suplemento de mobilidade recente ou painel longitudinal com
   origem e trajetória escolar (lacuna, não fim da explicação).
@@ -867,11 +868,16 @@ as de Δ maior; a ordem acompanha a região e a composição racial da UF, que e
 dentro do município quase não ordena as UFs pelo Δ do médio. A média das UFs reproduz os nacionais publicados (D4.4
 0,2126; E7 0,264) — ver verificação.
 
-Proposta de afirmação (EF4.3; **não** incluída na seção 11 aprovada; decide o Felipe): "Entre as UFs, onde a
-segregação residencial Branca × Negra dentro dos municípios é maior, a diferença de escolaridade entre adultos brancos e
-negros também tende a ser maior (Spearman {f(sp[(sp['desfecho'] == 'superior') & (sp['indice'] == 'D_res_menos_aleatorio')]['spearman'].iloc[0], 2)}
-no superior completo); é associação entre 27 UFs, acompanha região e composição, e não mostra efeito do território."
-[INFERIDO; números verificados]"""
+Afirmação do EF4.3: ver seção 11 (aprovada pelo Felipe em 19/11/2026)."""
+
+
+def ef43_sec11() -> str:
+    sp = pd.read_csv(A / "r8_f5_ef43_spearman.csv")
+    rho = sp[(sp["desfecho"] == "superior") & (sp["indice"] == "D_res_menos_aleatorio")]["spearman"].iloc[0]
+    return f"""- "Entre as UFs, onde a segregação residencial Branca × Negra dentro dos municípios é maior, a diferença de
+  escolaridade entre adultos brancos e negros também tende a ser maior (Spearman {f(rho, 2)} no superior completo); é
+  associação entre 27 UFs, acompanha região e composição, e não mostra efeito do território." (EF4.3; descritivo, sem
+  regra) [INFERIDO; números verificados, 201 de 201]"""
 
 
 Z95 = 1.959963984540054

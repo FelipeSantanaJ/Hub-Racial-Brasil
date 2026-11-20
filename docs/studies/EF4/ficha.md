@@ -427,11 +427,7 @@ as de Δ maior; a ordem acompanha a região e a composição racial da UF, que e
 dentro do município quase não ordena as UFs pelo Δ do médio. A média das UFs reproduz os nacionais publicados (D4.4
 0,2126; E7 0,264) — ver verificação.
 
-Proposta de afirmação (EF4.3; **não** incluída na seção 11 aprovada; decide o Felipe): "Entre as UFs, onde a
-segregação residencial Branca × Negra dentro dos municípios é maior, a diferença de escolaridade entre adultos brancos e
-negros também tende a ser maior (Spearman 0,76
-no superior completo); é associação entre 27 UFs, acompanha região e composição, e não mostra efeito do território."
-[INFERIDO; números verificados]
+Afirmação do EF4.3: ver seção 11 (aprovada pelo Felipe em 19/11/2026).
 
 **Verificação (regra 3):** EF4.1/4.2 64 de 64 dentro da tolerância (rodada 1: 46 de 64); EF4.3
 201 de 201.
@@ -440,7 +436,7 @@ no superior completo); é associação entre 27 UFs, acompanha região e composi
 ## 11. Afirmações permitidas
 
 <!-- r8f5:ef4:s11:inicio -->
-Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF4 aprovada"; ver seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF4 aprovada"; item do EF4.3 incluído com "proposta do EF4.3 aprovada, pode incluir na seção 11"; ver seção 14). Texto público só na Fase 8.
 
 - "Entre adultos de 25 a 64 anos em 2014 com pais de mesma escolaridade e ocupação quando tinham 15 anos, criados na
   mesma UF e no mesmo tipo de área, e com mesma idade e sexo, a diferença Branca − Negra de médio completo continua
@@ -463,6 +459,10 @@ Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF4 aprovada"; ver seção 14
   idade e sexo é 3,5 p.p. no médio completo (19–24) e
   12,0 p.p. no superior completo (25–29)." Descritivo, corresidentes, sem regra;
   proibido comparar com 2014 como tendência. [INFERIDO: Δ0 verificado; DFL do EF4.2 sem segundo cálculo]
+- "Entre as UFs, onde a segregação residencial Branca × Negra dentro dos municípios é maior, a diferença de
+  escolaridade entre adultos brancos e negros também tende a ser maior (Spearman 0,76 no superior completo); é
+  associação entre 27 UFs, acompanha região e composição, e não mostra efeito do território." (EF4.3; descritivo, sem
+  regra) [INFERIDO; números verificados, 201 de 201]
 - Ponto de parada: a PNAD 2014 não observa qualidade da escola, rede, renda dos pais aos 15 nem discriminação; o
   suplemento só existe em 2014. O que seria preciso: um suplemento de mobilidade recente ou painel longitudinal com
   origem e trajetória escolar (lacuna, não fim da explicação).
@@ -495,3 +495,5 @@ Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF4 aprovada"; ver seção 14
 - 19/11/2026: "Desvio 48: a" — colunas linearmente dependentes removidas antes do ajuste (QR com pivoteamento;
   mesmo espaço de colunas), MQO de verificação por `lstsq`; rodada 1 relatada como descartada por bug, com os números ao lado.
 - 19/11/2026: "seção 11 do EF4 aprovada" — §11 aprovada como redigida (rodada 2, 7ee949b). EF4.3 ainda não rodado.
+- 19/11/2026: "proposta do EF4.3 aprovada, pode incluir na seção 11" — a frase proposta na §10 (EF4.3, 0568fb7) entra
+  na §11 como redigida.
