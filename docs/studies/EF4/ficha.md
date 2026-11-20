@@ -373,9 +373,68 @@ entre as rodadas, em todas as linhas: 4,980 p.p. Nenhuma classe da regra muda co
 | B | sep. | superior completo | DFL | 7,24 | 1,51 | 7,24 | 0,65 |
 | B | sep. | superior completo | MQO | 5,24 | 0,42 | 5,24 | 0,42 |
 
-**EF4.3 (território, ecológico):** não rodado nesta sessão.
+**EF4.3 — território (ecológico, descritivo, sem regra; leituras na seção 13, commit 39469c7; código
+`src/auditoria/r8_f5_ef43.py` commitado antes de rodar, fe8c58b; tabelas `docs/auditoria/r8_f5_ef43_*.csv`).** Por UF:
+segregação residencial (Censo 2022, setor, D dentro do município − aleatório; renda do responsável no setor, Branca ÷
+Negra − 1 dentro do município), segregação escolar (Censo Escolar 2024, D médio dentro dos municípios, peso = matrículas
+negras; % das matrículas sem cor/raça) e Δ Branca − Negra na PNADC 2025T3–2026T2, 25–64 anos (Δ0 e Δ condicional a
+idade, sexo, situação e tipo de área dentro da UF; MQO, EP linearizado). Este Δ não tem origem (a PNADC não a observa
+para adultos) e não se compara ao Δ_S4 da EF4.1. UFs suprimidas (n_kish < 30 ou CV > 30%): 0.
 
-**Verificação (regra 3):** 64 de 64 dentro da tolerância (rodada 1: 46 de 64).
+| UF | D − aleat. resid. | Renda entorno (%) | D escolar | % sem cor/raça (escola) | Δ0 médio | Δ cond. médio [IC 95%] | Δ0 superior | Δ cond. superior [IC 95%] |
+|---|---|---|---|---|---|---|---|---|
+| Rondônia | 0,106 | 13,0 | 0,184 | 5,9 | 6,9 | 9,0 [6,1; 11,9] | 12,6 | 13,4 [10,6; 16,2] |
+| Acre | 0,103 | 17,0 | 0,226 | 28,1 | 15,0 | 11,2 [8,3; 14,1] | 15,3 | 13,1 [9,4; 16,7] |
+| Amazonas | 0,141 | 29,4 | 0,300 | 12,8 | 9,2 | 4,9 [2,1; 7,7] | 15,3 | 13,4 [10,2; 16,5] |
+| Roraima | 0,109 | 18,9 | 0,192 | 15,7 | 8,4 | 5,8 [2,9; 8,7] | 10,9 | 9,7 [5,7; 13,6] |
+| Pará | 0,133 | 18,2 | 0,285 | 34,0 | 12,0 | 8,6 [6,1; 11,2] | 11,7 | 10,1 [7,9; 12,4] |
+| Amapá | 0,092 | 14,7 | 0,229 | 13,2 | 9,9 | 8,1 [4,2; 12,1] | 12,5 | 11,5 [6,4; 16,6] |
+| Tocantins | 0,121 | 17,1 | 0,196 | 9,5 | 13,2 | 11,2 [8,3; 14,0] | 12,1 | 10,0 [6,4; 13,6] |
+| Maranhão | 0,133 | 17,4 | 0,264 | 22,3 | 11,7 | 9,2 [7,2; 11,2] | 10,6 | 9,4 [7,5; 11,4] |
+| Piauí | 0,130 | 20,2 | 0,275 | 23,6 | 12,3 | 8,9 [5,9; 11,9] | 14,4 | 12,5 [9,2; 15,7] |
+| Ceará | 0,143 | 23,5 | 0,272 | 14,4 | 13,6 | 12,3 [10,5; 14,2] | 12,7 | 11,4 [9,5; 13,3] |
+| Rio Grande do Norte | 0,107 | 18,8 | 0,217 | 29,6 | 14,3 | 12,3 [10,0; 14,7] | 10,1 | 8,8 [6,7; 10,9] |
+| Paraíba | 0,119 | 19,8 | 0,275 | 18,8 | 14,3 | 12,3 [9,9; 14,7] | 12,8 | 11,5 [9,4; 13,6] |
+| Pernambuco | 0,134 | 27,7 | 0,244 | 26,0 | 12,1 | 11,4 [9,5; 13,3] | 13,9 | 13,0 [11,0; 15,0] |
+| Alagoas | 0,107 | 20,7 | 0,244 | 16,7 | 13,9 | 11,4 [9,3; 13,5] | 12,5 | 11,1 [9,0; 13,2] |
+| Sergipe | 0,119 | 19,9 | 0,255 | 15,9 | 12,6 | 10,1 [7,1; 13,1] | 13,7 | 11,5 [8,7; 14,3] |
+| Bahia | 0,178 | 37,4 | 0,320 | 19,4 | 10,0 | 10,7 [8,6; 12,8] | 14,1 | 14,1 [11,7; 16,4] |
+| Minas Gerais | 0,172 | 25,4 | 0,230 | 10,6 | 12,4 | 13,3 [12,0; 14,7] | 16,7 | 16,6 [15,1; 18,0] |
+| Espírito Santo | 0,199 | 28,8 | 0,238 | 6,4 | 9,9 | 13,2 [11,6; 14,9] | 17,5 | 18,1 [16,1; 20,1] |
+| Rio de Janeiro | 0,213 | 47,2 | 0,272 | 31,5 | 14,6 | 15,0 [13,7; 16,2] | 21,4 | 20,8 [19,1; 22,5] |
+| São Paulo | 0,215 | 39,9 | 0,246 | 18,2 | 14,3 | 16,0 [14,7; 17,3] | 21,3 | 22,0 [20,4; 23,6] |
+| Paraná | 0,171 | 20,4 | 0,214 | 16,6 | 16,5 | 16,4 [14,9; 18,0] | 17,6 | 16,6 [15,1; 18,1] |
+| Santa Catarina | 0,177 | 15,9 | 0,248 | 14,8 | 12,5 | 16,0 [14,3; 17,7] | 16,3 | 17,7 [16,2; 19,2] |
+| Rio Grande do Sul | 0,201 | 24,9 | 0,261 | 16,7 | 16,9 | 18,9 [16,8; 21,0] | 15,7 | 16,4 [14,6; 18,1] |
+| Mato Grosso do Sul | 0,150 | 25,5 | 0,218 | 7,2 | 14,4 | 14,7 [12,6; 16,9] | 17,4 | 16,9 [14,8; 19,1] |
+| Mato Grosso | 0,165 | 24,9 | 0,393 | 18,2 | 12,9 | 14,4 [12,1; 16,7] | 16,6 | 17,2 [14,6; 19,8] |
+| Goiás | 0,127 | 18,6 | 0,258 | 15,1 | 12,0 | 11,7 [9,7; 13,7] | 15,3 | 14,2 [12,2; 16,2] |
+| Distrito Federal | 0,229 | 66,0 | 0,297 | 33,9 | 13,9 | 14,3 [12,3; 16,2] | 24,7 | 24,6 [21,5; 27,6] |
+
+Spearman entre UFs (descritivo, sem IC nem teste; 27 pontos, falácia ecológica: não é efeito do território):
+
+| Desfecho | Índice | UFs | ρ |
+|---|---|---|---|
+| médio completo | D − aleatório residencial | 27 | 0,67 |
+| médio completo | D escolar | 27 | 0,00 |
+| superior completo | D − aleatório residencial | 27 | 0,76 |
+| superior completo | D escolar | 27 | 0,20 |
+
+Δ condicional ÷ Δ0 por UF: médio 0,53 a 1,33; superior
+0,83 a 1,08 (dentro da UF, idade, sexo, situação e tipo
+de área quase não mudam o Δ). Leitura [INFERIDO]: as UFs com mais segregação residencial (Sul e Sudeste, DF) são também
+as de Δ maior; a ordem acompanha a região e a composição racial da UF, que este desenho não separa. A segregação escolar
+dentro do município quase não ordena as UFs pelo Δ do médio. A média das UFs reproduz os nacionais publicados (D4.4
+0,2126; E7 0,264) — ver verificação.
+
+Proposta de afirmação (EF4.3; **não** incluída na seção 11 aprovada; decide o Felipe): "Entre as UFs, onde a
+segregação residencial Branca × Negra dentro dos municípios é maior, a diferença de escolaridade entre adultos brancos e
+negros também tende a ser maior (Spearman 0,76
+no superior completo); é associação entre 27 UFs, acompanha região e composição, e não mostra efeito do território."
+[INFERIDO; números verificados]
+
+**Verificação (regra 3):** EF4.1/4.2 64 de 64 dentro da tolerância (rodada 1: 46 de 64); EF4.3
+201 de 201.
 <!-- r8f5:ef4:fim -->
 
 ## 11. Afirmações permitidas

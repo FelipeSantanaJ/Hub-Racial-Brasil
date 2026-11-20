@@ -779,9 +779,10 @@ entre as rodadas, em todas as linhas: {f(dmax, 3)} p.p. Nenhuma classe da regra 
 
 {tab(["Versão", "Código", "Desfecho", "Estimador", "Δ rodada 1", "EP rodada 1", "Δ rodada 2", "EP rodada 2"], l_r1)}
 
-**EF4.3 (território, ecológico):** não rodado nesta sessão.
+{ef43_sec10()}
 
-**Verificação (regra 3):** {int(ok.sum())} de {len(ver)} dentro da tolerância (rodada 1: 46 de 64).
+**Verificação (regra 3):** EF4.1/4.2 {int(ok.sum())} de {len(ver)} dentro da tolerância (rodada 1: 46 de 64); EF4.3
+{ef43_verif()}.
 """
     rg = dec["regra"]
     sl = dec["sobra_limites"]
@@ -817,6 +818,60 @@ entre as rodadas, em todas as linhas: {f(dmax, 3)} p.p. Nenhuma classe da regra 
     if "EF4" in APROVADA:
         sec11 = sec11.replace(PROPOSTA, APROVADA["EF4"])
     escrever("EF4", sec10, sec11)
+
+
+def ef43_verif() -> str:
+    v = pd.read_csv(A / "r8_f5_ef43_verificacao.csv")
+    return f"{int((v['resultado'] == 'ok').sum())} de {len(v)}"
+
+
+def ef43_sec10() -> str:
+    P = "r8_f5_ef43_"
+    la = pd.read_csv(A / f"{P}lado_a_lado.csv").sort_values("uf")
+    sp = pd.read_csv(A / f"{P}spearman.csv")
+    d = pd.read_csv(A / f"{P}delta_uf.csv")
+    linhas = []
+    for _, q in la.iterrows():
+        cel = []
+        for s in ("medio", "superior"):
+            dc, ep = q[f"delta_cond_{s}"], q[f"ep_delta_cond_{s}"]
+            pub = bool(q[f"publicavel_{s}"])
+            cel += [f(q[f"delta0_{s}"], 1) if pub else "supr.",
+                    f"{f(dc, 1)} {ic(dc - Z95 * ep, dc + Z95 * ep, 1)}" if pub else "supr."]
+        linhas.append([q["nm_uf"], f(q["D_res_menos_aleatorio"], 3), f(q["renda_setor_dentro_mun_pct"], 1),
+                       f(q["D_esc"], 3), f(q["pct_mat_sem_cor_raca"], 1)] + cel)
+    IND = {"D_res_menos_aleatorio": "D − aleatório residencial", "D_esc": "D escolar"}
+    l_sp = [["médio completo" if q["desfecho"] == "medio" else "superior completo", IND[q["indice"]], q["ufs"],
+             f(q["spearman"], 2)] for _, q in sp.iterrows()]
+    sup = int((~d["publicavel"].astype(bool)).sum())
+    rr = {s: d[d["desfecho"] == s]["R"] for s in ("médio completo", "superior completo")}
+    return f"""**EF4.3 — território (ecológico, descritivo, sem regra; leituras na seção 13, commit 39469c7; código
+`src/auditoria/r8_f5_ef43.py` commitado antes de rodar, fe8c58b; tabelas `docs/auditoria/r8_f5_ef43_*.csv`).** Por UF:
+segregação residencial (Censo 2022, setor, D dentro do município − aleatório; renda do responsável no setor, Branca ÷
+Negra − 1 dentro do município), segregação escolar (Censo Escolar 2024, D médio dentro dos municípios, peso = matrículas
+negras; % das matrículas sem cor/raça) e Δ Branca − Negra na PNADC 2025T3–2026T2, 25–64 anos (Δ0 e Δ condicional a
+idade, sexo, situação e tipo de área dentro da UF; MQO, EP linearizado). Este Δ não tem origem (a PNADC não a observa
+para adultos) e não se compara ao Δ_S4 da EF4.1. UFs suprimidas (n_kish < 30 ou CV > 30%): {sup}.
+
+{tab(["UF", "D − aleat. resid.", "Renda entorno (%)", "D escolar", "% sem cor/raça (escola)", "Δ0 médio",
+      "Δ cond. médio [IC 95%]", "Δ0 superior", "Δ cond. superior [IC 95%]"], linhas)}
+
+Spearman entre UFs (descritivo, sem IC nem teste; 27 pontos, falácia ecológica: não é efeito do território):
+
+{tab(["Desfecho", "Índice", "UFs", "ρ"], l_sp)}
+
+Δ condicional ÷ Δ0 por UF: médio {f(rr['médio completo'].min(), 2)} a {f(rr['médio completo'].max(), 2)}; superior
+{f(rr['superior completo'].min(), 2)} a {f(rr['superior completo'].max(), 2)} (dentro da UF, idade, sexo, situação e tipo
+de área quase não mudam o Δ). Leitura [INFERIDO]: as UFs com mais segregação residencial (Sul e Sudeste, DF) são também
+as de Δ maior; a ordem acompanha a região e a composição racial da UF, que este desenho não separa. A segregação escolar
+dentro do município quase não ordena as UFs pelo Δ do médio. A média das UFs reproduz os nacionais publicados (D4.4
+0,2126; E7 0,264) — ver verificação.
+
+Proposta de afirmação (EF4.3; **não** incluída na seção 11 aprovada; decide o Felipe): "Entre as UFs, onde a
+segregação residencial Branca × Negra dentro dos municípios é maior, a diferença de escolaridade entre adultos brancos e
+negros também tende a ser maior (Spearman {f(sp[(sp['desfecho'] == 'superior') & (sp['indice'] == 'D_res_menos_aleatorio')]['spearman'].iloc[0], 2)}
+no superior completo); é associação entre 27 UFs, acompanha região e composição, e não mostra efeito do território."
+[INFERIDO; números verificados]"""
 
 
 Z95 = 1.959963984540054
