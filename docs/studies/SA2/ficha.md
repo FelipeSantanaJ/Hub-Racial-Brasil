@@ -253,3 +253,5 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 - 20/11/2026 — Desvio 60 (TMI 2022–24 × SA0 "não avaliável" até 2022): "(a) 2023–24" → regra da TMI em
   2023 + 2024, UF-anos > 10% fora; série nacional só 2023–2024; 2015–2022 só por UF, descritivo. Decidido antes de rodar.
+- 20/11/2026 — Desvio 61 (1 óbito sem cor em 2023, parquet × TabNet): "siga com suas recomendações" → (a) diferença de
+  definição registrada, nada regerado. §11 segue como proposta (sem aprovação explícita).
