@@ -1091,8 +1091,208 @@ nem valor de mercado observado. O resíduo não é discriminação medida nem au
     escrever("HB3", s10, s11)
 
 
+# --------------------------------------------------------------------------------------------------- VI1
+def vi1() -> None:
+    p = pd.read_csv(A / "r8_f6_vi1_principal.csv").set_index("regra_id")
+    pr = pd.read_csv(A / "r8_f6_vi1_por_raca.csv")
+    fx = pd.read_csv(A / "r8_f6_vi1_faixas.csv")
+    uf = pd.read_csv(A / "r8_f6_vi1_por_uf.csv", dtype={"uf": str})
+    st = pd.read_csv(A / "r8_f6_vi1_sens_trienio.csv")
+    sr = pd.read_csv(A / "r8_f6_vi1_serie_pnadc.csv").set_index("ano")
+    yt = pd.read_csv(A / "r8_f6_vi1_y35_taxas.csv")
+    ys = pd.read_csv(A / "r8_f6_vi1_y35_serie.csv")
+    ds = pd.read_csv(A / "r8_f6_vi1_descartes.csv").set_index("ano")
+    anc = json.loads((A / "r8_f6_vi1_ancora_ef5.json").read_text(encoding="utf-8"))
+    h, j = p.loc["homicidio"], p.loc["homicidio 15-29"]
+    nome = {"homicidio": "homicídio, todas as idades", "homicidio 15-29": "homicídio, 15–29"}
+
+    l1 = [[nome[k], f(r.pct_cor_ignorada, 1), f(r.peso_indeterminada_pct, 1), mil(r.obitos_negra), mil(r.obitos_branca),
+           f(r.tp_negra, 1), f(r.tp_branca, 1), f(r.r_b, 3), f(r.r_as, 3), f(r.r_asu, 3),
+           ic(r.r_asu_ic_inf, r.r_asu_ic_sup), f(r.lim_r_asu, 3), ic(r.lim_r_asu_ic_inf, r.lim_r_asu_ic_sup),
+           f"{r.q_bh:.1e}", f(r.emd_log_r_asu, 3), f"**{r.regra}**", r.hipotese] for k, r in p.iterrows()]
+    t1 = tab(["Regra", "% cor ign.", "% indeterminada", "óbitos Negra", "óbitos Branca", "TP Negra", "TP Branca", "R_b",
+              "R_as", "R_asu", "IC 95% R_asu", "limite R_asu (+100% Y10–Y34)", "IC 95% limite", "q (BH)",
+              "EMD ln R_asu", "regra", "hipótese"], l1)
+    rn = {"Preta": "Preta", "Parda": "Parda", "Negra": "Negra", "Indigena": "Indígena", "Branca": "Branca"}
+    t2 = tab(["Recorte", "Raça", "óbitos", "TP (por 100 mil)", "IC 95%", "R_b ÷ Branca", "R_as ÷ Branca", "IC 95% R_as"],
+             [[nome[r.regra_id], rn[r.raca], mil(r.obitos), f(r.tp, 1), ic(r.tp_ic_inf, r.tp_ic_sup, 1),
+               f(r.r_b, 2), f(r.r_as, 2), ic(r.r_as_ic_inf, r.r_as_ic_sup, 2)] for r in pr.itertuples()
+              if r.raca != "Branca"])
+    t3 = tab(["Faixa", "Sexo", "óbitos Negra", "óbitos Branca", "TP Negra", "TP Branca", "R_as", "IC 95%"],
+             [[r.faixa, r.sexo, mil(r.obitos_negra), mil(r.obitos_branca), f(r.tp_negra, 1), f(r.tp_branca, 1),
+               f(r.r_as, 2), ic(r.r_as_ic_inf, r.r_as_ic_sup, 2)] for r in fx.itertuples()])
+    t4 = tab(["Recorte", "Numerador", "R_b", "R_as", "R_asu", "IC 95% R_asu"],
+             [[nome[r.regra_id], r.numerador, f(r.r_b, 3), f(r.r_as, 3), f(r.r_asu, 3),
+               ic(r.r_asu_ic_inf, r.r_asu_ic_sup)] for r in st.itertuples()])
+    pub = uf[uf.publicavel]
+    t5 = tab(["UF", "% cor ign.", "% indeterminada", "óbitos N", "óbitos B", "TP N", "TP B", "R_as", "IC 95%",
+              "limite (+100% Y10–Y34)", "IC 95% limite", "leitura"],
+             [[r.sigla, f(r.pct_cor_ignorada, 1), f(r.peso_indeterminada_pct, 1), mil(r.obitos_negra),
+               mil(r.obitos_branca), f(r.tp_negra, 1), f(r.tp_branca, 1), f(r.r_as, 2),
+               ic(r.r_as_ic_inf, r.r_as_ic_sup, 2), f(r.lim_r_as, 2), ic(r.lim_r_as_ic_inf, r.lim_r_as_ic_sup, 2),
+               "só com os dois limites (indeterminada > 20%)" if r.peso_acima_20 else "—"] for r in pub.itertuples()])
+    nao_pub = uf[~uf.publicavel]
+    acima = pub[pub.r_as_ic_inf > 1]
+    inclui = pub[(pub.r_as_ic_inf <= 1) & (pub.r_as_ic_sup >= 1)]
+    abaixo = pub[pub.r_as_ic_sup < 1]
+    t6 = tab(["Ano", "R_as (PNADC)", "IC 95%", "TP Negra", "TP Branca", "UFs fora (VI0)"],
+             [[a, f(r.r_as, 3), ic(r.ic_inf, r.ic_sup), f(r.tp_negra, 1), f(r.tp_branca, 1), r.ufs_fora_sa0]
+              for a, r in sr.iterrows()])
+    yp = yt[yt.raca.isin(["Branca", "Preta", "Parda", "Negra"])]
+    regioes = list(dict.fromkeys(yt.regiao))
+    linhas_y = []
+    for g in regioes:
+        z = yp[yp.regiao == g].set_index("raca")
+        cel = [f"{f(z.loc[r, 'taxa_anual_100mil'], 2)} ({mil(z.loc[r, 'obitos_2022_2024'])})"
+               if z.loc[r, "publicavel"] else f"— ({mil(z.loc[r, 'obitos_2022_2024'])}; < 20)"
+               for r in ("Branca", "Preta", "Parda", "Negra")]
+        linhas_y.append([g] + cel + [f"{f(z.loc['Negra', 'r_b_negra_branca'], 2)} "
+                                     f"{ic(z.loc['Negra', 'r_b_ic_inf'], z.loc['Negra', 'r_b_ic_sup'], 2)}"])
+    t7 = tab(["Região", "Branca", "Preta", "Parda", "Negra", "N ÷ B (bruta)"], linhas_y)
+    t8 = tab(["Ano", "Branca", "Preta", "Parda", "Negra", "Indígena", "Amarela", "ignorada", "total"],
+             [[r.ano, mil(r.branca), mil(r.preta), mil(r.parda), mil(r.negra), mil(r.indigena), mil(r.amarela),
+               mil(r.ignorada), mil(r.total)] for r in ys.itertuples()])
+    yb = yt[(yt.regiao == "Brasil")].set_index("raca")
+    frac_u = np.log(h.r_asu) / np.log(h.r_b)
+    frac_as = np.log(h.r_as) / np.log(h.r_b)
+    pr_h = pr[pr.regra_id == "homicidio"].set_index("raca")
+    d22 = ds.loc[2022]
+    y0, y1 = ys.iloc[0], ys.iloc[-1]
+    amb = fx[fx.sexo == "ambos"].set_index("faixa")["r_as"]
+    hm = fx[fx.sexo != "ambos"].pivot(index="faixa", columns="sexo", values="r_as")
+    pico = amb.idxmax()
+    leit_fx = (f"A razão é maior em {pico} ({f(amb[pico], 2)}) e menor em {amb.idxmin()} ({f(amb.min(), 2)}); entre "
+               f"mulheres é menor que entre homens em {int((hm['mulheres'] < hm['homens']).sum())} de {len(hm)} faixas.")
+    so = anc["sexo_conhecido_obitos_negra"] + anc["sexo_conhecido_obitos_branca"]
+    ef = anc["ef5_obitos_negra"] + anc["ef5_obitos_branca"]
+    leit_anc = ("Com sexo conhecido, as contagens são as mesmas: nenhum homicídio 15–29 de negro ou branco com sexo "
+                "ignorado em 2022." if so == ef else
+                f"Com sexo conhecido saem {mil(ef - so)} óbitos (taxas {f(anc['sexo_conhecido_taxa_negra'], 1)} × "
+                f"{f(anc['sexo_conhecido_taxa_branca'], 1)}).")
+
+    s10 = f"""**Rodada em 20/11/2026** (`src/auditoria/r8_f6_vi1.py`; leituras da §13 em 6c9b426; código e verificação em
+f4985ca, antes de rodar). Homicídios de residentes em 2022 (X85–Y09, Y35–Y36): {mil(d22.obitos)}; fora por idade
+ignorada {mil(d22.idade_ignorada)} e por sexo ignorado {mil(d22.sexo_ignorado)}; UF inválida {mil(d22.uf_invalida)}.
+Nenhuma UF fora pela VI0 em 2022 (homicídio e homicídio 15–29). Denominador: Censo 2022 (SIDRA 9606). Nenhum estrato
+da R_asu saiu por população zero. Números [VERIFICADO] (script + verificação abaixo); leituras marcadas.
+
+**Principal (2022, Negra ÷ Branca; TP por 100 mil com estrutura idade × sexo do Brasil; R_b bruta, R_as idade × sexo,
+R_asu idade × sexo × UF; limite = mesmo cálculo somando 100% das mortes de intenção indeterminada, Y10–Y34):**
+
+{t1}
+
+- **Todas as idades:** TP Negra {f(h.tp_negra, 1)} {ic(h.tp_negra_ic_inf, h.tp_negra_ic_sup, 1)} × Branca
+  {f(h.tp_branca, 1)} {ic(h.tp_branca_ic_inf, h.tp_branca_ic_sup, 1)} por 100 mil. Padronizar por idade e sexo leva a razão
+  de {f(h.r_b, 2)} para {f(h.r_as, 2)}; por UF também, para {f(h.r_asu, 2)}. Em escala log, {f(100 * frac_as, 0)}% da razão
+  bruta fica depois de idade × sexo e {f(100 * frac_u, 0)}% depois de idade × sexo × UF. O limite com todos os Y10–Y34
+  ({f(h.lim_r_asu, 2)} {ic(h.lim_r_asu_ic_inf, h.lim_r_asu_ic_sup, 2)}) também exclui 1 do mesmo lado. **Regra:
+  "persiste" com R_asu > 1 → H1 não refutada; H2 refutada (IC longe de [0,95; 1,05]); H3 refutada (R_asu e limite do
+  mesmo lado de 1).**
+- **15–29:** R_b {f(j.r_b, 2)} → R_as {f(j.r_as, 2)} → R_asu {f(j.r_asu, 2)} {ic(j.r_asu_ic_inf, j.r_asu_ic_sup, 2)};
+  limite {f(j.lim_r_asu, 2)} {ic(j.lim_r_asu_ic_inf, j.lim_r_asu_ic_sup, 2)} → **"persiste" → H1**. A indeterminada pesa
+  menos nessa faixa ({f(j.peso_indeterminada_pct, 1)}% contra {f(h.peso_indeterminada_pct, 1)}% em todas as idades).
+- O EMD (2,80 × EP) é pequeno perto das razões observadas: poder não é questão aqui.
+- **Âncora EF5 R2:** taxa bruta 15–29 no universo do EF5 Negra {f(anc['ef5_taxa_negra'], 1)} × Branca
+  {f(anc['ef5_taxa_branca'], 1)} = publicado no EF5 (diferença 0). {leit_anc} A TP 15–29 da tabela acima ({f(j.tp_negra, 1)}) difere da bruta
+  ({f(anc['ef5_taxa_negra'], 1)}) porque é padronizada por idade quinquenal × sexo dentro da faixa — estimandos diferentes.
+
+**Por raça (2022, padronizada por idade × sexo; Indígena só nacional):**
+
+{t2}
+
+[VERIFICADO] A razão vem sobretudo dos pardos: R_as Parda {f(pr_h.loc['Parda', 'r_as'], 2)} × Preta
+{f(pr_h.loc['Preta', 'r_as'], 2)} (todas as idades). [INFERIDO] O padrão é o mesmo das causas externas na SA1 (pretos
+abaixo de pardos); a ficha não separa composição regional, classificação de cor no óbito e risco de fato.
+
+**Faixa etária × sexo (2022, padronizada por idade quinquenal × sexo dentro da faixa; descritivo, fora do FDR):**
+
+{t3}
+
+{leit_fx}
+
+**Sensibilidade (i): óbitos 2022–2024 ÷ 3 com o Censo 2022:**
+
+{t4}
+
+Mesma leitura nas duas regras (R_asu e limite com IC acima de 1).
+
+**Por UF (2022, homicídio, R_as Negra ÷ Branca com pesos do Brasil; ≥ 20 óbitos por raça; % de cor ignorada e peso da
+intenção indeterminada ao lado):**
+
+{t5}
+
+Fora por < 20 óbitos em alguma raça: {', '.join(nao_pub.sigla) or '—'}. Entre as publicáveis, IC acima de 1 em
+{len(acima)} UFs; incluindo 1 em {len(inclui)} ({', '.join(inclui.sigla) or '—'}); abaixo de 1 em {len(abaixo)}
+({', '.join(abaixo.sigla) or '—'}). Maiores razões: {', '.join(f"{r.sigla} {f(r.r_as, 2)}" for r in pub.nlargest(3, 'r_as').itertuples())};
+menores: {', '.join(f"{r.sigla} {f(r.r_as, 2)}" for r in pub.nsmallest(3, 'r_as').itertuples())}. Onde a indeterminada passa
+de 20% ({', '.join(pub[pub.peso_acima_20].sigla)}), a taxa só sai com os dois limites; em SP a indeterminada é
+{f(uf.set_index('sigla').loc['SP', 'peso_indeterminada_pct'], 1)}% do total de homicídios + indeterminadas. [INFERIDO]
+Padronizar por UF é descrição, não controle; território é em parte mediador (regra 4).
+
+**Série (iii), homicídio, todas as idades, denominador PNADC (sensibilidade; Desvio 53 b; descritiva, sem teste de
+tendência pré-registrado):**
+
+{t6}
+
+Em 2022 a R_as com a PNADC ({f(sr.loc[2022, 'r_as'], 3)}) praticamente coincide com a do Censo ({f(h.r_as, 3)}). A série
+fica acima de 2 em todos os anos; nenhuma afirmação de alta ou queda (não pré-registrada). [VERIFICADO os valores]
+
+**Óbitos registrados no SIM como intervenção legal (Y35)** — descritivo, sem regra; subnotificados; **não é "letalidade
+policial"**. Taxa bruta anual média 2022–2024 por 100 mil (óbitos no triênio entre parênteses); fora {yb.iloc[0].ufs_fora_vi0}
+(VI0, cor ignorada > 10% em algum ano do triênio); Indígena só nacional ({mil(yb.loc['Indigena', 'obitos_2022_2024'])}
+óbitos, sem taxa):
+
+{t7}
+
+Série em contagem (todos os registros com UF válida):
+
+{t8}
+
+[VERIFICADO] De {y0.ano} para {y1.ano}, o total de registros Y35 vai de {mil(y0.total)} para {mil(y1.total)}
+(×{f(y1.total / y0.total, 1)}); negros ×{f(y1.negra / y0.negra, 1)}, brancos ×{f(y1.branca / y0.branca, 1)}. [INFERIDO]
+Parte disso pode ser mudança de registro (mais óbitos classificados como intervenção legal), não só de ocorrência — o
+SIM não separa as duas; sem teste de tendência pré-registrado.
+
+**Cadeia de porquês (regra 10), homicídio:**
+1. Por que a taxa bruta negra é maior? Hipótese: composição (jovem, homem). Dado: SIDRA 9606. Refutaria: R_as ≈ 1.
+   Refutada como explicação suficiente (R_b {f(h.r_b, 2)} → R_as {f(h.r_as, 2)}).
+2. Por que persiste com idade × sexo? Hipótese: negros vivem mais nas UFs mais violentas. Dado: UF de residência.
+   Refutaria: R_asu ≈ 1. Parte acompanha a UF (R_as {f(h.r_as, 2)} → R_asu {f(h.r_asu, 2)}), a maior parte não.
+3. Por que persiste dentro da UF? Hipótese: classificação da causa (homicídios escondidos na intenção indeterminada,
+   de forma desigual). Dado: Y10–Y34. Refutaria: limite em torno de 1. Refutada (limite {f(h.lim_r_asu, 2)}).
+4. Por que persiste com UF e causa reclassificada? [HIPÓTESE] Território dentro da UF (município, bairro), renda e
+   escolaridade (mediadoras), exposição a conflito armado e a ação policial, cor registrada no óbito diferente da
+   autodeclarada. Dado: o SIM tem município e escolaridade, mas o denominador por raça × município × escolaridade não
+   entrou nesta ficha; a VI2 faz a ligação descritiva com o EF5. **Ponto de parada: limite do dado desta ficha**, não
+   "fim da explicação". Nada aqui diz por que a diferença existe.
+
+{verif('r8_f6_verif_vi1.csv', 'VI1')} Inclui a reprodução exata da taxa 15–29 do EF5 R2 por dois caminhos (VI1 e SQL) e a
+R_as 2022 da série PNADC.
+"""
+    s11 = f"""{PROPOSTA}
+
+1. "Em 2022, a taxa de homicídio de pessoas negras foi {f(h.r_as, 1)} vezes a de pessoas brancas, comparando pessoas de
+   mesma idade e sexo; comparando também dentro da mesma UF, {f(h.r_asu, 2)} vezes (IC 95% {ic(h.r_asu_ic_inf, h.r_asu_ic_sup, 2)}).
+   Mesmo se todas as mortes de intenção indeterminada fossem homicídios, a razão seria {f(h.lim_r_asu, 1)}.
+   {f(h.pct_cor_ignorada, 1)}% dos homicídios não têm cor registrada e as mortes de intenção indeterminada são
+   {f(h.peso_indeterminada_pct, 0)}% de homicídios + indeterminadas no Brasil." (as quatro frases juntas; sem causa)
+2. "Entre 15 e 29 anos, a razão foi {f(j.r_as, 1)} (idade e sexo) e {f(j.r_asu, 1)} (também por UF); com todas as mortes
+   de intenção indeterminada, {f(j.lim_r_asu, 1)}." (com a % de cor ignorada, {f(j.pct_cor_ignorada, 1)}%)
+3. "A diferença é maior entre pardos (razão {f(pr_h.loc['Parda', 'r_as'], 1)}) que entre pretos
+   ({f(pr_h.loc['Preta', 'r_as'], 1)})." (descritivo; nunca como efeito da cor)
+4. "Óbitos registrados no SIM como intervenção legal: {f(yb.loc['Negra', 'taxa_anual_100mil'], 2)} por 100 mil pessoas negras
+   por ano em 2022–2024, contra {f(yb.loc['Branca', 'taxa_anual_100mil'], 2)} entre brancas (razão bruta
+   {f(yb.loc['Negra', 'r_b_negra_branca'], 1)}). O registro pode ser incompleto (subnotificação) e não equivale a letalidade policial." (nunca "letalidade policial";
+   sem padronização, dizer "bruta")
+5. Por UF: só com a % de cor ignorada, o peso da indeterminada e, acima de 20%, os dois limites; nunca ranking de UFs
+   como efeito do lugar.
+"""
+    escrever("VI1", s10, s11)
+
+
 def main(ids: list[str]) -> None:
-    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1, "SA2": sa2, "SA3": sa3, "HB1": hb1, "HB2": hb2, "HB3": hb3}
+    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1, "SA2": sa2, "SA3": sa3, "HB1": hb1, "HB2": hb2, "HB3": hb3,
+           "VI1": vi1}
     for i in ids or list(fun):
         fun[i]()
         print(i, "ok")
