@@ -10,6 +10,7 @@ import re
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 R = Path(__file__).resolve().parents[2]
@@ -437,8 +438,200 @@ TabNet/DATASUS (tolerância 0; cópia em `docs/auditoria/r8_f6_sa1_tabnet_2022.t
     escrever("SA1", s10, s11)
 
 
+# --------------------------------------------------------------------------------------------------- SA2
+def sa2() -> None:
+    t = pd.read_csv(A / "r8_f6_sa2_tmi.csv")
+    tu = pd.read_csv(A / "r8_f6_sa2_tmi_uf.csv", dtype={"uf": str})
+    tx = pd.read_csv(A / "r8_f6_sa2_tmi_exclusoes.csv", dtype={"uf": str})
+    ts = pd.read_csv(A / "r8_f6_sa2_tmi_serie.csv", dtype={"uf": str})
+    rm = pd.read_csv(A / "r8_f6_sa2_rmm.csv")
+    pn = pd.read_csv(A / "r8_f6_sa2_prenatal.csv")
+    ps = pd.read_csv(A / "r8_f6_sa2_prenatal_serie.csv")
+    rg = pd.read_csv(A / "r8_f6_sa2_regras.csv").set_index("regra")
+    ex = pd.read_csv(A / "r8_f6_sa2_exploratoria_ignorados.csv").set_index("cenario")
+    ds = pd.read_csv(A / "r8_f6_sa2_descartes.csv").set_index("ano")
+    vv = pd.read_csv(A / "r8_f6_verif_sa2.csv")
+
+    def tl(den, comp, raca):
+        return t[(t.denominador == den) & (t.componente == comp) & (t.raca == raca)].iloc[0]
+
+    lin_t = []
+    for den in ("RN", "mae"):
+        for comp in ("infantil", "neonatal", "posneonatal"):
+            b = tl(den, comp, "Branca")
+            row = [("raça do RN" if den == "RN" else "raça da mãe"), comp, f(b.taxa, 2)]
+            for r in ("Negra", "Preta", "Parda", "Indigena"):
+                x = tl(den, comp, r)
+                row += [f"{f(x.taxa, 2)} · {ic(x.ic_inf_razao, x.ic_sup_razao, 2)} {f(x.razao, 3)}"]
+            lin_t.append(row)
+    tab_t = tab(["denominador", "componente", "TMI Branca", "Negra · IC razão · razão", "Preta", "Parda", "Indígena"],
+                lin_t)
+    excl_rn = tx[tx.denominador == "RN"]
+    excl_txt = "; ".join(f"{a}: {ufs(g.uf)}" for a, g in excl_rn.groupby("ano"))
+    pub = tu.dropna(subset=["razao"])
+    nac = ts[ts.nivel == "Brasil"].set_index("ano")
+    ser_uf = ts[(ts.nivel == "UF") & (ts.ano <= 2022)].dropna(subset=["razao"])
+    acima = ser_uf[ser_uf.razao > 1]
+
+    def rml(per, nivel, raca, defin="principal"):
+        return rm[(rm.definicao == defin) & (rm.periodo == per) & (rm.nivel == nivel) & (rm.raca == raca)].iloc[0]
+
+    lin_r = []
+    for per in ("2015-17", "2018-19", "2020-21 (covid)", "2022-24"):
+        b = rml(per, "Brasil", "Branca")
+        row = [per, f(b.taxa, 1)]
+        for r in ("Negra", "Preta", "Parda", "Indigena"):
+            x = rml(per, "Brasil", r)
+            row.append(f"{f(x.taxa, 1)} ({f(x.razao_razao, 2)}; {ic(x.ic_inf_razao, x.ic_sup_razao, 2)})")
+        s = rml(per, "Brasil", "Negra", "sensibilidade")
+        row.append(f(s.razao_razao, 3))
+        lin_r.append(row)
+    tab_r = tab(["período", "RMM Branca", "Negra (N÷B; IC)", "Preta", "Parda", "Indígena", "N÷B c/ A34, F53, M830, HIV…"],
+                lin_r)
+    reg_r = [[n, f(rml("2022-24", n, "Negra").razao_razao, 2) if not np.isnan(rml("2022-24", n, "Negra").razao_razao)
+              else "—", ic(rml("2022-24", n, "Negra").ic_inf_razao, rml("2022-24", n, "Negra").ic_sup_razao, 2),
+              f(rml("2022-24", n, "Preta").razao_razao, 2) if not np.isnan(rml("2022-24", n, "Preta").razao_razao) else "< 20",
+              f(rml("2022-24", n, "Parda").razao_razao, 2)]
+             for n in ("Norte", "Nordeste", "Sudeste", "Sul", "Centro-Oeste")]
+    tab_reg = tab(["região, 2022–24", "N÷B", "IC", "Preta÷B", "Parda÷B"], reg_r)
+
+    lin_p = []
+    for _, x in pn.iterrows():
+        lin_p.append([x.indicador, x.padronizacao, f(100 * x.p_N, 1), f(100 * x.p_B, 1), f(100 * x.bruta, 2),
+                      f"{f(100 * x.pad, 2)} [{f(100 * x.pad_inf, 2)}; {f(100 * x.pad_sup, 2)}]", f(x.razao_pad_bruta, 3),
+                      f"{f(100 * (x.K - Z * x.ep_K), 3)}; {f(100 * x.K_sup, 3)}", int(x.estratos_fora)])
+    tab_p = tab(["indicador", "padronização", "% Negra", "% Branca", "bruta (p.p.)", "padronizada [IC] (p.p.)",
+                 "pad ÷ bruta", "IC de K (p.p.)", "estratos fora"], lin_p)
+    lin_s = []
+    for a, g in ps.groupby("ano"):
+        g = g.set_index("indicador")
+        lin_s.append([a, f(100 * g.at["7+ consultas", "bruta"], 1), f(100 * g.at["7+ consultas", "pad"], 1),
+                      f(100 * g.at["1o trimestre", "bruta"], 1), f(100 * g.at["1o trimestre", "pad"], 1)])
+    p24 = pn[pn.padronizacao == "UF x idade"].set_index("indicador")
+    lin_s.append([2024, f(100 * p24.at["7+ consultas", "bruta"], 1), f(100 * p24.at["7+ consultas", "pad"], 1),
+                  f(100 * p24.at["1o trimestre", "bruta"], 1), f(100 * p24.at["1o trimestre", "pad"], 1)])
+    tab_s = tab(["ano", "7+ bruta", "7+ pad", "1º tri bruta", "1º tri pad"], lin_s)
+
+    lin_g = [[k, f(x.estimativa, 3) if x.tipo == "razao" else f(100 * x.estimativa, 2) + " p.p.",
+              ic(x.ic_inf, x.ic_sup, 3) if x.tipo == "razao" else f"[{f(100 * x.ic_inf, 2)}; {f(100 * x.ic_sup, 2)}]",
+              f"{x.q_bh:.1e}", f"**{x.saida}**"] for k, x in rg.iterrows()]
+    tab_g = tab(["regra", "estimativa", "IC 95%", "q (BH, 4 testes)", "saída"], lin_g)
+    ti = tl("RN", "infantil", "Negra")
+    tm = tl("mae", "infantil", "Negra")
+    r24 = rml("2022-24", "Brasil", "Negra")
+    c7, t1 = p24.loc["7+ consultas"], p24.loc["1o trimestre"]
+    c7e = pn[(pn.indicador == "7+ consultas") & (pn.padronizacao == "UF x idade x escolaridade")].iloc[0]
+    t1e = pn[(pn.indicador == "1o trimestre") & (pn.padronizacao == "UF x idade x escolaridade")].iloc[0]
+    k7_inf = c7.K - Z * c7.ep_K
+    n_ok = (vv.resultado == "ok").sum()
+    dv = vv[vv.resultado != "ok"]
+
+    s10 = f"""**Rodada em 20/11/2026** (`src/auditoria/r8_f6_sa2.py`; leituras da §13 e Desvio 60 (a) em ee3af42; código em
+484de3d). Nascidos vivos 2015–2024: {mil(ds.nascidos.sum())}; óbitos < 1 ano: {mil(ds.obitos_lt1.sum())}; óbitos maternos
+(principal): {mil(ds.maternos_p.sum())}. Nenhum registro com UF ou idade < 1 ano inválida.
+
+**Regras pré-fixadas (família de 4, BH a 5%)** [VERIFICADO]:
+
+{tab_g}
+
+**TMI, 2023 + 2024, Brasil sem as UF-anos > 10%** (denominador pela raça do RN: fora {excl_txt}; pela raça da mãe, as
+mesmas e o CE em 2024). Óbitos < 1 ano por mil nascidos vivos; células "razão" = N÷B, Preta÷B etc. [VERIFICADO]:
+
+{tab_t}
+
+- A TMI **registrada** de crianças negras é **menor** que a de brancas: razão {f(ti.razao, 3)} {ic(ti.ic_inf_razao, ti.ic_sup_razao, 3)}
+  → H1 refutada na TMI. Com a raça da mãe no denominador, {f(tm.razao, 3)}: **H3, na forma pré-registrada (razão RN ≠
+  razão mãe), não aparece**. Pretos ({f(tl('RN', 'infantil', 'Preta').razao, 2)}) abaixo de pardos
+  ({f(tl('RN', 'infantil', 'Parda').razao, 2)}); Indígena {f(tl('RN', 'infantil', 'Indigena').razao, 2)}, maior que Branca,
+  sobretudo no pós-neonatal. [VERIFICADO]
+- **Por UF (2023 + 2024, UFs dentro nos dois anos; {len(pub)} UFs):** razão N÷B abaixo de 1 em **todas**, de
+  {f(pub.razao.min(), 2)} ({SIGLA[pub.loc[pub.razao.idxmin(), 'uf']]}) a {f(pub.razao.max(), 2)}
+  ({SIGLA[pub.loc[pub.razao.idxmax(), 'uf']]}). A razão nacional abaixo de 1 **não** é composição entre UFs. [VERIFICADO]
+- **Série:** Brasil 2023 {f(nac.at[2023, 'razao'], 3)}, 2024 {f(nac.at[2024, 'razao'], 3)}. 2015–2022 só por UF (UF-anos
+  ≤ 10%, ≥ 20 óbitos nos dois grupos): {len(ser_uf)} UF-anos, {len(acima)} com razão > 1. Descritivo; sem teste de tendência.
+- **Exploratória (acrescentada depois de ver o resultado; fora do FDR):** com todos os {mil(ex.at['principal', 'obitos_ign'])}
+  óbitos < 1 ano sem cor alocados a Negra (e os {mil(ex.at['principal', 'nascidos_ign'])} nascidos vivos sem cor a Branca),
+  a razão sobe só a {f(ex.iloc[1].razao, 3)}; no extremo oposto, {f(ex.iloc[2].razao, 3)}. **Os ignorados não invertem o
+  sinal.** [VERIFICADO]
+- **Cadeia de porquês.** Por que a TMI registrada de crianças negras é menor? (1) Composição entre UFs? Refutada: < 1 em
+  todas as UFs avaliáveis. (2) Óbitos sem cor? Refutada como explicação única: o extremo não inverte. (3) A cor da criança
+  no óbito (informada por terceiros, muitas vezes por quem preenche a DO) e a do recém-nascido no SINASC (informada no
+  parto) podem divergir de forma sistemática — por exemplo, criança registrada parda no nascimento e branca no óbito
+  [HIPÓTESE]; a razão RN × mãe não testa isso, porque o viés estaria no numerador. Testar exige linkage SIM–SINASC, que
+  não é público → **ponto de parada: limite do dado**. (4) Sub-registro de óbitos infantis maior entre negros dentro da UF
+  [HIPÓTESE; sem dado para medir]. Nenhuma dessas leituras é "crianças negras morrem menos".
+
+**RMM (óbitos maternos por 100 mil nascidos vivos), Brasil** (UF-anos fora pela SA0 materno ∪ SINASC mãe) [VERIFICADO]:
+
+{tab_r}
+
+- 2022–24: N÷B {f(r24.razao_razao, 3)} {ic(r24.ic_inf_razao, r24.ic_sup_razao, 3)} → **"maior entre negros"**; o excesso
+  vem de **pretas** ({f(rml('2022-24', 'Brasil', 'Preta').razao_razao, 2)}); pardas
+  {f(rml('2022-24', 'Brasil', 'Parda').razao_razao, 2)} {ic(rml('2022-24', 'Brasil', 'Parda').ic_inf_razao, rml('2022-24', 'Brasil', 'Parda').ic_sup_razao, 2)}
+  (IC inclui 1). A definição ampliada não muda nada relevante.
+- **Por região, 2022–24** (descritivo, sem regra) [VERIFICADO]:
+
+{tab_reg}
+
+  No Norte e no Nordeste a RMM registrada de mulheres negras fica **abaixo** da de brancas, e acima no Sudeste e no Sul:
+  o resultado nacional > 1 não vale em todas as regiões. O mesmo viés numerador × denominador da TMI pode atuar aqui
+  [HIPÓTESE].
+
+**Pré-natal, 2024, raça da mãe** (UF-anos fora pela SA0 "mãe": CE em 2024). Diferença Negra − Branca em p.p.;
+K = (pad − 0,5 × bruta) × sinal(bruta) [VERIFICADO]:
+
+{tab_p}
+
+- **7+ consultas:** bruta {f(100 * c7.bruta, 1)} p.p.; padronizada por UF × idade {f(100 * c7.pad, 1)} p.p.
+  → **"persiste"**, mas **no limite**: pad ÷ bruta = {f(c7.razao_pad_bruta, 3)}, e o IC de K
+  [{f(100 * k7_inf, 3)}; {f(100 * c7.K_sup, 3)}] mal exclui 0 — a parcela que fica é indistinguível de metade.
+- **1º trimestre:** bruta {f(100 * t1.bruta, 1)} p.p.; padronizada {f(100 * t1.pad, 1)} p.p. (razão {f(t1.razao_pad_bruta, 2)})
+  → **"persiste"** com folga → H2 refutada nos dois indicadores.
+- **Com escolaridade da mãe (fora da regra; mediadora):** a diferença padronizada cai para {f(100 * c7e.pad, 1)} p.p. (7+) e
+  {f(100 * t1e.pad, 1)} p.p. (1º trimestre), {f(c7e.razao_pad_bruta, 2)} e {f(t1e.razao_pad_bruta, 2)} da bruta: a
+  diferença está **associada a** escolaridade; o que sobra não é discriminação medida nem ausência dela.
+- `CONSPRENAT` e "1º trimestre só com `MESPRENAT`" dão o mesmo quadro.
+- **Série 2015–2024 (UF × idade, p.p.; descritiva)** — a diferença encolhe à metade em dez anos:
+
+{tab_s}
+
+**Hipóteses:** H1 refutada na TMI (registrada), não refutada na RMM e no pré-natal; H2 refutada (pré-natal "persiste");
+H3 (forma pré-registrada) não aparece; a forma que importa (viés no numerador) não é testável sem linkage.
+
+**EMD** (2,80 × EP): TMI, razão detectável ≈ {f(np.exp(FATOR_EMD * ti.ep_ln), 3)}; RMM, razão detectável ≈ {f(np.exp(FATOR_EMD * r24.ep_ln_razao), 2)}; pré-natal, {f(100 * c7.emd_pp, 2)} p.p. (7+).
+
+{verif('r8_f6_verif_sa2.csv', 'SA2')} Inclui nascidos vivos e óbitos < 1 ano de 2023 e 2024 por cor conferidos com o
+TabNet/DATASUS (tolerância 0; cópia em `docs/auditoria/r8_f6_sa2_tabnet.txt`): {n_ok} de {len(vv)} ok; **divergem**
+{'; '.join(f"{x.numero}: {mil(x.publicado)} × {mil(x.independente)}" for _, x in dv.iterrows())} — 1 óbito a mais no
+TabNet só na categoria sem cor de 2023 (há registros com `IDADE` 999, idade ignorada, em 2023; o TabNet deve classificar
+um deles como < 1 ano por outro campo [HIPÓTESE]). As cinco cores batem exatamente; nenhuma taxa por cor usa esse registro
+(Desvio 61).
+"""
+    s11 = f"""{PROPOSTA}
+
+1. "Em 2024, {f(100 * c7.p_N, 0)}% das mães negras e {f(100 * c7.p_B, 0)}% das brancas fizeram 7 ou mais consultas de
+   pré-natal. Comparando mães da mesma UF e da mesma faixa de idade, a diferença cai de {f(-100 * c7.bruta, 1)} para
+   {f(-100 * c7.pad, 1)} pontos; em 2015, era de {f(-100 * ps[(ps.ano == 2015) & (ps.indicador == '7+ consultas')].bruta.iloc[0], 0)}
+   pontos." (registro de consultas, não qualidade do pré-natal; nunca "explicado pela escolaridade")
+2. "Começar o pré-natal no 1º trimestre: {f(100 * t1.p_N, 0)}% das mães negras e {f(100 * t1.p_B, 0)}% das brancas em 2024;
+   entre mães da mesma UF e idade, a diferença é de {f(-100 * t1.pad, 1)} pontos."
+3. "Em 2022–2024, a mortalidade materna registrada de mulheres negras foi {f(100 * (r24.razao_razao - 1), 0)}% maior que a
+   de brancas; a de mulheres pretas, {f(100 * (rml('2022-24', 'Brasil', 'Preta').razao_razao - 1), 0)}% maior. No Norte e
+   no Nordeste, a registrada de negras ficou abaixo da de brancas." (sempre com a frase regional e "registrada")
+4. TMI por raça: **nenhuma frase pública** proposta. Se o Felipe quiser uma, só esta: "No registro, a mortalidade infantil
+   de crianças negras aparece menor que a de brancas em todas as UFs avaliáveis; como a cor no óbito e no nascimento é
+   informada por pessoas diferentes e não há ligação pública entre os dois registros, esse número não permite dizer que
+   crianças negras morrem menos." (com a TMI registrada ≠ TMI estimada pelo IBGE)
+"""
+    escrever("SA2", s10, s11)
+
+
+Z = 1.959963984540054
+FATOR_EMD = 2.80
+
+
 def main(ids: list[str]) -> None:
-    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1}
+    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1, "SA2": sa2}
     for i in ids or list(fun):
         fun[i]()
         print(i, "ok")

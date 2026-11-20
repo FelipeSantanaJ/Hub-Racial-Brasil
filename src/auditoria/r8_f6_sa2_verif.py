@@ -105,6 +105,31 @@ reg("% 7+ consultas Branca 2024", p["p_B"], bruto["B"], 1e-9)
 reg("Dif. padronizada 7+ N-B 2024 (UF x idade)", p["pad"], pad[0], 1e-9)
 reg("EP dif. padronizada 7+ 2024", p["ep_pad"], pad[1], 1e-6)
 
+# ---------------------------------------------------------------- TabNet/DATASUS (tolerância 0)
+# Consulta em 20/11/2026 (POST, formato prn): sinasc/cnv/nvuf.def (Linha Cor/raça, Nascim p/resid.mãe, nvuf23/24.dbf) e
+# sim/cnv/inf10uf.def (Linha Cor/raça, Óbitos p/Residênc, infuf23/24.dbf), todas as UFs e categorias. Valores copiados
+# da resposta (cópia em docs/auditoria/r8_f6_sa2_tabnet.txt). Chaves: código de cor; "ign" = vazio/fora de 1–5.
+TABNET = {("NV", 2023): {"1": 840050, "2": 196325, "3": 11956, "4": 1413640, "5": 29623, "ign": 45982, "total": 2537576},
+          ("NV", 2024): {"1": 789924, "2": 190023, "3": 10920, "4": 1333485, "5": 29143, "ign": 35830, "total": 2389325},
+          ("<1 ano", 2023): {"1": 12187, "2": 1049, "3": 46, "4": 16012, "5": 766, "ign": 1957, "total": 32017},
+          ("<1 ano", 2024): {"1": 11527, "2": 1043, "3": 38, "4": 15055, "5": 712, "ign": 1645, "total": 30020}}
+cont = {}
+for a in (2023, 2024):
+    cont[("NV", a)] = dict(con.sql(f"""
+        select case when coalesce(trim(RACACOR), '') in ('1','2','3','4','5') then trim(RACACOR) else 'ign' end, count(*)
+        from read_parquet('{DS}/sinasc/parquet_f6/sinasc_{a}.parquet') group by 1""").fetchall())
+    cont[("<1 ano", a)] = dict(con.sql(f"""
+        select case when coalesce(trim(RACACOR), '') in ('1','2','3','4','5') then trim(RACACOR) else 'ign' end, count(*)
+        from read_parquet('{DS}/sim/parquet_f6/sim_{a}.parquet')
+        where length(trim(IDADE)) = 3 and left(trim(IDADE), 1) in ('0','1','2','3') group by 1""").fetchall())
+nome_cor = {"1": "Branca", "2": "Preta", "3": "Amarela", "4": "Parda", "5": "Indígena", "ign": "ignorada", "total": "total"}
+for (fonte, a), tn in TABNET.items():
+    c = cont[(fonte, a)]
+    c["total"] = sum(c.values())
+    for k, n in tn.items():
+        reg(f"{'Nascidos vivos (RN)' if fonte == 'NV' else 'Óbitos < 1 ano'} {a}, {nome_cor[k]} (parquet × TabNet)",
+            float(c.get(k, 0)), float(n), 0)
+
 v = pd.DataFrame(linhas)
 arq = SAIDA / "r8_f6_verif_sa2.csv"
 v.to_csv(arq, index=False)

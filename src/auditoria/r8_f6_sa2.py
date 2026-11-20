@@ -353,6 +353,26 @@ def regras(t: pd.DataFrame, rm: pd.DataFrame, pn: pd.DataFrame) -> pd.DataFrame:
 
 
 # ===================================================================================================== #
+def exploratoria_ignorados(ob: pd.DataFrame, nv: pd.DataFrame, fo: dict) -> pd.DataFrame:
+    """EXPLORATÓRIA (acrescentada em 20/11/2026 DEPOIS de ver a TMI N ÷ B < 1; fora do FDR e da regra): limites da
+    razão TMI N ÷ B 2023+24 com os óbitos < 1 ano sem cor (∉ {1,…,5}) alocados todos a Negra ou todos a Branca, e os
+    nascidos vivos sem cor do RN alocados ao extremo oposto. Mesmos UF-anos do principal."""
+    excl = {x for x in fo.get("<1 ano", set()) | fo.get("recem-nascido", set()) if x[0] in ANOS_TMI}
+    o = filtra(ob[ob["infantil"].isin(["neonatal", "posneonatal"]) & ob["ano"].isin(ANOS_TMI)], excl)
+    n = filtra(nv[nv["ano"].isin(ANOS_TMI)], excl)
+    dn, db = soma_raca(o, "rc", "Negra"), soma_raca(o, "rc", "Branca")
+    nn, nb = soma_raca(n, "rc_rn", "Negra"), soma_raca(n, "rc_rn", "Branca")
+    di = float(o.loc[~o["rc"].isin(["1", "2", "3", "4", "5"]), "n"].sum())
+    ni = float(n.loc[~n["rc_rn"].isin(["1", "2", "3", "4", "5"]), "n"].sum())
+    lin = []
+    for cen, a, b in (("principal", (dn, nn), (db, nb)),
+                      ("ignorados -> Negra (obitos); NV ignorados -> Branca", (dn + di, nn), (db, nb + ni)),
+                      ("ignorados -> Branca (obitos); NV ignorados -> Negra", (dn, nn + ni), (db + di, nb))):
+        lin.append({"cenario": cen, "obitos_ign": di, "nascidos_ign": ni, "obitos_N": a[0], "nascidos_N": a[1],
+                    "obitos_B": b[0], "nascidos_B": b[1], "razao": (a[0] / a[1]) / (b[0] / b[1])})
+    return pd.DataFrame(lin)
+
+
 def descartes(ob: pd.DataFrame, nv: pd.DataFrame) -> pd.DataFrame:
     lin = []
     for a in range(2015, 2025):
@@ -386,6 +406,7 @@ def main() -> None:
     rg = regras(t, rm, pn)
     for nome, df in (("tmi", t), ("tmi_uf", tuf), ("tmi_serie", ts), ("tmi_exclusoes", tex), ("rmm", rm),
                      ("rmm_exclusoes", rex), ("prenatal", pn), ("prenatal_serie", pns), ("regras", rg),
+                     ("exploratoria_ignorados", exploratoria_ignorados(ob, nv, fo)),
                      ("descartes", descartes(ob, nv))):
         df.to_csv(out(f"{nome}.csv"), index=False)
     print(rg[["regra", "estimativa", "ic_inf", "ic_sup", "q_bh", "saida"]].to_string())

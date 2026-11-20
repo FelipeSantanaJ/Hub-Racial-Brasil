@@ -1,0 +1,4 @@
+cenario,obitos_ign,nascidos_ign,obitos_N,nascidos_N,obitos_B,nascidos_B,razao
+principal,1903.0,51019.0,24241.0,2314149.0,20890.0,1480978.0,0.7426246837880066
+ignorados -> Negra (obitos); NV ignorados -> Branca,1903.0,51019.0,26144.0,2314149.0,20890.0,1531997.0,0.8285146487987041
+ignorados -> Branca (obitos); NV ignorados -> Negra,1903.0,51019.0,24241.0,2365168.0,22793.0,1480978.0,0.6659408462601305

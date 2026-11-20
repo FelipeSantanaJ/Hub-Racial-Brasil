@@ -1,0 +1,39 @@
+ficha,numero,publicado,independente,tolerancia,dif,resultado
+SA2,"TMI Negra 2023+24 (RN, por mil)",10.475124981148578,10.475124981148578,1e-09,0.0,ok
+SA2,"TMI Branca 2023+24 (RN, por mil)",14.10554376904991,14.10554376904991,1e-09,0.0,ok
+SA2,TMI razão N/B 2023+24,0.7426246837880066,0.7426246837880067,1e-09,1.1102230246251565e-16,ok
+SA2,EP ln razão TMI,0.0094404564370463,0.00944045643704638,1e-06,7.979727989493313e-17,ok
+SA2,RMM razão N/B 2022-24,1.1562986262730657,1.1562986262730655,1e-09,2.220446049250313e-16,ok
+SA2,RMM Negra 2022-24 (por 100 mil),56.11245553507834,56.11245553507835,1e-09,7.105427357601002e-15,ok
+SA2,% 7+ consultas Negra 2024,0.7662623372648119,0.7662623372648119,1e-09,0.0,ok
+SA2,% 7+ consultas Branca 2024,0.8496803331876973,0.8496803331876973,1e-09,0.0,ok
+SA2,Dif. padronizada 7+ N-B 2024 (UF x idade),-0.0428564468432615,-0.04285644684326158,1e-09,7.632783294297951e-17,ok
+SA2,EP dif. padronizada 7+ 2024,0.0007307293111026,0.0007307293111026571,1e-06,5.713745448998608e-17,ok
+SA2,"Nascidos vivos (RN) 2023, Branca (parquet × TabNet)",840050.0,840050.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2023, Preta (parquet × TabNet)",196325.0,196325.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2023, Amarela (parquet × TabNet)",11956.0,11956.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2023, Parda (parquet × TabNet)",1413640.0,1413640.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2023, Indígena (parquet × TabNet)",29623.0,29623.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2023, ignorada (parquet × TabNet)",45982.0,45982.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2023, total (parquet × TabNet)",2537576.0,2537576.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2024, Branca (parquet × TabNet)",789924.0,789924.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2024, Preta (parquet × TabNet)",190023.0,190023.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2024, Amarela (parquet × TabNet)",10920.0,10920.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2024, Parda (parquet × TabNet)",1333485.0,1333485.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2024, Indígena (parquet × TabNet)",29143.0,29143.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2024, ignorada (parquet × TabNet)",35830.0,35830.0,0,0.0,ok
+SA2,"Nascidos vivos (RN) 2024, total (parquet × TabNet)",2389325.0,2389325.0,0,0.0,ok
+SA2,"Óbitos < 1 ano 2023, Branca (parquet × TabNet)",12187.0,12187.0,0,0.0,ok
+SA2,"Óbitos < 1 ano 2023, Preta (parquet × TabNet)",1049.0,1049.0,0,0.0,ok
+SA2,"Óbitos < 1 ano 2023, Amarela (parquet × TabNet)",46.0,46.0,0,0.0,ok
+SA2,"Óbitos < 1 ano 2023, Parda (parquet × TabNet)",16012.0,16012.0,0,0.0,ok
+SA2,"Óbitos < 1 ano 2023, Indígena (parquet × TabNet)",766.0,766.0,0,0.0,ok
+SA2,"Óbitos < 1 ano 2023, ignorada (parquet × TabNet)",1956.0,1957.0,0,1.0,DIVERGE
+SA2,"Óbitos < 1 ano 2023, total (parquet × TabNet)",32016.0,32017.0,0,1.0,DIVERGE
+SA2,"Óbitos < 1 ano 2024, Branca (parquet × TabNet)",11527.0,11527.0,0,0.0,ok
+SA2,"Óbitos < 1 ano 2024, Preta (parquet × TabNet)",1043.0,1043.0,0,0.0,ok
+SA2,"Óbitos < 1 ano 2024, Amarela (parquet × TabNet)",38.0,38.0,0,0.0,ok
+SA2,"Óbitos < 1 ano 2024, Parda (parquet × TabNet)",15055.0,15055.0,0,0.0,ok
+SA2,"Óbitos < 1 ano 2024, Indígena (parquet × TabNet)",712.0,712.0,0,0.0,ok
+SA2,"Óbitos < 1 ano 2024, ignorada (parquet × TabNet)",1645.0,1645.0,0,0.0,ok
+SA2,"Óbitos < 1 ano 2024, total (parquet × TabNet)",30020.0,30020.0,0,0.0,ok

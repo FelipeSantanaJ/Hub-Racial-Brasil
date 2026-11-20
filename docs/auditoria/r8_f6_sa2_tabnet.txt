@@ -1,0 +1,44 @@
+<b>Per&iacute;odo:</b> 2023<PRE>
+"Cor/ra&ccedil;a";"&Oacute;bitos p/Resid&ecirc;nc"
+"Branca";12187
+"Preta";1049
+"Amarela";46
+"Parda";16012
+"Ind&iacute;gena";766
+"Ignorado";1957
+"Total";32017
+&
+</PRE>
+<b>Per&iacute;odo:</b> 2024<PRE>
+"Cor/ra&ccedil;a";"&Oacute;bitos p/Resid&ecirc;nc"
+"Branca";11527
+"Preta";1043
+"Amarela";38
+"Parda";15055
+"Ind&iacute;gena";712
+"Ignorado";1645
+"Total";30020
+&
+</PRE>
+<b>Per&iacute;odo:</b> 2023<PRE>
+"Cor/ra&ccedil;a";"Nascim p/resid.m&atilde;e"
+"Branca";840050
+"Preta";196325
+"Amarela";11956
+"Parda";1413640
+"Ind&iacute;gena";29623
+"Ignorado";45982
+"Total";2537576
+&
+</PRE>
+<b>Per&iacute;odo:</b> 2024<PRE>
+"Cor/ra&ccedil;a";"Nascim p/resid.m&atilde;e"
+"Branca";789924
+"Preta";190023
+"Amarela";10920
+"Parda";1333485
+"Ind&iacute;gena";29143
+"Ignorado";35830
+"Total";2389325
+&
+</PRE>
