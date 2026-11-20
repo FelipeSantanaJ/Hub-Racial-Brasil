@@ -88,11 +88,91 @@ entre as alocações extremas. As duas saídas são possíveis com as regras aci
 
 ## 10. Resultados
 
-_(a preencher depois de rodar)_
+<!-- r8f6:sa0:inicio -->
+**Rodada em 20/11/2026** (`src/auditoria/r8_f6_qualidade.py`; leituras da §13 fixadas em f3306d5). Só completude e
+contagens; nenhuma taxa por raça. Códigos de cor fora de {1–5, '', '9'}: nenhum (o critério "∉ 1–5" coincide com o da
+Fase 5).
+
+**Completude por recorte** (Brasil; UF = residência; regra: UF > 10% sai; > 9 das 27 UFs fora → nacional "não avaliável"):
+
+| Fonte · recorte | % ign. 2015 | % ign. 2022 | % ign. 2024 | máx. UFs > 10% num ano | UFs > 10% em 2022 | anos fora (> 10% nacional ou > 9 UFs) |
+|---|---|---|---|---|---|---|
+| SIM · todas | 4,50 | 1,87 | 1,33 | 2 | ES | nenhum |
+| SIM · <1 ano | 9,39 | 6,08 | 5,48 | 12 | AC, RR, AP, TO, MA, PI, RN, PB, BA, ES, GO, DF | 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022 |
+| SIM · materno | 3,57 | 1,68 | 0,75 | 3 | AC, RR, ES | nenhum |
+| SIM · circulatorias | 3,92 | 1,68 | 1,18 | 2 | ES | nenhum |
+| SIM · neoplasias | 4,08 | 1,78 | 1,24 | 3 | ES | nenhum |
+| SIM · externas | 4,47 | 1,43 | 1,13 | 1 | — | nenhum |
+| SIM · infecciosas | 4,63 | 2,06 | 1,35 | 4 | ES | nenhum |
+| SIM · respiratorias | 4,39 | 1,83 | 1,25 | 4 | ES | nenhum |
+| SIM · endocrinas | 4,58 | 1,87 | 1,43 | 4 | ES | nenhum |
+| SIM · mal definidas | 6,98 | 2,35 | 1,78 | 3 | ES | nenhum |
+| SINASC · mae | 5,13 | 2,60 | 1,91 | 4 | CE | nenhum |
+| SINASC · recem-nascido | 4,45 | 2,20 | 1,50 | 4 | CE | nenhum |
+
+- **Óbitos < 1 ano:** nacional entre 5,48% e 9,39% ignorado, mas
+  12 UFs acima de 10% em 2022 → **nacional "não avaliável por qualidade do campo raça"
+  em 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022**; 2023 (9 UFs, no limite de 1/3) e 2024
+  (8) passam. [VERIFICADO]
+- Nenhum recorte nacional passa de 10% em ano algum (maior: 9,39%).
+- A completude melhora em todos os recortes de 2015 a 2024 (ver colunas).
+
+**Tendência espúria** (razão de contagens Negra ÷ Branca com os ignorados todos num grupo ou noutro; só contagens):
+
+| Série (razão de contagens N ÷ B) | inclinação observada/ano | ign. → Negra | ign. → Branca | troca (MQO) | troca (pontas) | troca (sem 2020–21) | classe (MQO, principal) |
+|---|---|---|---|---|---|---|---|
+| SIM · 15-29 | 0,0056 | −0,0045 | 0,0245 | sim | não | sim | tendência espúria possível |
+| SIM · <1 ano | 0,0255 | 0,0179 | 0,0286 | não | não | não | robusta à completude |
+| SIM · circulatorias | 0,0140 | 0,0088 | 0,0175 | não | não | não | robusta à completude |
+| SIM · endocrinas | 0,0028 | −0,0043 | 0,0087 | sim | sim | sim | tendência espúria possível |
+| SIM · externas | −0,0060 | −0,0145 | 0,0063 | sim | sim | sim | tendência espúria possível |
+| SIM · infecciosas | −0,0189 | −0,0273 | −0,0101 | não | sim | não | robusta à completude |
+| SIM · mal definidas | 0,0021 | −0,0107 | 0,0150 | sim | sim | sim | tendência espúria possível |
+| SIM · materno | 0,0140 | 0,0057 | 0,0279 | não | sim | não | robusta à completude |
+| SIM · neoplasias | 0,0141 | 0,0090 | 0,0168 | não | não | não | robusta à completude |
+| SIM · respiratorias | 0,0162 | 0,0108 | 0,0189 | não | não | não | robusta à completude |
+| SIM · todas | 0,0071 | 0,0008 | 0,0118 | não | não | não | robusta à completude |
+| SINASC · mae | 0,0333 | 0,0241 | 0,0440 | não | não | não | robusta à completude |
+| SINASC · mae 15-19 | 0,0776 | 0,0665 | 0,0934 | não | não | não | robusta à completude |
+| SINASC · recem-nascido | 0,0331 | 0,0244 | 0,0439 | não | não | não | robusta à completude |
+
+**PNS** (`C009`; morador selecionado com peso `V00291`; todos os moradores com `V00281`):
+
+| PNS | universo | registros | ignorados | % ignorado ponderado |
+|---|---|---|---|---|
+| 2013 | morador selecionado | 60.202 | 3 | 0,0024 |
+| 2013 | todos os moradores | 205.546 | 5 | 0,0018 |
+| 2019 | morador selecionado | 90.846 | 10 | 0,0087 |
+| 2019 | todos os moradores | 279.382 | 24 | 0,0068 |
+
+Nenhuma edição passa de 1% → a SA3 não precisa de limites por ignorado.
+
+**Hipóteses (§7–8):** H1 (campo utilizável em todos os recortes) **refutada**
+(óbitos < 1 ano); H2 **não refutada** no mesmo recorte; H3 (melhora do preenchimento pode criar tendência) **não refutada**
+em 4 séries: 15-29, endocrinas, externas, mal definidas; refutada nas demais (SIM · <1 ano, SIM · circulatorias, SIM · infecciosas, SIM · materno, SIM · neoplasias, SIM · respiratorias, SIM · todas, SINASC · mae, SINASC · mae 15-19, SINASC · recem-nascido). Homicídio, Y35 e
+intenção indeterminada estão na VI0. [VERIFICADO]
+
+**Consequências para as outras fichas** (pela regra, não por escolha): SA2 mortalidade infantil por raça, Brasil, 2022 →
+"não avaliável por qualidade do campo raça"; 2023–2024 avaliáveis, com as UFs > 10% fora. SA1 e VI1: as séries por grupo
+de causa marcadas "tendência espúria possível" não podem ter tendência afirmada sem os dois extremos.
+
+Verificação independente (`r8_f6_verif_qualidade.csv`): **16 de 16** dentro da tolerância (maior diferença 3.2e-16). Completude "todas"/"15–29" do SIM e "todas"/"mãe 15–19" do SINASC reproduz
+`r8_f5_qualidade_raca_*.csv` (4 × 280 células, diferença ≤ 1e-14).
+<!-- r8f6:sa0:fim -->
 
 ## 11. Afirmações permitidas
 
-_(proposta depois dos resultados; decisão do Felipe)_
+<!-- r8f6:sa0:s11:inicio -->
+Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+
+1. "Em 2022, o SIM e o SINASC tinham no máximo 2,6% de registros sem cor nos grupos de causa e nos nascidos
+   vivos; nos óbitos de menores de 1 ano, 6,1%." (dizer "completude", nunca "confiável")
+2. "Nos óbitos de menores de 1 ano, mais de um terço das UFs teve mais de 10% de óbitos sem cor até 2022; por isso a
+   mortalidade infantil por raça não é avaliada no nível nacional nesses anos."
+3. "A tendência da razão de óbitos entre negros e brancos por causas externas, mal definidas, endócrinas e entre 15 e
+   29 anos pode ser efeito da melhora do preenchimento; não se afirma tendência nessas séries."
+4. "Na PNS, a cor ficou sem resposta em menos de 0,01% dos entrevistados."
+<!-- r8f6:sa0:s11:fim -->
 
 ## 12. Afirmações proibidas
 

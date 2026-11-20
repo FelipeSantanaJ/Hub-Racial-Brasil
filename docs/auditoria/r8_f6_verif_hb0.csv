@@ -1,0 +1,7 @@
+ficha,numero,publicado,independente,dif,tolerancia,resultado
+HB0,"Censo, % cor ignorada ou imputada (pessoas, Brasil)",0.0156059268198625,0.015605926819862602,1.0234868508263162e-16,1e-09,ok
+HB0,"Censo, % cor imputada entre responsáveis (Brasil)",0.0188227673403382,0.018822767340338286,8.673617379884035e-17,1e-09,ok
+HB0,"Censo, % imputado em D0250 (DPPO, Brasil)",0.0924825204354585,0.09248252043545885,3.469446951953614e-16,1e-09,ok
+HB0,"Censo, % domicílios concordantes (grupo, Brasil)",74.70450187374931,74.70450187374938,7.105427357601002e-14,1e-09,ok
+HB0,"PNADC Visita 1 2016, % cor ignorada (Brasil)",0.0062243472048992,0.006224347204899381,1.8127860323957634e-16,1e-09,ok
+HB0,"PNADC Visita 1 2025, % cor ignorada (Brasil)",0.0147551362680028,0.014755136268002808,6.938893903907228e-18,1e-09,ok

@@ -74,11 +74,68 @@ H1 é refutada por qualquer regra disparada; H2 se nenhuma UF passar de 5%.
 
 ## 10. Resultados
 
-_(a preencher depois de rodar)_
+<!-- r8f6:hb0:inicio -->
+**Rodada em 20/11/2026** (`src/auditoria/r8_f6_hb0.py`; leituras da §13 em f3306d5). Nenhum indicador de habitação por
+raça.
+
+**Censo 2022, amostra pública** (moradores de domicílios particulares permanentes ocupados; 21.436.255 registros):
+
+- Cor ignorada (`P0210` = 9): 0,0156%; imputada (`MP0210` = 1): 0,0156%; ignorada **ou**
+  imputada: 0,0156% (toda cor ignorada vem com a marca de imputação). Entre responsáveis:
+  0,0188%. Maior UF: 0,032% → **nenhuma UF passa de 5%**. [VERIFICADO]
+- No máximo 1 responsável por domicílio.
+- Domicílios em que todos os moradores com cor declarada estão no grupo do responsável (Branca, Negra, Amarela,
+  Indígena): **74,7%**; com as 5 categorias: 69,4%. Ou seja, em cerca de um
+  quarto dos domicílios a raça do responsável não descreve todos os moradores (HB2 usa a sensibilidade por pessoa).
+
+**Imputação nas variáveis de domicílio do HB2:**
+
+| Marca | % imputado, Brasil (DPPO, peso D0110) | UFs > 10% | máx. UF (%) |
+|---|---|---|---|
+| MD0190 | 0,721 | — | 1,22 |
+| MD0210 | 0,159 | — | 0,38 |
+| MD0240 | 0,077 | — | 0,17 |
+| MD0250 | 0,092 | — | 0,33 |
+| MD0260 | 0,016 | — | 0,03 |
+| MD0270 | 0,020 | — | 0,04 |
+| MD0280 | 0,017 | — | 0,04 |
+| MD0300 | 0,016 | — | 0,03 |
+| MD0310 | 0,027 | — | 0,06 |
+
+Nenhuma passa de 10% → os indicadores do HB2 não precisam da versão sem imputados.
+
+**PNADC Visita 1:**
+
+| Ano | pessoas | % ign. (todas) | % ign. (responsáveis) | máx. UF (%) | % domicílios concordantes (grupo) | idem (5 categorias) |
+|---|---|---|---|---|---|---|
+| 2016 | 459.718 | 0,006 | 0,007 | 0,02 | 75,5 | 71,0 |
+| 2017 | 457.992 | 0,010 | 0,011 | 0,05 | 74,4 | 69,6 |
+| 2018 | 452.654 | 0,016 | 0,009 | 0,07 | 73,6 | 68,6 |
+| 2019 | 443.790 | 0,012 | 0,013 | 0,05 | 73,6 | 68,5 |
+| 2022 | 376.821 | 0,039 | 0,038 | 0,10 | 74,6 | 69,3 |
+| 2023 | 383.049 | 0,032 | 0,029 | 0,15 | 75,9 | 70,8 |
+| 2024 | 381.815 | 0,021 | 0,024 | 0,17 | 75,6 | 70,3 |
+| 2025 | 408.364 | 0,015 | 0,017 | 0,09 | 76,3 | 71,0 |
+
+Nenhuma UF-ano passa de 1%; nacional muito abaixo de 5%. Domicílio = `UPA` + `V1008` (o mesmo número com `V1014`: chave
+única nos 8 anos).
+
+**Hipóteses (§7–8):** H1 (campo utilizável em todas as UFs) **não refutada**; H2 (imputação relevante em alguma UF)
+**refutada**. [VERIFICADO]
+
+Verificação independente (`r8_f6_verif_hb0.csv`): **6 de 6** dentro da tolerância (maior diferença 7.1e-14).
+<!-- r8f6:hb0:fim -->
 
 ## 11. Afirmações permitidas
 
-_(proposta depois dos resultados; decisão do Felipe)_
+<!-- r8f6:hb0:s11:inicio -->
+Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+
+1. "No Censo 2022, a cor ficou sem resposta ou foi imputada pelo IBGE em menos de 0,02% dos moradores; na PNADC, em menos
+   de 0,05%." (nunca "a cor imputada é autodeclarada")
+2. "Em cerca de um em cada quatro domicílios há moradores de grupo de cor diferente do responsável; por isso os
+   indicadores por domicílio vêm acompanhados da versão por pessoa."
+<!-- r8f6:hb0:s11:fim -->
 
 ## 12. Afirmações proibidas
 
