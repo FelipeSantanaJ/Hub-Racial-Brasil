@@ -112,11 +112,302 @@ condicional por UF da PNADC — descritivo, sem regra.
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+<!-- r8f5:ef4:inicio -->
+Rodado em 19/11/2026 (`src/auditoria/r8_f5_ef4.py`; verificação `src/auditoria/r8_f5_ef4_verif.py`; tabelas em
+`docs/auditoria/r8_f5_ef4_*.csv`; regra em `r8_f5_ef4_decisao.json`). Leituras e codificação fixadas antes de rodar
+(seção 13; Desvios 46 (c) e 47 (a)); código commitado antes de rodar (51c4401); correção do Desvio 48 (a) commitada
+antes da rodada 2 (04e6aa3). Δ = Branca − Negra (p.p.; anos de estudo em anos). IC 95% = ± 1,96 × EP; EP de Rao–Wu
+(200 réplicas) na DFL, linearização nas brutas, cluster por PSU no MQO.
+
+**EF4.1 — PNAD 2014, Suplemento de Mobilidade, 25–64 anos.** Versão A = morava com ao menos um dos pais aos 15; B =
+todos ("não morava" como categoria). Códigos de origem: "máx." = maior escolaridade dos dois; "sep." = pai e mãe
+separados (só S4 abaixo). R = Δ ÷ Δ0 na mesma amostra de estimação (suporte).
+
+| Versão | Desfecho | Especificação | Δ | IC 95% | EP | R |
+|---|---|---|---|---|---|---|
+| A | médio completo | Δ0 universo | 17,33 | [16,02; 18,64] | 0,67 | — |
+| A | médio completo | Δ0 suporte (máx.) | 17,33 | [16,02; 18,64] | 0,67 | — |
+| A | médio completo | S1 DFL (máx.) | 8,45 | [7,40; 9,49] | 0,53 | 0,49 |
+| A | médio completo | S1 MQO (máx.) | 8,40 | [7,19; 9,61] | 0,62 | 0,48 |
+| A | médio completo | S2 DFL (máx.) | 7,71 | [6,65; 8,77] | 0,54 | 0,44 |
+| A | médio completo | S2 MQO (máx.) | 7,65 | [6,49; 8,80] | 0,59 | 0,44 |
+| A | médio completo | S3 DFL (máx.) | 9,02 | [7,60; 10,44] | 0,72 | 0,52 |
+| A | médio completo | S3 MQO (máx.) | 7,45 | [6,23; 8,68] | 0,62 | 0,43 |
+| A | médio completo | S4 DFL (máx.) | 9,90 | [8,49; 11,31] | 0,72 | 0,57 |
+| A | médio completo | S4 MQO (máx.) | 8,10 | [6,90; 9,30] | 0,61 | 0,47 |
+| A | médio completo | S4 DFL (sep.) | 9,17 | [7,68; 10,66] | 0,76 | 0,54 |
+| A | médio completo | S4 MQO (sep.) | 7,57 | [6,37; 8,76] | 0,61 | 0,44 |
+| A | superior completo | Δ0 universo | 12,59 | [11,62; 13,56] | 0,50 | — |
+| A | superior completo | Δ0 suporte (máx.) | 12,59 | [11,62; 13,56] | 0,50 | — |
+| A | superior completo | S1 DFL (máx.) | 8,17 | [7,16; 9,19] | 0,52 | 0,65 |
+| A | superior completo | S1 MQO (máx.) | 7,09 | [6,25; 7,93] | 0,43 | 0,56 |
+| A | superior completo | S2 DFL (máx.) | 7,48 | [6,44; 8,52] | 0,53 | 0,59 |
+| A | superior completo | S2 MQO (máx.) | 6,37 | [5,55; 7,19] | 0,42 | 0,51 |
+| A | superior completo | S3 DFL (máx.) | 8,10 | [6,78; 9,41] | 0,67 | 0,64 |
+| A | superior completo | S3 MQO (máx.) | 5,74 | [4,87; 6,60] | 0,44 | 0,46 |
+| A | superior completo | S4 DFL (máx.) | 8,04 | [6,73; 9,34] | 0,67 | 0,64 |
+| A | superior completo | S4 MQO (máx.) | 5,48 | [4,62; 6,34] | 0,44 | 0,44 |
+| A | superior completo | S4 DFL (sep.) | 7,13 | [5,79; 8,46] | 0,68 | 0,58 |
+| A | superior completo | S4 MQO (sep.) | 5,01 | [4,15; 5,88] | 0,44 | 0,41 |
+| A | anos de estudo | Δ0 universo | 1,94 | [1,82; 2,06] | 0,06 | — |
+| A | anos de estudo | Δ0 suporte (máx.) | 1,94 | [1,82; 2,06] | 0,06 | — |
+| A | anos de estudo | S1 DFL (máx.) | 0,98 | [0,89; 1,08] | 0,05 | 0,51 |
+| A | anos de estudo | S1 MQO (máx.) | 0,99 | [0,89; 1,10] | 0,05 | 0,51 |
+| A | anos de estudo | S2 DFL (máx.) | 0,90 | [0,81; 1,00] | 0,05 | 0,47 |
+| A | anos de estudo | S2 MQO (máx.) | 0,91 | [0,81; 1,01] | 0,05 | 0,47 |
+| A | anos de estudo | S3 DFL (máx.) | 0,93 | [0,81; 1,05] | 0,06 | 0,48 |
+| A | anos de estudo | S3 MQO (máx.) | 0,79 | [0,69; 0,89] | 0,05 | 0,41 |
+| A | anos de estudo | S4 DFL (máx.) | 1,03 | [0,91; 1,15] | 0,06 | 0,53 |
+| A | anos de estudo | S4 MQO (máx.) | 0,86 | [0,76; 0,96] | 0,05 | 0,44 |
+| A | anos de estudo | S4 DFL (sep.) | 0,95 | [0,83; 1,08] | 0,06 | 0,50 |
+| A | anos de estudo | S4 MQO (sep.) | 0,82 | [0,72; 0,92] | 0,05 | 0,43 |
+| B | médio completo | Δ0 universo | 17,63 | [16,39; 18,87] | 0,63 | — |
+| B | médio completo | Δ0 suporte (máx.) | 17,63 | [16,39; 18,87] | 0,63 | — |
+| B | médio completo | S1 DFL (máx.) | 8,93 | [7,93; 9,92] | 0,51 | 0,51 |
+| B | médio completo | S1 MQO (máx.) | 9,00 | [7,85; 10,16] | 0,59 | 0,51 |
+| B | médio completo | S2 DFL (máx.) | 8,24 | [7,22; 9,25] | 0,52 | 0,47 |
+| B | médio completo | S2 MQO (máx.) | 8,31 | [7,21; 9,42] | 0,56 | 0,47 |
+| B | médio completo | S3 DFL (máx.) | 9,64 | [8,26; 11,02] | 0,70 | 0,55 |
+| B | médio completo | S3 MQO (máx.) | 8,10 | [6,93; 9,27] | 0,60 | 0,46 |
+| B | médio completo | S4 DFL (máx.) | 10,48 | [9,10; 11,85] | 0,70 | 0,59 |
+| B | médio completo | S4 MQO (máx.) | 8,72 | [7,57; 9,87] | 0,59 | 0,49 |
+| B | médio completo | S4 DFL (sep.) | 9,79 | [8,35; 11,24] | 0,74 | 0,56 |
+| B | médio completo | S4 MQO (sep.) | 8,24 | [7,09; 9,38] | 0,58 | 0,47 |
+| B | superior completo | Δ0 universo | 12,44 | [11,52; 13,37] | 0,47 | — |
+| B | superior completo | Δ0 suporte (máx.) | 12,44 | [11,52; 13,37] | 0,47 | — |
+| B | superior completo | S1 DFL (máx.) | 8,16 | [7,20; 9,11] | 0,49 | 0,66 |
+| B | superior completo | S1 MQO (máx.) | 7,15 | [6,35; 7,95] | 0,41 | 0,57 |
+| B | superior completo | S2 DFL (máx.) | 7,51 | [6,52; 8,49] | 0,50 | 0,60 |
+| B | superior completo | S2 MQO (máx.) | 6,49 | [5,71; 7,27] | 0,40 | 0,52 |
+| B | superior completo | S3 DFL (máx.) | 8,14 | [6,89; 9,38] | 0,64 | 0,65 |
+| B | superior completo | S3 MQO (máx.) | 5,90 | [5,08; 6,72] | 0,42 | 0,47 |
+| B | superior completo | S4 DFL (máx.) | 8,09 | [6,85; 9,33] | 0,63 | 0,65 |
+| B | superior completo | S4 MQO (máx.) | 5,67 | [4,86; 6,49] | 0,42 | 0,46 |
+| B | superior completo | S4 DFL (sep.) | 7,24 | [5,98; 8,51] | 0,65 | 0,59 |
+| B | superior completo | S4 MQO (sep.) | 5,24 | [4,42; 6,06] | 0,42 | 0,43 |
+| B | anos de estudo | Δ0 universo | 1,96 | [1,85; 2,08] | 0,06 | — |
+| B | anos de estudo | Δ0 suporte (máx.) | 1,96 | [1,85; 2,08] | 0,06 | — |
+| B | anos de estudo | S1 DFL (máx.) | 1,03 | [0,94; 1,12] | 0,05 | 0,53 |
+| B | anos de estudo | S1 MQO (máx.) | 1,05 | [0,95; 1,16] | 0,05 | 0,54 |
+| B | anos de estudo | S2 DFL (máx.) | 0,96 | [0,87; 1,05] | 0,05 | 0,49 |
+| B | anos de estudo | S2 MQO (máx.) | 0,98 | [0,88; 1,07] | 0,05 | 0,50 |
+| B | anos de estudo | S3 DFL (máx.) | 0,99 | [0,87; 1,10] | 0,06 | 0,50 |
+| B | anos de estudo | S3 MQO (máx.) | 0,85 | [0,75; 0,95] | 0,05 | 0,43 |
+| B | anos de estudo | S4 DFL (máx.) | 1,09 | [0,97; 1,20] | 0,06 | 0,55 |
+| B | anos de estudo | S4 MQO (máx.) | 0,93 | [0,83; 1,02] | 0,05 | 0,47 |
+| B | anos de estudo | S4 DFL (sep.) | 1,01 | [0,90; 1,13] | 0,06 | 0,52 |
+| B | anos de estudo | S4 MQO (sep.) | 0,88 | [0,79; 0,98] | 0,05 | 0,46 |
+
+Regra §5 (Δ_S4 DFL, código "máx."):
+
+| Desfecho | Versão | Δ_S4 | IC 95% | R | Classe |
+|---|---|---|---|---|---|
+| médio completo | A | 9,90 | [8,49; 11,31] | 0,57 | persiste |
+| médio completo | B | 10,48 | [9,10; 11,85] | 0,59 | persiste |
+| superior completo | A | 8,04 | [6,73; 9,34] | 0,64 | persiste |
+| superior completo | B | 8,09 | [6,85; 9,33] | 0,65 | persiste |
+
+| Desfecho | Classe final | Hipóteses | Sobra em limites (p.p.; 8 estimativas) |
+|---|---|---|---|
+| médio completo | **persiste** | H2 não refutada; H1 refutada | 6,4 a 11,9 |
+| superior completo | **persiste** | H2 não refutada; H1 refutada | 4,2 a 9,3 |
+
+Viés de corresidência atual (2014; Δ_S1 DFL "máx."; filhos = `V0402` = 3):
+
+| Versão | Desfecho | Idades | Δ_S1 todos | Δ_S1 filhos | Filhos − todos | IC 95% | EMD | Classe |
+|---|---|---|---|---|---|---|---|---|
+| A | médio completo | 19–24 | 9,18 | 9,42 | 0,24 | [−2,26; 2,74] | 3,57 | não detectado (não refuta: EMD > 2) |
+| A | superior completo | 25–29 | 9,69 | 10,85 | 1,15 | [−3,10; 5,40] | 6,07 | não detectado (não refuta: EMD > 2) |
+| B | médio completo | 19–24 | 9,57 | 9,42 | −0,15 | [−2,73; 2,43] | 3,69 | não detectado (não refuta: EMD > 2) |
+| B | superior completo | 25–29 | 9,52 | 10,85 | 1,33 | [−2,94; 5,60] | 6,10 | não detectado (não refuta: EMD > 2) |
+
+FDR (BH, 6 testes por versão):
+
+| Versão | Teste | p | q | Rejeita |
+|---|---|---|---|---|
+| A | Δ0 medio | 0,0000 | 0,0000 | sim |
+| A | S4 medio | 0,0000 | 0,0000 | sim |
+| A | corresidência medio | 0,8524 | 0,8524 | não |
+| A | Δ0 superior | 0,0000 | 0,0000 | sim |
+| A | S4 superior | 0,0000 | 0,0000 | sim |
+| A | corresidência superior | 0,5951 | 0,7141 | não |
+| B | Δ0 medio | 0,0000 | 0,0000 | sim |
+| B | S4 medio | 0,0000 | 0,0000 | sim |
+| B | corresidência medio | 0,9074 | 0,9074 | não |
+| B | Δ0 superior | 0,0000 | 0,0000 | sim |
+| B | S4 superior | 0,0000 | 0,0000 | sim |
+| B | corresidência superior | 0,5421 | 0,6505 | não |
+
+Suporte comum (células de S1 com ≥ 30 brancos e ≥ 30 negros):
+
+| Versão | Código | Comparação | % peso fora (Branca) | % peso fora (Negra) | n fora | n dentro |
+|---|---|---|---|---|---|---|
+| A | máx. | Branca − Negra | 0,00 | 0,00 | 0 | 36959 |
+| A | máx. | Branca − Preta | 0,00 | 0,00 | 0 | 20032 |
+| A | máx. | Branca − Parda | 0,00 | 0,00 | 0 | 33341 |
+| A | sep. | Branca − Negra | 1,29 | 0,49 | 320 | 36639 |
+| A | sep. | Branca − Preta | 13,63 | 6,57 | 2600 | 17432 |
+| A | sep. | Branca − Parda | 1,76 | 0,58 | 406 | 32935 |
+| B | máx. | Branca − Negra | 0,00 | 0,00 | 0 | 40547 |
+| B | máx. | Branca − Preta | 0,00 | 0,00 | 0 | 21750 |
+| B | máx. | Branca − Parda | 0,00 | 0,00 | 0 | 36395 |
+| B | sep. | Branca − Negra | 1,21 | 0,45 | 320 | 40227 |
+| B | sep. | Branca − Preta | 12,81 | 5,82 | 2600 | 19150 |
+| B | sep. | Branca − Parda | 1,65 | 0,53 | 406 | 35989 |
+
+Por coorte (descritivo, "máx."):
+
+| Versão | Coorte | Desfecho | Δ0 | Δ_S4 DFL | IC 95% | R |
+|---|---|---|---|---|---|---|
+| A | 25–34 | médio completo | 18,53 | 8,16 | [5,85; 10,47] | 0,44 |
+| A | 25–34 | superior completo | 15,93 | 9,64 | [7,45; 11,84] | 0,61 |
+| A | 25–34 | anos de estudo | 1,78 | 0,82 | [0,66; 0,98] | 0,46 |
+| A | 35–44 | médio completo | 18,18 | 10,76 | [8,07; 13,45] | 0,59 |
+| A | 35–44 | superior completo | 12,02 | 6,65 | [4,08; 9,22] | 0,55 |
+| A | 35–44 | anos de estudo | 1,84 | 0,89 | [0,66; 1,12] | 0,49 |
+| A | 45–64 | médio completo | 17,69 | 10,94 | [8,59; 13,30] | 0,62 |
+| A | 45–64 | superior completo | 10,88 | 7,88 | [6,02; 9,74] | 0,72 |
+| A | 45–64 | anos de estudo | 2,30 | 1,27 | [1,07; 1,48] | 0,55 |
+| B | 25–34 | médio completo | 18,78 | 8,81 | [6,62; 11,00] | 0,47 |
+| B | 25–34 | superior completo | 15,55 | 9,58 | [7,51; 11,65] | 0,62 |
+| B | 25–34 | anos de estudo | 1,81 | 0,87 | [0,72; 1,02] | 0,48 |
+| B | 35–44 | médio completo | 18,50 | 11,40 | [8,77; 14,02] | 0,62 |
+| B | 35–44 | superior completo | 12,11 | 6,85 | [4,36; 9,33] | 0,57 |
+| B | 35–44 | anos de estudo | 1,88 | 0,96 | [0,74; 1,19] | 0,51 |
+| B | 45–64 | médio completo | 17,91 | 11,44 | [9,14; 13,73] | 0,64 |
+| B | 45–64 | superior completo | 10,73 | 7,90 | [6,15; 9,66] | 0,74 |
+| B | 45–64 | anos de estudo | 2,31 | 1,32 | [1,12; 1,53] | 0,57 |
+
+Preta e Parda separadas (S4 DFL; secundárias):
+
+| Versão | Código | Comparação | Desfecho | Δ0 | Δ_S4 | IC 95% | R |
+|---|---|---|---|---|---|---|---|
+| A | máx. | Branca − Preta | médio completo | 13,97 | 6,33 | [3,34; 9,33] | 0,45 |
+| A | máx. | Branca − Preta | superior completo | 11,98 | 6,04 | [3,11; 8,98] | 0,50 |
+| A | máx. | Branca − Preta | anos de estudo | 1,53 | 0,62 | [0,35; 0,89] | 0,40 |
+| A | máx. | Branca − Parda | médio completo | 18,05 | 10,98 | [9,36; 12,60] | 0,61 |
+| A | máx. | Branca − Parda | superior completo | 12,72 | 8,60 | [7,23; 9,97] | 0,68 |
+| A | máx. | Branca − Parda | anos de estudo | 2,02 | 1,15 | [1,03; 1,28] | 0,57 |
+| A | sep. | Branca − Preta | médio completo | 10,99 | 6,15 | [3,05; 9,24] | 0,56 |
+| A | sep. | Branca − Preta | superior completo | 8,36 | 5,58 | [3,13; 8,03] | 0,67 |
+| A | sep. | Branca − Preta | anos de estudo | 1,21 | 0,56 | [0,29; 0,82] | 0,46 |
+| A | sep. | Branca − Parda | médio completo | 17,71 | 10,19 | [8,45; 11,94] | 0,58 |
+| A | sep. | Branca − Parda | superior completo | 12,33 | 7,65 | [6,23; 9,07] | 0,62 |
+| A | sep. | Branca − Parda | anos de estudo | 1,99 | 1,07 | [0,94; 1,20] | 0,54 |
+| B | máx. | Branca − Preta | médio completo | 14,86 | 7,04 | [4,00; 10,09] | 0,47 |
+| B | máx. | Branca − Preta | superior completo | 12,14 | 6,14 | [3,10; 9,17] | 0,51 |
+| B | máx. | Branca − Preta | anos de estudo | 1,63 | 0,69 | [0,41; 0,96] | 0,42 |
+| B | máx. | Branca − Parda | médio completo | 18,24 | 11,45 | [9,89; 13,01] | 0,63 |
+| B | máx. | Branca − Parda | superior completo | 12,51 | 8,58 | [7,28; 9,87] | 0,69 |
+| B | máx. | Branca − Parda | anos de estudo | 2,04 | 1,19 | [1,07; 1,32] | 0,59 |
+| B | sep. | Branca − Preta | médio completo | 11,97 | 7,03 | [3,91; 10,15] | 0,59 |
+| B | sep. | Branca − Preta | superior completo | 8,66 | 5,84 | [3,39; 8,29] | 0,67 |
+| B | sep. | Branca − Preta | anos de estudo | 1,31 | 0,65 | [0,38; 0,92] | 0,49 |
+| B | sep. | Branca − Parda | médio completo | 17,91 | 10,73 | [9,04; 12,41] | 0,60 |
+| B | sep. | Branca − Parda | superior completo | 12,13 | 7,69 | [6,36; 9,03] | 0,63 |
+| B | sep. | Branca − Parda | anos de estudo | 2,00 | 1,12 | [0,99; 1,25] | 0,56 |
+
+Sensibilidade: pesos DFL aparados em 1%/99% (S4):
+
+| Versão | Código | Desfecho | Δ_S4 | Δ_S4 aparado |
+|---|---|---|---|---|
+| A | máx. | médio completo | 9,90 | 10,21 |
+| A | máx. | superior completo | 8,04 | 8,38 |
+| A | máx. | anos de estudo | 1,03 | 1,08 |
+| A | sep. | médio completo | 9,17 | 9,55 |
+| A | sep. | superior completo | 7,13 | 7,58 |
+| A | sep. | anos de estudo | 0,95 | 1,01 |
+| B | máx. | médio completo | 10,48 | 10,83 |
+| B | máx. | superior completo | 8,09 | 8,45 |
+| B | máx. | anos de estudo | 1,09 | 1,14 |
+| B | sep. | médio completo | 9,79 | 10,22 |
+| B | sep. | superior completo | 7,24 | 7,71 |
+| B | sep. | anos de estudo | 1,01 | 1,08 |
+
+Indígena (25–64, só níveis; n_kish ≥ 30 e CV ≤ 30%):
+
+| Desfecho | Nível | EP | n_kish | Publicável |
+|---|---|---|---|---|
+| médio completo | 32,9 | 5,2 | 106 | sim |
+| superior completo | 8,0 | 2,5 | 106 | não |
+| anos de estudo | 6,8 | 0,5 | 106 | sim |
+
+**EF4.2 — PNADC Visita 5 (Desvio 47 (a)), descritivo, sem regra.** Corresidentes = filho/enteado com origem observada;
+DFL e MQO com origem, décimo T4 da renda per capita sem o jovem, UF, área, idade e sexo.
+
+| Ano | Desfecho | Idades | Universo | Especificação | Δ | IC 95% | R | MQO |
+|---|---|---|---|---|---|---|---|---|
+| 2016 | médio completo | 19–24 | todos | Δ0 | 16,76 | [15,39; 18,13] | — | — |
+| 2016 | médio completo | 19–24 | corresidentes | Δ0 | 16,46 | [14,84; 18,09] | — | — |
+| 2016 | médio completo | 19–24 | corresidentes | origem + T4 + UF + área + idade + sexo | 6,45 | [4,62; 8,28] | 0,39 | 6,36 |
+| 2016 | superior completo | 25–29 | todos | Δ0 | 16,73 | [15,14; 18,32] | — | — |
+| 2016 | superior completo | 25–29 | corresidentes | Δ0 | 19,21 | [16,89; 21,53] | — | — |
+| 2016 | superior completo | 25–29 | corresidentes | origem + T4 + UF + área + idade + sexo | 12,60 | [9,80; 15,39] | 0,66 | 8,40 |
+| 2025 | médio completo | 19–24 | todos | Δ0 | 10,83 | [9,53; 12,13] | — | — |
+| 2025 | médio completo | 19–24 | corresidentes | Δ0 | 9,05 | [7,51; 10,59] | — | — |
+| 2025 | médio completo | 19–24 | corresidentes | origem + T4 + UF + área + idade + sexo | 3,48 | [1,89; 5,07] | 0,38 | 3,49 |
+| 2025 | superior completo | 25–29 | todos | Δ0 | 18,26 | [16,61; 19,90] | — | — |
+| 2025 | superior completo | 25–29 | corresidentes | Δ0 | 19,56 | [16,82; 22,31] | — | — |
+| 2025 | superior completo | 25–29 | corresidentes | origem + T4 + UF + área + idade + sexo | 11,97 | [8,81; 15,14] | 0,61 | 10,66 |
+
+**Rodada 1 descartada por bug (Desvio 48).** Dummies exatamente colineares na DFL e no MQO; as réplicas do
+Newton–Raphson ficaram instáveis e inflaram os EP. Números lado a lado (S4, Branca − Negra); maior diferença de ponto
+entre as rodadas, em todas as linhas: 4,980 p.p. Nenhuma classe da regra muda com os números da rodada 1.
+
+| Versão | Código | Desfecho | Estimador | Δ rodada 1 | EP rodada 1 | Δ rodada 2 | EP rodada 2 |
+|---|---|---|---|---|---|---|---|
+| A | máx. | médio completo | DFL | 9,90 | 3,32 | 9,90 | 0,72 |
+| A | máx. | médio completo | MQO | 8,10 | 0,61 | 8,10 | 0,61 |
+| A | máx. | superior completo | DFL | 8,04 | 1,97 | 8,04 | 0,67 |
+| A | máx. | superior completo | MQO | 5,48 | 0,44 | 5,48 | 0,44 |
+| A | sep. | médio completo | DFL | 9,17 | 3,42 | 9,17 | 0,76 |
+| A | sep. | médio completo | MQO | 7,63 | 0,81 | 7,57 | 0,61 |
+| A | sep. | superior completo | DFL | 7,13 | 2,12 | 7,13 | 0,68 |
+| A | sep. | superior completo | MQO | 5,02 | 0,58 | 5,01 | 0,44 |
+| B | máx. | médio completo | DFL | 10,48 | 1,27 | 10,48 | 0,70 |
+| B | máx. | médio completo | MQO | 8,72 | 0,59 | 8,72 | 0,59 |
+| B | máx. | superior completo | DFL | 8,09 | 0,80 | 8,09 | 0,63 |
+| B | máx. | superior completo | MQO | 5,67 | 0,42 | 5,67 | 0,42 |
+| B | sep. | médio completo | DFL | 9,79 | 2,32 | 9,79 | 0,74 |
+| B | sep. | médio completo | MQO | 8,24 | 0,58 | 8,24 | 0,58 |
+| B | sep. | superior completo | DFL | 7,24 | 1,51 | 7,24 | 0,65 |
+| B | sep. | superior completo | MQO | 5,24 | 0,42 | 5,24 | 0,42 |
+
+**EF4.3 (território, ecológico):** não rodado nesta sessão.
+
+**Verificação (regra 3):** 64 de 64 dentro da tolerância (rodada 1: 46 de 64).
+<!-- r8f5:ef4:fim -->
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+<!-- r8f5:ef4:s11:inicio -->
+Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+
+- "Entre adultos de 25 a 64 anos em 2014 com pais de mesma escolaridade e ocupação quando tinham 15 anos, criados na
+  mesma UF e no mesmo tipo de área, e com mesma idade e sexo, a diferença Branca − Negra de médio completo continua
+  entre 6,4 e 11,9 p.p., e a de superior completo entre
+  4,2 e 9,3 p.p." Pela regra pré-fixada, "persiste" nos dois
+  desfechos e nas duas versões de universo (R de 0,57
+  a 0,65). Obrigatório ao lado: origem e território
+  são, em parte, consequência de processos ligados à raça (regra 4); a sobra não é discriminação medida nem ausência
+  dela; um só ano (2014) e origem lembrada pelo entrevistado. [VERIFICADO: brutas, S1 e MQO S4 por caminho
+  independente; 64 de 64]
+- "Com a mesma origem, território, idade e sexo, a diferença fica entre
+  57% e
+  65% da diferença bruta" só como leitura de R
+  (DFL, código "máx."), nunca como partição ("X% é origem, Y% é raça"). [INFERIDO]
+- "Em 2014, restringir a quem ainda morava com os pais não mudou a diferença condicional à origem de forma detectável
+  (filhos − todos entre −3,1 e 5,6 p.p.)", com a ressalva obrigatória de
+  que o teste não tem poder para descartar vieses de até 3,6–6,1 p.p. (EMD):
+  H3 não refutada nem confirmada. [INFERIDO]
+- "Na PNADC de 2025, entre jovens que moram com os pais, a diferença condicional a origem, renda da família, UF, área,
+  idade e sexo é 3,5 p.p. no médio completo (19–24) e
+  12,0 p.p. no superior completo (25–29)." Descritivo, corresidentes, sem regra;
+  proibido comparar com 2014 como tendência. [INFERIDO: Δ0 verificado; DFL do EF4.2 sem segundo cálculo]
+- Ponto de parada: a PNAD 2014 não observa qualidade da escola, rede, renda dos pais aos 15 nem discriminação; o
+  suplemento só existe em 2014. O que seria preciso: um suplemento de mobilidade recente ou painel longitudinal com
+  origem e trajetória escolar (lacuna, não fim da explicação).
+<!-- r8f5:ef4:s11:fim -->
 
 ## 12. Afirmações proibidas
 

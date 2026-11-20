@@ -1,0 +1,13 @@
+versao,codigo,comparacao,pct_peso_fora_branca,pct_peso_fora_negra,n_fora,n_dentro
+A,max,Branca − Negra,0.0,0.0,0,36959
+A,max,Branca − Preta,0.0,0.0,0,20032
+A,max,Branca − Parda,0.0,0.0,0,33341
+A,sep,Branca − Negra,1.2871760586522227,0.49282979932563037,320,36639
+A,sep,Branca − Preta,13.63389726795771,6.571428238260101,2600,17432
+A,sep,Branca − Parda,1.7590816893109271,0.580427309507066,406,32935
+B,max,Branca − Negra,0.0,0.0,0,40547
+B,max,Branca − Preta,0.0,0.0,0,21750
+B,max,Branca − Parda,0.0,0.0,0,36395
+B,sep,Branca − Negra,1.209658534285149,0.447623749269655,320,40227
+B,sep,Branca − Preta,12.812823913941386,5.818912042369524,2600,19150
+B,sep,Branca − Parda,1.6531446212632097,0.5300855314820779,406,35989

@@ -648,8 +648,177 @@ O teste da fase "a diferença some dentro da mesma escola e série" não é exec
     escrever("EF3", sec10, sec11)
 
 
+# ===================================================================================================== #
+def ef4() -> None:
+    P = "r8_f5_ef4_"
+    r = pd.read_csv(A / f"{P}41_resultados.csv")
+    sup = pd.read_csv(A / f"{P}41_suporte.csv")
+    cor = pd.read_csv(A / f"{P}41_corresidencia.csv")
+    ind = pd.read_csv(A / f"{P}41_indigena.csv")
+    e42 = pd.read_csv(A / f"{P}42_pnadc.csv")
+    ver = pd.read_csv(A / f"{P}verificacao.csv")
+    r1 = pd.read_csv(A / f"{P}rodada1_descartada" / f"{P}41_resultados.csv")
+    dec = json.loads((A / f"{P}decisao.json").read_text(encoding="utf-8"))
+    NOME = {"medio": "médio completo", "superior": "superior completo", "anos": "anos de estudo"}
+    UN = {"medio": "p.p.", "superior": "p.p.", "anos": "anos"}
+    p = r[(r["grupo"] == "25–64") & (r["comparacao"] == "Branca − Negra")]
+
+    def linha(q, rotulo):
+        return [rotulo, f(q["delta"], 2), ic(q["ic_inf"], q["ic_sup"], 2), f(q["ep"], 2),
+                f(q["R"], 2) if pd.notna(q.get("R")) else "—"]
+
+    l_pr = []
+    for v in ("A", "B"):
+        for y in ("medio", "superior", "anos"):
+            u = r[(r["versao"] == v) & (r["grupo"] == "universo") & (r["desfecho"] == y)].iloc[0]
+            l_pr.append([v, NOME[y]] + linha(u, "Δ0 universo")[0:1] + linha(u, "")[1:])
+            for cod in ("max", "sep"):
+                q = p[(p["versao"] == v) & (p["codigo"] == cod) & (p["desfecho"] == y)]
+                for _, z in q.iterrows():
+                    if cod == "sep" and z["spec"] in ("Δ0", "S1", "S2", "S3"):
+                        continue
+                    rot = f"{z['spec']} {z['estimador']}" if z["spec"] != "Δ0" else "Δ0 suporte"
+                    l_pr.append([v, NOME[y], f"{rot} ({'máx.' if cod == 'max' else 'sep.'})"] + linha(z, "")[1:])
+    l_regra = [[NOME[y], v, f(d["delta_s4"], 2), ic(*d["ic"], 2), f(d["R"], 2), d["classe"]]
+               for y, dd in dec["regra"].items() for v, d in dd["por_versao"].items()]
+    l_fin = [[NOME[y], f"**{dd['classe_final']}**", dd["hipoteses"],
+              f"{f(dec['sobra_limites'][y]['min'], 1)} a {f(dec['sobra_limites'][y]['max'], 1)}"]
+             for y, dd in dec["regra"].items()]
+    l_cor = [[q["versao"], NOME[q["desfecho"]], q["idades"], f(q["delta_s1_todos"], 2), f(q["delta_s1_filhos"], 2),
+              f(q["dif_filhos_menos_todos"], 2), ic(q["ic_inf"], q["ic_sup"], 2), f(q["emd"], 2),
+              dec["corresidencia"][f"{q['versao']}|{q['desfecho']}"]["classe"]] for _, q in cor.iterrows()]
+    l_fdr = [[v, n, f(x["p"], 4), f(x["q"], 4), "sim" if x["rejeita"] else "não"]
+             for v, dd in dec["fdr"].items() for n, x in dd.items()]
+    l_sup = [[q["versao"], "máx." if q["codigo"] == "max" else "sep.", q["comparacao"], f(q["pct_peso_fora_branca"], 2),
+              f(q["pct_peso_fora_negra"], 2), q["n_fora"], q["n_dentro"]] for _, q in sup.iterrows()]
+    co = r[(r["codigo"] == "max") & r["grupo"].isin(["25–34", "35–44", "45–64"])]
+    l_co = []
+    for (v, g, y), q in co.groupby(["versao", "grupo", "desfecho"], sort=False):
+        b0, s4 = q[q["spec"] == "Δ0"].iloc[0], q[q["spec"] == "S4"].iloc[0]
+        l_co.append([v, g, NOME[y], f(b0["delta"], 2), f(s4["delta"], 2), ic(s4["ic_inf"], s4["ic_sup"], 2),
+                     f(s4["R"], 2)])
+    pp_ = r[(r["grupo"] == "25–64") & r["comparacao"].isin(["Branca − Preta", "Branca − Parda"])]
+    l_pp = []
+    for (v, cod, c, y), q in pp_.groupby(["versao", "codigo", "comparacao", "desfecho"], sort=False):
+        b0, s4 = q[q["spec"] == "Δ0"].iloc[0], q[q["spec"] == "S4"].iloc[0]
+        l_pp.append([v, "máx." if cod == "max" else "sep.", c, NOME[y], f(b0["delta"], 2), f(s4["delta"], 2),
+                     ic(s4["ic_inf"], s4["ic_sup"], 2), f(s4["R"], 2)])
+    s4d = p[(p["spec"] == "S4") & (p["estimador"] == "DFL")]
+    l_apar = [[q["versao"], "máx." if q["codigo"] == "max" else "sep.", NOME[q["desfecho"]], f(q["delta"], 2),
+               f(q["dfl_aparado_1_99"], 2)] for _, q in s4d.iterrows()]
+    l_ind = [[NOME[q["desfecho"]], f(q["indigena"], 1), f(q["ep"], 1), f(q["n_kish"], 0),
+              "sim" if q["publicavel"] else "não"] for _, q in ind.iterrows()]
+    l_42 = [[q["ano"], NOME[q["desfecho"]], q["idades"], q["universo"], q["spec"], f(q["delta"], 2),
+             ic(q["ic_inf"], q["ic_sup"], 2), f(q["R"], 2) if pd.notna(q["R"]) else "—",
+             f(q["mqo"], 2) if pd.notna(q["mqo"]) else "—"] for _, q in e42.iterrows()]
+    k = ["versao", "codigo", "grupo", "comparacao", "desfecho", "spec", "estimador"]
+    mm = r1.merge(r, on=k, suffixes=("_r1", "_r2"))
+    mm = mm[(mm["grupo"] == "25–64") & (mm["comparacao"] == "Branca − Negra") & (mm["spec"] == "S4")
+            & mm["desfecho"].isin(["medio", "superior"])]
+    l_r1 = [[q["versao"], "máx." if q["codigo"] == "max" else "sep.", NOME[q["desfecho"]], q["estimador"],
+             f(q["delta_r1"], 2), f(q["ep_r1"], 2), f(q["delta_r2"], 2), f(q["ep_r2"], 2)] for _, q in mm.iterrows()]
+    dmax = float((r1.merge(r, on=k, suffixes=("_r1", "_r2")).eval("abs(delta_r2 - delta_r1)")).max())
+    ok = ver["resultado"] == "ok"
+    sec10 = f"""
+Rodado em 19/11/2026 (`src/auditoria/r8_f5_ef4.py`; verificação `src/auditoria/r8_f5_ef4_verif.py`; tabelas em
+`docs/auditoria/r8_f5_ef4_*.csv`; regra em `r8_f5_ef4_decisao.json`). Leituras e codificação fixadas antes de rodar
+(seção 13; Desvios 46 (c) e 47 (a)); código commitado antes de rodar (51c4401); correção do Desvio 48 (a) commitada
+antes da rodada 2 (04e6aa3). Δ = Branca − Negra (p.p.; anos de estudo em anos). IC 95% = ± 1,96 × EP; EP de Rao–Wu
+(200 réplicas) na DFL, linearização nas brutas, cluster por PSU no MQO.
+
+**EF4.1 — PNAD 2014, Suplemento de Mobilidade, 25–64 anos.** Versão A = morava com ao menos um dos pais aos 15; B =
+todos ("não morava" como categoria). Códigos de origem: "máx." = maior escolaridade dos dois; "sep." = pai e mãe
+separados (só S4 abaixo). R = Δ ÷ Δ0 na mesma amostra de estimação (suporte).
+
+{tab(["Versão", "Desfecho", "Especificação", "Δ", "IC 95%", "EP", "R"], l_pr)}
+
+Regra §5 (Δ_S4 DFL, código "máx."):
+
+{tab(["Desfecho", "Versão", "Δ_S4", "IC 95%", "R", "Classe"], l_regra)}
+
+{tab(["Desfecho", "Classe final", "Hipóteses", "Sobra em limites (p.p.; 8 estimativas)"], l_fin)}
+
+Viés de corresidência atual (2014; Δ_S1 DFL "máx."; filhos = `V0402` = 3):
+
+{tab(["Versão", "Desfecho", "Idades", "Δ_S1 todos", "Δ_S1 filhos", "Filhos − todos", "IC 95%", "EMD", "Classe"], l_cor)}
+
+FDR (BH, 6 testes por versão):
+
+{tab(["Versão", "Teste", "p", "q", "Rejeita"], l_fdr)}
+
+Suporte comum (células de S1 com ≥ 30 brancos e ≥ 30 negros):
+
+{tab(["Versão", "Código", "Comparação", "% peso fora (Branca)", "% peso fora (Negra)", "n fora", "n dentro"], l_sup)}
+
+Por coorte (descritivo, "máx."):
+
+{tab(["Versão", "Coorte", "Desfecho", "Δ0", "Δ_S4 DFL", "IC 95%", "R"], l_co)}
+
+Preta e Parda separadas (S4 DFL; secundárias):
+
+{tab(["Versão", "Código", "Comparação", "Desfecho", "Δ0", "Δ_S4", "IC 95%", "R"], l_pp)}
+
+Sensibilidade: pesos DFL aparados em 1%/99% (S4):
+
+{tab(["Versão", "Código", "Desfecho", "Δ_S4", "Δ_S4 aparado"], l_apar)}
+
+Indígena (25–64, só níveis; n_kish ≥ 30 e CV ≤ 30%):
+
+{tab(["Desfecho", "Nível", "EP", "n_kish", "Publicável"], l_ind)}
+
+**EF4.2 — PNADC Visita 5 (Desvio 47 (a)), descritivo, sem regra.** Corresidentes = filho/enteado com origem observada;
+DFL e MQO com origem, décimo T4 da renda per capita sem o jovem, UF, área, idade e sexo.
+
+{tab(["Ano", "Desfecho", "Idades", "Universo", "Especificação", "Δ", "IC 95%", "R", "MQO"], l_42)}
+
+**Rodada 1 descartada por bug (Desvio 48).** Dummies exatamente colineares na DFL e no MQO; as réplicas do
+Newton–Raphson ficaram instáveis e inflaram os EP. Números lado a lado (S4, Branca − Negra); maior diferença de ponto
+entre as rodadas, em todas as linhas: {f(dmax, 3)} p.p. Nenhuma classe da regra muda com os números da rodada 1.
+
+{tab(["Versão", "Código", "Desfecho", "Estimador", "Δ rodada 1", "EP rodada 1", "Δ rodada 2", "EP rodada 2"], l_r1)}
+
+**EF4.3 (território, ecológico):** não rodado nesta sessão.
+
+**Verificação (regra 3):** {int(ok.sum())} de {len(ver)} dentro da tolerância (rodada 1: 46 de 64).
+"""
+    rg = dec["regra"]
+    sl = dec["sobra_limites"]
+    c42 = {(q["ano"], q["desfecho"]): q for _, q in e42[e42["estimador"] == "DFL"].iterrows()}
+    sec11 = f"""
+{PROPOSTA}
+
+- "Entre adultos de 25 a 64 anos em 2014 com pais de mesma escolaridade e ocupação quando tinham 15 anos, criados na
+  mesma UF e no mesmo tipo de área, e com mesma idade e sexo, a diferença Branca − Negra de médio completo continua
+  entre {f(sl['medio']['min'], 1)} e {f(sl['medio']['max'], 1)} p.p., e a de superior completo entre
+  {f(sl['superior']['min'], 1)} e {f(sl['superior']['max'], 1)} p.p." Pela regra pré-fixada, "persiste" nos dois
+  desfechos e nas duas versões de universo (R de {f(min(d['R'] for y in rg for d in rg[y]['por_versao'].values()), 2)}
+  a {f(max(d['R'] for y in rg for d in rg[y]['por_versao'].values()), 2)}). Obrigatório ao lado: origem e território
+  são, em parte, consequência de processos ligados à raça (regra 4); a sobra não é discriminação medida nem ausência
+  dela; um só ano (2014) e origem lembrada pelo entrevistado. [VERIFICADO: brutas, S1 e MQO S4 por caminho
+  independente; 64 de 64]
+- "Com a mesma origem, território, idade e sexo, a diferença fica entre
+  {f(100 * min(d['R'] for y in rg for d in rg[y]['por_versao'].values()), 0)}% e
+  {f(100 * max(d['R'] for y in rg for d in rg[y]['por_versao'].values()), 0)}% da diferença bruta" só como leitura de R
+  (DFL, código "máx."), nunca como partição ("X% é origem, Y% é raça"). [INFERIDO]
+- "Em 2014, restringir a quem ainda morava com os pais não mudou a diferença condicional à origem de forma detectável
+  (filhos − todos entre {f(cor['ic_inf'].min(), 1)} e {f(cor['ic_sup'].max(), 1)} p.p.)", com a ressalva obrigatória de
+  que o teste não tem poder para descartar vieses de até {f(cor['emd'].min(), 1)}–{f(cor['emd'].max(), 1)} p.p. (EMD):
+  H3 não refutada nem confirmada. [INFERIDO]
+- "Na PNADC de 2025, entre jovens que moram com os pais, a diferença condicional a origem, renda da família, UF, área,
+  idade e sexo é {f(c42[(2025, 'medio')]['delta'], 1)} p.p. no médio completo (19–24) e
+  {f(c42[(2025, 'superior')]['delta'], 1)} p.p. no superior completo (25–29)." Descritivo, corresidentes, sem regra;
+  proibido comparar com 2014 como tendência. [INFERIDO: Δ0 verificado; DFL do EF4.2 sem segundo cálculo]
+- Ponto de parada: a PNAD 2014 não observa qualidade da escola, rede, renda dos pais aos 15 nem discriminação; o
+  suplemento só existe em 2014. O que seria preciso: um suplemento de mobilidade recente ou painel longitudinal com
+  origem e trajetória escolar (lacuna, não fim da explicação).
+"""
+    if "EF4" in APROVADA:
+        sec11 = sec11.replace(PROPOSTA, APROVADA["EF4"])
+    escrever("EF4", sec10, sec11)
+
+
 Z95 = 1.959963984540054
-FICHAS = {"EF1": ef1, "EF2": ef2, "EF3": ef3}
+FICHAS = {"EF1": ef1, "EF2": ef2, "EF3": ef3, "EF4": ef4}
 
 if __name__ == "__main__":
     for nome in (sys.argv[1:] or list(FICHAS)):
