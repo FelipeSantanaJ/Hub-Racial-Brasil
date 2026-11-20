@@ -22,6 +22,8 @@ E = R / "docs" / "studies"
 PROPOSTA = "Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8."
 # §11 aprovada pelo Felipe (texto citado da mensagem); ficha fora daqui continua com PROPOSTA
 APROVADA = {"EF1": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF1 aprovada"; ver seção 14). Texto público só na '
+                   "Fase 8.",
+            "EF2": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF2 aprovada"; ver seção 14). Texto público só na '
                    "Fase 8."}
 JAN = {"2012": "2012", "2016": "2016", "2025T3-2026T2": "2025T3–2026T2"}
 

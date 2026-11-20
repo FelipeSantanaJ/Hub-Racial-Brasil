@@ -335,7 +335,7 @@ só exploratória: `r8_f5_ef2_motivo_v3034b_exploratoria.csv`.
 ## 11. Afirmações permitidas
 
 <!-- r8f5:ef2:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF2 aprovada"; ver seção 14). Texto público só na Fase 8.
 
 - "Aos 18–19 anos (PNAD Contínua, 2025T3–2026T2), a parcela de jovens negros que só trabalha é
   4,6 p.p. maior que a de brancos (32,1% × 27,4%) e a que nem estuda nem
@@ -386,4 +386,7 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 19/11/2026 (antes de rodar): Desvio 42 → "(a) Visita 5"; Desvio 43 → "duas séries" (2016–18 e 2019–25).
+- 19/11/2026: "seção 11 do EF2 aprovada" — as afirmações da seção 11 aprovadas como redigidas.
+- 19/11/2026: "Desvio 44: ler como está" — a regra do §5 fica aplicada ao pé da letra (classes de §10 sem mudança),
+  com o registro de que o resultado contraria a premissa da ficha e a fragilidade ao BH na célula 2025 14–17.
