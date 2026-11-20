@@ -1,0 +1,437 @@
+{
+ "2025T3-2026T2": {
+  "supressao": {
+   "Negra": {
+    "celulas_que_falham": 0,
+    "celulas_que_falham_brancas": 1,
+    "parcela_peso_C4_nelas": 0.0,
+    "fragil": false,
+    "celulas_vazias_com_brancos": []
+   },
+   "Preta": {
+    "celulas_que_falham": 2,
+    "celulas_que_falham_brancas": 1,
+    "parcela_peso_C4_nelas": 0.007588215947081257,
+    "fragil": false,
+    "celulas_vazias_com_brancos": []
+   },
+   "Parda": {
+    "celulas_que_falham": 0,
+    "celulas_que_falham_brancas": 1,
+    "parcela_peso_C4_nelas": 0.0,
+    "fragil": false,
+    "celulas_vazias_com_brancos": []
+   }
+  },
+  "replicas_com_nan": 0,
+  "n_upa": 25430,
+  "decisao": {
+   "Negra": {
+    "PPML": {
+     "h0": 67.62033000813483,
+     "h4": 35.87451946553688,
+     "R": 0.4694713932744617,
+     "ep_R": 0.008222221206647515,
+     "ep_R_linearizado": 0.00794944837368061,
+     "ic_R": [
+      0.4533561358365111,
+      0.4855866507124123
+     ],
+     "classe": "A maior parte fica dentro do nível",
+     "p_R_contra_0_5": 0.00020486618537986616,
+     "shapley": {
+      "τ1": 9.404457417734362,
+      "τ2": 4.313212063078088,
+      "τ3": 16.121409208178406,
+      "τ4": 1.90673185360709
+     },
+     "maior": "τ3",
+     "segundo": "τ1",
+     "dif_maior_segundo": 6.716951790444044,
+     "ep_dif": 0.41374643530721467,
+     "ep_dif_linearizado": 0.4209169569567918,
+     "elo_identificado": "τ3",
+     "superior_menos_basica": 4.310471580973048,
+     "ep_superior_menos_basica": 0.45043494941336076,
+     "H3": "não refutada",
+     "R_C4_linha": 0.4687170239610352,
+     "q_bh": 0.00021691713746103475,
+     "classe_depende_de_teste_nao_rejeitado": false
+    },
+    "log": {
+     "h0": 0.446215370657967,
+     "h4": 0.25552669424491903,
+     "R": 0.4273467230227142,
+     "ep_R": 0.005553595669017637,
+     "ep_R_linearizado": 0.005579996596603504,
+     "ic_R": [
+      0.416461875526742,
+      0.4382315705186864
+     ],
+     "classe": "A maior parte fica dentro do nível",
+     "p_R_contra_0_5": 4.1618954866696774e-39,
+     "shapley": {
+      "τ1": 0.07198574780952441,
+      "τ2": 0.028116106105221455,
+      "τ3": 0.08146420052994803,
+      "τ4": 0.009122621968354078
+     },
+     "maior": "τ3",
+     "segundo": "τ1",
+     "dif_maior_segundo": 0.009478452720423622,
+     "ep_dif": 0.002068802608235341,
+     "ep_dif_linearizado": 0.0021625896854266923,
+     "elo_identificado": "τ3",
+     "superior_menos_basica": -0.009515031416443758,
+     "ep_superior_menos_basica": 0.00231267181532928,
+     "H3": "não refutada",
+     "R_C4_linha": 0.4245436105106794,
+     "q_bh": 7.491411876005419e-39,
+     "classe_depende_de_teste_nao_rejeitado": false
+    }
+   },
+   "Preta": {
+    "PPML": {
+     "h0": 75.19534904941231,
+     "h4": 43.724328731598995,
+     "R": 0.41852349534454725,
+     "ep_R": 0.011784242575200984,
+     "ep_R_linearizado": 0.012955868152026035,
+     "ic_R": [
+      0.3954268043120698,
+      0.4416201863770247
+     ],
+     "classe": "A maior parte fica dentro do nível",
+     "p_R_contra_0_5": 4.711042546886949e-12,
+     "shapley": {
+      "τ1": 8.865856220034605,
+      "τ2": 3.4218391612364756,
+      "τ3": 16.725643928824383,
+      "τ4": 2.457681007717855
+     },
+     "maior": "τ3",
+     "segundo": "τ1",
+     "dif_maior_segundo": 7.859787708789778,
+     "ep_dif": 0.7469529583037159,
+     "ep_dif_linearizado": 0.7160934795470664,
+     "elo_identificado": "τ3",
+     "superior_menos_basica": 6.895629555271158,
+     "ep_superior_menos_basica": 0.9502282490718281,
+     "H3": "não refutada",
+     "R_C4_linha": 0.4180816672848544
+    },
+    "log": {
+     "h0": 0.45779864823384475,
+     "h4": 0.275763780110613,
+     "R": 0.3976308554547061,
+     "ep_R": 0.008003640535048361,
+     "ep_R_linearizado": 0.008912144924387258,
+     "ic_R": [
+      0.38194400826080643,
+      0.4133177026486058
+     ],
+     "classe": "A maior parte fica dentro do nível",
+     "p_R_contra_0_5": 1.8570141418755906e-37,
+     "shapley": {
+      "τ1": 0.06541379878851616,
+      "τ2": 0.024106498171460412,
+      "τ3": 0.0811057752484697,
+      "τ4": 0.011408795914785497
+     },
+     "maior": "τ3",
+     "segundo": "τ1",
+     "dif_maior_segundo": 0.01569197645995353,
+     "ep_dif": 0.003937109030503678,
+     "ep_dif_linearizado": 0.0038499456566221816,
+     "elo_identificado": "τ3",
+     "superior_menos_basica": 0.0029942742032786143,
+     "ep_superior_menos_basica": 0.004331198888807263,
+     "H3": "não refutada",
+     "R_C4_linha": 0.3945945314926302
+    }
+   },
+   "Parda": {
+    "PPML": {
+     "h0": 65.71460119508059,
+     "h4": 34.0343148317966,
+     "R": 0.48208899981356934,
+     "ep_R": 0.009267367962591776,
+     "ep_R_linearizado": 0.008495991314025291,
+     "ic_R": [
+      0.46392529237540914,
+      0.5002527072517295
+     ],
+     "classe": "comparáveis",
+     "p_R_contra_0_5": 0.05327372216411058,
+     "shapley": {
+      "τ1": 9.533505204941534,
+      "τ2": 4.52796030674525,
+      "τ3": 15.871426341395534,
+      "τ4": 1.7473945102016721
+     },
+     "maior": "τ3",
+     "segundo": "τ1",
+     "dif_maior_segundo": 6.337921136454,
+     "ep_dif": 0.43334111989413643,
+     "ep_dif_linearizado": 0.4359784633178893,
+     "elo_identificado": "τ3",
+     "superior_menos_basica": 3.5573553399104227,
+     "ep_superior_menos_basica": 0.4561394458956369,
+     "H3": "não refutada",
+     "R_C4_linha": 0.48130234267732147
+    },
+    "log": {
+     "h0": 0.44313452010657084,
+     "h4": 0.2504157559572322,
+     "R": 0.4348990101312601,
+     "ep_R": 0.006233120187008205,
+     "ep_R_linearizado": 0.0059803146521776075,
+     "ic_R": [
+      0.42268231905341447,
+      0.4471157012091057
+     ],
+     "classe": "A maior parte fica dentro do nível",
+     "p_R_contra_0_5": 1.5549050322810968e-25,
+     "shapley": {
+      "τ1": 0.07372902443049814,
+      "τ2": 0.029233910451388786,
+      "τ3": 0.08127848115542702,
+      "τ4": 0.008477348112024682
+     },
+     "maior": "τ3",
+     "segundo": "τ1",
+     "dif_maior_segundo": 0.007549456724928877,
+     "ep_dif": 0.002158072284359121,
+     "ep_dif_linearizado": 0.002251918140661357,
+     "elo_identificado": "τ3",
+     "superior_menos_basica": -0.013207105614435232,
+     "ep_superior_menos_basica": 0.00243267328655328,
+     "H3": "não refutada",
+     "R_C4_linha": 0.43216768171333764
+    }
+   }
+  },
+  "n_linhas": 731991,
+  "sem_vd3004": 0
+ },
+ "2016": {
+  "supressao": {
+   "Negra": {
+    "celulas_que_falham": 0,
+    "celulas_que_falham_brancas": 0,
+    "parcela_peso_C4_nelas": 0.0,
+    "fragil": false,
+    "celulas_vazias_com_brancos": []
+   },
+   "Preta": {
+    "celulas_que_falham": 1,
+    "celulas_que_falham_brancas": 0,
+    "parcela_peso_C4_nelas": 0.001039249454995813,
+    "fragil": false,
+    "celulas_vazias_com_brancos": []
+   },
+   "Parda": {
+    "celulas_que_falham": 0,
+    "celulas_que_falham_brancas": 0,
+    "parcela_peso_C4_nelas": 0.0,
+    "fragil": false,
+    "celulas_vazias_com_brancos": []
+   }
+  },
+  "replicas_com_nan": 0,
+  "n_upa": 16631,
+  "decisao": {
+   "Negra": {
+    "PPML": {
+     "h0": 77.27780462157467,
+     "h4": 36.78041127379912,
+     "R": 0.5240494802626595,
+     "ep_R": 0.010511106119694273,
+     "ep_R_linearizado": 0.009746081772138435,
+     "ic_R": [
+      0.5034480908303802,
+      0.5446508696949388
+     ],
+     "classe": "A maior parte acompanha a trilha",
+     "p_R_contra_0_5": 0.022137136284082655,
+     "shapley": {
+      "τ1": 17.131214611422728,
+      "τ2": 5.648063875909674,
+      "τ3": 15.47064212192577,
+      "τ4": 2.2474727385173807
+     },
+     "maior": "τ1",
+     "segundo": "τ3",
+     "dif_maior_segundo": 1.660572489496957,
+     "ep_dif": 0.43111154870791335,
+     "ep_dif_linearizado": 0.44251415951418016,
+     "elo_identificado": "τ1",
+     "superior_menos_basica": -5.06116362688925,
+     "ep_superior_menos_basica": 0.495277870763513,
+     "H3": "refutada",
+     "R_C4_linha": 0.5206426570485864,
+     "q_bh": 0.022137136284082655,
+     "classe_depende_de_teste_nao_rejeitado": false
+    },
+    "log": {
+     "h0": 0.4942356727890065,
+     "h4": 0.269440128195936,
+     "R": 0.45483472150954524,
+     "ep_R": 0.005727392801516794,
+     "ep_R_linearizado": 0.005543228120199747,
+     "ic_R": [
+      0.44360923789325835,
+      0.4660602051258321
+     ],
+     "classe": "A maior parte fica dentro do nível",
+     "p_R_contra_0_5": 3.1243752319117564e-15,
+     "shapley": {
+      "τ1": 0.12040533458682871,
+      "τ2": 0.029788018120684063,
+      "τ3": 0.06542111997033331,
+      "τ4": 0.009181071915224399
+     },
+     "maior": "τ1",
+     "segundo": "τ3",
+     "dif_maior_segundo": 0.0549842146164954,
+     "ep_dif": 0.0022687626095271632,
+     "ep_dif_linearizado": 0.0023043345544539974,
+     "elo_identificado": "τ1",
+     "superior_menos_basica": -0.07559116082195506,
+     "ep_superior_menos_basica": 0.0026836852784737682,
+     "H3": "refutada",
+     "R_C4_linha": 0.4441843099587741,
+     "q_bh": 4.0170538696008294e-15,
+     "classe_depende_de_teste_nao_rejeitado": false
+    }
+   },
+   "Preta": {
+    "PPML": {
+     "h0": 80.83493309182128,
+     "h4": 43.37883031907468,
+     "R": 0.46336529690944145,
+     "ep_R": 0.015470867401473128,
+     "ep_R_linearizado": 0.014883053684670768,
+     "ic_R": [
+      0.43304295399295933,
+      0.49368763982592356
+     ],
+     "classe": "A maior parte fica dentro do nível",
+     "p_R_contra_0_5": 0.017885507399687896,
+     "shapley": {
+      "τ1": 14.538497253060784,
+      "τ2": 5.267537773996192,
+      "τ3": 15.322037770018884,
+      "τ4": 2.328029975670744
+     },
+     "maior": "τ3",
+     "segundo": "τ1",
+     "dif_maior_segundo": 0.7835405169580998,
+     "ep_dif": 0.7405191545391328,
+     "ep_dif_linearizado": 0.8048636011963095,
+     "elo_identificado": null,
+     "superior_menos_basica": -2.1559672813673476,
+     "ep_superior_menos_basica": 0.8577211196527553,
+     "H3": "refutada (pelo grupo)",
+     "R_C4_linha": 0.46021048691653027
+    },
+    "log": {
+     "h0": 0.4701090071185394,
+     "h4": 0.26936758146612316,
+     "R": 0.4270103797475182,
+     "ep_R": 0.010749312880636122,
+     "ep_R_linearizado": 0.010319853736854932,
+     "ic_R": [
+      0.40594211364291893,
+      0.4480786458521175
+     ],
+     "classe": "A maior parte fica dentro do nível",
+     "p_R_contra_0_5": 1.1200449206809183e-11,
+     "shapley": {
+      "τ1": 0.09918690017434358,
+      "τ2": 0.02645542999050702,
+      "τ3": 0.06520773741918107,
+      "τ4": 0.009891358068384593
+     },
+     "maior": "τ1",
+     "segundo": "τ3",
+     "dif_maior_segundo": 0.03397916275516251,
+     "ep_dif": 0.003806860343610904,
+     "ep_dif_linearizado": 0.004009077406120759,
+     "elo_identificado": "τ1",
+     "superior_menos_basica": -0.050543234677284936,
+     "ep_superior_menos_basica": 0.004457097955122183,
+     "H3": "refutada",
+     "R_C4_linha": 0.4169817877765838
+    }
+   },
+   "Parda": {
+    "PPML": {
+     "h0": 76.5818148355413,
+     "h4": 35.55856839288833,
+     "R": 0.5356786925296819,
+     "ep_R": 0.010971763763079167,
+     "ep_R_linearizado": 0.010322487399149226,
+     "ic_R": [
+      0.5141744307071651,
+      0.5571829543521988
+     ],
+     "classe": "A maior parte acompanha a trilha",
+     "p_R_contra_0_5": 0.001146505380326219,
+     "shapley": {
+      "τ1": 17.658589084752833,
+      "τ2": 5.724397501643114,
+      "τ3": 15.440299281569317,
+      "τ4": 2.199960574687698
+     },
+     "maior": "τ1",
+     "segundo": "τ3",
+     "dif_maior_segundo": 2.2182898031835165,
+     "ep_dif": 0.45542858580336737,
+     "ep_dif_linearizado": 0.46436597997554263,
+     "elo_identificado": "τ1",
+     "superior_menos_basica": -5.7427267301389335,
+     "ep_superior_menos_basica": 0.506973785902313,
+     "H3": "refutada",
+     "R_C4_linha": 0.5322476492017759
+    },
+    "log": {
+     "h0": 0.49907001038890897,
+     "h4": 0.2696187038666986,
+     "R": 0.45975775291207427,
+     "ep_R": 0.00588367353164123,
+     "ep_R_linearizado": 0.0058368148162786515,
+     "ic_R": [
+      0.44822596469326587,
+      0.47128954113088267
+     ],
+     "classe": "A maior parte fica dentro do nível",
+     "p_R_contra_0_5": 7.938883443116719e-12,
+     "shapley": {
+      "τ1": 0.12474573717533376,
+      "τ2": 0.03045291105337259,
+      "τ3": 0.06530426072008169,
+      "τ4": 0.008948397573422289
+     },
+     "maior": "τ1",
+     "segundo": "τ3",
+     "dif_maior_segundo": 0.059441476455252065,
+     "ep_dif": 0.002391584868114541,
+     "ep_dif_linearizado": 0.0024214729739714088,
+     "elo_identificado": "τ1",
+     "superior_menos_basica": -0.08094598993520236,
+     "ep_superior_menos_basica": 0.0027609315157864803,
+     "H3": "refutada",
+     "R_C4_linha": 0.4490648973458337
+    }
+   }
+  },
+  "n_linhas": 754873,
+  "sem_vd3004": 0
+ },
+ "H4": {
+  "classe_PPML": "A maior parte fica dentro do nível",
+  "classe_log": "A maior parte fica dentro do nível",
+  "H4": "refutada"
+ }
+}

@@ -1184,8 +1184,177 @@ D, limites cruzados, variantes k ± 1 e "ausente = 0", recortes por rede, t e k.
     escrever("EF6", sec10, sec11)
 
 
+def ef7() -> None:
+    nv = pd.read_csv(A / "r8_f5_ef7_niveis.csv")
+    rw = pd.read_csv(A / "r8_f5_ef7_niveis_reponderado.csv")
+    qt = pd.read_csv(A / "r8_f5_ef7_quantis.csv")
+    sb = pd.read_csv(A / "r8_f5_ef7_sobrequalificacao.csv")
+    fdr = pd.read_csv(A / "r8_f5_ef7_fdr.csv")
+    cam = pd.read_csv(A / "r8_f5_ef7_caminhos.csv")
+    ver = pd.read_csv(A / "r8_f5_ef7_verif.csv")
+    dec = json.loads((A / "r8_f5_ef7_decisao.json").read_text(encoding="utf-8"))
+    P, J16 = "2025T3-2026T2", "2016"
+    ok = ver["passa"].astype(bool)
+    mil = lambda x: f"{int(x):,}".replace(",", ".")  # noqa: E731
+
+    def nivel(jan, cod, esc, col="estimativa"):
+        return nv[(nv["janela"] == jan) & (nv["grupo"] == "Negra") & (nv["codigo"] == cod) & (nv["escala"] == esc)].iloc[0][col]
+
+    def cel(jan, cod, esc, n):
+        x = nv[(nv["janela"] == jan) & (nv["grupo"] == "Negra") & (nv["codigo"] == cod) & (nv["escala"] == esc)].iloc[0]
+        return f"{f(x['estimativa'], n)} {ic(x['ic_inferior'], x['ic_superior'], n)}"
+
+    def rwv(jan, cod, esc, n):
+        x = rw[(rw["janela"] == jan) & (rw["codigo"] == cod) & (rw["escala"] == esc)].iloc[0]
+        return f"{f(x['estimativa'], n)} (EP {f(x['ep_linearizado'], n)})"
+
+    rot = {0: "Todos (C0)", 1: "Sem instrução", 2: "Fundamental incompleto", 3: "Fundamental completo",
+           4: "Médio incompleto", 5: "Médio completo", 6: "Superior incompleto", 7: "Superior completo"}
+    l_nv = [[rot[c], cel(P, c, "PPML", 1), cel(P, c, "log", 3), cel(J16, c, "PPML", 1), cel(J16, c, "log", 3),
+             rwv(P, c, "PPML", 1) if c else "—", rwv(P, c, "log", 3) if c else "—"] for c in range(8)]
+    l_q = [[JAN[r["janela"]], r["nivel"], r["quantil"], f(r["Q_branca"], 0), f(r["Q_negra"], 0),
+            f"{f(r['razao_pct'], 1)} {ic(r['ic_pct_inf'], r['ic_pct_sup'], 1)}",
+            f"{f(r['ln_dif'], 3)} {ic(r['ic_ln_inf'], r['ic_ln_sup'], 3)}"] for _, r in qt.iterrows()]
+    l_s = []
+    for (jan, de), g in sb.groupby(["janela", "definicao"], sort=False):
+        v = g.set_index("medida")
+        l_s.append([JAN[jan], de, f(v.loc["% Branca", "estimativa"], 1), f(v.loc["% Negra", "estimativa"], 1),
+                    f"{f(v.loc['Negra − Branca bruta (p.p.)', 'estimativa'], 1)} (EP {f(v.loc['Negra − Branca bruta (p.p.)', 'ep_linearizado'], 1)})",
+                    f"{f(v.loc['Negra − Branca reponderada (p.p.)', 'estimativa'], 1)} (EP {f(v.loc['Negra − Branca reponderada (p.p.)', 'ep_linearizado'], 1)})"])
+
+    def caminho(jan, g, esc):
+        return cam[(cam["janela"] == jan) & (cam["grupo"] == g) & (cam["escala"] == esc)].set_index(["tipo", "elo"])
+
+    l_c, l_sec = [], []
+    for g in ("Negra", "Preta", "Parda"):
+        for jan in (P, J16):
+            for esc in ("PPML", "log"):
+                d = dec[jan]["decisao"][g][esc]
+                n = 1 if esc == "PPML" else 3
+                c = caminho(jan, g, esc)
+                parc = " / ".join(f"{f(100 * c.loc[('parc', k), 'estimativa'], 0)}" for k in ("τ1", "τ2", "τ3", "τ4"))
+                l_c.append([g, JAN[jan], esc, f(d["h0"], n), f(d["h4"], n),
+                            f"{f(d['R'], 3)} {ic(*d['ic_R'], 3)}", d["classe"], parc,
+                            d["elo_identificado"] or "não identificado", d["H3"], f(d["R_C4_linha"], 3)])
+                if g == "Negra":
+                    seq = " / ".join(f(c.loc[("seq", k), "estimativa"], n) for k in ("τ1", "τ2", "τ3", "τ4"))
+                    shp = " / ".join(f(c.loc[("shap", k), "estimativa"], n) for k in ("τ1", "τ2", "τ3", "τ4"))
+                    l_sec.append([JAN[jan], esc, seq, shp, f"{f(d['dif_maior_segundo'], n)} (EP {f(d['ep_dif'], n)})",
+                                  f"{f(d['superior_menos_basica'], n)} (EP {f(d['ep_superior_menos_basica'], n)})"])
+    dp, d16 = dec[P]["decisao"]["Negra"], dec[J16]["decisao"]["Negra"]
+    sup = dec[P]["supressao"]
+    sp = sb[(sb["janela"] == P) & (sb["definicao"] == "principal: grupos 04–09")].set_index("medida")["estimativa"]
+    q90 = qt[(qt["janela"] == P) & (qt["nivel"] == "Superior completo") & (qt["quantil"] == "P90")].iloc[0]
+    eprw = cam[(cam["grupo"] == "Negra") & (cam["tipo"] == "R")]
+    razao_ep = (eprw["ep_rao_wu"] / eprw["ep_linearizado"])
+    parc_p = caminho(P, "Negra", "PPML")
+    parc_l = caminho(P, "Negra", "log")
+    sec10 = f"""
+Gerado por `src/auditoria/r8_f5_fichas.py` a partir de `docs/auditoria/r8_f5_ef7_*.csv` (leituras L1–L11 na §13:
+981f1d0; código e verificação commitados antes de rodar: 5694436). P1 da manchete, 25–64 anos, Branca × Negra;
+{mil(dec[P]['n_linhas'])} pessoas-trimestre em 2025T3–2026T2 ({mil(dec[P]['n_upa'])} UPAs) e {mil(dec[J16]['n_linhas'])} em 2016;
+nenhuma sem `VD3004`. PPML = M_B ÷ M_N − 1 (%, razão de médias aritméticas); log = L̄_B − L̄_N (lp). As duas escalas
+nunca na mesma frase.
+
+**A. EF7.1 — hiato bruto por nível (Negra; IC 95% linearizado, Estrato/UPA).** "Reponderado" = negros com a
+distribuição de faixa × sexo × grande região dos brancos **dentro do nível** (descritivo, não "controle"; nenhuma
+célula fora do suporte).
+
+{tab(["Nível (VD3004)", "PPML 2025–26 (%)", "log 2025–26 (lp)", "PPML 2016 (%)", "log 2016 (lp)",
+      "Reponderado PPML 2025–26", "Reponderado log 2025–26"], l_nv)}
+
+Todos os níveis passam a supressão (n_kish ≥ {mil(nv[nv['codigo'] > 0][['n_kish_branca', 'n_kish_rival']].min().min())}; CV ≤
+{f(100 * nv[nv['codigo'] > 0]['cv_max'].max(), 1)}%).
+
+Quantis da renda dentro do nível (Rao–Wu 200; IC percentil). Os valores redondos (R$ 1.000, 2.500, 4.000) são
+amontoamento de declaração (heaping): IC estreito nesses pontos não é precisão.
+
+{tab(["Janela", "Nível", "Quantil", "Q Branca (R$)", "Q Negra (R$)", "Q_B ÷ Q_N − 1 (%)", "ln Q_B − ln Q_N"], l_q)}
+
+Sobrequalificação de diplomados (superior completo, `VD4011`; D2.4):
+
+{tab(["Janela", "Definição", "% Branca", "% Negra", "Negra − Branca bruta (p.p.)", "Reponderada (p.p.)"], l_s)}
+
+**B. EF7.2 — caminhos descritivos (DFL elo a elo; IC de Rao–Wu 200, L7).** h(C0) = hiato observado; h(C4) = hiato
+com a distribuição de instrução dos brancos em cada faixa de idade ("dentro do nível"); R = [h(C0) − h(C4)] ÷ h(C0).
+Parcelas = Shapley ÷ [h(C0) − h(C4)], em % (τ1 EF / τ2 EM | EF / τ3 ingresso | EM / τ4 conclusão | ingresso). R′ =
+sensibilidade "só transições" (L4).
+
+{tab(["Grupo", "Janela", "Escala", "h(C0)", "h(C4)", "R [IC]", "Classe (§5)", "Parcelas τ1/τ2/τ3/τ4 (%)",
+      "Elo de maior contribuição", "H3", "R′"], l_c)}
+
+Negra, contribuições absolutas (mesma unidade de h):
+
+{tab(["Janela", "Escala", "Sequencial τ1/τ2/τ3/τ4", "Shapley τ1/τ2/τ3/τ4", "Maior − segundo (Shapley)",
+      "(τ3 + τ4) − (τ1 + τ2)"], l_sec)}
+
+Supressão (L6): células negras que falham {sup['Negra']['celulas_que_falham']} (Preta {sup['Preta']['celulas_que_falham']},
+peso contrafactual {f(100 * sup['Preta']['parcela_peso_C4_nelas'], 1)}%); nenhuma janela "frágil". Nenhuma célula vazia com
+brancos presentes (L5); nenhuma réplica de Rao–Wu com valor indefinido. EP de Rao–Wu ÷ EP linearizado de R:
+{f(razao_ep.min(), 2)} a {f(razao_ep.max(), 2)}.
+
+**Regras da §5 e hipóteses (§7–§8).**
+
+- Janela principal: R = {f(dp['PPML']['R'], 3)} {ic(*dp['PPML']['ic_R'], 3)} (PPML) e {f(dp['log']['R'], 3)}
+  {ic(*dp['log']['ic_R'], 3)} (log) → **"{dp['PPML']['classe']}" nas duas escalas**. **H1 refutada; H2 não
+  refutada.** **H4 {dec['H4']['H4']}** (mesma classe nas duas escalas).
+- 2016 (mesma regra, ao lado): PPML {f(d16['PPML']['R'], 3)} {ic(*d16['PPML']['ic_R'], 3)} → "{d16['PPML']['classe']}";
+  log {f(d16['log']['R'], 3)} → "{d16['log']['classe']}". Em 2016 as escalas discordam.
+- Elo de maior contribuição, janela principal: **{dp['PPML']['elo_identificado']}** nas duas escalas → **H3
+  {dp['PPML']['H3']}**. Em log, porém, a soma τ3 + τ4 é menor que τ1 + τ2
+  ({f(dp['log']['superior_menos_basica'], 3)}, EP {f(dp['log']['ep_superior_menos_basica'], 3)}): o maior elo único é o
+  ingresso, mas a educação básica junta pesa mais nessa escala. Em 2016 o maior elo é τ1 (H3 refutada nessa janela).
+- [INFERIDO] De 2016 para 2025–26, a parte "dentro do nível" quase não muda (h(C4) {f(d16['PPML']['h4'], 1)}% →
+  {f(dp['PPML']['h4'], 1)}%); o que cai é a parte associada ao EF (τ1, {f(caminho(J16, 'Negra', 'PPML').loc[('shap', 'τ1'), 'estimativa'], 1)} →
+  {f(parc_p.loc[('shap', 'τ1'), 'estimativa'], 1)} p.p. no Shapley). Corte repetido: isso mistura coortes (§9).
+- R′ ≈ R em todas as linhas: atribuir as repartições s1/s2 aos elos (L4) não muda a leitura.
+
+**FDR (BH 5%, 18 testes, L9):** {int(fdr['rejeita'].sum())} de {len(fdr)} rejeitam (maior q {sci(fdr['q_bh'].max())});
+nenhuma classe depende de teste não rejeitado. **EMD** (2,80 × EP): R {f(2.8 * dp['PPML']['ep_R'], 3)} (PPML) e
+{f(2.8 * dp['log']['ep_R'], 3)} (log); hiato do superior completo {f(nivel(P, 7, 'PPML', 'emd'), 1)}% (PPML).
+
+**Verificação (regra 3):** {int(ok.sum())} de {len(ver)} dentro da tolerância (maior diferença pontual
+{sci(ver.loc[ver['tolerancia'] == 1e-9, 'diferenca'].max())}; somas {sci(ver.loc[ver['tolerancia'] == 1e-12, 'diferenca'].max())};
+EP relativo {sci(ver.loc[ver['tolerancia'] == 1e-6, 'diferenca'].max())}): hiato PPML por nível em DuckDB SQL e por GLM
+Poisson do statsmodels; hiato log por nível em SQL; h(C4) por reponderação linha a linha; somas sequencial e Shapley;
+âncora 2026T2 18+ = R8.3.1 (65,66%); EP de h(C0) log por influência linha a linha; % sobrequalificado em SQL. Sem
+segundo cálculo: Shapley e sequencial por elo (só a soma), EPs de Rao–Wu, quantis, reponderados por faixa × sexo ×
+região, Preta e Parda.
+"""
+    sec11 = f"""
+{PROPOSTA}
+
+- Trilha × dentro do nível (PPML): "Entre ocupados de 25 a 64 anos com renda (2025T3–2026T2), a renda média dos
+  brancos é {f(dp['PPML']['h0'], 0)}% maior que a dos negros. Numa conta descritiva que dá aos negros, em cada idade, a
+  distribuição de instrução dos brancos, a diferença cai para {f(dp['PPML']['h4'], 0)}%: cerca de
+  {f(100 * dp['PPML']['R'], 0)}% do hiato acompanha a diferença de instrução e cerca de {f(100 - 100 * dp['PPML']['R'], 0)}%
+  fica entre pessoas do mesmo nível." Não é "o que aconteceria se". [VERIFICADO]
+- Mesma leitura em log, em frase separada: "Na média do logaritmo da renda, a parte que acompanha a instrução é cerca de
+  {f(100 * dp['log']['R'], 0)}%." [VERIFICADO]
+- Elo: "Na trilha, o ingresso no superior (entre quem terminou o médio) é o elo com a maior parcela associada ao hiato de
+  renda (cerca de {f(100 * parc_p.loc[('parc', 'τ3'), 'estimativa'], 0)}% da parte associada à instrução, PPML), seguido
+  da conclusão do fundamental." Em log, dizer junto que a educação básica (τ1 + τ2) soma mais que o superior (τ3 + τ4).
+  [VERIFICADO]
+- Mesmo diploma: "Entre diplomados, a renda média dos brancos é {f(nivel(P, 7, 'PPML'), 0)}% maior; nos níveis
+  intermediários, de {f(min(nivel(P, c, 'PPML') for c in (3, 4, 5, 6)), 0)}% a {f(max(nivel(P, c, 'PPML') for c in (3, 4, 5, 6)), 0)}%.
+  No topo dos diplomados, o percentil 90 da renda dos brancos é {f(q90['razao_pct'], 0)}% maior que o dos negros." E: "{f(sp['% Negra'], 0)}% dos diplomados negros trabalham em
+  ocupações abaixo do nível do diploma, contra {f(sp['% Branca'], 0)}% dos brancos." [VERIFICADO]
+- Tempo: "Em 2016 a conta dava cerca de metade (escala de médias); a parte entre pessoas do mesmo nível ficou parecida,
+  e o que encolheu foi a parte associada ao fundamental." [INFERIDO; corte repetido]
+- Proibido (§12): "explicado por"/"devido à escolaridade"; "se tivessem a escolaridade dos brancos ganhariam X"; chamar
+  a parte dentro do nível de discriminação ou de ausência dela.
+- Ponto de parada: dentro do nível, a PNADC não vê qualidade da escola, curso, instituição, rede de contatos nem o
+  tratamento no mercado de trabalho; "dentro do nível" não é "mesma educação". Seria preciso ligar, por pessoa, a
+  trajetória escolar (Censo Escolar/Censo Superior: escola, curso, IES) ao vínculo e salário (RAIS) — acesso restrito
+  [a confirmar].
+"""
+    if "EF7" in APROVADA:
+        sec11 = sec11.replace(PROPOSTA, APROVADA["EF7"])
+    escrever("EF7", sec10, sec11)
+
+
 Z95 = 1.959963984540054
-FICHAS = {"EF1": ef1, "EF2": ef2, "EF3": ef3, "EF4": ef4, "EF5": ef5, "EF6": ef6}
+FICHAS = {"EF1": ef1, "EF2": ef2, "EF3": ef3, "EF4": ef4, "EF5": ef5, "EF6": ef6, "EF7": ef7}
 
 if __name__ == "__main__":
     for nome in (sys.argv[1:] or list(FICHAS)):

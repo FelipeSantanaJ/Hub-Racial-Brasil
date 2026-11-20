@@ -89,11 +89,152 @@ nas duas escalas.
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+<!-- r8f5:ef7:inicio -->
+Gerado por `src/auditoria/r8_f5_fichas.py` a partir de `docs/auditoria/r8_f5_ef7_*.csv` (leituras L1–L11 na §13:
+981f1d0; código e verificação commitados antes de rodar: 5694436). P1 da manchete, 25–64 anos, Branca × Negra;
+731.991 pessoas-trimestre em 2025T3–2026T2 (25.430 UPAs) e 754.873 em 2016;
+nenhuma sem `VD3004`. PPML = M_B ÷ M_N − 1 (%, razão de médias aritméticas); log = L̄_B − L̄_N (lp). As duas escalas
+nunca na mesma frase.
+
+**A. EF7.1 — hiato bruto por nível (Negra; IC 95% linearizado, Estrato/UPA).** "Reponderado" = negros com a
+distribuição de faixa × sexo × grande região dos brancos **dentro do nível** (descritivo, não "controle"; nenhuma
+célula fora do suporte).
+
+| Nível (VD3004) | PPML 2025–26 (%) | log 2025–26 (lp) | PPML 2016 (%) | log 2016 (lp) | Reponderado PPML 2025–26 | Reponderado log 2025–26 |
+|---|---|---|---|---|---|---|
+| Todos (C0) | 67,6 [64,5; 70,8] | 0,446 [0,433; 0,459] | 77,3 [71,3; 83,3] | 0,494 [0,475; 0,514] | — | — |
+| Sem instrução | 49,3 [38,5; 60,0] | 0,367 [0,307; 0,427] | 49,9 [40,6; 59,1] | 0,327 [0,283; 0,371] | 29,9 (EP 4,7) | 0,188 (EP 0,028) |
+| Fundamental incompleto | 30,5 [27,5; 33,5] | 0,265 [0,248; 0,282] | 32,8 [30,7; 34,9] | 0,294 [0,282; 0,307] | 16,1 (EP 1,4) | 0,109 (EP 0,008) |
+| Fundamental completo | 31,7 [17,5; 45,9] | 0,226 [0,200; 0,252] | 27,7 [25,0; 30,4] | 0,238 [0,221; 0,254] | 17,3 (EP 6,5) | 0,075 (EP 0,012) |
+| Médio incompleto | 23,6 [13,8; 33,3] | 0,246 [0,219; 0,272] | 29,3 [25,5; 33,1] | 0,244 [0,220; 0,269] | 13,3 (EP 4,0) | 0,118 (EP 0,012) |
+| Médio completo | 27,8 [25,5; 30,0] | 0,222 [0,209; 0,234] | 30,1 [27,4; 32,8] | 0,246 [0,233; 0,259] | 18,0 (EP 1,0) | 0,117 (EP 0,006) |
+| Superior incompleto | 25,5 [20,6; 30,3] | 0,203 [0,176; 0,230] | 34,3 [27,0; 41,6] | 0,263 [0,224; 0,302] | 18,1 (EP 2,3) | 0,118 (EP 0,014) |
+| Superior completo | 43,0 [39,4; 46,6] | 0,313 [0,295; 0,331] | 46,0 [39,1; 52,8] | 0,335 [0,305; 0,365] | 38,0 (EP 1,8) | 0,263 (EP 0,009) |
+
+Todos os níveis passam a supressão (n_kish ≥ 1.267; CV ≤
+15,9%).
+
+Quantis da renda dentro do nível (Rao–Wu 200; IC percentil). Os valores redondos (R$ 1.000, 2.500, 4.000) são
+amontoamento de declaração (heaping): IC estreito nesses pontos não é precisão.
+
+| Janela | Nível | Quantil | Q Branca (R$) | Q Negra (R$) | Q_B ÷ Q_N − 1 (%) | ln Q_B − ln Q_N |
+|---|---|---|---|---|---|---|
+| 2025T3–2026T2 | Superior completo | P10 | 2059 | 1631 | 26,2 [24,6; 27,4] | 0,233 [0,220; 0,243] |
+| 2025T3–2026T2 | Superior completo | P50 | 5140 | 4000 | 28,5 [27,5; 30,3] | 0,251 [0,243; 0,265] |
+| 2025T3–2026T2 | Superior completo | P90 | 15608 | 10405 | 50,0 [48,6; 56,1] | 0,405 [0,396; 0,445] |
+| 2025T3–2026T2 | Médio completo | P10 | 1551 | 1000 | 55,1 [52,2; 55,6] | 0,439 [0,420; 0,442] |
+| 2025T3–2026T2 | Médio completo | P50 | 2500 | 2036 | 22,8 [22,6; 25,0] | 0,205 [0,204; 0,223] |
+| 2025T3–2026T2 | Médio completo | P90 | 5201 | 4162 | 25,0 [23,9; 25,2] | 0,223 [0,214; 0,225] |
+| 2016 | Superior completo | P10 | 2040 | 1593 | 28,0 [24,3; 31,1] | 0,247 [0,217; 0,271] |
+| 2016 | Superior completo | P50 | 5011 | 3956 | 26,7 [25,3; 31,9] | 0,236 [0,225; 0,277] |
+| 2016 | Superior completo | P90 | 16483 | 11000 | 49,8 [43,9; 66,7] | 0,404 [0,364; 0,511] |
+| 2016 | Médio completo | P10 | 1404 | 1083 | 29,7 [25,4; 39,2] | 0,260 [0,226; 0,331] |
+| 2016 | Médio completo | P50 | 2437 | 1924 | 26,6 [24,8; 27,3] | 0,236 [0,222; 0,241] |
+| 2016 | Médio completo | P90 | 5640 | 4295 | 31,3 [25,0; 35,7] | 0,272 [0,223; 0,305] |
+
+Sobrequalificação de diplomados (superior completo, `VD4011`; D2.4):
+
+| Janela | Definição | % Branca | % Negra | Negra − Branca bruta (p.p.) | Reponderada (p.p.) |
+|---|---|---|---|---|---|
+| 2025T3–2026T2 | principal: grupos 04–09 | 24,7 | 31,0 | 6,3 (EP 0,4) | 6,8 (EP 0,5) |
+| 2025T3–2026T2 | antiga: só grupo 09 | 1,0 | 2,0 | 1,1 (EP 0,1) | 1,3 (EP 0,1) |
+| 2025T3–2026T2 | estrita: grupos 03–09 | 37,5 | 44,4 | 6,9 (EP 0,5) | 7,7 (EP 0,5) |
+| 2016 | principal: grupos 04–09 | 20,7 | 26,2 | 5,5 (EP 0,5) | 6,8 (EP 0,6) |
+| 2016 | antiga: só grupo 09 | 0,9 | 1,6 | 0,8 (EP 0,1) | 0,7 (EP 0,1) |
+| 2016 | estrita: grupos 03–09 | 33,5 | 39,2 | 5,6 (EP 0,6) | 7,6 (EP 0,7) |
+
+**B. EF7.2 — caminhos descritivos (DFL elo a elo; IC de Rao–Wu 200, L7).** h(C0) = hiato observado; h(C4) = hiato
+com a distribuição de instrução dos brancos em cada faixa de idade ("dentro do nível"); R = [h(C0) − h(C4)] ÷ h(C0).
+Parcelas = Shapley ÷ [h(C0) − h(C4)], em % (τ1 EF / τ2 EM | EF / τ3 ingresso | EM / τ4 conclusão | ingresso). R′ =
+sensibilidade "só transições" (L4).
+
+| Grupo | Janela | Escala | h(C0) | h(C4) | R [IC] | Classe (§5) | Parcelas τ1/τ2/τ3/τ4 (%) | Elo de maior contribuição | H3 | R′ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Negra | 2025T3–2026T2 | PPML | 67,6 | 35,9 | 0,469 [0,453; 0,486] | A maior parte fica dentro do nível | 30 / 14 / 51 / 6 | τ3 | não refutada | 0,469 |
+| Negra | 2025T3–2026T2 | log | 0,446 | 0,256 | 0,427 [0,416; 0,438] | A maior parte fica dentro do nível | 38 / 15 / 43 / 5 | τ3 | não refutada | 0,425 |
+| Negra | 2016 | PPML | 77,3 | 36,8 | 0,524 [0,503; 0,545] | A maior parte acompanha a trilha | 42 / 14 / 38 / 6 | τ1 | refutada | 0,521 |
+| Negra | 2016 | log | 0,494 | 0,269 | 0,455 [0,444; 0,466] | A maior parte fica dentro do nível | 54 / 13 / 29 / 4 | τ1 | refutada | 0,444 |
+| Preta | 2025T3–2026T2 | PPML | 75,2 | 43,7 | 0,419 [0,395; 0,442] | A maior parte fica dentro do nível | 28 / 11 / 53 / 8 | τ3 | não refutada | 0,418 |
+| Preta | 2025T3–2026T2 | log | 0,458 | 0,276 | 0,398 [0,382; 0,413] | A maior parte fica dentro do nível | 36 / 13 / 45 / 6 | τ3 | não refutada | 0,395 |
+| Preta | 2016 | PPML | 80,8 | 43,4 | 0,463 [0,433; 0,494] | A maior parte fica dentro do nível | 39 / 14 / 41 / 6 | não identificado | refutada (pelo grupo) | 0,460 |
+| Preta | 2016 | log | 0,470 | 0,269 | 0,427 [0,406; 0,448] | A maior parte fica dentro do nível | 49 / 13 / 32 / 5 | τ1 | refutada | 0,417 |
+| Parda | 2025T3–2026T2 | PPML | 65,7 | 34,0 | 0,482 [0,464; 0,500] | comparáveis | 30 / 14 / 50 / 6 | τ3 | não refutada | 0,481 |
+| Parda | 2025T3–2026T2 | log | 0,443 | 0,250 | 0,435 [0,423; 0,447] | A maior parte fica dentro do nível | 38 / 15 / 42 / 4 | τ3 | não refutada | 0,432 |
+| Parda | 2016 | PPML | 76,6 | 35,6 | 0,536 [0,514; 0,557] | A maior parte acompanha a trilha | 43 / 14 / 38 / 5 | τ1 | refutada | 0,532 |
+| Parda | 2016 | log | 0,499 | 0,270 | 0,460 [0,448; 0,471] | A maior parte fica dentro do nível | 54 / 13 / 28 / 4 | τ1 | refutada | 0,449 |
+
+Negra, contribuições absolutas (mesma unidade de h):
+
+| Janela | Escala | Sequencial τ1/τ2/τ3/τ4 | Shapley τ1/τ2/τ3/τ4 | Maior − segundo (Shapley) | (τ3 + τ4) − (τ1 + τ2) |
+|---|---|---|---|---|---|
+| 2025T3–2026T2 | PPML | 9,3 / 4,1 / 16,2 / 2,1 | 9,4 / 4,3 / 16,1 / 1,9 | 6,7 (EP 0,4) | 4,3 (EP 0,5) |
+| 2025T3–2026T2 | log | 0,065 / 0,026 / 0,088 / 0,012 | 0,072 / 0,028 / 0,081 / 0,009 | 0,009 (EP 0,002) | −0,010 (EP 0,002) |
+| 2016 | PPML | 16,8 / 5,4 / 15,7 / 2,6 | 17,1 / 5,6 / 15,5 / 2,2 | 1,7 (EP 0,4) | −5,1 (EP 0,5) |
+| 2016 | log | 0,109 / 0,028 / 0,074 / 0,013 | 0,120 / 0,030 / 0,065 / 0,009 | 0,055 (EP 0,002) | −0,076 (EP 0,003) |
+
+Supressão (L6): células negras que falham 0 (Preta 2,
+peso contrafactual 0,8%); nenhuma janela "frágil". Nenhuma célula vazia com
+brancos presentes (L5); nenhuma réplica de Rao–Wu com valor indefinido. EP de Rao–Wu ÷ EP linearizado de R:
+1,00 a 1,08.
+
+**Regras da §5 e hipóteses (§7–§8).**
+
+- Janela principal: R = 0,469 [0,453; 0,486] (PPML) e 0,427
+  [0,416; 0,438] (log) → **"A maior parte fica dentro do nível" nas duas escalas**. **H1 refutada; H2 não
+  refutada.** **H4 refutada** (mesma classe nas duas escalas).
+- 2016 (mesma regra, ao lado): PPML 0,524 [0,503; 0,545] → "A maior parte acompanha a trilha";
+  log 0,455 → "A maior parte fica dentro do nível". Em 2016 as escalas discordam.
+- Elo de maior contribuição, janela principal: **τ3** nas duas escalas → **H3
+  não refutada**. Em log, porém, a soma τ3 + τ4 é menor que τ1 + τ2
+  (−0,010, EP 0,002): o maior elo único é o
+  ingresso, mas a educação básica junta pesa mais nessa escala. Em 2016 o maior elo é τ1 (H3 refutada nessa janela).
+- [INFERIDO] De 2016 para 2025–26, a parte "dentro do nível" quase não muda (h(C4) 36,8% →
+  35,9%); o que cai é a parte associada ao EF (τ1, 17,1 →
+  9,4 p.p. no Shapley). Corte repetido: isso mistura coortes (§9).
+- R′ ≈ R em todas as linhas: atribuir as repartições s1/s2 aos elos (L4) não muda a leitura.
+
+**FDR (BH 5%, 18 testes, L9):** 18 de 18 rejeitam (maior q 2,2e−02);
+nenhuma classe depende de teste não rejeitado. **EMD** (2,80 × EP): R 0,023 (PPML) e
+0,016 (log); hiato do superior completo 5,1% (PPML).
+
+**Verificação (regra 3):** 61 de 61 dentro da tolerância (maior diferença pontual
+4,7e−13; somas 7,1e−15;
+EP relativo 2,4e−09): hiato PPML por nível em DuckDB SQL e por GLM
+Poisson do statsmodels; hiato log por nível em SQL; h(C4) por reponderação linha a linha; somas sequencial e Shapley;
+âncora 2026T2 18+ = R8.3.1 (65,66%); EP de h(C0) log por influência linha a linha; % sobrequalificado em SQL. Sem
+segundo cálculo: Shapley e sequencial por elo (só a soma), EPs de Rao–Wu, quantis, reponderados por faixa × sexo ×
+região, Preta e Parda.
+<!-- r8f5:ef7:fim -->
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+<!-- r8f5:ef7:s11:inicio -->
+Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+
+- Trilha × dentro do nível (PPML): "Entre ocupados de 25 a 64 anos com renda (2025T3–2026T2), a renda média dos
+  brancos é 68% maior que a dos negros. Numa conta descritiva que dá aos negros, em cada idade, a
+  distribuição de instrução dos brancos, a diferença cai para 36%: cerca de
+  47% do hiato acompanha a diferença de instrução e cerca de 53%
+  fica entre pessoas do mesmo nível." Não é "o que aconteceria se". [VERIFICADO]
+- Mesma leitura em log, em frase separada: "Na média do logaritmo da renda, a parte que acompanha a instrução é cerca de
+  43%." [VERIFICADO]
+- Elo: "Na trilha, o ingresso no superior (entre quem terminou o médio) é o elo com a maior parcela associada ao hiato de
+  renda (cerca de 51% da parte associada à instrução, PPML), seguido
+  da conclusão do fundamental." Em log, dizer junto que a educação básica (τ1 + τ2) soma mais que o superior (τ3 + τ4).
+  [VERIFICADO]
+- Mesmo diploma: "Entre diplomados, a renda média dos brancos é 43% maior; nos níveis
+  intermediários, de 24% a 32%.
+  No topo dos diplomados, o percentil 90 da renda dos brancos é 50% maior que o dos negros." E: "31% dos diplomados negros trabalham em
+  ocupações abaixo do nível do diploma, contra 25% dos brancos." [VERIFICADO]
+- Tempo: "Em 2016 a conta dava cerca de metade (escala de médias); a parte entre pessoas do mesmo nível ficou parecida,
+  e o que encolheu foi a parte associada ao fundamental." [INFERIDO; corte repetido]
+- Proibido (§12): "explicado por"/"devido à escolaridade"; "se tivessem a escolaridade dos brancos ganhariam X"; chamar
+  a parte dentro do nível de discriminação ou de ausência dela.
+- Ponto de parada: dentro do nível, a PNADC não vê qualidade da escola, curso, instituição, rede de contatos nem o
+  tratamento no mercado de trabalho; "dentro do nível" não é "mesma educação". Seria preciso ligar, por pessoa, a
+  trajetória escolar (Censo Escolar/Censo Superior: escola, curso, IES) ao vínculo e salário (RAIS) — acesso restrito
+  [a confirmar].
+<!-- r8f5:ef7:s11:fim -->
 
 ## 12. Afirmações proibidas
 
