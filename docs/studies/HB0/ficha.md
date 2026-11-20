@@ -129,7 +129,7 @@ Verificação independente (`r8_f6_verif_hb0.csv`): **6 de 6** dentro da tolerâ
 ## 11. Afirmações permitidas
 
 <!-- r8f6:hb0:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("as propostas que precisão da minha aprovação estão aprovadas"; ver seção 14). Texto público só na Fase 8.
 
 1. "No Censo 2022, a cor ficou sem resposta ou foi imputada pelo IBGE em menos de 0,02% dos moradores; na PNADC, em menos
    de 0,05%." (nunca "a cor imputada é autodeclarada")
@@ -151,4 +151,4 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 ## 14. Decisões do Felipe
 
-_(só com o que ele disser)_
+- 20/11/2026 — "as propostas que precisão da minha aprovação estão aprovadas" → §11 aprovada como redigida (texto gerado por `r8_f6_fichas.py`, `APROVADA["HB0"]`). Texto público só na Fase 8.

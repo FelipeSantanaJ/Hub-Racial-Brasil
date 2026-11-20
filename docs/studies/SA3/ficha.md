@@ -153,7 +153,7 @@ Verificação independente (`r8_f6_verif_sa3.csv`): **24 de 24** dentro da toler
 ## 11. Afirmações permitidas
 
 <!-- r8f6:sa3:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("as propostas que precisão da minha aprovação estão aprovadas"; ver seção 14). Texto público só na Fase 8.
 
 1. "Na PNS 2019, 7% dos adultos negros e 5% dos brancos avaliavam a própria saúde como
    ruim ou muito ruim; a diferença se mantém entre pessoas de mesma idade, sexo e UF." (sempre "avaliavam"; nunca
@@ -182,4 +182,4 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 ## 14. Decisões do Felipe
 
-_(só com o que ele disser)_
+- 20/11/2026 — "as propostas que precisão da minha aprovação estão aprovadas" → §11 aprovada como redigida (texto gerado por `r8_f6_fichas.py`, `APROVADA["SA3"]`). Texto público só na Fase 8.

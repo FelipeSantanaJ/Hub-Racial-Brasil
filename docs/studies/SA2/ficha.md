@@ -217,7 +217,7 @@ um deles como < 1 ano por outro campo [HIPÓTESE]). As cinco cores batem exatame
 ## 11. Afirmações permitidas
 
 <!-- r8f6:sa2:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("as propostas que precisão da minha aprovação estão aprovadas"; ver seção 14). Texto público só na Fase 8.
 
 1. "Em 2024, 77% das mães negras e 85% das brancas fizeram 7 ou mais consultas de
    pré-natal. Comparando mães da mesma UF e da mesma faixa de idade, a diferença cai de 8,3 para
@@ -255,3 +255,4 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
   2023 + 2024, UF-anos > 10% fora; série nacional só 2023–2024; 2015–2022 só por UF, descritivo. Decidido antes de rodar.
 - 20/11/2026 — Desvio 61 (1 óbito sem cor em 2023, parquet × TabNet): "siga com suas recomendações" → (a) diferença de
   definição registrada, nada regerado. §11 segue como proposta (sem aprovação explícita).
+- 20/11/2026 — "as propostas que precisão da minha aprovação estão aprovadas" → §11 aprovada como redigida (texto gerado por `r8_f6_fichas.py`, `APROVADA["SA2"]`). Texto público só na Fase 8.

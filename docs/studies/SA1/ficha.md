@@ -269,7 +269,7 @@ TabNet/DATASUS (tolerância 0; cópia em `docs/auditoria/r8_f6_sa1_tabnet_2022.t
 ## 11. Afirmações permitidas
 
 <!-- r8f6:sa1:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("as propostas que precisão da minha aprovação estão aprovadas"; ver seção 14). Texto público só na Fase 8.
 
 1. "Em 2022, a taxa de mortalidade (todas as causas) registrada para pessoas negras foi 5% menor que a
    de pessoas brancas depois de padronizar por idade e sexo (razão 0,95); sem padronizar, 29%
@@ -303,3 +303,4 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 - 20/11/2026 — Desvio 59 (sobreposição de "persiste" e "acompanha a composição" no §5): "siga com suas recomendações" →
   (c) rótulo próprio "persiste, dentro da margem de ±5%", sem H1/H2/H3 e sem frase pública (circulatórias). Decisão tomada
   depois de ver o resultado; marcada como tal. §11 segue como proposta (sem aprovação explícita).
+- 20/11/2026 — "as propostas que precisão da minha aprovação estão aprovadas" → §11 aprovada como redigida (texto gerado por `r8_f6_fichas.py`, `APROVADA["SA1"]`). Texto público só na Fase 8.

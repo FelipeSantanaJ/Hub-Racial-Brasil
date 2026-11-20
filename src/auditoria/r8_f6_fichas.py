@@ -19,6 +19,8 @@ E = R / "docs" / "studies"
 PROPOSTA = "Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8."
 APROVADA: dict[str, str] = {
     "HB1": 'Aprovada pelo Felipe em 20/11/2026 ("§11 do HB1 aprovada"; ver seção 14). Texto público só na Fase 8.',
+    **{k: ('Aprovada pelo Felipe em 20/11/2026 ("as propostas que precisão da minha aprovação estão aprovadas"; '
+           'ver seção 14). Texto público só na Fase 8.') for k in ("SA0", "HB0", "VI0", "SA1", "SA2", "SA3")},
 }
 SIGLA = {"11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO", "21": "MA", "22": "PI",
          "23": "CE", "24": "RN", "25": "PB", "26": "PE", "27": "AL", "28": "SE", "29": "BA", "31": "MG", "32": "ES",
@@ -46,6 +48,8 @@ def ufs(s) -> str:
 def escrever(ficha: str, sec10: str, sec11: str) -> None:
     p = E / ficha / "ficha.md"
     s = p.read_text(encoding="utf-8")
+    if ficha in APROVADA:
+        sec11 = sec11.replace(PROPOSTA, APROVADA[ficha])
     for sec, txt, vazio, tit in (("", sec10, "_(a preencher depois de rodar)_", "## 10. Resultados"),
                                  (":s11", sec11, "_(proposta depois dos resultados; decisão do Felipe)_",
                                   "## 11. Afirmações permitidas")):

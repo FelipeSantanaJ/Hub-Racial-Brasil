@@ -163,7 +163,7 @@ Verificação independente (`r8_f6_verif_qualidade.csv`): **16 de 16** dentro da
 ## 11. Afirmações permitidas
 
 <!-- r8f6:sa0:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("as propostas que precisão da minha aprovação estão aprovadas"; ver seção 14). Texto público só na Fase 8.
 
 1. "Em 2022, o SIM e o SINASC tinham no máximo 2,6% de registros sem cor nos grupos de causa e nos nascidos
    vivos; nos óbitos de menores de 1 ano, 6,1%." (dizer "completude", nunca "confiável")
@@ -188,4 +188,4 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 ## 14. Decisões do Felipe
 
-_(só com o que ele disser)_
+- 20/11/2026 — "as propostas que precisão da minha aprovação estão aprovadas" → §11 aprovada como redigida (texto gerado por `r8_f6_fichas.py`, `APROVADA["SA0"]`). Texto público só na Fase 8.
