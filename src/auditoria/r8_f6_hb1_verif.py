@@ -96,8 +96,9 @@ def main() -> None:
                    "publicado": pub(dom, "esgoto_adequado", "Negra"),
                    "independente": media_sql(con, "esgoto", "Negra", dom=True), "tolerancia": 1e-9})
     out = pd.DataFrame(linhas)
-    out["diferenca"] = (out["publicado"] - out["independente"]).abs()
-    out["resultado"] = np.where(out["diferenca"] <= out["tolerancia"], "ok", "DIVERGE")
+    out.insert(0, "ficha", "HB1")
+    out["dif"] = (out["publicado"] - out["independente"]).abs()
+    out["resultado"] = np.where(out["dif"] <= out["tolerancia"], "ok", "DIVERGE")
     out.to_csv(SAIDA, index=False, encoding="utf-8")
     print(out.to_string(index=False))
     print(f"{(out['resultado'] == 'ok').sum()}/{len(out)} ok")

@@ -128,8 +128,9 @@ def vintage2025() -> pd.DataFrame:
             linhas.append({"variavel": c, "v1": f"{c}_v1" in ambos, "v2": f"{c}_v2" in ambos, "so_v1": np.nan,
                            "so_v2": np.nan, "diferentes": np.nan})
             continue
-        a = ambos[f"{c}_v1"].astype(str).str.strip().replace({"nan": "", "None": "", "<NA>": ""})
-        b = ambos[f"{c}_v2"].astype(str).str.strip().replace({"nan": "", "None": "", "<NA>": ""})
+        # vazio × vazio é igual (a 1ª rodada comparava NaN com NaN como diferente; corrigido 20/11/2026)
+        a = ambos[f"{c}_v1"].astype(object).where(ambos[f"{c}_v1"].notna(), "").astype(str).str.strip()
+        b = ambos[f"{c}_v2"].astype(object).where(ambos[f"{c}_v2"].notna(), "").astype(str).str.strip()
         if c in ("V1032", "V2001", "S01006", "S01011A", "S01011B"):
             a = pd.to_numeric(a, errors="coerce")
             b = pd.to_numeric(b, errors="coerce")
