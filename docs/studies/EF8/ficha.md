@@ -81,11 +81,178 @@ entre fichas sobre o elo dominante impede decidir e é dito assim.
 
 ## 10. Resultados
 
-(Preenchido depois de rodar.)
+<!-- r8f5:ef8:inicio -->
+Gerado por `src/auditoria/r8_f5_fichas.py` a partir de `r8_f5_ef8_*.csv/json` (que `r8_f5_ef8.py` monta dos
+CSV/JSON de EF1–EF7, leituras L1–L10 da §13). Nada estimado de novo. Cada linha na escala da origem; **nenhuma soma
+entre linhas**. "Fator mais associado" = menor R (diferença condicional ÷ bruta) entre as análises da L4 com classe
+decidida; é associação, não causa (regra 4).
+
+**Mapa do funil — janela principal 2025T3–2026T2** (S = salário, EF7, P1 da manchete, 25–64):
+
+| Elo | Diferença Branca − Negra [IC 95%] | ln-razão [IC] · EF1 | Classe da diferença | Classe da evidência | Fator mais associado (R = condicional ÷ bruta) | Ponto de parada |
+|---|---|---|---|---|---|---|
+| T0 acesso: frequenta (6–14) | 0,0 p.p. [−0,1; 0,1] | 0,000 [−0,001; 0,001] · igual | descritiva | **descritiva** | nenhum testado | PP EF1 |
+| P permanência: frequenta \| EF e EM incompleto (15–17) | 0,6 p.p. [−0,5; 1,6] | 0,006 [−0,005; 0,017] · igual | descritiva | **descritiva** | nenhum testado | PP EF1 |
+| τ1 conclusão do EF aos 16 | 7,0 p.p. [5,6; 8,4] | 0,081 [0,065; 0,097] · difere | descritiva | **não identificada** | nenhum decidido | PP EF3, EF5 |
+| τ2 EM \| EF, aos 19 | 10,8 p.p. [9,0; 12,6] | 0,138 [0,114; 0,161] · difere | descritiva | **associacional** | origem (escolaridade e ocupação dos pais, UF e área aos 15; S4) — R 0,571, persiste (EF4; nível acumulado, 25–64, PNAD 2014) | PP EF3, EF4, EF5 |
+| τ3 ingresso no superior \| EM, 18–24 | 17,8 p.p. [16,6; 19,0] | 0,430 [0,402; 0,459] · difere | descritiva | **associacional** | renda domiciliar per capita (terços de VD5008) — R 0,666, não suficiente (EF5 R4; o próprio elo) | PP EF5, EF6 |
+| τ4 conclusão do superior \| ingresso, 25–29 | 11,8 p.p. [9,9; 13,6] | 0,180 [0,151; 0,209] · difere | descritiva | **associacional** | origem (escolaridade e ocupação dos pais, UF e área aos 15; S4) — R 0,638, persiste (EF4; nível acumulado, 25–64, PNAD 2014) | PP EF6, EF4 |
+| S salário: hiato de renda, P1 da manchete, 25–64 | 67,6% [64,6; 70,7] (PPML); 0,446 lp [0,434; 0,459] | R = 0,469 (PPML), 0,427 (log) | descritiva | **associacional** | instrução (trilha; maior elo Shapley τ3) — R 0,469, A maior parte fica dentro do nível (EF7; o próprio elo) | PP EF7 |
+
+**Mapa — 2016:**
+
+| Elo | Diferença Branca − Negra [IC 95%] | ln-razão [IC] · EF1 | Classe da diferença | Classe da evidência | Fator mais associado (R = condicional ÷ bruta) | Ponto de parada |
+|---|---|---|---|---|---|---|
+| T0 acesso: frequenta (6–14) | 0,4 p.p. [0,3; 0,6] | 0,004 [0,003; 0,006] · igual | descritiva | **descritiva** | nenhum testado | PP EF1 |
+| P permanência: frequenta \| EF e EM incompleto (15–17) | 1,5 p.p. [1,1; 2,0] | 0,016 [0,011; 0,021] · igual | descritiva | **descritiva** | nenhum testado | PP EF1 |
+| τ1 conclusão do EF aos 16 | 14,0 p.p. [12,5; 15,6] | 0,191 [0,169; 0,212] · difere | descritiva | **associacional** | rede × área × UF (dentro) — R 0,382, concentrado em rede/área (EF3; precursor (distorção idade-série)) | PP EF3, EF5 |
+| τ2 EM \| EF, aos 19 | 13,5 p.p. [11,6; 15,4] | 0,202 [0,173; 0,231] · difere | descritiva | **associacional** | origem (escolaridade e ocupação dos pais, UF e área aos 15; S4) — R 0,571, persiste (EF4; nível acumulado, 25–64, PNAD 2014) | PP EF3, EF4, EF5 |
+| τ3 ingresso no superior \| EM, 18–24 | 17,5 p.p. [16,3; 18,7] | 0,450 [0,420; 0,481] · difere | descritiva | **associacional** | renda domiciliar per capita (terços de VD5008) — R 0,551, não suficiente (EF5 R4; o próprio elo) | PP EF5, EF6 |
+| τ4 conclusão do superior \| ingresso, 25–29 | 12,5 p.p. [10,7; 14,3] | 0,201 [0,171; 0,232] · difere | descritiva | **associacional** | origem (escolaridade e ocupação dos pais, UF e área aos 15; S4) — R 0,638, persiste (EF4; nível acumulado, 25–64, PNAD 2014) | PP EF6, EF4 |
+| S salário: hiato de renda, P1 da manchete, 25–64 | 77,3% [71,4; 83,2] (PPML); 0,494 lp [0,475; 0,513] | R = 0,524 (PPML), 0,455 (log) | descritiva | **associacional** | instrução (trilha; maior elo Shapley τ1) — R 0,524, A maior parte acompanha a trilha (EF7; o próprio elo) | PP EF7 |
+
+Leitura das colunas: a diferença de cada elo é **descritiva** (sem condicionamento). A classe da evidência é a da
+linha (L6): associacional quando alguma análise ligada decidiu; não identificada quando as análises ligadas não
+decidiram; descritiva sem análise ligada. Nenhuma linha é quase-causal: o único desenho com variação exógena da
+fase (G1, cotas) tem saída C do C3 (não identificado) e fica em "outros testados" do τ3. EF4 (origem) entra em τ2 e
+τ4 como **nível acumulado aos 25–64 na PNAD 2014** — não é a transição do elo nem a janela da linha; está dito na
+coluna.
+
+**Elo dominante e decisão (§7–§8, L3 e L7):**
+
+| Janela | Elo dominante (ln N4, 25–29) | Decidido (IC da diferença ao 2º exclui 0) |
+|---|---|---|
+| 2012 | τ3 | sim |
+| 2016 | τ3 | sim |
+| 2025T3–2026T2 | τ3 | sim |
+
+Na janela principal, τ3 supera o 2º elo em 0,323 da parcela [0,261; 0,385]: **H2 (difusa)
+refutada**. A linha τ3 tem classe **associacional** (fator: renda domiciliar per capita (terços de VD5008)) →
+**H1 não refutada**. Conflitos que bloqueiam pela L7 (mesma pergunta, janela principal): 0.
+**Leitura alternativa da L7** (qualquer conflito c1–c2, em qualquer janela, bloqueia): não decidido (conflito em c1 2016, c2 2016, c2 2025T3-2026T2).
+A diferença entre as duas leituras é toda do EF7: no hiato de **renda**, a educação básica (τ1 + τ2) pesa mais que o
+superior em log nas duas janelas e em PPML em 2016, e o maior elo de 2016 é τ1. Na pergunta do EF1 (escolaridade), τ3
+é dominante nas três janelas.
+
+**Conflitos (L7; listados com as duas leituras, sem escolher):**
+
+| Checagem | Janela | Leitura A | Leitura B | Situação | Bloqueia a decisão? |
+|---|---|---|---|---|---|
+| c1 | 2025T3–2026T2 | EF1: elo dominante de ln(N4_B/N4_N) = τ3 | EF7 PPML: maior Shapley do hiato de renda = τ3 | consistente | não |
+| c2 | 2025T3–2026T2 | EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim | EF7 PPML: (τ3 + τ4) − (τ1 + τ2) = 4,31 [3,43; 5,19] | consistente | não |
+| c1 | 2025T3–2026T2 | EF1: elo dominante de ln(N4_B/N4_N) = τ3 | EF7 log: maior Shapley do hiato de renda = τ3 | consistente | não |
+| c2 | 2025T3–2026T2 | EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim | EF7 log: (τ3 + τ4) − (τ1 + τ2) = −0,0095 [−0,0140; −0,0050] | conflito | não |
+| c1 | 2016 | EF1: elo dominante de ln(N4_B/N4_N) = τ3 | EF7 PPML: maior Shapley do hiato de renda = τ1 | conflito | não |
+| c2 | 2016 | EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim | EF7 PPML: (τ3 + τ4) − (τ1 + τ2) = −5,06 [−6,03; −4,09] | conflito | não |
+| c1 | 2016 | EF1: elo dominante de ln(N4_B/N4_N) = τ3 | EF7 log: maior Shapley do hiato de renda = τ1 | conflito | não |
+| c2 | 2016 | EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim | EF7 log: (τ3 + τ4) − (τ1 + τ2) = −0,0756 [−0,0809; −0,0703] | conflito | não |
+| c3 | 2025T3–2026T2 | EF1: dominante = τ3 | EF6: acesso domina | consistente | não |
+| c3 | 2016 | EF1: dominante = τ3 | EF6: acesso domina | consistente | não |
+| c4 | 2016 | EF1: τ1 difere | EF3: distorção aparece no 3º EF | consistente | não |
+| c4 | 2025T3–2026T2 | EF1: τ1 difere | EF3: distorção aparece no 6º EF | consistente | não |
+| c5 | 2025T3–2026T2 | EF1: P igual | EF2,30: não refutada: b1 − b0 > 0 (IC excluindo 0) nas duas raças em 2 de 2 janelas | perguntas diferentes | não |
+| c5 | 2016 | EF1: P igual | EF2,30: não refutada: b1 − b0 > 0 (IC excluindo 0) nas duas raças em 2 de 2 janelas | perguntas diferentes | não |
+
+**Cadeia de porquês (regra 10), janela principal, elos que diferem:**
+
+| Elo | Nível | Pergunta | Dado | Hipótese | O que refutaria | Resultado |
+|---|---|---|---|---|---|---|
+| τ1 | 1 | O elo τ1 difere entre Branca e Negra? | EF1 | difere | IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7) | difere: 7,00 p.p. [5,59; 8,41] |
+| τ1 | 2 | Onde, na trajetória, a diferença do elo se forma? | EF3 parte A | regras das fichas de origem | ver ficha de origem | distorção aparece no 6º EF (nos anos finais) |
+| τ1 | 3 | Com que fator observado a diferença diminui mais? | EF2–EF6 | algum fator reduz a diferença a menos da metade | R da origem com classe 'persiste'/'não suficiente' | nenhum decidido — candidatas: EF3 distorção 2+, anos iniciais: R 0,4550 (indeterminado); EF3 distorção 2+, anos finais: R 0,3690 (indeterminado); EF5 R4 τ1 EF completo aos 16 (Visita 5 2025): R 0,6010 (indeterminado) |
+| τ1 | 4 | Por que esse fator (ou o resto) difere por raça? | nenhum nesta trilha | — | — | limite do dado: EF3+EF5 |
+| τ2 | 1 | O elo τ2 difere entre Branca e Negra? | EF1 | difere | IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7) | difere: 10,80 p.p. [8,97; 12,63] |
+| τ2 | 2 | Onde, na trajetória, a diferença do elo se forma? | EF3 parte A | regras das fichas de origem | ver ficha de origem | distorção aparece no 6º EF; dentro de rede × área × UF no médio: indeterminado |
+| τ2 | 3 | Com que fator observado a diferença diminui mais? | EF4 | algum fator reduz a diferença a menos da metade | R da origem com classe 'persiste'/'não suficiente' | origem (escolaridade e ocupação dos pais, UF e área aos 15; S4): R 0,5710 (persiste; nível acumulado, 25–64, PNAD 2014) |
+| τ2 | 4 | Por que esse fator (ou o resto) difere por raça? | nenhum nesta trilha | — | — | limite do dado: EF3+EF4+EF5 |
+| τ3 | 1 | O elo τ3 difere entre Branca e Negra? | EF1 | difere | IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7) | difere: 17,77 p.p. [16,56; 18,98] |
+| τ3 | 2 | Onde, na trajetória, a diferença do elo se forma? | EF6 | regras das fichas de origem | ver ficha de origem | acesso domina (s3 = 0,7020); segmentação baixa |
+| τ3 | 3 | Com que fator observado a diferença diminui mais? | EF5 R4 | algum fator reduz a diferença a menos da metade | R da origem com classe 'persiste'/'não suficiente' | renda domiciliar per capita (terços de VD5008): R 0,6660 (não suficiente; o próprio elo) |
+| τ3 | 4 | Por que esse fator (ou o resto) difere por raça? | nenhum nesta trilha | — | — | limite do dado: EF5+EF6 |
+| τ4 | 1 | O elo τ4 difere entre Branca e Negra? | EF1 | difere | IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7) | difere: 11,78 p.p. [9,92; 13,65] |
+| τ4 | 2 | Onde, na trajetória, a diferença do elo se forma? | EF6 | regras das fichas de origem | ver ficha de origem | evasão: não identificado pela declaração |
+| τ4 | 3 | Com que fator observado a diferença diminui mais? | EF4 | algum fator reduz a diferença a menos da metade | R da origem com classe 'persiste'/'não suficiente' | origem (escolaridade e ocupação dos pais, UF e área aos 15; S4): R 0,6380 (persiste; nível acumulado, 25–64, PNAD 2014) |
+| τ4 | 4 | Por que esse fator (ou o resto) difere por raça? | nenhum nesta trilha | — | — | limite do dado: EF6+EF4 |
+| S | 1 | O elo S difere entre Branca e Negra? | EF7 | difere | IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7) | difere (EF7: hiato > 0): 67,62% [64,55; 70,69] (PPML); 0,4462 lp |
+| S | 2 | Onde, na trajetória, a diferença do elo se forma? | EF7.1 | regras das fichas de origem | ver ficha de origem | hiato dentro do nível maior no superior completo (ver EF7 §10) |
+| S | 3 | Com que fator observado a diferença diminui mais? | EF7 | algum fator reduz a diferença a menos da metade | R da origem com classe 'persiste'/'não suficiente' | instrução (trilha; maior elo Shapley τ3): R 0,4690 (A maior parte fica dentro do nível; o próprio elo) |
+| S | 4 | Por que esse fator (ou o resto) difere por raça? | nenhum nesta trilha | — | — | limite do dado: EF7 |
+
+**Pontos de parada** (copiados da §11 aprovada de cada ficha; o de EF1 fixado na L8):
+
+- **PP EF1** (T0, P): a PNADC não vê o que vem antes do fundamental (pré-escola, alfabetização) nem a frequência efetiva; para T0/P seria preciso registro escolar com frequência por aluno
+- **PP EF3** (τ1, τ2): o fluxo individual por raça (reprovação, abandono, transição série a série do mesmo aluno) e a comparação dentro da mesma escola e série não existem no dado público (Desvio 38). O que seria preciso: microdado de matrícula com cor/raça e identificador de aluno (INEP, acesso restrito/SEDAP [a confirmar]). Disciplina, expectativa de professores e discriminação na escola não são observadas: lacuna, não ausência (EF5-R6).
+- **PP EF5** (τ1, τ2, τ3): nenhuma rival é testada causalmente; um "relevante" não exclui os outros nem se soma a eles; faltam registro escolar de disciplina por cor/raça, gravidez com data relativa ao abandono (painel) e homicídio no entorno da escola (lacuna, não fim da explicação).
+- **PP EF4** (τ2, τ4): a PNAD 2014 não observa qualidade da escola, rede, renda dos pais aos 15 nem discriminação; o suplemento só existe em 2014. O que seria preciso: um suplemento de mobilidade recente ou painel longitudinal com origem e trajetória escolar (lacuna, não fim da explicação).
+- **PP EF6** (τ3, τ4): o Censo Superior não acompanha o aluno (sem trajetória individual nem cor estável entre ingresso e conclusão); a PNADC não separa abandono de transferência nem diz o curso. Seria preciso o painel de alunos do INEP (trajetória por aluno, acesso restrito [a confirmar]) com a cor do ingresso fixada.
+- **PP EF7** (S): dentro do nível, a PNADC não vê qualidade da escola, curso, instituição, rede de contatos nem o tratamento no mercado de trabalho; "dentro do nível" não é "mesma educação". Seria preciso ligar, por pessoa, a trajetória escolar (Censo Escolar/Censo Superior: escola, curso, IES) ao vínculo e salário (RAIS) — acesso restrito [a confirmar].
+
+**O que exige dado novo** (união dos itens acima; pedidos [a confirmar]):
+
+| Fonte | Dado que falta | Pedido |
+|---|---|---|
+| EF1 | registro escolar com frequência por aluno (pré-escola e EF) | INEP: microdado de matrícula identificado [a confirmar] |
+| EF3 | microdado de matrícula com cor/raça e identificador de aluno (fluxo individual, mesma escola e série) | INEP, acesso restrito/SEDAP [a confirmar] |
+| EF4 | suplemento de mobilidade recente ou painel longitudinal com origem e trajetória escolar | IBGE (novo suplemento) [a confirmar] |
+| EF5 | registro escolar de disciplina por cor/raça | INEP/redes estaduais [a confirmar] |
+| EF5 | gravidez com data relativa ao abandono (painel) | ligação SINASC × matrícula [a confirmar] |
+| EF5 | homicídio no entorno da escola | SIM georreferenciado × Censo Escolar [a confirmar] |
+| EF6 | painel de alunos do Censo Superior com a cor do ingresso fixada | INEP, acesso restrito [a confirmar] |
+| EF7 | trajetória escolar (escola, curso, IES) ligada por pessoa a vínculo e salário (RAIS) | INEP + MTE, acesso restrito [a confirmar] |
+
+**Diagrama** (gerado do `r8_f5_ef8_mapa.csv`, janela principal):
+
+```mermaid
+flowchart LR
+  N0["T0 acesso: frequenta (6–14)<br/>B − N: 0,0 p.p.<br/>descritiva · nenhum testado<br/>parada: EF1"]
+  N1["P permanência: frequenta | EF e EM incompleto (15–17)<br/>B − N: 0,6 p.p.<br/>descritiva · nenhum testado<br/>parada: EF1"]
+  N2["τ1 conclusão do EF aos 16<br/>B − N: 7,0 p.p.<br/>não identificada · nenhum decidido<br/>parada: EF3, EF5"]
+  N3["τ2 EM | EF, aos 19<br/>B − N: 10,8 p.p.<br/>associacional · origem R 0,57<br/>parada: EF3, EF4, EF5"]
+  N4["τ3 ingresso no superior | EM, 18–24<br/>B − N: 17,8 p.p.<br/>associacional · renda domiciliar per capita R 0,67<br/>parada: EF5, EF6"]
+  N5["τ4 conclusão do superior | ingresso, 25–29<br/>B − N: 11,8 p.p.<br/>associacional · origem R 0,64<br/>parada: EF6, EF4"]
+  N6["S salário: hiato de renda, P1 da manchete, 25–64<br/>B − N: 67,6%<br/>associacional · instrução R 0,47<br/>parada: EF7"]
+  N0 --> N1
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+  N4 --> N5
+  N5 --> N6
+```
+
+**Verificação (regra 3, L10):** 135 de 135 células refeitas em DuckDB SQL direto das fontes (sem importar o
+script de síntese): números a 1e-9, textos idênticos (`r8_f5_ef8_verif.csv`). A verificação refaz as diferenças,
+IC, ln-razões e classes do EF1, as células de S, a seleção do fator (EF3, EF5 R4, EF4) e o elo dominante. Os números
+de origem já tinham segundo cálculo nas fichas EF1–EF7.
+<!-- r8f5:ef8:fim -->
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+<!-- r8f5:ef8:s11:inicio -->
+Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+
+- Mapa: "Na trajetória escolar (PNAD Contínua, 2025T3–2026T2), o acesso à escola aos 6–14 anos e a frequência aos
+  15–17 de quem está entre o fundamental e o médio são praticamente iguais entre brancos e negros. A diferença aparece
+  na conclusão e no ingresso: 7,0 p.p. na conclusão do fundamental aos 16, 10,8 p.p. na
+  conclusão do médio aos 19 (entre quem terminou o fundamental), 17,8 p.p. no ingresso no superior aos
+  18–24 (entre quem terminou o médio) e 11,8 p.p. na conclusão do superior aos 25–29 (entre quem
+  ingressou)." Cada número é a diferença na proporção que passa **naquele** elo; não se somam. [VERIFICADO]
+- Elo dominante: "Na diferença de superior completo aos 25–29, o ingresso no superior entre quem terminou o médio é o
+  elo de maior peso, em 2012, 2016 e 2025–26." Sempre com o par: "no hiato de renda, a educação básica pesa tanto ou
+  mais (em log; e em 2016 nas duas escalas)". [VERIFICADO; conflito c1/c2 dito]
+- Fatores: "Entre os fatores observados com regra decidida, nenhum deixa menos de
+  57% da diferença do elo na janela recente: renda domiciliar per capita no ingresso no
+  superior (67%) e origem familiar nos níveis médio e superior de adultos em 2014
+  (57% e 64%). No fundamental, nenhum fator decidiu em
+  2025–26 (em 2016, rede × área × UF deixava 38%
+  da diferença de distorção)." "Deixa X%" = diferença condicional ÷ bruta, associação no dado disponível, não "o que
+  aconteceria se". [INFERIDO; covariáveis ligadas à raça, regra 4]
+- Classe: "Nenhum elo tem evidência quase-causal nesta trilha; o efeito das cotas no ingresso segue não identificado
+  (Fase 4, C3 = C)." [VERIFICADO]
+- Pontos de parada: cada elo tem o seu (tabela da §10), sempre como "limite do dado, não fim da explicação";
+  a lista do que exige dado novo vai junto em qualquer versão pública do mapa (§12).
+- Proibido (§12): "o funil explica o hiato de renda"; somar elos de escalas diferentes; omitir as colunas de classe ou
+  de ponto de parada; fechar qualquer ramo com "isso é/não é racismo"; "fator mais associado" como causa.
+<!-- r8f5:ef8:s11:fim -->
 
 ## 12. Afirmações proibidas
 

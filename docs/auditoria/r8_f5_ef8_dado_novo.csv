@@ -1,0 +1,9 @@
+fonte,dado,pedido
+EF1,registro escolar com frequência por aluno (pré-escola e EF),INEP: microdado de matrícula identificado [a confirmar]
+EF3,"microdado de matrícula com cor/raça e identificador de aluno (fluxo individual, mesma escola e série)","INEP, acesso restrito/SEDAP [a confirmar]"
+EF4,suplemento de mobilidade recente ou painel longitudinal com origem e trajetória escolar,IBGE (novo suplemento) [a confirmar]
+EF5,registro escolar de disciplina por cor/raça,INEP/redes estaduais [a confirmar]
+EF5,gravidez com data relativa ao abandono (painel),ligação SINASC × matrícula [a confirmar]
+EF5,homicídio no entorno da escola,SIM georreferenciado × Censo Escolar [a confirmar]
+EF6,painel de alunos do Censo Superior com a cor do ingresso fixada,"INEP, acesso restrito [a confirmar]"
+EF7,"trajetória escolar (escola, curso, IES) ligada por pessoa a vínculo e salário (RAIS)","INEP + MTE, acesso restrito [a confirmar]"

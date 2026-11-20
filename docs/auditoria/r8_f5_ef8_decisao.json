@@ -1,0 +1,29 @@
+{
+ "dominante_principal": "τ3",
+ "dominante_decidido": true,
+ "dif_maior_segunda": 0.3229659999054225,
+ "ic": [
+  0.2613123405911516,
+  0.38461965921969343
+ ],
+ "classe_linha_dominante": "associacional",
+ "fator_linha_dominante": "renda domiciliar per capita (terços de VD5008)",
+ "H1": "não refutada",
+ "H2": "refutada (elo dominante decidido)",
+ "conflitos_que_bloqueiam": 0,
+ "leitura_alternativa_L7": "não decidido (conflito em c1 2016, c2 2016, c2 2025T3-2026T2)",
+ "dominante_por_janela": {
+  "2012": [
+   "τ3",
+   true
+  ],
+  "2016": [
+   "τ3",
+   true
+  ],
+  "2025T3-2026T2": [
+   "τ3",
+   true
+  ]
+ }
+}

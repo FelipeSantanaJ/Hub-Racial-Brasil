@@ -1,0 +1,23 @@
+janela,elo,fonte,analise,fator,desfecho,R,R_ic_inf,R_ic_sup,classe,decidida
+2016,τ1,EF3,"distorção 2+, anos iniciais",rede × área × UF (dentro),precursor (distorção idade-série),0.39578789551118737,0.3072751712381317,0.48430061978424305,concentrado em rede/área,True
+2016,τ1,EF3,"distorção 2+, anos finais",rede × área × UF (dentro),precursor (distorção idade-série),0.38226627558548376,0.2850479241407056,0.4794846270302619,concentrado em rede/área,True
+2016,τ2,EF3,"distorção 2+, médio",rede × área × UF (dentro),precursor (distorção idade-série),0.5106926739472107,0.418537517198072,0.6028478306963495,indeterminado,False
+2025T3-2026T2,τ1,EF3,"distorção 2+, anos iniciais",rede × área × UF (dentro),precursor (distorção idade-série),0.4546202915847002,0.27730695965944857,0.6319336235099517,indeterminado,False
+2025T3-2026T2,τ1,EF3,"distorção 2+, anos finais",rede × área × UF (dentro),precursor (distorção idade-série),0.36910999845799286,0.18693216837076937,0.5512878285452163,indeterminado,False
+2025T3-2026T2,τ2,EF3,"distorção 2+, médio",rede × área × UF (dentro),precursor (distorção idade-série),0.5733844754555746,0.40658935056007095,0.7401796003510782,indeterminado,False
+2025T3-2026T2,τ1,EF5 R4,τ1 EF completo aos 16 (Visita 5 2025),renda domiciliar per capita (terços de VD5008),o próprio elo,0.6012117638373985,0.388694779743215,0.813728747931582,indeterminado,False
+2025T3-2026T2,τ2,EF5 R4,"τ2 EM | EF, aos 19 (Visita 5 2025)",renda domiciliar per capita (terços de VD5008),o próprio elo,0.4851245240466574,0.2331600728388789,0.7370889752544358,indeterminado,False
+2025T3-2026T2,τ3,EF5 R4,"τ3 ingresso | EM, 18–24 (Visita 5 2025)",renda domiciliar per capita (terços de VD5008),o próprio elo,0.6664513481720583,0.6223888293160575,0.7105138670280591,não suficiente,True
+2016,τ1,EF5 R4,τ1 EF completo aos 16 (Visita 5 2016),renda domiciliar per capita (terços de VD5008),o próprio elo,0.5495712330934579,0.43035440087872073,0.668788065308195,indeterminado,False
+2016,τ2,EF5 R4,"τ2 EM | EF, aos 19 (Visita 5 2016)",renda domiciliar per capita (terços de VD5008),o próprio elo,0.4641436954752717,0.30223945941282854,0.6260479315377148,indeterminado,False
+2016,τ3,EF5 R4,"τ3 ingresso | EM, 18–24 (Visita 5 2016)",renda domiciliar per capita (terços de VD5008),o próprio elo,0.5512271950418389,0.5016083870629001,0.6008460030207777,não suficiente,True
+2025T3-2026T2,τ2,EF4,"medio completo, versão A (PNAD 2014, 25–64)","origem (escolaridade e ocupação dos pais, UF e área aos 15; S4)","nível acumulado, 25–64, PNAD 2014",0.5713685389122106,,,persiste,True
+2016,τ2,EF4,"medio completo, versão A (PNAD 2014, 25–64)","origem (escolaridade e ocupação dos pais, UF e área aos 15; S4)","nível acumulado, 25–64, PNAD 2014",0.5713685389122106,,,persiste,True
+2025T3-2026T2,τ2,EF4,"medio completo, versão B (PNAD 2014, 25–64)","origem (escolaridade e ocupação dos pais, UF e área aos 15; S4)","nível acumulado, 25–64, PNAD 2014",0.5943339292823352,,,persiste,True
+2016,τ2,EF4,"medio completo, versão B (PNAD 2014, 25–64)","origem (escolaridade e ocupação dos pais, UF e área aos 15; S4)","nível acumulado, 25–64, PNAD 2014",0.5943339292823352,,,persiste,True
+2025T3-2026T2,τ4,EF4,"superior completo, versão A (PNAD 2014, 25–64)","origem (escolaridade e ocupação dos pais, UF e área aos 15; S4)","nível acumulado, 25–64, PNAD 2014",0.6383491040033694,,,persiste,True
+2016,τ4,EF4,"superior completo, versão A (PNAD 2014, 25–64)","origem (escolaridade e ocupação dos pais, UF e área aos 15; S4)","nível acumulado, 25–64, PNAD 2014",0.6383491040033694,,,persiste,True
+2025T3-2026T2,τ4,EF4,"superior completo, versão B (PNAD 2014, 25–64)","origem (escolaridade e ocupação dos pais, UF e área aos 15; S4)","nível acumulado, 25–64, PNAD 2014",0.6500459644023412,,,persiste,True
+2016,τ4,EF4,"superior completo, versão B (PNAD 2014, 25–64)","origem (escolaridade e ocupação dos pais, UF e área aos 15; S4)","nível acumulado, 25–64, PNAD 2014",0.6500459644023412,,,persiste,True
+2025T3-2026T2,S,EF7,"regra §5, PPML (log ao lado no mapa)",instrução (trilha; maior elo Shapley τ3),o próprio elo,0.4694713932744617,0.4533561358365111,0.4855866507124123,A maior parte fica dentro do nível,True
+2016,S,EF7,"regra §5, PPML (log ao lado no mapa)",instrução (trilha; maior elo Shapley τ1),o próprio elo,0.5240494802626595,0.5034480908303802,0.5446508696949388,A maior parte acompanha a trilha,True

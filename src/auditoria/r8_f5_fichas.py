@@ -1355,8 +1355,153 @@ região, Preta e Parda.
     escrever("EF7", sec10, sec11)
 
 
+# ===================================================================================================== #
+def ef8() -> None:
+    mp = pd.read_csv(A / "r8_f5_ef8_mapa.csv", dtype={"janela": str})
+    cf = pd.read_csv(A / "r8_f5_ef8_conflitos.csv", dtype={"janela": str})
+    cad = pd.read_csv(A / "r8_f5_ef8_cadeia.csv")
+    par = pd.read_csv(A / "r8_f5_ef8_parada.csv")
+    dn = pd.read_csv(A / "r8_f5_ef8_dado_novo.csv")
+    ver = pd.read_csv(A / "r8_f5_ef8_verif.csv")
+    dec = json.loads((A / "r8_f5_ef8_decisao.json").read_text(encoding="utf-8"))
+    P, J16 = "2025T3-2026T2", "2016"
+    nok = int((ver["resultado"] == "ok").sum())
+
+    def dif(x) -> str:
+        if x["elo"] == "S":
+            return (f"{f(x['dif'])}% {ic(x['dif_ic_inf'], x['dif_ic_sup'], 1)} (PPML); "
+                    f"{f(x['dif_log'], 3)} lp {ic(x['dif_log_ic_inf'], x['dif_log_ic_sup'])}")
+        return f"{f(x['dif'])} p.p. {ic(x['dif_ic_inf'], x['dif_ic_sup'], 1)}"
+
+    def lnr(x) -> str:
+        if x["elo"] == "S":
+            return f"R = {f(x['fator_R'], 3)} (PPML), {f(x['R_log'], 3)} (log)"
+        return f"{f(x['ln_razao'], 3)} {ic(x['ln_ic_inf'], x['ln_ic_sup'])} · {x['classe_ef1']}"
+
+    def fat(x) -> str:
+        if not isinstance(x["fator_fonte"], str) or not x["fator_fonte"]:
+            return x["fator"]
+        return f"{x['fator']} — R {f(x['fator_R'], 3)}, {x['fator_classe']} ({x['fator_fonte']}; {x['fator_desfecho']})"
+
+    def tabela(jan: str) -> str:
+        m = mp[mp["janela"] == jan].sort_values("ordem")
+        return tab(["Elo", "Diferença Branca − Negra [IC 95%]", "ln-razão [IC] · EF1", "Classe da diferença",
+                    "Classe da evidência", "Fator mais associado (R = condicional ÷ bruta)", "Ponto de parada"],
+                   [[f"{x['elo']} {x['descricao']}", dif(x), lnr(x), x["classe_diferenca"], f"**{x['classe_evidencia']}**",
+                     fat(x), "PP " + x["parada_fontes"].replace("+", ", ")] for _, x in m.iterrows()])
+
+    num = lambda s: re.sub(r"-?\d+\.\d+", lambda m_: f(float(m_.group()), 4 if abs(float(m_.group())) < 1 else 2), s)  # noqa: E731
+    ctab = tab(["Checagem", "Janela", "Leitura A", "Leitura B", "Situação", "Bloqueia a decisão?"],
+               [[x.checagem, JAN[x.janela], num(x.leitura_a), num(x.leitura_b), x.situacao,
+                 "sim" if (x.mesma_pergunta and x.situacao == "conflito" and x.janela == P) else "não"]
+                for x in cf.itertuples()])
+    cadtab = tab(["Elo", "Nível", "Pergunta", "Dado", "Hipótese", "O que refutaria", "Resultado"],
+                 [[x.elo, x.nivel, x.pergunta, x.dado, x.hipotese, x.refutaria, num(x.resultado)] for x in cad.itertuples()])
+    pp = "\n".join(f"- **PP {x.fonte}** ({', '.join(par[par.fonte == x.fonte]['elo'])}): {x.ponto_de_parada}"
+                   for x in par.drop_duplicates("fonte").itertuples())
+    dntab = tab(["Fonte", "Dado que falta", "Pedido"], [[x.fonte, x.dado, x.pedido] for x in dn.itertuples()])
+    dj = dec["dominante_por_janela"]
+    domtab = tab(["Janela", "Elo dominante (ln N4, 25–29)", "Decidido (IC da diferença ao 2º exclui 0)"],
+                 [[JAN[k], v[0], "sim" if v[1] else "não (empate)"] for k, v in dj.items()])
+
+    m = mp[mp["janela"] == P].sort_values("ordem")
+    nos = []
+    for i, x in enumerate(m.itertuples()):
+        fx = (f"{x.fator.split(' (')[0]} R {f(x.fator_R, 2)}" if isinstance(x.fator_fonte, str) and x.fator_fonte
+              else x.fator)
+        d = f"{f(x.dif)}%" if x.elo == "S" else f"{f(x.dif)} p.p."
+        nos.append(f'  N{i}["{x.elo} {x.descricao}<br/>B − N: {d}<br/>{x.classe_evidencia} · {fx}<br/>'
+                   f'parada: {x.parada_fontes.replace("+", ", ")}"]')
+    seta = "\n".join(f"  N{i} --> N{i + 1}" for i in range(len(nos) - 1))
+    mermaid = "```mermaid\nflowchart LR\n" + "\n".join(nos) + "\n" + seta + "\n```"
+
+    r_dec = m[m["fator_R"].notna() & (m["elo"] != "S")]
+    sec10 = f"""Gerado por `src/auditoria/r8_f5_fichas.py` a partir de `r8_f5_ef8_*.csv/json` (que `r8_f5_ef8.py` monta dos
+CSV/JSON de EF1–EF7, leituras L1–L10 da §13). Nada estimado de novo. Cada linha na escala da origem; **nenhuma soma
+entre linhas**. "Fator mais associado" = menor R (diferença condicional ÷ bruta) entre as análises da L4 com classe
+decidida; é associação, não causa (regra 4).
+
+**Mapa do funil — janela principal 2025T3–2026T2** (S = salário, EF7, P1 da manchete, 25–64):
+
+{tabela(P)}
+
+**Mapa — 2016:**
+
+{tabela(J16)}
+
+Leitura das colunas: a diferença de cada elo é **descritiva** (sem condicionamento). A classe da evidência é a da
+linha (L6): associacional quando alguma análise ligada decidiu; não identificada quando as análises ligadas não
+decidiram; descritiva sem análise ligada. Nenhuma linha é quase-causal: o único desenho com variação exógena da
+fase (G1, cotas) tem saída C do C3 (não identificado) e fica em "outros testados" do τ3. EF4 (origem) entra em τ2 e
+τ4 como **nível acumulado aos 25–64 na PNAD 2014** — não é a transição do elo nem a janela da linha; está dito na
+coluna.
+
+**Elo dominante e decisão (§7–§8, L3 e L7):**
+
+{domtab}
+
+Na janela principal, τ3 supera o 2º elo em {f(dec['dif_maior_segunda'], 3)} da parcela {ic(*dec['ic'])}: **H2 (difusa)
+refutada**. A linha τ3 tem classe **{dec['classe_linha_dominante']}** (fator: {dec['fator_linha_dominante']}) →
+**H1 {dec['H1']}**. Conflitos que bloqueiam pela L7 (mesma pergunta, janela principal): {dec['conflitos_que_bloqueiam']}.
+**Leitura alternativa da L7** (qualquer conflito c1–c2, em qualquer janela, bloqueia): {dec['leitura_alternativa_L7']}.
+A diferença entre as duas leituras é toda do EF7: no hiato de **renda**, a educação básica (τ1 + τ2) pesa mais que o
+superior em log nas duas janelas e em PPML em 2016, e o maior elo de 2016 é τ1. Na pergunta do EF1 (escolaridade), τ3
+é dominante nas três janelas.
+
+**Conflitos (L7; listados com as duas leituras, sem escolher):**
+
+{ctab}
+
+**Cadeia de porquês (regra 10), janela principal, elos que diferem:**
+
+{cadtab}
+
+**Pontos de parada** (copiados da §11 aprovada de cada ficha; o de EF1 fixado na L8):
+
+{pp}
+
+**O que exige dado novo** (união dos itens acima; pedidos [a confirmar]):
+
+{dntab}
+
+**Diagrama** (gerado do `r8_f5_ef8_mapa.csv`, janela principal):
+
+{mermaid}
+
+**Verificação (regra 3, L10):** {nok} de {len(ver)} células refeitas em DuckDB SQL direto das fontes (sem importar o
+script de síntese): números a 1e-9, textos idênticos (`r8_f5_ef8_verif.csv`). A verificação refaz as diferenças,
+IC, ln-razões e classes do EF1, as células de S, a seleção do fator (EF3, EF5 R4, EF4) e o elo dominante. Os números
+de origem já tinham segundo cálculo nas fichas EF1–EF7."""
+
+    sec11 = f"""{PROPOSTA}
+
+- Mapa: "Na trajetória escolar (PNAD Contínua, 2025T3–2026T2), o acesso à escola aos 6–14 anos e a frequência aos
+  15–17 de quem está entre o fundamental e o médio são praticamente iguais entre brancos e negros. A diferença aparece
+  na conclusão e no ingresso: {f(m.iloc[2]['dif'])} p.p. na conclusão do fundamental aos 16, {f(m.iloc[3]['dif'])} p.p. na
+  conclusão do médio aos 19 (entre quem terminou o fundamental), {f(m.iloc[4]['dif'])} p.p. no ingresso no superior aos
+  18–24 (entre quem terminou o médio) e {f(m.iloc[5]['dif'])} p.p. na conclusão do superior aos 25–29 (entre quem
+  ingressou)." Cada número é a diferença na proporção que passa **naquele** elo; não se somam. [VERIFICADO]
+- Elo dominante: "Na diferença de superior completo aos 25–29, o ingresso no superior entre quem terminou o médio é o
+  elo de maior peso, em 2012, 2016 e 2025–26." Sempre com o par: "no hiato de renda, a educação básica pesa tanto ou
+  mais (em log; e em 2016 nas duas escalas)". [VERIFICADO; conflito c1/c2 dito]
+- Fatores: "Entre os fatores observados com regra decidida, nenhum deixa menos de
+  {f(r_dec['fator_R'].min() * 100, 0)}% da diferença do elo na janela recente: renda domiciliar per capita no ingresso no
+  superior ({f(m.iloc[4]['fator_R'] * 100, 0)}%) e origem familiar nos níveis médio e superior de adultos em 2014
+  ({f(m.iloc[3]['fator_R'] * 100, 0)}% e {f(m.iloc[5]['fator_R'] * 100, 0)}%). No fundamental, nenhum fator decidiu em
+  2025–26 (em 2016, rede × área × UF deixava {f(mp[(mp.janela == J16) & (mp.elo == 'τ1')]['fator_R'].iloc[0] * 100, 0)}%
+  da diferença de distorção)." "Deixa X%" = diferença condicional ÷ bruta, associação no dado disponível, não "o que
+  aconteceria se". [INFERIDO; covariáveis ligadas à raça, regra 4]
+- Classe: "Nenhum elo tem evidência quase-causal nesta trilha; o efeito das cotas no ingresso segue não identificado
+  (Fase 4, C3 = C)." [VERIFICADO]
+- Pontos de parada: cada elo tem o seu (tabela da §10), sempre como "limite do dado, não fim da explicação";
+  a lista do que exige dado novo vai junto em qualquer versão pública do mapa (§12).
+- Proibido (§12): "o funil explica o hiato de renda"; somar elos de escalas diferentes; omitir as colunas de classe ou
+  de ponto de parada; fechar qualquer ramo com "isso é/não é racismo"; "fator mais associado" como causa."""
+    escrever("EF8", sec10, sec11)
+
+
 Z95 = 1.959963984540054
-FICHAS = {"EF1": ef1, "EF2": ef2, "EF3": ef3, "EF4": ef4, "EF5": ef5, "EF6": ef6, "EF7": ef7}
+FICHAS = {"EF1": ef1, "EF2": ef2, "EF3": ef3, "EF4": ef4, "EF5": ef5, "EF6": ef6, "EF7": ef7, "EF8": ef8}
 
 if __name__ == "__main__":
     for nome in (sys.argv[1:] or list(FICHAS)):

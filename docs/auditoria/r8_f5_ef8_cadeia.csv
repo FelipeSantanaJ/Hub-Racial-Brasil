@@ -1,0 +1,21 @@
+elo,nivel,pergunta,dado,hipotese,refutaria,resultado
+τ1,1,O elo τ1 difere entre Branca e Negra?,EF1,difere,"IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7)",difere: 7.00 p.p. [5.59; 8.41]
+τ1,2,"Onde, na trajetória, a diferença do elo se forma?",EF3 parte A,regras das fichas de origem,ver ficha de origem,distorção aparece no 6º EF (nos anos finais)
+τ1,3,Com que fator observado a diferença diminui mais?,EF2–EF6,algum fator reduz a diferença a menos da metade,R da origem com classe 'persiste'/'não suficiente',"nenhum decidido — candidatas: EF3 distorção 2+, anos iniciais: R 0.455 (indeterminado); EF3 distorção 2+, anos finais: R 0.369 (indeterminado); EF5 R4 τ1 EF completo aos 16 (Visita 5 2025): R 0.601 (indeterminado)"
+τ1,4,Por que esse fator (ou o resto) difere por raça?,nenhum nesta trilha,—,—,limite do dado: EF3+EF5
+τ2,1,O elo τ2 difere entre Branca e Negra?,EF1,difere,"IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7)",difere: 10.80 p.p. [8.97; 12.63]
+τ2,2,"Onde, na trajetória, a diferença do elo se forma?",EF3 parte A,regras das fichas de origem,ver ficha de origem,distorção aparece no 6º EF; dentro de rede × área × UF no médio: indeterminado
+τ2,3,Com que fator observado a diferença diminui mais?,EF4,algum fator reduz a diferença a menos da metade,R da origem com classe 'persiste'/'não suficiente',"origem (escolaridade e ocupação dos pais, UF e área aos 15; S4): R 0.571 (persiste; nível acumulado, 25–64, PNAD 2014)"
+τ2,4,Por que esse fator (ou o resto) difere por raça?,nenhum nesta trilha,—,—,limite do dado: EF3+EF4+EF5
+τ3,1,O elo τ3 difere entre Branca e Negra?,EF1,difere,"IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7)",difere: 17.77 p.p. [16.56; 18.98]
+τ3,2,"Onde, na trajetória, a diferença do elo se forma?",EF6,regras das fichas de origem,ver ficha de origem,acesso domina (s3 = 0.702); segmentação baixa
+τ3,3,Com que fator observado a diferença diminui mais?,EF5 R4,algum fator reduz a diferença a menos da metade,R da origem com classe 'persiste'/'não suficiente',renda domiciliar per capita (terços de VD5008): R 0.666 (não suficiente; o próprio elo)
+τ3,4,Por que esse fator (ou o resto) difere por raça?,nenhum nesta trilha,—,—,limite do dado: EF5+EF6
+τ4,1,O elo τ4 difere entre Branca e Negra?,EF1,difere,"IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7)",difere: 11.78 p.p. [9.92; 13.65]
+τ4,2,"Onde, na trajetória, a diferença do elo se forma?",EF6,regras das fichas de origem,ver ficha de origem,evasão: não identificado pela declaração
+τ4,3,Com que fator observado a diferença diminui mais?,EF4,algum fator reduz a diferença a menos da metade,R da origem com classe 'persiste'/'não suficiente',"origem (escolaridade e ocupação dos pais, UF e área aos 15; S4): R 0.638 (persiste; nível acumulado, 25–64, PNAD 2014)"
+τ4,4,Por que esse fator (ou o resto) difere por raça?,nenhum nesta trilha,—,—,limite do dado: EF6+EF4
+S,1,O elo S difere entre Branca e Negra?,EF7,difere,"IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7)",difere (EF7: hiato > 0): 67.62% [64.55; 70.69] (PPML); 0.4462 lp
+S,2,"Onde, na trajetória, a diferença do elo se forma?",EF7.1,regras das fichas de origem,ver ficha de origem,hiato dentro do nível maior no superior completo (ver EF7 §10)
+S,3,Com que fator observado a diferença diminui mais?,EF7,algum fator reduz a diferença a menos da metade,R da origem com classe 'persiste'/'não suficiente',instrução (trilha; maior elo Shapley τ3): R 0.469 (A maior parte fica dentro do nível; o próprio elo)
+S,4,Por que esse fator (ou o resto) difere por raça?,nenhum nesta trilha,—,—,limite do dado: EF7
