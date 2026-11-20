@@ -209,7 +209,7 @@ região, Preta e Parda.
 ## 11. Afirmações permitidas
 
 <!-- r8f5:ef7:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF7 aprovada"; ver seção 14). Texto público só na Fase 8.
 
 - Trilha × dentro do nível (PPML): "Entre ocupados de 25 a 64 anos com renda (2025T3–2026T2), a renda média dos
   brancos é 68% maior que a dos negros. Numa conta descritiva que dá aos negros, em cada idade, a
@@ -309,4 +309,5 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 ## 14. Decisões do Felipe
 
-(Só com o que o Felipe disser.)
+- 20/11/2026: "seção 11 do EF7 aprovada" — §11 aprovada como redigida (f728ec8), incluindo a leitura L4
+  (repartições s1/s2 com τ1/τ2) tal como fixada na §13.
