@@ -521,3 +521,19 @@ Brasil + 27 UFs × cor/raça (Total + 5) × sexo (2) × 21 grupos de idade (0–
 ### SIM e SINASC 2015–2024, reextração (SA2) — sem download
 
 `src/ingestion/datasus_f6.py` relê os mesmos `.dbc` da Fase 5 (SHA-256 conferido contra `_downloads.csv`, 20/20; linhas iguais, 20/20) e grava `datasus/<fonte>/parquet_f6/` com as colunas da Fase 5 + `OBITOGRAV`, `OBITOPUERP` (SIM) e `CONSULTAS`, `CONSPRENAT`, `MESPRENAT` (SINASC); nenhuma coluna ausente. Registro em `datasus/_reextracao_f6.csv`.
+
+### PNADC anual, Visita 1 — dicionários oficiais 2016–2025 (HB1, §13) — `pnadc_anual_visita1/_doc/`
+
+Baixados em 20/11/2026 (curl, FTP do IBGE). Só documentação; nenhum microdado novo.
+
+| Arquivo | Bytes | SHA-256 | URL |
+|---|---|---|---|
+| dicionario_PNADC_microdados_2016_visita1_20220224.xls | 262144 | `bc78bcb05c192bc2306578672f8f402a65ba19bd45d5e709950a753eac2fe190` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Documentacao/dicionario_PNADC_microdados_2016_visita1_20220224.xls |
+| dicionario_PNADC_microdados_2017_visita1_20220224.xls | 262144 | `405e6bab88ad90cfa9b6141fce20739428391a969b3dc47128a17571aff67c3d` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Documentacao/dicionario_PNADC_microdados_2017_visita1_20220224.xls |
+| dicionario_PNADC_microdados_2018_visita1_20220224.xls | 262656 | `78f512f0a70c36168220842902c168d3fc3a75349ac33c31ecdc10a01ccbc4fe` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Documentacao/dicionario_PNADC_microdados_2018_visita1_20220224.xls |
+| dicionario_PNADC_microdados_2019_visita1_20230811.xls | 234496 | `dff91e598addb8f651103d4e7848b4e55d40b593db99a60b15739b810795e171` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Documentacao/dicionario_PNADC_microdados_2019_visita1_20230811.xls |
+| dicionario_PNADC_microdados_2022_visita1_20231129.xls | 244224 | `63f4173be4da301c4b45f6e76ff156bd4d86d0acb2105a54d0c4dc3403502256` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Documentacao/dicionario_PNADC_microdados_2022_visita1_20231129.xls |
+| dicionario_PNADC_microdados_2023_visita1_20241220.xls | 244224 | `7bdae1f25d002c0eaf198cb2c00771737aa036d6551e46a12fbeced7d2bd63b8` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Documentacao/dicionario_PNADC_microdados_2023_visita1_20241220.xls |
+| dicionario_PNADC_microdados_2024_visita1_20251119.xls | 267264 | `b47d2dd73d4d13e83fd006a83b0e8377fb32315d067d77a1049c6bbef5581de0` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Documentacao/dicionario_PNADC_microdados_2024_visita1_20251119.xls |
+| dicionario_PNADC_microdados_2025_visita1_20260923.xls | 267264 | `fcc3070313cd3218fa4b004e8197598d453601cc5c1cfbc855438c60c49005f7` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Documentacao/dicionario_PNADC_microdados_2025_visita1_20260923.xls |
+| Observacoes_PNADC_2015_2016_visita1.pdf | 115186 | `fefd7462aa70b38bac6258a3c6795e2a97dd13ce3dedc6d379ed5132ee12644d` | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Documentacao/Observacoes_PNADC_2015_2016_visita1.pdf |
