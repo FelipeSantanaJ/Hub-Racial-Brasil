@@ -122,4 +122,4 @@ _(proposta depois dos resultados; decisão do Felipe)_
 
 ## 14. Decisões do Felipe
 
-_(só com o que ele disser)_
+- 20/11/2026, Desvio 58: "siga com as recomendações" → (a): a conferência amostra × universo (tolerância 1 p.p.) é feita na sensibilidade por pessoas (pela própria cor), com as tabelas SIDRA 6894 (I1), 7555 (I2) e 9938 (I7); a reescrita em DuckDB SQL (1e-9) segue na versão por responsável.
