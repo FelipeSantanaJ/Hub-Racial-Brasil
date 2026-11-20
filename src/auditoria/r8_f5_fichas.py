@@ -26,6 +26,8 @@ APROVADA = {"EF1": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF1 aprov
             "EF2": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF2 aprovada"; ver seção 14). Texto público só na '
                    "Fase 8.",
             "EF3": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF3 aprovada"; ver seção 14). Texto público só na '
+                   "Fase 8.",
+            "EF4": 'Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF4 aprovada"; ver seção 14). Texto público só na '
                    "Fase 8."}
 JAN = {"2012": "2012", "2016": "2016", "2025T3-2026T2": "2025T3–2026T2"}
 

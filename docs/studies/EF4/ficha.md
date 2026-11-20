@@ -381,7 +381,7 @@ entre as rodadas, em todas as linhas: 4,980 p.p. Nenhuma classe da regra muda co
 ## 11. Afirmações permitidas
 
 <!-- r8f5:ef4:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF4 aprovada"; ver seção 14). Texto público só na Fase 8.
 
 - "Entre adultos de 25 a 64 anos em 2014 com pais de mesma escolaridade e ocupação quando tinham 15 anos, criados na
   mesma UF e no mesmo tipo de área, e com mesma idade e sexo, a diferença Branca − Negra de médio completo continua
@@ -434,3 +434,4 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
   = ano de 2025.
 - 19/11/2026: "Desvio 48: a" — colunas linearmente dependentes removidas antes do ajuste (QR com pivoteamento;
   mesmo espaço de colunas), MQO de verificação por `lstsq`; rodada 1 relatada como descartada por bug, com os números ao lado.
+- 19/11/2026: "seção 11 do EF4 aprovada" — §11 aprovada como redigida (rodada 2, 7ee949b). EF4.3 ainda não rodado.
