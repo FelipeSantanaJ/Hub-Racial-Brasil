@@ -1,0 +1,241 @@
+especificacao,escala,variavel,beta_branco
+principal: própria já paga,PPML,const,5.491681087906794
+principal: própria já paga,PPML,agua_rede,-0.01972953005635597
+principal: própria já paga,PPML,esgoto_adequado,0.2659198601440552
+principal: própria já paga,PPML,banheiro,0.23039066656952362
+principal: própria já paga,PPML,parede_revestida,0.27141648728405665
+principal: própria já paga,PPML,comodos,0.14432013471720237
+principal: própria já paga,PPML,dormitorios,-0.010223197680448621
+principal: própria já paga,PPML,cel_11_1,-0.3355123312620023
+principal: própria já paga,PPML,cel_11_2,-0.5806758349727467
+principal: própria já paga,PPML,cel_12_1,-0.3559820939843204
+principal: própria já paga,PPML,cel_12_2,-0.37961424304371016
+principal: própria já paga,PPML,cel_13_1,0.06531240853939217
+principal: própria já paga,PPML,cel_13_2,-0.5357115376433018
+principal: própria já paga,PPML,cel_14_1,-0.24666137640923289
+principal: própria já paga,PPML,cel_14_2,0.48625748252883083
+principal: própria já paga,PPML,cel_15_1,-0.3387281525767666
+principal: própria já paga,PPML,cel_15_2,-0.7385721787980897
+principal: própria já paga,PPML,cel_16_1,-0.17618387307198838
+principal: própria já paga,PPML,cel_16_2,-0.4304356905313553
+principal: própria já paga,PPML,cel_17_1,-0.6047769003025274
+principal: própria já paga,PPML,cel_17_2,-0.6103542698061848
+principal: própria já paga,PPML,cel_21_1,-0.6708754167342516
+principal: própria já paga,PPML,cel_21_2,-0.9120466625233399
+principal: própria já paga,PPML,cel_22_1,-0.7231752448312381
+principal: própria já paga,PPML,cel_22_2,-1.783379446570612
+principal: própria já paga,PPML,cel_23_1,-0.7243765463726402
+principal: própria já paga,PPML,cel_23_2,-1.5545051583377587
+principal: própria já paga,PPML,cel_24_1,-0.7151288693788452
+principal: própria já paga,PPML,cel_24_2,-1.329764325199679
+principal: própria já paga,PPML,cel_25_1,-0.8940068951359811
+principal: própria já paga,PPML,cel_25_2,-1.433337198546235
+principal: própria já paga,PPML,cel_26_1,-0.5415722103606587
+principal: própria já paga,PPML,cel_26_2,-1.533275741747996
+principal: própria já paga,PPML,cel_27_1,-0.620184237903822
+principal: própria já paga,PPML,cel_27_2,-1.3031742959161539
+principal: própria já paga,PPML,cel_28_1,-0.8575643306667726
+principal: própria já paga,PPML,cel_28_2,-1.3085412995227217
+principal: própria já paga,PPML,cel_29_1,-0.5051630382554377
+principal: própria já paga,PPML,cel_29_2,-1.704657989855696
+principal: própria já paga,PPML,cel_31_1,-0.663724241024751
+principal: própria já paga,PPML,cel_31_2,-0.999684780515437
+principal: própria já paga,PPML,cel_32_1,-0.5221596596662101
+principal: própria já paga,PPML,cel_32_2,-0.7964405443145313
+principal: própria já paga,PPML,cel_33_1,-0.030571098684597613
+principal: própria já paga,PPML,cel_33_2,-0.7089162194941416
+principal: própria já paga,PPML,cel_35_2,-0.231206404177827
+principal: própria já paga,PPML,cel_41_1,-0.3907426918579683
+principal: própria já paga,PPML,cel_41_2,-0.7373427758856966
+principal: própria já paga,PPML,cel_42_1,-0.3354306402073613
+principal: própria já paga,PPML,cel_42_2,-0.4795149069067948
+principal: própria já paga,PPML,cel_43_1,-0.3283733613374205
+principal: própria já paga,PPML,cel_43_2,-0.5916389507361517
+principal: própria já paga,PPML,cel_50_1,-0.3429323990851166
+principal: própria já paga,PPML,cel_50_2,-0.29213642808352686
+principal: própria já paga,PPML,cel_51_1,-0.27618563099862126
+principal: própria já paga,PPML,cel_51_2,-0.3041222646017673
+principal: própria já paga,PPML,cel_52_1,-0.5500995802332049
+principal: própria já paga,PPML,cel_52_2,-0.6809437851300706
+principal: própria já paga,PPML,cel_53_1,-0.09167243556342794
+principal: própria já paga,PPML,cel_53_2,-0.3697142744972896
+principal: própria já paga,log-OLS,const,5.345295380019222
+principal: própria já paga,log-OLS,agua_rede,0.026213753533205236
+principal: própria já paga,log-OLS,esgoto_adequado,0.2574562204658097
+principal: própria já paga,log-OLS,banheiro,0.14994575733291873
+principal: própria já paga,log-OLS,parede_revestida,0.22918758253247384
+principal: própria já paga,log-OLS,comodos,0.1495717169115137
+principal: própria já paga,log-OLS,dormitorios,-0.009191329048909624
+principal: própria já paga,log-OLS,cel_11_1,-0.3173001526718086
+principal: própria já paga,log-OLS,cel_11_2,-0.6005946961686341
+principal: própria já paga,log-OLS,cel_12_1,-0.3169002490764506
+principal: própria já paga,log-OLS,cel_12_2,-0.5194915950586402
+principal: própria já paga,log-OLS,cel_13_1,-0.04843211923369776
+principal: própria já paga,log-OLS,cel_13_2,-0.4566098880574767
+principal: própria já paga,log-OLS,cel_14_1,-0.27898374031397194
+principal: própria já paga,log-OLS,cel_14_2,0.04288676942881771
+principal: própria já paga,log-OLS,cel_15_1,-0.37622333271131153
+principal: própria já paga,log-OLS,cel_15_2,-0.7540599991958311
+principal: própria já paga,log-OLS,cel_16_1,-0.15760446354713076
+principal: própria já paga,log-OLS,cel_16_2,-0.561273285712125
+principal: própria já paga,log-OLS,cel_17_1,-0.564769777354082
+principal: própria já paga,log-OLS,cel_17_2,-0.5609143775541743
+principal: própria já paga,log-OLS,cel_21_1,-0.6831594445891612
+principal: própria já paga,log-OLS,cel_21_2,-0.9851378503687575
+principal: própria já paga,log-OLS,cel_22_1,-0.70131615355419
+principal: própria já paga,log-OLS,cel_22_2,-1.656975218276391
+principal: própria já paga,log-OLS,cel_23_1,-0.7056046846868804
+principal: própria já paga,log-OLS,cel_23_2,-1.479063570790479
+principal: própria já paga,log-OLS,cel_24_1,-0.7422303732855892
+principal: própria já paga,log-OLS,cel_24_2,-1.2595528426111098
+principal: própria já paga,log-OLS,cel_25_1,-0.8567956569370292
+principal: própria já paga,log-OLS,cel_25_2,-1.3539625034394072
+principal: própria já paga,log-OLS,cel_26_1,-0.6048706138026575
+principal: própria já paga,log-OLS,cel_26_2,-1.4789953781908092
+principal: própria já paga,log-OLS,cel_27_1,-0.6351792650454214
+principal: própria já paga,log-OLS,cel_27_2,-1.2364438071791366
+principal: própria já paga,log-OLS,cel_28_1,-0.8295132878505113
+principal: própria já paga,log-OLS,cel_28_2,-1.2591099173103677
+principal: própria já paga,log-OLS,cel_29_1,-0.6691804800366467
+principal: própria já paga,log-OLS,cel_29_2,-1.6405943249369872
+principal: própria já paga,log-OLS,cel_31_1,-0.5496776570352849
+principal: própria já paga,log-OLS,cel_31_2,-1.0469795142883183
+principal: própria já paga,log-OLS,cel_32_1,-0.4809937267316968
+principal: própria já paga,log-OLS,cel_32_2,-0.6832757852060715
+principal: própria já paga,log-OLS,cel_33_1,-0.05495019222769151
+principal: própria já paga,log-OLS,cel_33_2,-0.5774757673449211
+principal: própria já paga,log-OLS,cel_35_2,-0.2596093752544918
+principal: própria já paga,log-OLS,cel_41_1,-0.32849679726347175
+principal: própria já paga,log-OLS,cel_41_2,-0.6284982670311408
+principal: própria já paga,log-OLS,cel_42_1,-0.22177145058882683
+principal: própria já paga,log-OLS,cel_42_2,-0.37831110344355195
+principal: própria já paga,log-OLS,cel_43_1,-0.2538340279141456
+principal: própria já paga,log-OLS,cel_43_2,-0.5044993445411683
+principal: própria já paga,log-OLS,cel_50_1,-0.2641099695165034
+principal: própria já paga,log-OLS,cel_50_2,-0.3739178896957663
+principal: própria já paga,log-OLS,cel_51_1,-0.21678035159625758
+principal: própria já paga,log-OLS,cel_51_2,-0.2832899289821809
+principal: própria já paga,log-OLS,cel_52_1,-0.4271236275545015
+principal: própria já paga,log-OLS,cel_52_2,-0.6375194030648222
+principal: própria já paga,log-OLS,cel_53_1,0.042797571542209284
+principal: própria já paga,log-OLS,cel_53_2,-0.18964241476055618
+"sensibilidade: própria, paga ou pagando",PPML,const,5.467117923958182
+"sensibilidade: própria, paga ou pagando",PPML,agua_rede,-0.014398771947355409
+"sensibilidade: própria, paga ou pagando",PPML,esgoto_adequado,0.26946291309304715
+"sensibilidade: própria, paga ou pagando",PPML,banheiro,0.23561479444784927
+"sensibilidade: própria, paga ou pagando",PPML,parede_revestida,0.27031515013069274
+"sensibilidade: própria, paga ou pagando",PPML,comodos,0.1462682039631872
+"sensibilidade: própria, paga ou pagando",PPML,dormitorios,-0.012051939490145777
+"sensibilidade: própria, paga ou pagando",PPML,cel_11_1,-0.31057225589260057
+"sensibilidade: própria, paga ou pagando",PPML,cel_11_2,-0.5886720206740904
+"sensibilidade: própria, paga ou pagando",PPML,cel_12_1,-0.3651134522287671
+"sensibilidade: própria, paga ou pagando",PPML,cel_12_2,-0.363606943713031
+"sensibilidade: própria, paga ou pagando",PPML,cel_13_1,0.07846647838932905
+"sensibilidade: própria, paga ou pagando",PPML,cel_13_2,-0.5216383347976242
+"sensibilidade: própria, paga ou pagando",PPML,cel_14_1,-0.25087683061274574
+"sensibilidade: própria, paga ou pagando",PPML,cel_14_2,0.49672628268452834
+"sensibilidade: própria, paga ou pagando",PPML,cel_15_1,-0.33596640268069505
+"sensibilidade: própria, paga ou pagando",PPML,cel_15_2,-0.7233665719605167
+"sensibilidade: própria, paga ou pagando",PPML,cel_16_1,-0.16338674586223514
+"sensibilidade: própria, paga ou pagando",PPML,cel_16_2,-0.41391113653459244
+"sensibilidade: própria, paga ou pagando",PPML,cel_17_1,-0.5958540323062781
+"sensibilidade: própria, paga ou pagando",PPML,cel_17_2,-0.601699547819265
+"sensibilidade: própria, paga ou pagando",PPML,cel_21_1,-0.6649299331582019
+"sensibilidade: própria, paga ou pagando",PPML,cel_21_2,-0.9032661640148087
+"sensibilidade: própria, paga ou pagando",PPML,cel_22_1,-0.6952346802461771
+"sensibilidade: própria, paga ou pagando",PPML,cel_22_2,-1.742613612658501
+"sensibilidade: própria, paga ou pagando",PPML,cel_23_1,-0.695534282910625
+"sensibilidade: própria, paga ou pagando",PPML,cel_23_2,-1.5450729495490094
+"sensibilidade: própria, paga ou pagando",PPML,cel_24_1,-0.6710479170319827
+"sensibilidade: própria, paga ou pagando",PPML,cel_24_2,-1.3069395101132262
+"sensibilidade: própria, paga ou pagando",PPML,cel_25_1,-0.8323226576497564
+"sensibilidade: própria, paga ou pagando",PPML,cel_25_2,-1.4239455749044105
+"sensibilidade: própria, paga ou pagando",PPML,cel_26_1,-0.5284457110957816
+"sensibilidade: própria, paga ou pagando",PPML,cel_26_2,-1.506963753906686
+"sensibilidade: própria, paga ou pagando",PPML,cel_27_1,-0.6280208341530655
+"sensibilidade: própria, paga ou pagando",PPML,cel_27_2,-1.2934813412523674
+"sensibilidade: própria, paga ou pagando",PPML,cel_28_1,-0.7300986444769303
+"sensibilidade: própria, paga ou pagando",PPML,cel_28_2,-1.302766814902667
+"sensibilidade: própria, paga ou pagando",PPML,cel_29_1,-0.4850440426233082
+"sensibilidade: própria, paga ou pagando",PPML,cel_29_2,-1.6970904849344641
+"sensibilidade: própria, paga ou pagando",PPML,cel_31_1,-0.6346584288089745
+"sensibilidade: própria, paga ou pagando",PPML,cel_31_2,-0.9985456918655233
+"sensibilidade: própria, paga ou pagando",PPML,cel_32_1,-0.5173574693458065
+"sensibilidade: própria, paga ou pagando",PPML,cel_32_2,-0.7888164407513887
+"sensibilidade: própria, paga ou pagando",PPML,cel_33_1,0.0024622285704453332
+"sensibilidade: própria, paga ou pagando",PPML,cel_33_2,-0.6995167956205721
+"sensibilidade: própria, paga ou pagando",PPML,cel_35_2,-0.22365969650530262
+"sensibilidade: própria, paga ou pagando",PPML,cel_41_1,-0.38657573031488207
+"sensibilidade: própria, paga ou pagando",PPML,cel_41_2,-0.7328842854799006
+"sensibilidade: própria, paga ou pagando",PPML,cel_42_1,-0.32540201387796247
+"sensibilidade: própria, paga ou pagando",PPML,cel_42_2,-0.4727782237638783
+"sensibilidade: própria, paga ou pagando",PPML,cel_43_1,-0.30697963982901794
+"sensibilidade: própria, paga ou pagando",PPML,cel_43_2,-0.5839240168431128
+"sensibilidade: própria, paga ou pagando",PPML,cel_50_1,-0.3476651607629128
+"sensibilidade: própria, paga ou pagando",PPML,cel_50_2,-0.264293647610778
+"sensibilidade: própria, paga ou pagando",PPML,cel_51_1,-0.26520943250701484
+"sensibilidade: própria, paga ou pagando",PPML,cel_51_2,-0.289223831543083
+"sensibilidade: própria, paga ou pagando",PPML,cel_52_1,-0.47837458627186435
+"sensibilidade: própria, paga ou pagando",PPML,cel_52_2,-0.6798006284529808
+"sensibilidade: própria, paga ou pagando",PPML,cel_53_1,-0.05624453449462626
+"sensibilidade: própria, paga ou pagando",PPML,cel_53_2,-0.3792645723687462
+"sensibilidade: própria, paga ou pagando",log-OLS,const,5.319642784812373
+"sensibilidade: própria, paga ou pagando",log-OLS,agua_rede,0.028684849762606823
+"sensibilidade: própria, paga ou pagando",log-OLS,esgoto_adequado,0.26071373409642495
+"sensibilidade: própria, paga ou pagando",log-OLS,banheiro,0.15400073951456045
+"sensibilidade: própria, paga ou pagando",log-OLS,parede_revestida,0.2282265905301922
+"sensibilidade: própria, paga ou pagando",log-OLS,comodos,0.15192203278595554
+"sensibilidade: própria, paga ou pagando",log-OLS,dormitorios,-0.011718601209316261
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_11_1,-0.2905512111804828
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_11_2,-0.6189249359477844
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_12_1,-0.319843947363262
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_12_2,-0.501124391420763
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_13_1,-0.027930553451673584
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_13_2,-0.43913781320838596
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_14_1,-0.26847552691535836
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_14_2,0.05525347621486655
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_15_1,-0.35892828502994667
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_15_2,-0.732513025461113
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_16_1,-0.13821394535306888
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_16_2,-0.5418456387179813
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_17_1,-0.5406571427346225
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_17_2,-0.549541995135838
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_21_1,-0.6704564338035691
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_21_2,-0.9701937728464249
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_22_1,-0.6825325017649874
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_22_2,-1.6292087569389855
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_23_1,-0.6792498715249491
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_23_2,-1.4663895638608284
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_24_1,-0.6799571535047058
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_24_2,-1.2295159917369223
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_25_1,-0.7926862868216236
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_25_2,-1.3365816948514793
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_26_1,-0.585117936742815
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_26_2,-1.4522898044246881
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_27_1,-0.6285671455574615
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_27_2,-1.223736934703402
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_28_1,-0.7178744273714546
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_28_2,-1.2493103805223562
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_29_1,-0.6516838836374822
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_29_2,-1.6289319527999615
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_31_1,-0.5177934456186645
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_31_2,-1.0446274503381152
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_32_1,-0.46749781448412187
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_32_2,-0.6742136564315918
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_33_1,-0.016244220579923824
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_33_2,-0.5655388734143908
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_35_2,-0.2462949038140769
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_41_1,-0.31476556570712844
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_41_2,-0.6196325025304744
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_42_1,-0.20428602281028346
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_42_2,-0.36775413469261437
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_43_1,-0.22703032755090236
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_43_2,-0.4905367777679559
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_50_1,-0.2610637037375953
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_50_2,-0.33238419560473853
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_51_1,-0.19884154977866214
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_51_2,-0.2648476677171885
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_52_1,-0.37303108674532004
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_52_2,-0.6243570334845152
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_53_1,0.09796286190557743
+"sensibilidade: própria, paga ou pagando",log-OLS,cel_53_2,-0.20361685646897076

@@ -1,0 +1,81 @@
+especificacao,grupo,medida,estimativa,ep,n,n_kish,publicavel
+principal: própria já paga,Branca,"valor médio (aluguel estimado, R$ jan/2018)",997.892422137504,26.00556950081597,15310,7286.56824104688,True
+principal: própria já paga,Branca,média de ln(valor),6.564620923380638,0.014175469927640542,15310,7286.56824104688,True
+principal: própria já paga,Branca,agua_rede,0.8702604150495529,0.0039121149479896455,15310,7286.56824104688,True
+principal: própria já paga,Branca,esgoto_adequado,0.6942980247808808,0.006207202562117863,15310,7286.56824104688,True
+principal: própria já paga,Branca,banheiro,0.9895030600744654,0.000983988680181933,15310,7286.56824104688,True
+principal: própria já paga,Branca,parede_revestida,0.8928796417044713,0.003578729388278067,15310,7286.56824104688,True
+principal: própria já paga,Branca,comodos,6.712149218256206,0.042496251234728034,15310,7286.56824104688,True
+principal: própria já paga,Branca,dormitorios,1.8539771722344558,0.009674828815816662,15310,7286.56824104688,True
+principal: própria já paga,Negra,"valor médio (aluguel estimado, R$ jan/2018)",544.6561261462715,5.74140393907554,23794,11031.529512551635,True
+principal: própria já paga,Negra,média de ln(valor),6.027700261908599,0.008660916008735099,23794,11031.529512551635,True
+principal: própria já paga,Negra,agua_rede,0.7976833587331681,0.0057333008848794225,23794,11031.529512551635,True
+principal: própria já paga,Negra,esgoto_adequado,0.5074056553901252,0.00669644207882706,23794,11031.529512551635,True
+principal: própria já paga,Negra,banheiro,0.9509711498778284,0.002396902281134406,23794,11031.529512551635,True
+principal: própria já paga,Negra,parede_revestida,0.8361736394399646,0.004053491057026225,23794,11031.529512551635,True
+principal: própria já paga,Negra,comodos,5.811744769147809,0.019821583379305684,23794,11031.529512551635,True
+principal: própria já paga,Negra,dormitorios,1.9046485712189498,0.008031002767132601,23794,11031.529512551635,True
+principal: própria já paga,Preta,"valor médio (aluguel estimado, R$ jan/2018)",560.0171208360912,12.124825300308533,4305,2172.891214901683,True
+principal: própria já paga,Preta,média de ln(valor),6.076396516103961,0.017701451238372114,4305,2172.891214901683,True
+principal: própria já paga,Preta,agua_rede,0.8357395847016972,0.008578253418022777,4305,2172.891214901683,True
+principal: própria já paga,Preta,esgoto_adequado,0.5898277412054762,0.01201452086962784,4305,2172.891214901683,True
+principal: própria já paga,Preta,banheiro,0.9552706377217983,0.004060888905642712,4305,2172.891214901683,True
+principal: própria já paga,Preta,parede_revestida,0.8284489939895578,0.00879333789713645,4305,2172.891214901683,True
+principal: própria já paga,Preta,comodos,5.719864180136263,0.041252464878486966,4305,2172.891214901683,True
+principal: própria já paga,Preta,dormitorios,1.9113457134812952,0.017147752499363324,4305,2172.891214901683,True
+principal: própria já paga,Parda,"valor médio (aluguel estimado, R$ jan/2018)",540.7100102997443,6.37414237229617,19489,8862.547191127751,True
+principal: própria já paga,Parda,média de ln(valor),6.01519058631616,0.009334525776110098,19489,8862.547191127751,True
+principal: própria já paga,Parda,agua_rede,0.7879070207169224,0.006129851881150272,19489,8862.547191127751,True
+principal: própria já paga,Parda,esgoto_adequado,0.4862320852205236,0.007092895805463828,19489,8862.547191127751,True
+principal: própria já paga,Parda,banheiro,0.9498666460709044,0.00264916150235526,19489,8862.547191127751,True
+principal: própria já paga,Parda,parede_revestida,0.8381580386560424,0.004211781468839201,19489,8862.547191127751,True
+principal: própria já paga,Parda,comodos,5.835348152627069,0.021200139939149747,19489,8862.547191127751,True
+principal: própria já paga,Parda,dormitorios,1.9029281292982587,0.008868007848599011,19489,8862.547191127751,True
+principal: própria já paga,Indígena,"valor médio (aluguel estimado, R$ jan/2018)",654.814800513969,112.95206456532026,215,102.00680445399144,True
+principal: própria já paga,Indígena,média de ln(valor),6.15408979776643,0.09704475293235991,215,102.00680445399144,True
+principal: própria já paga,Indígena,agua_rede,0.7984063028824339,0.03723841214691286,215,102.00680445399144,True
+principal: própria já paga,Indígena,esgoto_adequado,0.5106833971115321,0.053557845427895656,215,102.00680445399144,True
+principal: própria já paga,Indígena,banheiro,0.9358125168220945,0.017286721866003076,215,102.00680445399144,True
+principal: própria já paga,Indígena,parede_revestida,0.7693373319400061,0.03731850738335054,215,102.00680445399144,True
+principal: própria já paga,Indígena,comodos,5.435038361537932,0.18224194697125506,215,102.00680445399144,True
+principal: própria já paga,Indígena,dormitorios,1.7835880843235825,0.07785608186001419,215,102.00680445399144,True
+"sensibilidade: própria, paga ou pagando",Branca,"valor médio (aluguel estimado, R$ jan/2018)",1011.5037644617153,25.138309835433006,16529,7906.749086472299,True
+"sensibilidade: própria, paga ou pagando",Branca,média de ln(valor),6.585251716812364,0.013808009675506685,16529,7906.749086472299,True
+"sensibilidade: própria, paga ou pagando",Branca,agua_rede,0.8788030168858785,0.0037143092561659997,16529,7906.749086472299,True
+"sensibilidade: própria, paga ou pagando",Branca,esgoto_adequado,0.7074579521872556,0.0060110537835133876,16529,7906.749086472299,True
+"sensibilidade: própria, paga ou pagando",Branca,banheiro,0.990372220538676,0.000890095340128608,16529,7906.749086472299,True
+"sensibilidade: própria, paga ou pagando",Branca,parede_revestida,0.8992006115866948,0.0033760396313713766,16529,7906.749086472299,True
+"sensibilidade: própria, paga ou pagando",Branca,comodos,6.69119292139204,0.041372665586023795,16529,7906.749086472299,True
+"sensibilidade: própria, paga ou pagando",Branca,dormitorios,1.851408140849907,0.009252627150048187,16529,7906.749086472299,True
+"sensibilidade: própria, paga ou pagando",Negra,"valor médio (aluguel estimado, R$ jan/2018)",563.9316098663119,7.109210213603443,25059,10858.014778576377,True
+"sensibilidade: própria, paga ou pagando",Negra,média de ln(valor),6.061052556254481,0.009190091337620731,25059,10858.014778576377,True
+"sensibilidade: própria, paga ou pagando",Negra,agua_rede,0.8103158496837802,0.005419393972623485,25059,10858.014778576377,True
+"sensibilidade: própria, paga ou pagando",Negra,esgoto_adequado,0.5291821683418492,0.006813027188986551,25059,10858.014778576377,True
+"sensibilidade: própria, paga ou pagando",Negra,banheiro,0.9548682439994913,0.0022197857481466954,25059,10858.014778576377,True
+"sensibilidade: própria, paga ou pagando",Negra,parede_revestida,0.8461678166909984,0.003894464116248479,25059,10858.014778576377,True
+"sensibilidade: própria, paga ou pagando",Negra,comodos,5.8113433333853015,0.01981849111941676,25059,10858.014778576377,True
+"sensibilidade: própria, paga ou pagando",Negra,dormitorios,1.9063325229599954,0.007796917246272138,25059,10858.014778576377,True
+"sensibilidade: própria, paga ou pagando",Preta,"valor médio (aluguel estimado, R$ jan/2018)",579.6167844626732,13.941894081750128,4571,2018.8507950057892,True
+"sensibilidade: própria, paga ou pagando",Preta,média de ln(valor),6.110103851263028,0.018426784449415562,4571,2018.8507950057892,True
+"sensibilidade: própria, paga ou pagando",Preta,agua_rede,0.8459608211061886,0.008194427205675382,4571,2018.8507950057892,True
+"sensibilidade: própria, paga ou pagando",Preta,esgoto_adequado,0.6150801864904523,0.012111437423706097,4571,2018.8507950057892,True
+"sensibilidade: própria, paga ou pagando",Preta,banheiro,0.959407133449993,0.0037002959324998683,4571,2018.8507950057892,True
+"sensibilidade: própria, paga ou pagando",Preta,parede_revestida,0.8410361673669192,0.008276462088201136,4571,2018.8507950057892,True
+"sensibilidade: própria, paga ou pagando",Preta,comodos,5.722305389527492,0.03946504763693673,4571,2018.8507950057892,True
+"sensibilidade: própria, paga ou pagando",Preta,dormitorios,1.9202000622380664,0.016064780322709533,4571,2018.8507950057892,True
+"sensibilidade: própria, paga ou pagando",Parda,"valor médio (aluguel estimado, R$ jan/2018)",559.8166501418535,7.883201044835427,20488,8875.623649185447,True
+"sensibilidade: própria, paga ou pagando",Parda,média de ln(valor),6.048184092333172,0.009615353619121367,20488,8875.623649185447,True
+"sensibilidade: própria, paga ou pagando",Parda,agua_rede,0.8009644955830295,0.005774242328294364,20488,8875.623649185447,True
+"sensibilidade: própria, paga ou pagando",Parda,esgoto_adequado,0.5066470742680935,0.00703448779201553,20488,8875.623649185447,True
+"sensibilidade: própria, paga ou pagando",Parda,banheiro,0.9536774796144447,0.0024542609330367353,20488,8875.623649185447,True
+"sensibilidade: própria, paga ou pagando",Parda,parede_revestida,0.8475140898968784,0.004011131141298088,20488,8875.623649185447,True
+"sensibilidade: própria, paga ou pagando",Parda,comodos,5.834702177794242,0.02105574427561207,20488,8875.623649185447,True
+"sensibilidade: própria, paga ou pagando",Parda,dormitorios,1.9026944145502982,0.008738211790764021,20488,8875.623649185447,True
+"sensibilidade: própria, paga ou pagando",Indígena,"valor médio (aluguel estimado, R$ jan/2018)",663.2508929282594,109.56906098248123,219,104.59917187272991,True
+"sensibilidade: própria, paga ou pagando",Indígena,média de ln(valor),6.174218265839119,0.09442958984579296,219,104.59917187272991,True
+"sensibilidade: própria, paga ou pagando",Indígena,agua_rede,0.7995191799797166,0.036486401782218784,219,104.59917187272991,True
+"sensibilidade: própria, paga ou pagando",Indígena,esgoto_adequado,0.5248863595909253,0.052300967709524596,219,104.59917187272991,True
+"sensibilidade: própria, paga ou pagando",Indígena,banheiro,0.9376756304173431,0.01678900337793292,219,104.59917187272991,True
+"sensibilidade: própria, paga ou pagando",Indígena,parede_revestida,0.7713630327142712,0.036674628700427925,219,104.59917187272991,True
+"sensibilidade: própria, paga ou pagando",Indígena,comodos,5.440064333558783,0.17749140963549978,219,104.59917187272991,True
+"sensibilidade: própria, paga ou pagando",Indígena,dormitorios,1.7980459187952194,0.07601952711548597,219,104.59917187272991,True

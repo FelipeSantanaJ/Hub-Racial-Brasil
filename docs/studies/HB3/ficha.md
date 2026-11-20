@@ -81,11 +81,77 @@ H1 por R com IC acima de 0,5; H2 por R com IC abaixo de 0,5. As duas saídas sã
 
 ## 10. Resultados
 
-_(a preencher depois de rodar)_
+<!-- r8f6:hb3:inicio -->
+**Rodada em 20/11/2026** (leituras da §13 em 14c0258; código e verificação em ffbc08b, antes de qualquer
+resultado; 3092472 corrigiu o formato de `V0306` no parquet, sem zero à esquerda, depois de a trava parar a primeira
+execução antes de qualquer número). Gerador: `src/auditoria/r8_f6_hb3.py`.
+
+**Base** [VERIFICADO]: 57.920 domicílios da POF 2017–18; 112 com mais de uma UC
+(raça da pessoa de referência da UC 1); 301 com pessoa de referência Amarela fora; nenhum sem pessoa de
+referência na UC 1; nenhum X faltante. Réplicas Rao–Wu descartadas: 0.
+
+**Médias por raça da pessoa de referência, própria já paga, aluguel estimado > 0** (descritivo):
+
+|  | Branca | Negra | Preta | Parda | Indígena |
+|---|---|---|---|---|---|
+| aluguel estimado médio (R$ jan/2018) | 998 | 545 | 560 | 541 | 655 |
+| média geométrica (R$ jan/2018) | 710 | 415 | 435 | 410 | 471 |
+| água da rede geral (%) | 87,0 | 79,8 | 83,6 | 78,8 | 79,8 |
+| esgoto adequado, sobre todos (%) | 69,4 | 50,7 | 59,0 | 48,6 | 51,1 |
+| banheiro exclusivo (%) | 99,0 | 95,1 | 95,5 | 95,0 | 93,6 |
+| parede alvenaria/taipa com revestimento (%) | 89,3 | 83,6 | 82,8 | 83,8 | 76,9 |
+| cômodos (média) | 6,71 | 5,81 | 5,72 | 5,84 | 5,44 |
+| dormitórios (média) | 1,85 | 1,90 | 1,91 | 1,90 | 1,78 |
+| n (n_kish) | 15.310 (7.287) | 23.794 (11.032) | 4.305 (2.173) | 19.489 (8.863) | 215 (102) |
+
+**Decomposição com coeficientes dos brancos (regra §5; família BH = 2 testes da especificação principal)** [VERIFICADO]:
+
+| especificação | escala | hiato bruto B ÷ N | R [IC 95%] | EP Taylor | EP Rao–Wu | EMD | p_BH (R = 0,5) | regra §5 |
+|---|---|---|---|---|---|---|---|---|
+| principal: própria já paga | PPML | razão das médias 1,832 (ln 0,605 ± 0,053) | 0,344 [0,295; 0,393] | 0,025 | 0,023 | 0,070 | 0,000 | **a maior parte acompanha as condições e a localização** |
+| principal: própria já paga | log-OLS | 0,537 log-pontos ± 0,032 | 0,228 [0,195; 0,262] | 0,017 | 0,017 | 0,048 | 0,000 | **a maior parte acompanha as condições e a localização** |
+| sensibilidade: própria, paga ou pagando | PPML | razão das médias 1,794 (ln 0,584 ± 0,049) | 0,354 [0,306; 0,401] | 0,024 | 0,023 | 0,068 | — | **a maior parte acompanha as condições e a localização** |
+| sensibilidade: própria, paga ou pagando | log-OLS | 0,524 log-pontos ± 0,032 | 0,239 [0,205; 0,272] | 0,017 | 0,016 | 0,048 | — | **a maior parte acompanha as condições e a localização** |
+
+**Leitura das regras.** Nas duas escalas o IC de R fica abaixo de 0,5 → **"a maior parte acompanha as condições e a
+localização"** → **H1 não refutada, H2 refutada**; as escalas concordam e a sensibilidade (paga ou pagando) dá a mesma
+classe. PPML (razão das médias aritméticas): o valor médio declarado é 1,83 vezes maior nos
+domicílios de referência branca; com o X dos negros e os coeficientes dos brancos, a média prevista dos negros sobe de
+R$ 545 para R$ 671, e 34% do hiato em log da razão fica entre domicílios
+de X igual. log-OLS (média geométrica): 23%. X inclui tamanho (cômodos, dormitórios), saneamento,
+paredes e UF × situação; não foi pré-registrada a partição de 1 − R por bloco, então esta ficha não diz qual bloco pesa
+mais. [VERIFICADO: números; INFERIDO: leitura]
+
+**Cadeia de porquês** (regra 10). (1) Por que o valor declarado é menor? Dado: POF; acompanha tamanho, saneamento e
+localização (1 − R ≈ 66% PPML). (2) Por que as casas diferem em tamanho e saneamento?
+Renda e história de acesso à terra e ao crédito [HIPÓTESE]; HB2 mostra que saneamento varia sobretudo entre lugares. (3)
+Por que sobra R entre domicílios de X igual? Vizinhança abaixo de UF × situação, qualidade não medida, ou o próprio valor
+declarado [HIPÓTESE]. **Ponto de parada: limite do dado** — a POF pública não tem localização abaixo da UF × situação
+nem valor de mercado observado. O resíduo não é discriminação medida nem ausência dela.
+
+Verificação independente (`r8_f6_verif_hb3.csv`): **7 de 7** dentro da tolerância (maior diferença 4.7e-12). Inclui a razão Branca ÷ Negra da H3.4 (2,03) reproduzida por leitura independente.
+<!-- r8f6:hb3:fim -->
 
 ## 11. Afirmações permitidas
 
-_(proposta depois dos resultados; decisão do Felipe)_
+<!-- r8f6:hb3:s11:inicio -->
+Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+
+1. "Na POF 2017–18, entre moradias próprias já pagas, o aluguel que os moradores estimam para a casa é em média
+   1,8 vezes maior quando a pessoa de referência é branca (média aritmética)." Sempre com
+   "valor declarado pelo morador" e "domicílios (raça da pessoa de referência)".
+2. "Na média aritmética, cerca de 66% dessa diferença acompanha tamanho, saneamento,
+   paredes e UF/urbano-rural; o restante aparece entre casas com essas características iguais." Em frase separada, se
+   necessário: "Na média geométrica, a parte que acompanha essas características é de cerca de
+   77%." Nunca as duas escalas na mesma frase; nunca "explicado por"; condição física e
+   localização são mediadoras.
+3. **Regra de leitura HB2 + H3.4 (dupla contagem):** precariedade (HB2) e riqueza imobiliária (H3.4) falam do mesmo ativo;
+   na média aritmética, cerca de 66% do hiato de valor acompanha as mesmas condições
+   físicas e a localização. Nenhuma peça soma as duas como desvantagens independentes; quando aparecerem juntas, dizer "a moradia
+   menor e com pior saneamento é também a que vale menos".
+4. Indígena só descritivo (n_kish ≈ 102); sem decomposição.
+5. Sem comparação de níveis com o Censo 2022 (HB2): fonte e ano diferentes.
+<!-- r8f6:hb3:s11:fim -->
 
 ## 12. Afirmações proibidas
 

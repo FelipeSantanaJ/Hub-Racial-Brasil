@@ -998,8 +998,99 @@ def verif_hb2() -> str:
             f"pequenos [INFERIDO].")
 
 
+HB3_X = {"agua_rede": "água da rede geral (%)", "esgoto_adequado": "esgoto adequado, sobre todos (%)",
+         "banheiro": "banheiro exclusivo (%)", "parede_revestida": "parede alvenaria/taipa com revestimento (%)",
+         "comodos": "cômodos (média)", "dormitorios": "dormitórios (média)"}
+
+
+def hb3() -> None:
+    r = pd.read_csv(A / "r8_f6_hb3_resultados.csv")
+    d = pd.read_csv(A / "r8_f6_hb3_descritivo.csv")
+    dec = json.loads((A / "r8_f6_hb3_decisao.json").read_text(encoding="utf-8"))
+    ESP = "principal: própria já paga"
+    lin = []
+    for esp in r["especificacao"].unique():
+        for esc in ("PPML", "log-OLS"):
+            x = r[(r.especificacao == esp) & (r.escala == esc)]
+            g, rr = x[x.medida.str.startswith("hiato")].iloc[0], x[x.medida.str.startswith("R =")].iloc[0]
+            hiato = (f"razão das médias {f(np.exp(g.estimativa), 3)} (ln {f(g.estimativa, 3)} ± {f(Z * g.ep, 3)})"
+                     if esc == "PPML" else f"{f(g.estimativa, 3)} log-pontos ± {f(Z * g.ep, 3)}")
+            lin.append([esp, esc, hiato, f"{f(rr.estimativa, 3)} [{f(rr.ic_inferior, 3)}; {f(rr.ic_superior, 3)}]",
+                        f(rr.ep, 3), f(rr.ep_rao_wu, 3), f(rr.emd, 3),
+                        f(rr.p_bh, 3) if pd.notna(rr.p_bh) else "—", f"**{rr.classe}**"])
+    tab_r = tab(["especificação", "escala", "hiato bruto B ÷ N", "R [IC 95%]", "EP Taylor", "EP Rao–Wu", "EMD",
+                 "p_BH (R = 0,5)", "regra §5"], lin)
+    dp = d[d.especificacao == ESP]
+    piv = dp.pivot(index="medida", columns="grupo", values="estimativa")
+    grupos = ["Branca", "Negra", "Preta", "Parda", "Indígena"]
+    linx = [["aluguel estimado médio (R$ jan/2018)", *[f(piv.loc["valor médio (aluguel estimado, R$ jan/2018)", g], 0)
+                                                      for g in grupos]],
+            ["média geométrica (R$ jan/2018)", *[f(np.exp(piv.loc["média de ln(valor)", g]), 0) for g in grupos]]]
+    for k, nome in HB3_X.items():
+        linx.append([nome, *[f(100 * piv.loc[k, g], 1) if "%" in nome else f(piv.loc[k, g], 2) for g in grupos]])
+    nk = dp.drop_duplicates("grupo").set_index("grupo")
+    linx.append(["n (n_kish)", *[f"{mil(nk.loc[g, 'n'])} ({mil(round(nk.loc[g, 'n_kish']))})" for g in grupos]])
+    tab_x = tab(["", *grupos], linx)
+    pa = r[(r.especificacao == ESP) & (r.escala == "PPML") & r.medida.str.startswith("R =")].iloc[0]
+    pl = r[(r.especificacao == ESP) & (r.escala == "log-OLS") & r.medida.str.startswith("R =")].iloc[0]
+    ga = r[(r.especificacao == ESP) & (r.escala == "PPML") & r.medida.str.startswith("hiato")].iloc[0]
+    c = dec["contagens"]
+    s10 = f"""**Rodada em 20/11/2026** (leituras da §13 em 14c0258; código e verificação em ffbc08b, antes de qualquer
+resultado; 3092472 corrigiu o formato de `V0306` no parquet, sem zero à esquerda, depois de a trava parar a primeira
+execução antes de qualquer número). Gerador: `src/auditoria/r8_f6_hb3.py`.
+
+**Base** [VERIFICADO]: {mil(c['domicilios'])} domicílios da POF 2017–18; {c['domicilios_mais_de_uma_uc']} com mais de uma UC
+(raça da pessoa de referência da UC 1); {c['amarela_fora']} com pessoa de referência Amarela fora; nenhum sem pessoa de
+referência na UC 1; nenhum X faltante. Réplicas Rao–Wu descartadas: 0.
+
+**Médias por raça da pessoa de referência, própria já paga, aluguel estimado > 0** (descritivo):
+
+{tab_x}
+
+**Decomposição com coeficientes dos brancos (regra §5; família BH = 2 testes da especificação principal)** [VERIFICADO]:
+
+{tab_r}
+
+**Leitura das regras.** Nas duas escalas o IC de R fica abaixo de 0,5 → **"a maior parte acompanha as condições e a
+localização"** → **H1 não refutada, H2 refutada**; as escalas concordam e a sensibilidade (paga ou pagando) dá a mesma
+classe. PPML (razão das médias aritméticas): o valor médio declarado é {f(np.exp(ga.estimativa), 2)} vezes maior nos
+domicílios de referência branca; com o X dos negros e os coeficientes dos brancos, a média prevista dos negros sobe de
+R$ {f(pa.m_N, 0)} para R$ {f(pa.m_c, 0)}, e {f(100 * pa.estimativa, 0)}% do hiato em log da razão fica entre domicílios
+de X igual. log-OLS (média geométrica): {f(100 * pl.estimativa, 0)}%. X inclui tamanho (cômodos, dormitórios), saneamento,
+paredes e UF × situação; não foi pré-registrada a partição de 1 − R por bloco, então esta ficha não diz qual bloco pesa
+mais. [VERIFICADO: números; INFERIDO: leitura]
+
+**Cadeia de porquês** (regra 10). (1) Por que o valor declarado é menor? Dado: POF; acompanha tamanho, saneamento e
+localização (1 − R ≈ {f(100 * (1 - pa.estimativa), 0)}% PPML). (2) Por que as casas diferem em tamanho e saneamento?
+Renda e história de acesso à terra e ao crédito [HIPÓTESE]; HB2 mostra que saneamento varia sobretudo entre lugares. (3)
+Por que sobra R entre domicílios de X igual? Vizinhança abaixo de UF × situação, qualidade não medida, ou o próprio valor
+declarado [HIPÓTESE]. **Ponto de parada: limite do dado** — a POF pública não tem localização abaixo da UF × situação
+nem valor de mercado observado. O resíduo não é discriminação medida nem ausência dela.
+
+{verif('r8_f6_verif_hb3.csv', 'HB3')} Inclui a razão Branca ÷ Negra da H3.4 (2,03) reproduzida por leitura independente.
+"""
+    s11 = f"""{PROPOSTA}
+
+1. "Na POF 2017–18, entre moradias próprias já pagas, o aluguel que os moradores estimam para a casa é em média
+   {f(np.exp(ga.estimativa), 1)} vezes maior quando a pessoa de referência é branca (média aritmética)." Sempre com
+   "valor declarado pelo morador" e "domicílios (raça da pessoa de referência)".
+2. "Na média aritmética, cerca de {f(100 * (1 - pa.estimativa), 0)}% dessa diferença acompanha tamanho, saneamento,
+   paredes e UF/urbano-rural; o restante aparece entre casas com essas características iguais." Em frase separada, se
+   necessário: "Na média geométrica, a parte que acompanha essas características é de cerca de
+   {f(100 * (1 - pl.estimativa), 0)}%." Nunca as duas escalas na mesma frase; nunca "explicado por"; condição física e
+   localização são mediadoras.
+3. **Regra de leitura HB2 + H3.4 (dupla contagem):** precariedade (HB2) e riqueza imobiliária (H3.4) falam do mesmo ativo;
+   na média aritmética, cerca de {f(100 * (1 - pa.estimativa), 0)}% do hiato de valor acompanha as mesmas condições
+   físicas e a localização. Nenhuma peça soma as duas como desvantagens independentes; quando aparecerem juntas, dizer "a moradia
+   menor e com pior saneamento é também a que vale menos".
+4. Indígena só descritivo (n_kish ≈ {mil(round(nk.loc['Indígena', 'n_kish']))}); sem decomposição.
+5. Sem comparação de níveis com o Censo 2022 (HB2): fonte e ano diferentes.
+"""
+    escrever("HB3", s10, s11)
+
+
 def main(ids: list[str]) -> None:
-    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1, "SA2": sa2, "SA3": sa3, "HB1": hb1, "HB2": hb2}
+    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1, "SA2": sa2, "SA3": sa3, "HB1": hb1, "HB2": hb2, "HB3": hb3}
     for i in ids or list(fun):
         fun[i]()
         print(i, "ok")

@@ -1,0 +1,40 @@
+{
+  "contagens": {
+    "domicilios": 57920,
+    "domicilios_mais_de_uma_uc": 112,
+    "sem_pessoa_referencia_uc1": 0,
+    "amarela_fora": 301,
+    "x_faltante": 0
+  },
+  "amostras": {
+    "principal: própria já paga": {
+      "n_B": 15310,
+      "n_N": 23794,
+      "n_kish_B": 7286.56824104688,
+      "n_kish_N": 11031.529512551635,
+      "k": 60,
+      "rao_wu_descartadas": 0
+    },
+    "sensibilidade: própria, paga ou pagando": {
+      "n_B": 16529,
+      "n_N": 25059,
+      "n_kish_B": 7906.749086472299,
+      "n_kish_N": 10858.014778576377,
+      "k": 60,
+      "rao_wu_descartadas": 0
+    }
+  },
+  "classe": {
+    "PPML": "a maior parte acompanha as condições e a localização",
+    "log-OLS": "a maior parte acompanha as condições e a localização"
+  },
+  "hipoteses": {
+    "H1": "não refutada",
+    "H2": "refutada"
+  },
+  "R": {
+    "PPML": 0.34391961657012937,
+    "log-OLS": 0.2282399036217737
+  },
+  "concordam": true
+}
