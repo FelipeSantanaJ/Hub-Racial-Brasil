@@ -1,0 +1,10 @@
+item,descricao,resultado,evidencia
+1,Unidade e universo declarados,falha (corrigido),antes: _meta 'Moradores (pessoas)' sem 'própria raça' e esgoto só entre quem tem banheiro sem dizer; depois: populacao declara pessoa/própria raça e domicílio/responsável; esgoto sobre todos (Desvio 62 b)
+2,Estimando do hiato declarado,falha (corrigido),antes: _meta sem estimando; parede_alvenaria omitia taipa revestida; depois: 'estimando' e 'indicadores'
+3,EP design-based,passa (docstring corrigida),"diferenca_medias_design (Taylor estrato/UPA, covariância); docstring dizia 'Welch'"
+4,Validação do EP (replicados 2019 e 2024),falha,"8 de 12 razões em [0,90; 1,10]"
+5,Harmonização,falha (corrigido),esgoto conferia com o dicionário; banheiro 2016 tinha conceito mais largo (Desvio 63 a); tests/test_habitacao_harmonizacao.py
+6,Quebras de série,passa (relatadas),r8_f6_hb1_degraus.csv; _meta 'quebras_de_serie'
+7,Adensamento S01006 = 0,passa,"S01006 = 0 em 0 pessoas (Branca/Negra, 8 anos)"
+8,Supressão (publicavel),passa,coluna publicavel presente; uso em gráficos: Desvio 31 (Fase 8)
+9,Árvore limpa,passa,commits: ['978fff098e2dabea7d0cce923395728b0b5c8af5']

@@ -714,12 +714,128 @@ plano "médico ou odontológico").
     escrever("SA3", s10, s11)
 
 
+# --------------------------------------------------------------------------------------------------- HB1
+def hb1() -> None:
+    ck = pd.read_csv(A / "r8_f6_hb1_checklist.csv")
+    ad = pd.read_csv(A / "r8_f6_hb1_antes_depois.csv")
+    ct = pd.read_csv(A / "r8_f6_hb1_contagens.csv")
+    rp = pd.read_csv(A / "r8_f6_hb1_replicados.csv")
+    vt = pd.read_csv(A / "r8_f6_hb1_vintage2025.csv")
+    dg = pd.read_csv(A / "r8_f6_hb1_degraus.csv")
+    pp = lambda v, n=1: f(100 * v, n)  # noqa: E731
+
+    tab_ck = tab(["item", "o quê", "resultado", "evidência"],
+                 [[r.item, r.descricao, f"**{r.resultado}**", r.evidencia] for r in ck.itertuples()])
+    nas2 = ad[ad.situacao == "nas duas"]
+    muda = nas2[(nas2.d_media.abs() > 1e-9) | (nas2.d_hiato.abs() > 1e-9) | (nas2.d_ep_hiato.abs() > 1e-6)]
+    por_ind = muda.groupby(["tabela", "indicador"]).size().reset_index(name="n")
+    tab_muda = tab(["tabela", "indicador", "células que mudam"], por_ind.values.tolist())
+    e = nas2[(nas2.tabela == "racial") & (nas2.indicador == "esgoto_adequado")]
+    lin_e = []
+    for ano in sorted(e.ano_ou_regiao.unique()):
+        n = e[(e.ano_ou_regiao == ano) & (e.grupo_ou_raca == "Negra")].iloc[0]
+        b = e[(e.ano_ou_regiao == ano) & (e.grupo_ou_raca == "Branca")].iloc[0]
+        lin_e.append([ano, pp(n.media_antes), pp(n.media_depois), pp(b.media_antes), pp(b.media_depois),
+                      pp(n.hiato_media_antes), pp(n.hiato_media_depois), pp(n.d_hiato, 2)])
+    tab_e = tab(["ano", "Negra antes", "Negra depois", "Branca antes", "Branca depois", "hiato antes (p.p.)",
+                 "hiato depois (p.p.)", "Δ hiato (p.p.)"], lin_e)
+    rc = ct[ct.contagem == "reclass_sem_banheiro"].pivot(index="ano", columns="raca_cor", values="pct_ponderado")
+    tab_rc = tab(["ano", "% Negra sem banheiro nem sanitário", "% Branca"],
+                 [[a, f(r.Negra, 2), f(r.Branca, 2)] for a, r in rc.iterrows()])
+    vazio = int(ct[ct.contagem == "esgoto_vazio_com_instalacao"].n.sum())
+    zero = int(ct[ct.contagem.isin(["s01006_zero", "s01006_vazio"])].n.sum())
+    tab_rp = tab(["ano", "indicador", "estatística", "EP Taylor", "EP replicados", "Taylor ÷ replicados", "em [0,90; 1,10]"],
+                 [[r.ano, r.indicador, r.estatistica, f(r.ep_linearizacao, 5), f(r.ep_replicados, 5), f(r.razao, 3),
+                   "sim" if r.passa else "**não**"] for r in rp.itertuples()])
+    so_antes = ad[ad.situacao == "só antes"]
+    dif_vt = int(vt.diferentes.fillna(0).sum())
+    dg2 = dg.dropna(subset=["diferenca_pp"])
+    tab_dg = tab(["indicador", "de → para", "raça", "diferença de pontos (p.p.)"],
+                 [[r.indicador, f"{r.de} → {r.para}", r.raca_cor, f(r.diferenca_pp, 2)] for r in dg2.itertuples()])
+    e25n = e[(e.ano_ou_regiao.astype(str) == "2025") & (e.grupo_ou_raca == "Negra")].iloc[0]
+    e25b = e[(e.ano_ou_regiao.astype(str) == "2025") & (e.grupo_ou_raca == "Branca")].iloc[0]
+    ok_rp, n_rp = int(rp.passa.sum()), len(rp)
+    s10 = f"""**Rodada em 20/11/2026** (leituras da §13 em 92b62a3; Desvios 62 b e 63 a em d70fb16; correção do código, teste
+de harmonização, auditoria e verificação em 978fff0, commitados **antes** de regenerar; tabelas regeneradas com árvore
+limpa, `_meta.json` em 978fff0). Gerador: `src/auditoria/r8_f6_hb1.py`.
+
+**Checklist da §3** [VERIFICADO]:
+
+{tab_ck}
+
+**Regra da §5: "corrige"** — itens 1, 2, 4 e 5 falham. Pelas hipóteses da §7: **H3** (há erro que muda números: o universo
+do esgoto) e H1 refutada. A falha do item 4 não muda número (Desvio 64).
+
+**O que muda nos números.** Só `esgoto_adequado` (universo novo: todos; sem banheiro nem sanitário = 0) e, no pooled
+regional, `tem_banheiro_exclusivo` (sai 2016). Nenhum outro indicador muda além de 1e-9 (pontual) / 1e-6 (EP). Saem
+{len(so_antes)} células (banheiro de 2016 nas tabelas racial e de gênero) e entram os dois indicadores novos
+(`esgoto_adequado_com_banheiro`, `tem_banheiro_ou_sanitario_2016`) e a tabela por domicílio (raça do responsável):
+
+{tab_muda}
+
+**Esgoto adequado, pessoas pela própria raça, Negra × Branca, antes e depois** [VERIFICADO]:
+
+{tab_e}
+
+A correção **amplia** o hiato em todos os anos ({pp(e[e.grupo_ou_raca == 'Negra'].d_hiato.min(), 2)} a
+{pp(e[e.grupo_ou_raca == 'Negra'].d_hiato.max(), 2)} p.p.), porque quem não tem banheiro nem sanitário (antes fora do
+denominador) é proporcionalmente mais negro [VERIFICADO: contagens abaixo]:
+
+{tab_rc}
+
+Esgoto vazio com banheiro ou sanitário declarado: {vazio} pessoas (nenhuma falta de resposta escondida). `S01006` zero ou
+vazio: {zero} — a troca de 0 por vazio no adensamento não exclui ninguém.
+
+**Validação do EP por pesos replicados (item 4)** — Var = Σ(θ_r − θ̂)² ÷ (R − 1), R = 200, como na Fase 1; mesmas
+linhas (todas ligadas; V1032 do arquivo de replicados idêntico ao da extração v1) [VERIFICADO]:
+
+{tab_rp}
+
+**{ok_rp} de {n_rp}** dentro do critério pré-fixado → item 4 **falha**. Nas {n_rp - ok_rp} que falham, o EP de Taylor é
+**maior** que o dos replicados (Taylor conservador); o esgoto de 2019 concentra 3 das 4. Explicação candidata: os
+replicados do IBGE refazem a calibração dos pesos e a linearização não [HIPÓTESE; a confirmar na nota metodológica dos
+replicados da Visita 1]. Na Fase 1 (trimestral), 18/18 passaram. Decisão no Desvio 64.
+
+**Vintage de 2025:** a extração v1 (input 20260508) e a v2 (20260923) têm as mesmas {mil(vt.v1.iloc[0])} linhas e
+{dif_vt} diferenças em {len(vt) - 1} variáveis (`V1032`, `V2010`, `V2005`, `V2001`, S01xxx) → mesma versão dos dados
+[VERIFICADO].
+
+**Quebras de série (item 6), diferença de pontos nas fronteiras, descritivo, sem teste** [VERIFICADO]:
+
+{tab_dg}
+
+O banheiro não tem ponto de 2016 na série (Desvio 63 a). 2019 → 2022 atravessa a pandemia (sem Visita 1 em 2020–21).
+
+**Por domicílio (raça do responsável), 2025:** esgoto adequado Negra
+{pp(pd.read_parquet(R / 'data' / 'processed' / 'habitacao_hiato_racial_domicilio.parquet').query("ano == 2025 and indicador == 'esgoto_adequado' and raca_cor == 'Negra'").media.iloc[0])}%
+× {pp(pd.read_parquet(R / 'data' / 'processed' / 'habitacao_hiato_racial_domicilio.parquet').query("ano == 2025 and indicador == 'esgoto_adequado' and raca_cor == 'Branca'").media.iloc[0])}%
+(pessoas: {pp(e25n.media_depois)}% × {pp(e25b.media_depois)}%).
+
+**Texto público:** nenhum (README, `conteudo/`, PPTX e gráficos não usam `habitacao_*`) → nada em
+`pendencias_textuais.md`. A nota do código que dizia "documentada em LIMITACOES_E_METODOLOGIA.md" não tinha
+correspondente lá; a limitação agora está no `_meta.json` (`indicadores`, `quebras_de_serie`).
+
+{verif('r8_f6_verif_hb1.csv', 'HB1')}
+"""
+    s11 = f"""{PROPOSTA}
+
+1. "Em 2025, {pp(e25n.media_depois, 0)}% das pessoas negras e {pp(e25b.media_depois, 0)}% das brancas viviam em domicílio
+   com esgoto ligado à rede geral ou a fossa ligada à rede (PNAD Contínua, Visita 1; cada morador pela própria cor)."
+   Sempre dizer "pessoas" ou "domicílios (cor do responsável)".
+2. Esgoto sempre sobre todos; a versão "entre quem tem banheiro" só como sensibilidade, nomeada.
+3. "Parede de alvenaria" só com "ou taipa com revestimento".
+4. Banheiro: série só de 2017 em diante; 2016 só com o próprio rótulo ("banheiro, sanitário ou buraco").
+5. EP de Taylor conservador frente aos replicados no esgoto de 2019 (Desvio 64): nenhuma frase depende disso hoje.
+"""
+    escrever("HB1", s10, s11)
+
+
 Z = 1.959963984540054
 FATOR_EMD = 2.80
 
 
 def main(ids: list[str]) -> None:
-    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1, "SA2": sa2, "SA3": sa3}
+    fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1, "SA2": sa2, "SA3": sa3, "HB1": hb1}
     for i in ids or list(fun):
         fun[i]()
         print(i, "ok")

@@ -83,11 +83,148 @@ H1 é refutada por qualquer item "falha". As três saídas são possíveis.
 
 ## 10. Resultados
 
-_(a preencher depois de rodar)_
+<!-- r8f6:hb1:inicio -->
+**Rodada em 20/11/2026** (leituras da §13 em 92b62a3; Desvios 62 b e 63 a em d70fb16; correção do código, teste
+de harmonização, auditoria e verificação em 978fff0, commitados **antes** de regenerar; tabelas regeneradas com árvore
+limpa, `_meta.json` em 978fff0). Gerador: `src/auditoria/r8_f6_hb1.py`.
+
+**Checklist da §3** [VERIFICADO]:
+
+| item | o quê | resultado | evidência |
+|---|---|---|---|
+| 1 | Unidade e universo declarados | **falha (corrigido)** | antes: _meta 'Moradores (pessoas)' sem 'própria raça' e esgoto só entre quem tem banheiro sem dizer; depois: populacao declara pessoa/própria raça e domicílio/responsável; esgoto sobre todos (Desvio 62 b) |
+| 2 | Estimando do hiato declarado | **falha (corrigido)** | antes: _meta sem estimando; parede_alvenaria omitia taipa revestida; depois: 'estimando' e 'indicadores' |
+| 3 | EP design-based | **passa (docstring corrigida)** | diferenca_medias_design (Taylor estrato/UPA, covariância); docstring dizia 'Welch' |
+| 4 | Validação do EP (replicados 2019 e 2024) | **falha** | 8 de 12 razões em [0,90; 1,10] |
+| 5 | Harmonização | **falha (corrigido)** | esgoto conferia com o dicionário; banheiro 2016 tinha conceito mais largo (Desvio 63 a); tests/test_habitacao_harmonizacao.py |
+| 6 | Quebras de série | **passa (relatadas)** | r8_f6_hb1_degraus.csv; _meta 'quebras_de_serie' |
+| 7 | Adensamento S01006 = 0 | **passa** | S01006 = 0 em 0 pessoas (Branca/Negra, 8 anos) |
+| 8 | Supressão (publicavel) | **passa** | coluna publicavel presente; uso em gráficos: Desvio 31 (Fase 8) |
+| 9 | Árvore limpa | **passa** | commits: ['978fff098e2dabea7d0cce923395728b0b5c8af5'] |
+
+**Regra da §5: "corrige"** — itens 1, 2, 4 e 5 falham. Pelas hipóteses da §7: **H3** (há erro que muda números: o universo
+do esgoto) e H1 refutada. A falha do item 4 não muda número (Desvio 64).
+
+**O que muda nos números.** Só `esgoto_adequado` (universo novo: todos; sem banheiro nem sanitário = 0) e, no pooled
+regional, `tem_banheiro_exclusivo` (sai 2016). Nenhum outro indicador muda além de 1e-9 (pontual) / 1e-6 (EP). Saem
+9 células (banheiro de 2016 nas tabelas racial e de gênero) e entram os dois indicadores novos
+(`esgoto_adequado_com_banheiro`, `tem_banheiro_ou_sanitario_2016`) e a tabela por domicílio (raça do responsável):
+
+| tabela | indicador | células que mudam |
+|---|---|---|
+| genero | esgoto_adequado | 48 |
+| racial | esgoto_adequado | 24 |
+| regional | esgoto_adequado | 15 |
+| regional | tem_banheiro_exclusivo | 15 |
+
+**Esgoto adequado, pessoas pela própria raça, Negra × Branca, antes e depois** [VERIFICADO]:
+
+| ano | Negra antes | Negra depois | Branca antes | Branca depois | hiato antes (p.p.) | hiato depois (p.p.) | Δ hiato (p.p.) |
+|---|---|---|---|---|---|---|---|
+| 2016 | 57,3 | 55,8 | 73,4 | 73,0 | −16,1 | −17,1 | −1,03 |
+| 2017 | 57,3 | 56,5 | 73,5 | 73,3 | −16,3 | −16,8 | −0,52 |
+| 2018 | 57,8 | 57,0 | 73,5 | 73,3 | −15,7 | −16,2 | −0,53 |
+| 2019 | 59,6 | 58,9 | 74,5 | 74,3 | −14,9 | −15,4 | −0,46 |
+| 2022 | 61,3 | 60,8 | 75,7 | 75,6 | −14,4 | −14,7 | −0,33 |
+| 2023 | 62,4 | 62,0 | 75,5 | 75,3 | −13,0 | −13,4 | −0,34 |
+| 2024 | 63,0 | 62,5 | 76,6 | 76,4 | −13,6 | −13,9 | −0,35 |
+| 2025 | 63,8 | 63,4 | 77,5 | 77,4 | −13,7 | −14,0 | −0,27 |
+
+A correção **amplia** o hiato em todos os anos (−1,03 a
+−0,27 p.p.), porque quem não tem banheiro nem sanitário (antes fora do
+denominador) é proporcionalmente mais negro [VERIFICADO: contagens abaixo]:
+
+| ano | % Negra sem banheiro nem sanitário | % Branca |
+|---|---|---|
+| 2016 | 2,60 | 0,62 |
+| 2017 | 1,38 | 0,37 |
+| 2018 | 1,32 | 0,32 |
+| 2019 | 1,06 | 0,23 |
+| 2022 | 0,73 | 0,15 |
+| 2023 | 0,76 | 0,18 |
+| 2024 | 0,73 | 0,14 |
+| 2025 | 0,61 | 0,15 |
+
+Esgoto vazio com banheiro ou sanitário declarado: 0 pessoas (nenhuma falta de resposta escondida). `S01006` zero ou
+vazio: 0 — a troca de 0 por vazio no adensamento não exclui ninguém.
+
+**Validação do EP por pesos replicados (item 4)** — Var = Σ(θ_r − θ̂)² ÷ (R − 1), R = 200, como na Fase 1; mesmas
+linhas (todas ligadas; V1032 do arquivo de replicados idêntico ao da extração v1) [VERIFICADO]:
+
+| ano | indicador | estatística | EP Taylor | EP replicados | Taylor ÷ replicados | em [0,90; 1,10] |
+|---|---|---|---|---|---|---|
+| 2019 | esgoto_adequado | Negra | 0,00419 | 0,00326 | 1,285 | **não** |
+| 2019 | esgoto_adequado | Branca | 0,00360 | 0,00317 | 1,138 | **não** |
+| 2019 | esgoto_adequado | hiato Negra-Branca | 0,00417 | 0,00369 | 1,132 | **não** |
+| 2019 | agua_rede_geral | Negra | 0,00304 | 0,00313 | 0,972 | sim |
+| 2019 | agua_rede_geral | Branca | 0,00223 | 0,00208 | 1,075 | sim |
+| 2019 | agua_rede_geral | hiato Negra-Branca | 0,00287 | 0,00276 | 1,039 | sim |
+| 2024 | esgoto_adequado | Negra | 0,00418 | 0,00393 | 1,065 | sim |
+| 2024 | esgoto_adequado | Branca | 0,00334 | 0,00343 | 0,975 | sim |
+| 2024 | esgoto_adequado | hiato Negra-Branca | 0,00407 | 0,00376 | 1,081 | sim |
+| 2024 | agua_rede_geral | Negra | 0,00284 | 0,00244 | 1,167 | **não** |
+| 2024 | agua_rede_geral | Branca | 0,00210 | 0,00211 | 0,993 | sim |
+| 2024 | agua_rede_geral | hiato Negra-Branca | 0,00281 | 0,00267 | 1,049 | sim |
+
+**8 de 12** dentro do critério pré-fixado → item 4 **falha**. Nas 4 que falham, o EP de Taylor é
+**maior** que o dos replicados (Taylor conservador); o esgoto de 2019 concentra 3 das 4. Explicação candidata: os
+replicados do IBGE refazem a calibração dos pesos e a linearização não [HIPÓTESE; a confirmar na nota metodológica dos
+replicados da Visita 1]. Na Fase 1 (trimestral), 18/18 passaram. Decisão no Desvio 64.
+
+**Vintage de 2025:** a extração v1 (input 20260508) e a v2 (20260923) têm as mesmas 408.364 linhas e
+0 diferenças em 12 variáveis (`V1032`, `V2010`, `V2005`, `V2001`, S01xxx) → mesma versão dos dados
+[VERIFICADO].
+
+**Quebras de série (item 6), diferença de pontos nas fronteiras, descritivo, sem teste** [VERIFICADO]:
+
+| indicador | de → para | raça | diferença de pontos (p.p.) |
+|---|---|---|---|
+| esgoto_adequado | 2018 → 2019 | Branca | 1,05 |
+| esgoto_adequado | 2018 → 2019 | Negra | 1,91 |
+| esgoto_adequado_com_banheiro | 2018 → 2019 | Branca | 0,98 |
+| esgoto_adequado_com_banheiro | 2018 → 2019 | Negra | 1,78 |
+| esgoto_adequado | 2019 → 2022 | Branca | 1,24 |
+| esgoto_adequado | 2019 → 2022 | Negra | 1,90 |
+| agua_rede_geral | 2019 → 2022 | Branca | −0,28 |
+| agua_rede_geral | 2019 → 2022 | Negra | 0,26 |
+| parede_alvenaria | 2019 → 2022 | Branca | 0,44 |
+| parede_alvenaria | 2019 → 2022 | Negra | 0,73 |
+| imovel_proprio | 2019 → 2022 | Branca | −1,23 |
+| imovel_proprio | 2019 → 2022 | Negra | −1,66 |
+| tem_banheiro_exclusivo | 2019 → 2022 | Branca | 0,20 |
+| tem_banheiro_exclusivo | 2019 → 2022 | Negra | 0,88 |
+| adensamento_excessivo | 2019 → 2022 | Branca | −1,77 |
+| adensamento_excessivo | 2019 → 2022 | Negra | −2,28 |
+| esgoto_adequado_com_banheiro | 2019 → 2022 | Branca | 1,18 |
+| esgoto_adequado_com_banheiro | 2019 → 2022 | Negra | 1,71 |
+
+O banheiro não tem ponto de 2016 na série (Desvio 63 a). 2019 → 2022 atravessa a pandemia (sem Visita 1 em 2020–21).
+
+**Por domicílio (raça do responsável), 2025:** esgoto adequado Negra
+65,4%
+× 78,7%
+(pessoas: 63,4% × 77,4%).
+
+**Texto público:** nenhum (README, `conteudo/`, PPTX e gráficos não usam `habitacao_*`) → nada em
+`pendencias_textuais.md`. A nota do código que dizia "documentada em LIMITACOES_E_METODOLOGIA.md" não tinha
+correspondente lá; a limitação agora está no `_meta.json` (`indicadores`, `quebras_de_serie`).
+
+Verificação independente (`r8_f6_verif_hb1.csv`): **11 de 11** dentro da tolerância (maior diferença 6.2e-15).
+<!-- r8f6:hb1:fim -->
 
 ## 11. Afirmações permitidas
 
-_(proposta depois dos resultados; decisão do Felipe)_
+<!-- r8f6:hb1:s11:inicio -->
+Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+
+1. "Em 2025, 63% das pessoas negras e 77% das brancas viviam em domicílio
+   com esgoto ligado à rede geral ou a fossa ligada à rede (PNAD Contínua, Visita 1; cada morador pela própria cor)."
+   Sempre dizer "pessoas" ou "domicílios (cor do responsável)".
+2. Esgoto sempre sobre todos; a versão "entre quem tem banheiro" só como sensibilidade, nomeada.
+3. "Parede de alvenaria" só com "ou taipa com revestimento".
+4. Banheiro: série só de 2017 em diante; 2016 só com o próprio rótulo ("banheiro, sanitário ou buraco").
+5. EP de Taylor conservador frente aos replicados no esgoto de 2019 (Desvio 64): nenhuma frase depende disso hoje.
+<!-- r8f6:hb1:s11:fim -->
 
 ## 12. Afirmações proibidas
 
