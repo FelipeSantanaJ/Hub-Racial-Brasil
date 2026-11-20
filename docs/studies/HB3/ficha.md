@@ -135,7 +135,7 @@ Verificação independente (`r8_f6_verif_hb3.csv`): **7 de 7** dentro da tolerâ
 ## 11. Afirmações permitidas
 
 <!-- r8f6:hb3:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("aprovado"; ver seção 14). Texto público só na Fase 8.
 
 1. "Na POF 2017–18, entre moradias próprias já pagas, o aluguel que os moradores estimam para a casa é em média
    1,8 vezes maior quando a pessoa de referência é branca (média aritmética)." Sempre com
@@ -169,4 +169,4 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 ## 14. Decisões do Felipe
 
-_(só com o que ele disser)_
+- 20/11/2026, depois de rodar: "aprovado" (resposta ao pedido de decisão sobre as §11 do HB2 e do HB3 e a pessoa de referência da UC 1) → §11 aprovada como redigida (de3d3cc); raça = pessoa de referência da UC 1 mantida.

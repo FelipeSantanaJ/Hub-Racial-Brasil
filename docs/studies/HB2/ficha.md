@@ -224,7 +224,7 @@ Verificação independente (`r8_f6_verif_hb2.csv`): pontuais (SQL dos CSV, regre
 ## 11. Afirmações permitidas
 
 <!-- r8f6:hb2:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("aprovado"; ver seção 14). Texto público só na Fase 8.
 
 1. "No Censo 2022, 59% dos domicílios com responsável negro e
    73% dos com responsável branco tinham esgoto ligado à rede geral ou a fossa ligada
@@ -264,3 +264,4 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 - 20/11/2026, Desvio 58: "siga com as recomendações" → (a): a conferência amostra × universo (tolerância 1 p.p.) é feita na sensibilidade por pessoas (pela própria cor), com as tabelas SIDRA 6894 (I1), 7555 (I2) e 9938 (I7); a reescrita em DuckDB SQL (1e-9) segue na versão por responsável.
 - 20/11/2026, antes de rodar, Desvio 65: "desvio 65:1" → (a) (1ª opção): ecológico principal = decomposição do universo dos agregados por setor, por cor/raça do responsável, em entre municípios / entre setores do mesmo município / dentro do setor, para I1, I2, I4 (I3 se os blocos de banheiro conferirem pelo rótulo); regra lida como W_mun = (setor no município + dentro do setor) ÷ Δ, H3 se W_mun > 0,5, as 3 parcelas relatadas; a exposição ponderada pela população do setor fica como sensibilidade; verificação amostra × universo por raça do responsável (I1, I2, I4; Brasil e UFs; tolerância 1 p.p.) acrescentada à do Desvio 58 (a). Setores com supressão por sigilo ficam fora e são contados.
+- 20/11/2026, depois de rodar: "aprovado" (resposta ao pedido de decisão sobre as §11 do HB2 e do HB3) → §11 aprovada como redigida (cd5afe3).
