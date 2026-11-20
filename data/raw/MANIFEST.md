@@ -487,3 +487,37 @@ Baixados e lidos por `src/ingestion/datasus_f5.py` no venv separado `~/.venvs/r8
 | Arquivo | Bytes | SHA-256 | URL |
 |---|---|---|---|
 | sidra_9606_censo2022_uf_cor_sexo_15a29.json | 328109 | `d340c17f3a85b095d3a3fd7157c5606d2b95dea809fc426346b41b7d7f122d5a` | https://apisidra.ibge.gov.br/values/t/9606/n1/all/n3/all/v/93/p/2022/c86/2776,2777,2778,2779,2780/c2/4,5/c287/93086,93087,93088 |
+
+## Fase 6 (Rumo ao 8; 20/11/2026)
+
+### Censo 2022 (SIDRA tabela 9606), denominador do SA1/VI1 (todas as idades, grupos quinquenais)
+
+Brasil + 27 UFs × cor/raça (Total + 5) × sexo (2) × 21 grupos de idade (0–4 … 95–99, 100+) = 7.056 linhas; total Brasil 203.080.756.
+
+| Arquivo | Bytes | SHA-256 | URL |
+|---|---|---|---|
+| sidra_9606_censo2022_uf_cor_sexo_quinquenal.json | 2749172 | `4b297325349f8ceaec4c992a156abbcaf7f1cd36c77b08cc1fb7f97b6d283733` | https://apisidra.ibge.gov.br/values/t/9606/n1/all/n3/all/v/93/p/2022/c86/95251,2776,2777,2778,2779,2780/c2/4,5/c287/93070,93084,93085,93086,93087,93088,93089,93090,93091,93092,93093,93094,93095,93096,93097,93098,49108,49109,60040,60041,6653 |
+
+### PNS 2013 e 2019 (FTP do IBGE; Desvio 55) — `externos/pns/<ano>/`
+
+| Arquivo | Bytes | SHA-256 | URL |
+|---|---|---|---|
+| 2013/PNS_2013.zip | 20519716 | `623137c58238293f065a51dc96c490656ce8fcbcfaa777abacc5aa5b94cfb913` | ftp://ftp.ibge.gov.br/PNS/2013/Microdados/Dados/PNS_2013.zip |
+| 2013/Dicionario_e_input_20200930.zip | 139560 | `df8c7df2223c3335076000016ef59e486d3a3a40914c5d3e6257a2b1d77b6624` | ftp://ftp.ibge.gov.br/PNS/2013/Microdados/Documentacao/Dicionario_e_input_20200930.zip |
+| 2013/Chaves_PNS_2013.pdf | 113997 | `9070df13454591c5cee1525b5c5b4ae2ee848cb1982c9ec62fad72ccffca88bb` | ftp://ftp.ibge.gov.br/PNS/2013/Microdados/Documentacao/Chaves_PNS_2013.pdf |
+| 2019/PNS_2019_20220525.zip | 29512476 | `a789f6b0cbf6057111939fb3d1fe62ad1d5e848ba9c1f7860d7b44daa4be6057` | ftp://ftp.ibge.gov.br/PNS/2019/Microdados/Dados/PNS_2019_20220525.zip |
+| 2019/Dicionario_e_input_20220530.zip | 172422 | `bcfed57f8835c07cac38b7343950a500759692974359e007e43217904a2f78da` | ftp://ftp.ibge.gov.br/PNS/2019/Microdados/Documentacao/Dicionario_e_input_20220530.zip |
+| 2019/Chaves_PNS_2019.pdf | 113841 | `abf8cf0ab09791fa7daa094fd6d1dd332476c6a192428c4e848fb7aa7edb595a` | ftp://ftp.ibge.gov.br/PNS/2019/Microdados/Documentacao/Chaves_PNS_2019.pdf |
+
+### Censo 2022, agregados por setor — características do domicílio (Desvio 57 b) — `externos/censo_2022/`
+
+| Arquivo | Bytes | SHA-256 | URL (base `ftp://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/`) |
+|---|---|---|---|
+| Agregados_por_setores_caracteristicas_domicilio1_BR_20261021.zip | 24197389 | `29db91e0a65776a317addbb1a2a1367c5ca2e1d72f5ffd223f80304800657810` | Agregados_por_Setor_csv/Agregados_por_setores_caracteristicas_domicilio1_BR_20261021.zip |
+| Agregados_por_setores_caracteristicas_domicilio2_BR_20250417.zip | 83971374 | `513f8a0d9c84b1325487f651f6d5d90bbc6f5ad7af60460b53598555ac008759` | Agregados_por_Setor_csv/Agregados_por_setores_caracteristicas_domicilio2_BR_20250417.zip |
+| Agregados_por_setores_caracteristicas_domicilio3_BR_20250417.zip | 52708037 | `f38010582b8329f4b3d63708f3e8aae3b8df1c1b471398b2c67f5ef3ad1ba5c7` | Agregados_por_Setor_csv/Agregados_por_setores_caracteristicas_domicilio3_BR_20250417.zip |
+| dicionario_de_dados_agregados_por_setores_censitarios_20261113.xlsx | 124013 | `c2630e685e1156e4bd3a62c79c62b93a83d8a41bfa0da75f6e21b9404619c3f0` | dicionario_de_dados_agregados_por_setores_censitarios_20261113.xlsx |
+
+### SIM e SINASC 2015–2024, reextração (SA2) — sem download
+
+`src/ingestion/datasus_f6.py` relê os mesmos `.dbc` da Fase 5 (SHA-256 conferido contra `_downloads.csv`, 20/20; linhas iguais, 20/20) e grava `datasus/<fonte>/parquet_f6/` com as colunas da Fase 5 + `OBITOGRAV`, `OBITOPUERP` (SIM) e `CONSULTAS`, `CONSPRENAT`, `MESPRENAT` (SINASC); nenhuma coluna ausente. Registro em `datasus/_reextracao_f6.csv`.
