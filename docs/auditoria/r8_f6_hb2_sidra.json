@@ -1,0 +1,749 @@
+{
+ "I1": [
+  {
+   "id": "382",
+   "variavel": "Moradores em domicílios particulares permanentes ocupados",
+   "unidade": "Pessoas",
+   "resultados": [
+    {
+     "classificacoes": [
+      {
+       "id": "1821",
+       "nome": "Existência de ligação à rede geral de distribuição de água e principal forma de abastecimento de água",
+       "categoria": {
+        "72144": "Possui ligação à rede geral e a utiliza como forma principal"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2776": "Branca"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "76134077"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "1821",
+       "nome": "Existência de ligação à rede geral de distribuição de água e principal forma de abastecimento de água",
+       "categoria": {
+        "72144": "Possui ligação à rede geral e a utiliza como forma principal"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2777": "Preta"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "17259364"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "1821",
+       "nome": "Existência de ligação à rede geral de distribuição de água e principal forma de abastecimento de água",
+       "categoria": {
+        "72144": "Possui ligação à rede geral e a utiliza como forma principal"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2779": "Parda"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "72709856"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "1821",
+       "nome": "Existência de ligação à rede geral de distribuição de água e principal forma de abastecimento de água",
+       "categoria": {
+        "72129": "Total"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2776": "Branca"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "87880356"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "1821",
+       "nome": "Existência de ligação à rede geral de distribuição de água e principal forma de abastecimento de água",
+       "categoria": {
+        "72129": "Total"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2777": "Preta"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "20517410"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "1821",
+       "nome": "Existência de ligação à rede geral de distribuição de água e principal forma de abastecimento de água",
+       "categoria": {
+        "72129": "Total"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2779": "Parda"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "91613309"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "I2": [
+  {
+   "id": "382",
+   "variavel": "Moradores em domicílios particulares permanentes ocupados",
+   "unidade": "Pessoas",
+   "resultados": [
+    {
+     "classificacoes": [
+      {
+       "id": "11558",
+       "nome": "Tipo de esgotamento sanitário",
+       "categoria": {
+        "46290": "Rede geral, rede pluvial ou fossa ligada à rede"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2776": "Branca"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "62317034"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "11558",
+       "nome": "Tipo de esgotamento sanitário",
+       "categoria": {
+        "46290": "Rede geral, rede pluvial ou fossa ligada à rede"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2777": "Preta"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "12966098"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "11558",
+       "nome": "Tipo de esgotamento sanitário",
+       "categoria": {
+        "46290": "Rede geral, rede pluvial ou fossa ligada à rede"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2779": "Parda"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "50089078"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "11558",
+       "nome": "Tipo de esgotamento sanitário",
+       "categoria": {
+        "46292": "Total"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2776": "Branca"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "87880356"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "11558",
+       "nome": "Tipo de esgotamento sanitário",
+       "categoria": {
+        "46292": "Total"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2777": "Preta"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "20517410"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "11558",
+       "nome": "Tipo de esgotamento sanitário",
+       "categoria": {
+        "46292": "Total"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2779": "Parda"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "91613309"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "I7": [
+  {
+   "id": "382",
+   "variavel": "Moradores em domicílios particulares permanentes ocupados",
+   "unidade": "Pessoas",
+   "resultados": [
+    {
+     "classificacoes": [
+      {
+       "id": "63",
+       "nome": "Condição de ocupação do domicílio",
+       "categoria": {
+        "73554": "Próprio de algum morador"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2776": "Branca"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "64514765"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "63",
+       "nome": "Condição de ocupação do domicílio",
+       "categoria": {
+        "73554": "Próprio de algum morador"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2777": "Preta"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "14697905"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "63",
+       "nome": "Condição de ocupação do domicílio",
+       "categoria": {
+        "73554": "Próprio de algum morador"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2779": "Parda"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "66025990"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "63",
+       "nome": "Condição de ocupação do domicílio",
+       "categoria": {
+        "95826": "Total"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2776": "Branca"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "87548134"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "63",
+       "nome": "Condição de ocupação do domicílio",
+       "categoria": {
+        "95826": "Total"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2777": "Preta"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "20702981"
+       }
+      }
+     ]
+    },
+    {
+     "classificacoes": [
+      {
+       "id": "63",
+       "nome": "Condição de ocupação do domicílio",
+       "categoria": {
+        "95826": "Total"
+       }
+      },
+      {
+       "id": "86",
+       "nome": "Cor ou raça",
+       "categoria": {
+        "2779": "Parda"
+       }
+      },
+      {
+       "id": "58",
+       "nome": "Grupo de idade",
+       "categoria": {
+        "95253": "Total"
+       }
+      }
+     ],
+     "series": [
+      {
+       "localidade": {
+        "id": "1",
+        "nivel": {
+         "id": "N1",
+         "nome": "Brasil"
+        },
+        "nome": "Brasil"
+       },
+       "serie": {
+        "2022": "91753846"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

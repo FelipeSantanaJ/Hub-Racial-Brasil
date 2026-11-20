@@ -101,11 +101,148 @@ H1 por W com IC acima de 0,5; H2 por W com IC abaixo de 0,5. As duas saídas sã
 
 ## 10. Resultados
 
-_(a preencher depois de rodar)_
+<!-- r8f6:hb2:inicio -->
+**Rodada em 20/11/2026** (leituras da §13 em f3cd65f/9333954; Desvios 65 (a) e 66 (a) decididos antes de rodar;
+código e verificação em 407dda3, antes de qualquer resultado). Gerador: `src/auditoria/r8_f6_hb2.py`.
+
+**Amostra pública** [VERIFICADO]: 7.603.456 domicílios particulares permanentes ocupados,
+7.602.550 com cor do responsável declarada; 185 células UF × situação × tipo de setor.
+EP por bootstrap de domicílios dentro de UF × situação (500 réplicas) = **piso** (sem conglomerado).
+Proporção de domicílios pela cor do responsável (%); diferença Negra − Branca em p.p.:
+
+| indicador | Branca | Preta | Parda | Negra | Indígena | N − B (p.p.) [IC] | EMD (p.p.) | q BH |
+|---|---|---|---|---|---|---|---|---|
+| I1 água da rede geral | 87,2 | 84,4 | 80,7 | 81,5 | 59,6 | −5,7 [−5,8; −5,6] | 0,08 | 0,000 |
+| I1b água encanada dentro de casa | 98,1 | 94,8 | 94,0 | 94,2 | 65,0 | −3,9 [−3,9; −3,9] | 0,04 | — |
+| I2 esgoto adequado (sobre todos) | 72,7 | 64,0 | 57,4 | 58,8 | 28,3 | −13,9 [−13,9; −13,8] | 0,10 | 0,000 |
+| I2s esgoto adequado (só com banheiro/sanitário) | 72,9 | 64,5 | 57,9 | 59,3 | 31,5 | −13,6 [−13,7; −13,5] | 0,10 | — |
+| I3 banheiro exclusivo com chuveiro e vaso | 99,3 | 97,6 | 97,2 | 97,3 | 72,2 | −2,0 [−2,1; −2,0] | 0,02 | 0,000 |
+| I4 lixo coletado | 95,0 | 91,3 | 89,0 | 89,5 | 56,5 | −5,5 [−5,5; −5,5] | 0,05 | 0,000 |
+| I5 parede de alvenaria ou taipa com revestimento | 90,4 | 86,3 | 86,1 | 86,1 | 54,9 | −4,3 [−4,3; −4,2] | 0,07 | 0,000 |
+| I6 adensamento > 2 por dormitório | 7,0 | 13,9 | 13,9 | 13,9 | 34,4 | 6,9 [6,9; 7,0] | 0,08 | 0,000 |
+| I7 próprio | 72,9 | 69,0 | 70,1 | 69,9 | 78,5 | −3,0 [−3,1; −3,0] | 0,11 | 0,000 |
+| I7b alugado | 21,4 | 24,0 | 22,7 | 23,0 | 14,6 | 1,6 [1,5; 1,7] | 0,10 | — |
+| I7c cedido ou outra | 5,7 | 7,0 | 7,2 | 7,2 | 6,9 | 1,4 [1,4; 1,5] | 0,06 | — |
+
+**Entre × dentro das células UF × situação × tipo de setor (regra §5)** [VERIFICADO]:
+
+| indicador | Δ N − B (p.p.) | entre células | dentro das células | W [IC 95%] | q BH (W = 0,5) | regra §5 |
+|---|---|---|---|---|---|---|
+| I1 água da rede geral | −5,7 | −5,4 | −0,3 | 0,060 [0,052; 0,069] | 0,000 | **a maior parte é entre** |
+| I2 esgoto adequado (sobre todos) | −13,9 | −10,0 | −3,9 | 0,281 [0,277; 0,285] | 0,000 | **a maior parte é entre** |
+| I3 banheiro exclusivo com chuveiro e vaso | −2,0 | −1,4 | −0,6 | 0,314 [0,306; 0,321] | 0,000 | **a maior parte é entre** |
+| I4 lixo coletado | −5,5 | −4,4 | −1,1 | 0,200 [0,195; 0,204] | 0,000 | **a maior parte é entre** |
+
+**Universo (agregados por setor, cor do responsável), Brasil, X = 1 e X = 2** [VERIFICADO]:
+
+| indicador | X | Branca | Preta | Parda | Negra | N − B (p.p.) |
+|---|---|---|---|---|---|---|
+| I1 água da rede geral | 1 | 87,3 | 84,1 | 80,6 | 81,4 | −5,9 |
+| I2 esgoto adequado (sobre todos) | 1 | 72,7 | 63,8 | 57,2 | 58,6 | −14,1 |
+| I3 banheiro exclusivo com chuveiro e vaso | 1 | 99,3 | 97,5 | 97,2 | 97,3 | −2,1 |
+| I4 lixo coletado | 1 | 95,0 | 91,0 | 88,9 | 89,4 | −5,6 |
+| I1 água da rede geral | 2 | 86,5 | 82,0 | 79,9 | 80,4 | −6,2 |
+| I2 esgoto adequado (sobre todos) | 2 | 72,1 | 62,4 | 56,8 | 58,0 | −14,1 |
+| I3 banheiro exclusivo com chuveiro e vaso | 2 | 99,1 | 96,7 | 96,9 | 96,8 | −2,2 |
+| I4 lixo coletado | 2 | 94,6 | 89,9 | 88,5 | 88,8 | −5,8 |
+
+**Decomposição do universo em 3 níveis** (X = 1 / X = 2; Desvio 65 (a)). Ecológico no sentido de usar contagens agregadas
+por setor; as parcelas são exatas dentro de cada ponta, exceto pelo sigilo (Desvio 66):
+
+| indicador | versão | Δ N − B (p.p.) | entre municípios | entre setores do município | dentro do setor | W_mun |
+|---|---|---|---|---|---|---|
+| I1 água da rede geral | domicílios (cor do resp.) | −5,9 / −6,2 | −5,4 / −5,5 | −0,7 / −0,8 | 0,2 / 0,2 | 0,090 / 0,111 |
+| I1 água da rede geral | exposição (população) | −6,5 / −6,7 | −5,6 / −5,7 | −1,0 / −1,0 | 0,0 / −0,0 | 0,149 / 0,151 |
+| I2 esgoto adequado (sobre todos) | domicílios (cor do resp.) | −14,1 / −14,1 | −10,8 / −10,7 | −2,9 / −3,0 | −0,4 / −0,4 | 0,230 / 0,242 |
+| I2 esgoto adequado (sobre todos) | exposição (população) | −14,4 / −14,4 | −11,5 / −11,5 | −2,8 / −2,9 | 0,0 / −0,0 | 0,197 / 0,199 |
+| I3 banheiro exclusivo com chuveiro e vaso | domicílios (cor do resp.) | −2,1 / −2,2 | −1,4 / −1,5 | −0,3 / −0,4 | −0,3 / −0,3 | 0,334 / 0,318 |
+| I3 banheiro exclusivo com chuveiro e vaso | exposição (população) | −2,1 / −2,3 | −1,7 / −1,8 | −0,4 / −0,5 | 0,0 / 0,0 | 0,202 / 0,202 |
+| I4 lixo coletado | domicílios (cor do resp.) | −5,6 / −5,8 | −4,3 / −4,4 | −1,0 / −1,0 | −0,3 / −0,3 | 0,226 / 0,228 |
+| I4 lixo coletado | exposição (população) | −6,1 / −6,2 | −4,8 / −4,8 | −1,4 / −1,4 | −0,0 / 0,0 | 0,222 / 0,222 |
+
+| indicador | W_mun X = 1 | W_mun X = 2 | classe (§5, Desvio 66 a) |
+|---|---|---|---|
+| I1 água da rede geral | 0,090 | 0,111 | **entre municípios** |
+| I2 esgoto adequado (sobre todos) | 0,230 | 0,242 | **entre municípios** |
+| I3 banheiro exclusivo com chuveiro e vaso | 0,334 | 0,318 | **entre municípios** |
+| I4 lixo coletado | 0,226 | 0,228 | **entre municípios** |
+
+**Por UF, amostra (N − B em p.p.; "s" = suprimido por n_kish < 30 ou CV > 30%), descritivo:**
+
+| UF | I1 N − B | I2 N − B | I4 N − B | I7 N − B |
+|---|---|---|---|---|
+| RO | −3,8 | −2,7 | 1,1 | −3,9 |
+| AC | −3,5 | −8,9 | −5,2 | 1,8 |
+| AM | 0,6 | −9,7 | −5,9 | 2,7 |
+| RR | −2,0 | −10,0 | −3,3 | 2,1 |
+| PA | −1,3 | −7,9 | −7,3 | 1,4 |
+| AP | 0,8 | −5,0 | −4,0 | 3,1 |
+| TO | −2,4 | −9,2 | −3,8 | −1,1 |
+| MA | −4,1 | −8,0 | −9,2 | 0,1 |
+| PI | −1,6 | −6,4 | −6,3 | 0,8 |
+| CE | −3,6 | −8,4 | −3,8 | −2,5 |
+| RN | −1,9 | −7,0 | −2,0 | −1,3 |
+| PB | −2,8 | −9,5 | −2,6 | −1,5 |
+| PE | −1,6 | −9,7 | −3,5 | −1,0 |
+| AL | −1,9 | −4,9 | −2,6 | −1,2 |
+| SE | −3,7 | −8,4 | −1,8 | −1,9 |
+| BA | −0,7 | −1,6 | −1,3 | −0,9 |
+| MG | −0,6 | −5,1 | −3,0 | −3,9 |
+| ES | 5,4 | 1,0 | 1,1 | −7,5 |
+| RJ | −4,4 | −2,6 | −1,1 | −2,2 |
+| SP | −0,2 | −3,3 | −0,3 | −8,0 |
+| PR | 1,2 | −5,4 | −0,0 | −8,1 |
+| SC | 3,6 | 1,1 | −0,1 | −19,9 |
+| RS | 2,9 | 2,3 | −0,0 | −7,8 |
+| MS | −0,5 | −10,1 | −1,5 | −5,2 |
+| MT | 0,8 | −3,3 | −0,6 | −4,1 |
+| GO | −2,3 | −9,9 | −1,1 | −6,3 |
+| DF | −1,6 | −3,0 | −0,7 | −6,3 |
+
+**Sensibilidade por pessoas (própria cor), Brasil (%):**
+
+| indicador (pessoas, própria cor) | Branca | Preta | Parda | Indígena |
+|---|---|---|---|---|
+| I1 água da rede geral | 86,7 | 84,3 | 79,5 | 51,9 |
+| I2 esgoto adequado (sobre todos) | 71,1 | 63,4 | 54,9 | 19,3 |
+| I7 próprio | 73,7 | 71,0 | 72,0 | 83,7 |
+
+Universo: 458.772 setores.
+
+**Leitura das regras.** Entre × dentro (§5, amostra): I1–I4 "a maior parte é entre" (IC de W abaixo de 0,5 nos quatro)
+→ **H1 não refutada, H2 refutada** no saneamento (I2 principal). Ecológico (universo): W_mun ≤ 0,5 com X = 1 e X = 2 nos
+quatro → "entre municípios" → **H3 refutada**; a exposição pela população (sensibilidade pré-registrada) dá a mesma classe.
+**H4 refutada**: posse também difere (I7 −3,0 p.p., IC exclui 0). Os 11 testes da
+família rejeitam no BH (q < 0,001); o EP é piso (sem conglomerado), então o IC estreito não é a incerteza total.
+Território é mediadora (regra 4): "entre" diz onde a diferença aparece, não que ela não seja ligada à raça; a célula
+UF × situação × tipo de setor é grossa, e o nível de setor (universo) leva a mesma leitura. [VERIFICADO: números;
+INFERIDO: leitura]
+
+Verificação independente (`r8_f6_verif_hb2.csv`): pontuais (SQL dos CSV, regressão com efeitos de célula, universo em SQL) **20 de 20** (maior diferença 4.4e-15). Amostra × universo por cor do responsável (fontes diferentes, 1 p.p., relatado): X = 1: **159 de 168** (Brasil: máx. 0,25 p.p.; UFs acima de 1 p.p.: AM, RR); X = 2: **116 de 168** (Brasil: máx. 1,15 p.p.; UFs acima de 1 p.p.: AC, AL, AM, AP, BA, BR, CE, MA, MT, PA, PB, PE, PI, PR, RJ, RO, RR, RS, SC, SE, SP, TO). Pessoas (própria cor) × SIDRA 6894/7555/9938: **9 de 9** (máx. 0,27 p.p.). A ponta X = 1 fica mais perto da amostra, como o perfil do Desvio 66 sugere (o valor recuperado é 1 em ~70% dos casos); X = 2 infla as categorias raras nas UFs com setores pequenos [INFERIDO].
+<!-- r8f6:hb2:fim -->
 
 ## 11. Afirmações permitidas
 
-_(proposta depois dos resultados; decisão do Felipe)_
+<!-- r8f6:hb2:s11:inicio -->
+Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+
+1. "No Censo 2022, 59% dos domicílios com responsável negro e
+   73% dos com responsável branco tinham esgoto ligado à rede geral ou a fossa ligada
+   à rede (domicílio sem banheiro conta como não adequado; amostra do Censo; cor do responsável)." Diferença
+   −13,9 p.p.; sempre dizer "domicílios (cor do responsável)" ou "pessoas (própria cor)".
+2. "Cerca de 72% dessa diferença acompanha onde os domicílios estão (UF, urbano/rural e tipo de
+   setor) e cerca de 28% aparece dentro dessas áreas; com os dados de todos os setores, entre
+   76% e 77% fica entre municípios." Sempre com: "onde se mora também está ligado à raça;
+   isso não separa o que é racial do que é regional".
+3. Água da rede, banheiro e lixo seguem a mesma leitura ("a maior parte entre lugares"), com as diferenças da tabela
+   nacional (amostra, cor do responsável).
+4. "Domicílios com responsável negro são menos próprios (70% ×
+   73%) e mais adensados (14% ×
+   7% com mais de 2 moradores por dormitório)." Posse e condição física diferem
+   (H4 refutada); sem decomposição para posse.
+5. Indígena só nacional e descritivo; UF só com a supressão da §5. Parede = "alvenaria ou taipa com revestimento".
+6. Resultado do setor censitário sempre como agregado ("nos dados por setor"), nunca como diferença entre pessoas.
+<!-- r8f6:hb2:s11:fim -->
 
 ## 12. Afirmações proibidas
 

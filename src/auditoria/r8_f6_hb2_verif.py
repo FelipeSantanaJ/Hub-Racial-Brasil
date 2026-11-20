@@ -85,16 +85,17 @@ def w_regressao(t: pd.DataFrame) -> float:
 
 
 SQL_UNIV = """
-with raw as (select a.setor, b.CD_MUN mun, {cols} from read_csv('{p2}', delim=';', header=true, all_varchar=true) a
-             join read_csv('{bas}', delim=';', header=true, all_varchar=true) b on a.setor = b.CD_SETOR),
+with raw as (select a.setor, b.CD_MUN mun, {cols}
+             from read_csv('{p2}', delim=';', header=true, all_varchar=true) a
+             join bas b on a.setor = b.CD_SETOR),
 s as (select mun, {cN} cN, {cB} cB, {yN} yN, {yB} yB from raw),
 tot as (select sum(cN) CN, sum(cB) CB, sum(yN) YN, sum(yB) YB from s),
 m0 as (select mun, sum(cN) mcN, sum(cB) mcB, sum(yN) myN, sum(yB) myB from s group by mun),
-m as (select *, case when mcN > 0 then myN / mcN else myB / mcB end pN,
-                case when mcB > 0 then myB / mcB else myN / mcN end pB from m0),
+m as (select *, case when mcN > 0 then myN / mcN when mcB > 0 then myB / mcB else 0 end pN,
+                case when mcB > 0 then myB / mcB when mcN > 0 then myN / mcN else 0 end pB from m0),
 s2 as (select s.*, m.mcN, m.mcB,
-              coalesce(case when cN > 0 then yN / cN else yB / cB end, 0) pN,
-              coalesce(case when cB > 0 then yB / cB else yN / cN end, 0) pB
+              case when cN > 0 then yN / cN when cB > 0 then yB / cB else 0 end pN,
+              case when cB > 0 then yB / cB when cN > 0 then yN / cN else 0 end pB
        from s join m using (mun) where m.mcN > 0 and m.mcB > 0),
 ms as (select mun, sum((cN / mcN - cB / mcB) * (pN + pB) / 2) e, sum((cN / mcN + cB / mcB) / 2 * (pN - pB)) w
        from s2 group by mun)
@@ -111,9 +112,8 @@ def w_mun_sql(tmp: Path, v: int) -> dict:
     if not p2.exists():
         z.extract(z.namelist()[0], tmp)
     zb = zipfile.ZipFile(CENSO / "Agregados_por_setores_basico_BR_20260520.zip")
-    bas = tmp / zb.namelist()[0]
-    if not bas.exists():
-        zb.extract(zb.namelist()[0], tmp)
+    bas = pd.read_csv(zb.open(zb.namelist()[0]), sep=";", dtype=str, encoding="latin1",  # noqa: F841 (usado no SQL)
+                      usecols=["CD_SETOR", "CD_MUN"])
     cat = [341, 346, 351, 356, 361, 366, 371, 376]
 
     def c(vv):
@@ -123,7 +123,7 @@ def w_mun_sql(tmp: Path, v: int) -> dict:
     cB = " + ".join(c(b) for b in cat)
     yN = " + ".join(c(b + k) for b in (341, 346) for k in (1, 3))
     yB = " + ".join(c(b) for b in (341, 346))
-    r = duckdb.sql(SQL_UNIV.format(cols=cols, p2=p2.as_posix(), bas=bas.as_posix(), cN=cN, cB=cB, yN=yN, yB=yB)).df()
+    r = duckdb.sql(SQL_UNIV.format(cols=cols, p2=p2.as_posix(), cN=cN, cB=cB, yN=yN, yB=yB)).df()
     r = r.iloc[0].to_dict()
     r["W_mun"] = (r["entre_setor"] + r["dentro_setor"]) / r["delta"]
     return r

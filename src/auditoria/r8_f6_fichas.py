@@ -941,13 +941,61 @@ por setor; as parcelas são exatas dentro de cada ponta, exceto pelo sigilo (Des
 
 Universo: {mil(mb['setores'])} setores.
 
-{verif('r8_f6_verif_hb2.csv', 'HB2')}
+**Leitura das regras.** Entre × dentro (§5, amostra): I1–I4 "a maior parte é entre" (IC de W abaixo de 0,5 nos quatro)
+→ **H1 não refutada, H2 refutada** no saneamento (I2 principal). Ecológico (universo): W_mun ≤ 0,5 com X = 1 e X = 2 nos
+quatro → "entre municípios" → **H3 refutada**; a exposição pela população (sensibilidade pré-registrada) dá a mesma classe.
+**H4 refutada**: posse também difere (I7 {pp(br.loc[('I7', 'dif'), 'valor'])} p.p., IC exclui 0). Os 11 testes da
+família rejeitam no BH (q < 0,001); o EP é piso (sem conglomerado), então o IC estreito não é a incerteza total.
+Território é mediadora (regra 4): "entre" diz onde a diferença aparece, não que ela não seja ligada à raça; a célula
+UF × situação × tipo de setor é grossa, e o nível de setor (universo) leva a mesma leitura. [VERIFICADO: números;
+INFERIDO: leitura]
+
+{verif_hb2()}
 """
+    i2 = br.loc[("I2", "dif")]
+    w2 = dec["W"]["I2"]
+    r2 = [dc[(dc.ind == "I2") & (dc.versao == "responsavel") & (dc.X == v)].iloc[0] for v in (1, 2)]
+    em = sorted(r[f"entre_mun"] / r["delta"] for r in r2)
     s11 = f"""{PROPOSTA}
 
-_(a redigir depois dos resultados)_
+1. "No Censo 2022, {pp(br.loc[('I2', 'N'), 'valor'], 0)}% dos domicílios com responsável negro e
+   {pp(br.loc[('I2', 'B'), 'valor'], 0)}% dos com responsável branco tinham esgoto ligado à rede geral ou a fossa ligada
+   à rede (domicílio sem banheiro conta como não adequado; amostra do Censo; cor do responsável)." Diferença
+   {pp(i2.valor)} p.p.; sempre dizer "domicílios (cor do responsável)" ou "pessoas (própria cor)".
+2. "Cerca de {f(100 * (1 - w2['W']), 0)}% dessa diferença acompanha onde os domicílios estão (UF, urbano/rural e tipo de
+   setor) e cerca de {f(100 * w2['W'], 0)}% aparece dentro dessas áreas; com os dados de todos os setores, entre
+   {f(100 * em[0], 0)}% e {f(100 * em[1], 0)}% fica entre municípios." Sempre com: "onde se mora também está ligado à raça;
+   isso não separa o que é racial do que é regional".
+3. Água da rede, banheiro e lixo seguem a mesma leitura ("a maior parte entre lugares"), com as diferenças da tabela
+   nacional (amostra, cor do responsável).
+4. "Domicílios com responsável negro são menos próprios ({pp(br.loc[('I7', 'N'), 'valor'], 0)}% ×
+   {pp(br.loc[('I7', 'B'), 'valor'], 0)}%) e mais adensados ({pp(br.loc[('I6', 'N'), 'valor'], 0)}% ×
+   {pp(br.loc[('I6', 'B'), 'valor'], 0)}% com mais de 2 moradores por dormitório)." Posse e condição física diferem
+   (H4 refutada); sem decomposição para posse.
+5. Indígena só nacional e descritivo; UF só com a supressão da §5. Parede = "alvenaria ou taipa com revestimento".
+6. Resultado do setor censitário sempre como agregado ("nos dados por setor"), nunca como diferença entre pessoas.
 """
     escrever("HB2", s10, s11)
+
+
+def verif_hb2() -> str:
+    v = pd.read_csv(A / "r8_f6_verif_hb2.csv")
+    pt, au = v[v.tipo == "pontual"], v[v.tipo != "pontual"]
+    sd = au[au.numero.str.contains("SIDRA")]
+    partes = []
+    for x in ("1", "2"):
+        a = au[au.numero.str.endswith(f"X={x}")]
+        br = a[a.numero.str.contains(" BR ")]
+        ufs = sorted({SIGLA.get(n.split()[3], n.split()[3]) for n in a[a.resultado != "ok"].numero})
+        partes.append(f"X = {x}: **{(a.resultado == 'ok').sum()} de {len(a)}** (Brasil: máx. "
+                      f"{f(100 * br.dif.max(), 2)} p.p.; UFs acima de 1 p.p.: {', '.join(ufs) or 'nenhuma'})")
+    return (f"Verificação independente (`r8_f6_verif_hb2.csv`): pontuais (SQL dos CSV, regressão com efeitos de célula, "
+            f"universo em SQL) **{(pt.resultado == 'ok').sum()} de {len(pt)}** (maior diferença {pt.dif.max():.1e}). "
+            f"Amostra × universo por cor do responsável (fontes diferentes, 1 p.p., relatado): {'; '.join(partes)}. "
+            f"Pessoas (própria cor) × SIDRA 6894/7555/9938: **{(sd.resultado == 'ok').sum()} de {len(sd)}** "
+            f"(máx. {f(100 * sd.dif.max(), 2)} p.p.). A ponta X = 1 fica mais perto da amostra, como o perfil do Desvio 66 "
+            f"sugere (o valor recuperado é 1 em ~70% dos casos); X = 2 infla as categorias raras nas UFs com setores "
+            f"pequenos [INFERIDO].")
 
 
 def main(ids: list[str]) -> None:

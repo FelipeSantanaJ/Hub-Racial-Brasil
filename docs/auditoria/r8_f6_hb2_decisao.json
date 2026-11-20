@@ -1,0 +1,92 @@
+{
+ "W": {
+  "I1": {
+   "W": 0.06040116659253348,
+   "lo": 0.051690656439075125,
+   "hi": 0.06911167674599183,
+   "classe": "a maior parte é entre"
+  },
+  "I2": {
+   "W": 0.2809346017686172,
+   "lo": 0.2772125873141966,
+   "hi": 0.28465661622303773,
+   "classe": "a maior parte é entre"
+  },
+  "I3": {
+   "W": 0.31370641487431555,
+   "lo": 0.3059177597337893,
+   "hi": 0.3214950700148418,
+   "classe": "a maior parte é entre"
+  },
+  "I4": {
+   "W": 0.1997790336033351,
+   "lo": 0.19526084809081723,
+   "hi": 0.20429721911585297,
+   "classe": "a maior parte é entre"
+  }
+ },
+ "H1": "não refutada",
+ "H2": "refutada",
+ "H3_ecologico": {
+  "I1": {
+   "W_mun_X1": 0.08955412276901659,
+   "W_mun_X2": 0.11077282315603963,
+   "classe": "entre municípios"
+  },
+  "I2": {
+   "W_mun_X1": 0.23042946990838128,
+   "W_mun_X2": 0.2421250941681693,
+   "classe": "entre municípios"
+  },
+  "I3": {
+   "W_mun_X1": 0.3343611585123232,
+   "W_mun_X2": 0.318405636862958,
+   "classe": "entre municípios"
+  },
+  "I4": {
+   "W_mun_X1": 0.22570485249341138,
+   "W_mun_X2": 0.22771230063060036,
+   "classe": "entre municípios"
+  }
+ },
+ "H4": "refutada",
+ "dif_detectada": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true
+ },
+ "meta_amostra": {
+  "celulas": 185,
+  "dom_amostra": 7603456,
+  "dom_com_cor_resp": 7602550,
+  "celulas_sem_N_ou_B": {
+   "I1": 2,
+   "I2": 2,
+   "I3": 2,
+   "I4": 2
+  },
+  "brancos_por_indicador": {
+   "I1": 0,
+   "I1b": 0,
+   "I2": 0,
+   "I2s": 64536,
+   "I3": 0,
+   "I4": 0,
+   "I5": 0,
+   "I6": 0,
+   "I7": 0,
+   "I7b": 0,
+   "I7c": 0
+  }
+ },
+ "meta_universo": {
+  "setores": 458772,
+  "setores_sem_cor_ou_raca": 0
+ },
+ "B_REP": 500,
+ "semente": 20261120
+}
