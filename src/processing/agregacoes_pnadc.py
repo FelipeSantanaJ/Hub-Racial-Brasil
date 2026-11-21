@@ -292,6 +292,32 @@ IND_RENDA_EFETIVA = IndicadorPrecisao("renda_efetiva", "renda_efetiva_real", "re
 IND_RENDA_14 = IndicadorPrecisao("renda", "renda_14mais_habitual_real", "renda_14mais_habitual_real IS NOT NULL")
 IND_RENDA_EFETIVA_14 = IndicadorPrecisao("renda_efetiva", "renda_14mais_efetiva_real",
                                          "renda_14mais_efetiva_real IS NOT NULL")
+# Indicadores das tabelas de nível como constantes de módulo (Fase 8, 8.2 i: refatoração pura, para
+# `precisao_graficos` usar exatamente os mesmos objetos; antes eram definidos dentro de cada gerar_*).
+IND_CARTEIRA = IndicadorPrecisao("carteira", _bool_sql("tem_carteira_assinada"), "tem_carteira_assinada IS NOT NULL")
+IND_ESTATUTARIO_MILITAR = IndicadorPrecisao("estatutario_militar", _bool_sql("vinculo_trabalho = 'Estatutário/militar'"),
+                                            "vinculo_trabalho IN ('CLT', 'Sem carteira', 'Estatutário/militar')")
+IND_PREVIDENCIA = IndicadorPrecisao("previdencia", _bool_sql("contribui_previdencia"), "contribui_previdencia IS NOT NULL")
+IND_HORAS = IndicadorPrecisao("horas", "horas_trabalho_principal_14mais", "horas_trabalho_principal_14mais IS NOT NULL")
+IND_RENDA_HORA = IndicadorPrecisao("renda_hora", "renda_14mais_habitual_real / (horas_trabalho_principal_14mais * 4.345)",
+                                   "renda_14mais_habitual_real IS NOT NULL AND horas_trabalho_principal_14mais > 0")
+IND_ALFABETIZADO = IndicadorPrecisao("alfabetizado", _bool_sql("alfabetizado"), "alfabetizado IS NOT NULL")
+IND_DESALENTO = IndicadorPrecisao("desalento", _bool_sql("COALESCE(desalentado, FALSE)"), "forca_trabalho = '2'")
+IND_FORCA_POTENCIAL = IndicadorPrecisao("forca_potencial", _bool_sql("forca_trabalho_potencial"),
+                                        "forca_trabalho_potencial IS NOT NULL")
+IND_SOBREQUALIFICADO = IndicadorPrecisao("sobrequalificado", _bool_sql("grupamento_ocupacional = 'Ocupações elementares'"),
+                                         "nivel_instrucao = 'Superior completo' AND grupamento_ocupacional IS NOT NULL")
+IND_POPULACAO = IndicadorPrecisao("populacao", None, "TRUE")
+IND_DESOCUPACAO = IndicadorPrecisao("desocupacao", _bool_sql("condicao_ocupacao = '2'"), "forca_trabalho = '1'")
+FILTRO_OCUPACAO_IDENTIFICADA = "grupamento_ocupacional IS NOT NULL"
+
+
+def sql_ultimos_trimestres(n_trimestres: int) -> str:
+    """Predicado dos últimos `n_trimestres` da base (tabelas que agrupam trimestres)."""
+    return ("(ano, trimestre) IN (SELECT ano, trimestre FROM (SELECT DISTINCT ano, trimestre FROM base "
+            f"ORDER BY ano DESC, trimestre DESC LIMIT {n_trimestres}))")
+
+
 NIVEL_BRASIL = [NIVEIS_GEOGRAFICOS[0]]
 RACA_NEGRA_SQL = "CASE WHEN raca_cor IN ('Preta','Parda') THEN 'Negra' ELSE raca_cor END"
 
@@ -1918,10 +1944,7 @@ def gerar_informalidade(con: duckdb.DuckDBPyConnection) -> None:
                / NULLIF(SUM(peso) FILTER (WHERE contribui_previdencia IS NOT NULL), 0)
                AS pct_contribui_previdencia"""
     df = _agregar_por_geografia(con, select_agregado)
-    inds = [IndicadorPrecisao("carteira", _bool_sql("tem_carteira_assinada"), "tem_carteira_assinada IS NOT NULL"),
-            IndicadorPrecisao("estatutario_militar", _bool_sql("vinculo_trabalho = 'Estatutário/militar'"),
-                              "vinculo_trabalho IN ('CLT', 'Sem carteira', 'Estatutário/militar')"),
-            IndicadorPrecisao("previdencia", _bool_sql("contribui_previdencia"), "contribui_previdencia IS NOT NULL")]
+    inds = [IND_CARTEIRA, IND_ESTATUTARIO_MILITAR, IND_PREVIDENCIA]
     df = _anexar_precisao(df, _precisao_celulas(con, inds, _chaves("raca_cor", "sexo", "faixa_etaria")), inds)
     destino = OUTPUT_DIR / "informalidade.parquet"
     salvar_tabela(df, destino, regra_supressao=precisao.REGRA_SUPRESSAO)
@@ -1948,9 +1971,7 @@ def gerar_horas_trabalhadas(con: duckdb.DuckDBPyConnection) -> None:
                                             AND horas_trabalho_principal_14mais > 0), 0)
                AS renda_por_hora_real_media"""
     df = _agregar_por_geografia(con, select_agregado)
-    inds = [IndicadorPrecisao("horas", "horas_trabalho_principal_14mais", "horas_trabalho_principal_14mais IS NOT NULL"),
-            IndicadorPrecisao("renda_hora", "renda_14mais_habitual_real / (horas_trabalho_principal_14mais * 4.345)",
-                              "renda_14mais_habitual_real IS NOT NULL AND horas_trabalho_principal_14mais > 0")]
+    inds = [IND_HORAS, IND_RENDA_HORA]
     df = _anexar_precisao(df, _precisao_celulas(con, inds, _chaves("raca_cor", "sexo", "faixa_etaria")), inds)
     destino = OUTPUT_DIR / "horas_trabalhadas.parquet"
     salvar_tabela(df, destino, regra_supressao=precisao.REGRA_SUPRESSAO)
@@ -1981,7 +2002,7 @@ def gerar_alfabetizacao(con: duckdb.DuckDBPyConnection) -> None:
         GROUP BY ano, trimestre, raca_cor, sexo, faixa_etaria
     """
     df = con.execute(query).df()
-    inds = [IndicadorPrecisao("alfabetizado", _bool_sql("alfabetizado"), "alfabetizado IS NOT NULL")]
+    inds = [IND_ALFABETIZADO]
     prec = _precisao_celulas(con, inds, _chaves("raca_cor", "sexo", "faixa_etaria"), niveis=NIVEL_BRASIL)
     df = _anexar_precisao(df, prec, inds)
     destino = OUTPUT_DIR / "alfabetizacao.parquet"
@@ -2006,9 +2027,7 @@ def gerar_desalento_subutilizacao(con: duckdb.DuckDBPyConnection) -> None:
                / NULLIF(SUM(peso) FILTER (WHERE forca_trabalho = '2'), 0)
                AS pct_desalento"""
     df = _agregar_por_geografia(con, select_agregado)
-    inds = [IndicadorPrecisao("desalento", _bool_sql("COALESCE(desalentado, FALSE)"), "forca_trabalho = '2'"),
-            IndicadorPrecisao("forca_potencial", _bool_sql("forca_trabalho_potencial"),
-                              "forca_trabalho_potencial IS NOT NULL")]
+    inds = [IND_DESALENTO, IND_FORCA_POTENCIAL]
     df = _anexar_precisao(df, _precisao_celulas(con, inds, _chaves("raca_cor", "sexo", "faixa_etaria")), inds)
     destino = OUTPUT_DIR / "desalento_subutilizacao.parquet"
     salvar_tabela(df, destino, regra_supressao=precisao.REGRA_SUPRESSAO)
@@ -2033,8 +2052,7 @@ def gerar_sobrequalificacao(con: duckdb.DuckDBPyConnection) -> None:
                                              AND grupamento_ocupacional IS NOT NULL), 0)
                AS pct_sobrequalificado"""
     df = _agregar_por_geografia(con, select_agregado, incluir_faixa_etaria=False)
-    inds = [IndicadorPrecisao("sobrequalificado", _bool_sql("grupamento_ocupacional = 'Ocupações elementares'"),
-                              "nivel_instrucao = 'Superior completo' AND grupamento_ocupacional IS NOT NULL")]
+    inds = [IND_SOBREQUALIFICADO]
     df = _anexar_precisao(df, _precisao_celulas(con, inds, _chaves("raca_cor", "sexo")), inds)
     destino = OUTPUT_DIR / "sobrequalificacao.parquet"
     salvar_tabela(df, destino, regra_supressao=precisao.REGRA_SUPRESSAO)
@@ -2620,7 +2638,7 @@ def gerar_escolaridade(con: duckdb.DuckDBPyConnection) -> None:
            SUM(peso) AS populacao_estimada"""
     df = _agregar_por_geografia(con, select_agregado, group_by_extra="nivel_instrucao")
     df = df[df["nivel_instrucao"].notna()]
-    inds = [IndicadorPrecisao("populacao", None, "TRUE")]
+    inds = [IND_POPULACAO]
     prec = _precisao_celulas(con, inds, _chaves("raca_cor", "sexo", "faixa_etaria", "nivel_instrucao"))
     df = _anexar_precisao(df, prec, inds)
     destino = OUTPUT_DIR / "escolaridade.parquet"
@@ -2639,7 +2657,7 @@ def gerar_ocupacao(con: duckdb.DuckDBPyConnection) -> None:
                / NULLIF(SUM(peso) FILTER (WHERE forca_trabalho = '1'), 0)
                AS taxa_desocupacao_pct"""
     df = _agregar_por_geografia(con, select_agregado)
-    inds = [IndicadorPrecisao("desocupacao", _bool_sql("condicao_ocupacao = '2'"), "forca_trabalho = '1'")]
+    inds = [IND_DESOCUPACAO]
     df = _anexar_precisao(df, _precisao_celulas(con, inds, _chaves("raca_cor", "sexo", "faixa_etaria")), inds)
     destino = OUTPUT_DIR / "ocupacao.parquet"
     salvar_tabela(df, destino, regra_supressao=precisao.REGRA_SUPRESSAO)
@@ -2711,7 +2729,7 @@ def gerar_desocupacao_por_escolaridade(con: duckdb.DuckDBPyConnection) -> None:
         GROUP BY 1,2,3,4
     """).df()
     df["taxa_desocupacao_pct"] = 100 * df["pop_desocupados"] / df["pop_forca"]
-    inds = [IndicadorPrecisao("desocupacao", _bool_sql("condicao_ocupacao = '2'"), "forca_trabalho = '1'")]
+    inds = [IND_DESOCUPACAO]
     prec = _precisao_celulas(
         con, inds, _chaves("nivel_instrucao", raca_cor=RACA_NEGRA_SQL), niveis=NIVEL_BRASIL,
         filtro="nivel_instrucao IS NOT NULL AND raca_cor IN ('Branca','Preta','Parda','Indígena')")

@@ -17,6 +17,8 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Patch
 
+from src.processing import precisao_graficos as pg
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_DIR = REPO_ROOT / "docs" / "img"
 
@@ -114,7 +116,19 @@ def _trimestre_mais_recente(df: pd.DataFrame) -> tuple[int, int]:
     return int(ultima_linha["ano"]), int(ultima_linha["trimestre"])
 
 
+_suprimidos_ate_o_ultimo = 0
+
+
+def _nota_supressao(fig) -> None:
+    """Se algum ponto deste gráfico foi suprimido (regra R8.3.8 no grão plotado), avisa na imagem."""
+    global _suprimidos_ate_o_ultimo
+    if pg.suprimidos() > _suprimidos_ate_o_ultimo:
+        fig.text(0.99, 0.995, pg.NOTA_SUPRESSAO, fontsize=7.5, color=TINTA_MUTED, ha="right", va="top")
+    _suprimidos_ate_o_ultimo = pg.suprimidos()
+
+
 def _salvar(fig, nome_arquivo: str) -> Path:
+    _nota_supressao(fig)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     destino = OUTPUT_DIR / nome_arquivo
     fig.savefig(destino, facecolor=SUPERFICIE)
@@ -150,23 +164,34 @@ FAIXAS_FORA_DAS_ANALISES = {"14-17"}
 
 
 def media_ponderada_celulas(g: pd.DataFrame, col_valor: str) -> float:
+    """Média ponderada das células; passa pela regra de supressão no grão plotado (Fase 8, 8.2 i):
+    no modo "aplicar" de `precisao_graficos`, o ponto não publicável volta NaN (não é desenhado)."""
     w = peso_para(g, col_valor)
     ok = g[col_valor].notna() & (w > 0)
     if col_valor in PESO_DA_COLUNA and "faixa_etaria" in g.columns and col_valor.startswith(("renda", "horas")):
         ok &= ~g["faixa_etaria"].isin(FAIXAS_FORA_DAS_ANALISES)
-    return float((g.loc[ok, col_valor] * w[ok]).sum() / w[ok].sum()) if ok.any() else np.nan
+    if not ok.any():
+        return np.nan
+    valor = float((g.loc[ok, col_valor] * w[ok]).sum() / w[ok].sum())
+    return pg.marcar(g.loc[ok], col_valor, valor)
 
 
 def _media_ponderada_por_grupo(df: pd.DataFrame, col_valor: str, by: list[str]) -> pd.DataFrame:
     """Média de col_valor ponderada pelo peso do denominador (`peso_para`), colapsando tudo que não está em `by`."""
     if df.empty:
         return pd.DataFrame(columns=by + [col_valor])
-    return (
-        df.groupby(by)
-        .apply(lambda g: media_ponderada_celulas(g, col_valor))
-        .rename(col_valor)
-        .reset_index()
-    )
+    return _media_por_grupo(df, by, col_valor).rename(col_valor).reset_index()
+
+
+def _media_por_grupo(df: pd.DataFrame, by: list[str], col_valor: str) -> pd.Series:
+    """`media_ponderada_celulas` por grupo. Itera os grupos (em vez de `groupby().apply`) porque, no
+    pandas 3, o sub-DataFrame do `apply` não traz as colunas de agrupamento, e o domínio do ponto
+    (regra no grão plotado, 8.2 i) precisa delas."""
+    grupos = df.groupby(by)
+    vals = {chave: media_ponderada_celulas(g, col_valor) for chave, g in grupos}
+    idx = pd.MultiIndex.from_tuples(list(vals), names=by) if len(by) > 1 else pd.Index(
+        [k[0] if isinstance(k, tuple) else k for k in vals], name=by[0])
+    return pd.Series(list(vals.values()), index=idx, dtype=float)
 
 
 def _combinar_negra(df: pd.DataFrame, col_valor: str, by: list[str]) -> pd.DataFrame:
@@ -212,7 +237,7 @@ def _preparar_serie_brasil(renda: pd.DataFrame) -> pd.DataFrame:
     # Indígena tem amostra pequena por trimestre (~0,6% da amostra nacional) e a série
     # trimestral bruta é muito ruidosa para mostrar tendência — suaviza com média móvel
     # centrada de 4 trimestres (ver docs/LIMITACOES_E_METODOLOGIA.md).
-    serie["Indígena"] = serie["Indígena"].rolling(4, center=True, min_periods=2).mean()
+    serie["Indígena"] = pg.suavizar(serie["Indígena"])
 
     return serie
 
@@ -294,12 +319,7 @@ def grafico_renda_por_raca(renda: pd.DataFrame) -> Path:
     fig.text(0.01, 0.01, fonte, fontsize=8, color=TINTA_MUTED)
 
     fig.tight_layout(rect=(0, 0.03, 1, 1))
-
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    destino = OUTPUT_DIR / "renda_por_raca.png"
-    fig.savefig(destino, facecolor=SUPERFICIE)
-    plt.close(fig)
-    return destino
+    return _salvar(fig, "renda_por_raca.png")
 
 
 def _media_ponderada_por_data_generico(df: pd.DataFrame, coluna_valor: str) -> pd.Series:
@@ -341,7 +361,7 @@ def _serie_por_raca(
 
     for raca in suavizar or set():
         if raca in serie.columns:
-            serie[raca] = serie[raca].rolling(4, center=True, min_periods=2).mean()
+            serie[raca] = pg.suavizar(serie[raca])
     return serie
 
 
@@ -610,7 +630,7 @@ def grafico_renda_por_raca_genero(renda: pd.DataFrame) -> Path:
     # Indígena separado por gênero fica com amostra bem pequena — suaviza mais
     for sexo in ("Homem", "Mulher"):
         if ("Indígena", sexo) in pivot.columns:
-            pivot[("Indígena", sexo)] = pivot[("Indígena", sexo)].rolling(4, center=True, min_periods=2).mean()
+            pivot[("Indígena", sexo)] = pg.suavizar(pivot[("Indígena", sexo)])
 
     fig, ax = _novo_eixo(figsize=(12, 5.5))
     marcar_quebras(ax)
@@ -690,6 +710,14 @@ def grafico_escolaridade_por_raca_genero(esc: pd.DataFrame, nivel: str = "Superi
         .groupby(["raca_cor", "sexo"])["populacao_estimada"].sum().rename("no_nivel")
     )
     pct = (no_nivel / total * 100).rename("pct_nivel").reset_index()
+    # Regra no grão plotado (Fase 8, 8.2 i; desenho item 5): o estimando é a proporção no domínio
+    # raça (Preta+Parda = Negra) × sexo, denominador = todas as células de nível de instrução.
+    if pg.modo() is not None:
+        grupos = {"Branca": ["Branca"], "Negra": ["Preta", "Parda"], "Indígena": ["Indígena"]}
+        for i, lin in pct.iterrows():
+            cel = e[e["raca_cor"].isin(grupos[str(lin["raca_cor"])]) & (e["sexo"] == lin["sexo"])
+                    & e["nivel_instrucao"].notna() & (e["populacao_estimada"] > 0)]
+            pct.loc[i, "pct_nivel"] = pg.marcar(cel, f"{pg.PREFIXO_PCT_NIVEL}{nivel}", float(lin["pct_nivel"]))
 
     ordem_raca = ["Branca", "Negra", "Indígena"]
     pct["raca_cor"] = pd.Categorical(pct["raca_cor"], categories=ordem_raca, ordered=True)
@@ -702,16 +730,18 @@ def grafico_escolaridade_por_raca_genero(esc: pd.DataFrame, nivel: str = "Superi
     # mulheres = cor cheia (1.0) — mesma convenção em todo o gráfico.
     alpha_por_sexo = {"Homem": 0.55, "Mulher": 1.0}
     for i, sexo in enumerate(["Homem", "Mulher"]):
-        valores = [pct[(pct["raca_cor"] == r) & (pct["sexo"] == sexo)]["pct_nivel"].sum() for r in ordem_raca]
+        valores = [pct[(pct["raca_cor"] == r) & (pct["sexo"] == sexo)]["pct_nivel"].sum(min_count=1) for r in ordem_raca]
         cores = [CORES_RACA[r] for r in ordem_raca]
         deslocamento = (i - 0.5) * largura
         barras = ax.bar(
-            x + deslocamento, valores, largura, color=cores, alpha=alpha_por_sexo[sexo],
+            x + deslocamento, np.nan_to_num(valores, nan=0.0), largura, color=cores, alpha=alpha_por_sexo[sexo],
             edgecolor=SUPERFICIE, linewidth=1.5, zorder=3,
         )
         for barra, v in zip(barras, valores):
+            if pd.isna(v):  # suprimido pela regra (R8.3.8): sem barra e sem rótulo
+                continue
             ax.text(
-                barra.get_x() + barra.get_width() / 2, v + max(valores) * 0.02, f"{v:.0f}%",
+                barra.get_x() + barra.get_width() / 2, v + np.nanmax(valores) * 0.02, f"{v:.0f}%",
                 ha="center", fontsize=9, color=TINTA_SECUNDARIA,
             )
 
@@ -1598,8 +1628,7 @@ def grafico_renda_completa_heatmap(rc: pd.DataFrame) -> Path:
 
     negra = (
         r[r["raca_cor"].isin(["Preta", "Parda"])]
-        .groupby(["sexo", "faixa_etaria", "nivel_instrucao"])
-        .apply(lambda g: media_ponderada_celulas(g, "renda_habitual_real_media"))
+        .pipe(_media_por_grupo, ["sexo", "faixa_etaria", "nivel_instrucao"], "renda_habitual_real_media")
         .rename("renda_habitual_real_media")
         .reset_index()
     )
@@ -2974,22 +3003,47 @@ def grafico_quartis_escolaridade_composicao(perfil_q: pd.DataFrame) -> Path:
     )
 
 
-def main() -> None:
-    renda = pd.read_parquet(REPO_ROOT / "data" / "processed" / "renda.parquet")
-    esc = pd.read_parquet(REPO_ROOT / "data" / "processed" / "escolaridade.parquet")
-    rpe = pd.read_parquet(REPO_ROOT / "data" / "processed" / "renda_por_escolaridade.parquet")
-    rc = pd.read_parquet(REPO_ROOT / "data" / "processed" / "renda_completa.parquet")
+def _ler(nome: str) -> pd.DataFrame:
+    """Lê uma tabela de data/processed marcada com a origem (para o domínio da regra no grão plotado)."""
+    return pg.rotular(pd.read_parquet(REPO_ROOT / "data" / "processed" / f"{nome}.parquet"), nome)
+
+
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+    import tempfile
+
+    global OUTPUT_DIR
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--modo", choices=["registro", "aplicar"], default="aplicar",
+                    help="registro: anota os domínios dos pontos (imagens vão para pasta temporária); "
+                         "aplicar: suprime os pontos não publicáveis (exige data/processed/precisao_graficos.parquet)")
+    args = ap.parse_args(argv)
+    pg.definir_modo(args.modo)
+    if args.modo == "registro":
+        OUTPUT_DIR = Path(tempfile.mkdtemp(prefix="graficos_fase1_registro_"))
+    _main_graficos()
+    if args.modo == "registro":
+        print(f"Registro: {pg.gravar_registro('graficos_fase1').relative_to(REPO_ROOT)}")
+    else:
+        print(f"Pontos suprimidos pela regra no grão plotado: {pg.suprimidos()}")
+
+
+def _main_graficos() -> None:
+    renda = _ler("renda")
+    esc = _ler("escolaridade")
+    rpe = _ler("renda_por_escolaridade")
+    rc = _ler("renda_completa")
     hiato = pd.read_parquet(REPO_ROOT / "data" / "processed" / "hiato_racial.parquet")
     decomp = pd.read_parquet(REPO_ROOT / "data" / "processed" / "decomposicao_hiato_ocupacional.parquet")
     ob = pd.read_parquet(REPO_ROOT / "data" / "processed" / "decomposicao_oaxaca_blinder.parquet")
     hiato_regional = pd.read_parquet(REPO_ROOT / "data" / "processed" / "hiato_regional.parquet")
     segregacao = pd.read_parquet(REPO_ROOT / "data" / "processed" / "segregacao_ocupacional.parquet")
     quebra = pd.read_parquet(REPO_ROOT / "data" / "processed" / "quebra_estrutural.parquet")
-    informalidade = pd.read_parquet(REPO_ROOT / "data" / "processed" / "informalidade.parquet")
-    horas = pd.read_parquet(REPO_ROOT / "data" / "processed" / "horas_trabalhadas.parquet")
-    alfabetizacao = pd.read_parquet(REPO_ROOT / "data" / "processed" / "alfabetizacao.parquet")
-    desalento = pd.read_parquet(REPO_ROOT / "data" / "processed" / "desalento_subutilizacao.parquet")
-    renda_geracao = pd.read_parquet(REPO_ROOT / "data" / "processed" / "renda_por_geracao.parquet")
+    informalidade = _ler("informalidade")
+    horas = _ler("horas_trabalhadas")
+    alfabetizacao = _ler("alfabetizacao")
+    desalento = _ler("desalento_subutilizacao")
+    renda_geracao = _ler("renda_por_geracao")
     hiato_geracao = pd.read_parquet(REPO_ROOT / "data" / "processed" / "hiato_por_geracao.parquet")
     perfil_topo10 = pd.read_parquet(REPO_ROOT / "data" / "processed" / "perfil_topo10_racial.parquet")
     perfil_quartis = pd.read_parquet(REPO_ROOT / "data" / "processed" / "perfil_quartis_racial.parquet")
@@ -2997,12 +3051,12 @@ def main() -> None:
     theil = pd.read_parquet(REPO_ROOT / "data" / "processed" / "theil_racial.parquet")
     hiato_setor = pd.read_parquet(REPO_ROOT / "data" / "processed" / "hiato_setor_publico_privado.parquet")
     segregacao_setor = pd.read_parquet(REPO_ROOT / "data" / "processed" / "segregacao_setorial.parquet")
-    sobrequalificacao = pd.read_parquet(REPO_ROOT / "data" / "processed" / "sobrequalificacao.parquet")
+    sobrequalificacao = _ler("sobrequalificacao")
     funcao_quantil = pd.read_parquet(REPO_ROOT / "data" / "processed" / "funcao_quantil_racial.parquet")
     percentil_de_valor = pd.read_parquet(REPO_ROOT / "data" / "processed" / "percentil_de_valor_racial.parquet")
-    renda_multi_faixa = pd.read_parquet(REPO_ROOT / "data" / "processed" / "renda_multidimensional_faixa.parquet")
-    renda_multi_geracao = pd.read_parquet(REPO_ROOT / "data" / "processed" / "renda_multidimensional_geracao.parquet")
-    rcg = pd.read_parquet(REPO_ROOT / "data" / "processed" / "renda_completa_geracao.parquet")
+    renda_multi_faixa = _ler("renda_multidimensional_faixa")
+    renda_multi_geracao = _ler("renda_multidimensional_geracao")
+    rcg = _ler("renda_completa_geracao")
     hiato_pp = pd.read_parquet(REPO_ROOT / "data" / "processed" / "hiato_preta_parda.parquet")
     hiatos_multi = {
         arq.stem: pd.read_parquet(arq)
@@ -3135,7 +3189,7 @@ def main() -> None:
         *graficos_hiatos_historicos_por_categoria(hiatos_hist),
     ]
     for destino in destinos:
-        print(f"Gráfico salvo em: {destino.relative_to(REPO_ROOT)}")
+        print(f"Gráfico salvo em: {destino}")
     print(f"\nTotal: {len(destinos)} gráficos.")
 
 
