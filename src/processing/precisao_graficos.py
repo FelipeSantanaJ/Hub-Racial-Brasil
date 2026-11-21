@@ -341,10 +341,90 @@ def teste_t2(out: pd.DataFrame, tol_n: float = 1e-9, tol_cv: float = 1e-6) -> di
             "falhas": int(len(falhas)), "exemplos": falhas["chave"].head(5).tolist(), "passou": bool(falhas.empty)}
 
 
+SEMENTE_T3 = 20261121
+
+
+def amostra_t3(out: pd.DataFrame, n: int = 30, semente: int = SEMENTE_T3) -> pd.DataFrame:
+    """30 pontos AGREGADOS (n_celulas > 1), estratificados por (tabela, col_valor): rodízio entre
+    os estratos, cada um embaralhado com a semente fixa."""
+    ag = out[out["n_celulas"] > 1]
+    rng = np.random.default_rng(semente)
+    filas = {k: list(g.index[rng.permutation(len(g))]) for k, g in ag.groupby(["tabela", "col_valor"], sort=True)}
+    escolhidos = []
+    while len(escolhidos) < n and any(filas.values()):
+        for k in sorted(filas):
+            if filas[k] and len(escolhidos) < n:
+                escolhidos.append(filas[k].pop(0))
+    return ag.loc[escolhidos]
+
+
+def teste_t3(out: pd.DataFrame, tol_cv: float = 1e-6, tol_n: float = 1e-9) -> dict:
+    """Verificação independente (regra 3): para a amostra, traz ao pandas TODAS as linhas da base no
+    período (universo) com y, peso, UPA, estrato e a máscara do domínio, e calcula o CV por
+    `variancia.erro_padrao_media_design` (linha a linha; outro motor e outra implementação) e o
+    n_kish por (Σw)²/Σw². Compara com o parquet."""
+    import duckdb
+
+    from src.inference import variancia
+    from src.processing import agregacoes_pnadc as ag
+
+    con = duckdb.connect()
+    con.execute(ag.CRIAR_BASE)
+    geo = {nivel: (expr, filtro) for nivel, expr, filtro, _ in ag.NIVEIS_GEOGRAFICOS}
+    linhas = []
+    for _, r in amostra_t3(out).iterrows():
+        ch = json.loads(r["chave"])
+        esp = especificacao(ch["tabela"], ch["col_valor"])
+        ind = indicador(esp)
+        d = ch["dominio"]
+        nivel = d.get("nivel_geografico", ["brasil"])[0]
+        geo_expr, geo_filtro = geo[nivel]
+        cond_per = (ag.sql_ultimos_trimestres(esp.n_trimestres_agrupados) if esp.n_trimestres_agrupados
+                    else f"ano = {int(d['ano'][0])} AND trimestre = {int(d['trimestre'][0])}")
+        cols = [c for c in d if c not in ("nivel_geografico", "ano", "trimestre")]
+        y = f"COALESCE(({ind.y_sql}), 0.0)" if ind.y_sql else "1.0"
+        u = con.execute(f"""
+            SELECT estrato, upa, peso, {y} AS y,
+                   ({geo_filtro}) AND ({esp.filtro}) AND ({ind.dominio_sql}) AS no_dom_base,
+                   {geo_expr} AS geografia, {", ".join(c for c in cols if c != "geografia") or "NULL AS _x"}
+            FROM base WHERE {cond_per}""").df()
+        dom = u["no_dom_base"].fillna(False).to_numpy(dtype=bool)
+        for c in cols:
+            dom &= u[c].isin(d[c]).to_numpy()
+        w = u["peso"].to_numpy(dtype=float)
+        media = float(np.sum(w[dom] * u["y"].to_numpy()[dom]) / w[dom].sum())
+        ep = variancia.erro_padrao_media_design(u["y"], w, u["upa"], u["estrato"], dominio=dom)
+        cv_ind = ep / abs(media) if media != 0 else np.nan
+        nk_ind = float(w[dom].sum() ** 2 / (w[dom] ** 2).sum())
+        linhas.append({"chave": r["chave"], "tabela": ch["tabela"], "col_valor": ch["col_valor"],
+                       "valor": r["valor"], "valor_indep": media * esp.escala,
+                       "cv": r["cv"], "cv_indep": cv_ind, "n_kish": r["n_kish"], "n_kish_indep": nk_ind,
+                       "dif_cv": abs(cv_ind - r["cv"]), "dif_n_kish_rel": abs(nk_ind - r["n_kish"]) / r["n_kish"]})
+    t = pd.DataFrame(linhas)
+    ok = (t["dif_cv"] <= tol_cv) & (t["dif_n_kish_rel"] <= tol_n)
+    t["passou"] = ok
+    return {"teste": "T3", "n": int(len(t)), "semente": SEMENTE_T3, "max_dif_cv": float(t["dif_cv"].max()),
+            "max_dif_n_kish_rel": float(t["dif_n_kish_rel"].max()), "tolerancias": [tol_cv, tol_n],
+            "falhas": int((~ok).sum()), "passou": bool(ok.all()),
+            "pontos": t.drop(columns=["chave"]).assign(dominio=[json.loads(c)["dominio"] for c in t["chave"]])
+                       .to_dict("records")}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--origens", nargs="*", default=None)
+    ap.add_argument("--so-t3", action="store_true", help="lê o parquet já gravado e roda só o T3")
     args = ap.parse_args()
+    if args.so_t3:
+        out = pd.read_parquet(DESTINO)
+        resumo = json.loads(TESTES.read_text(encoding="utf-8"))
+        resumo["testes"] = [t for t in resumo["testes"] if t["teste"] != "T3"] + [teste_t3(out)]
+        TESTES.write_text(json.dumps(resumo, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+        t3 = resumo["testes"][-1]
+        print({k: v for k, v in t3.items() if k != "pontos"})
+        if not t3["passou"]:
+            raise SystemExit("T3 falhou: PARE e reporte")
+        return
     out = calcular(args.origens)
     testes = [teste_t1(out), teste_t2(out)]
     resumo = {"dominios": int(len(out)), "publicaveis": int(out["publicavel"].sum()),
