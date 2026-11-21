@@ -15,7 +15,7 @@ Status possíveis: NAO_INICIADA · EM_ANDAMENTO · AGUARDANDO_APROVACAO · APROV
 
 | Fase | Conteúdo | Status | Branch / PR | Início | Fim | Aprovação do Felipe (data e mensagem) |
 |---|---|---|---|---|---|---|
-| P | Pedidos de acesso (LAI, Censo, POF) | A_FAZER_FELIPE | — | | | — |
+| P | Pedidos de acesso (LAI, Censo, POF) | A_FAZER_FELIPE (adiada) | — | | | 21/11/2026: "não vamos pedir dados por enquanto, quem sabe no futuro, por enquanto vamos trabalhar apenas com os dados públicos" — pedidos adiados pelo Felipe |
 | 0 | Baseline e ambiente | APROVADA | rumo8/fase0 · PR #17 | 01/11/2026 | 01/11/2026 | 01/11/2026: "aprovo a fase 0" — aprovada por Felipe |
 | 1 | Inferência e engenharia | APROVADA | rumo8/fase1 | 01/11/2026 | 02/11/2026 | 02/11/2026: "aprovo a fase 1" — aprovada por Felipe |
 | 2 | Estimando, população e rivais da queda de 2021 | APROVADA | rumo8/fase2 | 08/11/2026 | 08/11/2026 | 09/11/2026: "aprovo a Fase 2" — aprovada por Felipe |
@@ -23,7 +23,7 @@ Status possíveis: NAO_INICIADA · EM_ANDAMENTO · AGUARDANDO_APROVACAO · APROV
 | 4 | Desenho causal (G1) | APROVADA | rumo8/fase4 | 14/11/2026 | 14/11/2026 | 14/11/2026: "aprovo a fase 4" — aprovada por Felipe |
 | 5 | Trilha educacional (EF1–EF8) | APROVADA | rumo8/fase5 | 14/11/2026 | 20/11/2026 | 20/11/2026: "aprovo a Fase 5" — aprovada por Felipe |
 | 6 | Saúde, habitação e violência | APROVADA | rumo8/fase6 | 20/11/2026 | 21/11/2026 | 21/11/2026: "aprovado, pode mergear oq precisar. por enquanto, nada vira conteúdo vamos fazer essa decisão depois" (resposta ao pedido "aprovo a Fase 6") — aprovada por Felipe |
-| 7 | Dados que chegam (condicional) | NAO_INICIADA | rumo8/fase7 | | | |
+| 7 | Dados que chegam (condicional) | BLOQUEADA (por dado) | — | | 21/11/2026 | Justificativa escrita do Felipe (21/11/2026): "não vamos pedir dados por enquanto, quem sabe no futuro, por enquanto vamos trabalhar apenas com os dados públicos" — nenhum dado novo em "Dados recebidos"; reabre se um pedido da Fase P for feito e respondido |
 | 8 | Fechamento dos textos públicos | NAO_INICIADA | rumo8/fase8 | | | |
 | R | Reavaliação independente (sessão nova) | NAO_INICIADA | — | | | — |
 
@@ -222,6 +222,7 @@ Fase 6 (branch `rumo8/fase6`, a partir de `rumo8/fase5` @ ba6c1d0; Desvio 52):
 - 21/11/2026 · decisão do Felipe · commit desta data · "versões aprovadas, pode seguir" → §11 do VI2 aprovada como redigida (§14; `APROVADA` em `r8_f6_fichas.py`, regerado sem mudar §10); "pode seguir" lido como autorização para fazer o relatório nesta sessão. Não é aprovação da Fase 6 · próximo: relatorio_fase6 + verificacoes_fase6 por script → AGUARDANDO_APROVACAO
 - 21/11/2026 · fechamento da Fase 6 · commit desta data · `src/auditoria/r8_f6_relatorio.py` gera `docs/auditoria/relatorio_fase6.md` e `verificacoes_fase6.md` (lê r8_f6_* + git + lint das fichas; idempotente). Implementação 177/179 (as 2 divergências = TabNet, Desvio 61 (a)); concordância amostra × universo do HB2 284/345 (relatada); aceite: qualidade do campo raça antes dos resultados **passou em parte** (POF do HB3 sem ficha de qualidade própria; completude 0 sem cor relatada no HB3), frases permitidas/proibidas e nenhum causal passou (lint 0), ≥ 5 verificações por tema passou (94/96, 44/44, 39/39), pré-registro antes dos resultados passou (11/11); §11 das 11 fichas aprovadas. Status → AGUARDANDO_APROVACAO · Felipe: "aprovo a Fase 6"; o que (se algo) vira conteúdo; POF sem ficha de qualidade (aceitar ou pedir HB0-POF); Desvio 52 (merge é dele) · próximo: só com a aprovação → Fase 7 (condicional a dado novo) ou Fase 8
 - 21/11/2026 · aprovação da Fase 6 · commit desta data · "aprovado, pode mergear oq precisar. por enquanto, nada vira conteúdo vamos fazer essa decisão depois" — aprovada por Felipe · **conteúdo:** nada vira conteúdo por ora (decisão adiada pelo Felipe); **merge:** autorização explícita do Felipe para o executor fazer o merge, exceção à regra 11 do mestre e ao Passo 9 do orquestrador só nesta ocasião → `main` local avançado por fast-forward até `rumo8/fase6` (inclui Fases 1–6), sem push; **POF sem ficha de qualidade (aceite em parte):** sem resposta explícita, fica registrado como pendente informativo · próximo: Fase 7 (exige dado novo em "Dados recebidos"; hoje vazio → BLOQUEADA por dado) em sessão nova
+- 21/11/2026 · decisão do Felipe sobre dados · commit desta data · "não vamos pedir dados por enquanto, quem sabe no futuro, por enquanto vamos trabalhar apenas com os dados públicos" → Fase P adiada (nenhum pedido enviado); Fase 7 BLOQUEADA (por dado) com essa mensagem como justificativa escrita (pré-requisito da Fase 8). Consequência registrada [INFERIDO pela régua 02]: sem G3 (segundo desenho causal), o teto de "Causal e políticas" fica ~7 e a ponderada ~7,95 · próximo: Fase 8 (fechamento dos textos públicos) em sessão nova; nada vira conteúdo novo (decisão de 21/11), a Fase 8 só corrige os textos já publicados conforme `pendencias_textuais.md`
 
 ## Desvios do plano
 
