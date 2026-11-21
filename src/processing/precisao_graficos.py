@@ -188,6 +188,28 @@ def marcar(celulas: pd.DataFrame, col_valor: str, valor: float) -> float:
     return np.nan
 
 
+def mascarar_linhas(df: pd.DataFrame, colunas: list[str], col_marca: str = "publicavel") -> pd.DataFrame:
+    """Células plotadas DIRETAMENTE (desenho, item 4: a marca é a da própria linha). Chamar só com
+    as linhas que vão ser desenhadas. No "aplicar": NaN em `colunas` onde `col_marca` é False
+    (coluna ausente ou marca nula ⇒ erro) e soma as linhas mascaradas ao contador da nota da imagem.
+    Fora do "aplicar", devolve o DataFrame como veio."""
+    global _suprimidos
+    if _modo != "aplicar" or df.empty:
+        return df
+    if col_marca not in df.columns:
+        raise KeyError(f"tabela sem a marca `{col_marca}`: não plota sem marca")
+    if df[col_marca].isna().any():
+        raise ValueError(f"{int(df[col_marca].isna().sum())} linha(s) plotada(s) com `{col_marca}` nula: "
+                         "marca nunca calculada; não plota sem marca")
+    ok = df[col_marca].astype(bool)
+    if ok.all():
+        return df
+    out = df.copy()
+    out.loc[~ok, colunas] = np.nan
+    _suprimidos += int((~ok).sum())
+    return out
+
+
 def gravar_registro(origem: str) -> Path:
     """Junta o registro desta execução ao arquivo (um bloco por script de origem)."""
     atual = json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.exists() else {}

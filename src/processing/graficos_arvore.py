@@ -22,11 +22,11 @@ manifesto (`docs/arvore_manifest.json`, chave `arvore`) grava titulo/subtitulo/l
 Uso:
     python -m src.processing.graficos_arvore            # itens 1-10
     python -m src.processing.graficos_arvore 1 2 6      # só alguns
+    python -m src.processing.graficos_arvore --modo registro   # regra no grão plotado (Fase 8, 8.2 i)
 """
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -35,6 +35,7 @@ import numpy as np
 import pandas as pd
 
 from src.processing import graficos_fase1 as g
+from src.processing import precisao_graficos as pg
 
 REPO_ROOT = g.REPO_ROOT
 OUTPUT_DIR = g.OUTPUT_DIR
@@ -54,6 +55,7 @@ SUB_HSNAP = "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05
 # Renderizadores crus
 # ======================================================================= #
 def _salvar(fig, nome) -> Path:
+    g._nota_supressao(fig)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     dest = OUTPUT_DIR / nome
     fig.savefig(dest, facecolor=g.SUPERFICIE, bbox_inches="tight", dpi=82)
@@ -69,6 +71,7 @@ def _placeholder(nome, msg="Amostra insuficiente para este corte") -> None:
     nome é apagada) e a folha sai do manifesto em `so_folhas_com_imagem`. Antes gravava uma imagem
     vazia com `msg` (3 casos: mulheres sem instrução)."""
     (OUTPUT_DIR / nome).unlink(missing_ok=True)
+    g._suprimidos_ate_o_ultimo = pg.suprimidos()  # supressão de imagem que não saiu não vai para a próxima
     return None
 
 
@@ -229,7 +232,7 @@ def _fig_hiato_bar_2cmp(por_cmp: dict, nome) -> Path:
 def _fig_hiato_heatmap(dados, dim_l, dim_c, nome) -> Path:
     ml, mc = g.METADADOS_DIM_HIATO[dim_l], g.METADADOS_DIM_HIATO[dim_c]
     ol, oc = ml["ordem"], mc["ordem"]
-    d = dados[dados[dim_l].isin(ol) & dados[dim_c].isin(oc)]
+    d = pg.mascarar_linhas(dados[dados[dim_l].isin(ol) & dados[dim_c].isin(oc)], ["hiato_percentual", "p_valor"])
     m = d.pivot_table(index=dim_l, columns=dim_c, values="hiato_percentual").reindex(index=ol, columns=oc)
     mp = d.pivot_table(index=dim_l, columns=dim_c, values="p_valor").reindex(index=ol, columns=oc)
     arr = m.to_numpy(dtype=float)
@@ -286,32 +289,32 @@ def _hia_filtra(hia, combo, **kw):
 
 def _hiato_serie_1(hia, combo, comparacao, suavizar, **kw) -> pd.DataFrame:
     """Série (1 coluna, index=data) do hiato % de uma comparação."""
-    d = _hia_filtra(hia, combo, comparacao=comparacao, **kw).copy()
+    d = pg.mascarar_linhas(_hia_filtra(hia, combo, comparacao=comparacao, **kw).copy(), ["hiato_percentual", "p_valor"])
     if d.empty:
         return pd.DataFrame()
     d["data"] = pd.to_datetime(d["ano"].astype(str) + "-" + ((d["trimestre"] - 1) * 3 + 1).astype(str) + "-01")
     s = d.set_index("data")["hiato_percentual"].sort_index()
     if suavizar:
-        s = s.rolling(4, center=True, min_periods=2).mean()
+        s = pg.suavizar(s)
     return s.to_frame(f"Branca vs. {comparacao}")
 
 
 def _hiato_serie_cat(hia, combo, dim, cats, comparacao, suavizar, **kw) -> pd.DataFrame:
     """Série com uma coluna por categoria de `dim` (para o gráfico combinado)."""
-    d = _hia_filtra(hia, combo, comparacao=comparacao, **kw).copy()
+    d = pg.mascarar_linhas(_hia_filtra(hia, combo, comparacao=comparacao, **kw).copy(), ["hiato_percentual", "p_valor"])
     if d.empty:
         return pd.DataFrame()
     d["data"] = pd.to_datetime(d["ano"].astype(str) + "-" + ((d["trimestre"] - 1) * 3 + 1).astype(str) + "-01")
-    piv = d.pivot_table(index="data", columns=dim, values="hiato_percentual")
+    piv = d.pivot_table(index="data", columns=dim, values="hiato_percentual", dropna=False)
     piv = piv.reindex(columns=[c for c, _, _ in cats]).rename(columns={c: r for c, r, _ in cats}).sort_index()
-    return piv.rolling(4, center=True, min_periods=2).mean() if suavizar else piv
+    return pg.suavizar(piv) if suavizar else piv
 
 
 def _hiato_snap_1(hia, combo, comparacao, **kw):
     d = _hia_filtra(hia, combo, comparacao=comparacao, **kw)
     if d.empty:
         return (np.nan, np.nan)
-    r = d.sort_values(["ano", "trimestre"]).iloc[-1]
+    r = pg.mascarar_linhas(d.sort_values(["ano", "trimestre"]).iloc[[-1]], ["hiato_percentual", "p_valor"]).iloc[0]
     return (r["hiato_percentual"], r["p_valor"])
 
 
@@ -592,20 +595,39 @@ def construir(itens: set, dados: dict) -> list[dict]:
 
 
 def _carregar():
+    """Tabelas de nível marcadas com a origem (`g._ler`: domínio da regra no grão plotado);
+    `hiato_arvore` é plotado célula a célula e usa a marca da própria linha."""
     return {
-        "renda": pd.read_parquet(PROCESSED / "renda.parquet"),
-        "renda_por_escolaridade": pd.read_parquet(PROCESSED / "renda_por_escolaridade.parquet"),
-        "renda_por_geracao": pd.read_parquet(PROCESSED / "renda_por_geracao.parquet"),
-        "renda_completa": pd.read_parquet(PROCESSED / "renda_completa.parquet"),
-        "renda_completa_geracao": pd.read_parquet(PROCESSED / "renda_completa_geracao.parquet"),
+        "renda": g._ler("renda"),
+        "renda_por_escolaridade": g._ler("renda_por_escolaridade"),
+        "renda_por_geracao": g._ler("renda_por_geracao"),
+        "renda_completa": g._ler("renda_completa"),
+        "renda_completa_geracao": g._ler("renda_completa_geracao"),
         "hiato_arvore": pd.read_parquet(PROCESSED / "hiato_arvore.parquet"),
     }
 
 
-def main():
-    itens = {int(a) for a in sys.argv[1:]} or set(range(1, 12))
+def main(argv: list[str] | None = None):
+    import argparse
+    import tempfile
+
+    global OUTPUT_DIR
+    ap = argparse.ArgumentParser()
+    ap.add_argument("itens", nargs="*", type=int)
+    ap.add_argument("--modo", choices=["registro", "aplicar"], default="aplicar",
+                    help="registro: anota os domínios (imagens em pasta temporária, manifesto intocado); "
+                         "aplicar: suprime os pontos não publicáveis (exige data/processed/precisao_graficos.parquet)")
+    args = ap.parse_args(argv)
+    pg.definir_modo(args.modo)
+    if args.modo == "registro":
+        OUTPUT_DIR = Path(tempfile.mkdtemp(prefix="graficos_arvore_registro_"))
+    itens = set(args.itens) or set(range(1, 12))
     dados = _carregar()
     secoes = construir(itens, dados)
+    if args.modo == "registro":
+        print(f"Registro: {pg.gravar_registro('graficos_arvore').relative_to(REPO_ROOT)}")
+        return
+    print(f"Pontos suprimidos pela regra no grão plotado: {pg.suprimidos()}")
     manifesto = json.loads(MANIFESTO.read_text(encoding="utf-8")) if MANIFESTO.exists() else {}
     manifesto.setdefault("_meta", {})["fonte"] = FONTE
     ex = {s["item"]: s for s in manifesto.get("arvore", [])}

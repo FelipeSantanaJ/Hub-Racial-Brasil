@@ -13,6 +13,7 @@ import pandas as pd
 
 from src.inference import tendencia
 from src.processing import graficos_fase1 as g
+from src.processing import precisao_graficos as pg
 
 P = g.REPO_ROOT / "data" / "processed"
 COR_P4 = "#8f8271"
@@ -145,7 +146,8 @@ def grafico_c1_celulas() -> None:
                              ["Ocupados com renda (P1)", "Todos os adultos (P4)"]):
         x = c[(c["conceito"] == conc) & c["metrica"].str.startswith("C1 log HB/")]
         for sig in ["MB", "HN", "MN"]:
-            y = x[x["metrica"] == f"C1 log HB/{sig}"].sort_values(["ano", "trimestre"])
+            y = pg.mascarar_linhas(x[x["metrica"] == f"C1 log HB/{sig}"].sort_values(["ano", "trimestre"]),
+                                   ["estimativa"])
             ax.plot(_data(y), 100 * np.exp(-y["estimativa"]), color=CORES_CEL[sig], lw=2, label=ROT_CEL[sig])
         g.marcar_quebras(ax)
         ax.set_title(tit, loc="left", fontsize=11, color=g.TINTA_PRIMARIA)
@@ -165,6 +167,7 @@ def grafico_c3_shapley() -> None:
     c = pd.read_parquet(P / "c123_racaxsexo_celulas.parquet")
     u = c[(c["ano"] == c["ano"].max())]
     u = u[(u["trimestre"] == u["trimestre"].max()) & (u["escala"] == "log-pontos")]
+    u = pg.mascarar_linhas(u[u["metrica"].str.startswith("C3 Shapley")], ["estimativa"])
     an = pd.read_parquet(P / "c123_racaxsexo_domiciliar_anual.parquet")
     an = an[(an["ano"] == an["ano"].max()) & (an["escala"] == "log-pontos")]
     fig, ax = g._novo_eixo(figsize=(10, 5.2))
@@ -230,7 +233,8 @@ def grafico_c5_domestico() -> None:
     c = pd.read_parquet(P / "c5_trabalho_domestico.parquet")
     fig, ax = g._novo_eixo(figsize=(10, 5.5))
     for raca in ["Branca", "Negra"]:
-        x = c[(c["indicador"] == "pct_domesticas_entre_ocupadas_p1") & (c["raca"] == raca)].sort_values(["ano", "trimestre"])
+        x = pg.mascarar_linhas(c[(c["indicador"] == "pct_domesticas_entre_ocupadas_p1") & (c["raca"] == raca)]
+                               .sort_values(["ano", "trimestre"]), ["estimativa", "ic_inferior", "ic_superior"])
         d = _data(x)
         ax.plot(d, x["estimativa"], color=g.CORES_RACA[raca], lw=2, label=f"Mulheres {raca.lower()}s")
         ax.fill_between(d, x["ic_inferior"], x["ic_superior"], color=g.CORES_RACA[raca], alpha=0.12, lw=0)
@@ -247,6 +251,7 @@ def grafico_c5_domestico() -> None:
 
 
 def main() -> None:
+    pg.definir_modo("aplicar")  # só marcas da própria linha (C1, C3, C5); 8.2 i
     for f in (grafico_b1_degraus, grafico_b3_quantis, grafico_b4_coortes, grafico_b6_projecao, grafico_c1_celulas,
               grafico_c3_shapley, grafico_c4_maternidade, grafico_c5_domestico):
         try:

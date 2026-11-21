@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from src.processing import graficos_fase1 as g
+from src.processing import precisao_graficos as pg
 
 P = g.REPO_ROOT / "data" / "processed"
 RECENTE = "2025T3-2026T2"
@@ -64,6 +65,7 @@ def grafico_e1_conclusao_idade() -> None:
             for per, estilo, lw in (("2012", "--", 1.3), (RECENTE, "-", 2.2)):
                 s = e1[(e1["indicador"] == ind) & (e1["raca"] == raca) & (e1["periodo"] == per)
                        & e1["idade_n"].isin(idades)].sort_values("idade_n")
+                s = pg.mascarar_linhas(s, ["estimativa", "ic_inferior", "ic_superior"])
                 rot = f"{raca}, {'2012' if per == '2012' else ROT_RECENTE}"
                 ax.plot(s["idade_n"], s["estimativa"], ls=estilo, lw=lw, color=cor, marker="o" if per != "2012" else None,
                         ms=3, label=rot, alpha=1 if per != "2012" else 0.75)
@@ -262,6 +264,7 @@ def grafico_h3_patrimonio() -> None:
 
 
 def main() -> None:
+    pg.definir_modo("aplicar")  # só a marca da própria linha (E1); 8.2 i
     grafico_e1_conclusao_idade()
     grafico_h1_superior_origem()
     grafico_h2_residuo_origem()

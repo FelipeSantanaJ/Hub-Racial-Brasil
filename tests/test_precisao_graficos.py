@@ -88,3 +88,32 @@ def test_modo_none_nao_marca():
     pg.definir_modo(None)
     cel = _celulas().drop(columns=pg.COLUNA_TABELA)
     assert pg.marcar(cel, "renda_habitual_real_media", 2050.0) == 2050.0
+
+
+# Células plotadas diretamente (desenho, item 4): marca da própria linha.
+def _linhas(marcas):
+    return pd.DataFrame({"estimativa": [1.0, 2.0, 3.0], "ic": [0.5, 1.5, 2.5], "publicavel": marcas})
+
+
+def test_mascarar_linhas_poe_nan_so_nas_nao_publicaveis(parquet_marcas):
+    _gravar(parquet_marcas, True, 100.0, 0.05)
+    pg.definir_modo("aplicar")
+    out = pg.mascarar_linhas(_linhas([True, False, True]), ["estimativa", "ic"])
+    assert out["estimativa"].isna().tolist() == [False, True, False]
+    assert out["ic"].isna().tolist() == [False, True, False]
+    assert pg.suprimidos() == 1
+
+
+def test_mascarar_linhas_falha_com_marca_nula(parquet_marcas):
+    _gravar(parquet_marcas, True, 100.0, 0.05)
+    pg.definir_modo("aplicar")
+    with pytest.raises(ValueError):
+        pg.mascarar_linhas(_linhas([True, None, True]), ["estimativa"])
+    with pytest.raises(KeyError):
+        pg.mascarar_linhas(_linhas([True, True, True]).drop(columns="publicavel"), ["estimativa"])
+
+
+def test_mascarar_linhas_fora_do_aplicar_nao_muda():
+    pg.definir_modo(None)
+    df = _linhas([False, False, None])
+    assert pg.mascarar_linhas(df, ["estimativa"]) is df
