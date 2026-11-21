@@ -1934,13 +1934,13 @@ def gerar_informalidade(con: duckdb.DuckDBPyConnection) -> None:
            SUM(peso) AS populacao_estimada,
            SUM(peso) FILTER (WHERE tem_carteira_assinada IS NOT NULL) AS pop_empregados,
            SUM(peso) FILTER (WHERE vinculo_trabalho = 'Estatutário/militar') AS pop_estatutario_militar,
-           100.0 * SUM(peso) FILTER (WHERE tem_carteira_assinada)
+           100.0 * COALESCE(SUM(peso) FILTER (WHERE tem_carteira_assinada), 0)
                / NULLIF(SUM(peso) FILTER (WHERE tem_carteira_assinada IS NOT NULL), 0)
                AS pct_com_carteira,
-           100.0 * SUM(peso) FILTER (WHERE vinculo_trabalho = 'Estatutário/militar')
+           100.0 * COALESCE(SUM(peso) FILTER (WHERE vinculo_trabalho = 'Estatutário/militar'), 0)
                / NULLIF(SUM(peso) FILTER (WHERE vinculo_trabalho IN ('CLT', 'Sem carteira', 'Estatutário/militar')), 0)
                AS pct_estatutario_militar,
-           100.0 * SUM(peso) FILTER (WHERE contribui_previdencia)
+           100.0 * COALESCE(SUM(peso) FILTER (WHERE contribui_previdencia), 0)
                / NULLIF(SUM(peso) FILTER (WHERE contribui_previdencia IS NOT NULL), 0)
                AS pct_contribui_previdencia"""
     df = _agregar_por_geografia(con, select_agregado)
@@ -1995,7 +1995,7 @@ def gerar_alfabetizacao(con: duckdb.DuckDBPyConnection) -> None:
                ano, trimestre, raca_cor, sexo, faixa_etaria,
                COUNT(*) AS n_amostra,
                SUM(peso) AS populacao_estimada,
-               100.0 * SUM(peso) FILTER (WHERE alfabetizado)
+               100.0 * COALESCE(SUM(peso) FILTER (WHERE alfabetizado), 0)
                    / NULLIF(SUM(peso) FILTER (WHERE alfabetizado IS NOT NULL), 0)
                    AS pct_alfabetizado
         FROM base
@@ -2020,10 +2020,10 @@ def gerar_desalento_subutilizacao(con: duckdb.DuckDBPyConnection) -> None:
            ano, trimestre, raca_cor, sexo, faixa_etaria,
            SUM(peso) AS populacao_estimada,
            SUM(peso) FILTER (WHERE forca_trabalho = '2') AS pop_fora_forca_trabalho,
-           100.0 * SUM(peso) FILTER (WHERE forca_trabalho_potencial)
+           100.0 * COALESCE(SUM(peso) FILTER (WHERE forca_trabalho_potencial), 0)
                / NULLIF(SUM(peso) FILTER (WHERE forca_trabalho_potencial IS NOT NULL), 0)
                AS pct_forca_trabalho_potencial,
-           100.0 * SUM(peso) FILTER (WHERE desalentado)
+           100.0 * COALESCE(SUM(peso) FILTER (WHERE desalentado), 0)
                / NULLIF(SUM(peso) FILTER (WHERE forca_trabalho = '2'), 0)
                AS pct_desalento"""
     df = _agregar_por_geografia(con, select_agregado)
@@ -2046,8 +2046,8 @@ def gerar_sobrequalificacao(con: duckdb.DuckDBPyConnection) -> None:
            SUM(peso) AS populacao_estimada,
            SUM(peso) FILTER (WHERE nivel_instrucao = 'Superior completo' AND grupamento_ocupacional IS NOT NULL)
                AS pop_superior_completo_ocupado,
-           100.0 * SUM(peso) FILTER (WHERE nivel_instrucao = 'Superior completo'
-                                        AND grupamento_ocupacional = 'Ocupações elementares')
+           100.0 * COALESCE(SUM(peso) FILTER (WHERE nivel_instrucao = 'Superior completo'
+                                        AND grupamento_ocupacional = 'Ocupações elementares'), 0)
                / NULLIF(SUM(peso) FILTER (WHERE nivel_instrucao = 'Superior completo'
                                              AND grupamento_ocupacional IS NOT NULL), 0)
                AS pct_sobrequalificado"""
@@ -2653,7 +2653,7 @@ def gerar_ocupacao(con: duckdb.DuckDBPyConnection) -> None:
            SUM(peso) FILTER (WHERE forca_trabalho = '1') AS pop_forca_trabalho,
            SUM(peso) FILTER (WHERE condicao_ocupacao = '1') AS pop_ocupados,
            SUM(peso) FILTER (WHERE condicao_ocupacao = '2') AS pop_desocupados,
-           100.0 * SUM(peso) FILTER (WHERE condicao_ocupacao = '2')
+           100.0 * COALESCE(SUM(peso) FILTER (WHERE condicao_ocupacao = '2'), 0)
                / NULLIF(SUM(peso) FILTER (WHERE forca_trabalho = '1'), 0)
                AS taxa_desocupacao_pct"""
     df = _agregar_por_geografia(con, select_agregado)
@@ -3127,7 +3127,12 @@ def gerar_transicoes_painel(con: duckdb.DuckDBPyConnection) -> None:
     )
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--apenas", nargs="+", metavar="GERADOR",
+                    help="roda só estes gerar_* (nome sem o prefixo, ex.: informalidade ocupacao)")
+    args = ap.parse_args(argv)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
     con.execute("PRAGMA disable_progress_bar")
@@ -3135,6 +3140,11 @@ def main() -> None:
     con.execute(CRIAR_BASE)
     n_base = con.execute("SELECT COUNT(*) FROM base").fetchone()[0]
     print(f"base: {n_base:,} linhas (pessoas de 14+ anos)".replace(",", "."), flush=True)
+    if args.apenas:
+        for nome in args.apenas:
+            gerar = globals()[f"gerar_{nome}"]
+            gerar(con) if "con" in gerar.__code__.co_varnames[:gerar.__code__.co_argcount] else gerar()
+        return
     gerar_renda(con)
     gerar_escolaridade(con)
     gerar_renda_por_escolaridade(con)
