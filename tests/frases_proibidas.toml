@@ -1,0 +1,68 @@
+# Frases proibidas nos textos públicos (Rumo ao 8, Fase 8, tarefa 8.4).
+# Lido por tests/test_frases_proibidas.py. Mudança nesta lista = commit próprio com o motivo.
+#
+# Cada regra: `padrao` (regex, sem diferenciar maiúsculas) procurado em cada parágrafo (bloco entre linhas
+# em branco). A ocorrência é PERMITIDA se:
+#   - o parágrafo casar com algum `exceto_se` (ex.: traz a base e os dois limites); ou
+#   - o trecho estiver entre aspas ou crases (é menção, não uso: "nunca diga 'explicado por'"); ou
+#   - a linha tiver o marcador <!-- lint-ok: motivo --> (o motivo é obrigatório); ou
+#   - o parágrafo estiver numa seção cujo título case com `secoes_isentas` (listas de proibidas, refutação etc.).
+
+[escopo]
+arquivos = ["README.md"]
+pastas = ["conteudo", "docs"]
+pptx = ["docs/Datahub_Racial_Brasil_ARVORE.pptx", "docs/Datahub_Racial_Brasil_Fase1.pptx"]
+# Registros de auditoria e do próprio plano citam as frases proibidas para documentá-las.
+ignorar_pastas = ["docs/auditoria", "docs/rumo8", "docs/studies/_modelo"]
+ignorar_arquivos = []
+secoes_isentas = "proibid|o que refutaria|armadilha|hipóteses concorrentes|revisão|decisões do felipe|crítico"
+# Nestas seções as frases entre aspas SÃO o texto publicável: a isenção por aspas não vale.
+secoes_aspas_valem = "permitid"
+
+[[regra]]
+id = "degrau_2022"
+padrao = "degrau[^.]{0,60}(2022|pandemia)|(2022|pandemia)[^.]{0,60}degrau|(hiato|queda)[^.]{0,40}\\b(em|num|um|de) degrau|\\bem degrau"
+por_que = "Fase 1 (R8.1.3): a forma escolhida é rampa ao longo de 2021, não degrau em 2022."
+exceto_se = ["não (é|foi) (um )?degrau", "rampa"]
+
+[[regra]]
+id = "g1_mais9_sem_limites"
+padrao = "\\+ ?9,0"
+por_que = "C3/Fase 4: +9,0 vem do ano-base 2012; só com a base média pré-lei e os dois limites (Y1b, Y1c)."
+exceto_se = ["(base|2009).*(−|-) ?3[^0-9].*\\+ ?15|(base|2009).*Y1b.*Y1c"]
+
+[[regra]]
+id = "explicado_78"
+padrao = "78 ?%[^.]{0,80}explica"
+por_que = "C2/Fase 3: 'associado a', nas duas escalas (PPML 70,6% e log 77,9%)."
+exceto_se = []
+
+[[regra]]
+id = "i1_validado"
+padrao = "\\bI1\\b[^.]{0,80}\\bvalidad|\\bvalidad[^.]{0,80}\\bI1\\b"
+por_que = "C4: o critério pré-registrado do I1 falhou ('refutada pelo critério')."
+exceto_se = ["refutad", "não (foi )?validad"]
+
+[[regra]]
+id = "explicado_por_escolaridade"
+padrao = "explicad[oa]s? (por|pela|pelo|pelas|pelos)[^.]{0,40}(escolaridade|instrução|educação|estudo)|devido (à|a) (escolaridade|instrução)"
+por_que = "C6: proibido 'explicado por' e 'devido à escolaridade'; usar 'associado a'."
+exceto_se = []
+
+[[regra]]
+id = "hiato_explicado_por"
+padrao = "(hiato|diferença|desigualdade)[^.]{0,40}(é|são|está|foi) explicad[oa]s? (por|pela|pelo)"
+por_que = "C2: decomposição com mediadoras não 'explica'; usar 'associado a'."
+exceto_se = []
+
+[[regra]]
+id = "residuo_discriminacao"
+padrao = "(resíduo|parte não (explicada|associada))[^.]{0,60}\\b(é|=|mede|representa|corresponde|indica|reflete)\\b[^.]{0,30}discrimina|discriminação (responde|corresponde|explica)|\\d+ ?%[^.]{0,30}(é|são|de) discriminação"
+por_que = "C2/R5: 'discriminação' não é rótulo do resíduo (nem a sua ausência)."
+exceto_se = ["não (é|mede|representa|corresponde|indica)[^.]{0,30}discrimina", "nem (de )?(sua )?ausência"]
+
+[[regra]]
+id = "cotas_sem_dois_limites"
+padrao = "cotas?[^.]{0,60}(aumentaram|não aumentaram|sem efeito|não tem efeito|não teve efeito|resultado nulo|efeito nulo)"
+por_que = "C3: 'aumentaram'/'não aumentaram' exigem critério que não disparou; sempre os dois limites."
+exceto_se = ["não é possível afirmar", "entre (−|-) ?\\d+[^.]{0,10} e \\+ ?\\d+ ?p\\.p\\."]
