@@ -38,6 +38,8 @@ T = INSUMO_TRIMESTRAL_V2
 
 # (regex do nome do arquivo, população, insumo). Primeiro padrão que casar vale.
 CATALOGO: list[tuple[str, str, str]] = [
+    (r"^precisao_graficos$", "Pontos plotados nos gráficos de nível (Fase 8, 8.2 i): o domínio de cada ponto é o das "
+     "células combinadas da tabela de origem (coluna `chave`); a população é a do indicador dessa tabela", T),
     (r"^(hiato_racial|checagem_robustez_hiato_racial|hiato_regional|hiato_setor_publico_privado|hiato_capital_interior"
      r"|hiato_formal_informal|hiato_por_geracao)$", P1 + "; Branca × Negra (Preta+Parda)", T),
     (r"^(hiato_branca_indigena|hiato_regional_indigena)$", P1 + "; Branca × Indígena", T),
