@@ -70,6 +70,13 @@ def test_aspas_nao_isentam_em_afirmacoes_permitidas(tmp_path, cfg):
     assert _ids(tmp_path, cfg, texto) == []
 
 
+def test_bloco_isento(tmp_path, cfg):
+    ok = "<!-- lint-ok-inicio: leitura histórica -->\n| degrau 2022 |\n\nem degrau em 2022\n<!-- lint-ok-fim -->\n"
+    assert _ids(tmp_path, cfg, ok) == []
+    assert _ids(tmp_path, cfg, ok + "\nO hiato caiu em degrau em 2022.") == ["degrau_2022"]
+    assert "lint_ok_bloco_invalido" in _ids(tmp_path, cfg, "<!-- lint-ok-inicio: x -->\nem degrau em 2022")
+
+
 def test_lint_ok_exige_motivo(tmp_path, cfg):
     assert "lint_ok_sem_motivo" in _ids(tmp_path, cfg, "texto <!-- lint-ok: -->")
 

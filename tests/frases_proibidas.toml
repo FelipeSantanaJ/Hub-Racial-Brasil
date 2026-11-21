@@ -29,7 +29,7 @@ exceto_se = ["não (é|foi) (um )?degrau", "rampa"]
 id = "g1_mais9_sem_limites"
 padrao = "\\+ ?9,0"
 por_que = "C3/Fase 4: +9,0 vem do ano-base 2012; só com a base média pré-lei e os dois limites (Y1b, Y1c)."
-exceto_se = ["(base|2009).*(−|-) ?3[^0-9].*\\+ ?15|(base|2009).*Y1b.*Y1c"]
+exceto_se = ["(base|2009).*(−|-) ?3[^0-9].*\\+ ?15|(base|2009).*Y1b.*Y1c", "\\+ ?9,0[^.]{0,30}vem[^.]{0,30}do ano-base"]
 
 [[regra]]
 id = "explicado_78"
@@ -65,4 +65,4 @@ exceto_se = ["não (é|mede|representa|corresponde|indica)[^.]{0,30}discrimina",
 id = "cotas_sem_dois_limites"
 padrao = "cotas?[^.]{0,60}(aumentaram|não aumentaram|sem efeito|não tem efeito|não teve efeito|resultado nulo|efeito nulo)"
 por_que = "C3: 'aumentaram'/'não aumentaram' exigem critério que não disparou; sempre os dois limites."
-exceto_se = ["não é possível afirmar", "entre (−|-) ?\\d+[^.]{0,10} e \\+ ?\\d+ ?p\\.p\\."]
+exceto_se = ["não é possível afirmar", "não prova que","entre (−|-) ?\\d+[^.]{0,10} e \\+ ?\\d+ ?p\\.p\\."]

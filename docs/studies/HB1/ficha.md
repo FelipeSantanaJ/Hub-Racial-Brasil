@@ -36,7 +36,7 @@ Checklist pré-fixado, um item por linha, com "passa / falha / não se aplica":
    publicar [a confirmar]; senão reimplementação independente da linearização, 1e-6).
 5. **Harmonização:** esgoto (`S01012` × `S01012A`), banheiro (`S01011` × `S01011A`), demais constantes — teste unitário
    com um caso de cada código de cada período.
-6. **Quebras de série:** 2016–2019 × 2022–2025 (sem 2020–21); degrau na fronteira de cada troca de variável relatado.
+6. **Quebras de série:** 2016–2019 × 2022–2025 (sem 2020–21); degrau na fronteira de cada troca de variável relatado. <!-- lint-ok: quebra de série da habitação, não a queda do hiato -->
 7. **Adensamento:** `S01006` = 0 vira NaN — quantos domicílios e por raça (só contagem de exclusão).
 8. **Supressão** (R8.3.8): `publicavel` presente e usado.
 9. **Árvore limpa:** `_meta.json` sem "-modificado".

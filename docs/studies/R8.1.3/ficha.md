@@ -28,7 +28,7 @@ Fase 2).
 ## 3. Estimando
 
 - **Tamanho:** taxa de rejeição a 5% nominal do teste t (EWC, t de Student com ν = 5) de cada γ_k no modelo publicado,
-  sob H0 sem degrau; principal = γ_2022T1.
+  sob H0 sem degrau; principal = γ_2022T1. <!-- lint-ok: descrição do teste do modelo publicado, objeto desta ficha -->
 - **Data:** τ̂ = argmin SSR de y_t = a + b·t + γ·1[t ≥ τ] + u_t (data de mudança de patamar com tendência comum),
   com IC 95%.
 - **Forma:** o modelo de menor AIC entre os da seção 5.
@@ -139,12 +139,14 @@ Rodado em 01/11/2026 (`python -m src.auditoria.r8_quebra`, semente 20261101). Sa
 × `tendencia.degraus_ewc` em 600 réplicas por série, diferença máxima 8,6e-13 (tolerância 1e-9: passou).
 
 **(A) Tamanho a 5% nominal, modelo publicado, 5.000 réplicas (série principal):**
+<!-- lint-ok-inicio: tamanho do teste de degraus do modelo publicado, objeto desta ficha -->
 
 | ρ | degrau 2015T1 | degrau 2020T1 | degrau 2022T1 | algum dos 3 | crítico simulado de 2022T1 (nominal 2,571) |
 |---|---|---|---|---|---|
 | 0 | 17,6% | 17,9% | **21,5%** | 41,1% | 4,84 |
 | 0,5 | 19,7% | 21,0% | **23,6%** | 47,0% | 5,06 |
 | 0,8 | 20,3% | 24,1% | **28,0%** | 52,5% | 5,30 |
+<!-- lint-ok-fim -->
 
 **H1 refutada; H2 confirmada** [VERIFICADO]: o teste publicado rejeita 21–28% das vezes sem degrau (Passada A: 19,5/23,5/27%
 com 400 réplicas). Mesmo padrão nas secundárias (log-pontos e P4: 21–27%).

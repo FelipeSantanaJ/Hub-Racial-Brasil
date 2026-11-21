@@ -79,8 +79,8 @@ pelos extremos do IC 95% do ritmo; "sem data" quando o IC alcança zero):
 | T1 · domiciliar per capita (81,7%) | P-a | −1,24 (−3,13 a 0,66) | sem data finita (central 2091) |
 
 **Leitura.** H1 confirmada só sob a premissa de ritmo de todo o período (data central 2110). H2 confirmada para o
-ritmo pós-2022 e para P4 e T1: o ritmo não é distinguível de zero e não há data. Junto com o B1 (a queda foi um degrau,
-não uma tendência), **a premissa P-a é a menos defensável das três**.
+ritmo pós-2022 e para P4 e T1: o ritmo não é distinguível de zero e não há data. Junto com o B1 (a queda se concentrou
+ao longo de 2021, não é uma tendência; forma revista na R8.1.3), **a premissa P-a é a menos defensável das três**.
 
 ## 11. Afirmações permitidas
 

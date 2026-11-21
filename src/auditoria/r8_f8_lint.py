@@ -82,6 +82,33 @@ def arquivos_md(cfg: dict, raiz: Path = RAIZ) -> list[Path]:
     return saida
 
 
+_BLOCO_INI = re.compile(r"<!--\s*lint-ok-inicio:(.*?)-->", re.I)
+_BLOCO_FIM = re.compile(r"<!--\s*lint-ok-fim\s*-->", re.I)
+
+
+def _sem_blocos_isentos(linhas: list[str]) -> tuple[list[str], list[int]]:
+    """Apaga (mantendo a numeração) os trechos entre lint-ok-inicio e lint-ok-fim.
+
+    Devolve as linhas e a lista de linhas com marcador de início sem motivo ou sem fim."""
+    saida, ruins, dentro, ini = [], [], False, 0
+    for i, l in enumerate(linhas, 1):
+        m = _BLOCO_INI.search(l)
+        if m:
+            if not m.group(1).strip():
+                ruins.append(i)
+            dentro, ini = True, i
+            saida.append("")
+            continue
+        if _BLOCO_FIM.search(l):
+            dentro = False
+            saida.append("")
+            continue
+        saida.append("" if dentro else l)
+    if dentro:
+        ruins.append(ini)
+    return saida, ruins
+
+
 def paragrafos_md(texto: str):
     """Gera (linha_inicial, [linhas], titulo_corrente); pula blocos de código."""
     titulo, bloco, inicio, em_cerca = "", [], 0, False
@@ -141,8 +168,9 @@ def _checar(
 def lint_md(caminho: Path, cfg: dict, raiz: Path = RAIZ) -> list[Ocorrencia]:
     rel = caminho.relative_to(raiz).as_posix()
     isentas = cfg["escopo"]["_isentas"]
-    oc = []
-    for inicio, linhas, titulo in paragrafos_md(caminho.read_text(encoding="utf-8")):
+    linhas_arq, ruins = _sem_blocos_isentos(caminho.read_text(encoding="utf-8").splitlines())
+    oc = [Ocorrencia(rel, str(i), "lint_ok_bloco_invalido", "lint-ok-inicio sem motivo ou sem lint-ok-fim") for i in ruins]
+    for inicio, linhas, titulo in paragrafos_md("\n".join(linhas_arq)):
         if titulo and isentas.search(titulo):
             continue
         aspas = not (titulo and cfg["escopo"]["_aspas_valem"].search(titulo))

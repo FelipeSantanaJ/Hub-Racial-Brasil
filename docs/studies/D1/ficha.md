@@ -156,8 +156,8 @@ Gelbach e Shapley dão a mesma ordem; somam exatamente bruto − E8. Indígena, 
 (−0,056 a −0,017); contribuição da instrução **−0,039 (−0,046 a −0,032)**; território −0,016 (−0,022 a −0,009);
 ocupação **+0,019 (+0,014 a +0,024)**; horas +0,006; vínculo −0,002 (n.s.); **E8 −0,007 (−0,015 a +0,001)**.
 Na série anual (2º trimestres), a contribuição da instrução cai de forma contínua (0,130 em 2012 → 0,090 em 2021 e
-estável depois), enquanto o hiato bruto fica parado até 2021 (0,46–0,47) e cai em degrau em 2022 (0,446 → 0,423,
-como no B1); a E8 oscila entre 0,089 e 0,103 sem tendência.
+estável depois), enquanto o hiato bruto fica parado até 2021 (0,46–0,47) e cai entre os 2º trimestres de 2021 e
+2022 (0,446 → 0,423; no B1, queda gradual ao longo de 2021, R8.1.3); a E8 oscila entre 0,089 e 0,103 sem tendência.
 
 **D1.4 / D8.1 — sensibilidade a variáveis omitidas** (Branca × Negra, E8; janela recente, 2012 entre parênteses)
 
@@ -192,7 +192,7 @@ bruta 2,5; completa −1,1.
 - **H3 (território ≥ 15%):** confirmada (19,6%; 21,5% em 2012).
 - **H4 (a queda veio das características, não da parte não associada):** confirmada pelo critério pré-registrado (E8
   não muda; a contribuição da instrução cai). Mas a série mostra um descompasso: a convergência educacional foi
-  gradual desde 2012 e não reduziu o hiato bruto até 2021; o degrau de 2022 aparece sobretudo em vínculo, ocupação e
+  gradual desde 2012 e não reduziu o hiato bruto até 2021; a queda de 2021–22 aparece sobretudo em vínculo, ocupação e
   horas (recomposição do mercado depois da pandemia) — leitura descritiva, sem IC ano a ano.
 - **H6 (fragilidade a omitidas):** ~~confirmada~~ **sem leitura válida (mediadoras; adendo 10B)**. Leitura original: confirmada pelo critério fixado: δ de Oster < 1. Uma variável omitida tão
   forte quanto o território eliminaria a parte não associada; uma tão forte quanto a instrução a reduziria de 0,094

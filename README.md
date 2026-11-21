@@ -30,27 +30,28 @@ concluída; Onda 6 (integração com o Censo 2022, riqueza imobiliária e transi
 ficou fora do plano está em [docs/PROXIMOS_PASSOS.md](docs/PROXIMOS_PASSOS.md).
 ⏳ **Etapas 2 a 6: não iniciadas.** Ver [docs/PLANO.md](docs/PLANO.md).
 
-> **Leitura principal (13/10/2026):** o hiato racial de renda caiu de 2012 a 2026, mas **em degrau** (−5 p.p. em
-> 2022), não em tendência contínua; desde 2022 ele está plano. Toda tendência do Hub usa erro-padrão robusto a
-> autocorrelação ([B1](docs/studies/B1/ficha.md)). Os gráficos de `docs/img` foram regenerados na Onda 1 com o
-> erro-padrão corrigido e a população de referência.
+> **Leitura principal (revista em 21/11/2026, Rumo ao 8):** entre quem trabalha e tem renda, o quanto a renda média de
+> pessoas brancas supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e
+> mudança de classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições
+> sobre quem muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). A
+> queda foi gradual, ao longo de 2021: de 2012 a 2020 o hiato ficou estável e, depois de 2021, não há tendência
+> detectada ([B1](docs/studies/B1/ficha.md), [R8.1.3](docs/studies/R8.1.3/ficha.md)). Toda tendência do Hub usa
+> erro-padrão robusto a autocorrelação.
 
 ### Renda habitual do trabalho, por raça (2012–2026)
 
 ![Renda habitual do trabalho por raça, Brasil, 2012-2026](docs/img/renda_por_raca.png)
 
 Valores reais (deflacionados pelo deflator oficial do IBGE, a preços do trimestre mais
-recente). A população indígena tem amostra pequena na PNAD Contínua — a linha usa média
-móvel centrada de 4 trimestres para reduzir ruído (ver
-[docs/LIMITACOES_E_METODOLOGIA.md](docs/LIMITACOES_E_METODOLOGIA.md)).
+recente). A PNAD Contínua não é usada para renda indígena; o Censo 2022 é a referência, com detalhamento só por UF
+([R8.2.9](docs/studies/R8.2.9/ficha.md); ver [docs/LIMITACOES_E_METODOLOGIA.md](docs/LIMITACOES_E_METODOLOGIA.md)).
 
-### O hiato racial sobrevive ao controle por escolaridade
+### O hiato racial persiste dentro do mesmo nível de instrução
 
 ![Renda por raça e nível de instrução, Brasil](docs/img/renda_por_raca_escolaridade.png)
 
-O achado mais forte da Etapa 1: o hiato de renda entre Branca e Negra/Indígena não desaparece
-entre pessoas com o mesmo nível de instrução — ele se abre dramaticamente justo no topo
-(Superior completo).
+O achado mais forte da Etapa 1: o hiato de renda entre pessoas brancas e negras não desaparece
+entre pessoas com o mesmo nível de instrução — ele é maior justo no topo (Superior completo).
 
 ### Hiato Branca vs. Negra, com significância estatística
 
@@ -58,8 +59,10 @@ entre pessoas com o mesmo nível de instrução — ele se abre dramaticamente j
 
 Testado trimestre a trimestre a partir dos microdados, com erro-padrão que respeita o desenho
 amostral da PNAD Contínua (Estrato e UPA): os 58 trimestres da série são estatisticamente
-significativos (z entre 19,5 e 37,2) — o hiato caiu de 74,2% (2012 T1) para 65,7% (2026 T2), quase todo num
-degrau depois da pandemia (2022), sem tendência contínua de queda ([B1](docs/studies/B1/ficha.md)). O
+significativos (z entre 19,5 e 37,2). Entre quem trabalha e tem renda, o quanto a renda média de pessoas brancas
+supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e mudança de
+classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições sobre quem
+muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). O
 hiato % é **relativo à renda média Negra** (Branca ganha ~66% a mais; Negra ganha ~60% da
 renda Branca). **População:** ocupados de 18+ com renda habitual do trabalho principal > 0 (desde a
 Onda 1, 13/10/2026); com todos os adultos (não ocupados = 0) o hiato fica maior, sobretudo entre
@@ -92,14 +95,18 @@ de uma pessoa branca, sem mudança desde 2012 ([T4](docs/studies/T4/ficha.md)).
 
 ### No tempo e por raça × gênero (Onda 2)
 
-![Hiato em degrau](docs/img/onda2_b1_degraus_hiato.png)
+![Hiato no tempo](docs/img/onda2_b1_degraus_hiato.png)
 
-O hiato Branca × Negra entre ocupados caiu de 74% (2012) para 66% (2026), mas **em degrau**: com o erro-padrão que
-respeita a autocorrelação da série, a tendência contínua não se distingue de zero e a queda vem de um salto de −5 p.p.
-em 2022; desde então a série está plana ([B1](docs/studies/B1/ficha.md)). Por isso não há "data da igualdade" no
+O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~64% no fim de 2021), numa queda gradual
+de cerca de um ano. De 2012 a 2020 ficou estável; depois de 2021 não há tendência detectada (o dado não detectaria
+mudanças menores que ~1 p.p. por ano) ([B1](docs/studies/B1/ficha.md), [R8.1.3](docs/studies/R8.1.3/ficha.md)). A
+queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC
+−8,0 a 7,5) ([R8.2.10](docs/studies/R8.2.10/ficha.md)). Por isso não há "data da igualdade" no
 ritmo recente ([B6](docs/studies/B6/ficha.md)). Entre todos os adultos, o hiato sobe com o desemprego (+1,6 p.p. por
 ponto de desocupação, [B5](docs/studies/B5/ficha.md)). A reclassificação racial existiu (mais pessoas se declaram
-pretas dentro das mesmas gerações), mas não fabricou a convergência ([B2](docs/studies/B2/ficha.md)); na base da
+pretas dentro das mesmas gerações, [B2](docs/studies/B2/ficha.md)). Com 0 a 3 p.p. de troca de classificação, a queda
+fica entre 8,6 e 9,9 p.p. se quem troca ganha como quem foi observado trocando, e entre 2,1 e 8,6 p.p. se ganha como a
+média da população branca ([R8.2.4](docs/studies/R8.2.4/ficha.md)); na base da
 distribuição o hiato até aumentou ([B3](docs/studies/B3/ficha.md)); quem nasceu depois de 1990 tem hiato menor na
 mesma idade ([B4](docs/studies/B4/ficha.md)).
 
@@ -172,8 +179,8 @@ onde moram ([E7](docs/studies/E7/ficha.md)); e, com a mesma renda, pessoas negra
 ![Censo × PNADC](docs/img/onda6_i1_censo_pnadc.png)
 
 O Censo 2022 confirma o hiato medido pela PNAD Contínua: pessoas brancas ganham cerca de 70% a mais que pessoas negras
-no trabalho (Censo: 69,7%; PNADC: 66,4%). Para indígenas, o Censo mostra uma diferença bem maior (+117%) que a PNADC,
-cuja amostra de indígenas é pequena ([I1](docs/studies/I1/ficha.md)).
+no trabalho (Censo: 69,7%; PNADC: 66,4%) ([I1](docs/studies/I1/ficha.md)). A PNADC não é usada para renda indígena;
+o Censo 2022 é a referência, com detalhamento só por UF ([R8.2.9](docs/studies/R8.2.9/ficha.md)).
 
 ![Segregação e renda do setor](docs/img/onda6_d44_segregacao_renda_setor.png)
 
@@ -343,8 +350,8 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 
 | Item | Estado | Evidência |
 |---|---|---|
-| Estimativas pontuais do hiato, Theil, Gini, quantis, topo/base 10% | Conferidas na auditoria Rodada 1 e idênticas após a correção de 12/10/2026 | `docs/auditoria/rodada1.md`, `docs/auditoria/antes_depois.md` |
-| Erro-padrão, IC e p-valores das tabelas de hiato | **Corrigidos em 12/10/2026** (linearização com Estrato/UPA); razão linearização/bootstrap = 1,005 nos 58 trimestres | `docs/LIMITACOES_E_METODOLOGIA.md`, `checagem_robustez_hiato_racial.parquet` |
+| Estimativas pontuais do hiato, Theil, Gini, quantis, topo/base 10% | Conferidas na auditoria Rodada 1 e idênticas após a correção de 12/10/2026. As 15 estatísticas centrais foram recalculadas do microdado por uma segunda implementação independente (Polars, sem o SQL do Hub) e coincidem em todos os 58 trimestres (diferença relativa ≤ 1e-9) | `docs/auditoria/rodada1.md`, `docs/auditoria/antes_depois.md`, [R8.1.6](docs/studies/R8.1.6/ficha.md) |
+| Erro-padrão, IC e p-valores das tabelas de hiato | **Corrigidos em 12/10/2026** (linearização com Estrato/UPA). Conferidos contra os 200 pesos replicados do IBGE em 2012T1, 2019T4 e 2026T2: nas médias e razões de médias por raça (P1 e P4) a diferença ficou entre −9% e +5%. Não vale para quantis, regressões, Theil e séries de tendência | `docs/LIMITACOES_E_METODOLOGIA.md`, [R8.1.1](docs/studies/R8.1.1/ficha.md) |
 | Multiplicidade | `significativo_fdr` (Benjamini-Hochberg por família) em toda tabela com p-valor | `src/inference/multiplicidade.py` |
 | Funções estatísticas | Testes automatizados, inclusive golden-file da pipeline e guarda contra a fórmula antiga | `tests/`, CI |
 | Desenhos causais (cotas) | **Não validados**: resultados exploratórios; nenhum teste do Desenho B sobrevive à correção de multiplicidade | `docs/auditoria/rodada1.md` (R2, R3) |
@@ -353,13 +360,14 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 
 ## Limitações conhecidas
 
-- **População e renda:** as tabelas publicadas hoje usam ocupados de 14+ anos e o rendimento
-  habitual de **todos** os trabalhos (`VD4019`). A referência decidida é ocupados de **18+** com
-  rendimento habitual do **trabalho principal** (`VD4016`) > 0; a troca está em implementação
-  ([docs/PLANO_DE_ANALISE.md](docs/PLANO_DE_ANALISE.md), Bloco F).
+- **População e renda:** desde a Onda 1 (13/10/2026) a referência é ocupados de **18+** com
+  rendimento habitual do **trabalho principal** (`VD4016`) > 0
+  ([docs/PLANO_DE_ANALISE.md](docs/PLANO_DE_ANALISE.md), Bloco F); quem tem renda ausente ou imputada entra
+  nos limites da queda ([R8.2.8](docs/studies/R8.2.8/ficha.md)).
 - PNAD Contínua é corte transversal repetido (com rotação de domicílios), não painel; 58
   trimestres não são 58 evidências independentes.
-- Amostra pequena de Indígena e de células finas; Amarela fora de Theil/Gini.
+- Amostra pequena de Indígena e de células finas: a PNAD Contínua não é usada para renda indígena (o Censo 2022 é a
+  referência, só por UF). Amarela fora de Theil/Gini.
 - Resíduo de decomposição ≠ discriminação; nenhuma conclusão causal sai das decomposições.
 - Sem origem social, qualidade da escola ou território fino (Censo 2022 bloqueado).
 - Detalhes: [docs/LIMITACOES_E_METODOLOGIA.md](docs/LIMITACOES_E_METODOLOGIA.md) e

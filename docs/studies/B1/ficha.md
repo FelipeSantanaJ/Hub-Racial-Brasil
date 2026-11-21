@@ -85,6 +85,11 @@ Newey-West e GLS AR(1) excluem zero):
 | P4 · Branca × Negra, mulheres | 78,8% → 76,1% | −0,74 (−1,73 a 0,25) | não | −0,15 |
 | T1 · Branca × Negra (domiciliar, anual) | 98,7% → 81,7% | −1,24 (−3,13 a 0,66) | não (ν = 2; NW: −1,93 a −0,55) | — |
 
+<!-- lint-ok-inicio: resultado e leitura de 13/10/2026 do modelo de degraus, superados pelo adendo 10B e pela §11 aprovada em 13/11/2026 -->
+> **Leitura de 13/10/2026, superada.** Com o crítico simulado (adendo 10B), nenhum degrau sobrevive ao FDR, e a forma
+> escolhida para a queda é uma rampa ao longo de 2021 ([R8.1.3](../R8.1.3/ficha.md)); a §11 foi trocada em 13/11/2026.
+> A tabela e a leitura abaixo ficam como registro.
+
 **Degraus** (modelo com tendência comum e mudanças de patamar em 2015T1, 2020T1, 2022T1):
 
 | Série | Tendência com degraus | Degrau 2015T1 | Degrau 2020T1 | Degrau 2022T1 |
@@ -106,6 +111,7 @@ a tendência de P1 some (−0,16 p.p./ano, IC inclui zero) e tudo vem de um degr
 série está plana. H3 refutada para publicação (B×I sem tendência confiável). H4 parcialmente: na população inteira a
 queda é de degrau (2022) e não há tendência confiável; a renda domiciliar per capita cai, mas com 14 anos o EWC não
 confirma (só o Newey-West).
+<!-- lint-ok-fim -->
 
 ### 10B. Adendo Rumo ao 8, Fase 1 (02/11/2026): valor crítico simulado nos degraus
 
@@ -141,9 +147,9 @@ na R8.1.3 (queda gradual ao longo de 2021, forma de rampa; ver `docs/auditoria/p
 
 ## 11. Afirmações permitidas
 
-- "Entre 2012 e 2026 o hiato de renda do trabalho entre pessoas brancas e negras ocupadas caiu em média 0,8 p.p. por
-  ano (IC 95%: 0,3 a 1,2), mas a queda se concentrou em um degrau depois da pandemia (−5 p.p. em 2022); desde 2022
-  não há tendência de queda."
+- "O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~64% no fim de 2021), numa queda
+  gradual de cerca de um ano. De 2012 a 2020 ficou estável; depois de 2021 não há tendência detectada (o dado não
+  detectaria mudanças menores que ~1 p.p. por ano)." (redação da R8.1.3, aprovada em 13/11/2026; §14)
 - "Não há evidência de que o hiato entre pessoas brancas e indígenas esteja aumentando ou diminuindo."
 
 ## 12. Afirmações proibidas

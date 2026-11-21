@@ -16,6 +16,8 @@ calculá-lo: data, o quê, por quê, impacto. Mais recente primeiro.
 
 ---
 
+<!-- lint-ok-inicio: registro histórico anterior ao Rumo ao 8; não se reescreve (ver a entrada Rumo ao 8 acima) -->
+
 ## 20/10/2026 — Depois do plano: gráficos da Onda 6 e Rambachan–Roth no G1 (branch `pos-plano/graficos-onda6-g1`)
 
 - **Decisões do Felipe (20/10/2026):** PR #16 liberado; Censo 2022 com acesso controlado não será pedido; LAI do G3 e
@@ -543,3 +545,5 @@ Origem: `docs/auditoria/rodada1.md` (E1–E5, R3, R7) e decisões do Ponto de pa
   e Visita 5 para 2020–2021. A base de produção continua a v1 até a Fase 2.
 - População de referência decidida: **ocupados com renda do trabalho principal > 0, 18+**
   (14+ como sensibilidade). Implementação na Fase 2; ainda **não** aplicada aos números.
+
+<!-- lint-ok-fim -->
