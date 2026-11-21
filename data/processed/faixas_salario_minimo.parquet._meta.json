@@ -2,10 +2,10 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "faixas_salario_minimo.parquet",
   "n_linhas": 174,
-  "gerado_em": "2026-11-14T20:00:27.668170+00:00",
+  "gerado_em": "2026-11-21T23:00:20.712835+00:00",
   "codigo": {
-    "commit": "9a20f2bcfe2cf187bb9aea72acc353be6e75e692",
-    "modulo": "src.processing.agregacoes_pnadc"
+    "commit": "3be346e93caa42fc37ed911b75d3aab6fe5ee1d0",
+    "modulo": "__main__"
   },
   "insumos": {
     "chave": "trimestral_v2",
