@@ -441,7 +441,7 @@ def escrever_verificacoes() -> Path:
     r = json.loads(TESTES.read_text(encoding="utf-8"))
     t = {x["teste"]: x for x in r["testes"]}
     f = lambda v: f"{v:.1e}".replace(".", ",")  # noqa: E731
-    linhas = [MARCA_INI, "## 8.2 (i) — Regra de supressão no grão plotado (`graficos_fase1`)", "",
+    linhas = [MARCA_INI, "## 8.2 (i) — Regra de supressão no grão plotado (`graficos_fase1`, `graficos_arvore`)", "",
               "Gerado por `python -m src.processing.precisao_graficos` (não editar à mão). Método: "
               "`docs/auditoria/r8_f8_precisao_graficos_desenho.md`.", "",
               f"Pontos: {r['dominios']:,} · publicáveis {r['publicaveis']:,} · não publicáveis {r['nao_publicaveis']:,}."
@@ -465,7 +465,8 @@ def escrever_verificacoes() -> Path:
             linhas.append(f"| {p['tabela']} | {p['col_valor']} | {p['valor']:.6f} | {p['valor_indep']:.6f} | "
                           f"{p['cv']:.6f} | {p['cv_indep']:.6f} | {p['n_kish']:.3f} | {p['n_kish_indep']:.3f} |")
     linhas += ["", "T4: `tests/test_precisao_graficos.py` (ponto com n_kish < 30 mascarado; publicável não; "
-               "modo aplicar sem parquet falha; suavização não muda valor).", MARCA_FIM]
+               "modo aplicar sem parquet falha; suavização não muda valor; `mascarar_linhas`: marca da própria linha, "
+               "marca nula ou ausente falha).", MARCA_FIM]
     bloco = "\n".join(linhas)
     atual = VERIFICACOES.read_text(encoding="utf-8") if VERIFICACOES.exists() else "# Verificações — Fase 8\n"
     if MARCA_INI in atual:
