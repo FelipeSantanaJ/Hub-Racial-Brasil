@@ -180,7 +180,7 @@ bruta, o EP de ln R dos 3 níveis e a taxa 15–29 de 2022 do EF5 R2 refeita em 
 ## 11. Afirmações permitidas
 
 <!-- r8f6:vi2:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 21/11/2026 ("versões aprovadas, pode seguir"; ver seção 14). Texto público só na Fase 8.
 
 1. "Entre jovens de 15 a 29 anos com a mesma escolaridade, a taxa de homicídio de negros foi maior que a de brancos em
    todos os níveis, em 2022–2024: 2,6 vezes até o fundamental incompleto, 2,1 vezes do
@@ -212,3 +212,4 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 - 20/11/2026, antes de rodar: "tudo aprovado" (resposta ao pedido de decisão sobre os Desvios 67 e 68, com as recomendações) → **Desvio 67 (a):** níveis por anos de estudo, 0–7 / 8–11 / 12+ (`ESC` do SIM × `P0790` do Censo 2022); **Desvio 68 (a):** `ESC` ignorado repartido na proporção dos conhecidos dentro de raça × UF × faixa quinquenal, mais dois limites (todos no nível mais baixo; todos no mais alto); "acima de 1 dentro de cada nível" só se passar no principal e nos dois limites.
 - 20/11/2026, antes de rodar: "aprovado" (resposta ao pedido de decisão sobre o Desvio 69, com a recomendação (a)) → **Desvio 69 (a)**, que substitui o corte do Desvio 67 (a): níveis por etapa concluída, L1 `ESC` 1–3 × `P0760` 1–2; L2 `ESC` 4 × `P0760` 3–5; L3 `ESC` 5 × `P0760` 6–7. O Desvio 68 (a) continua valendo.
+- 21/11/2026, depois dos resultados: "versões aprovadas, pode seguir" (resposta ao pedido de decisão sobre a §11 do VI2) → **§11 aprovada como redigida** (77cd83f). Não é aprovação da Fase 6.
