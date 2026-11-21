@@ -388,9 +388,9 @@ def teste_t3(out: pd.DataFrame, tol_cv: float = 1e-6, tol_n: float = 1e-9) -> di
                    ({geo_filtro}) AND ({esp.filtro}) AND ({ind.dominio_sql}) AS no_dom_base,
                    {geo_expr} AS geografia, {", ".join(c for c in cols if c != "geografia") or "NULL AS _x"}
             FROM base WHERE {cond_per}""").df()
-        dom = u["no_dom_base"].fillna(False).to_numpy(dtype=bool)
+        dom = u["no_dom_base"].fillna(False).to_numpy(dtype=bool).copy()
         for c in cols:
-            dom &= u[c].isin(d[c]).to_numpy()
+            dom = dom & u[c].isin(d[c]).to_numpy()
         w = u["peso"].to_numpy(dtype=float)
         media = float(np.sum(w[dom] * u["y"].to_numpy()[dom]) / w[dom].sum())
         ep = variancia.erro_padrao_media_design(u["y"], w, u["upa"], u["estrato"], dominio=dom)
