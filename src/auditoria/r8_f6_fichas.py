@@ -24,6 +24,7 @@ APROVADA: dict[str, str] = {
            'ver seção 14). Texto público só na Fase 8.') for k in ("SA0", "HB0", "VI0", "SA1", "SA2", "SA3")},
     **{k: 'Aprovada pelo Felipe em 20/11/2026 ("aprovado"; ver seção 14). Texto público só na Fase 8.'
        for k in ("HB2", "HB3")},
+    "VI1": 'Aprovada pelo Felipe em 20/11/2026 ("tudo aprovado"; ver seção 14). Texto público só na Fase 8.',
 }
 SIGLA = {"11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO", "21": "MA", "22": "PI",
          "23": "CE", "24": "RN", "25": "PB", "26": "PE", "27": "AL", "28": "SE", "29": "BA", "31": "MG", "32": "ES",

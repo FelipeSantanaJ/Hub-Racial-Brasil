@@ -271,7 +271,7 @@ R_as 2022 da série PNADC.
 ## 11. Afirmações permitidas
 
 <!-- r8f6:vi1:s11:inicio -->
-Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto público só na Fase 8.
+Aprovada pelo Felipe em 20/11/2026 ("tudo aprovado"; ver seção 14). Texto público só na Fase 8.
 
 1. "Em 2022, a taxa de homicídio de pessoas negras foi 2,5 vezes a de pessoas brancas, comparando pessoas de
    mesma idade e sexo; comparando também dentro da mesma UF, 2,18 vezes (IC 95% [2,13; 2,23]).
@@ -305,4 +305,4 @@ Proposta do Claude Code; só vale com a decisão do Felipe (seção 14). Texto p
 
 ## 14. Decisões do Felipe
 
-_(só com o que ele disser)_
+- 20/11/2026, depois de rodar: "tudo aprovado" (resposta ao pedido de decisão sobre a §11 do VI1 e os Desvios 67 e 68) → §11 aprovada como redigida (88943e7).

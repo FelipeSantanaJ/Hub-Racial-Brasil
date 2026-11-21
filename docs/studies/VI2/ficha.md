@@ -94,4 +94,4 @@ _(proposta depois dos resultados; decisão do Felipe)_
 
 ## 14. Decisões do Felipe
 
-_(só com o que ele disser)_
+- 20/11/2026, antes de rodar: "tudo aprovado" (resposta ao pedido de decisão sobre os Desvios 67 e 68, com as recomendações) → **Desvio 67 (a):** níveis por anos de estudo, 0–7 / 8–11 / 12+ (`ESC` do SIM × `P0790` do Censo 2022); **Desvio 68 (a):** `ESC` ignorado repartido na proporção dos conhecidos dentro de raça × UF × faixa quinquenal, mais dois limites (todos no nível mais baixo; todos no mais alto); "acima de 1 dentro de cada nível" só se passar no principal e nos dois limites.
