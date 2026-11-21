@@ -410,11 +410,60 @@ def teste_t3(out: pd.DataFrame, tol_cv: float = 1e-6, tol_n: float = 1e-9) -> di
                        .to_dict("records")}
 
 
+VERIFICACOES = REPO_ROOT / "docs" / "auditoria" / "verificacoes_fase8.md"
+MARCA_INI, MARCA_FIM = "<!-- r8f8:precisao_graficos:inicio -->", "<!-- r8f8:precisao_graficos:fim -->"
+
+
+def escrever_verificacoes() -> Path:
+    """Seção de `verificacoes_fase8.md` (entre marcadores; idempotente) a partir do JSON dos testes."""
+    r = json.loads(TESTES.read_text(encoding="utf-8"))
+    t = {x["teste"]: x for x in r["testes"]}
+    f = lambda v: f"{v:.1e}".replace(".", ",")  # noqa: E731
+    linhas = [MARCA_INI, "## 8.2 (i) — Regra de supressão no grão plotado (`graficos_fase1`)", "",
+              "Gerado por `python -m src.processing.precisao_graficos` (não editar à mão). Método: "
+              "`docs/auditoria/r8_f8_precisao_graficos_desenho.md`.", "",
+              f"Pontos: {r['dominios']:,} · publicáveis {r['publicaveis']:,} · não publicáveis {r['nao_publicaveis']:,}."
+              .replace(",", "."), "",
+              "| Teste | O que compara | n | Maior diferença | Tolerância | Resultado |", "|---|---|---|---|---|---|"]
+    if "T1" in t:
+        linhas.append(f"| T1 | valor plotado × média no domínio (DuckDB, microdado) | {t['T1']['n']} | "
+                      f"{f(t['T1']['max_dif_rel'])} (relativa) | 1e-9 | {'passou' if t['T1']['passou'] else 'FALHOU'} |")
+    if "T2" in t:
+        linhas.append(f"| T2 | ponto de uma célula × linha do parquet (n_kish; CV) | {t['T2']['n']} | "
+                      f"{f(t['T2']['max_dif_n_kish_rel'])}; {f(t['T2']['max_dif_cv'])} | 1e-9; 1e-6 | "
+                      f"{'passou' if t['T2']['passou'] else 'FALHOU'} |")
+    if "T3" in t:
+        linhas.append(f"| T3 | CV por `variancia.erro_padrao_media_design` linha a linha (pandas) e n_kish "
+                      f"(Σw)²/Σw², amostra de pontos agregados, semente {t['T3']['semente']} | {t['T3']['n']} | "
+                      f"{f(t['T3']['max_dif_cv'])}; {f(t['T3']['max_dif_n_kish_rel'])} | 1e-6; 1e-9 | "
+                      f"{'passou' if t['T3']['passou'] else 'FALHOU'} |")
+        linhas += ["", "Pontos do T3:", "", "| Tabela | Indicador | Valor publicado | Valor independente | CV | CV independente "
+                   "| n_kish | n_kish independente |", "|---|---|---|---|---|---|---|---|"]
+        for p in t["T3"]["pontos"]:
+            linhas.append(f"| {p['tabela']} | {p['col_valor']} | {p['valor']:.6f} | {p['valor_indep']:.6f} | "
+                          f"{p['cv']:.6f} | {p['cv_indep']:.6f} | {p['n_kish']:.3f} | {p['n_kish_indep']:.3f} |")
+    linhas += ["", "T4: `tests/test_precisao_graficos.py` (ponto com n_kish < 30 mascarado; publicável não; "
+               "modo aplicar sem parquet falha; suavização não muda valor).", MARCA_FIM]
+    bloco = "\n".join(linhas)
+    atual = VERIFICACOES.read_text(encoding="utf-8") if VERIFICACOES.exists() else "# Verificações — Fase 8\n"
+    if MARCA_INI in atual:
+        ini, fim = atual.index(MARCA_INI), atual.index(MARCA_FIM) + len(MARCA_FIM)
+        atual = atual[:ini] + bloco + atual[fim:]
+    else:
+        atual = atual.rstrip("\n") + "\n\n" + bloco + "\n"
+    VERIFICACOES.write_text(atual, encoding="utf-8")
+    return VERIFICACOES
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--verificacoes", action="store_true", help="só reescreve a seção de verificacoes_fase8.md")
     ap.add_argument("--origens", nargs="*", default=None)
     ap.add_argument("--so-t3", action="store_true", help="lê o parquet já gravado e roda só o T3")
     args = ap.parse_args()
+    if args.verificacoes:
+        print(escrever_verificacoes())
+        return
     if args.so_t3:
         out = pd.read_parquet(DESTINO)
         resumo = json.loads(TESTES.read_text(encoding="utf-8"))

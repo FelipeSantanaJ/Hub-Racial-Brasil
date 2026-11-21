@@ -78,6 +78,1340 @@
    "falhas": 0,
    "exemplos": [],
    "passou": true
+  },
+  {
+   "teste": "T3",
+   "n": 30,
+   "semente": 20261121,
+   "max_dif_cv": 5.551115123125783e-17,
+   "max_dif_n_kish_rel": 6.161590428947382e-16,
+   "tolerancias": [
+    1e-06,
+    1e-09
+   ],
+   "falhas": 0,
+   "passou": true,
+   "pontos": [
+    {
+     "tabela": "alfabetizacao",
+     "col_valor": "pct_alfabetizado",
+     "valor": 64.94289102035293,
+     "valor_indep": 64.94289102035296,
+     "cv": 0.005560965658090895,
+     "cv_indep": 0.0055609656580909,
+     "n_kish": 22346.72069846867,
+     "n_kish_indep": 22346.720698468678,
+     "dif_cv": 4.336808689942018e-18,
+     "dif_n_kish_rel": 3.2559397472050644e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2013
+      ],
+      "faixa_etaria": [
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "raca_cor": [
+       "Parda",
+       "Preta"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "desalento_subutilizacao",
+     "col_valor": "pct_desalento",
+     "valor": 9.336602189682395,
+     "valor_indep": 9.336602189682393,
+     "cv": 0.14892824827692183,
+     "cv_indep": 0.1489282482769218,
+     "n_kish": 447.1272268939253,
+     "n_kish_indep": 447.1272268939253,
+     "dif_cv": 2.7755575615628914e-17,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2022
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "raca_cor": [
+       "Indígena"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Fundamental completo ou equivalente",
+     "valor": 8.112012508310174,
+     "valor_indep": 8.112012508310178,
+     "cv": 0.016687961305635875,
+     "cv_indep": 0.016687961305635875,
+     "n_kish": 39065.13402419676,
+     "n_kish_indep": 39065.13402419676,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Branca"
+      ],
+      "sexo": [
+       "Homem"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Fundamental incompleto ou equivalente",
+     "valor": 24.0147009390464,
+     "valor_indep": 24.014700939046403,
+     "cv": 0.06707022809889386,
+     "cv_indep": 0.06707022809889387,
+     "n_kish": 472.627957472901,
+     "n_kish_indep": 472.627957472901,
+     "dif_cv": 1.3877787807814457e-17,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Indígena"
+      ],
+      "sexo": [
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Médio completo ou equivalente",
+     "valor": 35.09492140953647,
+     "valor_indep": 35.09492140953646,
+     "cv": 0.061510157729292844,
+     "cv_indep": 0.06151015772929287,
+     "n_kish": 472.627957472901,
+     "n_kish_indep": 472.627957472901,
+     "dif_cv": 2.7755575615628914e-17,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Indígena"
+      ],
+      "sexo": [
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Médio incompleto ou equivalente",
+     "valor": 7.383756431188111,
+     "valor_indep": 7.383756431188113,
+     "cv": 0.018880157297167098,
+     "cv_indep": 0.01888015729716709,
+     "n_kish": 39065.13402419676,
+     "n_kish_indep": 39065.13402419676,
+     "dif_cv": 6.938893903907228e-18,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Branca"
+      ],
+      "sexo": [
+       "Homem"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Sem instrução e menos de 1 ano de estudo",
+     "valor": 2.5917501198516377,
+     "valor_indep": 2.5917501198516373,
+     "cv": 0.028166195776570535,
+     "cv_indep": 0.028166195776570545,
+     "n_kish": 39065.13402419676,
+     "n_kish_indep": 39065.13402419676,
+     "dif_cv": 1.0408340855860843e-17,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Branca"
+      ],
+      "sexo": [
+       "Homem"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Superior completo",
+     "valor": 12.146500484377745,
+     "valor_indep": 12.146500484377745,
+     "cv": 0.22428062407918478,
+     "cv_indep": 0.22428062407918478,
+     "n_kish": 369.01783405632096,
+     "n_kish_indep": 369.0178340563212,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 6.161590428947382e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Indígena"
+      ],
+      "sexo": [
+       "Homem"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Superior incompleto ou equivalente",
+     "valor": 7.143877687252305,
+     "valor_indep": 7.143877687252305,
+     "cv": 0.018010893875290174,
+     "cv_indep": 0.018010893875290174,
+     "n_kish": 43613.622938526,
+     "n_kish_indep": 43613.622938526016,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 3.3365527208959402e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Branca"
+      ],
+      "sexo": [
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "horas_trabalhadas",
+     "col_valor": "renda_por_hora_real_media",
+     "valor": 16.970872017538092,
+     "valor_indep": 16.970872017538095,
+     "cv": 0.09813914488871384,
+     "cv_indep": 0.09813914488871388,
+     "n_kish": 495.9479779760014,
+     "n_kish_indep": 495.94797797600154,
+     "dif_cv": 4.163336342344337e-17,
+     "dif_n_kish_rel": 2.292313766165153e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2024
+      ],
+      "faixa_etaria": [
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "raca_cor": [
+       "Indígena"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       1
+      ]
+     }
+    },
+    {
+     "tabela": "informalidade",
+     "col_valor": "pct_com_carteira",
+     "valor": 64.78913813571752,
+     "valor_indep": 64.78913813571754,
+     "cv": 0.0045650387449188675,
+     "cv_indep": 0.004565038744918868,
+     "n_kish": 38009.53806136643,
+     "n_kish_indep": 38009.538061366446,
+     "dif_cv": 8.673617379884035e-19,
+     "dif_n_kish_rel": 3.8284904186082907e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2016
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "raca_cor": [
+       "Parda",
+       "Preta"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "renda",
+     "col_valor": "renda_habitual_real_media",
+     "valor": 2307.1559275084946,
+     "valor_indep": 2307.1559275084937,
+     "cv": 0.014066222228765326,
+     "cv_indep": 0.014066222228765326,
+     "n_kish": 3667.31421263182,
+     "n_kish_indep": 3667.3142126318203,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 1.240001059413227e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2016
+      ],
+      "faixa_etaria": [
+       "25-39"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "raca_cor": [
+       "Preta"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       4
+      ]
+     }
+    },
+    {
+     "tabela": "renda_completa",
+     "col_valor": "renda_habitual_real_media",
+     "valor": 3578.903618895505,
+     "valor_indep": 3578.903618895505,
+     "cv": 0.054803069513777475,
+     "cv_indep": 0.05480306951377749,
+     "n_kish": 162.13450005450855,
+     "n_kish_indep": 162.13450005450858,
+     "dif_cv": 1.3877787807814457e-17,
+     "dif_n_kish_rel": 1.7529711086072868e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "18-24"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Superior completo"
+      ],
+      "raca_cor": [
+       "Parda",
+       "Preta"
+      ],
+      "sexo": [
+       "Homem"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "renda_completa_geracao",
+     "col_valor": "renda_habitual_real_media",
+     "valor": 7717.873612680396,
+     "valor_indep": 7717.873612680397,
+     "cv": 0.023105789060289046,
+     "cv_indep": 0.023105789060289057,
+     "n_kish": 1373.6366928633122,
+     "n_kish_indep": 1373.6366928633122,
+     "dif_cv": 1.0408340855860843e-17,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "geracao": [
+       "Geração X (1965-1980)"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Superior completo"
+      ],
+      "raca_cor": [
+       "Parda",
+       "Preta"
+      ],
+      "sexo": [
+       "Homem"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "renda_multidimensional_faixa",
+     "col_valor": "renda_habitual_real_media",
+     "valor": 2175.08582143923,
+     "valor_indep": 2175.0858214392297,
+     "cv": 0.055652668930355025,
+     "cv_indep": 0.05565266893035504,
+     "n_kish": 14930.862217349732,
+     "n_kish_indep": 14930.862217349732,
+     "dif_cv": 1.3877787807814457e-17,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "faixa_etaria": [
+       "25-39"
+      ],
+      "grupamento_ocupacional": [
+       "Diretores e gerentes",
+       "Forças armadas, policiais e bombeiros militares",
+       "Ocupações elementares",
+       "Ocupações maldefinidas",
+       "Operadores de instalações e máquinas e montadores",
+       "Profissionais das ciências e intelectuais",
+       "Trabalhadores agropecuários, florestais, da caça e pesca",
+       "Trabalhadores da construção, artes mecânicas e ofícios",
+       "Trabalhadores de apoio administrativo",
+       "Trabalhadores dos serviços, vendedores do comércio",
+       "Técnicos e profissionais de nível médio"
+      ],
+      "nivel_instrucao": [
+       "Médio incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Parda",
+       "Preta"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ]
+     }
+    },
+    {
+     "tabela": "renda_multidimensional_geracao",
+     "col_valor": "renda_habitual_real_media",
+     "valor": 2963.0465699981155,
+     "valor_indep": 2963.046569998115,
+     "cv": 0.022336126285571037,
+     "cv_indep": 0.02233612628557103,
+     "n_kish": 8694.022228490443,
+     "n_kish_indep": 8694.022228490443,
+     "dif_cv": 6.938893903907228e-18,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "geracao": [
+       "Baby Boomer (1946-1964)"
+      ],
+      "grupamento_ocupacional": [
+       "Diretores e gerentes",
+       "Forças armadas, policiais e bombeiros militares",
+       "Ocupações elementares",
+       "Ocupações maldefinidas",
+       "Operadores de instalações e máquinas e montadores",
+       "Profissionais das ciências e intelectuais",
+       "Trabalhadores agropecuários, florestais, da caça e pesca",
+       "Trabalhadores da construção, artes mecânicas e ofícios",
+       "Trabalhadores de apoio administrativo",
+       "Trabalhadores dos serviços, vendedores do comércio",
+       "Técnicos e profissionais de nível médio"
+      ],
+      "nivel_instrucao": [
+       "Médio completo ou equivalente"
+      ],
+      "raca_cor": [
+       "Parda",
+       "Preta"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ]
+     }
+    },
+    {
+     "tabela": "renda_por_escolaridade",
+     "col_valor": "renda_habitual_real_media",
+     "valor": 1677.5322621667594,
+     "valor_indep": 1677.532262166762,
+     "cv": 0.008174074287041326,
+     "cv_indep": 0.008174074287041321,
+     "n_kish": 15125.591024869043,
+     "n_kish_indep": 15125.59102486904,
+     "dif_cv": 5.204170427930421e-18,
+     "dif_n_kish_rel": 2.405181259436578e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2023
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Parda",
+       "Preta"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       3
+      ]
+     }
+    },
+    {
+     "tabela": "renda_por_geracao",
+     "col_valor": "renda_habitual_real_media",
+     "valor": 4537.097023019043,
+     "valor_indep": 4537.097023019045,
+     "cv": 0.0333302184146583,
+     "cv_indep": 0.0333302184146583,
+     "n_kish": 5378.533108331441,
+     "n_kish_indep": 5378.53310833144,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 1.6909716524085444e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2022
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "geracao": [
+       "Baby Boomer (1946-1964)"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "raca_cor": [
+       "Branca"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       1
+      ]
+     }
+    },
+    {
+     "tabela": "sobrequalificacao",
+     "col_valor": "pct_sobrequalificado",
+     "valor": 1.5093505098715732,
+     "valor_indep": 1.5093505098715736,
+     "cv": 0.09536495189121276,
+     "cv_indep": 0.09536495189121276,
+     "n_kish": 6328.113688908598,
+     "n_kish_indep": 6328.113688908598,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2013
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "raca_cor": [
+       "Parda",
+       "Preta"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "alfabetizacao",
+     "col_valor": "pct_alfabetizado",
+     "valor": 89.15028823181886,
+     "valor_indep": 89.15028823181888,
+     "cv": 0.0027115990349264145,
+     "cv_indep": 0.0027115990349264145,
+     "n_kish": 21452.21493413909,
+     "n_kish_indep": 21452.21493413909,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2017
+      ],
+      "faixa_etaria": [
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "raca_cor": [
+       "Branca"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "desalento_subutilizacao",
+     "col_valor": "pct_desalento",
+     "valor": 4.815606742472729,
+     "valor_indep": 4.815606742472727,
+     "cv": 0.028570235012184846,
+     "cv_indep": 0.028570235012184846,
+     "n_kish": 27291.591128138763,
+     "n_kish_indep": 27291.59112813876,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 1.333003557766482e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2021
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "raca_cor": [
+       "Branca"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       3
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Fundamental completo ou equivalente",
+     "valor": 8.021184292706327,
+     "valor_indep": 8.021184292706328,
+     "cv": 0.15384635335649283,
+     "cv_indep": 0.15384635335649283,
+     "n_kish": 369.01783405632096,
+     "n_kish_indep": 369.0178340563212,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 6.161590428947382e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Indígena"
+      ],
+      "sexo": [
+       "Homem"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Fundamental incompleto ou equivalente",
+     "valor": 24.800583380049215,
+     "valor_indep": 24.80058338004922,
+     "cv": 0.006984629837098359,
+     "cv_indep": 0.006984629837098359,
+     "n_kish": 69736.08431668628,
+     "n_kish_indep": 69736.08431668626,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 2.0867124059165028e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Parda",
+       "Preta"
+      ],
+      "sexo": [
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Médio completo ou equivalente",
+     "valor": 30.28629947304708,
+     "valor_indep": 30.28629947304708,
+     "cv": 0.0832214862202334,
+     "cv_indep": 0.0832214862202334,
+     "n_kish": 369.01783405632096,
+     "n_kish_indep": 369.0178340563212,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 6.161590428947382e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Indígena"
+      ],
+      "sexo": [
+       "Homem"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Médio incompleto ou equivalente",
+     "valor": 7.670919818327761,
+     "valor_indep": 7.670919818327759,
+     "cv": 0.14055748633944795,
+     "cv_indep": 0.140557486339448,
+     "n_kish": 472.627957472901,
+     "n_kish_indep": 472.627957472901,
+     "dif_cv": 5.551115123125783e-17,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Indígena"
+      ],
+      "sexo": [
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Sem instrução e menos de 1 ano de estudo",
+     "valor": 7.076236630016974,
+     "valor_indep": 7.076236630016973,
+     "cv": 0.1506085323740125,
+     "cv_indep": 0.15060853237401245,
+     "n_kish": 472.627957472901,
+     "n_kish_indep": 472.627957472901,
+     "dif_cv": 5.551115123125783e-17,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Indígena"
+      ],
+      "sexo": [
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Superior completo",
+     "valor": 10.139127119310329,
+     "valor_indep": 10.139127119310325,
+     "cv": 0.015591366204797603,
+     "cv_indep": 0.015591366204797603,
+     "n_kish": 60229.111039478514,
+     "n_kish_indep": 60229.111039478514,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Parda",
+       "Preta"
+      ],
+      "sexo": [
+       "Homem"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "escolaridade",
+     "col_valor": "pct_nivel_instrucao=Superior incompleto ou equivalente",
+     "valor": 4.128524343386472,
+     "valor_indep": 4.12852434338647,
+     "cv": 0.16212154173136784,
+     "cv_indep": 0.16212154173136778,
+     "n_kish": 472.627957472901,
+     "n_kish_indep": 472.627957472901,
+     "dif_cv": 5.551115123125783e-17,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2026
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Indígena"
+      ],
+      "sexo": [
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    },
+    {
+     "tabela": "horas_trabalhadas",
+     "col_valor": "renda_por_hora_real_media",
+     "valor": 25.76169631993946,
+     "valor_indep": 25.76169631993945,
+     "cv": 0.021169065212717844,
+     "cv_indep": 0.021169065212717844,
+     "n_kish": 16182.242747411708,
+     "n_kish_indep": 16182.242747411714,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 3.372195248715072e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2021
+      ],
+      "faixa_etaria": [
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "raca_cor": [
+       "Branca"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       1
+      ]
+     }
+    },
+    {
+     "tabela": "informalidade",
+     "col_valor": "pct_com_carteira",
+     "valor": 71.81404273798476,
+     "valor_indep": 71.81404273798476,
+     "cv": 0.004800099210113384,
+     "cv_indep": 0.004800099210113383,
+     "n_kish": 26362.882640650187,
+     "n_kish_indep": 26362.88264065019,
+     "dif_cv": 8.673617379884035e-19,
+     "dif_n_kish_rel": 1.3799624482195812e-16,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2025
+      ],
+      "faixa_etaria": [
+       "14-17",
+       "18-24",
+       "25-39",
+       "40-59",
+       "60+"
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "raca_cor": [
+       "Branca"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       2
+      ]
+     }
+    }
+   ]
   }
  ]
 }
