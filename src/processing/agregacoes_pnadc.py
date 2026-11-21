@@ -2720,7 +2720,7 @@ def gerar_desocupacao_por_escolaridade(con: duckdb.DuckDBPyConnection) -> None:
         SELECT ano, trimestre,
                CASE WHEN raca_cor IN ('Preta','Parda') THEN 'Negra' ELSE raca_cor END AS raca_cor,
                nivel_instrucao,
-               SUM(peso) FILTER (WHERE condicao_ocupacao='2') AS pop_desocupados,
+               COALESCE(SUM(peso) FILTER (WHERE condicao_ocupacao='2'), 0) AS pop_desocupados,  -- Desvio 75 (a)
                SUM(peso) AS pop_forca,
                COUNT(*) AS n_amostra
         FROM base
@@ -2787,9 +2787,10 @@ def gerar_faixas_salario_minimo(con: duckdb.DuckDBPyConnection) -> None:
             SELECT trimestre,
                    CASE WHEN raca_cor IN ('Preta','Parda') THEN 'Negra' ELSE raca_cor END AS raca_cor,
                    SUM(peso) AS pop,
-                   SUM(peso) FILTER (WHERE renda_habitual_nominal <= {sm}) AS ate_1sm,
-                   SUM(peso) FILTER (WHERE renda_habitual_nominal <= {2 * sm}) AS ate_2sm,
-                   SUM(peso) FILTER (WHERE renda_habitual_nominal > {3 * sm}) AS acima_3sm
+                   -- Desvio 75 (a): 0, não NULL, quando ninguém da célula está na faixa
+                   COALESCE(SUM(peso) FILTER (WHERE renda_habitual_nominal <= {sm}), 0) AS ate_1sm,
+                   COALESCE(SUM(peso) FILTER (WHERE renda_habitual_nominal <= {2 * sm}), 0) AS ate_2sm,
+                   COALESCE(SUM(peso) FILTER (WHERE renda_habitual_nominal > {3 * sm}), 0) AS acima_3sm
             FROM base
             WHERE ano={ano} AND renda_habitual_nominal IS NOT NULL AND renda_habitual_nominal > 0
               AND raca_cor IN ('Branca','Preta','Parda','Indígena')
