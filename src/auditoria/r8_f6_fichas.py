@@ -1291,9 +1291,133 @@ R_as 2022 da série PNADC.
     escrever("VI1", s10, s11)
 
 
+# --------------------------------------------------------------------------------------------------- VI2
+NOME_NIVEL = {"L1": "até fundamental incompleto", "L2": "fundamental completo a médio completo",
+              "L3": "superior incompleto ou completo", "bruta": "15–29, todos os níveis (bruta)"}
+
+
+def vi2() -> None:
+    t = pd.read_csv(A / "r8_f6_vi2_taxas.csv").set_index(["cenario", "nivel"])
+    pz = pd.read_csv(A / "r8_f6_vi2_padronizada.csv").set_index("nivel")
+    uf = pd.read_csv(A / "r8_f6_vi2_por_uf.csv", dtype={"uf": str})
+    dec = json.loads((A / "r8_f6_vi2_decisao.json").read_text(encoding="utf-8"))
+    c = dec["controle"]
+    anc = dec["ancora_ef5_r2"]
+    P = {n: t.loc[("principal", n)] for n in ("L1", "L2", "L3", "bruta")}
+    linhas = []
+    for n, r in P.items():
+        linhas.append([NOME_NIVEL[n], mil(r.obitos_negra), mil(r.obitos_branca),
+                       f"{f(r.taxa_negra, 1)} [{f(r.taxa_negra_ic_inf, 1)}; {f(r.taxa_negra_ic_sup, 1)}]",
+                       f"{f(r.taxa_branca, 1)} [{f(r.taxa_branca_ic_inf, 1)}; {f(r.taxa_branca_ic_sup, 1)}]",
+                       f"**{f(r.razao, 2)}** [{f(r.ic_inf, 2)}; {f(r.ic_sup, 2)}]"])
+    t1 = tab(["Nível", "Óbitos N (2022–24)", "Óbitos B", "Taxa N /100 mil/ano [IC]", "Taxa B [IC]",
+              "Razão N÷B [IC 95%]"], linhas)
+    lin2 = []
+    for n in ("L1", "L2", "L3"):
+        row = [NOME_NIVEL[n]]
+        for cen in ("principal", "limite_baixo", "limite_alto"):
+            r = t.loc[(cen, n)]
+            row.append(f"{f(r.razao, 2)} [{f(r.ic_inf, 2)}; {f(r.ic_sup, 2)}]")
+        row.append(f(pz.loc[n, "razao_padronizada"], 2))
+        lin2.append(row)
+    t2 = tab(["Nível", "Principal (repartidos)", "Limite: ignorados em L1", "Limite: ignorados em L3",
+              "Padronizada por idade (descritiva)"], lin2)
+    lin3 = []
+    for r in uf.sort_values("uf").itertuples():
+        e = (f"{f(r.ef5r2_razao, 2)} [{f(r.ef5r2_razao_ic_inf, 2)}; {f(r.ef5r2_razao_ic_sup, 2)}]"
+             + ("" if r.ef5r2_publicavel else " (não publicável)"))
+        v = (f"{f(r.vi1_r_as, 2)} [{f(r.vi1_r_as_ic_inf, 2)}; {f(r.vi1_r_as_ic_sup, 2)}]"
+             + ("" if r.vi1_publicavel else " (não publicável)"))
+        lin3.append([r.sigla, f(r.ef5r2_taxa_negra, 1), f(r.ef5r2_taxa_branca, 1), e, v])
+    t3 = tab(["UF", "EF5 R2 taxa N 15–29 (2022)", "EF5 R2 taxa B", "EF5 R2 razão bruta [IC]",
+              "VI1 R_as todas as idades [IC]"], lin3)
+    L1, L2, L3, B = P["L1"], P["L2"], P["L3"], P["bruta"]
+    la3 = t.loc[("limite_alto", "L3")]
+    ign = c["esc_ignorada_pct_por_raca"]
+    s10 = f"""**Rodada em 20/11/2026** (`src/auditoria/r8_f6_vi2.py`; leituras da §13 em b9579dd; código e verificação em
+d03cdde, antes de rodar). Homicídios de residentes de 15–29 anos, 2022–2024 somados (taxa anual = ÷ 3), Censo 2022
+(amostra pública, peso `P0110`) no denominador; Negra = pretos + pardos. Níveis do Desvio 69 (a); ignorados do
+Desvio 68 (a). UFs fora pela VI0 no triênio: {", ".join(dec["ufs_fora_vi0"]) or "nenhuma"}.
+
+**Universo:** {mil(c["obitos_15_29_total"])} homicídios 15–29; {mil(c["excluidos_uf_ou_sexo"])} sem UF válida ou sexo;
+{mil(c["cor_ignorada_ou_outra"])} com cor ignorada ou amarela/indígena (fora); {mil(c["obitos_validos_cor_conhecida"])}
+na análise. `ESC` ignorada: {f(c["esc_ignorada_pct"], 1)}% no triênio (Negra {f(ign["Negra"], 1)}%, Branca
+{f(ign["Branca"], 1)}%; {f(c["esc_ignorada_pct_por_ano"]["2022"], 1)}% em 2022 e {f(c["esc_ignorada_pct_por_ano"]["2024"], 1)}%
+em 2024) → abaixo de 30%: **não bloqueado** [VERIFICADO]. Nenhuma célula raça × UF × idade sem óbito de escolaridade
+conhecida (repartição sem recurso ao Brasil). Denominador: {mil(c["pessoas_15_29_nb"])} pessoas na amostra;
+`P0760` fora de 1–7: {mil(c["p0760_fora_1_7"])}. Bootstrap: {dec["bootstrap"]["replicas"]} réplicas,
+{mil(dec["bootstrap"]["domicilios"])} domicílios em {dec["bootstrap"]["estratos"]} estratos UF × situação (piso).
+
+**Taxas e razão por nível (principal)** [VERIFICADO: 2º cálculo]:
+
+{t1}
+
+**Regra pré-fixada (§5), principal e os dois limites:**
+
+{t2}
+
+**Resultado da regra: "{dec["regra"]}" → {dec["hipotese"]} não refutada; H2 refutada.** O IC 95% da razão fica acima
+de 1 nos três níveis, no principal e nos dois limites [VERIFICADO]. Nenhuma célula com < 20 óbitos. Descritivo; sem
+FDR (§5).
+
+Leituras [INFERIDO], todas descritivas:
+- A taxa cai muito com o nível nas duas raças (Negra {f(L1.taxa_negra, 0)} → {f(L2.taxa_negra, 0)} → {f(L3.taxa_negra, 1)};
+  Branca {f(L1.taxa_branca, 0)} → {f(L2.taxa_branca, 0)} → {f(L3.taxa_branca, 1)} por 100 mil/ano), e a razão N÷B dentro do
+  nível ({f(L2.razao, 2)} a {f(L1.razao, 2)}) é menor que a bruta ({f(B.razao, 2)}): parte da diferença bruta **está associada** à
+  distribuição por nível (jovens negros mais concentrados em L1). Escolaridade é mediadora (regra 4): isso não "explica"
+  nem "controla" a diferença, e a parte dentro do nível não é discriminação medida nem ausência dela.
+- O limite alto de L3 ({f(la3.razao, 2)}) é alto porque os ignorados somados ao nível superior pesam muito sobre uma
+  base pequena ({f(L3.obitos_negra, 0)} e {f(L3.obitos_branca, 0)} óbitos); a regra exige os três cenários e passa nos três.
+- A padronização pelos 3 grupos quinquenais dentro do nível muda pouco as razões (descritiva, fora da regra).
+
+**Âncora EF5 R2 (2022, universo do EF5):** taxa 15–29 Negra {f(anc["ef5_taxa_negra"], 1)} e Branca
+{f(anc["ef5_taxa_branca"], 1)} por 100 mil, iguais às publicadas no EF5 ({f(anc["ef5_publicado_taxa_negra"], 1)} e
+{f(anc["ef5_publicado_taxa_branca"], 1)}) [VERIFICADO: SQL, diferença 0]. A razão bruta acima ({f(B.razao, 2)}) não é a
+do EF5: é o triênio 2022–2024 e o denominador é a amostra do Censo, não a SIDRA.
+
+**Por UF (descritivo; nenhuma correlação calculada; §3):** a tabela do EF5 R2 ao lado da R_as da VI1. Não é mapa de
+mecanismo; nenhuma UF é comparada a outra como efeito do lugar.
+
+{t3}
+
+**Limites que ficam:** (i) escolaridade no óbito informada por terceiros; `ESC2010` = 2 sem série cai em L1 no SIM
+(pode subcontar L2) [Desvio 69]; (ii) numerador 2022–2024 × denominador do Censo 2022; (iii) cor no óbito × cor
+autodeclarada no Censo (a VI1 mediu o lado da causa, não o da cor); (iv) causalidade reversa e seleção: a violência
+pode tirar da escola e a saída da escola pode expor à violência — os dados não separam; (v) o EP do denominador é piso
+(bootstrap sem conglomerado).
+
+**Cadeia de porquês (regra 10):**
+1. Por que a taxa negra de 15–29 é maior? Hipótese: escolaridade (negros jovens com menos anos de estudo, e a taxa
+   cai com o nível). Dado: SIM `ESC` × Censo `P0760`. Refutaria: razões ≈ 1 dentro do nível. Refutada como descrição
+   suficiente: a razão fica entre {f(L2.razao, 1)} e {f(L1.razao, 1)} dentro dos três níveis.
+2. Por que persiste dentro do nível? [HIPÓTESE] Território (UF, município, bairro), renda, exposição a conflito armado e
+   a ação policial, sexo e idade dentro da faixa, cor registrada no óbito. Dado: o SIM tem município, mas o denominador
+   raça × nível × município não entrou nesta ficha (amostra pública só até UF para cruzamentos finos). **Ponto de
+   parada: limite do dado desta ficha**, não "fim da explicação".
+
+{verif('r8_f6_verif_vi2.csv', 'VI2')} Inclui as 3 razões por nível, as taxas de L3, os dois limites em L1 e L3, a razão
+bruta, o EP de ln R dos 3 níveis e a taxa 15–29 de 2022 do EF5 R2 refeita em SQL.
+"""
+    s11 = f"""{PROPOSTA}
+
+1. "Entre jovens de 15 a 29 anos com a mesma escolaridade, a taxa de homicídio de negros foi maior que a de brancos em
+   todos os níveis, em 2022–2024: {f(L1.razao, 1)} vezes até o fundamental incompleto, {f(L2.razao, 1)} vezes do
+   fundamental completo ao médio completo e {f(L3.razao, 1)} vezes no superior. Sem separar por escolaridade, {f(B.razao, 1)}
+   vezes." (as quatro razões juntas; com "{f(c["esc_ignorada_pct"], 0)}% dos óbitos sem escolaridade informada; o resultado
+   vale também nos dois casos extremos de repartição")
+2. "A taxa cai muito com a escolaridade nas duas raças: de {f(L1.taxa_negra, 0)} para {f(L3.taxa_negra, 1)} por 100 mil
+   por ano entre jovens negros e de {f(L1.taxa_branca, 0)} para {f(L3.taxa_branca, 1)} entre brancos." (descritivo; sem
+   "a escola protege")
+3. "Parte da diferença entre negros e brancos está associada à escolaridade; a diferença dentro de cada nível continua."
+   (nunca "explicada por"; escolaridade é mediadora; a parte que fica não é discriminação medida)
+4. Por UF: só a tabela lado a lado (EF5 R2 e VI1), com a nota de que é descritiva e não mostra mecanismo.
+"""
+    escrever("VI2", s10, s11)
+
+
 def main(ids: list[str]) -> None:
     fun = {"SA0": sa0, "VI0": vi0, "HB0": hb0, "SA1": sa1, "SA2": sa2, "SA3": sa3, "HB1": hb1, "HB2": hb2, "HB3": hb3,
-           "VI1": vi1}
+           "VI1": vi1, "VI2": vi2}
     for i in ids or list(fun):
         fun[i]()
         print(i, "ok")

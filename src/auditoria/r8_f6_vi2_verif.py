@@ -54,7 +54,7 @@ con.sql("""
 create table prin as
 with cel as (select r, uf, g, sum(n) filter (where nv <> 'IGN') k, coalesce(sum(n) filter (where nv = 'IGN'), 0) i
              from h group by all),
-     nac as (select r, g, nv, sum(n) / sum(sum(n)) over (partition by r, g) p from conh group by all),
+     nac as (select r, g, nv, sum(n) / sum(sum(n)) over (partition by r, g) p from conh group by r, g, nv),
      niv as (select unnest(['L1','L2','L3']) nv),
      grade as (select cel.*, niv.nv from cel cross join niv)
 select grade.r, grade.nv,

@@ -1,0 +1,58 @@
+{
+ "regra": "acima de 1 dentro de cada nível",
+ "hipotese": "H1",
+ "ic_inf_acima_de_1": {
+  "L1": {
+   "principal": true,
+   "limite_baixo": true,
+   "limite_alto": true
+  },
+  "L2": {
+   "principal": true,
+   "limite_baixo": true,
+   "limite_alto": true
+  },
+  "L3": {
+   "principal": true,
+   "limite_baixo": true,
+   "limite_alto": true
+  }
+ },
+ "niveis_suprimidos": [],
+ "esc_ignorada_abaixo_de_30": true,
+ "ufs_fora_vi0": [],
+ "controle": {
+  "obitos_15_29_total": 64521,
+  "excluidos_uf_ou_sexo": 6,
+  "excluidos_uf_fora_vi0": 0,
+  "cor_ignorada_ou_outra": 1016,
+  "obitos_validos_cor_conhecida": 63499,
+  "esc_ignorada_pct": 13.667931778453204,
+  "esc_ignorada_pct_por_raca": {
+   "Negra": 13.382920843875436,
+   "Branca": 15.038419319429199
+  },
+  "esc_ignorada_pct_por_ano": {
+   "2022": 15.223960184856026,
+   "2023": 13.626639382383035,
+   "2024": 11.917098445595855
+  },
+  "celulas_sem_conhecido": 0,
+  "ignorados_em_celulas_sem_conhecido": 0,
+  "pessoas_15_29_nb": 4674136,
+  "p0760_fora_1_7": 0,
+  "pessoas_sem_domicilio": 0
+ },
+ "ancora_ef5_r2": {
+  "ef5_taxa_negra": 68.7958136542074,
+  "ef5_taxa_branca": 22.126307978733227,
+  "ef5_publicado_taxa_negra": 68.7958136542074,
+  "ef5_publicado_taxa_branca": 22.126307978733227
+ },
+ "bootstrap": {
+  "replicas": 500,
+  "semente": 20261120,
+  "domicilios": 7689914,
+  "estratos": 54
+ }
+}
