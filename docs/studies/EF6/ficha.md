@@ -291,3 +291,4 @@ Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF6 aprovada"; Desvio 51 (a);
   licenciatura 4, bacharelado 5, Medicina 6), com k ± 1 como sensibilidade.
 - 20/11/2026: "seção 11 do EF6 aprovada" — §11 aprovada como redigida (fd2a8c5).
 - 20/11/2026: "Desvio 51: a" — no EF6, as cotas ficam só com a saída C do C3 do anexo C até o Felipe decidir a §11 do G1.
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — a §11 do G1 foi aprovada (Desvio 70 (a)); o Desvio 51 (a) deixa de ser necessário, mas a frase do EF6 (saída C do C3) não muda: ela já é compatível com a §11 aprovada.

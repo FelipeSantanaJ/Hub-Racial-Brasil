@@ -128,3 +128,4 @@ Propostas (aguardam o Felipe):
 ## 14. Decisões do Felipe
 
 - 14/11/2026, antes de rodar: "decisoes: a  e a" — Desvio 33 (a): baixar as edições 2002–2015 (sem 2010) do FTP do IBGE e escrever a ingestão; só o EMD nesta fase.
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): §11 aprovada como redigida (Fase 8 aplica nos textos públicos).

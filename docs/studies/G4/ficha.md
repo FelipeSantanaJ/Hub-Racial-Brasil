@@ -134,3 +134,6 @@ de 3,41 para 1,43, mas não chega a 1. Nenhum β foi estimado.
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-10-20 | Claude Code | criação (seções 1–9 antes de rodar) |
+
+## 14. Decisões do Felipe
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10b aprovada como redigida (Fase 8 aplica nos textos públicos).

@@ -268,3 +268,6 @@ manchete na saída C do C3.
 | 2026-10-20 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-20 | Claude Code | resultados (seções 10–12) depois do G6 |
 | 2026-10-20 | Claude Code | 10b: Rambachan–Roth (posterior, não pré-registrada) |
+
+## 14. Decisões do Felipe
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10c (nova §11) aprovada como redigida (Fase 8 aplica nos textos públicos).

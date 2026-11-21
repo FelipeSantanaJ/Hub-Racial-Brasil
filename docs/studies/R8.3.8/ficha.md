@@ -159,3 +159,4 @@ mesma convenção do `n` atual; (ii) linhas C1 do bloco C (log e R$ HB − k): C
 
 - 13/11/2026, antes de rodar: "aceito as sugestões" — CV do hiato pela razão (EP(R)/R); EP(H)/|H| só como
   sensibilidade.
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): §11 aprovada como redigida (Fase 8 aplica nos textos públicos).

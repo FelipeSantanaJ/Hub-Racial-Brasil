@@ -204,3 +204,4 @@ Propostas; dependem do Felipe (§14) e do Desvio 27.
   educação dos pais só na subamostra corresidente; UF de residência só como exploratória.
 - 13/11/2026, depois de rodar: "ler a condição, pode seguir" — Desvio 27: condição de H1 lida como δ > 1 ou δ < 0;
   resultado H1 nas duas janelas. Seção 11 ainda sem decisão.
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): §11 aprovada como redigida (Fase 8 aplica nos textos públicos).

@@ -117,3 +117,6 @@ Medicina: matriculados 32,5% negros e concluintes 31,6% (total da graduação: 4
 
 - "As cotas aumentaram a presença negra no ensino superior em X pontos" (descrição; desenho causal é o G1).
 - Comparar 2014 e 2023 sem dizer que a cor/raça não declarada caiu de 43% para 20%.
+
+## 14. Decisões do Felipe
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 71 (b): o README deixa de citar "em Medicina são 32%" (a palavra-chave pega Biomedicina) e passa a citar a razão negros ÷ brancos em Medicina pela CINE 0912 do EF6 (0,50); o E6 não é recalculado.

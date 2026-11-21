@@ -176,3 +176,4 @@ Propostas; dependem do Felipe (§14).
 
 - 14/11/2026, Desvio 28: "refaça a verificação com outro método" → opção (b), bootstrap reescalado de Rao–Wu com
   estratos de escola única colapsados, marcado como troca pós-resultado. §11 segue pendente.
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): §11 aprovada como redigida (Fase 8 aplica nos textos públicos).

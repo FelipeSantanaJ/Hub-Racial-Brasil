@@ -154,3 +154,4 @@ células por desfecho, máx. |dif| 4e-13; EP do agregado pós pela função de i
 ## 14. Decisões do Felipe
 
 (Só com o que o Felipe disser.)
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): §11 aprovada como redigida (Fase 8 aplica nos textos públicos).

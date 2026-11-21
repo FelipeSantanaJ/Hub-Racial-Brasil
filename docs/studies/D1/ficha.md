@@ -322,3 +322,6 @@ associada da E8 não há teste de robustez válido, porque ela condiciona em med
 - "A desigualdade racial é maior no topo" (teto de vidro) ou "na base" (piso pegajoso) como resultado do D1.3.
 - Citar os IC do RIF-OB sem as três bandas e a ressalva de heaping.
 - Comparar o tamanho da parte não associada entre Negra e Indígena (IC do Indígena ≈ ±0,06).
+
+## 14. Decisões do Felipe
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10B aprovada como redigida (Fase 8 aplica nos textos públicos).

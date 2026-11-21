@@ -139,3 +139,6 @@ parada: limite do dado** (sem origem social para não corresidentes, sem RAIS id
 - "A discriminação responde por 10% (ou 22%) da diferença salarial."
 - "O resíduo prova que não há discriminação" (ou que há).
 - "Se a educação se igualasse, o hiato cairia 21%" (decomposição não é contrafactual causal).
+
+## 14. Decisões do Felipe
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10B aprovada como redigida (Fase 8 aplica nos textos públicos).

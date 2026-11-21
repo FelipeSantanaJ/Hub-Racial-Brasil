@@ -139,3 +139,4 @@ Propostas; dependem do Felipe (§14).
   (que decide a regra [1,7; 2,3]); a regra literal (sem veículos) sai ao lado como sensibilidade. Correspondência
   gravada em `docs/auditoria/r8_f3_pof_correspondencia.csv` antes de rodar; valor ignorado (`V8000` = 9999999.99) sai;
   todas as formas de aquisição entram (a ficha não restringia).
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): §11 aprovada como redigida (Fase 8 aplica nos textos públicos).

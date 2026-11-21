@@ -183,3 +183,6 @@ sem efeito fixo, e (e) (d) + rede, lugar e UF; (f) é o "dentro da escola" desta
 - "A escola não importa" (a segregação entre escolas é grande — E7; o resultado é que a diferença **também** existe
   dentro da escola).
 - Ler o crescimento entre séries como trajetória de uma mesma coorte.
+
+## 14. Decisões do Felipe
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10B aprovada como redigida (Fase 8 aplica nos textos públicos).

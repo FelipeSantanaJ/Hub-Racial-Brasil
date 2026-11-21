@@ -176,3 +176,6 @@ Com qualquer corte entre R$ 10 e 50 mil, as fontes ficam a no máximo 1,1 p.p.; 
 | 2026-10-20 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-20 | Claude Code | resultados; desvio: 18+ → 20+ (idade em faixas no Censo público) |
 | 2026-11-14 | Claude Code | Rumo ao 8, Fase 3: H1 "refutada pelo critério" (§10); adendo 10B (cortes de renda); proposta de §11 |
+
+## 14. Decisões do Felipe
+- 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10B aprovada como redigida (Fase 8 aplica nos textos públicos).
