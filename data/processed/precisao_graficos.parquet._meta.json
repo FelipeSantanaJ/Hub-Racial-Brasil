@@ -1,10 +1,10 @@
 {
   "esquema": "hub-racial-meta/1",
   "arquivo": "precisao_graficos.parquet",
-  "n_linhas": 7312,
-  "gerado_em": "2026-11-21T22:25:40.008171+00:00",
+  "n_linhas": 34912,
+  "gerado_em": "2026-11-21T23:25:05.638446+00:00",
   "codigo": {
-    "commit": "af0b325f14f3b7c650d6713dec90fffc2a8f9bc2",
+    "commit": "caa741b915be78a2433e2a788bd3aade13639bb2",
     "modulo": "__main__"
   },
   "insumos": {
@@ -14,7 +14,7 @@
     "n_arquivos": 228
   },
   "se_metodo": "sem_inferencia",
-  "populacao": "NÃO DOCUMENTADA (conferir o gerador e acrescentar ao catálogo)",
+  "populacao": "Pontos plotados nos gráficos de nível (Fase 8, 8.2 i): o domínio de cada ponto é o das células combinadas da tabela de origem (coluna `chave`); a população é a do indicador dessa tabela",
   "periodo": null,
   "regra_supressao": {
     "n_minimo": 30,

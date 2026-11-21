@@ -1,7 +1,7 @@
 {
- "dominios": 7312,
- "publicaveis": 6732,
- "nao_publicaveis": 580,
+ "dominios": 34912,
+ "publicaveis": 26071,
+ "nao_publicaveis": 8841,
  "por_tabela": {
   "alfabetizacao": {
    "dominios": 174,
@@ -24,16 +24,16 @@
    "publicaveis": 174
   },
   "renda": {
-   "dominios": 2046,
-   "publicaveis": 1999
+   "dominios": 3422,
+   "publicaveis": 3166
   },
   "renda_completa": {
-   "dominios": 112,
-   "publicaveis": 106
+   "dominios": 9456,
+   "publicaveis": 6291
   },
   "renda_completa_geracao": {
-   "dominios": 258,
-   "publicaveis": 169
+   "dominios": 13428,
+   "publicaveis": 9199
   },
   "renda_multidimensional_faixa": {
    "dominios": 527,
@@ -44,12 +44,12 @@
    "publicaveis": 234
   },
   "renda_por_escolaridade": {
-   "dominios": 2072,
-   "publicaveis": 1878
+   "dominios": 4464,
+   "publicaveis": 3679
   },
   "renda_por_geracao": {
-   "dominios": 1105,
-   "publicaveis": 1068
+   "dominios": 2423,
+   "publicaveis": 2224
   },
   "sobrequalificacao": {
    "dominios": 174,
@@ -59,8 +59,8 @@
  "testes": [
   {
    "teste": "T1",
-   "n": 7312,
-   "max_dif_rel": 6.10009452072803e-15,
+   "n": 34912,
+   "max_dif_rel": 7.237189517814853e-15,
    "tolerancia": 1e-09,
    "falhas": 0,
    "exemplos": [],
@@ -68,9 +68,9 @@
   },
   {
    "teste": "T2",
-   "n": 172,
-   "max_dif_n_kish_rel": 5.408632071894448e-16,
-   "max_dif_cv": 8.326672684688674e-17,
+   "n": 15509,
+   "max_dif_n_kish_rel": 7.188569830761486e-16,
+   "max_dif_cv": 2.7755575615628914e-16,
    "tolerancias": [
     1e-09,
     1e-06
@@ -98,11 +98,11 @@
      "valor": 64.94289102035293,
      "valor_indep": 64.94289102035296,
      "cv": 0.005560965658090895,
-     "cv_indep": 0.0055609656580909,
+     "cv_indep": 0.005560965658090899,
      "n_kish": 22346.72069846867,
-     "n_kish_indep": 22346.720698468678,
-     "dif_cv": 4.336808689942018e-18,
-     "dif_n_kish_rel": 3.2559397472050644e-16,
+     "n_kish_indep": 22346.72069846867,
+     "dif_cv": 3.469446951953614e-18,
+     "dif_n_kish_rel": 0.0,
      "passou": true,
      "dominio": {
       "ano": [
@@ -421,11 +421,11 @@
      "col_valor": "pct_nivel_instrucao=Superior completo",
      "valor": 12.146500484377745,
      "valor_indep": 12.146500484377745,
-     "cv": 0.22428062407918478,
+     "cv": 0.22428062407918475,
      "cv_indep": 0.22428062407918478,
      "n_kish": 369.01783405632096,
      "n_kish_indep": 369.0178340563212,
-     "dif_cv": 0.0,
+     "dif_cv": 2.7755575615628914e-17,
      "dif_n_kish_rel": 6.161590428947382e-16,
      "passou": true,
      "dominio": {
@@ -520,11 +520,11 @@
      "valor": 16.970872017538092,
      "valor_indep": 16.970872017538095,
      "cv": 0.09813914488871384,
-     "cv_indep": 0.09813914488871388,
+     "cv_indep": 0.09813914488871384,
      "n_kish": 495.9479779760014,
-     "n_kish_indep": 495.94797797600154,
-     "dif_cv": 4.163336342344337e-17,
-     "dif_n_kish_rel": 2.292313766165153e-16,
+     "n_kish_indep": 495.9479779760014,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 0.0,
      "passou": true,
      "dominio": {
       "ano": [
@@ -599,55 +599,18 @@
     {
      "tabela": "renda",
      "col_valor": "renda_habitual_real_media",
-     "valor": 2307.1559275084946,
-     "valor_indep": 2307.1559275084937,
-     "cv": 0.014066222228765326,
-     "cv_indep": 0.014066222228765326,
-     "n_kish": 3667.31421263182,
-     "n_kish_indep": 3667.3142126318203,
-     "dif_cv": 0.0,
-     "dif_n_kish_rel": 1.240001059413227e-16,
+     "valor": 2047.701420950518,
+     "valor_indep": 2047.701420950518,
+     "cv": 0.22511768410911473,
+     "cv_indep": 0.22511768410911479,
+     "n_kish": 11.59565919088328,
+     "n_kish_indep": 11.59565919088328,
+     "dif_cv": 5.551115123125783e-17,
+     "dif_n_kish_rel": 0.0,
      "passou": true,
      "dominio": {
       "ano": [
-       2016
-      ],
-      "faixa_etaria": [
-       "25-39"
-      ],
-      "geografia": [
-       "Brasil"
-      ],
-      "nivel_geografico": [
-       "brasil"
-      ],
-      "raca_cor": [
-       "Preta"
-      ],
-      "sexo": [
-       "Homem",
-       "Mulher"
-      ],
-      "trimestre": [
-       4
-      ]
-     }
-    },
-    {
-     "tabela": "renda_completa",
-     "col_valor": "renda_habitual_real_media",
-     "valor": 3578.903618895505,
-     "valor_indep": 3578.903618895505,
-     "cv": 0.054803069513777475,
-     "cv_indep": 0.05480306951377749,
-     "n_kish": 162.13450005450855,
-     "n_kish_indep": 162.13450005450858,
-     "dif_cv": 1.3877787807814457e-17,
-     "dif_n_kish_rel": 1.7529711086072868e-16,
-     "passou": true,
-     "dominio": {
-      "ano": [
-       2026
+       2020
       ],
       "faixa_etaria": [
        "18-24"
@@ -658,89 +621,42 @@
       "nivel_geografico": [
        "brasil"
       ],
-      "nivel_instrucao": [
-       "Superior completo"
-      ],
       "raca_cor": [
-       "Parda",
-       "Preta"
+       "Indígena"
       ],
       "sexo": [
-       "Homem"
+       "Homem",
+       "Mulher"
       ],
       "trimestre": [
-       2
+       3
       ]
      }
     },
     {
-     "tabela": "renda_completa_geracao",
+     "tabela": "renda_completa",
      "col_valor": "renda_habitual_real_media",
-     "valor": 7717.873612680396,
-     "valor_indep": 7717.873612680397,
-     "cv": 0.023105789060289046,
-     "cv_indep": 0.023105789060289057,
-     "n_kish": 1373.6366928633122,
-     "n_kish_indep": 1373.6366928633122,
-     "dif_cv": 1.0408340855860843e-17,
+     "valor": 1598.9241750929882,
+     "valor_indep": 1598.9241750929891,
+     "cv": 0.029336908920149323,
+     "cv_indep": 0.029336908920149323,
+     "n_kish": 434.1295736196477,
+     "n_kish_indep": 434.1295736196477,
+     "dif_cv": 0.0,
      "dif_n_kish_rel": 0.0,
      "passou": true,
      "dominio": {
       "ano": [
-       2026
+       2019
+      ],
+      "faixa_etaria": [
+       "40-59"
       ],
       "geografia": [
        "Brasil"
       ],
-      "geracao": [
-       "Geração X (1965-1980)"
-      ],
       "nivel_geografico": [
        "brasil"
-      ],
-      "nivel_instrucao": [
-       "Superior completo"
-      ],
-      "raca_cor": [
-       "Parda",
-       "Preta"
-      ],
-      "sexo": [
-       "Homem"
-      ],
-      "trimestre": [
-       2
-      ]
-     }
-    },
-    {
-     "tabela": "renda_multidimensional_faixa",
-     "col_valor": "renda_habitual_real_media",
-     "valor": 2175.08582143923,
-     "valor_indep": 2175.0858214392297,
-     "cv": 0.055652668930355025,
-     "cv_indep": 0.05565266893035504,
-     "n_kish": 14930.862217349732,
-     "n_kish_indep": 14930.862217349732,
-     "dif_cv": 1.3877787807814457e-17,
-     "dif_n_kish_rel": 0.0,
-     "passou": true,
-     "dominio": {
-      "faixa_etaria": [
-       "25-39"
-      ],
-      "grupamento_ocupacional": [
-       "Diretores e gerentes",
-       "Forças armadas, policiais e bombeiros militares",
-       "Ocupações elementares",
-       "Ocupações maldefinidas",
-       "Operadores de instalações e máquinas e montadores",
-       "Profissionais das ciências e intelectuais",
-       "Trabalhadores agropecuários, florestais, da caça e pesca",
-       "Trabalhadores da construção, artes mecânicas e ofícios",
-       "Trabalhadores de apoio administrativo",
-       "Trabalhadores dos serviços, vendedores do comércio",
-       "Técnicos e profissionais de nível médio"
       ],
       "nivel_instrucao": [
        "Médio incompleto ou equivalente"
@@ -748,6 +664,86 @@
       "raca_cor": [
        "Parda",
        "Preta"
+      ],
+      "sexo": [
+       "Mulher"
+      ],
+      "trimestre": [
+       3
+      ]
+     }
+    },
+    {
+     "tabela": "renda_completa_geracao",
+     "col_valor": "renda_habitual_real_media",
+     "valor": 1552.4777406826552,
+     "valor_indep": 1552.4777406826543,
+     "cv": 0.08941310025851015,
+     "cv_indep": 0.0894131002585102,
+     "n_kish": 91.04697729311331,
+     "n_kish_indep": 91.04697729311331,
+     "dif_cv": 4.163336342344337e-17,
+     "dif_n_kish_rel": 0.0,
+     "passou": true,
+     "dominio": {
+      "ano": [
+       2024
+      ],
+      "geografia": [
+       "Brasil"
+      ],
+      "geracao": [
+       "Geração Z (1997-2012)"
+      ],
+      "nivel_geografico": [
+       "brasil"
+      ],
+      "nivel_instrucao": [
+       "Sem instrução e menos de 1 ano de estudo"
+      ],
+      "raca_cor": [
+       "Parda",
+       "Preta"
+      ],
+      "sexo": [
+       "Homem",
+       "Mulher"
+      ],
+      "trimestre": [
+       1
+      ]
+     }
+    },
+    {
+     "tabela": "renda_multidimensional_faixa",
+     "col_valor": "renda_habitual_real_media",
+     "valor": 3373.3418132525308,
+     "valor_indep": 3373.3418132525303,
+     "cv": 0.02444594215569136,
+     "cv_indep": 0.024445942155691368,
+     "n_kish": 16052.775866787184,
+     "n_kish_indep": 16052.775866787188,
+     "dif_cv": 6.938893903907228e-18,
+     "dif_n_kish_rel": 2.2662615097109813e-16,
+     "passou": true,
+     "dominio": {
+      "faixa_etaria": [
+       "40-59"
+      ],
+      "grupamento_ocupacional": [
+       "Trabalhadores agropecuários, florestais, da caça e pesca"
+      ],
+      "nivel_instrucao": [
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
+      ],
+      "raca_cor": [
+       "Branca"
       ],
       "sexo": [
        "Homem",
@@ -758,34 +754,30 @@
     {
      "tabela": "renda_multidimensional_geracao",
      "col_valor": "renda_habitual_real_media",
-     "valor": 2963.0465699981155,
-     "valor_indep": 2963.046569998115,
-     "cv": 0.022336126285571037,
-     "cv_indep": 0.02233612628557103,
-     "n_kish": 8694.022228490443,
-     "n_kish_indep": 8694.022228490443,
-     "dif_cv": 6.938893903907228e-18,
-     "dif_n_kish_rel": 0.0,
+     "valor": 2602.6275738781483,
+     "valor_indep": 2602.6275738781474,
+     "cv": 0.007377562847349664,
+     "cv_indep": 0.007377562847349658,
+     "n_kish": 14803.951324874464,
+     "n_kish_indep": 14803.951324874459,
+     "dif_cv": 6.071532165918825e-18,
+     "dif_n_kish_rel": 3.6861565475890567e-16,
      "passou": true,
      "dominio": {
       "geracao": [
-       "Baby Boomer (1946-1964)"
+       "Millennial (1981-1996)"
       ],
       "grupamento_ocupacional": [
-       "Diretores e gerentes",
-       "Forças armadas, policiais e bombeiros militares",
-       "Ocupações elementares",
-       "Ocupações maldefinidas",
-       "Operadores de instalações e máquinas e montadores",
-       "Profissionais das ciências e intelectuais",
-       "Trabalhadores agropecuários, florestais, da caça e pesca",
-       "Trabalhadores da construção, artes mecânicas e ofícios",
-       "Trabalhadores de apoio administrativo",
-       "Trabalhadores dos serviços, vendedores do comércio",
-       "Técnicos e profissionais de nível médio"
+       "Trabalhadores de apoio administrativo"
       ],
       "nivel_instrucao": [
-       "Médio completo ou equivalente"
+       "Fundamental completo ou equivalente",
+       "Fundamental incompleto ou equivalente",
+       "Médio completo ou equivalente",
+       "Médio incompleto ou equivalente",
+       "Sem instrução e menos de 1 ano de estudo",
+       "Superior completo",
+       "Superior incompleto ou equivalente"
       ],
       "raca_cor": [
        "Parda",
@@ -800,18 +792,18 @@
     {
      "tabela": "renda_por_escolaridade",
      "col_valor": "renda_habitual_real_media",
-     "valor": 1677.5322621667594,
-     "valor_indep": 1677.532262166762,
-     "cv": 0.008174074287041326,
-     "cv_indep": 0.008174074287041321,
-     "n_kish": 15125.591024869043,
-     "n_kish_indep": 15125.59102486904,
-     "dif_cv": 5.204170427930421e-18,
-     "dif_n_kish_rel": 2.405181259436578e-16,
+     "valor": 1595.6382206687413,
+     "valor_indep": 1595.6382206687413,
+     "cv": 0.21665693368498706,
+     "cv_indep": 0.21665693368498706,
+     "n_kish": 16.519228563154417,
+     "n_kish_indep": 16.519228563154414,
+     "dif_cv": 0.0,
+     "dif_n_kish_rel": 2.150653503714277e-16,
      "passou": true,
      "dominio": {
       "ano": [
-       2023
+       2025
       ],
       "geografia": [
        "Brasil"
@@ -820,73 +812,72 @@
        "brasil"
       ],
       "nivel_instrucao": [
-       "Fundamental incompleto ou equivalente"
+       "Sem instrução e menos de 1 ano de estudo"
       ],
       "raca_cor": [
-       "Parda",
-       "Preta"
+       "Indígena"
       ],
       "sexo": [
        "Homem",
        "Mulher"
       ],
       "trimestre": [
-       3
+       2
       ]
      }
     },
     {
      "tabela": "renda_por_geracao",
      "col_valor": "renda_habitual_real_media",
-     "valor": 4537.097023019043,
-     "valor_indep": 4537.097023019045,
-     "cv": 0.0333302184146583,
-     "cv_indep": 0.0333302184146583,
-     "n_kish": 5378.533108331441,
-     "n_kish_indep": 5378.53310833144,
+     "valor": 2080.077852645557,
+     "valor_indep": 2080.077852645557,
+     "cv": 0.06566352438298122,
+     "cv_indep": 0.06566352438298122,
+     "n_kish": 146.72558110610444,
+     "n_kish_indep": 146.72558110610439,
      "dif_cv": 0.0,
-     "dif_n_kish_rel": 1.6909716524085444e-16,
+     "dif_n_kish_rel": 3.8741314522177123e-16,
      "passou": true,
      "dominio": {
       "ano": [
-       2022
+       2017
       ],
       "geografia": [
        "Brasil"
       ],
       "geracao": [
-       "Baby Boomer (1946-1964)"
+       "Millennial (1981-1996)"
       ],
       "nivel_geografico": [
        "brasil"
       ],
       "raca_cor": [
-       "Branca"
+       "Indígena"
       ],
       "sexo": [
        "Homem",
        "Mulher"
       ],
       "trimestre": [
-       1
+       2
       ]
      }
     },
     {
      "tabela": "sobrequalificacao",
      "col_valor": "pct_sobrequalificado",
-     "valor": 1.5093505098715732,
-     "valor_indep": 1.5093505098715736,
-     "cv": 0.09536495189121276,
-     "cv_indep": 0.09536495189121276,
-     "n_kish": 6328.113688908598,
-     "n_kish_indep": 6328.113688908598,
-     "dif_cv": 0.0,
-     "dif_n_kish_rel": 0.0,
+     "valor": 1.659428009452306,
+     "valor_indep": 1.6594280094523062,
+     "cv": 0.08486270155713811,
+     "cv_indep": 0.08486270155713813,
+     "n_kish": 8325.223911134262,
+     "n_kish_indep": 8325.22391113426,
+     "dif_cv": 1.3877787807814457e-17,
+     "dif_n_kish_rel": 2.1849134905706458e-16,
      "passou": true,
      "dominio": {
       "ano": [
-       2013
+       2018
       ],
       "geografia": [
        "Brasil"
@@ -911,13 +902,13 @@
      "tabela": "alfabetizacao",
      "col_valor": "pct_alfabetizado",
      "valor": 89.15028823181886,
-     "valor_indep": 89.15028823181888,
+     "valor_indep": 89.15028823181889,
      "cv": 0.0027115990349264145,
-     "cv_indep": 0.0027115990349264145,
+     "cv_indep": 0.002711599034926414,
      "n_kish": 21452.21493413909,
-     "n_kish_indep": 21452.21493413909,
-     "dif_cv": 0.0,
-     "dif_n_kish_rel": 0.0,
+     "n_kish_indep": 21452.214934139087,
+     "dif_cv": 4.336808689942018e-19,
+     "dif_n_kish_rel": 1.6958523016204855e-16,
      "passou": true,
      "dominio": {
       "ano": [
@@ -992,10 +983,10 @@
      "valor_indep": 8.021184292706328,
      "cv": 0.15384635335649283,
      "cv_indep": 0.15384635335649283,
-     "n_kish": 369.01783405632096,
+     "n_kish": 369.017834056321,
      "n_kish_indep": 369.0178340563212,
      "dif_cv": 0.0,
-     "dif_n_kish_rel": 6.161590428947382e-16,
+     "dif_n_kish_rel": 4.621192821710536e-16,
      "passou": true,
      "dominio": {
       "ano": [
@@ -1286,11 +1277,11 @@
      "col_valor": "pct_nivel_instrucao=Superior incompleto ou equivalente",
      "valor": 4.128524343386472,
      "valor_indep": 4.12852434338647,
-     "cv": 0.16212154173136784,
+     "cv": 0.1621215417313678,
      "cv_indep": 0.16212154173136778,
      "n_kish": 472.627957472901,
      "n_kish_indep": 472.627957472901,
-     "dif_cv": 5.551115123125783e-17,
+     "dif_cv": 2.7755575615628914e-17,
      "dif_n_kish_rel": 0.0,
      "passou": true,
      "dominio": {
@@ -1335,11 +1326,11 @@
      "col_valor": "renda_por_hora_real_media",
      "valor": 25.76169631993946,
      "valor_indep": 25.76169631993945,
-     "cv": 0.021169065212717844,
+     "cv": 0.02116906521271784,
      "cv_indep": 0.021169065212717844,
      "n_kish": 16182.242747411708,
      "n_kish_indep": 16182.242747411714,
-     "dif_cv": 0.0,
+     "dif_cv": 3.469446951953614e-18,
      "dif_n_kish_rel": 3.372195248715072e-16,
      "passou": true,
      "dominio": {
@@ -1378,9 +1369,9 @@
      "cv": 0.004800099210113384,
      "cv_indep": 0.004800099210113383,
      "n_kish": 26362.882640650187,
-     "n_kish_indep": 26362.88264065019,
+     "n_kish_indep": 26362.882640650187,
      "dif_cv": 8.673617379884035e-19,
-     "dif_n_kish_rel": 1.3799624482195812e-16,
+     "dif_n_kish_rel": 0.0,
      "passou": true,
      "dominio": {
       "ano": [
