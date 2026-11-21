@@ -2,10 +2,10 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "sobrequalificacao.parquet",
   "n_linhas": 23109,
-  "gerado_em": "2026-11-14T19:59:45.695588+00:00",
+  "gerado_em": "2026-11-21T22:18:51.056453+00:00",
   "codigo": {
-    "commit": "9a20f2bcfe2cf187bb9aea72acc353be6e75e692",
-    "modulo": "src.processing.agregacoes_pnadc"
+    "commit": "6ca1b439b944e01b966a9c0aba1991ef4245b237",
+    "modulo": "__main__"
   },
   "insumos": {
     "chave": "trimestral_v2",
