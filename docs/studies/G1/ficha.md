@@ -164,6 +164,7 @@ tratadas caiu de 55,5 (2012) para 15,1 (2016) e 6,0 (2023); no controle, de 44,9
 - **H4 (deslocamento):** não identificável aqui (ressalva mantida).
 - **Primeiro estágio (Y2) sem poder** (EMD 16 p.p.; procedência escolar mal preenchida, ausente em 2009).
 
+<!-- lint-ok-inicio: seção 10b (M̄) fora de publicação pelo adendo 10c aprovado; fica como registro -->
 ### 10b. Análise posterior (NÃO pré-registrada, 20/10/2026): Rambachan–Roth, magnitudes relativas
 
 Pedida depois dos resultados (decisão do Felipe, 20/10/2026). Tabela `g1_sensibilidade_rr` (`bloco_g --so g1rr`).
@@ -183,6 +184,8 @@ conhecido e viés acumulado M̄·Δmax·h somado ao IC (o FLCI do artigo é mais
 tem IC contendo zero já com M̄ = 0.
 
 <!-- r8f4:inicio -->
+<!-- lint-ok-fim -->
+
 ### 10c. Adendo da Fase 4 (Rumo ao 8, 14/11/2026): identificação parcial, base pré-lei e retirada do M̄
 
 Gerado por `src/auditoria/r8_f4_relatorio.py`. Substitui a leitura da seção 10 e a seção 10b. Detalhes:
@@ -245,12 +248,16 @@ manchete na saída C do C3.
 
 ## 11. Afirmações permitidas
 
-- "Com dados por instituição do Censo da Educação Superior, não é possível separar o efeito da Lei de Cotas sobre a
-  presença de estudantes negros nas federais da melhora no registro de cor/raça que a própria lei provocou: antes de
-  2013, mais da metade dos ingressantes das federais não tinha cor registrada."
-- "Entre os ingressantes com cor declarada, a proporção de negros nas federais sem cotas próprias subiu ~9 pontos a
-  mais que nas estaduais e municipais entre 2012 e 2016–2019; esse número não é robusto à forma de tratar quem não
-  declarou."
+Redação do adendo 10c, aprovada em 21/11/2026 (§14):
+
+- "Contra a média de 2009–2011, a parcela de negros entre os ingressantes das federais tratadas mudou entre
+  −3 e +15 p.p. em 2016–2019, conforme se contem os ingressantes sem cor como
+  negros ou não; com a incerteza, o conjunto vai de −19 a +25 p.p. e inclui zero. Não é possível afirmar que a lei aumentou nem
+  que não aumentou a presença negra nas federais." (C3, saída C)
+- "Antes da lei, mais da metade dos ingressantes das federais não tinha cor registrada; a lei mudou o registro ao
+  mesmo tempo que as vagas, e este desenho não separa as duas coisas."
+- "Com estes dados, o desenho só detectaria com 80% de chance um efeito de cerca de 9 p.p. entre
+  declarados e de 15 a 22 p.p. nos limites."
 
 ## 12. Afirmações proibidas
 
@@ -260,6 +267,8 @@ manchete na saída C do C3.
 - Atribuir o efeito à subcota racial separada da reserva por escola pública (as duas vêm juntas na lei).
 - "A Lei de Cotas aumentou em 9 pontos a presença negra nas federais" (Y1 sem a ressalva de declaração).
 - "A Lei de Cotas não aumentou a presença negra" (o desenho não separa efeito de artefato; EMD de 8,5 p.p.).
+- (adendo 10c, aprovado em 21/11/2026) O +9,0 (base 2012) como número principal; Y1 sem Y1b e Y1c na mesma tela;
+  qualquer frase com o M̄ da seção 10b.
 
 ## 13. Revisão
 

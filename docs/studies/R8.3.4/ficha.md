@@ -107,7 +107,7 @@ R$ 50 mil [VERIFICADO no ponto; INFERIDO que a cauda é a origem]. Nenhuma difer
 
 ## 11. Afirmações permitidas
 
-Propostas; dependem do Felipe (§14).
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 
 - "Pelo critério fixado antes da comparação, a validação Censo × PNADC falhou nas UFs: a correlação entre os estados
   foi 0,586, abaixo do limiar de 0,6. Parte disso é ruído amostral da PNADC por UF (corrigida pelo ruído, a

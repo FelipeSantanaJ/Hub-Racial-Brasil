@@ -108,7 +108,7 @@ Não verificado: a vintage de 2013–2015 (pesos originais) é a mesma projeçã
 
 ## 11. Afirmações permitidas
 
-Propostas (aguardam o Felipe):
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 - "Com a PNAD anual 2002–2015, o menor efeito detectável do salário mínimo sobre o hiato seria de 1,4 (pior caso),
   contra 3,4 na PNAD Contínua; o desenho segue sem poder pelo critério pré-fixado (≤ 1)."
 - "O G4 não foi estimado: não detectar não seria evidência de ausência de efeito."

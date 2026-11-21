@@ -95,7 +95,7 @@ Base média 2009–2011, janela 2016–2019; EP = maior entre CR1 e bootstrap.
 
 ## 11. Afirmações permitidas
 
-(Proposta, aguarda o Felipe.)
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 
 - "A conclusão 'não identificado' não depende de nenhuma instituição grande, do limiar de 5% ou 10% nem dos pesos."
 

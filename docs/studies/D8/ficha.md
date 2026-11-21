@@ -130,9 +130,13 @@ parada: limite do dado** (sem origem social para não corresidentes, sem RAIS id
 
 ## 11. Afirmações permitidas
 
-- "Comparando pessoas com as mesmas características observáveis, sobra uma diferença de até ≈ 10% que não está
-  associada a essas características. Ela pode refletir discriminação, qualidade da educação, origem social ou erro de
-  medida; os dados da PNAD não separam essas causas."
+Redação do adendo 10B, aprovada em 21/11/2026 (§14):
+
+- "Comparando pessoas com as mesmas características observáveis, sobra uma diferença de cerca de 16% na
+  renda média (10% em médias geométricas) que não está associada a essas características. Várias delas
+  (instrução, ocupação, vínculo, lugar) são em parte consequência de processos ligados à raça. A sobra pode refletir
+  discriminação, qualidade da educação, origem social ou erro de medida; os dados da PNAD não separam essas causas,
+  e ela não é medida de discriminação nem de sua ausência."
 
 ## 12. Afirmações proibidas
 

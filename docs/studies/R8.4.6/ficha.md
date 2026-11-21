@@ -112,7 +112,7 @@ porque ΔY1c sobe onde ΔY3 cai [INFERIDO pela identidade]. A regra
 
 ## 11. Afirmações permitidas
 
-(Proposta, aguarda o Felipe.)
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 
 - "Entre as federais tratadas, não dá para dizer se o aumento da % de negros entre declarados acompanha mais a queda
   dos sem cor ou a parcela de vagas com reserva étnica: os dois coeficientes têm IC que inclui zero."

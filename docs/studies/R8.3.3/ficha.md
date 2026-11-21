@@ -147,7 +147,7 @@ Passada B: (a) 0,4236, (b) 0,2857, (f) 0,2050, (d) 0,2067 × 0,207]
 
 ## 11. Afirmações permitidas
 
-Propostas; dependem do Felipe (§14).
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 
 - "Com o nível socioeconômico do aluno e o médio da escola, a diferença de proficiência entre alunos brancos e negros
   cai a cerca de 27% a 49% da diferença bruta, conforme série e disciplina; o que sobra (0,08 a 0,21 DP) não é

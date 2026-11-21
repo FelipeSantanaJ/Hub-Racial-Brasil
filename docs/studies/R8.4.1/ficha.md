@@ -199,7 +199,7 @@ contrastes refeitos a partir deles, identidade, pesos lineares, curva de poder e
 
 ## 11. Afirmações permitidas
 
-(Proposta, aguarda o Felipe.)
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 
 - "Contra a média de 2009–2011, a parcela de negros entre ingressantes das federais tratadas mudou entre −3 e +15 p.p.
   em 2016–2019, conforme se contem os ingressantes sem cor como negros ou não; com a incerteza, o conjunto vai de −19

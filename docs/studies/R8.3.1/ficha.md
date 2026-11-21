@@ -163,7 +163,7 @@ aceite da fase) e CV ≤ 30%. Todos os blocos de Branca × Negra passam.
 
 ## 11. Afirmações permitidas
 
-Propostas; dependem do Felipe (§14).
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 
 - "Na escala da manchete (razão de médias), cerca de 71% do hiato de renda média entre brancos e negros ocupados está
   **associado** a idade, sexo, instrução, território, horas, vínculo, ocupação e atividade; os ~29% restantes (cerca de

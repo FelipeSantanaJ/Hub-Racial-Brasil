@@ -113,7 +113,7 @@ Na (ii), setor e distrito coincidem com "todos os municípios" e com a (i), resp
 
 ## 11. Afirmações permitidas
 
-Propostas; dependem do Felipe (§14).
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 
 - "Dentro dos municípios, a separação residencial entre pessoas brancas e negras é maior na escala do setor censitário
   (cerca de 458 pessoas): índice de dissimilaridade acima do aleatório de

@@ -158,10 +158,16 @@ Com qualquer corte entre R$ 10 e 50 mil, as fontes ficam a no máximo 1,1 p.p.; 
 
 ## 11. Afirmações permitidas
 
-- "O Censo 2022 confirma o hiato de renda medido pela PNAD Contínua: pessoas brancas ganham cerca de 70% a mais que
-  pessoas negras no trabalho (Censo: 69,7%; PNADC: 66,4%, julho–setembro de 2022)."
-- "Para indígenas, o Censo 2022 mostra uma diferença muito maior que a PNADC: pessoas brancas ganham mais que o dobro
-  (+117%) do que indígenas ganham; a PNADC, com amostra pequena de indígenas, subestima essa diferença."
+Redação do adendo 10B, aprovada em 21/11/2026 (§14):
+
+- "Pelo critério fixado antes da comparação, a validação Censo × PNADC falhou nas UFs: a correlação entre os
+  estados foi 0,586, abaixo do limiar de 0,6. Corrigida pelo ruído amostral da PNADC por UF, seria
+  0,78, o que não muda o resultado do critério."
+- "No Brasil, as duas fontes ficam a 3,3 p.p. uma da outra (sem diferença detectada; menor
+  diferença detectável ≈ 6,5 p.p.); entre quem ganha até R$ 50 mil, a distância cai para no máximo
+  1,1 p.p."
+- Indígenas (R8.2.9, C5): "A PNADC não é usada para renda indígena; o Censo 2022 é a referência, com detalhamento só
+  por UF."
 
 ## 12. Afirmações proibidas
 

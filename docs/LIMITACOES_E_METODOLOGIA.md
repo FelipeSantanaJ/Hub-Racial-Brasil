@@ -34,15 +34,15 @@ só o denominador do indicador. O Censo Demográfico (Etapa 2) tem quesito e cob
 (incl. terras indígenas) e deve ser tratado como fonte mais robusta para esse recorte
 especificamente.
 
-## Regra de supressão: n < 30 ou CV > 30% não se publica
+## Regra de supressão: n efetivo de Kish < 30 ou CV do estimando > 30% não se publica
 
 Decisão do Ponto de parada 3 (13/10/2026; R8 da auditoria Rodada 2). Está no código desde
 13/10/2026 e **vale nos parquets desde a regeneração da Onda 1** (13/10/2026). As tabelas também
 gravam `peso_<ind>` (Σ pesos de quem entra no indicador), o peso certo para combinar células.
 
-- **Regra.** Uma estimativa de célula é publicável só se tiver **n ≥ 30 observações no
-  denominador do indicador** e **CV ≤ 30%**. Estimativa zero, ou CV indefinido (n < 2), não é
-  publicável.
+- **Regra** (desde 14/11/2026, [R8.3.8](studies/R8.3.8/ficha.md)). Uma estimativa de célula é publicável só se tiver
+  n efetivo de Kish ≥ 30 no denominador e CV ≤ 30% no estimando publicado; nos hiatos, CV da razão das duas médias e
+  n_kish ≥ 30 nos dois grupos. Estimativa zero, ou CV indefinido (n < 2), não é publicável.
 - **n do denominador.** `n_amostra = COUNT(*)` conta todas as pessoas da célula, inclusive quem
   não entra no cálculo (ex.: na renda média, quem não tem renda). Por isso cada indicador ganha
   o seu `n_<ind>`: `n_renda` (quem tem renda), `n_carteira` (empregados), `n_desocupacao` (força
@@ -62,7 +62,7 @@ gravam `peso_<ind>` (Σ pesos de quem entra no indicador), o peso certo para com
   `escolaridade` (CV do total ponderado), `ocupacao`, `desocupacao_por_escolaridade`,
   `informalidade`, `horas_trabalhadas`, `alfabetizacao`, `desalento_subutilizacao`,
   `sobrequalificacao` e `faixas_salario_minimo`. As tabelas de hiato já trazem IC e p-valor;
-  `hiato_arvore` tem corte próprio de n ≥ 30.
+  `hiato_arvore` segue a regra geral (`publicavel`).
 - **Ordem de grandeza** (`renda`, 2026T2, renda habitual real): passam na regra 78,9% das
   células do nível Brasil, 64,6% das regionais, 53,2% das de UF e 46,6% das da RM de SP.
 

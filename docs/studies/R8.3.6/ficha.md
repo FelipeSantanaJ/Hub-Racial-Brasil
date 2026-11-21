@@ -108,7 +108,7 @@ Médias aritméticas por pessoa (valor da UC ÷ moradores da UC), moradores da P
 
 ## 11. Afirmações permitidas
 
-Propostas; dependem do Felipe (§14).
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 
 - "Entre moradores da POF 2017–2018, o valor médio por pessoa dos bens duráveis do domicílio (a preço de novo) de
   pessoas brancas é 1,63 vez o de pessoas negras (IC 1,59–1,66); sem

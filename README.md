@@ -121,18 +121,25 @@ trabalhadoras domésticas, contra 8% das brancas ([C5](docs/studies/C5/ficha.md)
 
 ![Contribuições ao hiato](docs/img/onda3_d1_contribuicoes.png)
 
-Comparando pessoas ocupadas com a mesma idade, sexo, instrução, lugar, horas, vínculo, ocupação e atividade, o hiato
-de renda Branca × Negra (0,43 log-pontos em 2025–26) cai para 0,09: cerca de **78% do hiato está associado a essas
-diferenças**. Instrução, território e ocupação pesam quase igual (≈ 20% cada); desde 2012 a instrução perdeu peso
-(28% → 21%) e a ocupação ganhou (14% → 19%) ([D1](docs/studies/D1/ficha.md)). Essas diferenças são, em boa parte,
-resultado de desigualdades anteriores — "associado" não quer dizer "explicado" no sentido de justificado.
+Na escala da manchete (razão de médias), cerca de 71% do hiato de renda entre brancos e negros ocupados está
+**associado** a idade, sexo, instrução, território, horas, vínculo, ocupação e atividade (2025–26). Os 29% restantes
+equivalem a cerca de 16% de renda média e não são medida de discriminação nem de sua ausência. Em médias geométricas
+(log), a parte associada é 78%; a escala muda a leitura em cerca de 7 p.p. Na escala da manchete, instrução, ocupação
+e vínculo são os blocos com maior parte associada. Desde 2012, a parte associada à instrução caiu de 27% para 22% do
+hiato ([D1](docs/studies/D1/ficha.md), [R8.3.1](docs/studies/R8.3.1/ficha.md)). Essas características são, em boa
+parte, resultado de desigualdades anteriores — "associado" não quer dizer "explicado" no sentido de justificado.
 
 ![Hiato aninhado no tempo](docs/img/onda3_d1_serie_aninhada.png)
 
-O que sobra (≈ 10% de renda) é a parte **não associada às covariáveis incluídas** — não é medida de discriminação.
-Ela ficou parada desde 2012, existe nas 27 UFs e dentro da mesma ocupação detalhada (CBO de 4 dígitos, [D3](docs/studies/D3/ficha.md)),
-e é o dobro entre pessoas com diploma superior ([D2](docs/studies/D2/ficha.md)). Mas não é robusta: uma variável
-omitida tão relevante quanto o território a eliminaria ([D8](docs/studies/D8/ficha.md)). Pessoas brancas e negras
+Comparando pessoas com as mesmas características observáveis, sobra uma diferença de cerca de 16% na renda média (10%
+em médias geométricas) que não está associada a essas características. Várias delas (instrução, ocupação, vínculo,
+lugar) são em parte consequência de processos ligados à raça. A sobra pode refletir discriminação, qualidade da
+educação, origem social ou erro de medida; os dados da PNAD não separam essas causas, e ela não é medida de
+discriminação nem de sua ausência ([D8](docs/studies/D8/ficha.md)). Ela ficou parada desde 2012, existe nas 27 UFs e
+dentro da mesma ocupação detalhada (CBO de 4 dígitos, [D3](docs/studies/D3/ficha.md)), e é o dobro entre pessoas com
+diploma superior ([D2](docs/studies/D2/ficha.md)). Idade, sexo e coorte não reduzem o hiato; para anulá-lo, uma
+característica omitida teria de explicar cerca de 23% da variância residual da cor e da renda
+([D1](docs/studies/D1/ficha.md), [R8.3.2](docs/studies/R8.3.2/ficha.md)). Pessoas brancas e negras
 seguem tão separadas entre ocupações quanto em 2012; com a mesma instrução e o mesmo lugar, pessoas negras não têm
 menos carteira assinada, mas são empregadoras 2,4 p.p. menos ([D5](docs/studies/D5/ficha.md)); para indígenas, a
 barreira à formalidade persiste com os controles. Dentro da mesma UF, o hiato é maior na capital ([D4](docs/studies/D4/ficha.md))
@@ -165,7 +172,9 @@ a origem vale só para quem mora com os pais (viés de corresidência medido nas
 
 Com dados do INEP e da POF: no 9º ano, estudantes negros têm proficiência 0,4 desvio-padrão abaixo dos brancos no SAEB,
 e entre um terço e metade disso persiste com o mesmo nível socioeconômico e na mesma escola ([E3](docs/studies/E3/ficha.md));
-metade dos ingressantes das federais é negra, mas em Medicina são 32% ([E6](docs/studies/E6/ficha.md)); na rede pública
+metade dos ingressantes das federais é negra ([E6](docs/studies/E6/ficha.md)), mas, entre os ingressantes do ensino
+superior com cor declarada, a proporção dos negros que entram em Medicina é cerca da metade da dos brancos (0,8% ×
+1,6% em 2023, Medicina pela CINE 0912; [EF6](docs/studies/EF6/ficha.md)); na rede pública
 do mesmo município, alunos brancos e negros estudam em escolas com a mesma infraestrutura — a diferença nacional vem de
 onde moram ([E7](docs/studies/E7/ficha.md)); e, com a mesma renda, pessoas negras têm menos carro e computador em casa
 ([H3.2](docs/studies/H3.2/ficha.md)).
@@ -178,8 +187,12 @@ onde moram ([E7](docs/studies/E7/ficha.md)); e, com a mesma renda, pessoas negra
 
 ![Censo × PNADC](docs/img/onda6_i1_censo_pnadc.png)
 
-O Censo 2022 confirma o hiato medido pela PNAD Contínua: pessoas brancas ganham cerca de 70% a mais que pessoas negras
-no trabalho (Censo: 69,7%; PNADC: 66,4%) ([I1](docs/studies/I1/ficha.md)). A PNADC não é usada para renda indígena;
+No Brasil, o Censo 2022 e a PNAD Contínua ficam a 3,3 p.p. uma da outra no hiato de renda do trabalho entre brancos e
+negros (sem diferença detectada; menor diferença detectável ≈ 6,5 p.p.); entre quem ganha até R$ 50 mil, a distância
+cai para no máximo 1,1 p.p. Pelo critério fixado antes da comparação, a validação Censo × PNADC falhou nas UFs: a
+correlação entre os estados foi 0,586, abaixo do limiar de 0,6. Corrigida pelo ruído amostral da PNADC por UF, seria
+0,78, o que não muda o resultado do critério ([I1](docs/studies/I1/ficha.md), [R8.3.4](docs/studies/R8.3.4/ficha.md)).
+A PNADC não é usada para renda indígena;
 o Censo 2022 é a referência, com detalhamento só por UF ([R8.2.9](docs/studies/R8.2.9/ficha.md)).
 
 ![Segregação e renda do setor](docs/img/onda6_d44_segregacao_renda_setor.png)
@@ -198,8 +211,13 @@ moradia, não a riqueza total).
 De um trimestre para o outro, trabalhadores negros sem carteira conseguem carteira assinada menos vezes e perdem a
 carteira um pouco mais; com as mesmas características, essas diferenças quase somem ([H4.2](docs/studies/H4.2/ficha.md)).
 
-A Lei de Cotas (Onda 5, [G1](docs/studies/G1/ficha.md)) não tem efeito afirmável com os dados públicos: a proporção de
-negros nas federais subiu junto com o registro de cor que a própria lei exigiu, e não dá para separar os dois.
+Lei de Cotas (Onda 5, [G1](docs/studies/G1/ficha.md)): contra a média de 2009–2011, a parcela de negros entre os
+ingressantes das federais tratadas mudou entre −3 e +15 p.p. em 2016–2019, conforme se contem os ingressantes sem cor
+como negros ou não; com a incerteza, o conjunto vai de −19 a +25 p.p. e inclui zero. Não é possível afirmar que a lei
+aumentou nem que não aumentou a presença negra nas federais. Antes da lei, mais da metade dos ingressantes das
+federais não tinha cor registrada; a lei mudou o registro ao mesmo tempo que as vagas, e este desenho não separa as
+duas coisas. Com estes dados, o desenho só detectaria com 80% de chance um efeito de cerca de 9 p.p. entre declarados
+e de 15 a 22 p.p. nos limites.
 
 ### O topo 10% dos negros ficou muito mais escolarizado — mas o hiato lá em cima persiste
 

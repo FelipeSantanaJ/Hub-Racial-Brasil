@@ -174,7 +174,7 @@ omitidas.
 
 ## 11. Afirmações permitidas
 
-Propostas; dependem do Felipe (§14) e do Desvio 27.
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 
 - "Idade, sexo e coorte não reduzem o hiato (log-OLS: razão 1,01; PPML: 0,99)."
 - "Para anular o hiato, uma característica omitida teria de explicar cerca de 23% da variância residual da cor e da

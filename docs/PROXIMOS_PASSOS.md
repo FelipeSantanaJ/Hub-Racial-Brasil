@@ -30,8 +30,9 @@ pedido ao IBGE em ambiente restrito (Sala de Acesso a Dados Restritos, *a confir
 
 ## 3. Feito depois do plano (20/10/2026)
 
-- **G1 — Rambachan–Roth (magnitudes relativas):** feito como análise posterior, não pré-registrada (ficha G1, 10b). O
-  efeito de 2016–2019 não resiste a violações de tendência maiores que 0,19 × a maior variação pré-lei.
+- **G1 — Rambachan–Roth (magnitudes relativas):** feito como análise posterior, não pré-registrada (ficha G1, 10b).
+  O M̄ conservador (Rambachan–Roth simplificado) saiu de publicação na Fase 4 do Rumo ao 8: ele cai mecanicamente com
+  o horizonte. O HonestDiD ficou bloqueado por ambiente (R não instalado).
 - **Gráficos da Onda 6** no deck publicado (650 slides).
 
 ## 4. Ideias que ficaram fora do plano
@@ -40,5 +41,7 @@ pedido ao IBGE em ambiente restrito (Sala de Acesso a Dados Restritos, *a confir
 
 - **G1 com o FLCI exato** de Rambachan–Roth (pacote `HonestDiD`, em R) — mais estreito que a versão conservadora.
 - **POF 2024–2025** quando o IBGE publicar (*a confirmar* data): refazer H3.2 e H3.4 e ter série de riqueza.
-- **G4 com mais unidades** (microrregiões) ou com a PNAD anual 2002–2015 (valorização forte do mínimo), para ter poder.
-- **Hiato indígena:** usar o Censo 2022 (I1) como referência em vez da PNADC em todas as peças públicas.
+- **G4 com a PNAD anual 2002–2015:** avaliado na Fase 4 do Rumo ao 8; EMD no pior caso 1,43 (> 1), segue sem poder.
+  Microrregiões não avaliadas.
+- **Hiato indígena:** feito no Rumo ao 8 (Fase 2, critério C5): a PNADC não é usada para renda indígena; o Censo 2022
+  é a referência, com detalhamento só por UF.

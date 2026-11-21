@@ -137,7 +137,7 @@ mesma convenção do `n` atual; (ii) linhas C1 do bloco C (log e R$ HB − k): C
 
 ## 11. Afirmações permitidas
 
-*Propostas; dependem da decisão do Felipe (§14).*
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 
 - "Cada célula publicada tem n efetivo de Kish de pelo menos 30 e CV de até 30% no estimando publicado; nos hiatos, o
   CV é o da razão das duas médias, e os dois grupos precisam de n efetivo ≥ 30." [VERIFICADO]

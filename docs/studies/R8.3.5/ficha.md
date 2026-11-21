@@ -145,7 +145,7 @@ comporta diferenças de ±15 p.p.).
 
 ## 11. Afirmações permitidas
 
-Propostas (aguardam o Felipe):
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 
 - "Entre trabalhadores sem carteira, a passagem para a carteira no trimestre seguinte é cerca de 2,6 a 2,8 p.p.
   menor para negros do que para brancos, com ou sem doméstico e setor público na definição (2012–2026, pessoas

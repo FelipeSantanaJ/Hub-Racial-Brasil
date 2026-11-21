@@ -305,13 +305,18 @@ associada da E8 não há teste de robustez válido, porque ela condiciona em med
 
 ## 11. Afirmações permitidas
 
-- "Entre ocupados com renda, cerca de 78% da diferença de renda (em log) entre pessoas brancas e negras está associada
-  a diferenças de instrução, território, ocupação, vínculo e horas (2025–26). Instrução, território e ocupação pesam
-  cerca de um quinto cada."
-- "Desde 2012, a diferença de instrução passou a responder por menos do hiato (de 28% para 21%) e a de ocupação por
-  mais (de 14% para 19%)."
-- "Sobra uma parte de cerca de 9 log-pontos (≈ 10% de renda) não associada às covariáveis incluídas. Ela não é
-  robusta: uma variável omitida tão associada à raça e à renda quanto o território a eliminaria."
+Redação do adendo 10B, aprovada em 21/11/2026 (§14):
+
+- "Na escala da manchete (razão de médias), cerca de 71% do hiato de renda entre brancos e negros ocupados
+  está **associado** a idade, sexo, instrução, território, horas, vínculo, ocupação e atividade (2025–26). Os
+  29% restantes equivalem a cerca de 16% de renda média e não são medida de discriminação nem de
+  sua ausência."
+- "Em médias geométricas (log), a parte associada é 78%; a escala muda a leitura em cerca de
+  7 p.p." O "78%" e o "~9 lp" só aparecem com "(médias geométricas, log-OLS)".
+- "Na escala da manchete, instrução, ocupação e vínculo são os blocos com maior parte associada. Desde 2012, a parte
+  associada à instrução caiu de 27% para 22% do hiato."
+- "Idade, sexo e coorte não reduzem o hiato; para anulá-lo, uma característica omitida teria de explicar cerca de 23%
+  da variância residual da cor e da renda."
 - "Entre todos os adultos, a menor ocupação de pessoas negras (2 p.p.) desaparece — e se inverte — quando se comparam
   pessoas com a mesma idade, sexo, instrução e lugar."
 

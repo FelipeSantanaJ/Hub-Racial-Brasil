@@ -132,7 +132,7 @@ células por desfecho, máx. |dif| 4e-13; EP do agregado pós pela função de i
 
 ## 11. Afirmações permitidas
 
-(Proposta, aguarda o Felipe.)
+Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 
 - "Com a data em que cada instituição passou a ter reserva étnica, a % de negros entre ingressantes ficou entre −6 e
   +16 p.p. em relação aos três anos antes da adoção, dependendo de como se contam os sem cor; o conjunto inclui zero."
