@@ -1,0 +1,83 @@
+{
+ "dominios": 7312,
+ "publicaveis": 6732,
+ "nao_publicaveis": 580,
+ "por_tabela": {
+  "alfabetizacao": {
+   "dominios": 174,
+   "publicaveis": 174
+  },
+  "desalento_subutilizacao": {
+   "dominios": 174,
+   "publicaveis": 163
+  },
+  "escolaridade": {
+   "dominios": 42,
+   "publicaveis": 42
+  },
+  "horas_trabalhadas": {
+   "dominios": 174,
+   "publicaveis": 174
+  },
+  "informalidade": {
+   "dominios": 174,
+   "publicaveis": 174
+  },
+  "renda": {
+   "dominios": 2046,
+   "publicaveis": 1999
+  },
+  "renda_completa": {
+   "dominios": 112,
+   "publicaveis": 106
+  },
+  "renda_completa_geracao": {
+   "dominios": 258,
+   "publicaveis": 169
+  },
+  "renda_multidimensional_faixa": {
+   "dominios": 527,
+   "publicaveis": 435
+  },
+  "renda_multidimensional_geracao": {
+   "dominios": 280,
+   "publicaveis": 234
+  },
+  "renda_por_escolaridade": {
+   "dominios": 2072,
+   "publicaveis": 1878
+  },
+  "renda_por_geracao": {
+   "dominios": 1105,
+   "publicaveis": 1068
+  },
+  "sobrequalificacao": {
+   "dominios": 174,
+   "publicaveis": 116
+  }
+ },
+ "testes": [
+  {
+   "teste": "T1",
+   "n": 7312,
+   "max_dif_rel": 6.10009452072803e-15,
+   "tolerancia": 1e-09,
+   "falhas": 0,
+   "exemplos": [],
+   "passou": true
+  },
+  {
+   "teste": "T2",
+   "n": 172,
+   "max_dif_n_kish_rel": 5.408632071894448e-16,
+   "max_dif_cv": 8.326672684688674e-17,
+   "tolerancias": [
+    1e-09,
+    1e-06
+   ],
+   "falhas": 0,
+   "exemplos": [],
+   "passou": true
+  }
+ ]
+}
