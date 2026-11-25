@@ -34,34 +34,52 @@ def _limpar(ax):
         ax.spines[lado].set_visible(False)
 
 
-def grafico_b1_degraus() -> None:
-    """B1: série do hiato P1 e P4 (Branca × Negra) com a reta simples e o ajuste com degraus."""
-    s = c5.ler("sensibilidade_hiato_populacao")
-    deg = pd.read_parquet(P / "b1_degraus_hiato.parquet")
+def _joinpoint_r813(serie: str) -> tuple[pd.DataFrame, list[str]]:
+    """Série e ajuste joinpoint da R8.1.3 (forma escolhida: rampa; Fase 1). Nós lidos de
+    docs/auditoria/r8_quebra_formas.csv (modelo iv); ajuste refeito por mínimos quadrados e conferido
+    contra a SSR gravada pelo r8_quebra (diferença relativa ≤ 1e-9, senão erro)."""
+    import re
+
+    from src.auditoria import r8_quebra as rq
+
+    s = rq.series()[serie]
+    f = pd.read_csv(g.REPO_ROOT / "docs" / "auditoria" / "r8_quebra_formas.csv")
+    lin = f[(f["serie"] == serie) & (f["modelo"] == "iv")].iloc[0]
+    nos = re.findall(r"\d{4}T\d", lin["descricao"])
+    rot = [rq.rotulo(a, b) for a, b in zip(s["ano"], s["trimestre"])]
+    t = np.arange(len(s), dtype=float)
+    X = np.column_stack([np.ones_like(t), t] + [np.maximum(t - rot.index(k), 0) for k in nos])
+    y = s["valor"].to_numpy(float)
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    ajuste = X @ beta
+    ssr = float(((y - ajuste) ** 2).sum())
+    if abs(ssr - lin["ssr"]) / lin["ssr"] > 1e-9:
+        raise ValueError(f"ajuste joinpoint de {serie} não bate com r8_quebra_formas.csv: {ssr} × {lin['ssr']}")
+    return s.assign(ajuste=ajuste), nos
+
+
+def grafico_b1_rampa() -> None:
+    """B1 (leitura da R8.1.3, Fase 8 8.2 iii): hiato P1 e P4 (Branca × Negra) com o ajuste joinpoint — a queda
+    é uma rampa ao longo de 2021, não um degrau em 2022."""
     fig, ax = g._novo_eixo(figsize=(11, 5.6))
     g.marcar_quebras(ax)
-    for popn, cor, rot in (("P1", g.COR_BRANCA, "Ocupados com renda (P1)"), ("P4", COR_P4, "Todos os adultos (P4)")):
-        x = s[(s["populacao"] == popn) & (s["comparacao"] == "Branca × Negra")].sort_values(["ano", "trimestre"])
-        d = _data(x)
-        ax.plot(d, x["hiato_percentual"], color=cor, lw=1.6, alpha=0.9, label=rot)
-        # ajuste com tendência + degraus (coeficientes do b1_degraus_hiato)
-        serie = f"{popn} · Branca × Negra"
-        c = deg[(deg["serie"] == serie) & (deg["metrica"] == "hiato_pct")].set_index("termo")["estimativa"]
-        t = tendencia.tempo_anos(x["ano"], x["trimestre"])
-        y = x["hiato_percentual"].to_numpy()
-        base = y.mean() - c["inclinacao_por_ano"] * (t - t.mean()).mean()
-        ajuste = base + c["inclinacao_por_ano"] * (t - t.mean())
-        for k, (a, q) in {"2015T1": (2015, 1), "2020T1": (2020, 1), "2022T1": (2022, 1)}.items():
-            ajuste = ajuste + c[f"degrau_{k}"] * ((x["ano"] * 10 + x["trimestre"]) >= a * 10 + q).to_numpy()
-        ajuste = ajuste + (y - ajuste).mean()
-        ax.step(d, ajuste, where="post", color=cor, lw=2.4, ls="--")
+    for serie, cor, rot in (("P1 · Branca × Negra · hiato_pct", g.COR_BRANCA, "Ocupados com renda (P1)"),
+                            ("P4 · Branca × Negra · hiato_pct", COR_P4, "Todos os adultos (P4)")):
+        s, nos = _joinpoint_r813(serie)
+        d = _data(s)
+        ax.plot(d, s["valor"], color=cor, lw=1.4, alpha=0.75, label=rot)
+        ax.plot(d, s["ajuste"], color=cor, lw=2.4, ls="--")
+        for k in nos:
+            i = [f"{a}T{b}" for a, b in zip(s["ano"], s["trimestre"])].index(k)
+            ax.plot(d.iloc[i], s["ajuste"].iloc[i], "o", color=cor, ms=5, zorder=4)
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
     ax.legend(loc="lower left", frameon=False, fontsize=9.5)
-    g._titulo(ax, "O hiato caiu em degrau depois da pandemia, não em tendência contínua",
-              "Hiato % Branca × Negra · tracejado = tendência comum + degraus em 2015, 2020 e 2022 (EP EWC) · 18+")
+    g._titulo(ax, "O hiato caiu cerca de 10 p.p. ao longo de 2021, numa queda gradual de cerca de um ano",
+              "Hiato % Branca × Negra, 18+ · tracejado = ajuste por segmentos, nós (●) estimados · "
+              "P1: estável em 2012–2020; depois de 2021, sem tendência detectada")
     g._rodape(fig)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
-    g._salvar(fig, "onda2_b1_degraus_hiato.png")
+    g._salvar(fig, "onda2_b1_rampa_hiato.png")
 
 
 def grafico_b3_quantis() -> None:
@@ -253,7 +271,7 @@ def grafico_c5_domestico() -> None:
 
 def main() -> None:
     pg.definir_modo("aplicar")  # só marcas da própria linha (C1, C3, C5); 8.2 i
-    for f in (grafico_b1_degraus, grafico_b3_quantis, grafico_b4_coortes, grafico_b6_projecao, grafico_c1_celulas,
+    for f in (grafico_b1_rampa, grafico_b3_quantis, grafico_b4_coortes, grafico_b6_projecao, grafico_c1_celulas,
               grafico_c3_shapley, grafico_c4_maternidade, grafico_c5_domestico):
         try:
             f()
