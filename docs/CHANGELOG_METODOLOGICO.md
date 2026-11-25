@@ -5,6 +5,100 @@ calculá-lo: data, o quê, por quê, impacto. Mais recente primeiro.
 
 ---
 
+<!-- r8f8:changelog:inicio -->
+## 25/11/2026 — Rumo ao 8 (Fases 0–8): defeitos corrigidos e números antes e depois (branch `rumo8/fase8`)
+
+Plano em `docs/rumo8/`; relatórios e verificações por fase em `docs/auditoria/relatorio_fase<N>.md` e `verificacoes_fase<N>.md`. Gerado por `src/auditoria/r8_f8_changelog.py`: as tabelas abaixo são cópia dos relatórios aprovados pelo Felipe; nenhum número foi digitado.
+
+### Os 10 defeitos da revisão externa (anexo A) e onde foram tratados
+
+| # | Defeito | Fase | Correção |
+|---|---|---|---|
+| 1 | Data e forma da queda do hiato escolhidas, não estimadas; teste de quebra sobredimensionado | 1 | data estimada, forma = rampa em 2021; crítico simulado (R8.1.3) |
+| 2 | G1 contra a base 2012, sem a média pré-lei; EMD subestimado | 4 | contraste contra a média 2009–2011, EMD com EP realizado, retrodesign (R8.4.1) |
+| 3 | Regra do G1 assimétrica; M̄ não interpretável | 4 | critério C3 por identificação parcial, [Y1b, Y1c] sempre juntos; M̄ retirado; HonestDiD bloqueado por ambiente (R8.4.5) |
+| 4 | Decomposição num estimando diferente do da manchete | 3 | PPML e log-OLS lado a lado, escala dita (R8.3.1) |
+| 5 | Reclassificação racial sem limites | 2 | taxa de troca medida no painel e tabela de limites (R8.2.x) |
+| 6 | EP sem validação independente; CR1 incompleto | 1 | replicados do IBGE em 3 trimestres (R8.1.1); CR1 completo |
+| 7 | Mediadoras usadas como controles (Oster, Cinelli–Hazlett, E3 com INSE individual) | 3 | sensibilidade só com pré-tratamento; E3 com INSE da escola (R8.3.2, R8.3.3) |
+| 8 | Proveniência "-modificado", CI só sintético, filtros sem teste, Theil divergente | 1 | árvore limpa em todos os parquets; golden com microdado real; testes de ingestão; Theil documentado |
+| 9 | Células finas publicadas; renda indígena da PNADC sem explicação | 2, 3, 8 | regra n_kish ≥ 30 + CV (R8.3.8) aplicada também aos gráficos; critério C5: renda indígena só pelo Censo |
+| 10 | Critérios pré-registrados reinterpretados; especificações fora do FDR | 1, 3 | registro global de especificações e testes; I1 "refutada pelo critério" (R8.3.4) |
+
+### Fase 1 — inferência e engenharia
+
+<!-- lint-ok-inicio: tabela antes/depois copiada do relatório aprovado da Fase 1; a coluna Antes cita o número antigo, corrigido na coluna Depois -->
+| Tabela | Antes | Depois | Por quê |
+|---|---|---|---|
+| `b1_degraus_hiato`, P1 B×N degrau 2022T1 | −5,0 (IC −6,8 a −3,1; q 0,003) | −5,0 (IC **−9,0 a −0,9**; q **0,064**) | crítico simulado |
+| `b1_degraus_hiato`, P4 B×N degrau 2022T1 | −10,3 (−16,9 a −3,6) | −10,3 (**−24,8 a 4,3**) | idem |
+| `b1_degraus_hiato`, significativos (54 degraus) | 18 nominal / 14 FDR | 2 / 0 | idem |
+| G1 Y1 2016–19, EP | 3,10 | 3,25 | CR1 completo (1.2) |
+| `c4_penalidade_maternidade`, EP na faixa 35–44 | — | razão novo/antigo de 0,52 a 1,05 (Indígena); 0,98 a 1,06 nos demais grupos | o parquet antigo saiu de código não commitado, 2 min antes de d9fe2ad; a ficha C4 não muda no arredondamento |
+| todas as demais | — | iguais (≤ 1e-9) | regeneração com árvore limpa |
+<!-- lint-ok-fim -->
+
+### Fase 2 — estimando, população e rivais da queda de 2021
+
+Critérios do anexo C:
+
+| Critério | Resultado |
+|---|---|
+| **C1, queda** | **Manchete mantida com par de contexto.** Faixa 8,08 a 12,48 p.p.; IC 3,09 a 17,20 |
+| **C1, composição** | **Não dispara.** Parcela 17,8% (IC −15,8 a 35,9) |
+| **C5, Indígena** | **Dispara. PNADC fora de toda peça sobre renda indígena.** Resíduo 12,2 (IC 1,1 a 23,3) |
+
+| Número | Antes | Depois |
+|---|---|---|
+| Queda 2012T1→2026T2 | 8,6 p.p., sem faixa | faixa 8,1 a 12,5; IC 3,1 a 17,2 |
+| Cenário de troca (Passada A) | 2,5 p.p. = −5,9 p.p. | taxa medida com ressalvas; efeito de 9,9 a 2,1 p.p. de queda com t = 3, conforme a seleção |
+| Hiato Branca × Indígena na PNADC | 40% | fora de peças (12 trimestres: 67,4) |
+| "Negra" como grupo único | queda de 8,6 | Preta −0,2, Parda 10,7 |
+
+### Fase 3 — decomposição, mediadoras e escala
+
+| Número | Antes | Depois |
+|---|---|---|
+| Parte associada às covariáveis (D1, 2025–26) | 77,9% (log, sem dizer a escala) | 70,6% na escala da manchete; 77,9% em log |
+| Parte não associada | "~9 lp, ≈ 10% de renda" | 16,2% de renda média (PPML); 9,9% (log) |
+| Território no hiato | 20,4% (log, Shapley) | 10,1% (PPML, Shapley) |
+| Robustez a omitidas | Oster/C-H com mediadoras (D1.4): "não robusta" | sem teste válido para a sobra; hiato bruto: RV 22,6%, δ < 0 |
+| E3, 9º LP (DP) | + INSE do aluno 0,286; "H2 refutada" | + INSE da escola 0,207; não distinguível de metade |
+| I1 | "confirmada no Brasil, refutada nas UFs" | refutada pelo critério |
+| H3.4 × inventário | não validado | bens duráveis 1,63 × moradia 2,03 |
+| D4.4 | um D (setor) | três escalas: 0,179 / 0,076 / 0,065 |
+| Células publicáveis | 883.099 | 809.946 (saem 72.519 por n_kish e 634 só pelo CV) |
+| Passada A, Indígena/Amarela × UF | 24 aprovadas, 9 com n_kish < 30 | 15 aprovadas (exploratório; fora de tabela publicada) |
+
+### Fase 4 — desenho causal (G1)
+
+| Número | Antes (G1/G4 publicados) | Depois |
+|---|---|---|
+| Y1, 2016–2019 | +9,0 (2,7 a 15,4) (base 2012) | +4,9 (−1,4 a 11,1) (média 2009–2011) |
+| Y1b / Y1c | −5,0 / 17,5 (base 2012) | −3,4 / 14,6; com IC, de −19 a +25 p.p. |
+| Y3 | −22,5 | −18,1 |
+| Regra | "não afirma efeito" (assimétrica) | C3 por identificação parcial: saída C |
+| EMD de Y1 | 8,5 (simulação da G6) | 8,9 (EP realizado); limites 14,6 e 22,4 |
+| Robustez a tendências | M̄ de ruptura 0,19 na ficha (0,17 na tabela regenerada com o CR1 completo da Fase 1) | retirado; HonestDiD bloqueado |
+| CS, média pós-adoção, Y1 | 8,7 ("ainda não", g−1) | 9,6 (média pré-adoção), sempre com Y1b e Y1c |
+| G4, EMD pior caso | 3,41 (PNADC) | 1,43 (PNAD anual) |
+
+### Fases 5 e 6 — estudos novos
+
+Trilha educacional (EF1–EF8) e saúde, habitação e violência (SA0–SA3, HB0–HB3, VI0–VI2) não substituem números publicados; resultados em `relatorio_fase5.md` e `relatorio_fase6.md`. As fichas da Fase 6 não viram conteúdo até decisão do Felipe. Fase 7 bloqueada por dado (só dados públicos, decisão de 21/11/2026).
+
+### Fase 8 — gráficos e textos públicos
+
+- Regra de precisão (n_kish ≥ 30 e CV) aplicada ao ponto plotado: 24.974 pontos registrados, 950 não publicáveis, suprimidos nos gráficos (testes T1–T4 passam).
+- Critério C5 nos gráficos: domínios de renda indígena da PNADC saem (gráficos da Fase 1: 7.312 → 5.905; árvore: 30.976 → 21.209); Branca e Negra idênticos. 15 imagens seguem citando Indígena, todas fora da renda da PNADC.
+- 87 imagens removidas na regeneração de árvore limpa (`9bbd53d`); B1 passa a mostrar a rampa (`onda2_b1_rampa_hiato.png`) e G1 os dois limites (`onda5_g1_limites.png`).
+- Textos públicos com as frases aprovadas na §11 das fichas; lint de frases proibidas no CI (`tests/test_frases_proibidas.py`, regras em `tests/frases_proibidas.toml`).
+- Estado de publicação das 48 fichas do Rumo ao 8 no `docs/studies/INDICE.md` (Desvio 78).
+
+---
+
+<!-- r8f8:changelog:fim -->
+
 ## 14/11/2026 — Rumo ao 8, Fase 3, R8.3.8: supressão por n efetivo de Kish e CV do estimando (branch `rumo8/fase3`)
 
 - **Regra nova** (`src/inference/precisao.py`; ficha `docs/studies/R8.3.8/ficha.md`): publicável ⇔ n_kish ≥ 30 no
