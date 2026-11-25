@@ -1,0 +1,23 @@
+{
+ "graficos_fase1": {
+  "antigo": 7312,
+  "novo": 5905,
+  "novos_fora_do_antigo": 0,
+  "indigena_renda_no_novo": 0,
+  "indigena_nao_renda_no_novo": 246,
+  "sumiram": 1407,
+  "sumiram_sem_indigena": 0,
+  "branca_negra_iguais": true
+ },
+ "graficos_arvore": {
+  "antigo": 30976,
+  "novo": 21209,
+  "novos_fora_do_antigo": 0,
+  "indigena_renda_no_novo": 0,
+  "indigena_nao_renda_no_novo": 0,
+  "sumiram": 9767,
+  "sumiram_sem_indigena": 0,
+  "branca_negra_iguais": true
+ },
+ "passou": true
+}
