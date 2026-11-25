@@ -6,7 +6,7 @@
 | Onda | Rumo ao 8, Fase 5 |
 | Responsável | Felipe Santana (execução: Claude Code) |
 | Criada em / atualizada em | 2026-11-15 / 2026-11-15 |
-| Estado de publicação | **Bloqueado** (pré-registro); fluxo individual por raça **Bloqueado (por dado)** (Desvio 38) |
+| Estado de publicação | **Aprovado com ressalvas** (§11 aprovada pelo Felipe; ver §14); fluxo individual por raça **Bloqueado (por dado)** (Desvio 38) |
 | PR | `rumo8/fase5` |
 
 > Seções 1–9 e 12 escritas **antes** de rodar (15/11/2026). Desenho fixado pela decisão do Felipe no Desvio 38

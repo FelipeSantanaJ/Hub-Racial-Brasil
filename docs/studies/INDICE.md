@@ -58,5 +58,65 @@ de publicação. Estudos entram aqui quando a ficha é criada, não quando o res
 | H3.4 | Riqueza imobiliária por raça (aluguel estimado da POF), com intervalo | D/C | 6 | Aprovado com ressalvas | [H3.4/ficha.md](H3.4/ficha.md) | Onda 6 |
 | H4.2 | Transições trimestrais: desemprego → emprego, carteira (painel da PNADC) | C | 6 | Aprovado com ressalvas | [H4.2/ficha.md](H4.2/ficha.md) | Onda 6 |
 
+<!-- r8f8:indice:inicio -->
+## Rumo ao 8 (auditoria e estudos novos, 01–21/11/2026)
+
+Fichas pré-registradas no plano [`docs/rumo8/`](../rumo8/LEIA-ME.md). As `R8.*` refazem ou auditam estudos da tabela acima (coluna "Relaciona-se a"); o estado desses estudos não muda por elas — o que muda é o texto permitido, na §11 de cada ficha. EF = trilha educacional (Fase 5); SA, HB, VI = saúde, habitação e violência (Fase 6). "Sem conteúdo": não vira conteúdo até decisão do Felipe (aprovação da Fase 6, 21/11/2026).
+
+Gerado por `src/auditoria/r8_f8_status.py` (não editar à mão).
+
+| ID | Pergunta (resumo) | Fase | Estado | Ficha | Relaciona-se a |
+|---|---|---|---|---|---|
+| R8.1.1 | O EP de Taylor (Estrato/UPA) bate com o EP de pesos replicados do IBGE? | 1 | Aprovado com ressalvas | [R8.1.1/ficha.md](R8.1.1/ficha.md) | — |
+| R8.1.3 | Tamanho do teste de degraus, data e forma da queda do hiato | 1 | Aprovado com ressalvas | [R8.1.3/ficha.md](R8.1.3/ficha.md) | [B1](B1/ficha.md) |
+| R8.1.6 | Reimplementação independente das estatísticas centrais e auditoria do SQL | 1 | Aprovado com ressalvas | [R8.1.6/ficha.md](R8.1.6/ficha.md) | — |
+| R8.2.0 | Critério de manchete C1: a queda do hiato de 2012T1 a 2026T2 | 2 | Aprovado com ressalvas | [R8.2.0/ficha.md](R8.2.0/ficha.md) | — |
+| R8.2.1 | Quem respondeu renda? Não resposta de rendimento por raça e trimestre | 2 | Aprovado com ressalvas | [R8.2.1/ficha.md](R8.2.1/ficha.md) | — |
+| R8.2.2 | A troca de coleta (presencial, telefone, retorno) mudou a amostra ou a declaração? | 2 | Aprovado com ressalvas | [R8.2.2/ficha.md](R8.2.2/ficha.md) | — |
+| R8.2.3 | Composição × renda na queda de 2020T3 a 2021T4 | 2 | Aprovado com ressalvas | [R8.2.3/ficha.md](R8.2.3/ficha.md) | — |
+| R8.2.4 | Reclassificação racial medida no painel e limites do hiato | 2 | Aprovado com ressalvas | [R8.2.4/ficha.md](R8.2.4/ficha.md) | — |
+| R8.2.5 | Vintage de pesos: distribuição entre grupos | 2 | Aprovado com ressalvas | [R8.2.5/ficha.md](R8.2.5/ficha.md) | — |
+| R8.2.6 | Nivelamento por baixo na janela 2020T3→2021T4 | 2 | Aprovado com ressalvas | [R8.2.6/ficha.md](R8.2.6/ficha.md) | — |
+| R8.2.7 | Medida de renda: habitual × efetiva, principal × todos, topo | 2 | Aprovado com ressalvas | [R8.2.7/ficha.md](R8.2.7/ficha.md) | — |
+| R8.2.8 | Universo VD4016 > 0: grade de sensibilidade, Manski e imputação | 2 | Aprovado com ressalvas | [R8.2.8/ficha.md](R8.2.8/ficha.md) | [S1.3](S1.3/ficha.md) |
+| R8.2.9 | Indígena: 117% no Censo × 40% na PNADC | 2 | Aprovado com ressalvas | [R8.2.9/ficha.md](R8.2.9/ficha.md) | — |
+| R8.2.10 | Preta × Parda: o agrupamento "Negra" esconde algo? | 2 | Aprovado com ressalvas | [R8.2.10/ficha.md](R8.2.10/ficha.md) | — |
+| R8.2.11 | Quebra de regime na coleta (2020–2021): ela mexe na queda do hiato? | 2 | Aprovado com ressalvas (exploratória) | [R8.2.11/ficha.md](R8.2.11/ficha.md) | — |
+| R8.3.1 | D1 na escala da manchete: PPML e log-OLS lado a lado | 3 | Aprovado com ressalvas | [R8.3.1/ficha.md](R8.3.1/ficha.md) | [D1](D1/ficha.md) |
+| R8.3.2 | Sensibilidade a omitidas só com pré-tratamento; mediadoras como decomposição descritiva | 3 | Aprovado com ressalvas | [R8.3.2/ficha.md](R8.3.2/ficha.md) | — |
+| R8.3.3 | E3 (SAEB) com o contexto socioeconômico da escola: razões como limites | 3 | Aprovado com ressalvas | [R8.3.3/ficha.md](R8.3.3/ficha.md) | [E3](E3/ficha.md) |
+| R8.3.4 | I1: o critério que falhou, a correlação disatenuada e os cortes de renda | 3 | Aprovado com ressalvas | [R8.3.4/ficha.md](R8.3.4/ficha.md) | [I1](I1/ficha.md) |
+| R8.3.5 | H4.2: formalização com doméstico e público, e limites de Manski para o atrito | 3 | Aprovado com ressalvas | [R8.3.5/ficha.md](R8.3.5/ficha.md) | [H4.2](H4.2/ficha.md) |
+| R8.3.6 | H3.4: validação da razão de riqueza com o inventário de bens duráveis da POF | 3 | Aprovado com ressalvas | [R8.3.6/ficha.md](R8.3.6/ficha.md) | [H3.4](H3.4/ficha.md) |
+| R8.3.7 | D4.4 em três escalas: setor, subdistrito, distrito | 3 | Aprovado com ressalvas | [R8.3.7/ficha.md](R8.3.7/ficha.md) | [D4.4](D4.4/ficha.md) |
+| R8.3.8 | Supressão por n efetivo de Kish e CV do estimando publicado | 3 | Aprovado com ressalvas | [R8.3.8/ficha.md](R8.3.8/ficha.md) | — |
+| R8.4.1 | G1 por identificação parcial: média pré-lei, limites [Y1b, Y1c], curva de poder da regra e retrodesign | 4 | Aprovado com ressalvas | [R8.4.1/ficha.md](R8.4.1/ficha.md) | [G1](G1/ficha.md) |
+| R8.4.4 | G1 escalonado: Callaway–Sant'Anna como co-principal | 4 | Aprovado com ressalvas | [R8.4.4/ficha.md](R8.4.4/ficha.md) | [G1](G1/ficha.md) |
+| R8.4.5 | G1: HonestDiD (suavidade e magnitudes relativas) no lugar do M̄ conservador | 4 | Bloqueado (por ambiente) | [R8.4.5/ficha.md](R8.4.5/ficha.md) | [G1](G1/ficha.md) |
+| R8.4.6 | G1 dose-resposta: o ΔY1 das tratadas acompanha a queda de não declarados ou a reserva étnica? | 4 | Aprovado com ressalvas | [R8.4.6/ficha.md](R8.4.6/ficha.md) | [G1](G1/ficha.md) |
+| R8.4.7 | G1: sensibilidade (leave-one-out, limiar, pesos) | 4 | Aprovado com ressalvas | [R8.4.7/ficha.md](R8.4.7/ficha.md) | [G1](G1/ficha.md) |
+| R8.4.9 | G4: a PNAD anual 2002–2015 dá poder ao desenho do salário mínimo? | 4 | Bloqueado (por poder) | [R8.4.9/ficha.md](R8.4.9/ficha.md) | [G4](G4/ficha.md), [G6](G6/ficha.md) |
+| EF1 | Trilha educacional: em que elo a diferença Branca × Negra se forma (níveis × transições) | 5 | Aprovado com ressalvas | [EF1/ficha.md](EF1/ficha.md) | — |
+| EF2 | Trabalho precoce e a escolha estudar × trabalhar (14–19 anos) | 5 | Aprovado com ressalvas | [EF2/ficha.md](EF2/ficha.md) | — |
+| EF3 | Fluxo escolar: em que série o atraso aparece e onde ele se concentra | 5 | Aprovado com ressalvas; fluxo individual Bloqueado (por dado) | [EF3/ficha.md](EF3/ficha.md) | — |
+| EF4 | Origem e território: a diferença de escolaridade persiste com a mesma origem? | 5 | Aprovado com ressalvas | [EF4/ficha.md](EF4/ficha.md) | — |
+| EF5 | Hipóteses rivais e complementares da diferença de escolaridade (R1–R6) | 5 | Aprovado com ressalvas | [EF5/ficha.md](EF5/ficha.md) | — |
+| EF6 | Superior: a diferença é de acesso, de tipo de curso/IES ou de evasão? | 5 | Aprovado com ressalvas | [EF6/ficha.md](EF6/ficha.md) | — |
+| EF7 | Da escola ao salário: quanto da trilha chega ao hiato de renda | 5 | Aprovado com ressalvas | [EF7/ficha.md](EF7/ficha.md) | — |
+| EF8 | Síntese: mapa do funil educacional e pontos de parada | 5 | Aprovado com ressalvas | [EF8/ficha.md](EF8/ficha.md) | — |
+| SA0 | Qualidade do campo raça nas fontes de saúde (SIM, SINASC, PNS) | 6 | Aprovado com ressalvas · sem conteúdo | [SA0/ficha.md](SA0/ficha.md) | — |
+| SA1 | Mortalidade por raça, padronizada por idade e sexo (SIM × Censo 2022) | 6 | Aprovado com ressalvas · sem conteúdo | [SA1/ficha.md](SA1/ficha.md) | — |
+| SA2 | Mortalidade infantil, materna e pré-natal por raça (SIM e SINASC) | 6 | Aprovado com ressalvas · sem conteúdo | [SA2/ficha.md](SA2/ficha.md) | — |
+| SA3 | Acesso à saúde e autoavaliação por raça (PNS 2013 e 2019) | 6 | Aprovado com ressalvas · sem conteúdo | [SA3/ficha.md](SA3/ficha.md) | — |
+| HB0 | Qualidade do campo raça nas fontes de habitação (PNADC Visita 1, Censo 2022) | 6 | Aprovado com ressalvas · sem conteúdo | [HB0/ficha.md](HB0/ficha.md) | — |
+| HB1 | Revisão de `agregacoes_habitacao.py` (PNADC Visita 1) pelas regras 5 e 6 | 6 | Aprovado com ressalvas · sem conteúdo | [HB1/ficha.md](HB1/ficha.md) | — |
+| HB2 | Condições do domicílio por raça do responsável (Censo 2022) | 6 | Aprovado com ressalvas · sem conteúdo | [HB2/ficha.md](HB2/ficha.md) | — |
+| HB3 | Condição física do domicílio e riqueza imobiliária (POF 2017–18), sem dupla contagem | 6 | Aprovado com ressalvas · sem conteúdo | [HB3/ficha.md](HB3/ficha.md) | — |
+| VI0 | Qualidade do campo raça nos óbitos por violência (SIM) | 6 | Aprovado com ressalvas · sem conteúdo | [VI0/ficha.md](VI0/ficha.md) | — |
+| VI1 | Homicídio por raça, idade e UF (SIM × Censo 2022); óbitos por intervenção legal | 6 | Aprovado com ressalvas · sem conteúdo | [VI1/ficha.md](VI1/ficha.md) | — |
+| VI2 | Homicídio de jovens 15–29 e a trilha educacional (ligação descritiva com EF5 R2) | 6 | Aprovado com ressalvas · sem conteúdo | [VI2/ficha.md](VI2/ficha.md) | — |
+
+<!-- r8f8:indice:fim -->
+
 O que já existe no Hub e a qual pergunta corresponde está em
 [`docs/auditoria/mapa_cobertura_plano.md`](../auditoria/mapa_cobertura_plano.md).

@@ -6,7 +6,7 @@
 | Onda | Rumo ao 8, Fase 1 |
 | Responsável | Felipe Santana (execução: Claude Code) |
 | Criada em / atualizada em | 2026-11-01 / 2026-11-01 |
-| Estado de publicação | **Bloqueado** (pré-registro; aguarda resultado e aprovação do Felipe) |
+| Estado de publicação | **Aprovado com ressalvas** (§11 aprovada pelo Felipe; ver §14) |
 | PR | `rumo8/fase1` |
 
 > Seções 1–9 escritas **antes** de rodar qualquer simulação ou varredura de datas nesta fase (01/11/2026).

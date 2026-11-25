@@ -6,7 +6,7 @@
 | Onda | Rumo ao 8, depois da Fase 2 (antes da Fase 3) |
 | Responsável | Felipe Santana (execução: Claude Code) |
 | Criada em / atualizada em | 2026-11-13 / 2026-11-13 |
-| Estado de publicação | **Bloqueado** (pré-registro) |
+| Estado de publicação | **Aprovado com ressalvas** (§11 aprovada pelo Felipe; ver §14); exploratória (Desvio 23) |
 | PR | `rumo8/fase2` |
 
 > **Exploratória.** As seções 1–9 foram escritas antes de rodar, mas **depois** de ver a quebra (`r8_f2_repeticao_exploratorio.csv`, 2018T1 em diante): a renda nominal idêntica entre entrevistas foi de ~36% a ~78% e voltou a ~31%; a ocupação igual, de ~67% a ~84% e voltou a ~65%; a cor/raça igual foi de ~84% a ~98% e **não voltou**; a % Branca em 18+ cai 5,8 p.p. até 2019T4 e para (42,66 → 42,65). Também conheço as médias de H por período (74,25; 70,87; 65,83). Por isso, tudo aqui fica fora do FDR confirmatório (00_MESTRE, regra 7) e nenhum resultado muda sozinho uma manchete.
@@ -164,3 +164,4 @@ H = razão de médias − 1, P1, Branca × Negra (Preta + Parda), `V1028`; D em 
 ## 14. Decisões do Felipe
 
 - 13/11/2026: "então, pode abrir" — ficha aberta como exploratória (Desvio 23).
+- 25/11/2026: "Aprovo as duas" (25/11/2026, resposta à pergunta sobre a §11 de R8.1.1 e R8.2.11) — §11 aprovada como redigida; a ficha segue exploratória (Desvio 23).

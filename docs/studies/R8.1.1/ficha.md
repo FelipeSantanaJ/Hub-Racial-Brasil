@@ -6,7 +6,7 @@
 | Onda | Rumo ao 8, Fase 1 |
 | Responsável | Felipe Santana (execução: Claude Code) |
 | Criada em / atualizada em | 2026-11-01 / 2026-11-01 |
-| Estado de publicação | **Bloqueado** (pré-registro; aguarda resultado e aprovação do Felipe) |
+| Estado de publicação | **Aprovado com ressalvas** (§11 aprovada pelo Felipe; ver §14) |
 | PR | `rumo8/fase1` |
 
 > Seções 1–9 escritas **antes** de extrair os replicados e de calcular qualquer EP por replicados (01/11/2026).
@@ -167,3 +167,4 @@ Verificações independentes (regra 3): EP Taylor do Hub × reimplementação do
 ## 14. Decisões do Felipe
 
 *(preenchido só com o que o Felipe disser)*
+- 25/11/2026: "Aprovo as duas" (25/11/2026, resposta à pergunta sobre a §11 de R8.1.1 e R8.2.11) — §11 aprovada como redigida.

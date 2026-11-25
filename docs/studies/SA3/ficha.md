@@ -6,7 +6,7 @@
 | Onda | Rumo ao 8, Fase 6 |
 | Responsável | Felipe Santana (execução: Claude Code) |
 | Criada em / atualizada em | 2026-11-20 / 2026-11-20 |
-| Estado de publicação | **Bloqueado** (pré-registro) |
+| Estado de publicação | **Aprovado com ressalvas** (§11 aprovada pelo Felipe; ver §14); não vira conteúdo até decisão do Felipe (aprovação da Fase 6, 21/11/2026) |
 | PR | `rumo8/fase6` |
 
 > Seções 1–9 e 12 escritas **antes** de baixar a PNS (20/11/2026). Edições 2013 e 2019 (Desvio 55, aceito). Os nomes de

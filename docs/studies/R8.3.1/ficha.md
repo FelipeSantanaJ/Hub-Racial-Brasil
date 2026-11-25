@@ -6,7 +6,7 @@
 | Onda | Rumo ao 8, Fase 3 |
 | Responsável | Felipe Santana (execução: Claude Code) |
 | Criada em / atualizada em | 2026-11-13 / 2026-11-13 |
-| Estado de publicação | **Bloqueado** (pré-registro) |
+| Estado de publicação | **Aprovado com ressalvas** (§11 aprovada pelo Felipe; ver §14) |
 | PR | `rumo8/fase3` |
 
 > Seções 1–9 escritas **antes** de rodar qualquer análise da Fase 3 (13/11/2026).

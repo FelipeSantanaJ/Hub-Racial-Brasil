@@ -6,7 +6,7 @@
 | Onda | Rumo ao 8, Fase 1 |
 | Responsável | Felipe Santana (execução: Claude Code) |
 | Criada em / atualizada em | 2026-11-01 / 2026-11-01 |
-| Estado de publicação | **Bloqueado** (pré-registro; aguarda resultado e aprovação do Felipe) |
+| Estado de publicação | **Aprovado com ressalvas** (§11 aprovada pelo Felipe; ver §14) |
 | PR | `rumo8/fase1` |
 
 > Seções 1–9 escritas **antes** de escrever a reimplementação e **antes de ler** `src/processing/agregacoes_pnadc.py`
