@@ -54,3 +54,19 @@ Pontos do T3:
 
 T4: `tests/test_precisao_graficos.py` (ponto com n_kish < 30 mascarado; publicável não; modo aplicar sem parquet falha; suavização não muda valor; `mascarar_linhas`: marca da própria linha, marca nula ou ausente falha).
 <!-- r8f8:precisao_graficos:fim -->
+
+<!-- r8f8:aceite:inicio -->
+## Aceite da Fase 8 (gerado por `src/auditoria/r8_f8_relatorio.py`)
+
+| Teste | Resultado | Situação |
+|---|---|---|
+| grep por frases proibidas em README.md, docs/ e conteudo/ vazio | 0 ocorrências | passou |
+| Todos os parquets em escopo com _meta.json limpo | 0 de 185 com "-modificado" | passou |
+| Teste de frases proibidas no CI e passando | `tests/test_frases_proibidas.py` coletado pelo `python -m pytest` do `ci.yml`: sim | passou |
+| 8.7 suíte completa verde (local, mesmo comando do CI) | 352 passed, 0 failed | passou |
+| 8.2 regra de precisão no ponto plotado (T1–T4) | 24.974 pontos; 950 não publicáveis | passou |
+| 8.2 C5-T3 (domínios Indígena de renda saem; Branca/Negra idênticos) | fase1 7.312 → 5.905; árvore 30.976 → 21.209 | passou |
+| 8.2 C5-T4 (imagens publicadas sem renda indígena da PNADC) | 622 imagens; 15 citam Indígena, todas fora da regra | passou |
+| 8.2 A6 do adendo D76 (colunas antigas dos extremos) | tolerância 1e-9 (Desvio 77) | passou |
+
+<!-- r8f8:aceite:fim -->
