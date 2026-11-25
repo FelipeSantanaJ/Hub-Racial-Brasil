@@ -15,12 +15,19 @@ resto do deck) para as análises do bloco de aprofundamentos:
 
 Grava a seção `aprofundamentos` em `docs/arvore_manifest.json`.
 
+Regra de supressão no grão plotado (Fase 8, 8.2 i): `--modo registro|aplicar` (padrão: aplicar).
+#1 e #2 são razões de duas médias e #12 soma os 4 trimestres de 2021 (adendo do Desvio 76,
+`docs/auditoria/r8_f8_precisao_graficos_adendo_d76.md`); #3–#6 usam a marca da própria linha.
+
 Uso:
-    python -m src.processing.graficos_aprofundamentos
+    python -m src.processing.graficos_aprofundamentos [--modo registro|aplicar]
 """
 from __future__ import annotations
 
+import argparse
 import json
+import tempfile
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -28,6 +35,7 @@ import pandas as pd
 
 from src.processing import c5_graficos as c5
 from src.processing import graficos_fase1 as g
+from src.processing import precisao_graficos as pg
 from src.processing.graficos_arvore import (
     _salvar, _placeholder, _estilo, _fmt_reais, _fig_serie, MANIFESTO, PROCESSED, FONTE, so_folhas_com_imagem,
 )
@@ -76,16 +84,17 @@ def construir() -> list[dict]:
     f = []
 
     # ---- #1 Renda efetiva vs. habitual ------------------------------- #
-    renda = c5.ler("renda")
+    renda = g._ler("renda")  # C5 + rótulo da tabela (regra no grão plotado)
     d = renda[renda["nivel_geografico"] == "brasil"].copy()
     d["raca"] = d["raca_cor"].map(lambda x: NEG.get(x, x))
     d["data"] = _data(d)
     razao = {}
     for raca in g.RACAS_RENDA:  # C5 razão de rendas
         gg = d[d["raca"] == raca]
-        ef = gg.groupby("data").apply(lambda s: _mp(s, "renda_efetiva_real_media"))
-        hb = gg.groupby("data").apply(lambda s: _mp(s, "renda_habitual_real_media"))
-        razao[raca] = (100 * ef / hb)
+        # adendo D76 §1: o ponto é a razão (n_kish ≥ 30 nos dois termos e CV da razão ≤ 30%)
+        razao[raca] = pd.Series({dt: g.razao_ponderada_celulas(s, "renda_efetiva_real_media",
+                                                               s, "renda_habitual_real_media")
+                                 for dt, s in gg.groupby("data")}, dtype=float)
     sr = pd.DataFrame(razao).sort_index()
     _fig_serie(sr, CORES_RACA, "apr_efetiva_habitual.png", pct=True)
     f.append(_folha("grafico", "Renda efetiva ÷ habitual, por raça — Brasil",
@@ -94,7 +103,7 @@ def construir() -> list[dict]:
                     "Quanto menor, mais a renda do mês fica abaixo da 'habitual' — instabilidade de renda."))
 
     # ---- #2 Prêmio da escolaridade por raça ------------------------- #
-    rpe = c5.ler("renda_por_escolaridade")
+    rpe = g._ler("renda_por_escolaridade")
     rr = rpe[rpe["nivel_geografico"] == "brasil"].copy()
     ano, tri = g._trimestre_mais_recente(rr)
     rr = rr[(rr["ano"] == ano) & (rr["trimestre"] == tri)]
@@ -106,9 +115,9 @@ def construir() -> list[dict]:
     x = np.arange(len(NIV))
     for raca in g.RACAS_RENDA:  # C5 índice de renda
         gg = rr[rr["raca"] == raca]
-        base = _mp(gg[gg["nivel_instrucao"] == base_niv], "renda_habitual_real_media")
-        vals = [100 * _mp(gg[gg["nivel_instrucao"] == n], "renda_habitual_real_media") / base
-                if base and not np.isnan(base) else np.nan for n in NIV]
+        col = "renda_habitual_real_media"
+        vals = [g.razao_ponderada_celulas(gg[gg["nivel_instrucao"] == n], col,
+                                          gg[gg["nivel_instrucao"] == base_niv], col) for n in NIV]
         ax.plot(x, vals, marker="o", color=CORES_RACA[raca], linewidth=2, zorder=3)
         if pd.notna(vals[-1]):
             ax.annotate(raca, xy=(x[-1], vals[-1]), xytext=(8, 0), textcoords="offset points",
@@ -145,7 +154,7 @@ def construir() -> list[dict]:
     # ---- #3 Capital vs. Interior --------------------------------- #
     p = P / "hiato_capital_interior.parquet"
     if p.exists():
-        hci = pd.read_parquet(p)
+        hci = pg.mascarar_linhas(pd.read_parquet(p), ["hiato_percentual"])
         hci["data"] = _data(hci)
         piv = hci.pivot_table(index="data", columns="localizacao", values="hiato_percentual").sort_index()
         _fig_serie(piv, {"Capital": g.COR_NEGRA, "Interior": "#3a5a9a"},
@@ -160,7 +169,8 @@ def construir() -> list[dict]:
     if p.exists():
         de = pd.read_parquet(p)
         ano, tri = g._trimestre_mais_recente(de)
-        d = de[(de["ano"] == ano) & (de["trimestre"] == tri)]
+        d = pg.mascarar_linhas(de[(de["ano"] == ano) & (de["trimestre"] == tri)], ["taxa_desocupacao_pct"],
+                               "publicavel_desocupacao")
         fig, ax = plt.subplots(figsize=(10, 4.8), dpi=150)
         fig.patch.set_facecolor(g.SUPERFICIE)
         _estilo(ax)
@@ -185,7 +195,7 @@ def construir() -> list[dict]:
     # ---- #5 Formal vs. informal -------------------------------- #
     p = P / "hiato_formal_informal.parquet"
     if p.exists():
-        hf = pd.read_parquet(p)
+        hf = pg.mascarar_linhas(pd.read_parquet(p), ["hiato_percentual"])
         hf["data"] = _data(hf)
         piv = hf.pivot_table(index="data", columns="setor", values="hiato_percentual").sort_index()
         _fig_serie(piv, {"Formal": "#3a5a9a", "Informal": g.COR_NEGRA},
@@ -206,10 +216,9 @@ def construir() -> list[dict]:
             ("pct_acima_3sm", "apr_sm_acima3", "% ganhando acima de 3 salários mínimos, por raça — Brasil",
              "Presença no topo da distribuição de renda do trabalho."),
         ]:
-            piv = sm.pivot_table(index="data", columns="raca_cor", values=col).sort_index()
-            piv = piv.reindex(columns=[c for c in ("Branca", "Negra", "Indígena") if c in piv.columns])
-            if "Indígena" in piv.columns:
-                piv["Indígena"] = piv["Indígena"].rolling(4, center=True, min_periods=2).mean()
+            smm = pg.mascarar_linhas(sm, [col], f"publicavel_{col.removeprefix('pct_')}")
+            piv = smm.pivot_table(index="data", columns="raca_cor", values=col, dropna=False).sort_index()
+            piv = piv.reindex(columns=[c for c in g.RACAS_RENDA if c in piv.columns])  # C5
             _fig_serie(piv, CORES_RACA, f"{nome}.png", pct=True)
             f.append(_folha("grafico", titulo,
                             "renda habitual nominal ÷ salário mínimo nominal do ano · série 2012–2026", f"{nome}.png", leg))
@@ -273,18 +282,20 @@ def construir() -> list[dict]:
     # ---- #12 Validação cruzada com o IBGE "Desigualdades" ---------- #
     # Ref.: IBGE, "Desigualdades Sociais por Cor ou Raça no Brasil", 2ª ed. (nov/2022),
     # dados de 2021. Nosso número = média dos 4 trimestres de 2021 do nosso pipeline.
-    oc = pd.read_parquet(P / "ocupacao.parquet")
+    oc = g._ler("ocupacao")
     o = oc[(oc["nivel_geografico"] == "brasil") & (oc["ano"] == 2021)]
-    inf = pd.read_parquet(P / "informalidade.parquet")
+    inf = g._ler("informalidade")
     iv = inf[(inf["nivel_geografico"] == "brasil") & (inf["ano"] == 2021)]
 
+    # adendo D76 §2: pool dos 4 trimestres de 2021 (universo agrupado). Desocupação pela média das
+    # células com peso da força de trabalho = Σdesocupados/Σforça (A4: igual à soma antiga a 3e-16).
     def _desoc(r):
-        gg = o[o["raca_cor"] == r]
-        return 100 * gg["pop_desocupados"].sum() / gg["pop_forca_trabalho"].sum()
+        with pg.agrupar_trimestres():
+            return g.media_ponderada_celulas(o[o["raca_cor"] == r], "taxa_desocupacao_pct")
 
     def _informal(r):
-        gg = iv[iv["raca_cor"] == r]
-        return 100 - g.media_ponderada_celulas(gg, "pct_contribui_previdencia")
+        with pg.agrupar_trimestres():
+            return 100 - g.media_ponderada_celulas(iv[iv["raca_cor"] == r], "pct_contribui_previdencia")
 
     indic = [
         ("Desoc. Branca", 11.3, _desoc("Branca")),
@@ -302,7 +313,8 @@ def construir() -> list[dict]:
     ax.bar(x + 0.2, [n for _, _v, n in indic], 0.4, color=g.COR_BRANCA, zorder=3, label="Nosso pipeline (média 2021)")
     for xi, (_, v, n) in zip(x, indic):
         ax.text(xi - 0.2, v, f"{v:.0f}", ha="center", va="bottom", fontsize=8, color=g.TINTA_SECUNDARIA)
-        ax.text(xi + 0.2, n, f"{n:.0f}", ha="center", va="bottom", fontsize=8, color=g.TINTA_SECUNDARIA)
+        if pd.notna(n):
+            ax.text(xi + 0.2, n, f"{n:.0f}", ha="center", va="bottom", fontsize=8, color=g.TINTA_SECUNDARIA)
     ax.set_xticks(x)
     ax.set_xticklabels([r for r, _v, _n in indic], fontsize=9)
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
@@ -317,7 +329,17 @@ def construir() -> list[dict]:
     return so_folhas_com_imagem([{"item": "APR", "titulo": "Aprofundamentos", "folhas": f}])
 
 
-def main():
+def main(argv: list[str] | None = None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--modo", choices=["registro", "aplicar"], default="aplicar")
+    args = ap.parse_args(argv)
+    pg.definir_modo(args.modo)
+    if args.modo == "registro":  # imagens do registro em pasta temporária; manifesto intocado
+        from src.processing import graficos_arvore as arv
+        g.OUTPUT_DIR = arv.OUTPUT_DIR = Path(tempfile.mkdtemp(prefix="registro_apr_"))
+        construir()
+        print(pg.gravar_registro("graficos_aprofundamentos"))
+        return
     secoes = construir()
     manifesto = json.loads(MANIFESTO.read_text(encoding="utf-8"))
     manifesto["aprofundamentos"] = secoes

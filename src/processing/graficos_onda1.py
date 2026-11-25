@@ -13,6 +13,7 @@ import pandas as pd
 
 from src.processing import c5_graficos as c5
 from src.processing import graficos_fase1 as g
+from src.processing import precisao_graficos as pg
 
 P = g.REPO_ROOT / "data" / "processed"
 FONTE_ANUAL = ("Fonte: IBGE, PNAD Contínua anual (Visita 1; Visita 5 em 2020–21). Renda domiciliar per capita "
@@ -204,14 +205,16 @@ def grafico_s15_selecao() -> None:
 
 def grafico_t4_topo_base() -> None:
     """T4: razão de chances de estar no topo e na base 10% da renda domiciliar per capita."""
-    t = c5.ler("t4_decimos_renda_domiciliar")
+    # adendo D76 §3: marca da razão de chances (EP do log pelo IC gravado; n_kish das linhas D01/D10)
+    t = pg.marca_razao_de_chances(c5.ler("t4_decimos_renda_domiciliar"))
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), dpi=150)
     fig.patch.set_facecolor(g.SUPERFICIE)
     for ax, dec, tit in zip(axes, ["topo10", "base10"], ["Chance de estar entre os 10% mais ricos",
                                                          "Chance de estar entre os 10% mais pobres"]):
         ax.set_facecolor(g.SUPERFICIE)
         for gr in ["Negra"]:  # C5
-            x = t[(t["decimo"] == dec) & (t["raca"] == gr)].sort_values("ano")
+            x = pg.mascarar_linhas(t[(t["decimo"] == dec) & (t["raca"] == gr)].sort_values("ano"),
+                                   ["razao_de_chances", "rc_ic_inferior", "rc_ic_superior"])
             ax.plot(x["ano"], x["razao_de_chances"], marker="o", ms=4, color=g.CORES_RACA[gr], lw=2, label=gr)
             ax.fill_between(x["ano"], x["rc_ic_inferior"], x["rc_ic_superior"], color=g.CORES_RACA[gr], alpha=0.12, lw=0)
         g.marcar_quebras(ax, eixo="ano")
@@ -235,6 +238,7 @@ def grafico_t4_topo_base() -> None:
 
 
 def main() -> None:
+    pg.definir_modo("aplicar")  # só o T4 tem marca na onda 1 (R8.3.8 §10.7; adendo D76 §3)
     grafico_s1_populacoes()
     grafico_t1_hiato_domiciliar()
     grafico_t2_pobreza()

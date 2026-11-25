@@ -20,6 +20,7 @@ from matplotlib.patches import Patch
 
 from src.processing import c5_graficos as c5
 from src.processing import graficos_fase1 as g
+from src.processing import precisao_graficos as pg
 from src.processing.graficos_arvore import _salvar_bare, _placeholder, so_folhas_com_imagem, MANIFESTO, PROCESSED, FONTE
 
 Q_ORDEM = ["Q1 (25% que menos ganham)", "Q2", "Q3", "Q4 (25% que mais ganham)"]
@@ -102,12 +103,14 @@ def _fig_quartis_stack(dq, dim, grupos, nome_arquivo):
     x = np.arange(len(barras))
     fig, ax = _eixo((max(9, 0.7 * len(barras) + 2), 5.0))
     base = np.zeros(len(barras))
+    dqm = pg.mascarar_linhas(dq, ["pct_do_quartil"])  # adendo D76 §4: segmento suprimido fica vazio
     for ci, cat in enumerate(cats):
-        alturas = []
+        alturas, visiveis = [], []
         for grp, q in barras:
-            row = dq[(dq["grupo"] == grp) & (dq["quartil"] == q) & (dq["categoria"] == cat)]
-            alturas.append(float(row["pct_do_quartil"].iloc[0]) if len(row) else 0.0)
-        ax.bar(x, alturas, 0.8, bottom=base, color=cores[ci], zorder=3,
+            sel = (dq["grupo"] == grp) & (dq["quartil"] == q) & (dq["categoria"] == cat)
+            alturas.append(float(dq.loc[sel, "pct_do_quartil"].iloc[0]) if sel.any() else 0.0)
+            visiveis.append(bool(sel.any() and pd.notna(dqm.loc[sel, "pct_do_quartil"].iloc[0])))
+        ax.bar(x, np.where(visiveis, alturas, 0.0), 0.8, bottom=base, color=cores[ci], zorder=3,
                label=DIM_ROT[dim].get(cat, cat))
         base += np.array(alturas)
     ax.set_xticks(x)
@@ -139,7 +142,9 @@ def construir(dados):
     EXTREMOS = [("topo10", "10% que mais ganham"), ("base10", "10% que menos ganham")]
 
     # 1. Distribuição racial — limiar único do Brasil ---------------------- #
-    sub_br = dr[dr["escopo_limiar"] == "brasil"]
+    # adendo D76 §4: marca da própria linha (calculada na geração), só nas linhas desenhadas
+    sub_br = pg.mascarar_linhas(dr[(dr["escopo_limiar"] == "brasil") & dr["raca_cor"].isin(g.RACAS_RENDA)],
+                                ["pct_do_extremo"])
     _fig_barras_grupo(
         [rot for _, rot in EXTREMOS], [rot for _, rot in EXTREMOS],
         {raca: [float(sub_br[(sub_br["extremo"] == ex) & (sub_br["raca_cor"] == raca)]["pct_do_extremo"].iloc[0])
@@ -153,7 +158,8 @@ def construir(dados):
 
     # 2. Distribuição racial — limiar dentro de cada gênero -------------- #
     for ex, rot in EXTREMOS:
-        sub_g = dr[(dr["escopo_limiar"] == "genero") & (dr["extremo"] == ex)]
+        sub_g = pg.mascarar_linhas(dr[(dr["escopo_limiar"] == "genero") & (dr["extremo"] == ex)
+                                      & dr["raca_cor"].isin(g.RACAS_RENDA)], ["pct_do_extremo"])
         _fig_barras_grupo(
             ["Homem", "Mulher"], ["Homens", "Mulheres"],
             {raca: [float(sub_g[(sub_g["grupo_limiar"] == s) & (sub_g["raca_cor"] == raca)]["pct_do_extremo"].iloc[0])
@@ -170,10 +176,12 @@ def construir(dados):
         ("raca", ["Branca", "Negra"], "raca", "por raça"),
         ("raca_sexo", ["Branca · Homem", "Branca · Mulher", "Negra · Homem", "Negra · Mulher"], "raca_sexo", "por raça × gênero"),
     ]:
-        sub_r = rr[rr["recorte"] == recorte]
+        sub_r = rr[(rr["recorte"] == recorte) & rr["grupo"].isin(grupos)]
         # topo 10% e base 10% em slides SEPARADOS — juntos, as barras da base (R$ ~900)
         # somem ao lado das do topo (R$ ~20 mil).
         for ex, rot_ex in EXTREMOS:
+            sub_r = pd.concat([sub_r[sub_r["extremo"] != ex],
+                               pg.mascarar_linhas(sub_r[sub_r["extremo"] == ex], ["renda_media_extremo"])])
             _fig_barras_grupo(
                 [rot_ex], [rot_ex],
                 {grp: [float(sub_r[(sub_r["extremo"] == ex) & (sub_r["grupo"] == grp)]["renda_media_extremo"].iloc[0])
@@ -194,9 +202,11 @@ def construir(dados):
         for ex, rot in EXTREMOS:
             for dim in ["nivel_instrucao", "faixa_etaria", "geracao"]:
                 cats = [c for c in DIM_ORDEM[dim]]
-                sub_c = cr[(cr["recorte"] == recorte) & (cr["extremo"] == ex) & (cr["dimensao"] == dim)]
+                sub_c = cr[(cr["recorte"] == recorte) & (cr["extremo"] == ex) & (cr["dimensao"] == dim)
+                           & cr["grupo"].isin(grupos) & cr["categoria"].isin(cats)]
                 if sub_c.empty:
                     continue
+                sub_c = pg.mascarar_linhas(sub_c, ["pct_no_extremo"])
                 _fig_barras_grupo(
                     cats, [DIM_ROT[dim].get(c, c) for c in cats],
                     {grp: [float(sub_c[(sub_c["grupo"] == grp) & (sub_c["categoria"] == c)]["pct_no_extremo"].iloc[0])
@@ -221,8 +231,10 @@ def construir(dados):
             if sub_q.empty:
                 continue
             arq = f"ext_quartil_{slugr}_{dim}.png"
+            sub_q = sub_q[sub_q["grupo"].isin(grupos)]
             if dim == "sexo":
                 cats_ok = ["Mulher"]
+                sub_q = pg.mascarar_linhas(sub_q[sub_q["categoria"] == "Mulher"], ["pct_do_quartil"])
                 _fig_barras_grupo(
                     Q_ORDEM, [Q_CURTO[q] for q in Q_ORDEM],
                     {grp: [float(sub_q[(sub_q["grupo"] == grp) & (sub_q["quartil"] == q) & (sub_q["categoria"] == "Mulher")]["pct_do_quartil"].iloc[0])
@@ -242,6 +254,7 @@ def construir(dados):
 
 
 def main():
+    pg.definir_modo("aplicar")  # adendo D76 §4: só marcas da própria linha (não há média de células aqui)
     nomes = ["extremos_distribuicao_racial", "extremos_renda_racial",
              "extremos_composicao_racial", "quartis_multi_racial"]
     dados = {n: c5.ler(n) for n in nomes}  # C5: tira Indígena de extremos_distribuicao_racial

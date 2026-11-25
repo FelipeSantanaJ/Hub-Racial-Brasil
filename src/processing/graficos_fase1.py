@@ -176,17 +176,37 @@ def peso_para(df: pd.DataFrame, col_valor: str) -> pd.Series:
 FAIXAS_FORA_DAS_ANALISES = {"14-17"}
 
 
-def media_ponderada_celulas(g: pd.DataFrame, col_valor: str) -> float:
-    """Média ponderada das células; passa pela regra de supressão no grão plotado (Fase 8, 8.2 i):
-    no modo "aplicar" de `precisao_graficos`, o ponto não publicável volta NaN (não é desenhado)."""
+def celulas_ok(g: pd.DataFrame, col_valor: str) -> pd.DataFrame:
+    """As células que entram na média de `col_valor` (valor não nulo, peso > 0, sem 14–17 em renda/horas)."""
     w = peso_para(g, col_valor)
     ok = g[col_valor].notna() & (w > 0)
     if col_valor in PESO_DA_COLUNA and "faixa_etaria" in g.columns and col_valor.startswith(("renda", "horas")):
         ok &= ~g["faixa_etaria"].isin(FAIXAS_FORA_DAS_ANALISES)
-    if not ok.any():
+    return g.loc[ok]
+
+
+def media_ponderada_celulas(g: pd.DataFrame, col_valor: str, marcar: bool = True) -> float:
+    """Média ponderada das células; passa pela regra de supressão no grão plotado (Fase 8, 8.2 i):
+    no modo "aplicar" de `precisao_graficos`, o ponto não publicável volta NaN (não é desenhado).
+    `marcar=False`: só a média, sem marca (termo de uma razão, que é marcada como razão; adendo D76)."""
+    c = celulas_ok(g, col_valor)
+    if c.empty:
         return np.nan
-    valor = float((g.loc[ok, col_valor] * w[ok]).sum() / w[ok].sum())
-    return pg.marcar(g.loc[ok], col_valor, valor)
+    w = peso_para(c, col_valor)
+    valor = float((c[col_valor] * w).sum() / w.sum())
+    return pg.marcar(c, col_valor, valor) if marcar else valor
+
+
+def razao_ponderada_celulas(g_num: pd.DataFrame, col_num: str, g_den: pd.DataFrame, col_den: str,
+                            escala: float = 100.0) -> float:
+    """escala × média(num) ÷ média(den), marcada como RAZÃO (adendo D76 §1: n_kish ≥ 30 nos dois termos
+    e CV da razão ≤ 30%); os termos não passam pela marca de nível."""
+    m1 = media_ponderada_celulas(g_num, col_num, marcar=False)
+    m2 = media_ponderada_celulas(g_den, col_den, marcar=False)
+    if not (np.isfinite(m1) and np.isfinite(m2)) or m2 == 0:
+        return np.nan
+    return pg.marcar_razao(celulas_ok(g_num, col_num), col_num, celulas_ok(g_den, col_den), col_den,
+                           escala * m1 / m2, escala)
 
 
 def _media_ponderada_por_grupo(df: pd.DataFrame, col_valor: str, by: list[str]) -> pd.DataFrame:

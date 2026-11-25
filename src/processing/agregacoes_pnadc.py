@@ -824,6 +824,46 @@ def _fatia_ponderada(grupo: pd.DataFrame, q_inf: float, q_sup: float,
     return fatia
 
 
+def _n_upas_trimestre(con: duckdb.DuckDBPyConnection, ano: int, trimestre: int) -> pd.DataFrame:
+    """UPAs por estrato no universo do trimestre (o n_h da `precisao.cv_de_totais_upa`)."""
+    return con.execute(f"""SELECT estrato, COUNT(DISTINCT upa) AS n_h FROM base
+                           WHERE ano = {ano} AND trimestre = {trimestre} GROUP BY estrato""").df()
+
+
+def _marcas_fatia(sub: pd.DataFrame, n_h: pd.DataFrame, categoria: str | None = None,
+                  y: str | None = None) -> pd.DataFrame:
+    """Regra R8.3.8 para estimativas numa fatia de renda (Fase 8, adendo do Desvio 76, §4).
+
+    `sub` = as pessoas do denominador, com `peso` já repartido nos empates (R9). Com `categoria`:
+    proporção de cada categoria em `sub`; com `y`: média de `y` em `sub`. O limiar da fatia é
+    tratado como fixo. Devolve, por categoria (índice; "_" para a média), n_kish (do denominador),
+    cv e publicavel."""
+    w = sub["peso"].to_numpy(float)
+    por_upa = (sub[["estrato", "upa"]].assign(B=w, B2=w * w, n=1)
+               .groupby(["estrato", "upa"], sort=False)[["B", "B2", "n"]].sum().reset_index())
+    if y is not None:
+        a = (sub[["estrato", "upa"]].assign(A=sub[y].to_numpy(float) * w)
+             .groupby(["estrato", "upa"], sort=False)["A"].sum().reset_index())
+        t = por_upa.merge(a, on=["estrato", "upa"], how="left").assign(cel="_")
+    else:
+        a = (sub[["estrato", "upa"]].assign(A=w, cel=sub[categoria].astype(str).to_numpy())
+             .groupby(["estrato", "upa", "cel"], sort=False)["A"].sum().reset_index())
+        cats = pd.DataFrame({"cel": sorted(a["cel"].unique())})
+        t = por_upa.merge(cats, how="cross").merge(a, on=["estrato", "upa", "cel"], how="left")
+    t["A"] = t["A"].fillna(0.0)
+    r = precisao.cv_de_totais_upa(t, ["cel"], n_h, tipo="media", chaves_universo=[]).set_index("cel")
+    r["publicavel"] = precisao.publicavel(r["n_kish"], r["cv"])
+    return r[["n_kish", "cv", "publicavel"]]
+
+
+def _marca(marcas: pd.DataFrame, cel: str, n_kish_den: float) -> dict:
+    """Colunas de marca de uma linha; categoria ausente da fatia (estimativa 0) não é publicável."""
+    if cel in marcas.index:
+        m = marcas.loc[cel]
+        return {"n_kish": float(m["n_kish"]), "cv": float(m["cv"]), "publicavel": bool(m["publicavel"])}
+    return {"n_kish": n_kish_den, "cv": np.nan, "publicavel": False}
+
+
 def _quartis_ponderados(grupo: pd.DataFrame):
     """(rótulo, fatia) dos 4 quartis, com o peso dos empatados nos limiares repartido."""
     for rotulo, a, b in QUARTIS:
@@ -1235,6 +1275,7 @@ def gerar_extremos_racial(con: duckdb.DuckDBPyConnection) -> None:
         micro = micro_todos[micro_todos["raca_cor"] != "Amarela"]
         if len(micro) < 200:
             continue
+        n_h = _n_upas_trimestre(con, ano, tri)
 
         for extremo, q in (("topo10", 0.9), ("base10", 0.1)):
             # --- escopo 'brasil': limiar único, universo com Amarela (R10) ---- #
@@ -1242,6 +1283,8 @@ def gerar_extremos_racial(con: duckdb.DuckDBPyConnection) -> None:
             limiar_br, fatia_br = _fatia(micro_todos, extremo, q)
             peso_fatia = fatia_br["peso"].sum()
             if peso_fatia:
+                marcas = _marcas_fatia(fatia_br, n_h, categoria="raca_cor")
+                nk_den = precisao.n_kish(fatia_br["peso"])
                 for raca in ("Branca", "Negra", "Indígena", "Amarela"):
                     distrib.append({
                         "ano": ano, "trimestre": tri, "extremo": extremo,
@@ -1249,6 +1292,7 @@ def gerar_extremos_racial(con: duckdb.DuckDBPyConnection) -> None:
                         "limiar": limiar_br,
                         "pct_do_extremo": 100 * fatia_br[fatia_br["raca_cor"] == raca]["peso"].sum() / peso_fatia,
                         "pct_populacao_capturada": 100 * peso_fatia / peso_tot,
+                        **_marca(marcas, raca, nk_den),
                     })
 
             # --- escopo 'genero': limiar dentro de cada gênero ---------------- #
@@ -1261,6 +1305,8 @@ def gerar_extremos_racial(con: duckdb.DuckDBPyConnection) -> None:
                 peso_fs = fatia_s["peso"].sum()
                 if not peso_fs:
                     continue
+                marcas = _marcas_fatia(fatia_s, n_h, categoria="raca_cor")
+                nk_den = precisao.n_kish(fatia_s["peso"])
                 for raca in ("Branca", "Negra", "Indígena", "Amarela"):
                     distrib.append({
                         "ano": ano, "trimestre": tri, "extremo": extremo,
@@ -1268,6 +1314,7 @@ def gerar_extremos_racial(con: duckdb.DuckDBPyConnection) -> None:
                         "limiar": limiar_s,
                         "pct_do_extremo": 100 * fatia_s[fatia_s["raca_cor"] == raca]["peso"].sum() / peso_fs,
                         "pct_populacao_capturada": 100 * peso_fs / peso_g,
+                        **_marca(marcas, raca, nk_den),
                     })
 
             # --- renda em R$ + composição: recorte 'raca' e 'raca_sexo' ------ #
@@ -1290,6 +1337,7 @@ def gerar_extremos_racial(con: duckdb.DuckDBPyConnection) -> None:
                     "renda_media_extremo": float((fatia_g["renda_habitual_real"] * fatia_g["peso"]).sum() / peso_fg),
                     "n_extremo": len(fatia_g),
                     "pct_populacao_capturada": 100 * peso_fg / peso_g,
+                    **_marca(_marcas_fatia(fatia_g, n_h, y="renda_habitual_real"), "_", np.nan),
                 })
                 for dim in DIMS_COMPOSICAO_EXTREMO:
                     sub = fatia_g
@@ -1298,11 +1346,13 @@ def gerar_extremos_racial(con: duckdb.DuckDBPyConnection) -> None:
                     base_peso = sub["peso"].sum()
                     if not base_peso:
                         continue
+                    marcas = _marcas_fatia(sub, n_h, categoria=dim)
                     for cat, s in sub.groupby(dim, observed=True):
                         comp.append({
                             "ano": ano, "trimestre": tri, "extremo": extremo, "recorte": recorte,
                             "grupo": nome, "dimensao": dim, "categoria": cat,
                             "pct_no_extremo": 100 * s["peso"].sum() / base_peso,
+                            **_marca(marcas, str(cat), np.nan),
                         })
 
     for nome, dados in [("extremos_distribuicao_racial", distrib),
@@ -1336,6 +1386,7 @@ def gerar_quartis_multi_racial(con: duckdb.DuckDBPyConnection) -> None:
         micro = _micro_renda_trimestre(con, ano, tri)
         if len(micro) < 200:
             continue
+        n_h = _n_upas_trimestre(con, ano, tri)
 
         grupos = [("raca", raca, ["sexo", "nivel_instrucao", "faixa_etaria", "geracao"],
                    micro[micro["raca_cor"] == raca]) for raca in ("Branca", "Negra")]
@@ -1358,12 +1409,14 @@ def gerar_quartis_multi_racial(con: duckdb.DuckDBPyConnection) -> None:
                     base_peso = sub["peso"].sum()
                     if not base_peso:
                         continue
+                    marcas = _marcas_fatia(sub, n_h, categoria=dim)
                     for cat, s in sub.groupby(dim, observed=True):
                         resultados.append({
                             "ano": ano, "trimestre": tri, "recorte": recorte, "grupo": nome,
                             "quartil": quartil, "dimensao": dim, "categoria": cat,
                             "pct_do_quartil": 100 * s["peso"].sum() / base_peso,
                             "pct_populacao_capturada": 100 * peso_q / peso_g,
+                            **_marca(marcas, str(cat), np.nan),
                         })
 
     df = pd.DataFrame(resultados)
