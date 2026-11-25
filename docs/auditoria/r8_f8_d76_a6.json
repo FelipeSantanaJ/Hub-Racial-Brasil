@@ -1,6 +1,7 @@
 {
  "teste": "A6",
  "semente": 20261125,
+ "tolerancia_colunas_antigas": 1e-09,
  "tabelas": {
   "extremos_distribuicao_racial": {
    "linhas": 1392,
@@ -26,7 +27,7 @@
   },
   "extremos_composicao_racial": {
    "linhas": 10285,
-   "colunas_antigas_identicas": false,
+   "colunas_antigas_identicas": true,
    "colunas_novas": [
     "n_kish",
     "cv",
@@ -47,11 +48,11 @@
    "nao_publicaveis": 84
   }
  },
- "colunas_antigas_identicas": false,
+ "colunas_antigas_identicas": true,
  "independente": {
   "n": 10,
-  "max_dif_cv": 5.551115123125783e-17,
-  "max_dif_n_kish_rel": 3.1565320614705626e-15,
+  "max_dif_cv": 1.1102230246251565e-16,
+  "max_dif_n_kish_rel": 3.3538153153124727e-15,
   "max_dif_valor_rel": 1.2379630199748836e-15,
   "tolerancias": {
    "cv": 1e-06,
@@ -77,11 +78,11 @@
      "publicavel": true
     },
     "valor_indep": 1.4029176440490767,
-    "cv_indep": 0.1606971172350365,
-    "n_kish_indep": 4746.258669205282,
+    "cv_indep": 0.16069711723503638,
+    "n_kish_indep": 4746.25866920529,
     "dif_valor_rel": 1.582734423983506e-16,
-    "dif_cv": 0.0,
-    "dif_n_kish_rel": 0.0
+    "dif_cv": 1.1102230246251565e-16,
+    "dif_n_kish_rel": 1.7246115069676415e-15
    },
    {
     "tabela": "extremos_renda_racial",
@@ -101,10 +102,10 @@
     },
     "valor_indep": 733.0645582153683,
     "cv_indep": 0.007568642233394738,
-    "n_kish_indep": 3735.817789959361,
+    "n_kish_indep": 3735.8177899593607,
     "dif_valor_rel": 0.0,
     "dif_cv": 8.673617379884035e-19,
-    "dif_n_kish_rel": 1.217263197655609e-16
+    "dif_n_kish_rel": 0.0
    },
    {
     "tabela": "extremos_composicao_racial",
@@ -121,11 +122,11 @@
      "cv": 0.04695011598131131,
      "publicavel": true
     },
-    "valor_indep": 17.476646514349,
-    "cv_indep": 0.046950115981311324,
+    "valor_indep": 17.476646514349003,
+    "cv_indep": 0.04695011598131132,
     "n_kish_indep": 2065.0452119474867,
-    "dif_valor_rel": 2.0328348896246116e-16,
-    "dif_cv": 1.3877787807814457e-17,
+    "dif_valor_rel": 0.0,
+    "dif_cv": 6.938893903907228e-18,
     "dif_n_kish_rel": 0.0
    },
    {
@@ -145,11 +146,11 @@
      "publicavel": true
     },
     "valor_indep": 45.64534092049129,
-    "cv_indep": 0.012166746402969959,
-    "n_kish_indep": 7372.36212998501,
+    "cv_indep": 0.01216674640296996,
+    "n_kish_indep": 7372.362129985012,
     "dif_valor_rel": 3.1133198763824793e-16,
-    "dif_cv": 3.469446951953614e-18,
-    "dif_n_kish_rel": 0.0
+    "dif_cv": 1.734723475976807e-18,
+    "dif_n_kish_rel": 2.467308810221935e-16
    },
    {
     "tabela": "extremos_distribuicao_racial",
@@ -168,11 +169,11 @@
      "publicavel": true
     },
     "valor_indep": 0.3884753081830094,
-    "cv_indep": 0.1365914521986828,
-    "n_kish_indep": 14490.111394238817,
+    "cv_indep": 0.13659145219868277,
+    "n_kish_indep": 14490.111394238813,
     "dif_valor_rel": 1.4289492809954017e-16,
-    "dif_cv": 5.551115123125783e-17,
-    "dif_n_kish_rel": 3.765994658127494e-16
+    "dif_cv": 8.326672684688674e-17,
+    "dif_n_kish_rel": 1.2553315527091647e-16
    },
    {
     "tabela": "extremos_renda_racial",
@@ -190,12 +191,12 @@
      "cv": 0.00655439857315373,
      "publicavel": true
     },
-    "valor_indep": 384.9914455180575,
-    "cv_indep": 0.006554398573153729,
-    "n_kish_indep": 5861.54528267111,
+    "valor_indep": 384.9914455180576,
+    "cv_indep": 0.006554398573153728,
+    "n_kish_indep": 5861.545282671105,
     "dif_valor_rel": 1.476485244608944e-16,
-    "dif_cv": 8.673617379884035e-19,
-    "dif_n_kish_rel": 4.654888725990382e-16
+    "dif_cv": 1.734723475976807e-18,
+    "dif_n_kish_rel": 3.103259150660255e-16
    },
    {
     "tabela": "extremos_composicao_racial",
@@ -213,10 +214,10 @@
      "publicavel": true
     },
     "valor_indep": 13.704909612308214,
-    "cv_indep": 0.11111299214281058,
+    "cv_indep": 0.11111299214281055,
     "n_kish_indep": 450.7445404554753,
     "dif_valor_rel": 0.0,
-    "dif_cv": 1.3877787807814457e-17,
+    "dif_cv": 4.163336342344337e-17,
     "dif_n_kish_rel": 0.0
    },
    {
@@ -235,12 +236,12 @@
      "cv": 0.06924217464553946,
      "publicavel": true
     },
-    "valor_indep": 2.5499901383599783,
-    "cv_indep": 0.06924217464553942,
-    "n_kish_indep": 10953.793358908133,
-    "dif_valor_rel": 1.7415330481853465e-16,
-    "dif_cv": 4.163336342344337e-17,
-    "dif_n_kish_rel": 3.32120452512749e-16
+    "valor_indep": 2.549990138359978,
+    "cv_indep": 0.06924217464553944,
+    "n_kish_indep": 10953.793358908137,
+    "dif_valor_rel": 0.0,
+    "dif_cv": 1.3877787807814457e-17,
+    "dif_n_kish_rel": 6.64240905025498e-16
    },
    {
     "tabela": "extremos_distribuicao_racial",
@@ -259,11 +260,11 @@
      "publicavel": true
     },
     "valor_indep": 68.87534354050561,
-    "cv_indep": 0.008485417414572474,
-    "n_kish_indep": 9220.191618511528,
+    "cv_indep": 0.008485417414572472,
+    "n_kish_indep": 9220.19161851153,
     "dif_valor_rel": 1.2379630199748836e-15,
-    "dif_cv": 5.204170427930421e-18,
-    "dif_n_kish_rel": 3.1565320614705626e-15
+    "dif_cv": 3.469446951953614e-18,
+    "dif_n_kish_rel": 3.3538153153124727e-15
    },
    {
     "tabela": "extremos_renda_racial",
@@ -290,5 +291,5 @@
    }
   ]
  },
- "passou": false
+ "passou": true
 }

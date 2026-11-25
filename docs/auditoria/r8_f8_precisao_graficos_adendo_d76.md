@@ -78,6 +78,10 @@ n efetivo de Kish ≥ 30 no denominador e CV ≤ 30% no estimando plotado; para 
 - **A4 (pool).** #12 novo = #12 antigo (1e-9); T1 nos domínios agrupados.
 - **A5 (T4).** IC reproduzido a 1e-9; nenhuma linha topo10/base10 plotada com marca nula.
 - **A6 (extremos).** Colunas antigas idênticas; verificação independente de 10 linhas.
+  *Nota posterior (Desvio 77, decisão do Felipe em 25/11/2026: "siga com as recomendações" → opção a):* o limite
+  de 1e-12 para as colunas antigas ficou abaixo da reprodutibilidade do próprio gerador (duas rodadas do mesmo código
+  diferem até 2,1e-12, ordem das somas no DuckDB); a tolerância desse item passa a 1e-9, a mesma do T1. Registrado
+  depois do resultado, por decisão do Felipe; o texto original acima fica como estava.
 - **A7 (aplicar).** Todos os scripts rodam em modo "aplicar" sem marca nula ou ausente.
 
 ## O que não muda

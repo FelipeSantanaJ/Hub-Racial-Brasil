@@ -1,6 +1,7 @@
 """Fase 8 · adendo do Desvio 76 · A6: verificação das marcas das 4 tabelas de extremos.
 
-(1) Colunas que já existiam: idênticas às do parquet anterior (≤ 1e-12 relativo).
+(1) Colunas que já existiam: idênticas às do parquet anterior (≤ 1e-9 relativo; era 1e-12 no adendo, mais apertado
+    que a reprodutibilidade do gerador — Desvio 77, opção a, decisão do Felipe em 25/11/2026).
 (2) Verificação independente de 10 linhas (semente 20261125, rodízio entre as 4 tabelas): refaz a fatia no
     microdado e calcula o CV por `variancia.erro_padrao_media_design` (outra implementação, linha a linha) com o
     universo do trimestre (todas as UPAs da `base`), e o n_kish por (Σw)²/Σw². Tolerâncias: CV 1e-6, n_kish 1e-9.
@@ -27,6 +28,7 @@ SAIDA = REPO / "docs" / "auditoria" / "r8_f8_d76_a6.json"
 TABELAS = {"extremos_distribuicao_racial": "pct_do_extremo", "extremos_renda_racial": "renda_media_extremo",
            "extremos_composicao_racial": "pct_no_extremo", "quartis_multi_racial": "pct_do_quartil"}
 SEMENTE = 20261125
+TOL_ANTIGAS = 1e-9  # Desvio 77 (a)
 
 
 def colunas_antigas(antes: Path) -> dict:
@@ -35,7 +37,7 @@ def colunas_antigas(antes: Path) -> dict:
         velho, novo = pd.read_parquet(antes / f"{t}.parquet"), pd.read_parquet(PROC / f"{t}.parquet")
         cols = list(velho.columns)
         try:
-            pd.testing.assert_frame_equal(novo[cols], velho, check_dtype=False, rtol=1e-12, atol=0)
+            pd.testing.assert_frame_equal(novo[cols], velho, check_dtype=False, rtol=TOL_ANTIGAS, atol=0)
             ok = True
         except AssertionError:
             ok = False
@@ -120,7 +122,7 @@ def main() -> None:
     parte1 = colunas_antigas(antes)
     parte2 = independente(con)
     ok2 = all(x["dif_cv"] <= 1e-6 and x["dif_n_kish_rel"] <= 1e-9 and x["dif_valor_rel"] <= 1e-9 for x in parte2)
-    res = {"teste": "A6", "semente": SEMENTE, "tabelas": parte1,
+    res = {"teste": "A6", "semente": SEMENTE, "tolerancia_colunas_antigas": TOL_ANTIGAS, "tabelas": parte1,
            "colunas_antigas_identicas": all(v["colunas_antigas_identicas"] for v in parte1.values()),
            "independente": {"n": len(parte2), "max_dif_cv": max(x["dif_cv"] for x in parte2),
                             "max_dif_n_kish_rel": max(x["dif_n_kish_rel"] for x in parte2),
