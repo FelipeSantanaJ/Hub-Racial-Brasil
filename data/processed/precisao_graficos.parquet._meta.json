@@ -1,10 +1,10 @@
 {
   "esquema": "hub-racial-meta/1",
   "arquivo": "precisao_graficos.parquet",
-  "n_linhas": 34912,
-  "gerado_em": "2026-11-21T23:25:05.638446+00:00",
+  "n_linhas": 24974,
+  "gerado_em": "2026-11-25T14:26:18.195530+00:00",
   "codigo": {
-    "commit": "caa741b915be78a2433e2a788bd3aade13639bb2",
+    "commit": "0e5f5a0fc5d9b2f90ac80c6990a02b20eedd4c15",
     "modulo": "__main__"
   },
   "insumos": {
@@ -23,5 +23,5 @@
     "descricao": "Estimativa publicável só se n efetivo de Kish ≥ 30 no denominador do indicador E CV design-based (linearização Estrato/UPA) do estimando publicado ≤ 30%: CV da estimativa para nível; CV da razão das duas médias (EP(R)/R) para hiato, com n_kish ≥ 30 nos dois grupos. Estimativa zero ou CV indefinido ⇒ não publicável. Valores não são apagados: filtrar pela coluna publicavel_<ind>.",
     "decisao": "Ficha R8.3.8 (Rumo ao 8, Fase 3; CV da razão aceito pelo Felipe em 13/11/2026); substitui n ≥ 30 do Ponto de parada 3, 13/10/2026"
   },
-  "metodo": "Fase 8 (8.2 i): precisão no grão plotado; docs/auditoria/r8_f8_precisao_graficos_desenho.md"
+  "metodo": "Fase 8 (8.2 i): precisão no grão plotado; docs/auditoria/r8_f8_precisao_graficos_desenho.md + adendo r8_f8_precisao_graficos_adendo_d76.md (razão, pool)"
 }

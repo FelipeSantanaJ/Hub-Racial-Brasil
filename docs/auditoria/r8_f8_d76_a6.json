@@ -1,0 +1,294 @@
+{
+ "teste": "A6",
+ "semente": 20261125,
+ "tabelas": {
+  "extremos_distribuicao_racial": {
+   "linhas": 1392,
+   "colunas_antigas_identicas": true,
+   "colunas_novas": [
+    "n_kish",
+    "cv",
+    "publicavel"
+   ],
+   "publicaveis": 1289,
+   "nao_publicaveis": 103
+  },
+  "extremos_renda_racial": {
+   "linhas": 696,
+   "colunas_antigas_identicas": true,
+   "colunas_novas": [
+    "n_kish",
+    "cv",
+    "publicavel"
+   ],
+   "publicaveis": 696,
+   "nao_publicaveis": 0
+  },
+  "extremos_composicao_racial": {
+   "linhas": 10285,
+   "colunas_antigas_identicas": false,
+   "colunas_novas": [
+    "n_kish",
+    "cv",
+    "publicavel"
+   ],
+   "publicaveis": 9917,
+   "nao_publicaveis": 368
+  },
+  "quartis_multi_racial": {
+   "linhas": 21520,
+   "colunas_antigas_identicas": true,
+   "colunas_novas": [
+    "n_kish",
+    "cv",
+    "publicavel"
+   ],
+   "publicaveis": 21436,
+   "nao_publicaveis": 84
+  }
+ },
+ "colunas_antigas_identicas": false,
+ "independente": {
+  "n": 10,
+  "max_dif_cv": 5.551115123125783e-17,
+  "max_dif_n_kish_rel": 3.1565320614705626e-15,
+  "max_dif_valor_rel": 1.2379630199748836e-15,
+  "tolerancias": {
+   "cv": 1e-06,
+   "n_kish": 1e-09,
+   "valor": 1e-09
+  },
+  "passou": true,
+  "linhas": [
+   {
+    "tabela": "extremos_distribuicao_racial",
+    "linha": {
+     "ano": 2022,
+     "trimestre": 2,
+     "extremo": "topo10",
+     "escopo_limiar": "genero",
+     "grupo_limiar": "Homem",
+     "raca_cor": "Amarela",
+     "limiar": 6056.247090133757,
+     "pct_do_extremo": 1.402917644049077,
+     "pct_populacao_capturada": 9.999999999999817,
+     "n_kish": 4746.258669205282,
+     "cv": 0.1606971172350365,
+     "publicavel": true
+    },
+    "valor_indep": 1.4029176440490767,
+    "cv_indep": 0.1606971172350365,
+    "n_kish_indep": 4746.258669205282,
+    "dif_valor_rel": 1.582734423983506e-16,
+    "dif_cv": 0.0,
+    "dif_n_kish_rel": 0.0
+   },
+   {
+    "tabela": "extremos_renda_racial",
+    "linha": {
+     "ano": 2019,
+     "trimestre": 3,
+     "extremo": "base10",
+     "recorte": "raca_sexo",
+     "grupo": "Branca · Homem",
+     "limiar": 1311.4230049187338,
+     "renda_media_extremo": 733.0645582153683,
+     "n_extremo": 6880,
+     "pct_populacao_capturada": 9.999999999999996,
+     "n_kish": 3735.8177899593607,
+     "cv": 0.007568642233394737,
+     "publicavel": true
+    },
+    "valor_indep": 733.0645582153683,
+    "cv_indep": 0.007568642233394738,
+    "n_kish_indep": 3735.817789959361,
+    "dif_valor_rel": 0.0,
+    "dif_cv": 8.673617379884035e-19,
+    "dif_n_kish_rel": 1.217263197655609e-16
+   },
+   {
+    "tabela": "extremos_composicao_racial",
+    "linha": {
+     "ano": 2021,
+     "trimestre": 4,
+     "extremo": "base10",
+     "recorte": "raca_sexo",
+     "grupo": "Branca · Mulher",
+     "dimensao": "faixa_etaria",
+     "categoria": "18-24",
+     "pct_no_extremo": 17.476646514349003,
+     "n_kish": 2065.0452119474867,
+     "cv": 0.04695011598131131,
+     "publicavel": true
+    },
+    "valor_indep": 17.476646514349,
+    "cv_indep": 0.046950115981311324,
+    "n_kish_indep": 2065.0452119474867,
+    "dif_valor_rel": 2.0328348896246116e-16,
+    "dif_cv": 1.3877787807814457e-17,
+    "dif_n_kish_rel": 0.0
+   },
+   {
+    "tabela": "quartis_multi_racial",
+    "linha": {
+     "ano": 2014,
+     "trimestre": 1,
+     "recorte": "raca_sexo",
+     "grupo": "Negra · Mulher",
+     "quartil": "Q2",
+     "dimensao": "geracao",
+     "categoria": "Millennial (1981-1996)",
+     "pct_do_quartil": 45.64534092049128,
+     "pct_populacao_capturada": 24.999999999999964,
+     "n_kish": 7372.36212998501,
+     "cv": 0.012166746402969962,
+     "publicavel": true
+    },
+    "valor_indep": 45.64534092049129,
+    "cv_indep": 0.012166746402969959,
+    "n_kish_indep": 7372.36212998501,
+    "dif_valor_rel": 3.1133198763824793e-16,
+    "dif_cv": 3.469446951953614e-18,
+    "dif_n_kish_rel": 0.0
+   },
+   {
+    "tabela": "extremos_distribuicao_racial",
+    "linha": {
+     "ano": 2024,
+     "trimestre": 2,
+     "extremo": "base10",
+     "escopo_limiar": "brasil",
+     "grupo_limiar": "Brasil",
+     "raca_cor": "Amarela",
+     "limiar": 870.9266555449508,
+     "pct_do_extremo": 0.38847530818300935,
+     "pct_populacao_capturada": 10.000000000000009,
+     "n_kish": 14490.111394238811,
+     "cv": 0.13659145219868285,
+     "publicavel": true
+    },
+    "valor_indep": 0.3884753081830094,
+    "cv_indep": 0.1365914521986828,
+    "n_kish_indep": 14490.111394238817,
+    "dif_valor_rel": 1.4289492809954017e-16,
+    "dif_cv": 5.551115123125783e-17,
+    "dif_n_kish_rel": 3.765994658127494e-16
+   },
+   {
+    "tabela": "extremos_renda_racial",
+    "linha": {
+     "ano": 2017,
+     "trimestre": 2,
+     "extremo": "base10",
+     "recorte": "raca_sexo",
+     "grupo": "Negra · Homem",
+     "limiar": 629.6854831757973,
+     "renda_media_extremo": 384.99144551805756,
+     "n_extremo": 10872,
+     "pct_populacao_capturada": 9.999999999999993,
+     "n_kish": 5861.545282671107,
+     "cv": 0.00655439857315373,
+     "publicavel": true
+    },
+    "valor_indep": 384.9914455180575,
+    "cv_indep": 0.006554398573153729,
+    "n_kish_indep": 5861.54528267111,
+    "dif_valor_rel": 1.476485244608944e-16,
+    "dif_cv": 8.673617379884035e-19,
+    "dif_n_kish_rel": 4.654888725990382e-16
+   },
+   {
+    "tabela": "extremos_composicao_racial",
+    "linha": {
+     "ano": 2021,
+     "trimestre": 1,
+     "extremo": "topo10",
+     "recorte": "raca_sexo",
+     "grupo": "Branca · Mulher",
+     "dimensao": "geracao",
+     "categoria": "Baby Boomer (1946-1964)",
+     "pct_no_extremo": 13.704909612308214,
+     "n_kish": 450.7445404554753,
+     "cv": 0.11111299214281059,
+     "publicavel": true
+    },
+    "valor_indep": 13.704909612308214,
+    "cv_indep": 0.11111299214281058,
+    "n_kish_indep": 450.7445404554753,
+    "dif_valor_rel": 0.0,
+    "dif_cv": 1.3877787807814457e-17,
+    "dif_n_kish_rel": 0.0
+   },
+   {
+    "tabela": "quartis_multi_racial",
+    "linha": {
+     "ano": 2012,
+     "trimestre": 2,
+     "recorte": "raca_sexo",
+     "grupo": "Branca · Homem",
+     "quartil": "Q1 (25% que menos ganham)",
+     "dimensao": "nivel_instrucao",
+     "categoria": "Superior completo",
+     "pct_do_quartil": 2.549990138359978,
+     "pct_populacao_capturada": 24.999999999999993,
+     "n_kish": 10953.79335890813,
+     "cv": 0.06924217464553946,
+     "publicavel": true
+    },
+    "valor_indep": 2.5499901383599783,
+    "cv_indep": 0.06924217464553942,
+    "n_kish_indep": 10953.793358908133,
+    "dif_valor_rel": 1.7415330481853465e-16,
+    "dif_cv": 4.163336342344337e-17,
+    "dif_n_kish_rel": 3.32120452512749e-16
+   },
+   {
+    "tabela": "extremos_distribuicao_racial",
+    "linha": {
+     "ano": 2019,
+     "trimestre": 4,
+     "extremo": "topo10",
+     "escopo_limiar": "brasil",
+     "grupo_limiar": "Brasil",
+     "raca_cor": "Branca",
+     "limiar": 6017.329848921383,
+     "pct_do_extremo": 68.8753435405057,
+     "pct_populacao_capturada": 9.99999999999963,
+     "n_kish": 9220.191618511499,
+     "cv": 0.008485417414572469,
+     "publicavel": true
+    },
+    "valor_indep": 68.87534354050561,
+    "cv_indep": 0.008485417414572474,
+    "n_kish_indep": 9220.191618511528,
+    "dif_valor_rel": 1.2379630199748836e-15,
+    "dif_cv": 5.204170427930421e-18,
+    "dif_n_kish_rel": 3.1565320614705626e-15
+   },
+   {
+    "tabela": "extremos_renda_racial",
+    "linha": {
+     "ano": 2016,
+     "trimestre": 3,
+     "extremo": "topo10",
+     "recorte": "raca_sexo",
+     "grupo": "Branca · Mulher",
+     "limiar": 6593.022470564474,
+     "renda_media_extremo": 13020.821113224378,
+     "n_extremo": 3602,
+     "pct_populacao_capturada": 10.000000000000071,
+     "n_kish": 1367.4925598403663,
+     "cv": 0.0204589256981234,
+     "publicavel": true
+    },
+    "valor_indep": 13020.821113224376,
+    "cv_indep": 0.020458925698123402,
+    "n_kish_indep": 1367.4925598403659,
+    "dif_valor_rel": 1.3969851729999043e-16,
+    "dif_cv": 3.469446951953614e-18,
+    "dif_n_kish_rel": 3.3254100551709684e-16
+   }
+  ]
+ },
+ "passou": false
+}

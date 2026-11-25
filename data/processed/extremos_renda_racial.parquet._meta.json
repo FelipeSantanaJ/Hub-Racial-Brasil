@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "extremos_renda_racial.parquet",
   "n_linhas": 696,
-  "gerado_em": "2026-11-02T13:22:19.588754+00:00",
+  "gerado_em": "2026-11-25T13:51:46.275643+00:00",
   "codigo": {
-    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
+    "commit": "0e5f5a0fc5d9b2f90ac80c6990a02b20eedd4c15",
     "modulo": "__main__"
   },
   "insumos": {

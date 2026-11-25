@@ -1,17 +1,19 @@
 # Verificações — Fase 8
 
 <!-- r8f8:precisao_graficos:inicio -->
-## 8.2 (i) — Regra de supressão no grão plotado (`graficos_fase1`, `graficos_arvore`)
+## 8.2 (i) — Regra de supressão no grão plotado (`graficos_fase1`, `graficos_arvore`, `graficos_aprofundamentos`)
 
-Gerado por `python -m src.processing.precisao_graficos` (não editar à mão). Método: `docs/auditoria/r8_f8_precisao_graficos_desenho.md`.
+Gerado por `python -m src.processing.precisao_graficos` (não editar à mão). Método: `docs/auditoria/r8_f8_precisao_graficos_desenho.md` + adendo do Desvio 76 (`r8_f8_precisao_graficos_adendo_d76.md`: razão, pool).
 
-Pontos: 34.912 · publicáveis 26.071 · não publicáveis 8.841.
+Pontos: 24.974 · publicáveis 24.024 · não publicáveis 950.
+
+Por tipo: nivel 24.838 (23.888 publicáveis) · pool 6 (6 publicáveis) · razao 130 (130 publicáveis).
 
 | Teste | O que compara | n | Maior diferença | Tolerância | Resultado |
 |---|---|---|---|---|---|
-| T1 | valor plotado × média no domínio (DuckDB, microdado) | 34912 | 7,2e-15 (relativa) | 1e-9 | passou |
-| T2 | ponto de uma célula × linha do parquet (n_kish; CV) | 15509 | 7,2e-16; 2,8e-16 | 1e-9; 1e-6 | passou |
-| T3 | CV por `variancia.erro_padrao_media_design` linha a linha (pandas) e n_kish (Σw)²/Σw², amostra de pontos agregados, semente 20261121 | 30 | 5,6e-17; 6,2e-16 | 1e-6; 1e-9 | passou |
+| T1 | valor plotado × média no domínio (DuckDB, microdado) | 24974 | 7,2e-15 (relativa) | 1e-9 | passou |
+| T2 | ponto de uma célula × linha do parquet (n_kish; CV) | 8087 | 6,2e-16; 2,2e-16 | 1e-9; 1e-6 | passou |
+| T3 | CV por `variancia.erro_padrao_media_design` linha a linha (pandas) e n_kish (Σw)²/Σw², amostra de pontos agregados, semente 20261121 | 30 | 1,1e-16; 6,3e-16 | 1e-6; 1e-9 | passou |
 
 Pontos do T3:
 
@@ -26,16 +28,18 @@ Pontos do T3:
 | escolaridade | pct_nivel_instrucao=Sem instrução e menos de 1 ano de estudo | 2.591750 | 2.591750 | 0.028166 | 0.028166 | 39065.134 | 39065.134 |
 | escolaridade | pct_nivel_instrucao=Superior completo | 12.146500 | 12.146500 | 0.224281 | 0.224281 | 369.018 | 369.018 |
 | escolaridade | pct_nivel_instrucao=Superior incompleto ou equivalente | 7.143878 | 7.143878 | 0.018011 | 0.018011 | 43613.623 | 43613.623 |
-| horas_trabalhadas | renda_por_hora_real_media | 16.970872 | 16.970872 | 0.098139 | 0.098139 | 495.948 | 495.948 |
-| informalidade | pct_com_carteira | 64.789138 | 64.789138 | 0.004565 | 0.004565 | 38009.538 | 38009.538 |
-| renda | renda_habitual_real_media | 2047.701421 | 2047.701421 | 0.225118 | 0.225118 | 11.596 | 11.596 |
-| renda_completa | renda_habitual_real_media | 1598.924175 | 1598.924175 | 0.029337 | 0.029337 | 434.130 | 434.130 |
-| renda_completa_geracao | renda_habitual_real_media | 1552.477741 | 1552.477741 | 0.089413 | 0.089413 | 91.047 | 91.047 |
-| renda_multidimensional_faixa | renda_habitual_real_media | 3373.341813 | 3373.341813 | 0.024446 | 0.024446 | 16052.776 | 16052.776 |
-| renda_multidimensional_geracao | renda_habitual_real_media | 2602.627574 | 2602.627574 | 0.007378 | 0.007378 | 14803.951 | 14803.951 |
-| renda_por_escolaridade | renda_habitual_real_media | 1595.638221 | 1595.638221 | 0.216657 | 0.216657 | 16.519 | 16.519 |
-| renda_por_geracao | renda_habitual_real_media | 2080.077853 | 2080.077853 | 0.065664 | 0.065664 | 146.726 | 146.726 |
-| sobrequalificacao | pct_sobrequalificado | 1.659428 | 1.659428 | 0.084863 | 0.084863 | 8325.224 | 8325.224 |
+| horas_trabalhadas | renda_por_hora_real_media | 17.551089 | 17.551089 | 0.007714 | 0.007714 | 62908.536 | 62908.536 |
+| informalidade | pct_com_carteira | 62.564088 | 62.564088 | 0.004713 | 0.004713 | 38721.746 | 38721.746 |
+| informalidade | pct_contribui_previdencia | 56.653351 | 56.653351 | 0.004631 | 0.004631 | 118789.457 | 118789.457 |
+| ocupacao | taxa_desocupacao_pct | 10.760753 | 10.760753 | 0.014365 | 0.014365 | 111610.486 | 111610.486 |
+| renda | renda_habitual_real_media | 3056.858843 | 3056.858843 | 0.039457 | 0.039457 | 1066.381 | 1066.381 |
+| renda_completa | renda_habitual_real_media | 1669.601806 | 1669.601806 | 0.026850 | 0.026850 | 442.000 | 442.000 |
+| renda_completa_geracao | renda_habitual_real_media | 4474.357671 | 4474.357671 | 0.043320 | 0.043320 | 231.210 | 231.210 |
+| renda_multidimensional_faixa | renda_habitual_real_media | 2403.265437 | 2403.265437 | 0.011452 | 0.011452 | 12372.032 | 12372.032 |
+| renda_multidimensional_geracao | renda_habitual_real_media | 7077.664438 | 7077.664438 | 0.327243 | 0.327243 | 31.576 | 31.576 |
+| renda_por_escolaridade | renda_habitual_real_media | 1798.504550 | 1798.504550 | 0.016779 | 0.016779 | 3606.064 | 3606.064 |
+| renda_por_geracao | renda_habitual_real_media | 3879.184499 | 3879.184499 | 0.014498 | 0.014498 | 15065.538 | 15065.538 |
+| sobrequalificacao | pct_sobrequalificado | 1.782381 | 1.782381 | 0.796700 | 0.796700 | 38.080 | 38.080 |
 | alfabetizacao | pct_alfabetizado | 89.150288 | 89.150288 | 0.002712 | 0.002712 | 21452.215 | 21452.215 |
 | desalento_subutilizacao | pct_desalento | 4.815607 | 4.815607 | 0.028570 | 0.028570 | 27291.591 | 27291.591 |
 | escolaridade | pct_nivel_instrucao=Fundamental completo ou equivalente | 8.021184 | 8.021184 | 0.153846 | 0.153846 | 369.018 | 369.018 |
@@ -45,8 +49,8 @@ Pontos do T3:
 | escolaridade | pct_nivel_instrucao=Sem instrução e menos de 1 ano de estudo | 7.076237 | 7.076237 | 0.150609 | 0.150609 | 472.628 | 472.628 |
 | escolaridade | pct_nivel_instrucao=Superior completo | 10.139127 | 10.139127 | 0.015591 | 0.015591 | 60229.111 | 60229.111 |
 | escolaridade | pct_nivel_instrucao=Superior incompleto ou equivalente | 4.128524 | 4.128524 | 0.162122 | 0.162122 | 472.628 | 472.628 |
-| horas_trabalhadas | renda_por_hora_real_media | 25.761696 | 25.761696 | 0.021169 | 0.021169 | 16182.243 | 16182.243 |
-| informalidade | pct_com_carteira | 71.814043 | 71.814043 | 0.004800 | 0.004800 | 26362.883 | 26362.883 |
+
+| A3 (adendo D76) | CV da razão por `variancia_linearizada` sobre u = z_num/M_num − z_den/M_den no microdado (pandas), semente 20261125 | 10 | 1,3e-18; 4,1e-16 | 1e-6; 1e-9 | passou |
 
 T4: `tests/test_precisao_graficos.py` (ponto com n_kish < 30 mascarado; publicável não; modo aplicar sem parquet falha; suavização não muda valor; `mascarar_linhas`: marca da própria linha, marca nula ou ausente falha).
 <!-- r8f8:precisao_graficos:fim -->
