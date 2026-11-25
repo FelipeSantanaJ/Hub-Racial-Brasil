@@ -1,0 +1,242 @@
+{
+ "teste": "C5-T4",
+ "pasta": "C:\\Users\\jfdsdsantana\\AppData\\Local\\Temp\\c5t4__ddbv3h1",
+ "imagens_com_texto": 622,
+ "imagens_fora_de_docs_img": [],
+ "manifesto_folhas_com_indigena": [],
+ "manifesto_folhas_renda_com_indigena": [],
+ "imagens_com_indigena": [
+  {
+   "arquivo": "alfabetizacao_60mais.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena (média móvel centrada de 4 trimestres)",
+    "Sabe ler e escrever (V3001) · Indígena com amostra pequena nessa faixa etária, suavizado · PNAD Contínua Trimestral"
+   ]
+  },
+  {
+   "arquivo": "apr_desocupacao_escolaridade.png",
+   "renda": false,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "causal_cohortes_universitaria_indigena.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena",
+    "Branca vs. Indígena, medido aos 25-29 anos · linha tracejada = 1º ano de nascimento exposto à lei"
+   ]
+  },
+  {
+   "arquivo": "causal_eventstudy_participacao_indigena.png",
+   "renda": true,
+   "textos_indigena": [
+    "Lei de Cotas no Serviço Público: participação de Indígena no setor público"
+   ]
+  },
+  {
+   "arquivo": "desalento.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena (média móvel centrada de 4 trimestres)"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero_fundamental_compl.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero_fundamental_incompl.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero_medio_compl.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero_medio_incompl.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero_sem_instrucao.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero_superior_incompl.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "informalidade_carteira_assinada.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena (média móvel centrada de 4 trimestres)"
+   ]
+  },
+  {
+   "arquivo": "onda6_h34_riqueza_imobiliaria.png",
+   "renda": true,
+   "textos_indigena": [
+    "Brancos ÷ indígenas"
+   ]
+  },
+  {
+   "arquivo": "onda6_i1_censo_pnadc.png",
+   "renda": true,
+   "textos_indigena": [
+    "Fonte: IBGE, Censo 2022 (amostra, acesso público) e PNAD Contínua 2022T3. Ocupados de 20+. Elaboração própria. Branca × Indígena só pelo Censo: a PNADC não é usada para renda indígena (critério C5).",
+    "O Censo confirma o hiato da PNADC e mostra um hiato indígena muito maior",
+    "Branca × Indígena"
+   ]
+  }
+ ],
+ "imagens_renda_com_indigena": [
+  {
+   "arquivo": "alfabetizacao_60mais.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena (média móvel centrada de 4 trimestres)",
+    "Sabe ler e escrever (V3001) · Indígena com amostra pequena nessa faixa etária, suavizado · PNAD Contínua Trimestral"
+   ]
+  },
+  {
+   "arquivo": "causal_cohortes_universitaria_indigena.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena",
+    "Branca vs. Indígena, medido aos 25-29 anos · linha tracejada = 1º ano de nascimento exposto à lei"
+   ]
+  },
+  {
+   "arquivo": "causal_eventstudy_participacao_indigena.png",
+   "renda": true,
+   "textos_indigena": [
+    "Lei de Cotas no Serviço Público: participação de Indígena no setor público"
+   ]
+  },
+  {
+   "arquivo": "desalento.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena (média móvel centrada de 4 trimestres)"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero_fundamental_compl.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero_fundamental_incompl.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero_medio_compl.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero_medio_incompl.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero_sem_instrucao.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "escolaridade_por_raca_genero_superior_incompl.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena"
+   ]
+  },
+  {
+   "arquivo": "informalidade_carteira_assinada.png",
+   "renda": true,
+   "textos_indigena": [
+    "Indígena (média móvel centrada de 4 trimestres)"
+   ]
+  },
+  {
+   "arquivo": "onda6_h34_riqueza_imobiliaria.png",
+   "renda": true,
+   "textos_indigena": [
+    "Brancos ÷ indígenas"
+   ]
+  },
+  {
+   "arquivo": "onda6_i1_censo_pnadc.png",
+   "renda": true,
+   "textos_indigena": [
+    "Fonte: IBGE, Censo 2022 (amostra, acesso público) e PNAD Contínua 2022T3. Ocupados de 20+. Elaboração própria. Branca × Indígena só pelo Censo: a PNADC não é usada para renda indígena (critério C5).",
+    "O Censo confirma o hiato da PNADC e mostra um hiato indígena muito maior",
+    "Branca × Indígena"
+   ]
+  }
+ ],
+ "classificacao": {
+  "alfabetizacao_60mais.png": "indicador sem renda (alfabetização)",
+  "apr_desocupacao_escolaridade.png": "indicador sem renda (desocupação)",
+  "causal_cohortes_universitaria_indigena.png": "indicador sem renda (superior completo por coorte)",
+  "causal_eventstudy_participacao_indigena.png": "indicador sem renda (participação no setor público)",
+  "desalento.png": "indicador sem renda (desalento)",
+  "escolaridade_por_raca_genero.png": "indicador sem renda (escolaridade)",
+  "escolaridade_por_raca_genero_fundamental_compl.png": "indicador sem renda (escolaridade)",
+  "escolaridade_por_raca_genero_fundamental_incompl.png": "indicador sem renda (escolaridade)",
+  "escolaridade_por_raca_genero_medio_compl.png": "indicador sem renda (escolaridade)",
+  "escolaridade_por_raca_genero_medio_incompl.png": "indicador sem renda (escolaridade)",
+  "escolaridade_por_raca_genero_sem_instrucao.png": "indicador sem renda (escolaridade)",
+  "escolaridade_por_raca_genero_superior_incompl.png": "indicador sem renda (escolaridade)",
+  "informalidade_carteira_assinada.png": "indicador sem renda (informalidade)",
+  "onda6_h34_riqueza_imobiliaria.png": "fonte que não é a PNADC (POF)",
+  "onda6_i1_censo_pnadc.png": "Indígena só pelo Censo 2022 (I1)"
+ },
+ "imagens_com_indigena_fora_da_lista": [],
+ "passou": true
+}
