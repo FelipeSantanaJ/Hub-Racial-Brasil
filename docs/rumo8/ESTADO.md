@@ -24,7 +24,7 @@ Status possíveis: NAO_INICIADA · EM_ANDAMENTO · AGUARDANDO_APROVACAO · APROV
 | 5 | Trilha educacional (EF1–EF8) | APROVADA | rumo8/fase5 | 14/11/2026 | 20/11/2026 | 20/11/2026: "aprovo a Fase 5" — aprovada por Felipe |
 | 6 | Saúde, habitação e violência | APROVADA | rumo8/fase6 | 20/11/2026 | 21/11/2026 | 21/11/2026: "aprovado, pode mergear oq precisar. por enquanto, nada vira conteúdo vamos fazer essa decisão depois" (resposta ao pedido "aprovo a Fase 6") — aprovada por Felipe |
 | 7 | Dados que chegam (condicional) | BLOQUEADA (por dado) | — | | 21/11/2026 | Justificativa escrita do Felipe (21/11/2026): "não vamos pedir dados por enquanto, quem sabe no futuro, por enquanto vamos trabalhar apenas com os dados públicos" — nenhum dado novo em "Dados recebidos"; reabre se um pedido da Fase P for feito e respondido |
-| 8 | Fechamento dos textos públicos | AGUARDANDO_APROVACAO | rumo8/fase8 (de main 325dbea) | 21/11/2026 | 25/11/2026 | |
+| 8 | Fechamento dos textos públicos | APROVADA | rumo8/fase8 (de main 325dbea) | 21/11/2026 | 25/11/2026 | 25/11/2026: "aprovo a Fase 8, pode mergear e fazer o push" — aprovada por Felipe |
 | R | Reavaliação independente (sessão nova) | NAO_INICIADA | — | | | — |
 
 ## Integridade (criada na Fase 0; verificada em toda sessão)
@@ -251,6 +251,7 @@ Fase 8:
 - 25/11/2026 · LIMITACOES · 17e0e30 · Desvio 31 fechado no texto: regra n_kish/CV aplicada ao ponto plotado (recalculada no microdado para agregados; razões linearizadas), limiar dos extremos tratado como fixo no CV [INFERIDO], C5 nos gráficos · nada
 - 25/11/2026 · 8.5 texto para o Project · 60b5bd7 · `src/auditoria/r8_f8_estado_atual.py` → `docs/auditoria/r8_f8_texto_estado_atual.md`: parágrafos do README por âncora (C1/B1, C2, C3, C4+C5, E3/E6/EF6), `por_que` das 8 regras do lint, bloqueados do INDICE, Fase 6 sem conteúdo · Felipe cola no estado-atual do Project
 - 25/11/2026 · 8.7 + fechamento · commit desta data · suíte completa local (mesmo comando do `ci.yml`): **352 passed**; `_meta.json` 0 de 185 com "-modificado"; lint 0 (23 no início); `src/auditoria/r8_f8_relatorio.py --pytest <saída>` escreve `relatorio_fase8.md` e a seção `<!-- r8f8:aceite -->` de `verificacoes_fase8.md`: aceite 8/8 passa. Tag `v-rumo8`, merge e push NÃO feitos (gate: aprovação final do Felipe antes de qualquer publicação) · Fase 8 → AGUARDANDO_APROVACAO
+- 25/11/2026 · aprovação · commit desta data · Felipe: "aprovo a Fase 8, pode mergear e fazer o push" → Fase 8 APROVADA; main fast-forward até rumo8/fase8, tag v-rumo8 (8.7), push de main e da tag · próximo: Fase R em sessão nova (colar docs/rumo8/FASE_R_reavaliacao.md)
 
 ## Desvios do plano
 
