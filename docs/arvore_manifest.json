@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fonte": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria."
+    "fonte": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022)."
   },
   "extremos": [
     {
@@ -268,22 +268,13 @@
           "legenda": "Hiato de renda Branca vs. Negra — Raça (Brasil) — 2012–2026 (Welch)."
         },
         {
-          "tipo": "hiato_serie",
-          "ramo": "—",
-          "sub": "Raça (Brasil) · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_raca_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Raça (Brasil) — 2012–2026 (Welch)."
-        },
-        {
           "tipo": "hiato_snapshot",
           "ramo": "—",
           "sub": "Hiato — snapshot",
-          "titulo": "Hiato de renda — Branca vs. Negra e vs. Indígena — Brasil",
+          "titulo": "Hiato de renda — Branca vs. Negra — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
           "arquivo": "arv_raca_hiato_snapshot.png",
-          "legenda": "Hiato Branca vs. Negra e Branca vs. Indígena — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra — 2º tri. 2026."
         }
       ]
     },
@@ -329,30 +320,12 @@
         },
         {
           "tipo": "hiato_serie",
-          "ramo": "—",
-          "sub": "Combinada · hiato por sexo · vs. Indígena",
-          "titulo": "Hiato de renda por gênero — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_rg_hiato_comb_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena por sexo — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
           "ramo": "Mulheres",
           "sub": "Mulheres · hiato vs. Negra",
           "titulo": "Hiato de renda — Mulheres — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_rg_hiato_mulheres_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Mulheres — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_rg_hiato_mulheres_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -364,15 +337,6 @@
           "legenda": "Hiato de renda Branca vs. Negra — Homens — 2012–2026 (Welch)."
         },
         {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
-          "sub": "Homens · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_rg_hiato_homens_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens — 2012–2026 (Welch)."
-        },
-        {
           "tipo": "hiato_snapshot",
           "ramo": "—",
           "sub": "Snapshot · hiato por sexo · vs. Negra",
@@ -380,15 +344,6 @@
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
           "arquivo": "arv_rg_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por sexo — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "—",
-          "sub": "Snapshot · hiato por sexo · vs. Indígena",
-          "titulo": "Hiato de renda por gênero — Branca vs. Indígena — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
-          "arquivo": "arv_rg_hiato_snapshot_in.png",
-          "legenda": "Hiato Branca vs. Indígena por sexo — 2º tri. 2026."
         }
       ]
     },
@@ -413,15 +368,6 @@
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_faixa_comb_serie_negra.png",
           "legenda": "Renda média real por faixa etaria — Negra — série histórica."
-        },
-        {
-          "tipo": "valor_serie",
-          "ramo": "—",
-          "sub": "Indígena — Combinado",
-          "titulo": "Renda média real — Indígena — Brasil",
-          "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
-          "arquivo": "arv_faixa_comb_serie_indigena.png",
-          "legenda": "Renda média real por faixa etaria — Indígena — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -471,29 +417,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "—",
-          "sub": "Combinada · hiato por faixa etaria · vs. Indígena",
-          "titulo": "Hiato de renda por faixa etaria — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_faixa_hiato_comb_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena por faixa etaria — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
           "sub": "18-24 anos · hiato vs. Negra",
           "titulo": "Hiato de renda — 18-24 anos — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_faixa_18_24_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — 18-24 anos — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
-          "sub": "18-24 anos · hiato vs. Indígena",
-          "titulo": "Hiato de renda — 18-24 anos — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_faixa_18_24_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — 18-24 anos — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -507,29 +435,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "—",
-          "sub": "25-39 anos · hiato vs. Indígena",
-          "titulo": "Hiato de renda — 25-39 anos — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_faixa_25_39_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — 25-39 anos — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
           "sub": "40-59 anos · hiato vs. Negra",
           "titulo": "Hiato de renda — 40-59 anos — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_faixa_40_59_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — 40-59 anos — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
-          "sub": "40-59 anos · hiato vs. Indígena",
-          "titulo": "Hiato de renda — 40-59 anos — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_faixa_40_59_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — 40-59 anos — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -541,15 +451,6 @@
           "legenda": "Hiato de renda Branca vs. Negra — 60+ anos — 2012–2026 (Welch)."
         },
         {
-          "tipo": "hiato_serie",
-          "ramo": "—",
-          "sub": "60+ anos · hiato vs. Indígena",
-          "titulo": "Hiato de renda — 60+ anos — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_faixa_60mais_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — 60+ anos — 2012–2026 (Welch)."
-        },
-        {
           "tipo": "hiato_snapshot",
           "ramo": "—",
           "sub": "Snapshot · hiato por faixa etaria · vs. Negra",
@@ -557,15 +458,6 @@
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
           "arquivo": "arv_faixa_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por faixa etaria — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "—",
-          "sub": "Snapshot · hiato por faixa etaria · vs. Indígena",
-          "titulo": "Hiato de renda por faixa etaria — Branca vs. Indígena — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
-          "arquivo": "arv_faixa_hiato_snapshot_in.png",
-          "legenda": "Hiato Branca vs. Indígena por faixa etaria — 2º tri. 2026."
         }
       ]
     },
@@ -590,15 +482,6 @@
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_geracao_comb_serie_negra.png",
           "legenda": "Renda média real por geracao — Negra — série histórica."
-        },
-        {
-          "tipo": "valor_serie",
-          "ramo": "—",
-          "sub": "Indígena — Combinado",
-          "titulo": "Renda média real — Indígena — Brasil",
-          "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
-          "arquivo": "arv_geracao_comb_serie_indigena.png",
-          "legenda": "Renda média real por geracao — Indígena — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -648,29 +531,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "—",
-          "sub": "Combinada · hiato por geracao · vs. Indígena",
-          "titulo": "Hiato de renda por geracao — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_geracao_hiato_comb_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena por geracao — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
           "sub": "Baby Boomer · hiato vs. Negra",
           "titulo": "Hiato de renda — Baby Boomer — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_geracao_baby_boomer_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Baby Boomer — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
-          "sub": "Baby Boomer · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Baby Boomer — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_geracao_baby_boomer_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Baby Boomer — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -684,29 +549,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "—",
-          "sub": "Geração X · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Geração X — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_geracao_geracao_x_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Geração X — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
           "sub": "Millennial · hiato vs. Negra",
           "titulo": "Hiato de renda — Millennial — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_geracao_millennial_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Millennial — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
-          "sub": "Millennial · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Millennial — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_geracao_millennial_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Millennial — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -718,15 +565,6 @@
           "legenda": "Hiato de renda Branca vs. Negra — Geração Z — 2012–2026 (Welch)."
         },
         {
-          "tipo": "hiato_serie",
-          "ramo": "—",
-          "sub": "Geração Z · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Geração Z — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_geracao_geracao_z_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Geração Z — 2012–2026 (Welch)."
-        },
-        {
           "tipo": "hiato_snapshot",
           "ramo": "—",
           "sub": "Snapshot · hiato por geracao · vs. Negra",
@@ -734,15 +572,6 @@
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
           "arquivo": "arv_geracao_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por geracao — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "—",
-          "sub": "Snapshot · hiato por geracao · vs. Indígena",
-          "titulo": "Hiato de renda por geracao — Branca vs. Indígena — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
-          "arquivo": "arv_geracao_hiato_snapshot_in.png",
-          "legenda": "Hiato Branca vs. Indígena por geracao — 2º tri. 2026."
         }
       ]
     },
@@ -767,15 +596,6 @@
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_escol_comb_serie_negra.png",
           "legenda": "Renda média real por nivel instrucao — Negra — série histórica."
-        },
-        {
-          "tipo": "valor_serie",
-          "ramo": "—",
-          "sub": "Indígena — Combinado",
-          "titulo": "Renda média real — Indígena — Brasil",
-          "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
-          "arquivo": "arv_escol_comb_serie_indigena.png",
-          "legenda": "Renda média real por nivel instrucao — Indígena — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -852,29 +672,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "—",
-          "sub": "Combinada · hiato por nivel instrucao · vs. Indígena",
-          "titulo": "Hiato de renda por nivel instrucao — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_escol_hiato_comb_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena por nivel instrucao — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
           "sub": "Sem instrução · hiato vs. Negra",
           "titulo": "Hiato de renda — Sem instrução — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_escol_sem_instrucao_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Sem instrução — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
-          "sub": "Sem instrução · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Sem instrução — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_escol_sem_instrucao_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Sem instrução — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -888,29 +690,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "—",
-          "sub": "Fundamental incompl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Fundamental incompl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_escol_fundamental_incompl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Fundamental incompl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
           "sub": "Fundamental compl. · hiato vs. Negra",
           "titulo": "Hiato de renda — Fundamental compl. — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_escol_fundamental_compl_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Fundamental compl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
-          "sub": "Fundamental compl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Fundamental compl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_escol_fundamental_compl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Fundamental compl. — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -924,29 +708,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "—",
-          "sub": "Médio incompl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Médio incompl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_escol_medio_incompl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Médio incompl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
           "sub": "Médio compl. · hiato vs. Negra",
           "titulo": "Hiato de renda — Médio compl. — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_escol_medio_compl_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Médio compl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
-          "sub": "Médio compl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Médio compl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_escol_medio_compl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Médio compl. — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -960,29 +726,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "—",
-          "sub": "Superior incompl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Superior incompl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_escol_superior_incompl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Superior incompl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
           "sub": "Superior compl. · hiato vs. Negra",
           "titulo": "Hiato de renda — Superior compl. — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_escol_superior_compl_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Superior compl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "—",
-          "sub": "Superior compl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Superior compl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_escol_superior_compl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Superior compl. — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_snapshot",
@@ -992,15 +740,6 @@
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
           "arquivo": "arv_escol_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por nivel instrucao — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "—",
-          "sub": "Snapshot · hiato por nivel instrucao · vs. Indígena",
-          "titulo": "Hiato de renda por nivel instrucao — Branca vs. Indígena — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
-          "arquivo": "arv_escol_hiato_snapshot_in.png",
-          "legenda": "Hiato Branca vs. Indígena por nivel instrucao — 2º tri. 2026."
         }
       ]
     },
@@ -1025,15 +764,6 @@
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_gfx_mulheres_comb_serie_negra.png",
           "legenda": "Renda média real por faixa etaria — Negra — Mulheres — série histórica."
-        },
-        {
-          "tipo": "valor_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres — Indígena — Combinado",
-          "titulo": "Renda média real — Mulheres — Indígena — Brasil",
-          "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
-          "arquivo": "arv_gfx_mulheres_comb_serie_indigena.png",
-          "legenda": "Renda média real por faixa etaria — Indígena — Mulheres — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -1083,29 +813,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Mulheres",
-          "sub": "Mulheres · hiato por faixa etaria · vs. Indígena",
-          "titulo": "Hiato por faixa etaria — Mulheres — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gfx_mulheres_hiato_comb_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena por faixa etaria — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
           "sub": "Mulheres · 18-24 anos · hiato vs. Negra",
           "titulo": "Hiato de renda — Mulheres · 18-24 anos — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfx_mulheres_18_24_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Mulheres · 18-24 anos — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · 18-24 anos · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · 18-24 anos — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gfx_mulheres_18_24_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · 18-24 anos — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1119,29 +831,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Mulheres",
-          "sub": "Mulheres · 25-39 anos · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · 25-39 anos — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gfx_mulheres_25_39_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · 25-39 anos — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
           "sub": "Mulheres · 40-59 anos · hiato vs. Negra",
           "titulo": "Hiato de renda — Mulheres · 40-59 anos — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfx_mulheres_40_59_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Mulheres · 40-59 anos — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · 40-59 anos · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · 40-59 anos — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gfx_mulheres_40_59_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · 40-59 anos — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1153,15 +847,6 @@
           "legenda": "Hiato de renda Branca vs. Negra — Mulheres · 60+ anos — 2012–2026 (Welch)."
         },
         {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · 60+ anos · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · 60+ anos — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gfx_mulheres_60mais_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · 60+ anos — 2012–2026 (Welch)."
-        },
-        {
           "tipo": "hiato_snapshot",
           "ramo": "Mulheres",
           "sub": "Mulheres · hiato por faixa etaria · vs. Negra",
@@ -1169,15 +854,6 @@
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_gfx_mulheres_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por faixa etaria — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · hiato por faixa etaria · vs. Indígena",
-          "titulo": "Hiato por faixa etaria — Mulheres — Branca vs. Indígena — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
-          "arquivo": "arv_gfx_mulheres_hiato_snapshot_in.png",
-          "legenda": "Hiato Branca vs. Indígena por faixa etaria — 2º tri. 2026."
         },
         {
           "tipo": "valor_serie",
@@ -1196,15 +872,6 @@
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_gfx_homens_comb_serie_negra.png",
           "legenda": "Renda média real por faixa etaria — Negra — Homens — série histórica."
-        },
-        {
-          "tipo": "valor_serie",
-          "ramo": "Homens",
-          "sub": "Homens — Indígena — Combinado",
-          "titulo": "Renda média real — Homens — Indígena — Brasil",
-          "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
-          "arquivo": "arv_gfx_homens_comb_serie_indigena.png",
-          "legenda": "Renda média real por faixa etaria — Indígena — Homens — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -1254,29 +921,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Homens",
-          "sub": "Homens · hiato por faixa etaria · vs. Indígena",
-          "titulo": "Hiato por faixa etaria — Homens — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gfx_homens_hiato_comb_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena por faixa etaria — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
           "sub": "Homens · 18-24 anos · hiato vs. Negra",
           "titulo": "Hiato de renda — Homens · 18-24 anos — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfx_homens_18_24_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Homens · 18-24 anos — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
-          "sub": "Homens · 18-24 anos · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · 18-24 anos — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gfx_homens_18_24_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · 18-24 anos — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1290,29 +939,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Homens",
-          "sub": "Homens · 25-39 anos · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · 25-39 anos — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gfx_homens_25_39_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · 25-39 anos — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
           "sub": "Homens · 40-59 anos · hiato vs. Negra",
           "titulo": "Hiato de renda — Homens · 40-59 anos — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfx_homens_40_59_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Homens · 40-59 anos — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
-          "sub": "Homens · 40-59 anos · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · 40-59 anos — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gfx_homens_40_59_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · 40-59 anos — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1324,15 +955,6 @@
           "legenda": "Hiato de renda Branca vs. Negra — Homens · 60+ anos — 2012–2026 (Welch)."
         },
         {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
-          "sub": "Homens · 60+ anos · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · 60+ anos — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gfx_homens_60mais_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · 60+ anos — 2012–2026 (Welch)."
-        },
-        {
           "tipo": "hiato_snapshot",
           "ramo": "Homens",
           "sub": "Homens · hiato por faixa etaria · vs. Negra",
@@ -1340,15 +962,6 @@
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_gfx_homens_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por faixa etaria — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "Homens",
-          "sub": "Homens · hiato por faixa etaria · vs. Indígena",
-          "titulo": "Hiato por faixa etaria — Homens — Branca vs. Indígena — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
-          "arquivo": "arv_gfx_homens_hiato_snapshot_in.png",
-          "legenda": "Hiato Branca vs. Indígena por faixa etaria — 2º tri. 2026."
         }
       ]
     },
@@ -1373,15 +986,6 @@
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_gge_mulheres_comb_serie_negra.png",
           "legenda": "Renda média real por geracao — Negra — Mulheres — série histórica."
-        },
-        {
-          "tipo": "valor_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres — Indígena — Combinado",
-          "titulo": "Renda média real — Mulheres — Indígena — Brasil",
-          "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
-          "arquivo": "arv_gge_mulheres_comb_serie_indigena.png",
-          "legenda": "Renda média real por geracao — Indígena — Mulheres — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -1431,29 +1035,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Mulheres",
-          "sub": "Mulheres · hiato por geracao · vs. Indígena",
-          "titulo": "Hiato por geracao — Mulheres — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gge_mulheres_hiato_comb_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena por geracao — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
           "sub": "Mulheres · Baby Boomer · hiato vs. Negra",
           "titulo": "Hiato de renda — Mulheres · Baby Boomer — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge_mulheres_baby_boomer_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Mulheres · Baby Boomer — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · Baby Boomer · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · Baby Boomer — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gge_mulheres_baby_boomer_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · Baby Boomer — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1467,29 +1053,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Mulheres",
-          "sub": "Mulheres · Geração X · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · Geração X — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gge_mulheres_geracao_x_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · Geração X — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
           "sub": "Mulheres · Millennial · hiato vs. Negra",
           "titulo": "Hiato de renda — Mulheres · Millennial — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge_mulheres_millennial_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Mulheres · Millennial — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · Millennial · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · Millennial — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gge_mulheres_millennial_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · Millennial — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1501,15 +1069,6 @@
           "legenda": "Hiato de renda Branca vs. Negra — Mulheres · Geração Z — 2012–2026 (Welch)."
         },
         {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · Geração Z · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · Geração Z — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gge_mulheres_geracao_z_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · Geração Z — 2012–2026 (Welch)."
-        },
-        {
           "tipo": "hiato_snapshot",
           "ramo": "Mulheres",
           "sub": "Mulheres · hiato por geracao · vs. Negra",
@@ -1517,15 +1076,6 @@
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_gge_mulheres_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por geracao — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · hiato por geracao · vs. Indígena",
-          "titulo": "Hiato por geracao — Mulheres — Branca vs. Indígena — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
-          "arquivo": "arv_gge_mulheres_hiato_snapshot_in.png",
-          "legenda": "Hiato Branca vs. Indígena por geracao — 2º tri. 2026."
         },
         {
           "tipo": "valor_serie",
@@ -1544,15 +1094,6 @@
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_gge_homens_comb_serie_negra.png",
           "legenda": "Renda média real por geracao — Negra — Homens — série histórica."
-        },
-        {
-          "tipo": "valor_serie",
-          "ramo": "Homens",
-          "sub": "Homens — Indígena — Combinado",
-          "titulo": "Renda média real — Homens — Indígena — Brasil",
-          "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
-          "arquivo": "arv_gge_homens_comb_serie_indigena.png",
-          "legenda": "Renda média real por geracao — Indígena — Homens — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -1602,29 +1143,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Homens",
-          "sub": "Homens · hiato por geracao · vs. Indígena",
-          "titulo": "Hiato por geracao — Homens — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gge_homens_hiato_comb_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena por geracao — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
           "sub": "Homens · Baby Boomer · hiato vs. Negra",
           "titulo": "Hiato de renda — Homens · Baby Boomer — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge_homens_baby_boomer_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Homens · Baby Boomer — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
-          "sub": "Homens · Baby Boomer · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · Baby Boomer — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gge_homens_baby_boomer_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · Baby Boomer — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1638,29 +1161,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Homens",
-          "sub": "Homens · Geração X · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · Geração X — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gge_homens_geracao_x_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · Geração X — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
           "sub": "Homens · Millennial · hiato vs. Negra",
           "titulo": "Hiato de renda — Homens · Millennial — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge_homens_millennial_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Homens · Millennial — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
-          "sub": "Homens · Millennial · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · Millennial — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gge_homens_millennial_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · Millennial — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1672,15 +1177,6 @@
           "legenda": "Hiato de renda Branca vs. Negra — Homens · Geração Z — 2012–2026 (Welch)."
         },
         {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
-          "sub": "Homens · Geração Z · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · Geração Z — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_gge_homens_geracao_z_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · Geração Z — 2012–2026 (Welch)."
-        },
-        {
           "tipo": "hiato_snapshot",
           "ramo": "Homens",
           "sub": "Homens · hiato por geracao · vs. Negra",
@@ -1688,15 +1184,6 @@
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_gge_homens_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por geracao — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "Homens",
-          "sub": "Homens · hiato por geracao · vs. Indígena",
-          "titulo": "Hiato por geracao — Homens — Branca vs. Indígena — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
-          "arquivo": "arv_gge_homens_hiato_snapshot_in.png",
-          "legenda": "Hiato Branca vs. Indígena por geracao — 2º tri. 2026."
         }
       ]
     },
@@ -1721,15 +1208,6 @@
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_ges_mulheres_comb_serie_negra.png",
           "legenda": "Renda média real por nivel instrucao — Negra — Mulheres — série histórica."
-        },
-        {
-          "tipo": "valor_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres — Indígena — Combinado",
-          "titulo": "Renda média real — Mulheres — Indígena — Brasil",
-          "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
-          "arquivo": "arv_ges_mulheres_comb_serie_indigena.png",
-          "legenda": "Renda média real por nivel instrucao — Indígena — Mulheres — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -1806,15 +1284,6 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Mulheres",
-          "sub": "Mulheres · hiato por nivel instrucao · vs. Indígena",
-          "titulo": "Hiato por nivel instrucao — Mulheres — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_mulheres_hiato_comb_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena por nivel instrucao — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
           "sub": "Mulheres · Sem instrução · hiato vs. Negra",
           "titulo": "Hiato de renda — Mulheres · Sem instrução — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
@@ -1833,29 +1302,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Mulheres",
-          "sub": "Mulheres · Fundamental incompl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · Fundamental incompl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_mulheres_fundamental_incompl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · Fundamental incompl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
           "sub": "Mulheres · Fundamental compl. · hiato vs. Negra",
           "titulo": "Hiato de renda — Mulheres · Fundamental compl. — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_ges_mulheres_fundamental_compl_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Mulheres · Fundamental compl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · Fundamental compl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · Fundamental compl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_mulheres_fundamental_compl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · Fundamental compl. — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1869,29 +1320,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Mulheres",
-          "sub": "Mulheres · Médio incompl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · Médio incompl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_mulheres_medio_incompl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · Médio incompl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
           "sub": "Mulheres · Médio compl. · hiato vs. Negra",
           "titulo": "Hiato de renda — Mulheres · Médio compl. — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_ges_mulheres_medio_compl_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Mulheres · Médio compl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · Médio compl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · Médio compl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_mulheres_medio_compl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · Médio compl. — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1905,29 +1338,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Mulheres",
-          "sub": "Mulheres · Superior incompl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · Superior incompl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_mulheres_superior_incompl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · Superior incompl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
           "sub": "Mulheres · Superior compl. · hiato vs. Negra",
           "titulo": "Hiato de renda — Mulheres · Superior compl. — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_ges_mulheres_superior_compl_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Mulheres · Superior compl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · Superior compl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Mulheres · Superior compl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_mulheres_superior_compl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Mulheres · Superior compl. — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_snapshot",
@@ -1937,15 +1352,6 @@
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_ges_mulheres_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por nivel instrucao — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · hiato por nivel instrucao · vs. Indígena",
-          "titulo": "Hiato por nivel instrucao — Mulheres — Branca vs. Indígena — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
-          "arquivo": "arv_ges_mulheres_hiato_snapshot_in.png",
-          "legenda": "Hiato Branca vs. Indígena por nivel instrucao — 2º tri. 2026."
         },
         {
           "tipo": "valor_serie",
@@ -1964,15 +1370,6 @@
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_ges_homens_comb_serie_negra.png",
           "legenda": "Renda média real por nivel instrucao — Negra — Homens — série histórica."
-        },
-        {
-          "tipo": "valor_serie",
-          "ramo": "Homens",
-          "sub": "Homens — Indígena — Combinado",
-          "titulo": "Renda média real — Homens — Indígena — Brasil",
-          "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
-          "arquivo": "arv_ges_homens_comb_serie_indigena.png",
-          "legenda": "Renda média real por nivel instrucao — Indígena — Homens — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -2049,29 +1446,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Homens",
-          "sub": "Homens · hiato por nivel instrucao · vs. Indígena",
-          "titulo": "Hiato por nivel instrucao — Homens — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_homens_hiato_comb_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena por nivel instrucao — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
           "sub": "Homens · Sem instrução · hiato vs. Negra",
           "titulo": "Hiato de renda — Homens · Sem instrução — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_ges_homens_sem_instrucao_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Homens · Sem instrução — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
-          "sub": "Homens · Sem instrução · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · Sem instrução — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_homens_sem_instrucao_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · Sem instrução — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -2085,29 +1464,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Homens",
-          "sub": "Homens · Fundamental incompl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · Fundamental incompl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_homens_fundamental_incompl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · Fundamental incompl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
           "sub": "Homens · Fundamental compl. · hiato vs. Negra",
           "titulo": "Hiato de renda — Homens · Fundamental compl. — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_ges_homens_fundamental_compl_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Homens · Fundamental compl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
-          "sub": "Homens · Fundamental compl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · Fundamental compl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_homens_fundamental_compl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · Fundamental compl. — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -2121,29 +1482,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Homens",
-          "sub": "Homens · Médio incompl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · Médio incompl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_homens_medio_incompl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · Médio incompl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
           "sub": "Homens · Médio compl. · hiato vs. Negra",
           "titulo": "Hiato de renda — Homens · Médio compl. — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_ges_homens_medio_compl_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Homens · Médio compl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
-          "sub": "Homens · Médio compl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · Médio compl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_homens_medio_compl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · Médio compl. — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -2157,29 +1500,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Homens",
-          "sub": "Homens · Superior incompl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · Superior incompl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_homens_superior_incompl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · Superior incompl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
           "sub": "Homens · Superior compl. · hiato vs. Negra",
           "titulo": "Hiato de renda — Homens · Superior compl. — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_ges_homens_superior_compl_hiato_serie_ne.png",
           "legenda": "Hiato de renda Branca vs. Negra — Homens · Superior compl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "hiato_serie",
-          "ramo": "Homens",
-          "sub": "Homens · Superior compl. · hiato vs. Indígena",
-          "titulo": "Hiato de renda — Homens · Superior compl. — Branca vs. Indígena — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)",
-          "arquivo": "arv_ges_homens_superior_compl_hiato_serie_in.png",
-          "legenda": "Hiato de renda Branca vs. Indígena — Homens · Superior compl. — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_snapshot",
@@ -2189,15 +1514,6 @@
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_ges_homens_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por nivel instrucao — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "Homens",
-          "sub": "Homens · hiato por nivel instrucao · vs. Indígena",
-          "titulo": "Hiato por nivel instrucao — Homens — Branca vs. Indígena — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
-          "arquivo": "arv_ges_homens_hiato_snapshot_in.png",
-          "legenda": "Hiato Branca vs. Indígena por nivel instrucao — 2º tri. 2026."
         }
       ]
     },
@@ -2205,15 +1521,6 @@
       "item": 9,
       "titulo": "Raça × Gênero × Faixa Etária × Escolaridade",
       "folhas": [
-        {
-          "tipo": "valor_serie",
-          "ramo": "Mulheres · 18-24 anos",
-          "sub": "Mulheres · 18-24 anos · Sem instrução",
-          "titulo": "Renda média real por raça — Mulheres, 18-24 anos, Sem instrução — Brasil",
-          "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
-          "arquivo": "arv_gfe_mulheres_18_24_sem_instrucao_serie.png",
-          "legenda": "Renda média real por raça — Mulheres, 18-24 anos, Sem instrução — série histórica."
-        },
         {
           "tipo": "valor_serie",
           "ramo": "Mulheres · 18-24 anos",
@@ -2228,7 +1535,7 @@
           "ramo": "Mulheres · 18-24 anos",
           "sub": "Mulheres · 18-24 anos · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 18-24 anos, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_18_24_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 18-24 anos, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -2246,7 +1553,7 @@
           "ramo": "Mulheres · 18-24 anos",
           "sub": "Mulheres · 18-24 anos · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 18-24 anos, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_18_24_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 18-24 anos, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -2264,7 +1571,7 @@
           "ramo": "Mulheres · 18-24 anos",
           "sub": "Mulheres · 18-24 anos · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 18-24 anos, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_18_24_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 18-24 anos, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -2282,7 +1589,7 @@
           "ramo": "Mulheres · 18-24 anos",
           "sub": "Mulheres · 18-24 anos · Médio compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 18-24 anos, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_18_24_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 18-24 anos, Médio compl. — 2012–2026 (Welch)."
         },
@@ -2300,7 +1607,7 @@
           "ramo": "Mulheres · 18-24 anos",
           "sub": "Mulheres · 18-24 anos · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 18-24 anos, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_18_24_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 18-24 anos, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -2318,7 +1625,7 @@
           "ramo": "Mulheres · 18-24 anos",
           "sub": "Mulheres · 18-24 anos · Superior compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 18-24 anos, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_18_24_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 18-24 anos, Superior compl. — 2012–2026 (Welch)."
         },
@@ -2336,7 +1643,7 @@
           "ramo": "Mulheres · 25-39 anos",
           "sub": "Mulheres · 25-39 anos · Sem instrução · hiato",
           "titulo": "Hiato de renda — Mulheres, 25-39 anos, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_25_39_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 25-39 anos, Sem instrução — 2012–2026 (Welch)."
         },
@@ -2354,7 +1661,7 @@
           "ramo": "Mulheres · 25-39 anos",
           "sub": "Mulheres · 25-39 anos · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 25-39 anos, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_25_39_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 25-39 anos, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -2372,7 +1679,7 @@
           "ramo": "Mulheres · 25-39 anos",
           "sub": "Mulheres · 25-39 anos · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 25-39 anos, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_25_39_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 25-39 anos, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -2390,7 +1697,7 @@
           "ramo": "Mulheres · 25-39 anos",
           "sub": "Mulheres · 25-39 anos · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 25-39 anos, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_25_39_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 25-39 anos, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -2408,7 +1715,7 @@
           "ramo": "Mulheres · 25-39 anos",
           "sub": "Mulheres · 25-39 anos · Médio compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 25-39 anos, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_25_39_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 25-39 anos, Médio compl. — 2012–2026 (Welch)."
         },
@@ -2426,7 +1733,7 @@
           "ramo": "Mulheres · 25-39 anos",
           "sub": "Mulheres · 25-39 anos · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 25-39 anos, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_25_39_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 25-39 anos, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -2444,7 +1751,7 @@
           "ramo": "Mulheres · 25-39 anos",
           "sub": "Mulheres · 25-39 anos · Superior compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 25-39 anos, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_25_39_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 25-39 anos, Superior compl. — 2012–2026 (Welch)."
         },
@@ -2462,7 +1769,7 @@
           "ramo": "Mulheres · 40-59 anos",
           "sub": "Mulheres · 40-59 anos · Sem instrução · hiato",
           "titulo": "Hiato de renda — Mulheres, 40-59 anos, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_40_59_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 40-59 anos, Sem instrução — 2012–2026 (Welch)."
         },
@@ -2480,7 +1787,7 @@
           "ramo": "Mulheres · 40-59 anos",
           "sub": "Mulheres · 40-59 anos · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 40-59 anos, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_40_59_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 40-59 anos, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -2498,7 +1805,7 @@
           "ramo": "Mulheres · 40-59 anos",
           "sub": "Mulheres · 40-59 anos · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 40-59 anos, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_40_59_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 40-59 anos, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -2516,7 +1823,7 @@
           "ramo": "Mulheres · 40-59 anos",
           "sub": "Mulheres · 40-59 anos · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 40-59 anos, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_40_59_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 40-59 anos, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -2534,7 +1841,7 @@
           "ramo": "Mulheres · 40-59 anos",
           "sub": "Mulheres · 40-59 anos · Médio compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 40-59 anos, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_40_59_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 40-59 anos, Médio compl. — 2012–2026 (Welch)."
         },
@@ -2552,7 +1859,7 @@
           "ramo": "Mulheres · 40-59 anos",
           "sub": "Mulheres · 40-59 anos · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 40-59 anos, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_40_59_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 40-59 anos, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -2570,7 +1877,7 @@
           "ramo": "Mulheres · 40-59 anos",
           "sub": "Mulheres · 40-59 anos · Superior compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 40-59 anos, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_40_59_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 40-59 anos, Superior compl. — 2012–2026 (Welch)."
         },
@@ -2588,7 +1895,7 @@
           "ramo": "Mulheres · 60+ anos",
           "sub": "Mulheres · 60+ anos · Sem instrução · hiato",
           "titulo": "Hiato de renda — Mulheres, 60+ anos, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_60mais_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 60+ anos, Sem instrução — 2012–2026 (Welch)."
         },
@@ -2606,7 +1913,7 @@
           "ramo": "Mulheres · 60+ anos",
           "sub": "Mulheres · 60+ anos · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 60+ anos, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_60mais_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 60+ anos, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -2624,7 +1931,7 @@
           "ramo": "Mulheres · 60+ anos",
           "sub": "Mulheres · 60+ anos · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 60+ anos, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_60mais_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 60+ anos, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -2642,7 +1949,7 @@
           "ramo": "Mulheres · 60+ anos",
           "sub": "Mulheres · 60+ anos · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 60+ anos, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_60mais_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 60+ anos, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -2660,7 +1967,7 @@
           "ramo": "Mulheres · 60+ anos",
           "sub": "Mulheres · 60+ anos · Médio compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 60+ anos, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_60mais_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 60+ anos, Médio compl. — 2012–2026 (Welch)."
         },
@@ -2678,7 +1985,7 @@
           "ramo": "Mulheres · 60+ anos",
           "sub": "Mulheres · 60+ anos · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 60+ anos, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_60mais_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 60+ anos, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -2696,7 +2003,7 @@
           "ramo": "Mulheres · 60+ anos",
           "sub": "Mulheres · 60+ anos · Superior compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, 60+ anos, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_mulheres_60mais_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, 60+ anos, Superior compl. — 2012–2026 (Welch)."
         },
@@ -2714,7 +2021,7 @@
           "ramo": "Homens · 18-24 anos",
           "sub": "Homens · 18-24 anos · Sem instrução · hiato",
           "titulo": "Hiato de renda — Homens, 18-24 anos, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_18_24_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 18-24 anos, Sem instrução — 2012–2026 (Welch)."
         },
@@ -2732,7 +2039,7 @@
           "ramo": "Homens · 18-24 anos",
           "sub": "Homens · 18-24 anos · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Homens, 18-24 anos, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_18_24_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 18-24 anos, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -2750,7 +2057,7 @@
           "ramo": "Homens · 18-24 anos",
           "sub": "Homens · 18-24 anos · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Homens, 18-24 anos, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_18_24_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 18-24 anos, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -2768,7 +2075,7 @@
           "ramo": "Homens · 18-24 anos",
           "sub": "Homens · 18-24 anos · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Homens, 18-24 anos, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_18_24_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 18-24 anos, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -2786,7 +2093,7 @@
           "ramo": "Homens · 18-24 anos",
           "sub": "Homens · 18-24 anos · Médio compl. · hiato",
           "titulo": "Hiato de renda — Homens, 18-24 anos, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_18_24_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 18-24 anos, Médio compl. — 2012–2026 (Welch)."
         },
@@ -2804,7 +2111,7 @@
           "ramo": "Homens · 18-24 anos",
           "sub": "Homens · 18-24 anos · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Homens, 18-24 anos, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_18_24_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 18-24 anos, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -2822,7 +2129,7 @@
           "ramo": "Homens · 18-24 anos",
           "sub": "Homens · 18-24 anos · Superior compl. · hiato",
           "titulo": "Hiato de renda — Homens, 18-24 anos, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_18_24_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 18-24 anos, Superior compl. — 2012–2026 (Welch)."
         },
@@ -2840,7 +2147,7 @@
           "ramo": "Homens · 25-39 anos",
           "sub": "Homens · 25-39 anos · Sem instrução · hiato",
           "titulo": "Hiato de renda — Homens, 25-39 anos, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_25_39_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 25-39 anos, Sem instrução — 2012–2026 (Welch)."
         },
@@ -2858,7 +2165,7 @@
           "ramo": "Homens · 25-39 anos",
           "sub": "Homens · 25-39 anos · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Homens, 25-39 anos, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_25_39_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 25-39 anos, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -2876,7 +2183,7 @@
           "ramo": "Homens · 25-39 anos",
           "sub": "Homens · 25-39 anos · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Homens, 25-39 anos, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_25_39_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 25-39 anos, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -2894,7 +2201,7 @@
           "ramo": "Homens · 25-39 anos",
           "sub": "Homens · 25-39 anos · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Homens, 25-39 anos, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_25_39_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 25-39 anos, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -2912,7 +2219,7 @@
           "ramo": "Homens · 25-39 anos",
           "sub": "Homens · 25-39 anos · Médio compl. · hiato",
           "titulo": "Hiato de renda — Homens, 25-39 anos, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_25_39_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 25-39 anos, Médio compl. — 2012–2026 (Welch)."
         },
@@ -2930,7 +2237,7 @@
           "ramo": "Homens · 25-39 anos",
           "sub": "Homens · 25-39 anos · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Homens, 25-39 anos, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_25_39_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 25-39 anos, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -2948,7 +2255,7 @@
           "ramo": "Homens · 25-39 anos",
           "sub": "Homens · 25-39 anos · Superior compl. · hiato",
           "titulo": "Hiato de renda — Homens, 25-39 anos, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_25_39_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 25-39 anos, Superior compl. — 2012–2026 (Welch)."
         },
@@ -2966,7 +2273,7 @@
           "ramo": "Homens · 40-59 anos",
           "sub": "Homens · 40-59 anos · Sem instrução · hiato",
           "titulo": "Hiato de renda — Homens, 40-59 anos, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_40_59_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 40-59 anos, Sem instrução — 2012–2026 (Welch)."
         },
@@ -2984,7 +2291,7 @@
           "ramo": "Homens · 40-59 anos",
           "sub": "Homens · 40-59 anos · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Homens, 40-59 anos, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_40_59_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 40-59 anos, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -3002,7 +2309,7 @@
           "ramo": "Homens · 40-59 anos",
           "sub": "Homens · 40-59 anos · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Homens, 40-59 anos, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_40_59_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 40-59 anos, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -3020,7 +2327,7 @@
           "ramo": "Homens · 40-59 anos",
           "sub": "Homens · 40-59 anos · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Homens, 40-59 anos, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_40_59_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 40-59 anos, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -3038,7 +2345,7 @@
           "ramo": "Homens · 40-59 anos",
           "sub": "Homens · 40-59 anos · Médio compl. · hiato",
           "titulo": "Hiato de renda — Homens, 40-59 anos, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_40_59_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 40-59 anos, Médio compl. — 2012–2026 (Welch)."
         },
@@ -3056,7 +2363,7 @@
           "ramo": "Homens · 40-59 anos",
           "sub": "Homens · 40-59 anos · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Homens, 40-59 anos, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_40_59_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 40-59 anos, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -3074,7 +2381,7 @@
           "ramo": "Homens · 40-59 anos",
           "sub": "Homens · 40-59 anos · Superior compl. · hiato",
           "titulo": "Hiato de renda — Homens, 40-59 anos, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_40_59_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 40-59 anos, Superior compl. — 2012–2026 (Welch)."
         },
@@ -3092,7 +2399,7 @@
           "ramo": "Homens · 60+ anos",
           "sub": "Homens · 60+ anos · Sem instrução · hiato",
           "titulo": "Hiato de renda — Homens, 60+ anos, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_60mais_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 60+ anos, Sem instrução — 2012–2026 (Welch)."
         },
@@ -3110,7 +2417,7 @@
           "ramo": "Homens · 60+ anos",
           "sub": "Homens · 60+ anos · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Homens, 60+ anos, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_60mais_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 60+ anos, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -3128,7 +2435,7 @@
           "ramo": "Homens · 60+ anos",
           "sub": "Homens · 60+ anos · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Homens, 60+ anos, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_60mais_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 60+ anos, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -3146,7 +2453,7 @@
           "ramo": "Homens · 60+ anos",
           "sub": "Homens · 60+ anos · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Homens, 60+ anos, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_60mais_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 60+ anos, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -3164,7 +2471,7 @@
           "ramo": "Homens · 60+ anos",
           "sub": "Homens · 60+ anos · Médio compl. · hiato",
           "titulo": "Hiato de renda — Homens, 60+ anos, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_60mais_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 60+ anos, Médio compl. — 2012–2026 (Welch)."
         },
@@ -3182,7 +2489,7 @@
           "ramo": "Homens · 60+ anos",
           "sub": "Homens · 60+ anos · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Homens, 60+ anos, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_60mais_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 60+ anos, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -3200,7 +2507,7 @@
           "ramo": "Homens · 60+ anos",
           "sub": "Homens · 60+ anos · Superior compl. · hiato",
           "titulo": "Hiato de renda — Homens, 60+ anos, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfe_homens_60mais_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, 60+ anos, Superior compl. — 2012–2026 (Welch)."
         },
@@ -3215,30 +2522,12 @@
         },
         {
           "tipo": "hiato_snapshot",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · hiato vs. Indígena · faixa etaria × escolaridade",
-          "titulo": "Hiato Branca vs. Indígena — Mulheres: faixa etaria × escolaridade — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
-          "arquivo": "arv_gfe_mulheres_hiato_in.png",
-          "legenda": "Hiato Branca vs. Indígena por faixa etaria e escolaridade, só mulheres — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
           "ramo": "Homens",
           "sub": "Homens · hiato vs. Negra · faixa etaria × escolaridade",
           "titulo": "Hiato Branca vs. Negra — Homens: faixa etaria × escolaridade — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_gfe_homens_hiato_ne.png",
           "legenda": "Hiato Branca vs. Negra por faixa etaria e escolaridade, só homens — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "Homens",
-          "sub": "Homens · hiato vs. Indígena · faixa etaria × escolaridade",
-          "titulo": "Hiato Branca vs. Indígena — Homens: faixa etaria × escolaridade — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
-          "arquivo": "arv_gfe_homens_hiato_in.png",
-          "legenda": "Hiato Branca vs. Indígena por faixa etaria e escolaridade, só homens — 2º tri. 2026."
         }
       ]
     },
@@ -3260,7 +2549,7 @@
           "ramo": "Mulheres · Baby Boomer",
           "sub": "Mulheres · Baby Boomer · Sem instrução · hiato",
           "titulo": "Hiato de renda — Mulheres, Baby Boomer, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_baby_boomer_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Baby Boomer, Sem instrução — 2012–2026 (Welch)."
         },
@@ -3278,7 +2567,7 @@
           "ramo": "Mulheres · Baby Boomer",
           "sub": "Mulheres · Baby Boomer · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Baby Boomer, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_baby_boomer_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Baby Boomer, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -3296,7 +2585,7 @@
           "ramo": "Mulheres · Baby Boomer",
           "sub": "Mulheres · Baby Boomer · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Baby Boomer, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_baby_boomer_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Baby Boomer, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -3314,7 +2603,7 @@
           "ramo": "Mulheres · Baby Boomer",
           "sub": "Mulheres · Baby Boomer · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Baby Boomer, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_baby_boomer_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Baby Boomer, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -3332,7 +2621,7 @@
           "ramo": "Mulheres · Baby Boomer",
           "sub": "Mulheres · Baby Boomer · Médio compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Baby Boomer, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_baby_boomer_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Baby Boomer, Médio compl. — 2012–2026 (Welch)."
         },
@@ -3350,7 +2639,7 @@
           "ramo": "Mulheres · Baby Boomer",
           "sub": "Mulheres · Baby Boomer · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Baby Boomer, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_baby_boomer_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Baby Boomer, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -3368,7 +2657,7 @@
           "ramo": "Mulheres · Baby Boomer",
           "sub": "Mulheres · Baby Boomer · Superior compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Baby Boomer, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_baby_boomer_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Baby Boomer, Superior compl. — 2012–2026 (Welch)."
         },
@@ -3386,7 +2675,7 @@
           "ramo": "Mulheres · Geração X",
           "sub": "Mulheres · Geração X · Sem instrução · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração X, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_x_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração X, Sem instrução — 2012–2026 (Welch)."
         },
@@ -3404,7 +2693,7 @@
           "ramo": "Mulheres · Geração X",
           "sub": "Mulheres · Geração X · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração X, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_x_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração X, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -3422,7 +2711,7 @@
           "ramo": "Mulheres · Geração X",
           "sub": "Mulheres · Geração X · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração X, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_x_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração X, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -3440,7 +2729,7 @@
           "ramo": "Mulheres · Geração X",
           "sub": "Mulheres · Geração X · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração X, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_x_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração X, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -3458,7 +2747,7 @@
           "ramo": "Mulheres · Geração X",
           "sub": "Mulheres · Geração X · Médio compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração X, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_x_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração X, Médio compl. — 2012–2026 (Welch)."
         },
@@ -3476,7 +2765,7 @@
           "ramo": "Mulheres · Geração X",
           "sub": "Mulheres · Geração X · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração X, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_x_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração X, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -3494,7 +2783,7 @@
           "ramo": "Mulheres · Geração X",
           "sub": "Mulheres · Geração X · Superior compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração X, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_x_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração X, Superior compl. — 2012–2026 (Welch)."
         },
@@ -3512,7 +2801,7 @@
           "ramo": "Mulheres · Millennial",
           "sub": "Mulheres · Millennial · Sem instrução · hiato",
           "titulo": "Hiato de renda — Mulheres, Millennial, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_millennial_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Millennial, Sem instrução — 2012–2026 (Welch)."
         },
@@ -3530,7 +2819,7 @@
           "ramo": "Mulheres · Millennial",
           "sub": "Mulheres · Millennial · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Millennial, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_millennial_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Millennial, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -3548,7 +2837,7 @@
           "ramo": "Mulheres · Millennial",
           "sub": "Mulheres · Millennial · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Millennial, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_millennial_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Millennial, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -3566,7 +2855,7 @@
           "ramo": "Mulheres · Millennial",
           "sub": "Mulheres · Millennial · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Millennial, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_millennial_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Millennial, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -3584,7 +2873,7 @@
           "ramo": "Mulheres · Millennial",
           "sub": "Mulheres · Millennial · Médio compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Millennial, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_millennial_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Millennial, Médio compl. — 2012–2026 (Welch)."
         },
@@ -3602,7 +2891,7 @@
           "ramo": "Mulheres · Millennial",
           "sub": "Mulheres · Millennial · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Millennial, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_millennial_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Millennial, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -3620,18 +2909,9 @@
           "ramo": "Mulheres · Millennial",
           "sub": "Mulheres · Millennial · Superior compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Millennial, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_millennial_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Millennial, Superior compl. — 2012–2026 (Welch)."
-        },
-        {
-          "tipo": "valor_serie",
-          "ramo": "Mulheres · Geração Z",
-          "sub": "Mulheres · Geração Z · Sem instrução",
-          "titulo": "Renda média real por raça — Mulheres, Geração Z, Sem instrução — Brasil",
-          "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
-          "arquivo": "arv_gge2_mulheres_geracao_z_sem_instrucao_serie.png",
-          "legenda": "Renda média real por raça — Mulheres, Geração Z, Sem instrução — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -3647,7 +2927,7 @@
           "ramo": "Mulheres · Geração Z",
           "sub": "Mulheres · Geração Z · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração Z, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_z_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração Z, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -3665,7 +2945,7 @@
           "ramo": "Mulheres · Geração Z",
           "sub": "Mulheres · Geração Z · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração Z, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_z_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração Z, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -3683,7 +2963,7 @@
           "ramo": "Mulheres · Geração Z",
           "sub": "Mulheres · Geração Z · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração Z, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_z_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração Z, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -3701,7 +2981,7 @@
           "ramo": "Mulheres · Geração Z",
           "sub": "Mulheres · Geração Z · Médio compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração Z, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_z_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração Z, Médio compl. — 2012–2026 (Welch)."
         },
@@ -3719,7 +2999,7 @@
           "ramo": "Mulheres · Geração Z",
           "sub": "Mulheres · Geração Z · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração Z, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_z_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração Z, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -3737,7 +3017,7 @@
           "ramo": "Mulheres · Geração Z",
           "sub": "Mulheres · Geração Z · Superior compl. · hiato",
           "titulo": "Hiato de renda — Mulheres, Geração Z, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_mulheres_geracao_z_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Mulheres, Geração Z, Superior compl. — 2012–2026 (Welch)."
         },
@@ -3755,7 +3035,7 @@
           "ramo": "Homens · Baby Boomer",
           "sub": "Homens · Baby Boomer · Sem instrução · hiato",
           "titulo": "Hiato de renda — Homens, Baby Boomer, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_baby_boomer_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Baby Boomer, Sem instrução — 2012–2026 (Welch)."
         },
@@ -3773,7 +3053,7 @@
           "ramo": "Homens · Baby Boomer",
           "sub": "Homens · Baby Boomer · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Homens, Baby Boomer, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_baby_boomer_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Baby Boomer, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -3791,7 +3071,7 @@
           "ramo": "Homens · Baby Boomer",
           "sub": "Homens · Baby Boomer · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Homens, Baby Boomer, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_baby_boomer_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Baby Boomer, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -3809,7 +3089,7 @@
           "ramo": "Homens · Baby Boomer",
           "sub": "Homens · Baby Boomer · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Homens, Baby Boomer, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_baby_boomer_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Baby Boomer, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -3827,7 +3107,7 @@
           "ramo": "Homens · Baby Boomer",
           "sub": "Homens · Baby Boomer · Médio compl. · hiato",
           "titulo": "Hiato de renda — Homens, Baby Boomer, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_baby_boomer_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Baby Boomer, Médio compl. — 2012–2026 (Welch)."
         },
@@ -3845,7 +3125,7 @@
           "ramo": "Homens · Baby Boomer",
           "sub": "Homens · Baby Boomer · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Homens, Baby Boomer, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_baby_boomer_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Baby Boomer, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -3863,7 +3143,7 @@
           "ramo": "Homens · Baby Boomer",
           "sub": "Homens · Baby Boomer · Superior compl. · hiato",
           "titulo": "Hiato de renda — Homens, Baby Boomer, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_baby_boomer_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Baby Boomer, Superior compl. — 2012–2026 (Welch)."
         },
@@ -3881,7 +3161,7 @@
           "ramo": "Homens · Geração X",
           "sub": "Homens · Geração X · Sem instrução · hiato",
           "titulo": "Hiato de renda — Homens, Geração X, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_x_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração X, Sem instrução — 2012–2026 (Welch)."
         },
@@ -3899,7 +3179,7 @@
           "ramo": "Homens · Geração X",
           "sub": "Homens · Geração X · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Homens, Geração X, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_x_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração X, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -3917,7 +3197,7 @@
           "ramo": "Homens · Geração X",
           "sub": "Homens · Geração X · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Homens, Geração X, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_x_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração X, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -3935,7 +3215,7 @@
           "ramo": "Homens · Geração X",
           "sub": "Homens · Geração X · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Homens, Geração X, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_x_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração X, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -3953,7 +3233,7 @@
           "ramo": "Homens · Geração X",
           "sub": "Homens · Geração X · Médio compl. · hiato",
           "titulo": "Hiato de renda — Homens, Geração X, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_x_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração X, Médio compl. — 2012–2026 (Welch)."
         },
@@ -3971,7 +3251,7 @@
           "ramo": "Homens · Geração X",
           "sub": "Homens · Geração X · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Homens, Geração X, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_x_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração X, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -3989,7 +3269,7 @@
           "ramo": "Homens · Geração X",
           "sub": "Homens · Geração X · Superior compl. · hiato",
           "titulo": "Hiato de renda — Homens, Geração X, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_x_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração X, Superior compl. — 2012–2026 (Welch)."
         },
@@ -4007,7 +3287,7 @@
           "ramo": "Homens · Millennial",
           "sub": "Homens · Millennial · Sem instrução · hiato",
           "titulo": "Hiato de renda — Homens, Millennial, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_millennial_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Millennial, Sem instrução — 2012–2026 (Welch)."
         },
@@ -4025,7 +3305,7 @@
           "ramo": "Homens · Millennial",
           "sub": "Homens · Millennial · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Homens, Millennial, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_millennial_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Millennial, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -4043,7 +3323,7 @@
           "ramo": "Homens · Millennial",
           "sub": "Homens · Millennial · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Homens, Millennial, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_millennial_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Millennial, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -4061,7 +3341,7 @@
           "ramo": "Homens · Millennial",
           "sub": "Homens · Millennial · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Homens, Millennial, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_millennial_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Millennial, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -4079,7 +3359,7 @@
           "ramo": "Homens · Millennial",
           "sub": "Homens · Millennial · Médio compl. · hiato",
           "titulo": "Hiato de renda — Homens, Millennial, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_millennial_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Millennial, Médio compl. — 2012–2026 (Welch)."
         },
@@ -4097,7 +3377,7 @@
           "ramo": "Homens · Millennial",
           "sub": "Homens · Millennial · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Homens, Millennial, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_millennial_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Millennial, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -4115,7 +3395,7 @@
           "ramo": "Homens · Millennial",
           "sub": "Homens · Millennial · Superior compl. · hiato",
           "titulo": "Hiato de renda — Homens, Millennial, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_millennial_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Millennial, Superior compl. — 2012–2026 (Welch)."
         },
@@ -4133,7 +3413,7 @@
           "ramo": "Homens · Geração Z",
           "sub": "Homens · Geração Z · Sem instrução · hiato",
           "titulo": "Hiato de renda — Homens, Geração Z, Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_z_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração Z, Sem instrução — 2012–2026 (Welch)."
         },
@@ -4151,7 +3431,7 @@
           "ramo": "Homens · Geração Z",
           "sub": "Homens · Geração Z · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Homens, Geração Z, Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_z_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração Z, Fundamental incompl. — 2012–2026 (Welch)."
         },
@@ -4169,7 +3449,7 @@
           "ramo": "Homens · Geração Z",
           "sub": "Homens · Geração Z · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Homens, Geração Z, Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_z_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração Z, Fundamental compl. — 2012–2026 (Welch)."
         },
@@ -4187,7 +3467,7 @@
           "ramo": "Homens · Geração Z",
           "sub": "Homens · Geração Z · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Homens, Geração Z, Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_z_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração Z, Médio incompl. — 2012–2026 (Welch)."
         },
@@ -4205,7 +3485,7 @@
           "ramo": "Homens · Geração Z",
           "sub": "Homens · Geração Z · Médio compl. · hiato",
           "titulo": "Hiato de renda — Homens, Geração Z, Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_z_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração Z, Médio compl. — 2012–2026 (Welch)."
         },
@@ -4223,7 +3503,7 @@
           "ramo": "Homens · Geração Z",
           "sub": "Homens · Geração Z · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Homens, Geração Z, Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_z_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração Z, Superior incompl. — 2012–2026 (Welch)."
         },
@@ -4241,7 +3521,7 @@
           "ramo": "Homens · Geração Z",
           "sub": "Homens · Geração Z · Superior compl. · hiato",
           "titulo": "Hiato de renda — Homens, Geração Z, Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · (Indígena por célula sem amostra — ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge2_homens_geracao_z_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Homens, Geração Z, Superior compl. — 2012–2026 (Welch)."
         },
@@ -4256,30 +3536,12 @@
         },
         {
           "tipo": "hiato_snapshot",
-          "ramo": "Mulheres",
-          "sub": "Mulheres · hiato vs. Indígena · geracao × escolaridade",
-          "titulo": "Hiato Branca vs. Indígena — Mulheres: geracao × escolaridade — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
-          "arquivo": "arv_gge2_mulheres_hiato_in.png",
-          "legenda": "Hiato Branca vs. Indígena por geracao e escolaridade, só mulheres — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
           "ramo": "Homens",
           "sub": "Homens · hiato vs. Negra · geracao × escolaridade",
           "titulo": "Hiato Branca vs. Negra — Homens: geracao × escolaridade — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_gge2_homens_hiato_ne.png",
           "legenda": "Hiato Branca vs. Negra por geracao e escolaridade, só homens — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "Homens",
-          "sub": "Homens · hiato vs. Indígena · geracao × escolaridade",
-          "titulo": "Hiato Branca vs. Indígena — Homens: geracao × escolaridade — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
-          "arquivo": "arv_gge2_homens_hiato_in.png",
-          "legenda": "Hiato Branca vs. Indígena por geracao e escolaridade, só homens — 2º tri. 2026."
         }
       ]
     },
@@ -4301,7 +3563,7 @@
           "ramo": "—",
           "sub": "Baby Boomer · Sem instrução · hiato",
           "titulo": "Hiato de renda — Baby Boomer — Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_baby_boomer_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Baby Boomer, Sem instrução, ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4319,7 +3581,7 @@
           "ramo": "—",
           "sub": "Baby Boomer · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Baby Boomer — Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_baby_boomer_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Baby Boomer, Fundamental incompl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4337,7 +3599,7 @@
           "ramo": "—",
           "sub": "Baby Boomer · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Baby Boomer — Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_baby_boomer_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Baby Boomer, Fundamental compl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4355,7 +3617,7 @@
           "ramo": "—",
           "sub": "Baby Boomer · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Baby Boomer — Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_baby_boomer_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Baby Boomer, Médio incompl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4373,7 +3635,7 @@
           "ramo": "—",
           "sub": "Baby Boomer · Médio compl. · hiato",
           "titulo": "Hiato de renda — Baby Boomer — Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_baby_boomer_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Baby Boomer, Médio compl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4391,7 +3653,7 @@
           "ramo": "—",
           "sub": "Baby Boomer · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Baby Boomer — Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_baby_boomer_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Baby Boomer, Superior incompl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4409,7 +3671,7 @@
           "ramo": "—",
           "sub": "Baby Boomer · Superior compl. · hiato",
           "titulo": "Hiato de renda — Baby Boomer — Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_baby_boomer_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Baby Boomer, Superior compl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4427,7 +3689,7 @@
           "ramo": "—",
           "sub": "Geração X · Sem instrução · hiato",
           "titulo": "Hiato de renda — Geração X — Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_x_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração X, Sem instrução, ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4445,7 +3707,7 @@
           "ramo": "—",
           "sub": "Geração X · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Geração X — Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_x_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração X, Fundamental incompl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4463,7 +3725,7 @@
           "ramo": "—",
           "sub": "Geração X · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Geração X — Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_x_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração X, Fundamental compl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4481,7 +3743,7 @@
           "ramo": "—",
           "sub": "Geração X · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Geração X — Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_x_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração X, Médio incompl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4499,7 +3761,7 @@
           "ramo": "—",
           "sub": "Geração X · Médio compl. · hiato",
           "titulo": "Hiato de renda — Geração X — Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_x_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração X, Médio compl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4517,7 +3779,7 @@
           "ramo": "—",
           "sub": "Geração X · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Geração X — Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_x_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração X, Superior incompl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4535,7 +3797,7 @@
           "ramo": "—",
           "sub": "Geração X · Superior compl. · hiato",
           "titulo": "Hiato de renda — Geração X — Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_x_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração X, Superior compl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4553,7 +3815,7 @@
           "ramo": "—",
           "sub": "Millennial · Sem instrução · hiato",
           "titulo": "Hiato de renda — Millennial — Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_millennial_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Millennial, Sem instrução, ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4571,7 +3833,7 @@
           "ramo": "—",
           "sub": "Millennial · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Millennial — Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_millennial_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Millennial, Fundamental incompl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4589,7 +3851,7 @@
           "ramo": "—",
           "sub": "Millennial · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Millennial — Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_millennial_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Millennial, Fundamental compl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4607,7 +3869,7 @@
           "ramo": "—",
           "sub": "Millennial · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Millennial — Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_millennial_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Millennial, Médio incompl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4625,7 +3887,7 @@
           "ramo": "—",
           "sub": "Millennial · Médio compl. · hiato",
           "titulo": "Hiato de renda — Millennial — Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_millennial_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Millennial, Médio compl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4643,7 +3905,7 @@
           "ramo": "—",
           "sub": "Millennial · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Millennial — Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_millennial_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Millennial, Superior incompl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4661,7 +3923,7 @@
           "ramo": "—",
           "sub": "Millennial · Superior compl. · hiato",
           "titulo": "Hiato de renda — Millennial — Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_millennial_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Millennial, Superior compl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4679,7 +3941,7 @@
           "ramo": "—",
           "sub": "Geração Z · Sem instrução · hiato",
           "titulo": "Hiato de renda — Geração Z — Sem instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_z_sem_instrucao_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração Z, Sem instrução, ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4697,7 +3959,7 @@
           "ramo": "—",
           "sub": "Geração Z · Fundamental incompl. · hiato",
           "titulo": "Hiato de renda — Geração Z — Fundamental incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_z_fundamental_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração Z, Fundamental incompl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4715,7 +3977,7 @@
           "ramo": "—",
           "sub": "Geração Z · Fundamental compl. · hiato",
           "titulo": "Hiato de renda — Geração Z — Fundamental compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_z_fundamental_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração Z, Fundamental compl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4733,7 +3995,7 @@
           "ramo": "—",
           "sub": "Geração Z · Médio incompl. · hiato",
           "titulo": "Hiato de renda — Geração Z — Médio incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_z_medio_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração Z, Médio incompl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4751,7 +4013,7 @@
           "ramo": "—",
           "sub": "Geração Z · Médio compl. · hiato",
           "titulo": "Hiato de renda — Geração Z — Médio compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_z_medio_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração Z, Médio compl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4769,7 +4031,7 @@
           "ramo": "—",
           "sub": "Geração Z · Superior incompl. · hiato",
           "titulo": "Hiato de renda — Geração Z — Superior incompl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_z_superior_incompl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração Z, Superior incompl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4787,7 +4049,7 @@
           "ramo": "—",
           "sub": "Geração Z · Superior compl. · hiato",
           "titulo": "Hiato de renda — Geração Z — Superior compl. — Branca vs. Negra — Brasil",
-          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+          "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre · ambos os gêneros",
           "arquivo": "arv_ge_geracao_z_superior_compl_hiato_serie.png",
           "legenda": "Hiato Branca vs. Negra — Geração Z, Superior compl., ambos os gêneros — 2012–2026 (Welch)."
         },
@@ -4799,15 +4061,6 @@
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
           "arquivo": "arv_ge_hiato_ne.png",
           "legenda": "Hiato Branca vs. Negra por geração e escolaridade, ambos os gêneros — 2º tri. 2026."
-        },
-        {
-          "tipo": "hiato_snapshot",
-          "ramo": "—",
-          "sub": "hiato vs. Indígena · geração × escolaridade",
-          "titulo": "Hiato Branca vs. Indígena — geração × escolaridade (ambos os gêneros) — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
-          "arquivo": "arv_ge_hiato_in.png",
-          "legenda": "Hiato Branca vs. Indígena por geração e escolaridade, ambos os gêneros — 2º tri. 2026."
         }
       ]
     }
@@ -4842,7 +4095,7 @@
           "titulo": "Hiato Branca vs. Negra — projeção condicional (não é previsão)",
           "subtitulo": "se o ritmo de 2012–2026 (-0,78 p.p./ano) continuar: zero por volta de 2110 (2079–2231); no ritmo desde 2022 (+0,55 p.p./ano): sem data",
           "arquivo": "onda2_b6_projecao_condicional.png",
-          "legenda": "A queda de 2012–2026 veio de um degrau em 2022 (B1); desde então a série está plana. Ficha: docs/studies/B6."
+          "legenda": "O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~64% no fim de 2021), numa queda gradual de cerca de um ano. De 2012 a 2020 ficou estável; depois de 2021 não há tendência detectada (o dado não detectaria mudanças menores que ~1 p.p. por ano) (B1). Ficha: docs/studies/B6."
         },
         {
           "tipo": "grafico",
