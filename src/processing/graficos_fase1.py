@@ -37,7 +37,7 @@ CORES_RACA = {"Branca": COR_BRANCA, "Negra": COR_NEGRA, "Indígena": COR_INDIGEN
 # C5 (Anexo C; Fase 8, 8.2 ii): a PNADC não é usada para renda indígena em nenhuma peça. Gráficos de renda
 # mostram só Branca e Negra e levam esta nota no rodapé. Desenho: docs/auditoria/r8_f8_c5_graficos_desenho.md.
 RACAS_RENDA = ["Branca", "Negra"]
-NOTA_C5 = "Indígena fora: a PNADC não é usada para renda indígena (critério C5); referência: Censo 2022, por UF."
+NOTA_C5 = "Sem Indígena: critério C5 (renda indígena só pelo Censo 2022)."
 
 # Cor do gráfico Preta vs. Parda (validada junto com Branca/Negra/Indígena acima,
 # all-pairs PASS, ainda que este gráfico não mostre as quatro ao mesmo tempo).
@@ -82,7 +82,9 @@ def _rodape(fig, nota: str | None = None) -> None:
     """Sem `nota`: rodapé dos gráficos de renda, com a nota do C5 (8.2 ii)."""
     if nota is None:
         nota = f"{NOTA_RENDA} {NOTA_C5}"
-    fig.text(0.01, 0.01, nota, fontsize=8 if len(nota) < 190 else 7, color=TINTA_MUTED)
+    # cabe numa linha: fonte 8, reduzida pela largura da figura (≈0,56 da fonte por caractere), mínimo 6
+    largura_pt = fig.get_figwidth() * 72 * 0.97
+    fig.text(0.01, 0.01, nota, fontsize=max(6.0, min(8.0, largura_pt / (0.56 * len(nota)))), color=TINTA_MUTED)
 
 
 QUEBRAS_SERIE = {  # F6 (Bloco F): o que cada marca significa — ficha docs/studies/F
