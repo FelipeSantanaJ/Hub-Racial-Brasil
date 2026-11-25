@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import Patch
 
+from src.processing import c5_graficos as c5
 from src.processing import graficos_fase1 as g
 from src.processing.graficos_arvore import _salvar_bare, _placeholder, so_folhas_com_imagem, MANIFESTO, PROCESSED, FONTE
 
@@ -142,7 +143,7 @@ def construir(dados):
     _fig_barras_grupo(
         [rot for _, rot in EXTREMOS], [rot for _, rot in EXTREMOS],
         {raca: [float(sub_br[(sub_br["extremo"] == ex) & (sub_br["raca_cor"] == raca)]["pct_do_extremo"].iloc[0])
-                for ex, _ in EXTREMOS] for raca in ["Branca", "Negra", "Indígena"]},
+                for ex, _ in EXTREMOS] for raca in g.RACAS_RENDA},
         "ext_dist_brasil.png")
     add("extremo", "Distribuição racial — limiar do Brasil",
         "De quem são os 10% mais ricos e os 10% mais pobres do Brasil?",
@@ -156,7 +157,7 @@ def construir(dados):
         _fig_barras_grupo(
             ["Homem", "Mulher"], ["Homens", "Mulheres"],
             {raca: [float(sub_g[(sub_g["grupo_limiar"] == s) & (sub_g["raca_cor"] == raca)]["pct_do_extremo"].iloc[0])
-                    for s in ["Homem", "Mulher"]] for raca in ["Branca", "Negra", "Indígena"]},
+                    for s in ["Homem", "Mulher"]] for raca in g.RACAS_RENDA},
             f"ext_dist_genero_{ex}.png")
         add("extremo", f"Distribuição racial — {rot} de cada gênero",
             f"Dentro dos {rot} de cada gênero, qual a composição racial?",
@@ -243,7 +244,7 @@ def construir(dados):
 def main():
     nomes = ["extremos_distribuicao_racial", "extremos_renda_racial",
              "extremos_composicao_racial", "quartis_multi_racial"]
-    dados = {n: pd.read_parquet(PROCESSED / f"{n}.parquet") for n in nomes}
+    dados = {n: c5.ler(n) for n in nomes}  # C5: tira Indígena de extremos_distribuicao_racial
     secoes = construir(dados)
     manifesto = json.loads(MANIFESTO.read_text(encoding="utf-8"))
     manifesto["extremos"] = secoes

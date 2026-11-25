@@ -34,6 +34,7 @@ import matplotlib.dates as mdates
 import numpy as np
 import pandas as pd
 
+from src.processing import c5_graficos as c5
 from src.processing import graficos_fase1 as g
 from src.processing import precisao_graficos as pg
 
@@ -42,9 +43,11 @@ OUTPUT_DIR = g.OUTPUT_DIR
 PROCESSED = REPO_ROOT / "data" / "processed"
 MANIFESTO = REPO_ROOT / "docs" / "arvore_manifest.json"
 
-FONTE = "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria."
-RACAS_VALOR = ["Branca", "Negra", "Indígena"]
-CMP = [("Negra", "ne", g.COR_NEGRA), ("Indígena", "in", g.COR_INDIGENA)]
+FONTE = f"{g.NOTA_RENDA} {g.NOTA_C5}"
+# C5 (Fase 8, 8.2 ii): sem renda indígena da PNADC — valores só Branca/Negra; hiato só Branca vs. Negra.
+# (O que a docstring do módulo diz sobre Indígena é o desenho antigo, anterior ao C5.)
+RACAS_VALOR = g.RACAS_RENDA
+CMP = [("Negra", "ne", g.COR_NEGRA)]
 NOTA_SERIE = "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026"
 SUB_HS = "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre"
 SUB_HS_IND = SUB_HS + " · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)"
@@ -415,9 +418,9 @@ def construir(itens: set, dados: dict) -> list[dict]:
         # análise de Raça sozinha: o snapshot é só 2 números — 1 gráfico com as 2 barras.
         _fig_hiato_bar_2cmp({c: _hiato_snap_1(hia, "", c) for c, _s, _co in CMP}, "arv_raca_hiato_snapshot.png")
         f.append(_folha("hiato_snapshot", "—", "Hiato — snapshot",
-                        "Hiato de renda — Branca vs. Negra e vs. Indígena — Brasil",
+                        "Hiato de renda — Branca vs. Negra — Brasil",
                         f"{SUB_HSNAP} · {qq}", "arv_raca_hiato_snapshot.png",
-                        f"Hiato Branca vs. Negra e Branca vs. Indígena — {qq}."))
+                        f"Hiato Branca vs. Negra — {qq}."))
         secoes.append({"item": 1, "titulo": "Raça", "folhas": f})
 
     # ---------------------------------------------------- 2. Raça × Gênero
@@ -534,7 +537,7 @@ def construir(itens: set, dados: dict) -> list[dict]:
                                pct=True, cruza_zero=True)
                     f.append(_folha("hiato_serie", f"{rs} · {rot2}", f"{rs} · {rot2} · {rotn} · hiato",
                                     f"Hiato de renda — {rs}, {rot2}, {rotn} — Branca vs. Negra — Brasil",
-                                    SUB_HS + " · (Indígena por célula sem amostra — ver heatmaps do item)",
+                                    SUB_HS,
                                     f"arv_{sl}_hiato_serie.png",
                                     f"Hiato Branca vs. Negra — {rs}, {rot2}, {rotn} — 2012–2026 (Welch)."))
         for sexo, rs in [("Mulher", "Mulheres"), ("Homem", "Homens")]:
@@ -576,7 +579,7 @@ def construir(itens: set, dados: dict) -> list[dict]:
                            pct=True, cruza_zero=True)
                 f.append(_folha("hiato_serie", "—", f"{rotg} · {rotn} · hiato",
                                 _tit("Hiato de renda", rotg, rotn, "Branca vs. Negra — Brasil"),
-                                SUB_HS + " · ambos os gêneros · (Indígena por célula: ver heatmaps do item)",
+                                SUB_HS + " · ambos os gêneros",
                                 f"arv_{sl}_hiato_serie.png",
                                 f"Hiato Branca vs. Negra — {rotg}, {rotn}, ambos os gêneros — 2012–2026 (Welch)."))
         for cmp_, slc, _cor in CMP:
@@ -603,7 +606,7 @@ def _carregar():
         "renda_por_geracao": g._ler("renda_por_geracao"),
         "renda_completa": g._ler("renda_completa"),
         "renda_completa_geracao": g._ler("renda_completa_geracao"),
-        "hiato_arvore": pd.read_parquet(PROCESSED / "hiato_arvore.parquet"),
+        "hiato_arvore": c5.ler("hiato_arvore"),
     }
 
 

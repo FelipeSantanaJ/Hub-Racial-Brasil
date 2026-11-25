@@ -9,6 +9,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from src.processing import c5_graficos as c5
 from src.processing import graficos_fase1 as g
 from src.processing.graficos_onda4 import COR_BRUTO, COR_CONDICIONAL, _fmt, _paineis, _titulo_fig
 
@@ -58,17 +59,19 @@ def grafico_d44() -> None:
 
 
 def grafico_i1() -> None:
-    d = pd.read_parquet(P / "i1_censo_pnadc.parquet")
+    d = c5.ler("i1_censo_pnadc")
     d = d[(d["especificacao"] == "principal") & (d["uf"] == "Brasil")]
     comps = ["Branca × Negra", "Branca × Preta", "Branca × Parda", "Branca × Indígena"]
     fig, ax = g._novo_eixo(figsize=(11, 4.8))
     for k, (fonte, cor) in enumerate((("Censo 2022", COR_CENSO), ("PNADC 2022T3", COR_PNADC))):
-        s = d[(d["fonte"] == fonte)].set_index("medida").loc[[f"{c}: razão das médias − 1 (%)" for c in comps]]
+        s = d[(d["fonte"] == fonte)].set_index("medida").reindex([f"{c}: razão das médias − 1 (%)" for c in comps])  # C5: PNADC × Indígena ausente
         y = np.arange(len(comps)) + (k - 0.5) * 0.36
         ax.barh(y, s["estimativa"], 0.34, color=cor, label=fonte)
         ax.errorbar(s["estimativa"], y, xerr=[s["estimativa"] - s["ic_inferior"], s["ic_superior"] - s["estimativa"]],
                     fmt="none", ecolor=g.TINTA_SECUNDARIA, elinewidth=1, capsize=2)
         for yy, v, hi in zip(y, s["estimativa"], s["ic_superior"]):
+            if pd.isna(v):
+                continue
             ax.text(hi + 1.5, yy, f"+{_fmt(v)}%", va="center", fontsize=9, color=cor)
     ax.set_yticks(range(len(comps)))
     ax.set_yticklabels(comps)
@@ -79,7 +82,7 @@ def grafico_i1() -> None:
     ax.legend(loc="lower right", frameon=False, fontsize=9)
     g._titulo(ax, "O Censo confirma o hiato da PNADC e mostra um hiato indígena muito maior",
               "Quanto a renda média de todos os trabalhos de brancos supera a do grupo (%) · Brasil, 2022 · IC 95%")
-    g._rodape(fig, FONTES["i1"])
+    g._rodape(fig, FONTES["i1"] + " Branca × Indígena só pelo Censo: a PNADC não é usada para renda indígena (critério C5).")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     g._salvar(fig, "onda6_i1_censo_pnadc.png")
 

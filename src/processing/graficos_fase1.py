@@ -17,6 +17,7 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Patch
 
+from src.processing import c5_graficos as c5
 from src.processing import precisao_graficos as pg
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -33,6 +34,10 @@ COR_BRANCA = "#0d9086"    # verde-azulado profundo (pinho/petróleo)
 COR_NEGRA = "#c8541f"     # terracota — usada também para "Preta" nos gráficos detalhados
 COR_INDIGENA = "#853359"  # ameixa/vinho
 CORES_RACA = {"Branca": COR_BRANCA, "Negra": COR_NEGRA, "Indígena": COR_INDIGENA}
+# C5 (Anexo C; Fase 8, 8.2 ii): a PNADC não é usada para renda indígena em nenhuma peça. Gráficos de renda
+# mostram só Branca e Negra e levam esta nota no rodapé. Desenho: docs/auditoria/r8_f8_c5_graficos_desenho.md.
+RACAS_RENDA = ["Branca", "Negra"]
+NOTA_C5 = "Indígena fora: a PNADC não é usada para renda indígena (critério C5); referência: Censo 2022, por UF."
 
 # Cor do gráfico Preta vs. Parda (validada junto com Branca/Negra/Indígena acima,
 # all-pairs PASS, ainda que este gráfico não mostre as quatro ao mesmo tempo).
@@ -70,8 +75,14 @@ def _titulo(ax, titulo: str, subtitulo: str) -> None:
     ax.text(0, 1.03, subtitulo, transform=ax.transAxes, fontsize=9.5, color=TINTA_SECUNDARIA, ha="left")
 
 
-def _rodape(fig, nota: str = "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria.") -> None:
-    fig.text(0.01, 0.01, nota, fontsize=8, color=TINTA_MUTED)
+NOTA_RENDA = "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria."
+
+
+def _rodape(fig, nota: str | None = None) -> None:
+    """Sem `nota`: rodapé dos gráficos de renda, com a nota do C5 (8.2 ii)."""
+    if nota is None:
+        nota = f"{NOTA_RENDA} {NOTA_C5}"
+    fig.text(0.01, 0.01, nota, fontsize=8 if len(nota) < 190 else 7, color=TINTA_MUTED)
 
 
 QUEBRAS_SERIE = {  # F6 (Bloco F): o que cada marca significa — ficha docs/studies/F
@@ -205,6 +216,8 @@ def _combinar_negra(df: pd.DataFrame, col_valor: str, by: list[str]) -> pd.DataF
 
     partes = [negra]
     for raca in ("Branca", "Indígena"):
+        if not (df["raca_cor"] == raca).any():  # ex.: Indígena tirado das tabelas de renda (C5)
+            continue
         parte = _media_ponderada_por_grupo(df[df["raca_cor"] == raca], col_valor, by)
         parte["raca_cor"] = raca
         partes.append(parte)
@@ -218,7 +231,7 @@ def _media_ponderada_por_data(df: pd.DataFrame) -> pd.Series:
 
 
 def _preparar_serie_brasil(renda: pd.DataFrame) -> pd.DataFrame:
-    """Monta a série Branca / Negra / Indígena, renda habitual real, Brasil.
+    """Monta a série Branca / Negra, renda habitual real, Brasil (sem Indígena: C5).
 
     O nível 'brasil' de renda.parquet ainda tem uma linha por sexo x faixa_etaria —
     aqui colapsamos isso numa única média ponderada por trimestre e raça.
@@ -229,17 +242,8 @@ def _preparar_serie_brasil(renda: pd.DataFrame) -> pd.DataFrame:
     )
 
     branca = _media_ponderada_por_data(r[r["raca_cor"] == "Branca"])
-    indigena = _media_ponderada_por_data(r[r["raca_cor"] == "Indígena"])
     negra = _media_ponderada_por_data(r[r["raca_cor"].isin(["Preta", "Parda"])])
-
-    serie = pd.DataFrame({"Branca": branca, "Negra": negra, "Indígena": indigena}).sort_index()
-
-    # Indígena tem amostra pequena por trimestre (~0,6% da amostra nacional) e a série
-    # trimestral bruta é muito ruidosa para mostrar tendência — suaviza com média móvel
-    # centrada de 4 trimestres (ver docs/LIMITACOES_E_METODOLOGIA.md).
-    serie["Indígena"] = pg.suavizar(serie["Indígena"])
-
-    return serie
+    return pd.DataFrame({"Branca": branca, "Negra": negra}).sort_index()
 
 
 def grafico_renda_por_raca(renda: pd.DataFrame) -> Path:
@@ -259,14 +263,13 @@ def grafico_renda_por_raca(renda: pd.DataFrame) -> Path:
     linhas = [
         ("Branca", COR_BRANCA),
         ("Negra", COR_NEGRA),
-        ("Indígena (média móvel centrada de 4 trimestres)", COR_INDIGENA),
     ]
-    colunas_serie = ["Branca", "Negra", "Indígena"]
+    colunas_serie = RACAS_RENDA
     for coluna, (_, cor) in zip(colunas_serie, linhas):
         ax.plot(serie.index, serie[coluna], color=cor, linewidth=2, solid_capstyle="round", zorder=3)
 
     # Rótulos no fim de cada linha, com separação mínima entre eles pra não colidir
-    # quando duas séries terminam com valores próximos (caso de Negra/Indígena aqui).
+    # quando duas séries terminam com valores próximos.
     ultimo_x = serie.index[-1]
     valores_finais = sorted(
         ((serie[coluna].iloc[-1], rotulo, cor) for coluna, (rotulo, cor) in zip(colunas_serie, linhas))
@@ -315,8 +318,7 @@ def grafico_renda_por_raca(renda: pd.DataFrame) -> Path:
     ax.tick_params(axis="both", colors=TINTA_MUTED, labelsize=9.5, length=0)
     ax.set_xlim(serie.index.min(), serie.index.max() + pd.Timedelta(days=270))
 
-    fonte = "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria."
-    fig.text(0.01, 0.01, fonte, fontsize=8, color=TINTA_MUTED)
+    _rodape(fig)
 
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     return _salvar(fig, "renda_por_raca.png")
@@ -418,7 +420,8 @@ def _grafico_serie_temporal(
     ax.grid(axis="y", color=GRADE, linewidth=0.8, zorder=0)
     ax.set_xlim(serie.index.min(), serie.index.max() + pd.Timedelta(days=280))
 
-    _rodape(fig)
+    # nota do C5 só quando Indígena não está no gráfico (indicadores fora da renda continuam com Indígena)
+    _rodape(fig, NOTA_RENDA if "Indígena" in serie.columns else None)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     return _salvar(fig, nome_arquivo)
 
@@ -639,7 +642,7 @@ def grafico_renda_por_raca_genero(renda: pd.DataFrame) -> Path:
     base = pivot.min().min() * 0.9
     ax.set_ylim(base, topo)
 
-    ordem_raca = ["Branca", "Negra", "Indígena"]
+    ordem_raca = RACAS_RENDA
     estilos = {"Homem": "--", "Mulher": "-"}
     rotulo_sexo = {"Homem": "Homens", "Mulher": "Mulheres"}
     rotulos_finais = []
@@ -764,7 +767,7 @@ def grafico_escolaridade_por_raca_genero(esc: pd.DataFrame, nivel: str = "Superi
     )
     ax.grid(axis="y", color=GRADE, linewidth=0.8, zorder=0)
 
-    _rodape(fig)
+    _rodape(fig, NOTA_RENDA)  # escolaridade: Indígena fica (fora do C5)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     sufixo = "" if nivel == "Superior completo" else f"_{_slug(rotulo_nivel)}"
     return _salvar(fig, f"escolaridade_por_raca_genero{sufixo}.png")
@@ -831,7 +834,7 @@ def grafico_renda_por_faixa_etaria(renda: pd.DataFrame) -> Path:
     fig.text(
         0.01, 0.92,
         f"R$ reais, a preços do trimestre mais recente · {ultimo_trimestre}º trimestre de {ultimo_ano} "
-        "· Indígena fora deste corte (amostra insuficiente por faixa etária) · PNAD Contínua Trimestral",
+        "· PNAD Contínua Trimestral",
         fontsize=9.5, color=TINTA_SECUNDARIA,
     )
 
@@ -903,7 +906,7 @@ def grafico_renda_por_raca_escolaridade(rpe: pd.DataFrame, sexo: str | None = No
 
     combinado = _combinar_negra(r, "renda_habitual_real_media", by=["nivel_instrucao"])
 
-    ordem_raca = ["Branca", "Negra", "Indígena"]
+    ordem_raca = RACAS_RENDA
     y = np.arange(len(NIVEIS_INSTRUCAO_ORDEM))
     altura = 0.26
 
@@ -969,7 +972,7 @@ def grafico_renda_por_raca_sexo(renda: pd.DataFrame, sexo: str) -> Path:
     """Renda por raça ao longo do tempo, um único gênero (recorte raça x gênero,
     'um pra cada gênero')."""
     serie = _serie_por_raca(
-        renda, ["Branca", "Negra", "Indígena"], sexo=sexo, suavizar={"Indígena"},
+        renda, RACAS_RENDA, sexo=sexo, suavizar={"Indígena"},
     )
     rotulo_sexo = {"Homem": "Homens", "Mulher": "Mulheres"}[sexo]
     sufixo = {"Homem": "homens", "Mulher": "mulheres"}[sexo]
@@ -990,7 +993,7 @@ def grafico_renda_por_raca_faixa_etaria_combinada(renda: pd.DataFrame) -> Path:
     ].copy()
     combinado = _combinar_negra(r, "renda_habitual_real_media", by=["faixa_etaria"])
 
-    ordem_raca = ["Branca", "Negra", "Indígena"]
+    ordem_raca = RACAS_RENDA
     x = np.arange(len(FAIXAS_ETARIAS_RENDA))
     largura = 0.26
 
@@ -1023,7 +1026,7 @@ def graficos_renda_por_raca_faixa_etaria_individual(renda: pd.DataFrame) -> list
     destinos = []
     for faixa in FAIXAS_ETARIAS_RENDA:
         serie = _serie_por_raca(
-            renda, ["Branca", "Negra", "Indígena"],
+            renda, RACAS_RENDA,
             filtro_extra={"faixa_etaria": faixa}, suavizar={"Indígena"},
         )
         slug = faixa.replace("+", "mais").replace("-", "_")
@@ -1041,7 +1044,7 @@ def graficos_renda_por_raca_nivel_individual(rpe: pd.DataFrame) -> list[Path]:
     destinos = []
     for nivel in NIVEIS_INSTRUCAO_ORDEM:
         serie = _serie_por_raca(
-            rpe, ["Branca", "Negra", "Indígena"],
+            rpe, RACAS_RENDA,
             filtro_extra={"nivel_instrucao": nivel}, suavizar={"Indígena"},
         )
         rotulo_curto = NIVEIS_INSTRUCAO_ROTULO_CURTO[nivel]
@@ -1064,7 +1067,7 @@ def graficos_renda_por_raca_geracao_individual(rg: pd.DataFrame) -> list[Path]:
     destinos = []
     for geracao in GERACOES_ORDEM_GRAFICO:
         serie = _serie_por_raca(
-            rg, ["Branca", "Negra", "Indígena"], filtro_extra={"geracao": geracao}, suavizar={"Indígena"},
+            rg, RACAS_RENDA, filtro_extra={"geracao": geracao}, suavizar={"Indígena"},
         )
         rotulo = ROTULOS_GERACAO_CURTO[geracao]
         slug = _slug(rotulo)
@@ -1115,7 +1118,7 @@ def _preparar_hiato(hiato: pd.DataFrame) -> pd.DataFrame:
 def _ic_hiato_pct_delta(h: pd.DataFrame, arquivo: str, comparacao: str) -> pd.DataFrame:
     """IC 95% do hiato % pelo método delta (R11), lido das tabelas A2 (`bloco_a`): o IC do hiato %
     leva a incerteza do denominador; dividir o IC absoluto pela média do grupo a ignorava."""
-    a = pd.read_parquet(REPO_ROOT / "data" / "processed" / arquivo)
+    a = c5.ler(Path(arquivo).stem)
     a = a[(a["conceito"] == "mensal") & (a["comparacao"] == comparacao)]
     a = a[["ano", "trimestre", "hiato_percentual_ic_inferior", "hiato_percentual_ic_superior"]].rename(
         columns={"hiato_percentual_ic_inferior": "ic_inferior_pct", "hiato_percentual_ic_superior": "ic_superior_pct"})
@@ -1636,7 +1639,7 @@ def grafico_renda_completa_heatmap(rc: pd.DataFrame) -> Path:
     outras = r[r["raca_cor"].isin(["Branca", "Indígena"])]
     completo = pd.concat([outras, negra], ignore_index=True)
 
-    ordem_raca = ["Branca", "Negra", "Indígena"]
+    ordem_raca = RACAS_RENDA
     generos = ["Homem", "Mulher"]
     vmin, vmax = completo["renda_habitual_real_media"].min(), completo["renda_habitual_real_media"].max()
 
@@ -1934,7 +1937,7 @@ def grafico_renda_por_hora(horas: pd.DataFrame) -> Path:
     """Renda real por hora trabalhada (aproximada: renda habitual mensal / (horas
     semanais x 4,345)), por raça — testa se o hiato de renda vem de jornada diferente
     ou de remuneração por hora efetivamente menor."""
-    serie = _serie_por_raca(horas, ["Branca", "Negra", "Indígena"], coluna_valor="renda_por_hora_real_media",
+    serie = _serie_por_raca(horas, RACAS_RENDA, coluna_valor="renda_por_hora_real_media",
                              suavizar={"Indígena"})
     return _grafico_serie_temporal(
         serie, CORES_RACA,
@@ -1990,8 +1993,7 @@ def grafico_gini_por_raca(gini: pd.DataFrame) -> Path:
     g = gini.copy()
     g["data"] = pd.to_datetime(g["ano"].astype(str) + "-" + ((g["trimestre"] - 1) * 3 + 1).astype(str) + "-01")
     pivot = g.pivot_table(index="data", columns="raca_cor", values="gini").sort_index()
-    pivot = pivot[["Branca", "Negra", "Indígena"]]
-    pivot["Indígena"] = pivot["Indígena"].rolling(4, center=True, min_periods=2).mean()
+    pivot = pivot[RACAS_RENDA]  # C5: sem Indígena (Gini da renda da PNADC)
     return _grafico_serie_temporal(
         pivot, CORES_RACA,
         "Coeficiente de Gini da renda, dentro de cada raça — Brasil (2012–2026)",
@@ -2232,7 +2234,7 @@ def grafico_renda_por_raca_ocupacao(rm: pd.DataFrame) -> Path:
     o hiato não é só "estar em ocupações diferentes" (isso já foi quantificado à parte
     na decomposição do hiato por ocupação)."""
     combinado = _combinar_negra(rm, "renda_habitual_real_media", by=["grupamento_ocupacional"])
-    ordem_raca = ["Branca", "Negra", "Indígena"]
+    ordem_raca = RACAS_RENDA
     y = np.arange(len(GRUPAMENTOS_OCUPACIONAIS_ORDEM))
     altura = 0.25
     fig, ax = _novo_eixo(figsize=(10.5, 7.5))
@@ -2262,7 +2264,7 @@ def _grafico_heatmap_raca(
     dados: pd.DataFrame, dim_linha: str, dim_coluna: str, ordem_linha: list[str], ordem_coluna: list[str],
     rotulos_linha: dict[str, str], rotulos_coluna: dict[str, str], col_valor: str,
     titulo: str, subtitulo: str, nome_arquivo: str, figsize_painel: tuple[float, float] = (4.2, 4.6),
-    ordem_raca: list[str] = ["Branca", "Negra", "Indígena"],
+    ordem_raca: list[str] = RACAS_RENDA,  # C5: sem Indígena
 ) -> Path:
     """Heatmap com um painel por raça (por padrão Branca/Negra/Indígena lado a lado,
     mas `ordem_raca` aceita qualquer lista — usado com ["Preta", "Parda"] pras versões
@@ -2412,7 +2414,7 @@ def grafico_raca_escolaridade_ocupacao(rm: pd.DataFrame) -> Path:
 def _grafico_heatmap_4vias(
     dados: pd.DataFrame, dim_linha: str, dim_coluna: str, ordem_linha: list[str], ordem_coluna: list[str],
     rotulos_linha: dict[str, str], rotulos_coluna: dict[str, str], col_valor: str,
-    titulo: str, subtitulo: str, nome_arquivo: str, ordem_raca: list[str] = ["Branca", "Negra", "Indígena"],
+    titulo: str, subtitulo: str, nome_arquivo: str, ordem_raca: list[str] = RACAS_RENDA,  # C5: sem Indígena
     figsize_painel: tuple[float, float] = (5.5, 4.4),
 ) -> Path:
     """Generaliza `grafico_renda_completa_heatmap`: grade de heatmaps com um painel por
@@ -2693,7 +2695,7 @@ def grafico_renda_por_geracao_raca(rg: pd.DataFrame) -> Path:
     ].copy()
     combinado = _combinar_negra(r, "renda_habitual_real_media", by=["geracao"])
 
-    ordem_raca = ["Branca", "Negra", "Indígena"]
+    ordem_raca = RACAS_RENDA
     x = np.arange(len(GERACOES_ORDEM_GRAFICO))
     largura = 0.25
     fig, ax = _novo_eixo(figsize=(10.5, 5.5))
@@ -3005,7 +3007,7 @@ def grafico_quartis_escolaridade_composicao(perfil_q: pd.DataFrame) -> Path:
 
 def _ler(nome: str) -> pd.DataFrame:
     """Lê uma tabela de data/processed marcada com a origem (para o domínio da regra no grão plotado)."""
-    return pg.rotular(pd.read_parquet(REPO_ROOT / "data" / "processed" / f"{nome}.parquet"), nome)
+    return pg.rotular(c5.ler(nome), nome)  # C5 (8.2 ii): sem renda indígena da PNADC
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -3047,7 +3049,7 @@ def _main_graficos() -> None:
     hiato_geracao = pd.read_parquet(REPO_ROOT / "data" / "processed" / "hiato_por_geracao.parquet")
     perfil_topo10 = pd.read_parquet(REPO_ROOT / "data" / "processed" / "perfil_topo10_racial.parquet")
     perfil_quartis = pd.read_parquet(REPO_ROOT / "data" / "processed" / "perfil_quartis_racial.parquet")
-    gini = pd.read_parquet(REPO_ROOT / "data" / "processed" / "gini_por_raca.parquet")
+    gini = c5.ler("gini_por_raca")
     theil = pd.read_parquet(REPO_ROOT / "data" / "processed" / "theil_racial.parquet")
     hiato_setor = pd.read_parquet(REPO_ROOT / "data" / "processed" / "hiato_setor_publico_privado.parquet")
     segregacao_setor = pd.read_parquet(REPO_ROOT / "data" / "processed" / "segregacao_setorial.parquet")
@@ -3067,7 +3069,7 @@ def _main_graficos() -> None:
         )]
     }
     hiatos_hist = {
-        nome: pd.read_parquet(REPO_ROOT / "data" / "processed" / f"{nome}.parquet")
+        nome: c5.ler(nome)  # fora do registro do C5: passa igual
         for nome in [
             "hiato_genero_historico_todas", "hiato_genero_historico_pretaparda",
             "hiato_faixa_etaria_historico_todas", "hiato_faixa_etaria_historico_pretaparda",

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+from src.processing import c5_graficos as c5
 from src.processing import graficos_fase1 as g
 
 P = g.REPO_ROOT / "data" / "processed"
@@ -24,7 +25,7 @@ COR_RESIDUO = "#8f8271"
 def grafico_d1_contribuicoes() -> None:
     """D1: hiato bruto (Branca × Negra) repartido por Gelbach + parte não associada, nas duas janelas."""
     gb = pd.read_parquet(P / "d1_contribuicao_blocos.parquet")
-    an = pd.read_parquet(P / "d1_aninhada.parquet")
+    an = c5.ler("d1_aninhada")
     fig, ax = g._novo_eixo(figsize=(11, 4.6))
     janelas = [("2012", "2012"), ("2025T3-2026T2", "2025T3–2026T2")]
     for i, (per, rot) in enumerate(janelas):
@@ -61,7 +62,7 @@ def grafico_d1_contribuicoes() -> None:
 
 def grafico_d1_serie() -> None:
     """D1: hiato bruto, após idade/sexo/instrução e completo (E8), 2º trimestres 2012–2026, com IC 95%."""
-    an = pd.read_parquet(P / "d1_aninhada.parquet")
+    an = c5.ler("d1_aninhada")
     x = an[an["periodo"].str.match(r"^\d{4}T2$") & (an["raca"] == "Negra")].copy()
     x["data"] = pd.to_datetime(x["periodo"].str[:4] + "-04-01")
     fig, ax = g._novo_eixo(figsize=(11, 5.4))

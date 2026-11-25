@@ -26,6 +26,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from src.processing import c5_graficos as c5
 from src.processing import graficos_fase1 as g
 from src.processing.graficos_arvore import (
     _salvar, _placeholder, _estilo, _fmt_reais, _fig_serie, MANIFESTO, PROCESSED, FONTE, so_folhas_com_imagem,
@@ -57,11 +58,10 @@ def _serie_por_raca_col(df, valcol, w=None, brasil=True):
     d["raca"] = d["raca_cor"].map(lambda x: NEG.get(x, x))
     d["data"] = _data(d)
     out = {}
-    for raca in ("Branca", "Negra", "Indígena"):
+    for raca in g.RACAS_RENDA:  # C5
         g_ = d[d["raca"] == raca]
         out[raca] = g_.groupby("data").apply(lambda s: _mp(s, valcol, w))
     s = pd.DataFrame(out).sort_index()
-    s["Indígena"] = s["Indígena"].rolling(4, center=True, min_periods=2).mean()
     return s
 
 
@@ -76,18 +76,17 @@ def construir() -> list[dict]:
     f = []
 
     # ---- #1 Renda efetiva vs. habitual ------------------------------- #
-    renda = pd.read_parquet(P / "renda.parquet")
+    renda = c5.ler("renda")
     d = renda[renda["nivel_geografico"] == "brasil"].copy()
     d["raca"] = d["raca_cor"].map(lambda x: NEG.get(x, x))
     d["data"] = _data(d)
     razao = {}
-    for raca in ("Branca", "Negra", "Indígena"):
+    for raca in g.RACAS_RENDA:  # C5 razão de rendas
         gg = d[d["raca"] == raca]
         ef = gg.groupby("data").apply(lambda s: _mp(s, "renda_efetiva_real_media"))
         hb = gg.groupby("data").apply(lambda s: _mp(s, "renda_habitual_real_media"))
         razao[raca] = (100 * ef / hb)
     sr = pd.DataFrame(razao).sort_index()
-    sr["Indígena"] = sr["Indígena"].rolling(4, center=True, min_periods=2).mean()
     _fig_serie(sr, CORES_RACA, "apr_efetiva_habitual.png", pct=True)
     f.append(_folha("grafico", "Renda efetiva ÷ habitual, por raça — Brasil",
                     "% · 100% = recebeu tudo que costuma receber no mês · abaixo de 100% = perda por falta/interrupção · série 2012–2026",
@@ -95,7 +94,7 @@ def construir() -> list[dict]:
                     "Quanto menor, mais a renda do mês fica abaixo da 'habitual' — instabilidade de renda."))
 
     # ---- #2 Prêmio da escolaridade por raça ------------------------- #
-    rpe = pd.read_parquet(P / "renda_por_escolaridade.parquet")
+    rpe = c5.ler("renda_por_escolaridade")
     rr = rpe[rpe["nivel_geografico"] == "brasil"].copy()
     ano, tri = g._trimestre_mais_recente(rr)
     rr = rr[(rr["ano"] == ano) & (rr["trimestre"] == tri)]
@@ -105,7 +104,7 @@ def construir() -> list[dict]:
     fig.patch.set_facecolor(g.SUPERFICIE)
     _estilo(ax)
     x = np.arange(len(NIV))
-    for raca in ("Branca", "Negra", "Indígena"):
+    for raca in g.RACAS_RENDA:  # C5 índice de renda
         gg = rr[rr["raca"] == raca]
         base = _mp(gg[gg["nivel_instrucao"] == base_niv], "renda_habitual_real_media")
         vals = [100 * _mp(gg[gg["nivel_instrucao"] == n], "renda_habitual_real_media") / base
@@ -199,7 +198,7 @@ def construir() -> list[dict]:
     # ---- #6 Salários mínimos ---------------------------------- #
     p = P / "faixas_salario_minimo.parquet"
     if p.exists():
-        sm = pd.read_parquet(p)
+        sm = c5.ler("faixas_salario_minimo")
         sm["data"] = pd.to_datetime(sm["ano"].astype(str) + "-" + ((sm["trimestre"] - 1) * 3 + 1).astype(str) + "-01")
         for col, nome, titulo, leg in [
             ("pct_ate_1sm", "apr_sm_ate1", "% ganhando até 1 salário mínimo, por raça — Brasil",

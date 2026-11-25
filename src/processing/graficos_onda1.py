@@ -11,6 +11,7 @@ import numpy as np
 from matplotlib.ticker import FixedLocator, NullFormatter
 import pandas as pd
 
+from src.processing import c5_graficos as c5
 from src.processing import graficos_fase1 as g
 
 P = g.REPO_ROOT / "data" / "processed"
@@ -26,7 +27,7 @@ def _data(df):
 
 
 def grafico_s1_populacoes() -> None:
-    s = pd.read_parquet(P / "sensibilidade_hiato_populacao.parquet")
+    s = c5.ler("sensibilidade_hiato_populacao")
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), dpi=150, sharey=True)
     fig.patch.set_facecolor(g.SUPERFICIE)
     for ax, comp, tit in zip(axes, ["Branca × Negra, homens", "Branca × Negra, mulheres"], ["Homens", "Mulheres"]):
@@ -55,10 +56,10 @@ def grafico_s1_populacoes() -> None:
 
 
 def grafico_t1_hiato_domiciliar() -> None:
-    t = pd.read_parquet(P / "t1_renda_domiciliar_per_capita.parquet")
+    t = c5.ler("t1_renda_domiciliar_per_capita")
     t = t[t["recorte"] == "raca_pessoa"].sort_values("ano")
     fig, ax = g._novo_eixo(figsize=(10, 5.5))
-    for gr in ["Negra", "Indígena"]:
+    for gr in ["Negra"]:  # C5: sem Indígena
         x = t[t["grupo"] == gr]
         ax.plot(x["ano"], x["hiato_percentual"], marker="o", ms=4, color=g.CORES_RACA[gr], lw=2, label=f"Branca × {gr}")
         ax.fill_between(x["ano"], x["ic_inferior"], x["ic_superior"], color=g.CORES_RACA[gr], alpha=0.12, lw=0)
@@ -68,16 +69,16 @@ def grafico_t1_hiato_domiciliar() -> None:
     ax.legend(loc="lower left", frameon=False, fontsize=9.5)
     g._titulo(ax, "Hiato de renda domiciliar per capita, por raça — Brasil (2012–2025)",
               "Hiato % = média Branca ÷ média do grupo − 1 · todas as pessoas, todas as idades · faixa = IC 95%")
-    g._rodape(fig, FONTE_ANUAL)
+    g._rodape(fig, f"{FONTE_ANUAL} {g.NOTA_C5}")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     g._salvar(fig, "onda1_t1_hiato_domiciliar_per_capita.png")
 
 
 def grafico_t2_pobreza() -> None:
-    t = pd.read_parquet(P / "t2_pobreza.parquet")
+    t = c5.ler("t2_pobreza")
     t = t[(t["recorte"] == "raca_pessoa") & (t["linha"] == "1/2 salário mínimo (CadÚnico)")].sort_values("ano")
     fig, ax = g._novo_eixo(figsize=(10, 5.5))
-    for gr in ["Branca", "Negra", "Indígena"]:
+    for gr in g.RACAS_RENDA:  # C5: pobreza é renda
         x = t[t["grupo"] == gr]
         ax.plot(x["ano"], x["fgt0_pct"], marker="o", ms=4, color=g.CORES_RACA[gr], lw=2, label=gr)
         ax.fill_between(x["ano"], x["fgt0_ic_inferior"], x["fgt0_ic_superior"], color=g.CORES_RACA[gr], alpha=0.12, lw=0)
@@ -88,13 +89,13 @@ def grafico_t2_pobreza() -> None:
     ax.legend(loc="upper right", frameon=False, fontsize=9.5)
     g._titulo(ax, "Pessoas abaixo de ½ salário mínimo per capita, por raça (2012–2025)",
               "% das pessoas (todas as idades) · linha de baixa renda do CadÚnico · faixa = IC 95% · 2020–21: Visita 5")
-    g._rodape(fig, FONTE_ANUAL)
+    g._rodape(fig, f"{FONTE_ANUAL} {g.NOTA_C5}")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     g._salvar(fig, "onda1_t2_pobreza_meio_sm.png")
 
 
 def grafico_a3_hiato_quantis() -> None:
-    a = pd.read_parquet(P / "a3_hiato_quantis.parquet")
+    a = c5.ler("a3_hiato_quantis")
     a = a[a["raca"] == "hiato Branca × Negra"]
     ordem = ["P10", "P25", "P50", "P75", "P90", "P95", "P99"]
     fig, ax = g._novo_eixo(figsize=(10, 5.5))
@@ -117,11 +118,11 @@ def grafico_a3_hiato_quantis() -> None:
 
 
 def grafico_a5_decimos() -> None:
-    a = pd.read_parquet(P / "a5_representacao_decimos.parquet")
+    a = c5.ler("a5_representacao_decimos")
     u = a[(a["ano"] == a["ano"].max())]
     u = u[(u["trimestre"] == u["trimestre"].max()) & u["decimo"].str.startswith("D")]
     fig, ax = g._novo_eixo(figsize=(10, 5.5))
-    for gr in ["Branca", "Negra", "Indígena"]:
+    for gr in g.RACAS_RENDA:  # C5
         d = u[u["raca"] == gr].sort_values("decimo")
         ax.plot(range(1, 11), d["indice_representacao"], marker="o", color=g.CORES_RACA[gr], lw=2, label=gr)
     ax.axhline(1, color=g.TINTA_MUTED, lw=1, ls="--")
@@ -143,7 +144,7 @@ ROT_TERMOS = {"ln_pr_p1": "estar ocupado com renda (Pr(P1))", "ln_horas": "horas
 
 def grafico_s14_margens() -> None:
     """S1.4: hiato da renda do trabalho por adulto em log-pontos = soma de três termos."""
-    s = pd.read_parquet(P / "s14_margens_intensiva_extensiva.parquet")
+    s = c5.ler("s14_margens_intensiva_extensiva")
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), dpi=150, sharey=True)
     fig.patch.set_facecolor(g.SUPERFICIE)
     for ax, comp, tit in zip(axes, ["Branca × Negra, homens", "Branca × Negra, mulheres"], ["Homens", "Mulheres"]):
@@ -172,7 +173,7 @@ def grafico_s14_margens() -> None:
 
 def grafico_s15_selecao() -> None:
     """S1.5: diferença de participação em P1 e quanto incluir os de fora aumenta o hiato."""
-    s = pd.read_parquet(P / "s15_selecao_no_tempo.parquet")
+    s = c5.ler("s15_selecao_no_tempo")
     s = s[s["comparacao"] == "Branca × Negra"]
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), dpi=150)
     fig.patch.set_facecolor(g.SUPERFICIE)
@@ -203,13 +204,13 @@ def grafico_s15_selecao() -> None:
 
 def grafico_t4_topo_base() -> None:
     """T4: razão de chances de estar no topo e na base 10% da renda domiciliar per capita."""
-    t = pd.read_parquet(P / "t4_decimos_renda_domiciliar.parquet")
+    t = c5.ler("t4_decimos_renda_domiciliar")
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.5), dpi=150)
     fig.patch.set_facecolor(g.SUPERFICIE)
     for ax, dec, tit in zip(axes, ["topo10", "base10"], ["Chance de estar entre os 10% mais ricos",
                                                          "Chance de estar entre os 10% mais pobres"]):
         ax.set_facecolor(g.SUPERFICIE)
-        for gr in ["Negra", "Indígena"]:
+        for gr in ["Negra"]:  # C5
             x = t[(t["decimo"] == dec) & (t["raca"] == gr)].sort_values("ano")
             ax.plot(x["ano"], x["razao_de_chances"], marker="o", ms=4, color=g.CORES_RACA[gr], lw=2, label=gr)
             ax.fill_between(x["ano"], x["rc_ic_inferior"], x["rc_ic_superior"], color=g.CORES_RACA[gr], alpha=0.12, lw=0)
@@ -228,7 +229,7 @@ def grafico_t4_topo_base() -> None:
                  x=0.01, ha="left", fontsize=14, fontweight="bold", color=g.TINTA_PRIMARIA)
     fig.text(0.01, 0.905, "1 = mesma chance que pessoas brancas · escala log · faixa = IC 95% · todas as pessoas, "
              "todas as idades · décimos nacionais do ano", fontsize=9.5, color=g.TINTA_SECUNDARIA)
-    g._rodape(fig, FONTE_ANUAL)
+    g._rodape(fig, f"{FONTE_ANUAL} {g.NOTA_C5}")
     fig.tight_layout(rect=(0, 0.03, 1, 0.9))
     g._salvar(fig, "onda1_t4_topo_base_domiciliar.png")
 

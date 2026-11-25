@@ -12,6 +12,7 @@ from matplotlib.ticker import MultipleLocator
 import pandas as pd
 
 from src.inference import tendencia
+from src.processing import c5_graficos as c5
 from src.processing import graficos_fase1 as g
 from src.processing import precisao_graficos as pg
 
@@ -35,7 +36,7 @@ def _limpar(ax):
 
 def grafico_b1_degraus() -> None:
     """B1: série do hiato P1 e P4 (Branca × Negra) com a reta simples e o ajuste com degraus."""
-    s = pd.read_parquet(P / "sensibilidade_hiato_populacao.parquet")
+    s = c5.ler("sensibilidade_hiato_populacao")
     deg = pd.read_parquet(P / "b1_degraus_hiato.parquet")
     fig, ax = g._novo_eixo(figsize=(11, 5.6))
     g.marcar_quebras(ax)
