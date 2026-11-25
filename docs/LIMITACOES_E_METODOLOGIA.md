@@ -54,9 +54,21 @@ gravam `peso_<ind>` (Σ pesos de quem entra no indicador), o peso certo para com
   2026T2, a validação contra o cálculo sobre o microdado deu diferença relativa máxima de
   2×10⁻¹⁵ em 120 células (`docs/auditoria/validacao_cv.json`).
 - **Colunas.** Cada tabela de nível ganha `n_<ind>`, `cv_<ind>` e `publicavel_<ind>` para cada
-  indicador, e `publicavel` (o do indicador principal). **Nenhum valor é apagado**: gráficos e
-  textos filtram por `publicavel`. A regra também fica no `_meta.json` (campo
-  `regra_supressao`).
+  indicador, e `publicavel` (o do indicador principal). **Nenhum valor é apagado**: a marca diz
+  o que pode ser destacado. A regra também fica no `_meta.json` (campo `regra_supressao`).
+- **Gráficos** (desde 25/11/2026, Fase 8 do Rumo ao 8). A regra é aplicada ao **ponto plotado**,
+  não só à célula da tabela: quando o gráfico agrega células (média de UFs, de faixas, de
+  trimestres), n_kish e CV são recalculados no microdado para o agregado; razões de duas médias
+  usam a variável linearizada e exigem n_kish ≥ 30 nos dois termos. Ponto não publicável sai do
+  gráfico, com nota no rodapé. Método em `docs/auditoria/r8_f8_precisao_graficos_desenho.md` e
+  no adendo `r8_f8_precisao_graficos_adendo_d76.md`; contagens e testes em
+  `docs/auditoria/r8_f8_precisao_graficos_testes.json`. Nas tabelas de extremos (`extremos_*`,
+  `quartis_multi_racial`) o limiar do grupo (P90, P10, quartis) é tratado como fixo no cálculo do
+  CV, como nas linhas de décimo do T4 [INFERIDO]: a incerteza do próprio limiar não entra, e o
+  CV desses pontos tende a ser subestimado.
+- **Renda indígena** (critério C5): nenhum gráfico usa a PNADC para renda indígena; o I1 mostra
+  Branca × Indígena só pelo Censo 2022. Indicadores sem renda (escolaridade, desocupação etc.)
+  seguem com Indígena. Desenho em `docs/auditoria/r8_f8_c5_graficos_desenho.md`.
 - **Tabelas cobertas:** `renda`, `renda_por_escolaridade`, `renda_por_geracao`,
   `renda_completa`, `renda_completa_geracao`, `renda_multidimensional_faixa`/`_geracao`,
   `escolaridade` (CV do total ponderado), `ocupacao`, `desocupacao_por_escolaridade`,
