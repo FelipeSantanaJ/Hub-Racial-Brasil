@@ -68,7 +68,7 @@ Status de todas as pautas: ⏳ não iniciada (produção a partir de C3, fev/202
 | ID | Gancho | Achado | Origem |
 |---|---|---|---|
 | P20 | "As cotas no serviço público mudaram alguma coisa?" | Hiato de renda no setor público encolheu ~2% a mais que no privado após a lei (p = 0,041); Centro-Oeste +5,6% (p = 0,030). Desenho preliminar | `causal_eventstudy_hiato_renda.png`, `docs/ANALISE_CAUSAL_COTAS.md` |
-| P21 | "Não achei efeito. Isso quer dizer que não há?" | Cotas nas federais (G1): não identificado; o conjunto vai de −19 a +25 p.p. O desenho só detectaria ~9 p.p. entre declarados. Não detectar não é prova de ausência | `onda5_g1_event_study.png` |
+| P21 | "Não achei efeito. Isso quer dizer que não há?" | Cotas nas federais (G1): não identificado; o conjunto vai de −19 a +25 p.p. O desenho só detectaria ~9 p.p. entre declarados. Não detectar não é prova de ausência | `onda5_g1_limites.png` |
 
 ## Série "Tendência"
 

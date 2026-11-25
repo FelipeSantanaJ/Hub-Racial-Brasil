@@ -95,7 +95,7 @@ de uma pessoa branca, sem mudança desde 2012 ([T4](docs/studies/T4/ficha.md)).
 
 ### No tempo e por raça × gênero (Onda 2)
 
-![Hiato no tempo](docs/img/onda2_b1_degraus_hiato.png)
+![Hiato no tempo](docs/img/onda2_b1_rampa_hiato.png)
 
 O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~64% no fim de 2021), numa queda gradual
 de cerca de um ano. De 2012 a 2020 ficou estável; depois de 2021 não há tendência detectada (o dado não detectaria

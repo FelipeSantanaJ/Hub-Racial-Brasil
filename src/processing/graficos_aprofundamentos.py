@@ -135,7 +135,7 @@ def construir() -> list[dict]:
 
     # ---- #11 Quanto tempo até fechar o hiato? --------------------- #
     # Desde a Onda 2 (13/10/2026, estudo B6): projeção CONDICIONAL com IC do ritmo (EWC) e duas premissas; a
-    # extrapolação simples sem incerteza que estava aqui saiu (contradizia o B1: a queda foi um degrau em 2022).
+    # extrapolação simples sem incerteza que estava aqui saiu (contradizia o B1: a queda foi uma rampa em 2021).
     b6p = P / "b6_projecao_condicional.parquet"
     if b6p.exists() and (g.OUTPUT_DIR / "onda2_b6_projecao_condicional.png").exists():
         b6 = pd.read_parquet(b6p)
@@ -147,8 +147,8 @@ def construir() -> list[dict]:
                         f"{pa['ano_central']:.0f} ({pa['ano_mais_cedo']:.0f}–{pa['ano_mais_tarde']:.0f}); no ritmo desde "
                         f"2022 ({fmt(pb['ritmo_pp_ano'])} p.p./ano): sem data",
                         "onda2_b6_projecao_condicional.png",
-                        "A queda de 2012–2026 veio de um degrau em 2022 (B1); desde então a série está plana. "
-                        "Ficha: docs/studies/B6."))
+                        "O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~64% no fim de 2021), numa queda gradual de cerca de um ano. "
+                        "De 2012 a 2020 ficou estável; depois de 2021 não há tendência detectada (o dado não detectaria mudanças menores que ~1 p.p. por ano) (B1). Ficha: docs/studies/B6."))
     (g.OUTPUT_DIR / "apr_convergencia.png").unlink(missing_ok=True)
 
     # ---- #3 Capital vs. Interior --------------------------------- #

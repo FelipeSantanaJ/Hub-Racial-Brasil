@@ -93,12 +93,12 @@ OUTRAS = [
 ]
 
 
-# ---- Leitura principal das Ondas 1 e 2 (decisão do Felipe, 13/10/2026: a queda do hiato é um degrau em 2022,
-# não uma tendência contínua). (título, nota, [(arquivo, legenda), ...]); fichas em docs/studies. ------------- #
+# ---- Leitura principal das Ondas 1 e 2 (B1 pela R8.1.3, aprovada em 13/11/2026: a queda do hiato é uma rampa
+# ao longo de 2021, não um degrau em 2022). (título, nota, [(arquivo, legenda), ...]); fichas em docs/studies. ------------- #
 ONDAS = [
     ("Como o hiato mudou no tempo (Onda 2, Bloco B)",
      "Erro-padrão robusto a autocorrelação (EWC). Fichas B1–B6.", [
-        ("onda2_b1_degraus_hiato.png", "A queda de 2012–2026 é um degrau em 2022 (−5,0 p.p.; IC −6,8 a −3,1); sem tendência contínua, e plana desde 2022 (B1)."),
+        ("onda2_b1_rampa_hiato.png", "O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~64% no fim de 2021), numa queda gradual de cerca de um ano. De 2012 a 2020 ficou estável; depois de 2021 não há tendência detectada (o dado não detectaria mudanças menores que ~1 p.p. por ano) (B1)."),
         ("onda2_b6_projecao_condicional.png", "Projeção condicional: no ritmo de 2012–26, zero por volta de 2110 (2079–2231); no ritmo desde 2022, sem data (B6)."),
         ("onda2_b3_hiato_quantis_janelas.png", "Na base (P10) o hiato aumentou (+0,08 lp); no salário mínimo caiu pouco; no topo (P90) não mudou (B3)."),
         ("onda2_b4_efeitos_coorte.png", "Quem nasceu depois de 1990 tem hiato menor na mesma idade (25–34: 0,48 → 0,44 lp), sob restrição declarada (B4)."),
