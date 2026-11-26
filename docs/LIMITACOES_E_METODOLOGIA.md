@@ -321,6 +321,10 @@ tem os dois blocos.
   empatado no limiar passa a ser repartido proporcionalmente entre as fatias
   (`pnadc_core.fracao_na_fatia`), e cada fatia soma exatamente 10% ou 25%. Prévia 2026T2: Superior
   completo no topo 10% Negra vai de 56,9% para 61,4%, e no topo 10% Branca de 83,0% para 84,3%.
+  **Fase R (26/11/2026), por pesos replicados (P1):** em 2026T2, 60,7% com rateio × 57,3% sem rateio (EP 0,76 p.p.):
+  a convenção muda o número em 4,4 EPs; em 2012T1, 0,0 p.p. Os quantis que caem num valor redondo (P10 Branca
+  R$ 1.500, P90 Branca R$ 10.000, P50 Negra R$ 2.000, P90 Negra R$ 5.000 em 2026T2) têm EP zero por construção, no
+  bootstrap e nas réplicas; a incerteza fica na fração abaixo do valor ([faseR_passo3](auditoria/faseR_passo3.md)).
 - **4 quartis por raça** (`perfil_quartis_racial.parquet`): generaliza o "topo 10%" acima —
   em vez de só o P90, calcula P25/P50/P75 dentro de cada raça e classifica cada pessoa em
   Q1-Q4. O topo 10% é o recorte mais estreito; os 4 quartis cobrem a distribuição inteira. Mesma ressalva de heaping do P90 vale aqui: cada quartil

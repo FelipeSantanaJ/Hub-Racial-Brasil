@@ -1,0 +1,20 @@
+item,metodo_hub,valor,ep_replicados,ep_hub,razao,dentro_10pct
+D Negra 2012T1→2026T2,Rao–Wu 500 (R8.2.10),8.58161,2.88863,2.71689,1.06321,True
+D Preta 2012T1→2026T2,Rao–Wu 500 (R8.2.10),-0.231133,4.15471,3.95147,1.05143,True
+D Parda 2012T1→2026T2,Rao–Wu 500 (R8.2.10),10.6974,2.93012,2.79982,1.04654,True
+H Negra 2012T1,Taylor Estrato/UPA (a2),74.245,2.22889,2.36703,0.941639,True
+H Negra 2019T4,Taylor Estrato/UPA (a2),74.0046,2.84154,2.7821,1.02137,True
+H Negra 2025T2,Taylor Estrato/UPA (a2),65.5571,1.92036,2.04148,0.940671,True
+H Negra 2026T2,Taylor Estrato/UPA (a2),65.6634,1.83745,1.81627,1.01166,True
+P10 Branca 2025T2,bootstrap Rao–Wu 200 (a3),1352.8,44.5778,43.8119,1.01748,True
+P50 Branca 2025T2,bootstrap Rao–Wu 200 (a3),2677.28,47.7214,52.5917,0.907394,True
+P90 Branca 2025T2,bootstrap Rao–Wu 200 (a3),9452.91,517.717,379.002,1.366,False
+P10 Negra 2025T2,bootstrap Rao–Wu 200 (a3),723.963,34.1119,27.6462,1.23387,False
+P50 Negra 2025T2,bootstrap Rao–Wu 200 (a3),1965.04,34.5895,37.593,0.920105,True
+P90 Negra 2025T2,bootstrap Rao–Wu 200 (a3),5207.98,3.6268,3.77944,0.959614,True
+P10 Branca 2026T2,bootstrap Rao–Wu 200 (a3),1500,0,0,,False
+P50 Branca 2026T2,bootstrap Rao–Wu 200 (a3),3000,18.8121,25.1234,0.748789,False
+P90 Branca 2026T2,bootstrap Rao–Wu 200 (a3),10000,0,0,,False
+P10 Negra 2026T2,bootstrap Rao–Wu 200 (a3),766,28.5306,28.7795,0.991352,True
+P50 Negra 2026T2,bootstrap Rao–Wu 200 (a3),2000,0,0,,False
+P90 Negra 2026T2,bootstrap Rao–Wu 200 (a3),5000,0,0,,False

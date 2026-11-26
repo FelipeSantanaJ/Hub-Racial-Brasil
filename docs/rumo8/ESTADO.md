@@ -363,3 +363,9 @@ Fase 8:
   - Novos: `src/auditoria/faseR_numeros_readme.py` (números/contagens do README a partir das tabelas), `tests/test_readme_faseR.py`, regras `faixa_queda_sem_adverso` e `preta_parda_uma_janela` em `tests/frases_proibidas.toml`. Controle negativo: README de HEAD dispara as 2 regras (3 ocorrências).
   - Suíte: 362 passed.
 - 26/11/2026 · Felipe: "aprovados" (texto do README, adendos R8.2.0/R8.2.10 e commit). Commit no branch `faseR/texto`; sem merge/push. Próximo passo: passo 3 do roteiro (inferência: réplicas para quantis/Theil/tendência; segundo cálculo dos números com implementação única), em sessão nova.
+- 26/11/2026 · Roteiro, passo 3 (inferência), parte A, branch `faseR/inferencia` (de `main` 47e56e7), sem commit:
+  - `src/auditoria/faseR_replicados.py` (réplicas do IBGE em 2012T1/2019T4/2025T2/2026T2) → `faseR_replicados.csv`, `faseR_replicados_comparacao.csv`, `faseR_passo3.md` (`--relatorio`, sem microdado).
+  - D 2012T1→2026T2 (Negra/Preta/Parda): réplicas ÷ Rao–Wu 1,05–1,06 (3/3 em ±10%); H Negra ÷ Taylor 0,94–1,02 (4/4). Theil % entre: EP 0,25–0,38 p.p. (antes sem inferência). Quantis: 5 de 8 em ±10% (0,75–1,37); 4 de 6 quantis de 2026T2 em valor redondo → EP 0 nos dois métodos. Topo 10% Negra 2026T2: 60,7 (rateio) × 57,3 (sem), 4,4 EPs.
+  - README: nota de convenção no topo 10%, nota de quantis em valor redondo, linha "O que é validado", "Amarela fora de Theil/Gini" → "incluem Amarela" (deriva; LIMITACOES já dizia com Amarela). LIMITACOES: nota Fase R na seção do topo 10%. Testes novos em `test_readme_faseR.py`. Suíte 364.
+  - Fica para o passo 3b: segundo cálculo do Shapley por bloco (D1/R8.3.1) e da covariância Y1b/Y1c (G1/R8.4.1); tendência segue validada só pelo Monte Carlo da Fase 1.
+  - 26/11/2026 · Felipe: "aprovado, pode commitar e mergear na main com push". Próximo: passo 3b (Shapley D1, cov. Y1b/Y1c do G1) em sessão nova.

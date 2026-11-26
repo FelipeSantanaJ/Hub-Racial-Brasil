@@ -68,3 +68,21 @@ def test_lint_faseR_detecta(tmp_path, frase, regra):
     p = tmp_path / "x.md"
     p.write_text(frase, encoding="utf-8")
     assert regra in [o.regra for o in lint.lint_md(p, lint.carregar_regras(), tmp_path)]
+
+
+def test_passo3_replicados_no_readme():
+    assert (f"seriam {N['topo10_sem_rateio']}% (a diferença, {N['topo10_dif_convencao']} p.p., é maior que o erro "
+            f"amostral, EP {N['topo10_ep']} p.p.") in README
+    assert f"{N['quantis_massa']} dos {N['quantis_total']} percentis P10/P50/P90" in README
+    assert f"EP {N['d_rep_pct_min']}% a {N['d_rep_pct_max']}% acima do Rao–Wu" in README
+    assert f"EP por réplicas de {N['theil_ep_min']} a {N['theil_ep_max']} p.p." in README
+    assert f"fora de ±10% em {N['quantis_fora']} de {N['quantis_com_ep']} casos" in README
+    assert f"soma ~{N['theil_amarela']} p.p. ao % entre raças" in README
+    assert "Amarela fora de Theil" not in README
+
+
+def test_relatorio_passo3_regenera_igual():
+    """O relatório do passo 3 sai do CSV: regenerar não pode mudar o arquivo versionado."""
+    from src.auditoria import faseR_replicados as fr3
+    atual = fr3.RELATORIO.read_text(encoding="utf-8")
+    assert fr3.relatorio() == atual

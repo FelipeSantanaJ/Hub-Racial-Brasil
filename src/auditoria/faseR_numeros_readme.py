@@ -49,7 +49,28 @@ def numeros() -> dict[str, str]:
     except Exception:  # sem python-pptx ou sem o arquivo: o teste trata como pulado
         pass
 
+    # passo 3 (faseR_replicados): réplicas do IBGE
+    rep = list(csv.DictReader(open(AUD / "faseR_replicados.csv", encoding="utf-8", newline="")))
+    cmp_ = list(csv.DictReader(open(AUD / "faseR_replicados_comparacao.csv", encoding="utf-8", newline="")))
+    r = lambda e, g, t: next(x for x in rep if x["estatistica"] == e and x["grupo"] == g and x["trimestre"] == t)
+    tc = r("topo10 % superior com rateio", "Negra", "2026T2"); ts = r("topo10 % superior sem rateio", "Negra", "2026T2")
+    th = [float(x["ep_replicados"]) for x in rep if x["estatistica"] == "Theil T % entre" and x["grupo"] == "B+N+I+A"]
+    am = float(r("Theil T % entre", "B+N+I+A", "2026T2")["valor"]) - float(r("Theil T % entre", "B+N+I", "2026T2")["valor"])
+    dq = [float(x["razao"]) for x in cmp_ if x["item"].startswith("D ")]
+    qv = [x for x in cmp_ if x["metodo_hub"].startswith("bootstrap") and float(x["ep_hub"]) > 0]
+    massa = [x for x in rep if x["trimestre"] == "2026T2" and x["estatistica"] in ("P10", "P50", "P90")
+             and x["n_replicas_iguais"] and float(x["n_replicas_iguais"]) == 200]
+    n_q = sum(1 for x in rep if x["trimestre"] == "2026T2" and x["estatistica"] in ("P10", "P50", "P90"))
+
     return {
+        "topo10_sem_rateio": br(float(ts["valor"])),
+        "topo10_dif_convencao": br(float(tc["valor"]) - float(ts["valor"])),
+        "topo10_ep": br(float(tc["ep_replicados"]), 2),
+        "theil_ep_min": br(min(th), 2), "theil_ep_max": br(max(th), 2),
+        "theil_amarela": br(am),
+        "d_rep_pct_min": str(round(100 * (min(dq) - 1))), "d_rep_pct_max": str(round(100 * (max(dq) - 1))),
+        "quantis_fora": str(sum(not (0.9 <= float(x["razao"]) <= 1.1) for x in qv)), "quantis_com_ep": str(len(qv)),
+        "quantis_massa": str(len(massa)), "quantis_total": str(n_q),
         # manchete (C1): faixa da regra e cenários adversos
         "faixa_L": br(float(regra["D_L"])),
         "faixa_U": br(float(regra["D_U"])),

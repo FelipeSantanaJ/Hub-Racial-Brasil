@@ -232,7 +232,10 @@ e de 15 a 22 p.p. nos limites.
 
 Olhando só pra quem está no topo 10% de renda DENTRO de cada raça (não um corte único pro
 Brasil): a % com Superior completo entre os negros do topo saltou de 37% (2012 T1) para 61%
-(2026 T2) — mas ainda fica atrás do topo dos brancos (84%). E "faixa etária" não acompanha as
+(2026 T2) — mas ainda fica atrás do topo dos brancos (84%). Em 2026 T2 o limiar do topo dos negros é R$ 5.000, um
+valor redondo com muita gente exatamente nele: o Hub reparte o peso empatado para o topo ter 10% exatos; se todos os
+empatados entrassem, seriam 57,3% (a diferença, 3,4 p.p., é maior que o erro amostral, EP 0,76 p.p.;
+[faseR_passo3](docs/auditoria/faseR_passo3.md)). E "faixa etária" não acompanha as
 mesmas pessoas ao longo do tempo (é um corte transversal repetido) — por isso também
 seguimos **gerações** (coortes de nascimento) pra ver o hiato dentro do mesmo grupo
 envelhecendo, não misturado entre gerações diferentes.
@@ -266,7 +269,9 @@ A mesma quantia em R$ representa posições bem diferentes conforme a raça: R$3
 P58 da distribuição de Branca (pouco acima da mediana), mas no P77 da distribuição de Negra
 (perto do topo dos 25% que mais ganham dentro do próprio grupo). Na direção oposta — quanto
 ganha quem está em cada percentil —, os 10% mais pobres entre os brancos ganham R$1.500,
-contra R$766 entre os 10% mais pobres dos negros (2026 T2).
+contra R$766 entre os 10% mais pobres dos negros (2026 T2). Em 2026 T2, 4 dos 6 percentis P10/P50/P90 de brancos e
+negros caem em valores redondos (R$ 1.500, 2.000, 5.000, 10.000); nesses pontos o erro-padrão do percentil é zero por
+construção, e a incerteza fica na fração de pessoas abaixo do valor.
 
 **622 imagens em `docs/img`** (417 da árvore `arv_*`; regeneradas na Fase 8 do Rumo ao 8, com os pontos sem precisão
 suficiente suprimidos e sem renda indígena da PNADC; a galeria narrada em `docs/ANALISE_FASE1.md` usa 85 delas).
@@ -375,7 +380,7 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 | Item | Estado | Evidência |
 |---|---|---|
 | Estimativas pontuais do hiato, Theil, Gini, quantis, topo/base 10% | Conferidas na auditoria Rodada 1 e idênticas após a correção de 12/10/2026. As 15 estatísticas centrais foram recalculadas do microdado por uma segunda implementação independente (Polars, sem o SQL do Hub) e coincidem em todos os 58 trimestres (diferença relativa ≤ 1e-9) | `docs/auditoria/rodada1.md`, `docs/auditoria/antes_depois.md`, [R8.1.6](docs/studies/R8.1.6/ficha.md) |
-| Erro-padrão, IC e p-valores das tabelas de hiato | **Corrigidos em 12/10/2026** (linearização com Estrato/UPA). Conferidos contra os 200 pesos replicados do IBGE em 2012T1, 2019T4 e 2026T2: nas médias e razões de médias por raça (P1 e P4) a diferença ficou entre −9% e +5%. Não vale para quantis, regressões, Theil e séries de tendência | `docs/LIMITACOES_E_METODOLOGIA.md`, [R8.1.1](docs/studies/R8.1.1/ficha.md) |
+| Erro-padrão, IC e p-valores das tabelas de hiato | **Corrigidos em 12/10/2026** (linearização com Estrato/UPA). Conferidos contra os 200 pesos replicados do IBGE em 2012T1, 2019T4 e 2026T2: nas médias e razões de médias por raça (P1 e P4) a diferença ficou entre −9% e +5%. Na Fase R, a queda 2012T1→2026T2 (Negra, Preta, Parda) também foi conferida por réplicas: EP 5% a 6% acima do Rao–Wu publicado. Theil (% entre raças): EP por réplicas de 0,25 a 0,38 p.p., antes sem inferência. Quantis: EP de bootstrap × réplicas fora de ±10% em 3 de 8 casos, e EP zero quando o quantil cai num valor redondo. Não vale para regressões e séries de tendência | `docs/LIMITACOES_E_METODOLOGIA.md`, [R8.1.1](docs/studies/R8.1.1/ficha.md), [faseR_passo3](docs/auditoria/faseR_passo3.md) |
 | Multiplicidade | `significativo_fdr` (Benjamini-Hochberg por família) em toda tabela com p-valor | `src/inference/multiplicidade.py` |
 | Funções estatísticas | Testes automatizados, inclusive golden-file da pipeline e guarda contra a fórmula antiga | `tests/`, CI |
 | Desenhos causais (cotas) | **Não validados**: resultados exploratórios; nenhum teste do Desenho B sobrevive à correção de multiplicidade | `docs/auditoria/rodada1.md` (R2, R3) |
@@ -391,7 +396,7 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 - PNAD Contínua é corte transversal repetido (com rotação de domicílios), não painel; 58
   trimestres não são 58 evidências independentes.
 - Amostra pequena de Indígena e de células finas: a PNAD Contínua não é usada para renda indígena (o Censo 2022 é a
-  referência, só por UF). Amarela fora de Theil/Gini.
+  referência, só por UF). Theil e Gini incluem Amarela (P1); a inclusão soma ~0,1 p.p. ao % entre raças.
 - Resíduo de decomposição ≠ discriminação; nenhuma conclusão causal sai das decomposições.
 - Sem origem social, qualidade da escola ou território fino (Censo 2022 bloqueado).
 - Detalhes: [docs/LIMITACOES_E_METODOLOGIA.md](docs/LIMITACOES_E_METODOLOGIA.md) e
