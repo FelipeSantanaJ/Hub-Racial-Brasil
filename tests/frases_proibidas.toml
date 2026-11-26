@@ -66,3 +66,16 @@ id = "cotas_sem_dois_limites"
 padrao = "cotas?[^.]{0,60}(aumentaram|não aumentaram|sem efeito|não tem efeito|não teve efeito|resultado nulo|efeito nulo)"
 por_que = "C3: 'aumentaram'/'não aumentaram' exigem critério que não disparou; sempre os dois limites."
 exceto_se = ["não é possível afirmar", "não prova que","entre (−|-) ?\\d+[^.]{0,10} e \\+ ?\\d+ ?p\\.p\\."]
+
+# Fase R (25/11/2026): omissão seletiva (problemas 1 e 2 do relatorio_faseR.md).
+[[regra]]
+id = "faixa_queda_sem_adverso"
+padrao = "queda fica entre 8,1 e 12,5"
+por_que = "Fase R, problema 1: a faixa da regra C1 só vai a público com o cenário adverso (−1,6 a 1,7 p.p.; 'não afirmável') no mesmo parágrafo."
+exceto_se = ["(deixa de ser|não) afirmável"]
+
+[[regra]]
+id = "preta_parda_uma_janela"
+padrao = "pretas?[^.]{0,40}não (foi )?detectad|não (foi )?detectad[oa]s? entre pessoas pretas"
+por_que = "Fase R, problema 2: a diferença Preta × Parda depende da janela; citar também a queda de 2021 (14,1 e 13,9 p.p.)."
+exceto_se = ["14,1[^.]{0,60}13,9"]

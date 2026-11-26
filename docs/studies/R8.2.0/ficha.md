@@ -165,8 +165,13 @@ Leituras:
 
 > **Aprovada pelo Felipe em 13/11/2026** ("restante está aprovado"). Aplicação em texto público só na Fase 8.
 
-- Entre quem trabalha e tem renda, o quanto a renda média de pessoas brancas supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e mudança de classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições sobre quem muda de classificação e sobre a renda imputada pelo IBGE. A queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC −8,0 a 7,5).
+- Entre quem trabalha e tem renda, o quanto a renda média de pessoas brancas supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e mudança de classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições sobre quem muda de classificação e sobre a renda imputada pelo IBGE. A queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC −8,0 a 7,5). <!-- lint-ok: frase aprovada em 13/11/2026 (registro); complemento da Fase R no adendo abaixo -->
 - Ressalva obrigatória na mesma tela: razão de médias, população P1, dois trimestres, renda imputada pelo IBGE não observável.
+
+> **Adendo Fase R (25/11/2026), aprovado pelo Felipe em 26/11/2026 ("aprovados").** No texto público, a frase acima vem com: "Em
+> cenários mais adversos (quem muda de classificação ganha como a média das pessoas brancas, ou nenhuma suposição sobre
+> a renda ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável." Fonte:
+> `docs/auditoria/r8_f2_c1.csv`, cenários (c) e (e) com t = 3. A parte Preta × Parda segue o adendo da R8.2.10.
 
 ## 12. Afirmações proibidas
 

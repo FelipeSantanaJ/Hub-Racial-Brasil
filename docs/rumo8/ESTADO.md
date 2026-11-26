@@ -350,3 +350,16 @@ Fase 8:
 - C5, Indígena (08/11/2026): discrepância não explicada pela regra pré-fixada (resíduo 12,2; IC 1,1 a 23,3; não proxy 47%) → **PNADC fora de toda peça sobre renda indígena**. Na ordem inversa, passaria; vale a pré-fixada, confirmada pelo Felipe em 13/11/2026 ("restante está aprovado").
 - C1, queda (08/11/2026; pontuais verificados; LI e EPs por bootstrap sem segundo cálculo): LI = 3,09, faixa [8,08; 12,48], IC [3,09; 17,20] → **degrau "mantida com par de contexto"**. Sensibilidades que trocam o degrau para "não afirmável": Manski; quem troca com a média da origem; parcela imputada oculta de 5% ou mais. Sem IC, seria "sem ressalva".
 - C1, composição (08/11/2026): parcela de composição 17,8% (IC percentil −15,8 a 35,9) → **frase obrigatória não dispara**.
+
+## Fase R (25/11/2026)
+
+- Reavaliação em sessão nova: `docs/auditoria/relatorio_faseR.md` (não commitado). 18 números refeitos do microdado: 16 conferem, 2 diferem por convenção.
+- Notas: ponderada **6,6** (base 5,6); (a) periódico **5,5** (base 4,5); (b) divulgação **7,0** (base 6,5). Meta 8 não atingida.
+- Problemas principais: faixa da manchete 8,1–12,5 omite o cenário adverso (2,1); Preta×Parda publicada só na janela de maior contraste; README em deriva (v1/v2, 694×622 imagens, "gráficos desatualizados").
+- Próximo passo: aguardando decisão do Felipe sobre o roteiro de fechamento (§9 do relatório). Nada executado.
+- 25/11/2026 · Roteiro, passos 1 e 2 (pedido do Felipe: "siga com os passos 1 e 2"), branch `faseR/texto` (de `main` 8aff781), sem commit:
+  - README: manchete (2 lugares) com cenário adverso (−1,6 a 1,7 p.p., "não afirmável"; `r8_f2_c1.csv` (c) e (e) t=3); Preta×Parda com a janela de 2021 (14,1 e 13,9); "~64%" → "~63%" (H_Negra 2021T4 = 62,8); "achado mais forte" removido; contagens 622 imagens / 417 `arv_*` / galeria 85 / deck 567 slides; nota do extrato v1 → v2; linha "Gráficos desatualizados" → regenerados na Fase 8; deck sem "Branca vs. Indígena".
+  - Fichas R8.2.0 e R8.2.10: §11 aprovada mantida (com `lint-ok` e motivo) + adendo Fase R **pendente de aprovação**.
+  - Novos: `src/auditoria/faseR_numeros_readme.py` (números/contagens do README a partir das tabelas), `tests/test_readme_faseR.py`, regras `faixa_queda_sem_adverso` e `preta_parda_uma_janela` em `tests/frases_proibidas.toml`. Controle negativo: README de HEAD dispara as 2 regras (3 ocorrências).
+  - Suíte: 362 passed.
+- 26/11/2026 · Felipe: "aprovados" (texto do README, adendos R8.2.0/R8.2.10 e commit). Commit no branch `faseR/texto`; sem merge/push. Próximo passo: passo 3 do roteiro (inferência: réplicas para quantis/Theil/tendência; segundo cálculo dos números com implementação única), em sessão nova.

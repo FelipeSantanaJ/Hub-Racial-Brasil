@@ -76,7 +76,13 @@ Na queda de 2021, as duas caem igual; a diferença se forma fora dessa janela. %
 
 > **Aprovada pelo Felipe em 13/11/2026** ("restante está aprovado"). Aplicação em texto público só na Fase 8.
 
-- A queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC −8,0 a 7,5). Os grupos mudaram de composição no período.
+- A queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC −8,0 a 7,5). Os grupos mudaram de composição no período. <!-- lint-ok: frase aprovada em 13/11/2026 (registro); complemento da Fase R no adendo abaixo -->
+
+> **Adendo Fase R (25/11/2026), aprovado pelo Felipe em 26/11/2026 ("aprovados").** No texto público, a frase vem com a janela da queda:
+> "Na queda de 2021 (2020T3 a 2021T4), pessoas pretas e pardas caem quase igual (14,1 e 13,9 p.p.). De ponta a ponta
+> (2012T1 a 2026T2), a queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2) e não foi detectada entre pessoas
+> pretas (−0,2 p.p.; IC −8,0 a 7,5): a diferença se forma fora de 2021, e a composição dos dois grupos mudou no
+> período." Motivo: publicar só a janela de maior contraste é seleção de janela (relatório da Fase R, problema 2).
 
 ## 12. Afirmações proibidas
 

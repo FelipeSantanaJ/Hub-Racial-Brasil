@@ -33,7 +33,9 @@ ficou fora do plano está em [docs/PROXIMOS_PASSOS.md](docs/PROXIMOS_PASSOS.md).
 > **Leitura principal (revista em 21/11/2026, Rumo ao 8):** entre quem trabalha e tem renda, o quanto a renda média de
 > pessoas brancas supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e
 > mudança de classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições
-> sobre quem muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). A
+> sobre quem muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). Em
+> cenários mais adversos (quem muda de classificação ganha como a média das pessoas brancas, ou nenhuma suposição sobre
+> a renda ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável. A
 > queda foi gradual, ao longo de 2021: de 2012 a 2020 o hiato ficou estável e, depois de 2021, não há tendência
 > detectada ([B1](docs/studies/B1/ficha.md), [R8.1.3](docs/studies/R8.1.3/ficha.md)). Toda tendência do Hub usa
 > erro-padrão robusto a autocorrelação.
@@ -50,8 +52,9 @@ recente). A PNAD Contínua não é usada para renda indígena; o Censo 2022 é a
 
 ![Renda por raça e nível de instrução, Brasil](docs/img/renda_por_raca_escolaridade.png)
 
-O achado mais forte da Etapa 1: o hiato de renda entre pessoas brancas e negras não desaparece
-entre pessoas com o mesmo nível de instrução — ele é maior justo no topo (Superior completo).
+O hiato de renda entre pessoas brancas e negras não desaparece entre pessoas com o mesmo nível de
+instrução: é maior entre quem tem Superior completo (a parte não associada às características observáveis é o dobro
+nesse grupo, [D2](docs/studies/D2/ficha.md)).
 
 ### Hiato Branca vs. Negra, com significância estatística
 
@@ -62,7 +65,9 @@ amostral da PNAD Contínua (Estrato e UPA): os 58 trimestres da série são esta
 significativos (z entre 19,5 e 37,2). Entre quem trabalha e tem renda, o quanto a renda média de pessoas brancas
 supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e mudança de
 classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições sobre quem
-muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). O
+muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). Em cenários mais
+adversos (quem muda de classificação ganha como a média das pessoas brancas, ou nenhuma suposição sobre a renda
+ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável. O
 hiato % é **relativo à renda média Negra** (Branca ganha ~66% a mais; Negra ganha ~60% da
 renda Branca). **População:** ocupados de 18+ com renda habitual do trabalho principal > 0 (desde a
 Onda 1, 13/10/2026); com todos os adultos (não ocupados = 0) o hiato fica maior, sobretudo entre
@@ -97,11 +102,13 @@ de uma pessoa branca, sem mudança desde 2012 ([T4](docs/studies/T4/ficha.md)).
 
 ![Hiato no tempo](docs/img/onda2_b1_rampa_hiato.png)
 
-O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~64% no fim de 2021), numa queda gradual
+O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~63% no fim de 2021), numa queda gradual
 de cerca de um ano. De 2012 a 2020 ficou estável; depois de 2021 não há tendência detectada (o dado não detectaria
-mudanças menores que ~1 p.p. por ano) ([B1](docs/studies/B1/ficha.md), [R8.1.3](docs/studies/R8.1.3/ficha.md)). A
-queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC
-−8,0 a 7,5) ([R8.2.10](docs/studies/R8.2.10/ficha.md)). Por isso não há "data da igualdade" no
+mudanças menores que ~1 p.p. por ano) ([B1](docs/studies/B1/ficha.md), [R8.1.3](docs/studies/R8.1.3/ficha.md)). Na
+queda de 2021 (2020T3 a 2021T4), pessoas pretas e pardas caem quase igual (14,1 e 13,9 p.p.). De ponta a ponta
+(2012T1 a 2026T2), a queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2) e não foi detectada entre pessoas
+pretas (−0,2 p.p.; IC −8,0 a 7,5): a diferença se forma fora de 2021, e a composição dos dois grupos mudou no período
+([R8.2.10](docs/studies/R8.2.10/ficha.md)). Por isso não há "data da igualdade" no
 ritmo recente ([B6](docs/studies/B6/ficha.md)). Entre todos os adultos, o hiato sobe com o desemprego (+1,6 p.p. por
 ponto de desocupação, [B5](docs/studies/B5/ficha.md)). A reclassificação racial existiu (mais pessoas se declaram
 pretas dentro das mesmas gerações, [B2](docs/studies/B2/ficha.md)). Com 0 a 3 p.p. de troca de classificação, a queda
@@ -261,15 +268,15 @@ P58 da distribuição de Branca (pouco acima da mediana), mas no P77 da distribu
 ganha quem está em cada percentil —, os 10% mais pobres entre os brancos ganham R$1.500,
 contra R$766 entre os 10% mais pobres dos negros (2026 T2).
 
-**694 imagens em `docs/img`** (500 da árvore `arv_*` + 194 das demais análises, 8 da Onda 1 `onda1_*` e 8 da Onda 2 `onda2_*`; contagem de 13/10/2026, sem as séries de renda 14–17, que ficam fora das análises, e sem as 3 células da árvore sem amostra, suprimidas; a galeria
-narrada em `docs/ANALISE_FASE1.md` usa 87 delas). O deck em PPTX
-([docs/Datahub_Racial_Brasil_Fase1.pptx](docs/Datahub_Racial_Brasil_Fase1.pptx), 635
-slides — abre com a leitura principal das Ondas 1 e 2 (18 slides); eram 657 até a Onda 1, que tirou as 37 folhas de renda 14–17, e 620 até as pendências da Onda 1, que
-suprimiram 3 folhas sem amostra) é organizado como uma **árvore cruzada** de renda por raça (Branca /
-Negra=Preta+Parda / Indígena): 11 itens — Raça; ×Gênero; ×Faixa Etária; ×Geração;
-×Escolaridade; e os cruzamentos até Raça×Gênero×[Faixa|Geração]×Escolaridade. Cada folha de
-renda traz a série histórica (2012-2026); cada folha de hiato compara Branca vs. Negra e
-Branca vs. Indígena, com teste de Welch. **Cada imagem aparece em exatamente um slide**, e
+**622 imagens em `docs/img`** (417 da árvore `arv_*`; regeneradas na Fase 8 do Rumo ao 8, com os pontos sem precisão
+suficiente suprimidos e sem renda indígena da PNADC; a galeria narrada em `docs/ANALISE_FASE1.md` usa 85 delas).
+Contagens conferidas por `python -m src.auditoria.faseR_numeros_readme`. O deck em PPTX
+([docs/Datahub_Racial_Brasil_Fase1.pptx](docs/Datahub_Racial_Brasil_Fase1.pptx), 567
+slides) é organizado como uma **árvore cruzada** de renda por raça (Branca /
+Negra=Preta+Parda; a renda indígena da PNADC saiu na Fase 8, ver [R8.2.9](docs/studies/R8.2.9/ficha.md)): 11 itens —
+Raça; ×Gênero; ×Faixa Etária; ×Geração; ×Escolaridade; e os cruzamentos até
+Raça×Gênero×[Faixa|Geração]×Escolaridade. Cada folha de renda traz a série histórica (2012-2026); cada folha de hiato
+compara Branca vs. Negra, com teste de Welch. **Cada imagem aparece em exatamente um slide**, e
 título, subtítulo, legenda e fonte são caixas de texto editáveis — só o gráfico é imagem.
 Depois da árvore: topo 10% / base 10% / quartis com limiares em 3 escopos (Brasil inteiro /
 dentro de cada gênero / dentro de raça×gênero), um ponteiro para a tabela de crescimento da
@@ -360,8 +367,7 @@ python -m pytest -q
 Para conferir que uma regeneração não mudou estimativas pontuais:
 `python -m src.auditoria.antes_depois --legado <pasta em data/processed/_legado>`.
 
-> Nota: o pipeline de produção ainda lê o extrato trimestral v1 (`data/raw/pnadc_extraido`); a
-> troca para o v2 (`pnadc_extraido_v2`) acontece junto com a nova população de referência.
+> Nota: o pipeline de produção lê o extrato trimestral v2 (`data/raw/pnadc_extraido_v2`).
 > NÃO VERIFICADO: reprodução completa numa máquina limpa (o CI só roda os testes).
 
 ## O que é validado
@@ -374,7 +380,7 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 | Funções estatísticas | Testes automatizados, inclusive golden-file da pipeline e guarda contra a fórmula antiga | `tests/`, CI |
 | Desenhos causais (cotas) | **Não validados**: resultados exploratórios; nenhum teste do Desenho B sobrevive à correção de multiplicidade | `docs/auditoria/rodada1.md` (R2, R3) |
 | Decomposição do hiato | Refeita na Onda 3 ([D1](docs/studies/D1/ficha.md)): 8 blocos, Gelbach/Shapley, sensibilidade a omitidas; o OB antigo (3 controles) fica só para comparação | R5 da auditoria; D1, D8 |
-| Gráficos com IC/asterisco | **Desatualizados** até a regeneração | `docs/auditoria/graficos_a_regenerar.md` |
+| Gráficos com IC/asterisco | Regenerados na Fase 8 do Rumo ao 8 (25/11/2026); pontos com n_kish < 30 ou CV acima do limite suprimidos | `docs/auditoria/relatorio_fase8.md` |
 
 ## Limitações conhecidas
 
