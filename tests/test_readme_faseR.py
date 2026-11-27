@@ -86,3 +86,50 @@ def test_relatorio_passo3_regenera_igual():
     from src.auditoria import faseR_replicados as fr3
     atual = fr3.RELATORIO.read_text(encoding="utf-8")
     assert fr3.relatorio() == atual
+
+
+# --- passo 3b: segundo cálculo do D1 (Shapley) e do G1 (bootstrap) -------------------------------------------- #
+AUD = RAIZ / "docs" / "auditoria"
+README_N = " ".join(README.split())   # frases podem quebrar de linha no README
+
+
+def test_d1_shapley_segundo_calculo_bate():
+    import pandas as pd
+    d = pd.read_csv(AUD / "faseR_d1_shapley.csv")
+    b = d.dropna(subset=["contribuicao_lp"])
+    assert len(b) == 64
+    assert ((-b.valor_lp - b.contribuicao_lp).abs() / b.ep).max() <= 0.05
+    from src.auditoria import faseR_passo3b as p3b
+    t = d[d.bloco.str.startswith(("E0", "E8"))].assign(contrib=lambda x: -x.valor_lp)
+    assert p3b.totais(t) < 1e-8
+
+
+def test_readme_instrucao_27_para_22_e_71_associado():
+    import pandas as pd
+    d = pd.read_csv(AUD / "faseR_d1_shapley.csv")
+    ins = d[(d.raca == "Negra") & (d.escala == "PPML") & (d.bloco == "Instrução (VD3004)")].set_index("amostra").pct_do_bruto
+    assert round(ins["2012"]) == 27 and round(ins["2025T3-2026T2"]) == 22
+    assert "caiu de 27% para 22% do hiato" in README_N
+    e = d[(d.raca == "Negra") & (d.escala == "PPML") & (d.amostra == "2025T3-2026T2")].set_index("bloco").valor_lp
+    assert round(100 * (1 - e["E8 (completo)"] / e["E0 (bruto)"])) == 71
+    assert "cerca de 71% do hiato" in README_N
+
+
+def test_g1_segundo_calculo_bate_e_readme():
+    import pandas as pd
+    g = pd.read_csv(AUD / "faseR_g1_boot.csv").set_index("item")
+    th = g[g.index.str.startswith("θ")]
+    assert ((th.valor - th.publicado).abs() < 1e-6).all()
+    assert ((th.ep_cr1 / th.ep_cr1_pub - 1).abs() < 1e-6).all()
+    assert (th.ep >= th.ep_boot).all()          # CR1 domina: EMD e limites não dependem do bootstrap
+    assert round(g.loc["União IC95 inferior 2016–2019"].valor) == -19
+    assert round(g.loc["União IC95 superior 2016–2019"].valor) == 25
+    assert "vai de −19 a +25 p.p." in README_N
+    emd = [round(g.loc[f"EMD {y} 2016–2019"].valor) for y in ("Y1", "Y1c", "Y1b")]
+    assert emd == [9, 15, 22]
+    assert "cerca de 9 p.p. entre declarados" in README_N and "de 15 a 22 p.p. nos limites" in README_N
+
+
+def test_relatorio_passo3b_regenera_igual():
+    from src.auditoria import faseR_passo3b as p3b
+    assert p3b.relatorio() == p3b.RELATORIO.read_text(encoding="utf-8")

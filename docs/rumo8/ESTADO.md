@@ -369,3 +369,10 @@ Fase 8:
   - README: nota de convenção no topo 10%, nota de quantis em valor redondo, linha "O que é validado", "Amarela fora de Theil/Gini" → "incluem Amarela" (deriva; LIMITACOES já dizia com Amarela). LIMITACOES: nota Fase R na seção do topo 10%. Testes novos em `test_readme_faseR.py`. Suíte 364.
   - Fica para o passo 3b: segundo cálculo do Shapley por bloco (D1/R8.3.1) e da covariância Y1b/Y1c (G1/R8.4.1); tendência segue validada só pelo Monte Carlo da Fase 1.
   - 26/11/2026 · Felipe: "aprovado, pode commitar e mergear na main com push". Próximo: passo 3b (Shapley D1, cov. Y1b/Y1c do G1) em sessão nova.
+- 26/11/2026 · Roteiro, passo 3b, branch `faseR/inferencia_b` (de `main` 71d2417), sem commit:
+  - D1/R8.3.1: `src/auditoria/faseR_d1_shapley.py` refaz as 2⁸ regressões por células (log-OLS por QR, PPML por Newton). Totais E0/E8 batem a 4,4e-11 lp; 64 de 64 blocos a 0,00 EP do publicado. Convenção do Hub necessária para bater: `atividade:11` fora em todos os subconjuntos e referência = categoria mais frequente por pessoa. Sensibilidade `--domestico-dividido`: desloca até 1,1 p.p. entre vínculo e atividade; soma e 4 maiores blocos iguais.
+  - G1/R8.4.1: `src/auditoria/faseR_g1_boot.py` (FWL + CR1 + bootstrap, semente 7). θ e CR1 idênticos; bootstrap 0,96–1,07 do publicado; correlação Y1b×Y1c −0,30 × −0,25; EMD 8,9/14,6/22,4 iguais (CR1 domina). "−19 a +25" do README = união dos IC95% (Imbens–Manski seria −16,6 a 23,2).
+  - Relatório `docs/auditoria/faseR_passo3b.md` (gerado por `faseR_passo3b.py`); testes em `tests/test_readme_faseR.py`. README sem mudança de texto (os números citados batem).
+  - Segue com implementação única: EPs do Shapley, limites LI/LS da C1 por cenário, tendência (Monte Carlo da Fase 1).
+  - Próximo: aprovação do 3b e de commit/merge/push.
+  - 27/11/2026 · Felipe: "aprovado, pode commitar e mergear na main com push".
