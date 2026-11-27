@@ -313,7 +313,12 @@ def processar_trimestre(ano: int, trimestre: int, colspecs, nomes_colunas, dtype
     return f"ok ({total_linhas:,} linhas)".replace(",", ".")
 
 
-def main(ano_inicial: int, ano_final: int, pesos_replicados: bool = False) -> None:
+# Último trimestre da série publicada (Desvio 79 (a), Fase R F2): sem `--ate`, o extrator não passa daqui, para que
+# uma reprodução não baixe trimestres que as tabelas versionadas não têm.
+TETO_PADRAO = (2026, 2)
+
+
+def main(ano_inicial: int, ano_final: int, pesos_replicados: bool = False, ate: tuple[int, int] = TETO_PADRAO) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     RAW_TMP_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -324,7 +329,7 @@ def main(ano_inicial: int, ano_final: int, pesos_replicados: bool = False) -> No
     colspecs, nomes_colunas, dtypes = montar_colspecs(layout, variaveis)
     print(f"{len(nomes_colunas)} colunas serão extraídas de cada registro.")
 
-    combinacoes = [(a, t) for a in range(ano_inicial, ano_final + 1) for t in (1, 2, 3, 4)]
+    combinacoes = [(a, t) for a in range(ano_inicial, ano_final + 1) for t in (1, 2, 3, 4) if (a, t) <= ate]
     resultados = []
     for ano, trimestre in tqdm(combinacoes, desc="Trimestres PNAD Contínua"):
         try:
@@ -359,5 +364,8 @@ if __name__ == "__main__":
     parser.add_argument("--ano-final", type=int, default=2026)
     parser.add_argument("--pesos-replicados", action="store_true",
                         help="também extrai V1028001..V1028200 (dataset separado)")
+    parser.add_argument("--ate", default=f"{TETO_PADRAO[0]}T{TETO_PADRAO[1]}",
+                        help="último trimestre a extrair, ex. 2026T2 (padrão: o da série publicada)")
     args = parser.parse_args()
-    main(args.ano_inicial, args.ano_final, args.pesos_replicados)
+    a, t = args.ate.upper().split("T")
+    main(args.ano_inicial, args.ano_final, args.pesos_replicados, (int(a), int(t)))

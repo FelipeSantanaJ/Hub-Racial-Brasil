@@ -192,3 +192,39 @@ def test_f1_ef42_fora_do_readme():
 def test_relatorio_f1_regenera_igual():
     from src.auditoria import faseR_f1_relatorio as f1
     assert f1.relatorio() == f1.RELATORIO.read_text(encoding="utf-8")
+
+
+# --- F2: reprodução limpa de 1 trimestre ---------------------------------------------------------------------- #
+def test_f2_reproducao_criterios_e_readme():
+    import pandas as pd
+    from src.auditoria.faseR_numeros_readme import br
+    rn = " ".join(README.replace("\n>", "\n").split())   # nota em citação (>)
+    a = pd.read_csv(AUD / "faseR_f2_r1_extrato.csv")
+    arq = a[~a.arquivo.str.startswith(("(", "_fonte"))]
+    part = a[a.arquivo.str.startswith("(")]
+    assert arq.igual.all() and part.igual.all() and len(part) == 2          # R1: aceite literal
+    t = pd.read_csv(AUD / "faseR_f2_r3_tabelas.csv")
+    ok = t[t.situacao == "ok"]
+    assert not t.situacao.isin(["DIFERE", "chaves/contagem diferentes", "colunas diferentes"]).any()
+    assert ok.max_dif_relativa.max() <= 1e-9                                 # R3
+    assert f"8 de 8 arquivos" in rn and f"{len(arq)} de {len(arq)} arquivos" in rn
+    assert f"{ok.tabela.nunique()} tabelas de `agregacoes_pnadc` batem a {ok.max_dif_relativa.max():.0e}" in rn
+    e = pd.read_csv(AUD / "faseR_f2_r2b_efeito_deflator.csv").set_index("item")
+    hs = e.loc[["H 2012T1", "H 2020T3", "H 2021T4", "H 2026T2"], "diferenca"]
+    assert f"sobe ~{br(hs.mean(), 2)} p.p." in rn and f"(a queda, {br(e.loc['D 2012T1→2026T2', 'diferenca'], 2)}" in rn
+
+
+def test_relatorio_f2_regenera_igual():
+    from src.auditoria import faseR_f2_reproducao as f2
+    assert f2.relatorio() == f2.RELATORIO.read_text(encoding="utf-8")
+
+
+def test_desvio79_teto_e_deflator_fixos():
+    """Desvio 79 (a): teto do extrator = último trimestre publicado; deflator versionado com base nesse trimestre."""
+    import pandas as pd
+    from src.ingestion.extrator_pnadc import TETO_PADRAO
+    h = pd.read_parquet(RAIZ / "data" / "processed" / "hiato_racial.parquet")
+    assert TETO_PADRAO == tuple(h[["ano", "trimestre"]].max(axis=0)) == (2026, 2)
+    d = pd.read_parquet(RAIZ / "data" / "processed" / "deflator_ibge.parquet")
+    ref = d[d.deflator_habitual == 1.0][["ano", "trimestre"]].drop_duplicates()
+    assert list(map(tuple, ref.to_numpy())) == [TETO_PADRAO]

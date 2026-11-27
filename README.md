@@ -336,10 +336,10 @@ python -m venv .venv
 pip install -r requirements.lock   # versões exatas testadas (requirements.txt traz os mínimos)
 
 # 1. Microdados (baixa do FTP do IBGE; idempotente, retoma de onde parou)
-python -m src.ingestion.extrator_pnadc                        # trimestral 2012-atual
+python -m src.ingestion.extrator_pnadc                        # trimestral 2012T1–2026T2 (teto da série publicada; --ate muda)
 python -m src.ingestion.extrator_pnadc_visita_anual           # anual, Visita 1
 python -m src.ingestion.extrator_pnadc_visita_anual --visita 5 --anos 2020 2021
-python -m src.ingestion.baixar_deflator
+python -m src.ingestion.baixar_deflator   # mantém o deflator versionado (base 2026T2); --atualizar troca e rebaseia tudo
 
 # 2. Tabelas agregadas (data/processed/*.parquet + _meta.json); ~1h30
 python -m src.processing.agregacoes_pnadc
@@ -377,7 +377,12 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 `python -m src.auditoria.antes_depois --legado <pasta em data/processed/_legado>`.
 
 > Nota: o pipeline de produção lê o extrato trimestral v2 (`data/raw/pnadc_extraido_v2`).
-> NÃO VERIFICADO: reprodução completa numa máquina limpa (o CI só roda os testes).
+> Reprodução limpa de 1 trimestre (Fase R, 27/11/2026; clone e venv novos, `pip install --no-cache-dir -r
+> requirements.lock`): o extrato de 2026T1–T2 sai byte a byte igual (8 de 8 arquivos; hash do MANIFEST) e 72 tabelas
+> de `agregacoes_pnadc` batem a 2e-13 com o deflator versionado ([faseR_f2](docs/auditoria/faseR_f2.md)). Baixar o
+> deflator hoje traz 2026T3 e rebaseia os preços: o hiato de cada trimestre sobe ~0,16 p.p. (a queda, 0,04); por isso o deflator versionado e o teto 2026T2 do
+> extrator são o padrão desde 27/11/2026. NÃO
+> VERIFICADO: os 58 trimestres, os scripts de blocos e fichas, gráficos e decks, e outra máquina.
 
 ## O que é validado
 

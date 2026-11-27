@@ -18,7 +18,8 @@ têm deflator > 1, porque R$1 de anos atrás vale mais em termos de hoje).
 `renda_real = renda_nominal * deflator` — NÃO divida.
 
 Uso:
-    python -m src.ingestion.baixar_deflator
+    python -m src.ingestion.baixar_deflator               # mantém o versionado (base 2026T2) e informa o publicado
+    python -m src.ingestion.baixar_deflator --atualizar   # troca pelo publicado hoje (rebaseia tudo)
 """
 import zipfile
 from pathlib import Path
@@ -73,9 +74,18 @@ def baixar_e_processar() -> pd.DataFrame:
     return df.sort_values(["ano", "trimestre", "UF"]).reset_index(drop=True)
 
 
-def main() -> None:
+def main(atualizar: bool = False) -> None:
+    """Sem `--atualizar`, o deflator versionado no git é mantido (Desvio 79 (a), Fase R F2): o IBGE rebaseia o arquivo
+    a cada trimestre novo, o que muda todos os valores reais e a manchete. O download só informa a diferença."""
     DESTINO.parent.mkdir(parents=True, exist_ok=True)
     df = baixar_e_processar()
+    if DESTINO.exists() and not atualizar:
+        atual = pd.read_parquet(DESTINO)
+        ref = lambda d: d[d["deflator_habitual"] == 1.0][["ano", "trimestre"]].drop_duplicates().to_dict("records")  # noqa: E731
+        print(f"Mantido o deflator versionado ({len(atual)} linhas, referência {ref(atual)}). "
+              f"O IBGE publica hoje {len(df)} linhas, referência {ref(df)}. Use --atualizar para trocar "
+              "(muda todos os valores reais; exige regenerar as tabelas).")
+        return
     salvar_tabela(df, DESTINO)
     trimestre_referencia = df[
         (df["deflator_habitual"] == 1.0)
@@ -85,4 +95,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--atualizar", action="store_true", help="sobrescreve o deflator versionado pelo publicado hoje")
+    main(ap.parse_args().atualizar)
