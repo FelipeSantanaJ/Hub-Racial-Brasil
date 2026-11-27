@@ -224,7 +224,8 @@ def test_desvio79_teto_e_deflator_fixos():
     import pandas as pd
     from src.ingestion.extrator_pnadc import TETO_PADRAO
     h = pd.read_parquet(RAIZ / "data" / "processed" / "hiato_racial.parquet")
-    assert TETO_PADRAO == tuple(h[["ano", "trimestre"]].max(axis=0)) == (2026, 2)
+    ultimo = h.sort_values(["ano", "trimestre"]).iloc[-1]
+    assert TETO_PADRAO == (int(ultimo.ano), int(ultimo.trimestre)) == (2026, 2)
     d = pd.read_parquet(RAIZ / "data" / "processed" / "deflator_ibge.parquet")
     ref = d[d.deflator_habitual == 1.0][["ano", "trimestre"]].drop_duplicates()
     assert list(map(tuple, ref.to_numpy())) == [TETO_PADRAO]

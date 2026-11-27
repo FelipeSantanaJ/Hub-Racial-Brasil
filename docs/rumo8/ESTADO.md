@@ -397,3 +397,4 @@ Fase 8:
   - Régua (estimativa, [HIPÓTESE]): Reprodutibilidade 6,5 → 7,5 (extrato e tabelas de 1 trimestre reproduzidos de máquina limpa; deriva do deflator identificada). Ponderada +0,05.
   - Próximo: aprovação da F2 e decisão do Desvio 79; depois F3 (RAIS) em sessão nova.
   - 27/11/2026 · Felipe: "siga com a recomendada, a f2 está aprovada e o comit também / começe a f3" → Desvio 79 (a): `baixar_deflator` mantém o versionado sem `--atualizar` (só informa o publicado); `extrator_pnadc` com teto `--ate` (padrão 2026T2 = `TETO_PADRAO`); README "Como reproduzir" atualizado; teste `test_desvio79_teto_e_deflator_fixos`. Atualizar para 2026T3 fica como tarefa à parte, não feita.
+  - Correção: o commit c5ce2d8 saiu com o teste novo do Desvio 79 falhando (o teste tomava o máximo de cada coluna, 2026T4); corrigido no commit seguinte. Suíte: 377 passed.
