@@ -106,6 +106,17 @@ gravam `peso_<ind>` (Σ pesos de quem entra no indicador), o peso certo para com
   ver `docs/PLANO.md` para os detalhes de onde ele vem e como foi validado), a preços do
   trimestre de referência mais recente (hoje, 2026 T2). **Use sempre esta coluna** para
   qualquer comparação que atravesse mais de um trimestre.
+- **Deflator por UF × nacional (Fase R, F1, 27/11/2026):** o deflator é por UF. Um deflator nacional é um número só
+  por trimestre e cancela no hiato % do trimestre (o hiato fica igual ao nominal), mas muda a comparação entre
+  trimestres: a queda 2012T1→2026T2 é 8,1 p.p. com deflator nacional e 8,6 com o por UF; a de 2021 (2020T3→2021T4),
+  13,4 e 13,9. A diferença (~0,5 p.p.) é pequena, mas não é ruído amostral (z de −6 a −10, amostra pareada)
+  ([faseR_f1](auditoria/faseR_f1.md)).
+- **Erro amostral das tendências (Fase R, F1):** o EP de tendência por EWC usa só o desvio da série em torno da reta.
+  Como a mesma amostra (UPAs e domicílios) é visitada por até cinco trimestres, os erros amostrais de trimestres
+  vizinhos se repetem, e o erro amostral da inclinação, medido por Taylor e Rao–Wu **conjuntos** entre trimestres, é
+  4,2 vezes (2012–2020) e 3,4 vezes (2021T4–2026T2) o EP da EWC. A regra da R8.1.3 passa a usar o maior dos dois;
+  "estável de 2012 a 2020" deixou de valer. As réplicas do IBGE não servem para isso: são sorteadas de forma
+  independente a cada trimestre ([faseR_f1](auditoria/faseR_f1.md)).
 - **Desde a Onda 1 (13/10/2026)**, renda vem de `VD4016` (habitual) e `VD4017` (efetivo), do
   **trabalho principal**, e só para a **população de referência**: ocupados de 18+ anos com `VD4016`
   > 0 (`src/utils/populacao.py`). As tabelas **com** faixa etária (`renda`, `renda_completa`, `renda_multidimensional_faixa`,

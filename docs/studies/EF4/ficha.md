@@ -433,6 +433,8 @@ Afirmação do EF4.3: ver seção 11 (aprovada pelo Felipe em 19/11/2026).
 201 de 201.
 <!-- r8f5:ef4:fim -->
 
+> **Adendo Fase R, F1 (27/11/2026), aprovado pelo Felipe em 27/11/2026 ("aprovado").** Segundo cálculo independente da EF4.2 (`src/auditoria/faseR_f1_ef42.py`: amostra por SQL próprio, logit e MQO próprios): n, Δ_DFL, R e MQO iguais a ≤ 2e-15 nos 4 casos; EP do MQO (CR1) a ≤ 4e-17; EP do DFL por linearização (com a etapa do logit) ÷ Rao–Wu publicado de 0,94 a 1,05 (4 de 4 em [0,9; 1,1]). Nenhum número da EF4.2 é citado no README. Relatório: `docs/auditoria/faseR_f1.md`.
+
 ## 11. Afirmações permitidas
 
 <!-- r8f5:ef4:s11:inicio -->

@@ -173,6 +173,8 @@ Leituras:
 > a renda ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável." Fonte:
 > `docs/auditoria/r8_f2_c1.csv`, cenários (c) e (e) com t = 3. A parte Preta × Parda segue o adendo da R8.2.10.
 
+> **Adendo Fase R, F1 (27/11/2026), aprovado pelo Felipe em 27/11/2026 ("aprovado").** Segundo cálculo independente (`src/auditoria/faseR_f1_c1.py`, sem o código da ficha; EP pelos 200 pesos replicados do IBGE): os limites pontuais de todos os 12 cenários batem a ≤ 4e-12 p.p.; EP réplicas/Rao–Wu de 0,94 a 0,98 (20 de 20 em [0,9; 1,1]); o degrau é o mesmo em todos os cenários. Com o EP das réplicas, o IC da regra é 3,4 a 17,1 (publicado 3,1 a 17,2); pela regra fixada antes, o texto público mantém o mais conservador, 3,1 a 17,2. Com deflator nacional no lugar do por UF, D = 8,1 p.p. (8,6 por UF), diferença pareada de −0,5 p.p. com z = −9,7 (`faseR_f1_deflator.csv`). Relatório: `docs/auditoria/faseR_f1.md`.
+
 ## 12. Afirmações proibidas
 
 - "A queda foi causada por …" (nenhuma parte desta ficha é causal).

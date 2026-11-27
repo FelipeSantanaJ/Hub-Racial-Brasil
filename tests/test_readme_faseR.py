@@ -133,3 +133,62 @@ def test_g1_segundo_calculo_bate_e_readme():
 def test_relatorio_passo3b_regenera_igual():
     from src.auditoria import faseR_passo3b as p3b
     assert p3b.relatorio() == p3b.RELATORIO.read_text(encoding="utf-8")
+
+
+# --- F1: tendência com erro amostral, segundo cálculo da C1 e da EF4.2, deflator nacional ----------------------- #
+def _f1():
+    import pandas as pd
+    return {k: pd.read_csv(AUD / f"faseR_f1_{k}.csv") for k in ("tendencia", "coerencia", "c1", "ef42", "deflator")}
+
+
+def test_f1_criterios_de_validacao():
+    """Critérios fixados em faseR_f1_desenho.md antes de rodar (A1–A3, B1–B2, E1–E3)."""
+    t = _f1()
+    tr = t["tendencia"]
+    assert tr[tr.contraste.str.startswith("A1")].valor.iloc[0] <= 1e-6
+    assert tr.razao_rep_D.dropna().between(0.9, 1.1).all() and len(tr.razao_rep_D.dropna()) == 4
+    assert tr.razao_D2_D.dropna().between(0.9, 1.1).all()
+    assert (t["coerencia"][["corr_r1", "corr_r2", "corr_r50"]].abs() < 0.1).all().all()   # réplicas independentes
+    c1 = t["c1"]
+    assert c1.dif_max_pontual.max() <= 1e-6
+    ic = c1.dropna(subset=["ep_D_L"])
+    assert ic.razao_ep_L.between(0.9, 1.1).all() and ic.razao_ep_U.between(0.9, 1.1).all()
+    assert (ic.degrau_com_IC == ic.pub_degrau_com_IC).all() and (c1.degrau_sem_IC == c1.pub_degrau_sem_IC).all()
+    ef = t["ef42"]
+    assert (ef.n == ef.pub_n).all() and ef[["dif_delta_prop", "dif_R", "dif_mqo_prop"]].max().max() <= 1e-9
+    assert ef.dif_mqo_ep_prop.max() <= 1e-6 and ef.razao_ep.between(0.9, 1.1).all()
+
+
+def test_f1_ic_da_queda_no_readme_e_o_mais_conservador():
+    from src.auditoria.faseR_numeros_readme import br
+    r = _f1()["c1"].query("cenario.str.startswith('REGRA')", engine="python").iloc[0]
+    li, ls = br(min(r.LI, r.pub_LI)), br(max(r.LS, r.pub_LS))
+    assert f"(IC95% {li} a {ls})" in README_N
+
+
+def test_f1_tendencia_no_readme_segue_a_regra():
+    from src.auditoria import faseR_f1_relatorio as f1
+    n = f1.numeros()
+    if n["antes_estavel"] == "não":
+        assert "2020 ficou estável" not in README_N and "2020 o hiato ficou estável" not in README_N
+    assert (f"o dado não detectaria mudanças menores que ~{n['emd_antes']} p.p. por ano de 2012 a 2020 e "
+            f"~{n['emd_depois']} p.p. por ano depois de 2021") in README_N
+    assert f"{n['razao_ep_antes']} vezes (2012–2020) e {n['razao_ep_depois']} vezes" in README_N
+
+
+def test_f1_deflator_no_readme():
+    from src.auditoria import faseR_f1_relatorio as f1
+    n = f1.numeros()
+    assert n["deflator_muda"] == "sim"   # pela regra: se mudar, o README tem de dizer
+    assert (f"a queda de ponta a ponta é {n['d_nac']} p.p. ({n['d_uf']} com o deflator por UF) e a de 2021 é "
+            f"{n['q21_nac']} p.p. ({n['q21_uf']})") in README_N
+    assert (_f1()["deflator"].dif_nacional_nominal < 1e-9).all()
+
+
+def test_f1_ef42_fora_do_readme():
+    assert "studies/EF4/" not in README
+
+
+def test_relatorio_f1_regenera_igual():
+    from src.auditoria import faseR_f1_relatorio as f1
+    assert f1.relatorio() == f1.RELATORIO.read_text(encoding="utf-8")

@@ -36,9 +36,10 @@ ficou fora do plano está em [docs/PROXIMOS_PASSOS.md](docs/PROXIMOS_PASSOS.md).
 > sobre quem muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). Em
 > cenários mais adversos (quem muda de classificação ganha como a média das pessoas brancas, ou nenhuma suposição sobre
 > a renda ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável. A
-> queda foi gradual, ao longo de 2021: de 2012 a 2020 o hiato ficou estável e, depois de 2021, não há tendência
-> detectada ([B1](docs/studies/B1/ficha.md), [R8.1.3](docs/studies/R8.1.3/ficha.md)). Toda tendência do Hub usa
-> erro-padrão robusto a autocorrelação.
+> queda foi gradual, ao longo de 2021; antes e depois de 2021 não há tendência detectada
+> ([B1](docs/studies/B1/ficha.md), [R8.1.3](docs/studies/R8.1.3/ficha.md)). Toda tendência do Hub usa erro-padrão
+> robusto a autocorrelação e, desde a Fase R, também o erro amostral que se repete entre trimestres
+> ([faseR_f1](docs/auditoria/faseR_f1.md)).
 
 ### Renda habitual do trabalho, por raça (2012–2026)
 
@@ -67,8 +68,9 @@ supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considera
 classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições sobre quem
 muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). Em cenários mais
 adversos (quem muda de classificação ganha como a média das pessoas brancas, ou nenhuma suposição sobre a renda
-ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável. O
-hiato % é **relativo à renda média Negra** (Branca ganha ~66% a mais; Negra ganha ~60% da
+ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável. Com um deflator
+nacional no lugar do deflator por UF, a queda de ponta a ponta é 8,1 p.p. (8,6 com o deflator por UF) e a de 2021 é
+13,4 p.p. (13,9) ([faseR_f1](docs/auditoria/faseR_f1.md)). O hiato % é **relativo à renda média Negra** (Branca ganha ~66% a mais; Negra ganha ~60% da
 renda Branca). **População:** ocupados de 18+ com renda habitual do trabalho principal > 0 (desde a
 Onda 1, 13/10/2026); com todos os adultos (não ocupados = 0) o hiato fica maior, sobretudo entre
 mulheres — ver [`docs/studies/S1/ficha.md`](docs/studies/S1/ficha.md). A banda de IC do hiato % usa o método
@@ -103,8 +105,10 @@ de uma pessoa branca, sem mudança desde 2012 ([T4](docs/studies/T4/ficha.md)).
 ![Hiato no tempo](docs/img/onda2_b1_rampa_hiato.png)
 
 O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~63% no fim de 2021), numa queda gradual
-de cerca de um ano. De 2012 a 2020 ficou estável; depois de 2021 não há tendência detectada (o dado não detectaria
-mudanças menores que ~1 p.p. por ano) ([B1](docs/studies/B1/ficha.md), [R8.1.3](docs/studies/R8.1.3/ficha.md)). Na
+de cerca de um ano. Antes e depois de 2021 não há tendência detectada: contando o erro amostral, que se repete entre
+trimestres porque a mesma amostra é visitada por até cinco trimestres, o dado não detectaria mudanças menores que ~1 p.p.
+por ano de 2012 a 2020 e ~1,7 p.p. por ano depois de 2021 ([B1](docs/studies/B1/ficha.md),
+[R8.1.3](docs/studies/R8.1.3/ficha.md), [faseR_f1](docs/auditoria/faseR_f1.md)). Na
 queda de 2021 (2020T3 a 2021T4), pessoas pretas e pardas caem quase igual (14,1 e 13,9 p.p.). De ponta a ponta
 (2012T1 a 2026T2), a queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2) e não foi detectada entre pessoas
 pretas (−0,2 p.p.; IC −8,0 a 7,5): a diferença se forma fora de 2021, e a composição dos dois grupos mudou no período
@@ -380,7 +384,7 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 | Item | Estado | Evidência |
 |---|---|---|
 | Estimativas pontuais do hiato, Theil, Gini, quantis, topo/base 10% | Conferidas na auditoria Rodada 1 e idênticas após a correção de 12/10/2026. As 15 estatísticas centrais foram recalculadas do microdado por uma segunda implementação independente (Polars, sem o SQL do Hub) e coincidem em todos os 58 trimestres (diferença relativa ≤ 1e-9) | `docs/auditoria/rodada1.md`, `docs/auditoria/antes_depois.md`, [R8.1.6](docs/studies/R8.1.6/ficha.md) |
-| Erro-padrão, IC e p-valores das tabelas de hiato | **Corrigidos em 12/10/2026** (linearização com Estrato/UPA). Conferidos contra os 200 pesos replicados do IBGE em 2012T1, 2019T4 e 2026T2: nas médias e razões de médias por raça (P1 e P4) a diferença ficou entre −9% e +5%. Na Fase R, a queda 2012T1→2026T2 (Negra, Preta, Parda) também foi conferida por réplicas: EP 5% a 6% acima do Rao–Wu publicado. Theil (% entre raças): EP por réplicas de 0,25 a 0,38 p.p., antes sem inferência. Quantis: EP de bootstrap × réplicas fora de ±10% em 3 de 8 casos, e EP zero quando o quantil cai num valor redondo. Não vale para regressões e séries de tendência | `docs/LIMITACOES_E_METODOLOGIA.md`, [R8.1.1](docs/studies/R8.1.1/ficha.md), [faseR_passo3](docs/auditoria/faseR_passo3.md) |
+| Erro-padrão, IC e p-valores das tabelas de hiato | **Corrigidos em 12/10/2026** (linearização com Estrato/UPA). Conferidos contra os 200 pesos replicados do IBGE em 2012T1, 2019T4 e 2026T2: nas médias e razões de médias por raça (P1 e P4) a diferença ficou entre −9% e +5%. Na Fase R, a queda 2012T1→2026T2 (Negra, Preta, Parda) também foi conferida por réplicas: EP 5% a 6% acima do Rao–Wu publicado. Theil (% entre raças): EP por réplicas de 0,25 a 0,38 p.p., antes sem inferência. Quantis: EP de bootstrap × réplicas fora de ±10% em 3 de 8 casos, e EP zero quando o quantil cai num valor redondo. Não vale para regressões. Tendências (Fase R, F1): as réplicas do IBGE são sorteadas de forma independente a cada trimestre e não medem a covariância entre trimestres; o erro amostral da inclinação foi medido por dois métodos de desenho (Taylor e Rao–Wu conjuntos, razão 0,99 a 1,03) e é 4,2 vezes (2012–2020) e 3,4 vezes (depois de 2021) o EP da série sozinha. IC da queda (3,1 a 17,2): refeito por réplicas do IBGE (EP 2% a 6% abaixo do Rao–Wu); o README cita o mais conservador | `docs/LIMITACOES_E_METODOLOGIA.md`, [R8.1.1](docs/studies/R8.1.1/ficha.md), [faseR_passo3](docs/auditoria/faseR_passo3.md), [faseR_f1](docs/auditoria/faseR_f1.md) |
 | Multiplicidade | `significativo_fdr` (Benjamini-Hochberg por família) em toda tabela com p-valor | `src/inference/multiplicidade.py` |
 | Funções estatísticas | Testes automatizados, inclusive golden-file da pipeline e guarda contra a fórmula antiga | `tests/`, CI |
 | Desenhos causais (cotas) | **Não validados**: resultados exploratórios; nenhum teste do Desenho B sobrevive à correção de multiplicidade | `docs/auditoria/rodada1.md` (R2, R3) |
