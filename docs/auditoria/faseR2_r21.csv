@@ -1,0 +1,17 @@
+item,valor,referencia,rotulo
+sup-Wald observado,329.2498,329.2498,
+τ̂ observado,37,37,2021T2
+D observado (AIC degrau − AIC rampa),12.804458,12.804458,
+T1 p_desenho,0.0125,,
+T1 crítico 95% (desenho),127.3102,,
+"T1 p usado (máx. desenho, AR1)",0.0125,,
+T1 existe mudança de patamar,1,,
+T2 IC95 data início,18,,2016T3
+T2 IC95 data fim,39,,2021T4
+T2 IC contém 2022T1,0,,
+T2 fração no τ̂ observado,0.7485,,
+T3 quantil 95% de D sob degrau,15.873962,,
+T3 limiar,15.873962,,
+T3 rampa identificada,0,,
+T3 p (D ≥ D_obs sob degrau),0.0735,,
+Poder: P(D ≥ limiar | joinpoint),0.215,,

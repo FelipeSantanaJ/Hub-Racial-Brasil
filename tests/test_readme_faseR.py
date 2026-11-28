@@ -255,3 +255,25 @@ def test_f3_categoria_regra():
     assert categoria(5, 2.9, 2.8) == "(0) sem poder"
     assert categoria(5, 6, 1) == "(A) aparece" and categoria(0.5, 6, 1) == "(B) não aparece"
     assert categoria(3, 6, 1) == "(C) parcial"
+
+
+# --- Roteiro 2, R2.1: data e forma com erro amostral ------------------------------------------------------- #
+def test_r21_regras_e_readme():
+    import pandas as pd
+    r = pd.read_csv(AUD / "faseR2_r21.csv").set_index("item")
+    v = lambda k: float(r.loc[k, "valor"])  # noqa: E731
+    assert abs(v("sup-Wald observado") - float(r.loc["sup-Wald observado", "referencia"])) < 1e-6   # reproduz a R8.1.3
+    assert abs(v("D observado (AIC degrau − AIC rampa)") - float(r.loc["D observado (AIC degrau − AIC rampa)", "referencia"])) < 1e-6
+    assert v("T1 existe mudança de patamar") == float(v("T1 p usado (máx. desenho, AR1)") < 0.05)
+    identificada = v("D observado (AIC degrau − AIC rampa)") >= max(2.0, v("T3 quantil 95% de D sob degrau"))
+    assert v("T3 rampa identificada") == float(identificada)
+    if not identificada:
+        assert "queda foi gradual" not in README_N and "numa queda gradual" not in README_N
+        assert "não dá para distinguir uma queda gradual de uma mudança de patamar" in README_N
+    ic = f"IC de {r.loc['T2 IC95 data início', 'rotulo']} a {r.loc['T2 IC95 data fim', 'rotulo']}"
+    assert ic in README_N
+
+
+def test_relatorio_r21_regenera_igual():
+    from src.auditoria import faseR2_r21_quebra as r21
+    assert r21.relatorio() == r21.RELATORIO.read_text(encoding="utf-8")

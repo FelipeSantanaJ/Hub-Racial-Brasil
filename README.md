@@ -36,10 +36,15 @@ ficou fora do plano está em [docs/PROXIMOS_PASSOS.md](docs/PROXIMOS_PASSOS.md).
 > sobre quem muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). Em
 > cenários mais adversos (quem muda de classificação ganha como a média das pessoas brancas, ou nenhuma suposição sobre
 > a renda ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável. A
-> queda foi gradual, ao longo de 2021; antes e depois de 2021 não há tendência detectada
+> queda se concentra entre 2020T4 e 2021T4, mas não dá para distinguir uma queda gradual de uma mudança de patamar
+> ([faseR2_r21](docs/auditoria/faseR2_r21.md)); antes e depois de 2021 não há tendência detectada
 > ([B1](docs/studies/B1/ficha.md), [R8.1.3](docs/studies/R8.1.3/ficha.md)). Toda tendência do Hub usa erro-padrão
 > robusto a autocorrelação e, desde a Fase R, também o erro amostral que se repete entre trimestres
 > ([faseR_f1](docs/auditoria/faseR_f1.md)).
+
+> **Período:** todos os números vão de 2012T1 a 2026T2. O IBGE já publicou 2026T3, que **não foi incorporado**
+> (decisão de 28/11/2026): incorporá-lo troca a base de preços do deflator e muda o hiato de cada trimestre em ~0,16
+> p.p. ([faseR_f2](docs/auditoria/faseR_f2.md)).
 
 ### Renda habitual do trabalho, por raça (2012–2026)
 
@@ -104,8 +109,10 @@ de uma pessoa branca, sem mudança desde 2012 ([T4](docs/studies/T4/ficha.md)).
 
 ![Hiato no tempo](docs/img/onda2_b1_rampa_hiato.png)
 
-O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~63% no fim de 2021), numa queda gradual
-de cerca de um ano. Antes e depois de 2021 não há tendência detectada: contando o erro amostral, que se repete entre
+O hiato caiu cerca de 10 p.p. (de ~75% no fim de 2020 para ~63% no fim de 2021). A mudança de patamar resiste
+ao erro amostral, que se repete entre trimestres, mas a forma não: uma queda gradual ao longo de 2021 e uma mudança
+de patamar num único trimestre não se distinguem, e a data estimada (2021T2) tem IC de 2016T3 a 2021T4
+([faseR2_r21](docs/auditoria/faseR2_r21.md)). Antes e depois de 2021 não há tendência detectada: contando o erro amostral, que se repete entre
 trimestres porque a mesma amostra é visitada por até cinco trimestres, o dado não detectaria mudanças menores que ~1 p.p.
 por ano de 2012 a 2020 e ~1,7 p.p. por ano depois de 2021 ([B1](docs/studies/B1/ficha.md),
 [R8.1.3](docs/studies/R8.1.3/ficha.md), [faseR_f1](docs/auditoria/faseR_f1.md)). Entre os empregados formais, a
