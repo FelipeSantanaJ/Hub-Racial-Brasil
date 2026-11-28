@@ -78,13 +78,15 @@ Rodado em 28/11/2026 na Fase R, F4 (`python -m src.auditoria.faseR_f4_honestdid`
 Medicaid, `faseR_f4_benchmark.csv`): Δ^SD(0) bate na 4ª casa; Δ^RM sai até ~5% mais largo, com o mesmo M̄ de ruptura.
 
 **Desvios do método da §5** (decididos na F4 pelo Felipe, "siga com a recomendação", 28/11/2026): (i) Python no lugar do
-pacote R; (ii) Δ^SD só com M = 0 (FLCI em forma fechada); M > 0 exige o FLCI cônico, não implementado; (iii) Δ^RM com
+pacote R; (ii) Δ^SD só com M = 0 (FLCI em forma fechada); M > 0 exige o FLCI cônico, não implementado na F4 (feito na R2.2, adendo abaixo); (iii) Δ^RM com
 M̄ = 0 pelo IC original (o ARP degenera com igualdades) e M̄ ∈ {0,25; 0,5; 1; 1,5; 2} pelo ARP condicional-híbrido, com
 IC conservadores para M̄ pequeno.
 
 **§8: H1 não refutada** [VERIFICADO]: Δ^SD(0) do Y1 em 2016–2019 = 19,1, IC 4,8 a 33,5 (exclui 0). Y1b: −39,2 a 27,0;
 Y1c: 11,8 a 47,0. Δ^RM: o IC inclui 0 a partir de M̄ = 0,25 em Y1 e Y1c, e já com tendências paralelas exatas em Y1b
 (tabela no relatório).
+
+> **Adendo Roteiro 2, R2.2 (28/11/2026), aprovado pelo Felipe em 28/11/2026.** Δ^SD(M) com M > 0 pelo FLCI (implementação própria, `flci_sd`; desenho fixado antes em `docs/auditoria/faseR2_r22_desenho.md`; relatório `docs/auditoria/faseR2_r22.md`). Benchmark contra o README do pacote (Medicaid, M = 0,01 a 0,05): concorda (diferença máx. 0,0003 ≤ 0,001). Y1: M = 0,5 → −3,9 a 43,3; o IC inclui 0 a partir de M ≈ 0,32 p.p./ano², abaixo da maior |segunda diferença| pré (1,33; só duas segundas diferenças, com erro amostral) → o efeito do Y1 **não resiste a curvaturas da tendência do tamanho das vistas antes de 2012**. Y1c: ruptura em M ≈ 0,55 (pré 3,53); Y1b já inclui 0 em M = 0. Descreve, não decide: a regra da §8 (M = 0) e a conclusão publicada do G1 não mudam.
 
 ## 11. Afirmações permitidas
 

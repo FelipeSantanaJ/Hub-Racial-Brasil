@@ -86,3 +86,65 @@ def test_g1_regra_r845_e_textos():
     assert rm.inclui_zero.all()                                             # frase "um quarto … todos incluem zero"
     from src.auditoria import faseR_f4_honestdid as f4
     assert f4.relatorio() == f4.RELATORIO.read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------------------------- Roteiro 2, R2.2: FLCI
+def _sigma_teste(seed=3):
+    rng = np.random.default_rng(seed)
+    A = rng.normal(size=(N_PRE + N_POS, N_PRE + N_POS))
+    return A @ A.T / 10 + np.eye(N_PRE + N_POS) * 0.2
+
+
+def test_flci_m0_igual_forma_fechada_e_monotono():
+    S = _sigma_teste()
+    b = _beta([0.1, -0.2, 0.05], [0.0] * N_POS)
+    e0, s0, lo0, hi0 = hd.ic_sd0(b, S, N_PRE, L)
+    lo, hi = hd.ic_flci_sd(b, S, N_PRE, L, 0.0)
+    assert abs(lo - lo0) < 1e-8 and abs(hi - hi0) < 1e-8
+    larg = [np.diff(hd.ic_flci_sd(b, S, N_PRE, L, M))[0] for M in [0.0, 0.05, 0.2, 0.5, 1.0]]
+    assert all(b2 >= b1 - 1e-9 for b1, b2 in zip(larg, larg[1:]))
+
+
+def test_flci_otimo_contra_nelder_mead():
+    """A meia-largura achada (PQ em grade + refino) não é maior que a de Nelder–Mead direto em χ(w)."""
+    from scipy.linalg import null_space
+    from scipy.optimize import minimize
+    S = _sigma_teste(5)
+    b = _beta([0.0, 0.0, 0.0], [0.0] * N_POS)
+    t_pre, alvo, C, c0 = hd._flci_partes(S, N_PRE, L)
+    for M in [0.1, 0.5]:
+        r = hd.flci_sd(b, S, N_PRE, L, M)
+        w0 = r["w"]
+        N = null_space(t_pre[None])
+        f = lambda z: hd._flci_meia(w0 + N @ z, S, L, M, C, c0, 0.05)[0]  # noqa: E731
+        melhor = min(minimize(f, z0, method="Nelder-Mead", options=dict(xatol=1e-10, fatol=1e-12, maxiter=4000)).fun
+                     for z0 in [np.zeros(N.shape[1])] + [np.random.default_rng(k).normal(size=N.shape[1]) for k in range(4)])
+        assert r["meia"] <= melhor * (1 + 1e-6)
+
+
+def test_flci_cobertura_no_pior_caso():
+    """δ com segundas diferenças ±M alternadas (pior caso para o w escolhido) + tendência linear; cobertura ≥ 93%."""
+    S = _sigma_teste(7)
+    M, tau = 0.3, 1.0
+    t_pre, alvo, C, c0 = hd._flci_partes(S, N_PRE, L)
+    G = hd._sd_mapa(N_PRE, N_POS)
+    r = hd.flci_sd(np.zeros(N_PRE + N_POS), S, N_PRE, L, M)
+    eta = M * np.sign(C @ r["w"] + c0)                 # η que maximiza o viés do w ótimo
+    delta = G @ np.r_[0.7, eta]
+    cobre, rng, Lc = 0, np.random.default_rng(11), np.linalg.cholesky(S)
+    for _ in range(400):
+        b = delta + np.r_[np.zeros(N_PRE), np.full(N_POS, tau)] + Lc @ rng.normal(size=N_PRE + N_POS)
+        lo, hi = hd.ic_flci_sd(b, S, N_PRE, L, M)
+        cobre += lo <= tau <= hi
+    assert cobre / 400 >= 0.93
+
+
+def test_r22_benchmark_e_regra():
+    from src.auditoria import faseR2_r22_flci as r22
+    n = r22.numeros()
+    assert n["bench_ok"] and n["bench_dif"] <= r22.TOL_BENCH
+    import pandas as pd
+    f4 = pd.read_csv(r22.AUD / "faseR_f4_honestdid.csv")
+    f4 = f4[(f4.y == "Y1") & (f4.restricao == "SD") & (f4.M == 0)].iloc[0]
+    assert abs(n["y1_M0"][0] - f4.ic_inf) < 1e-6 and abs(n["y1_M0"][1] - f4.ic_sup) < 1e-6   # FLCI(0) = F4
+    assert r22.relatorio() == r22.RELATORIO.read_text(encoding="utf-8")

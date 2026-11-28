@@ -425,3 +425,12 @@ Fase 8:
 
 ### R2.1 aprovada (28/11/2026)
 Felipe aprovou o texto do README, os adendos R8.1.3/B1 (marcados "aprovado") e o commit; 2026T3 = só documentar (R2.1 na série de 58 trimestres). Commit no branch `faseR2/r21` (sem merge/push). Próximo: R2.2 (FLCI de Δ^SD com M > 0, G1).
+
+### R2.2 — FLCI de Δ^SD(M > 0) no G1 (28/11/2026, aprovada pelo Felipe: "pode seguir, autorizado"; commit no branch)
+- Desenho fixado antes: `docs/auditoria/faseR2_r22_desenho.md` (SHA-256 0b2a70ee0abcd19aa42d372e173f1f1402e8cc654623589e851875acc348de7d).
+- `src/inference/honestdid.py`: `flci_sd` / `ic_flci_sd` (Armstrong–Kolesár; PQ de variância mínima por limite de viés, grade + refino; SLSQP/HiGHS, sem cvxpy). `src/auditoria/faseR2_r22_flci.py` → `faseR2_r22.csv`, `faseR2_r22.md`.
+- Benchmark README do pacote (Medicaid, M 0,01–0,05): **concorda**, dif. máx. 0,0003 (critério 0,001). FLCI(0) = F4.
+- G1 (média 2016–2019): Y1 inclui 0 a partir de M ≈ 0,32 (maior |2ª dif.| pré 1,33) → não resiste a curvaturas do tamanho das pré; Y1c ruptura 0,55 (pré 3,53); Y1b já em M = 0. Regra §8 e conclusão do G1 inalteradas; README sem mudança.
+- Fichas G1 e R8.4.5: adendo R2.2 pendente de aprovação. 4 testes novos em `test_honestdid.py` (FLCI(0) = forma fechada, monotonia, ótimo ≤ Nelder–Mead, cobertura no pior caso ≥ 93%, benchmark + relatório regenera igual).
+- Suíte completa: 392 passed.
+- Próximo: aprovação; depois R2.3 (revisão adversarial por IA, declarada como não humana).

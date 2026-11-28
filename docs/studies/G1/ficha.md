@@ -248,6 +248,8 @@ manchete na saída C do C3.
 
 > **Adendo Fase R, F4 (28/11/2026), aprovado pelo Felipe em 28/11/2026 ("aprovado, pode comitar").** HonestDiD (Rambachan–Roth) rodado em Python pela [R8.4.5](../R8.4.5/ficha.md) (base 2012, efeito médio de 2016–2019; relatório `docs/auditoria/faseR_f4.md`). Com tendência linear extrapolada (Δ^SD(0)), Y1 = 4,8 a 33,5 (exclui 0), Y1b = −39,2 a 27,0, Y1c = 11,8 a 47,0. Com magnitudes relativas, os três intervalos incluem 0 a partir de M̄ = 0,25 (Y1b já com tendências paralelas exatas). A conclusão desta ficha não muda: não é possível afirmar que a lei aumentou nem que não aumentou a presença negra nas federais. O M̄ de ruptura segue fora de manchete (cresce com o horizonte e com a incerteza da maior variação pré; IC de M̄ pequeno conservadores). Substitui a pendência "HonestDiD não rodado".
 
+> **Adendo Roteiro 2, R2.2 (28/11/2026), aprovado pelo Felipe em 28/11/2026.** Δ^SD(M) com M > 0 pelo FLCI (implementação própria, `flci_sd`; desenho fixado antes em `docs/auditoria/faseR2_r22_desenho.md`; relatório `docs/auditoria/faseR2_r22.md`). Benchmark contra o README do pacote (Medicaid, M = 0,01 a 0,05): concorda (diferença máx. 0,0003 ≤ 0,001). Y1: M = 0,5 → −3,9 a 43,3; o IC inclui 0 a partir de M ≈ 0,32 p.p./ano², abaixo da maior |segunda diferença| pré (1,33; só duas segundas diferenças, com erro amostral) → o efeito do Y1 **não resiste a curvaturas da tendência do tamanho das vistas antes de 2012**. Y1c: ruptura em M ≈ 0,55 (pré 3,53); Y1b já inclui 0 em M = 0. Descreve, não decide: a regra da §8 (M = 0) e a conclusão publicada do G1 não mudam.
+
 ## 11. Afirmações permitidas
 
 Redação do adendo 10c, aprovada em 21/11/2026 (§14):

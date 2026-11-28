@@ -208,3 +208,96 @@ def ic_sd0(beta, sigma, n_pre, l, alpha=0.05) -> tuple[float, float, float, floa
     est, ep = float(w @ beta), float(np.sqrt(w @ sigma @ w))
     z = stats.norm.ppf(1 - alpha / 2)
     return est, ep, est - z * ep, est + z * ep
+
+
+# ----------------------------------------------------------------------------------------------------------------- #
+# Δ^SD(M) com M > 0: FLCI (Armstrong–Kolesár; Rambachan–Roth 2023, §4.1) — Roteiro 2, R2.2
+# ----------------------------------------------------------------------------------------------------------------- #
+def _sd_mapa(n_pre: int, n_pos: int) -> np.ndarray:
+    """G (n_pre + n_pos) × (1 + n_pre + n_pos − 1): δ = G·(s, η), com s = δ_1 − δ_ref (inclinação) e η as segundas
+    diferenças do caminho (δ_ref = 0)."""
+    T = n_pre + n_pos
+    E = np.zeros((T + 1, T + 1))
+    E[0, n_pre] = 1.0                                 # δ_ref = 0
+    E[1, n_pre], E[1, n_pre + 1] = -1.0, 1.0          # inclinação no 1º pós
+    E[2:] = _difs(T) @ _difs(T + 1)                   # segundas diferenças
+    Ei = np.linalg.inv(E)[:, 1:]                      # caminho = Ei·(s, η)
+    return np.delete(Ei, n_pre, axis=0)
+
+
+def cv_flci(t: float, alpha: float = 0.05) -> float:
+    """Valor crítico da normal dobrada: raiz do quantil 1 − α da χ²(1, t²) não central."""
+    return float(np.sqrt(stats.ncx2.ppf(1 - alpha, 1, t * t))) if t > 1e-12 else float(stats.norm.ppf(1 - alpha / 2))
+
+
+def _flci_partes(sigma, n_pre, l):
+    n_pos = len(l)
+    G = _sd_mapa(n_pre, n_pos)
+    t_pre, C = G[:n_pre, 0], G[:n_pre, 1:].T          # viés = s·(t_pre'w + l't_pos) + η'(C w + c0)
+    c0 = G[n_pre:, 1:].T @ l
+    return t_pre, float(l @ G[n_pre:, 0]), C, c0
+
+
+def _flci_meia(w, sigma, l, M, C, c0, alpha):
+    v = np.r_[w, l]
+    sd = float(np.sqrt(v @ sigma @ v))
+    vies = M * float(np.abs(C @ w + c0).sum())
+    return sd * cv_flci(vies / sd, alpha), sd, vies
+
+
+def flci_sd(beta, sigma, n_pre, l, M, alpha=0.05, n_grade=40) -> dict:
+    """FLCI para θ = l'τ_pós sob Δ^SD(M). Escolhe w (pesos pré) que minimiza a meia-largura σ(w)·cv_α(b̄(w)/σ(w)),
+    com w'δ_pré + l'δ_pós = 0 para toda tendência linear e b̄ = M·Σ|c(w)|. Para cada limite κ de Σ|c|, PQ de variância
+    mínima (SLSQP); grade em κ e refino escalar. M = 0 recai em `ic_sd0`."""
+    from scipy.optimize import minimize, minimize_scalar
+    l = np.asarray(l, float)
+    t_pre, alvo_neg, C, c0 = _flci_partes(sigma, n_pre, l)
+    e0, s0, _, _ = ic_sd0(beta, sigma, n_pre, l, alpha)
+    Spp, Spq = sigma[:n_pre, :n_pre], sigma[:n_pre, n_pre:]
+    Si = np.linalg.inv(Spp)
+    g = -Si @ (Spq @ l)
+    w0 = g + (-alvo_neg - t_pre @ g) / (t_pre @ Si @ t_pre) * (Si @ t_pre)   # o w de ic_sd0
+    k0 = float(np.abs(C @ w0 + c0).sum())
+    if M == 0 or k0 < 1e-12:
+        return dict(est=e0, meia=Z95 * s0 if alpha == 0.05 else s0 * cv_flci(0, alpha), sd=s0, vies=0.0, w=w0)
+    q = len(c0)
+    # κ mínimo factível (LP): min Σu, u ≥ ±(Cw + c0), t_pre'w = −alvo
+    A_ub = np.block([[C, -np.eye(q)], [-C, -np.eye(q)]])
+    lp = linprog(np.r_[np.zeros(n_pre), np.ones(q)], A_ub=A_ub, b_ub=np.r_[-c0, c0],
+                 A_eq=np.r_[t_pre, np.zeros(q)][None], b_eq=[-alvo_neg], bounds=[(None, None)] * (n_pre + q),
+                 method="highs")
+    kmin = float(lp.fun)
+
+    def var_min(kappa, x0):
+        f = lambda x: x[:n_pre] @ Spp @ x[:n_pre] + 2 * x[:n_pre] @ (Spq @ l)  # noqa: E731
+        cons = [dict(type="eq", fun=lambda x: t_pre @ x[:n_pre] + alvo_neg),
+                dict(type="ineq", fun=lambda x: x[n_pre:] - (C @ x[:n_pre] + c0)),
+                dict(type="ineq", fun=lambda x: x[n_pre:] + (C @ x[:n_pre] + c0)),
+                dict(type="ineq", fun=lambda x: kappa - x[n_pre:].sum())]
+        r = minimize(f, x0, constraints=cons, method="SLSQP", options=dict(ftol=1e-14, maxiter=500))
+        return r.x[:n_pre]
+
+    def x_ini(w):
+        return np.r_[w, np.abs(C @ w + c0)]
+
+    cache = {}
+    def meia(kappa):
+        w = var_min(kappa, x_ini(cache.get("w", w0)))
+        cache["w"] = w
+        return _flci_meia(w, sigma, l, M, C, c0, alpha)[0], w
+
+    grade = np.linspace(kmin, k0, n_grade)
+    vals = [meia(k) for k in grade]
+    i = int(np.argmin([v[0] for v in vals]))
+    a, b = grade[max(i - 1, 0)], grade[min(i + 1, n_grade - 1)]
+    r = minimize_scalar(lambda k: meia(k)[0], bounds=(a, b), method="bounded", options=dict(xatol=1e-10 * (k0 + 1)))
+    cand = vals + [meia(r.x)]
+    h, w = min(cand, key=lambda v: v[0])
+    _, sd, vies = _flci_meia(w, sigma, l, M, C, c0, alpha)
+    est = float(w @ beta[:n_pre] + l @ beta[n_pre:])
+    return dict(est=est, meia=h, sd=sd, vies=vies, w=w)
+
+
+def ic_flci_sd(beta, sigma, n_pre, l, M, alpha=0.05) -> tuple[float, float]:
+    r = flci_sd(beta, sigma, n_pre, l, M, alpha)
+    return r["est"] - r["meia"], r["est"] + r["meia"]
