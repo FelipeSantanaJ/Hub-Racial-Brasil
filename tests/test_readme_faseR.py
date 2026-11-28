@@ -229,3 +229,29 @@ def test_desvio79_teto_e_deflator_fixos():
     d = pd.read_parquet(RAIZ / "data" / "processed" / "deflator_ibge.parquet")
     ref = d[d.deflator_habitual == 1.0][["ano", "trimestre"]].drop_duplicates()
     assert list(map(tuple, ref.to_numpy())) == [TETO_PADRAO]
+
+
+# --- F3: RAIS (ficha FR3) ------------------------------------------------------------------------------------ #
+def test_f3_rais_categoria_e_textos():
+    import pandas as pd
+    from src.auditoria.faseR_f3_rais import br, categoria
+    r = pd.read_csv(AUD / "faseR_f3_rais.csv")
+    p = r.iloc[0]
+    assert p.especificacao.startswith("principal")
+    assert all(categoria(x.delta_RAIS, x.delta_PF, x.ep_delta_PF) == x.categoria for x in r.itertuples())
+    assert (r.categoria == "(0) sem poder").all()
+    lo, hi = p.delta_PF - 1.96 * p.ep_delta_PF, p.delta_PF + 1.96 * p.ep_delta_PF
+    frase = (f"a PNADC mostra só {br(p.delta_PF)} p.p. de queda de 2019 para 2022 (IC {br(lo)} a {br(hi)}), e a RAIS, "
+             f"registro administrativo que não depende de entrevista, mostra o hiato dos vínculos subindo "
+             f"{br(-p.delta_RAIS)} p.p. (de {br(p.H_RAIS_2019)}% para {br(p.H_RAIS_2022)}%; "
+             f"{round(p.pct_sem_raca_2019)}% a {round(p.pct_sem_raca_2022)}% dos vínculos sem raça)")
+    ficha = " ".join((RAIZ / "docs" / "studies" / "FR3" / "ficha.md").read_text(encoding="utf-8").split())
+    assert frase in README_N and frase in ficha
+    assert p.delta_RAIS < 0                        # contra a tese: publicado como está
+
+
+def test_f3_categoria_regra():
+    from src.auditoria.faseR_f3_rais import categoria
+    assert categoria(5, 2.9, 2.8) == "(0) sem poder"
+    assert categoria(5, 6, 1) == "(A) aparece" and categoria(0.5, 6, 1) == "(B) não aparece"
+    assert categoria(3, 6, 1) == "(C) parcial"

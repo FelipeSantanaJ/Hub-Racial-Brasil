@@ -108,7 +108,11 @@ O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~63%
 de cerca de um ano. Antes e depois de 2021 não há tendência detectada: contando o erro amostral, que se repete entre
 trimestres porque a mesma amostra é visitada por até cinco trimestres, o dado não detectaria mudanças menores que ~1 p.p.
 por ano de 2012 a 2020 e ~1,7 p.p. por ano depois de 2021 ([B1](docs/studies/B1/ficha.md),
-[R8.1.3](docs/studies/R8.1.3/ficha.md), [faseR_f1](docs/auditoria/faseR_f1.md)). Na
+[R8.1.3](docs/studies/R8.1.3/ficha.md), [faseR_f1](docs/auditoria/faseR_f1.md)). Entre os empregados formais, a
+PNADC mostra só 2,9 p.p. de queda de 2019 para 2022 (IC −2,6 a 8,4), e a RAIS, registro administrativo que não
+depende de entrevista, mostra o hiato dos vínculos subindo 2,4 p.p. (de 44,8% para 47,2%; 29% a 33% dos vínculos sem
+raça): a queda não aparece com precisão entre os formais, e a RAIS não testa a rival da mudança de coleta e de quem
+responde, que segue aberta ([FR3](docs/studies/FR3/ficha.md)). Na
 queda de 2021 (2020T3 a 2021T4), pessoas pretas e pardas caem quase igual (14,1 e 13,9 p.p.). De ponta a ponta
 (2012T1 a 2026T2), a queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2) e não foi detectada entre pessoas
 pretas (−0,2 p.p.; IC −8,0 a 7,5): a diferença se forma fora de 2021, e a composição dos dois grupos mudou no período
