@@ -6,7 +6,7 @@
 | Onda | Rumo ao 8, Fase 4 |
 | Responsável | Felipe Santana (execução: Claude Code) |
 | Criada em / atualizada em | 2026-11-14 / 2026-11-14 |
-| Estado de publicação | **Rodado na Fase R (F4, 28/11/2026), pendente de aprovação** — implementação em Python (o R segue fora) |
+| Estado de publicação | **Aprovado com ressalvas** (Fase R, F4; §10 e §11 aprovadas pelo Felipe em 28/11/2026; implementação em Python) |
 | PR | `rumo8/fase4` |
 
 > Seções 1–9 escritas **antes** de rodar (14/11/2026). **Não é pré-registro cego:** a seção 10b do G1 publicou o
