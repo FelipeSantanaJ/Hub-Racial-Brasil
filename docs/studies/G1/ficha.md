@@ -246,6 +246,8 @@ tela; qualquer frase com o M̄ da seção 10b. Estado de publicação proposto: 
 manchete na saída C do C3.
 <!-- r8f4:fim -->
 
+> **Adendo Fase R, F4 (28/11/2026), aprovado pelo Felipe em 28/11/2026 ("aprovado, pode comitar").** HonestDiD (Rambachan–Roth) rodado em Python pela [R8.4.5](../R8.4.5/ficha.md) (base 2012, efeito médio de 2016–2019; relatório `docs/auditoria/faseR_f4.md`). Com tendência linear extrapolada (Δ^SD(0)), Y1 = 4,8 a 33,5 (exclui 0), Y1b = −39,2 a 27,0, Y1c = 11,8 a 47,0. Com magnitudes relativas, os três intervalos incluem 0 a partir de M̄ = 0,25 (Y1b já com tendências paralelas exatas). A conclusão desta ficha não muda: não é possível afirmar que a lei aumentou nem que não aumentou a presença negra nas federais. O M̄ de ruptura segue fora de manchete (cresce com o horizonte e com a incerteza da maior variação pré; IC de M̄ pequeno conservadores). Substitui a pendência "HonestDiD não rodado".
+
 ## 11. Afirmações permitidas
 
 Redação do adendo 10c, aprovada em 21/11/2026 (§14):

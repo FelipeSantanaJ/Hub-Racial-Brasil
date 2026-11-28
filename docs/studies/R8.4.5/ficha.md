@@ -6,7 +6,7 @@
 | Onda | Rumo ao 8, Fase 4 |
 | Responsável | Felipe Santana (execução: Claude Code) |
 | Criada em / atualizada em | 2026-11-14 / 2026-11-14 |
-| Estado de publicação | **Bloqueado (por ambiente)** — R não instalado (Desvios 3 e 32) |
+| Estado de publicação | **Rodado na Fase R (F4, 28/11/2026), pendente de aprovação** — implementação em Python (o R segue fora) |
 | PR | `rumo8/fase4` |
 
 > Seções 1–9 escritas **antes** de rodar (14/11/2026). **Não é pré-registro cego:** a seção 10b do G1 publicou o
@@ -72,11 +72,27 @@ H1 refutada se o FLCI de Δ^SD(M = 0) para Y1 em 2016–2019 incluir 0. Δ^RM s�
 
 ## 10. Resultados
 
-(Preenchido depois de rodar, se destravada.)
+Rodado em 28/11/2026 na Fase R, F4 (`python -m src.auditoria.faseR_f4_honestdid`; relatório
+`docs/auditoria/faseR_f4.md`, tabela `faseR_f4_honestdid.csv`). Implementação própria em Python
+(`src/inference/honestdid.py`), validada em casos com solução conhecida e contra o README do pacote R (exemplo do
+Medicaid, `faseR_f4_benchmark.csv`): Δ^SD(0) bate na 4ª casa; Δ^RM sai até ~5% mais largo, com o mesmo M̄ de ruptura.
+
+**Desvios do método da §5** (decididos na F4 pelo Felipe, "siga com a recomendação", 28/11/2026): (i) Python no lugar do
+pacote R; (ii) Δ^SD só com M = 0 (FLCI em forma fechada); M > 0 exige o FLCI cônico, não implementado; (iii) Δ^RM com
+M̄ = 0 pelo IC original (o ARP degenera com igualdades) e M̄ ∈ {0,25; 0,5; 1; 1,5; 2} pelo ARP condicional-híbrido, com
+IC conservadores para M̄ pequeno.
+
+**§8: H1 não refutada** [VERIFICADO]: Δ^SD(0) do Y1 em 2016–2019 = 19,1, IC 4,8 a 33,5 (exclui 0). Y1b: −39,2 a 27,0;
+Y1c: 11,8 a 47,0. Δ^RM: o IC inclui 0 a partir de M̄ = 0,25 em Y1 e Y1c, e já com tendências paralelas exatas em Y1b
+(tabela no relatório).
 
 ## 11. Afirmações permitidas
 
-(Depois dos resultados.)
+(Aprovada pelo Felipe em 28/11/2026: "aprovado, pode comitar".)
+- "Mesmo admitindo que a diferença entre federais tratadas e controles seguiria a tendência linear de 2009–2012, a
+  parcela de negros entre os declarados das tratadas fica acima do contrafactual em 2016–2019 (IC 4,8 a 33,5 p.p.); com
+  os ingressantes sem cor contados como não negros, o intervalo inclui zero. Admitindo desvios de tendência de um
+  quarto da maior variação anterior à lei, todos os intervalos incluem zero." [VERIFICADO: R8.4.5]
 
 ## 12. Afirmações proibidas
 
@@ -88,7 +104,9 @@ H1 refutada se o FLCI de Δ^SD(M = 0) para Y1 em 2016–2019 incluir 0. Δ^RM s�
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-14 | Claude Code | criação (seções 1–9 antes de rodar); bloqueio por ambiente registrado |
+| 2026-11-28 | Claude Code | §10 e proposta de §11 (Fase R, F4; Python) |
 
 ## 14. Decisões do Felipe
 
 - 14/11/2026, antes de rodar: "decisoes: a  e a" — Desvio 32 (a): a ficha fica **"Bloqueado (por ambiente)"**; o M̄ conservador do G1 sai de publicação.
+- 28/11/2026: "aprovado, pode comitar" — §10 e §11 (Fase R, F4) aprovadas.

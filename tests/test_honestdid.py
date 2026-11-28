@@ -56,3 +56,33 @@ def test_tamanho_rm_sob_h0():
         beta = _beta(np.zeros(N_PRE), np.zeros(N_POS)) + C @ rng.standard_normal(N_PRE + N_POS)
         rej += all(hd.rejeita(beta, sigma, A, d, L, N_PRE, 1.0) for A, d in poli)
     assert rej / n <= 0.15
+
+
+# --- benchmark externo e G1 (Fase R, F4): só CSVs versionados ----------------------------------------------- #
+def test_benchmark_readme_do_pacote():
+    import pandas as pd
+    from pathlib import Path
+    b = pd.read_csv(Path(__file__).resolve().parents[1] / "docs" / "auditoria" / "faseR_f4_benchmark.csv")
+    sd = b[b.restricao == "SD"].iloc[0]
+    assert abs(sd.dif_lb) < 2e-4 and abs(sd.dif_ub) < 2e-4                 # FLCI M = 0: 4ª casa
+    rm = b[b.restricao == "RM"]
+    larg = rm.readme_ub - rm.readme_lb
+    assert (pd.concat([rm.dif_lb.abs(), rm.dif_ub.abs()], axis=1).max(axis=1) / larg <= 0.10).all()
+    assert (rm.lb <= rm.readme_lb + 1e-9).all() and (rm.ub >= rm.readme_ub - 1e-9).all()   # sempre mais conservador
+    assert ((rm.lb <= 0) == (rm.readme_lb <= 0)).all()                    # mesma ruptura (M̄ = 2)
+
+
+def test_g1_regra_r845_e_textos():
+    import pandas as pd
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parents[1]
+    r = pd.read_csv(raiz / "docs" / "auditoria" / "faseR_f4_honestdid.csv")
+    sd = r[(r.y == "Y1") & (r.restricao == "SD") & (r.M == 0)].iloc[0]
+    assert sd.ic_inf > 0                                                    # §8: H1 não refutada
+    br = lambda x: f"{abs(x):.1f}".replace(".", ",") if x >= 0 else "−" + f"{abs(x):.1f}".replace(".", ",")  # noqa: E731
+    t = " ".join((raiz / "docs" / "studies" / "R8.4.5" / "ficha.md").read_text(encoding="utf-8").split())
+    assert f"IC {br(sd.ic_inf)} a {br(sd.ic_sup)}" in t
+    rm = r[(r.restricao == "RM") & (r.M == 0.25)]
+    assert rm.inclui_zero.all()                                             # frase "um quarto … todos incluem zero"
+    from src.auditoria import faseR_f4_honestdid as f4
+    assert f4.relatorio() == f4.RELATORIO.read_text(encoding="utf-8")

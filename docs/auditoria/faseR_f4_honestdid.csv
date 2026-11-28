@@ -1,0 +1,25 @@
+y,restricao,M,ic_inf,ic_sup,estimativa,ep,maior_var_pre,inclui_zero,metodo
+Y1,nenhuma (tendências paralelas),,2.66802,15.4054,9.03673,3.2494,2.85142,False,
+Y1,SD,0,4.75775,33.4692,19.1135,7.32449,2.85142,False,forma fechada (FLCI)
+Y1,RM,0,2.66802,15.4054,,,2.85142,False,IC original (Δ^RM(0))
+Y1,RM,0.25,-9.80718,27.9823,,,2.85142,True,ARP C-LF (união)
+Y1,RM,0.5,-16.6091,34.5584,,,2.85142,True,ARP C-LF (união)
+Y1,RM,1,-41.1007,59.0538,,,2.85142,True,ARP C-LF (união)
+Y1,RM,1.5,-65.6617,83.6139,,,2.85142,True,ARP C-LF (união)
+Y1,RM,2,-90.2649,108.213,,,2.85142,True,ARP C-LF (união)
+Y1b,nenhuma (tendências paralelas),,-21.3465,11.3112,-5.01765,8.33119,7.79044,True,
+Y1b,SD,0,-39.2343,27.0286,-6.10286,16.9041,7.79044,True,forma fechada (FLCI)
+Y1b,RM,0,-21.3465,11.3112,,,7.79044,True,IC original (Δ^RM(0))
+Y1b,RM,0.25,-48.7231,29.1924,,,7.79044,True,ARP C-LF (união)
+Y1b,RM,0.5,-78.217,48.9449,,,7.79044,True,ARP C-LF (união)
+Y1b,RM,1,-140.052,110.647,,,7.79044,True,ARP C-LF (união)
+Y1b,RM,1.5,-202.135,172.637,,,7.79044,True,ARP C-LF (união)
+Y1b,RM,2,-264.315,234.765,,,7.79044,True,ARP C-LF (união)
+Y1c,nenhuma (tendências paralelas),,9.25122,25.6779,17.4645,4.19055,3.91818,False,
+Y1c,SD,0,11.8374,47.0188,29.4281,8.97501,3.91818,False,forma fechada (FLCI)
+Y1c,RM,0,9.25122,25.6779,,,3.91818,False,IC original (Δ^RM(0))
+Y1c,RM,0.25,-8.82848,43.6905,,,3.91818,True,ARP C-LF (união)
+Y1c,RM,0.5,-7.96836,42.2063,,,3.91818,True,ARP C-LF (união)
+Y1c,RM,1,-29.9599,65.0611,,,3.91818,True,ARP C-LF (união)
+Y1c,RM,1.5,-52.5158,87.9027,,,3.91818,True,ARP C-LF (união)
+Y1c,RM,2,-75.2634,110.771,,,3.91818,True,ARP C-LF (união)

@@ -59,6 +59,7 @@ def poliedros_rm(n_pre: int, n_pos: int, mbar: float) -> list[tuple[np.ndarray, 
             for t in range(n_pos):                              # |D_t| ≤ M̄·sg·D_s
                 linhas += [pos[t] - mbar * sg * pre[s], -pos[t] - mbar * sg * pre[s]]
             A = np.array(linhas)
+            A = A[np.abs(A).sum(1) > 1e-12]   # r = s gera linha nula (variância 0): degenera o LP e o condicionamento
             out.append((A, np.zeros(len(A))))
     return out
 
