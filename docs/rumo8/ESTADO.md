@@ -451,3 +451,10 @@ Felipe aprovou o texto do README, os adendos R8.1.3/B1 (marcados "aprovado") e o
 - Próximo: aprovação do Desvio 80; depois Desvio 81.
 - 05/12/2026 · Felipe: "aprovado, pode commitar e seguir com o 81".
 
+### Desvio 81 — manchete e queda de 2021 (05/12/2026, sem commit)
+- README (manchete e seção do hiato): depois do cenário adverso, "Com a taxa de troca medida no painel (6,1 p.p., a mesma usada na faixa principal), o primeiro desses cenários dá −5,9 p.p.; se 5% da renda fosse imputada nos extremos, a faixa iria de −16,5 a 35,4 p.p. (pior caso, não estimativa)" (R8.2.4, R8.2.0).
+- Seção da queda de 2021: "cerca de 10 p.p." → "cerca de 12 p.p." (75 → 63); composição ~18% da queda 2020T3–2021T4 (IC −16% a 36%) e o caminho das mesmas pessoas "não confirma nem refuta" (R8.2.3). A falha da regra de vintage (R8.2.5) não entrou: Δ queda 0,28 p.p.
+- Números em `faseR_numeros_readme.py` (t_medido, adverso_t_medido, g5_L/U, h_fim_2020, queda_2021_q4q4, comp_*); teste `test_d81_manchete_t_medido_imputacao_e_queda_2021`; lint `faixa_queda_sem_t_medido` (+ exemplo).
+- Régua (estimativa): Comunicação +0,25; Hipóteses rivais +0,1 (rival exposta com número).
+- Suíte completa: 396 passed.
+- 06/12/2026 · Felipe: "aprovado, pode commitar e seguir com o 82".

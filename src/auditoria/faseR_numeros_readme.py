@@ -62,7 +62,23 @@ def numeros() -> dict[str, str]:
              and x["n_replicas_iguais"] and float(x["n_replicas_iguais"]) == 200]
     n_q = sum(1 for x in rep if x["trimestre"] == "2026T2" and x["estatistica"] in ("P10", "P50", "P90"))
 
+    # Desvio 81: t medido com quem troca na média da origem (R8.2.4), renda imputada (g) 5% (R8.2.0), queda de 2021
+    # e parcela de composição (R8.2.3)
+    lim = _linhas("r8_f2_limites_troca_selecao.csv")
+    tm = next(x for x in lim if x["cenario_t"] == "t medido" and x["selecao"].startswith("aleatória"))
+    g5 = next(r for k, r in c1.items() if k.startswith("(g) 5%"))
+    comp = next(x for x in _linhas("r8_f2_composicao.csv") if x["especificacao"].startswith("principal"))
+    import pandas as pd
+    h = pd.read_parquet(RAIZ / "data" / "processed" / "hiato_racial.parquet").set_index(["ano", "trimestre"]).hiato_percentual
+
     return {
+        "t_medido": br(float(tm["t_pp"])),
+        "adverso_t_medido": br(float(tm["queda_com_class_2012"])),
+        "g5_L": br(float(g5["D_L"])), "g5_U": br(float(g5["D_U"])),
+        "h_fim_2020": br(h[(2020, 4)], 0), "queda_2021_q4q4": br(h[(2020, 4)] - h[(2021, 4)], 0),
+        "comp_pct": br(float(comp["parcela_composicao"]), 0),
+        "comp_ic_lo": br(float(comp["p2.5_parcela_composicao"]), 0),
+        "comp_ic_hi": br(float(comp["p97.5_parcela_composicao"]), 0),
         "topo10_sem_rateio": br(float(ts["valor"])),
         "topo10_dif_convencao": br(float(tc["valor"]) - float(ts["valor"])),
         "topo10_ep": br(float(tc["ep_replicados"]), 2),

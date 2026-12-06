@@ -30,6 +30,18 @@ def test_fim_de_2021():
     assert f"~{N['h_fim_2021']}% no fim de 2021" in README
 
 
+def test_d81_manchete_t_medido_imputacao_e_queda_2021():
+    rn = " ".join(README.replace("\n> ", "\n").split())
+    frase = (f"Com a taxa de troca medida no painel ({N['t_medido']} p.p., a mesma usada na faixa principal), o primeiro "
+             f"desses cenários dá {N['adverso_t_medido']} p.p.; se 5% da renda fosse imputada nos extremos, a faixa iria "
+             f"de {N['g5_L']} a {N['g5_U']} p.p. (pior caso, não estimativa;")
+    assert rn.count(frase) == 2                                   # manchete e seção do hiato
+    assert (f"O hiato caiu cerca de {N['queda_2021_q4q4']} p.p. (de ~{N['h_fim_2020']}% no fim de 2020 para "
+            f"~{N['h_fim_2021']}% no fim de 2021)") in rn
+    assert (f"corresponde a ~{N['comp_pct']}% da queda de 2020T3 a 2021T4, com IC de {N['comp_ic_lo']}% a "
+            f"{N['comp_ic_hi']}%") in rn
+
+
 def test_contagens_de_imagens():
     assert f"**{N['n_img']} imagens em `docs/img`** ({N['n_img_arvore']} da árvore `arv_*`" in README
     assert f"usa {N['n_img_galeria']} delas" in README
@@ -62,6 +74,8 @@ def test_imagens_citadas_existem():
     [
         ("Considerando renda ausente, a queda fica entre 8,1 e 12,5 p.p.", "faixa_queda_sem_adverso"),
         ("A queda aparece entre pardas. Entre pessoas pretas não foi detectada.", "preta_parda_uma_janela"),
+        ("A queda fica entre 8,1 e 12,5 p.p.; no pior caso, entre −1,6 e 1,7, e deixa de ser afirmável.",
+         "faixa_queda_sem_t_medido"),
     ],
 )
 def test_lint_faseR_detecta(tmp_path, frase, regra):

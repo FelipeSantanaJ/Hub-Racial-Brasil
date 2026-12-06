@@ -35,7 +35,10 @@ ficou fora do plano está em [docs/PROXIMOS_PASSOS.md](docs/PROXIMOS_PASSOS.md).
 > mudança de classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições
 > sobre quem muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). Em
 > cenários mais adversos (quem muda de classificação ganha como a média das pessoas brancas, ou nenhuma suposição sobre
-> a renda ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável. A
+> a renda ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável. Com a
+> taxa de troca medida no painel (6,1 p.p., a mesma usada na faixa principal), o primeiro desses cenários dá −5,9 p.p.;
+> se 5% da renda fosse imputada nos extremos, a faixa iria de −16,5 a 35,4 p.p. (pior caso, não estimativa;
+> [R8.2.4](docs/studies/R8.2.4/ficha.md), [R8.2.0](docs/studies/R8.2.0/ficha.md)). A
 > queda se concentra entre 2020T4 e 2021T4, mas não dá para distinguir uma queda gradual de uma mudança de patamar
 > ([faseR2_r21](docs/auditoria/faseR2_r21.md)); antes e depois de 2021 não há tendência detectada
 > ([B1](docs/studies/B1/ficha.md), [R8.1.3](docs/studies/R8.1.3/ficha.md)). Toda tendência do Hub usa erro-padrão
@@ -73,7 +76,10 @@ supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considera
 classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições sobre quem
 muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). Em cenários mais
 adversos (quem muda de classificação ganha como a média das pessoas brancas, ou nenhuma suposição sobre a renda
-ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável. Com um deflator
+ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável. Com a taxa de
+troca medida no painel (6,1 p.p., a mesma usada na faixa principal), o primeiro desses cenários dá −5,9 p.p.; se 5% da
+renda fosse imputada nos extremos, a faixa iria de −16,5 a 35,4 p.p. (pior caso, não estimativa;
+[R8.2.4](docs/studies/R8.2.4/ficha.md), [R8.2.0](docs/studies/R8.2.0/ficha.md)). Com um deflator
 nacional no lugar do deflator por UF, a queda de ponta a ponta é 8,1 p.p. (8,6 com o deflator por UF) e a de 2021 é
 13,4 p.p. (13,9) ([faseR_f1](docs/auditoria/faseR_f1.md)). O hiato % é **relativo à renda média Negra** (Branca ganha ~66% a mais; Negra ganha ~60% da
 renda Branca). **População:** ocupados de 18+ com renda habitual do trabalho principal > 0 (desde a
@@ -109,7 +115,10 @@ de uma pessoa branca, sem mudança desde 2012 ([T4](docs/studies/T4/ficha.md)).
 
 ![Hiato no tempo](docs/img/onda2_b1_rampa_hiato.png)
 
-O hiato caiu cerca de 10 p.p. (de ~75% no fim de 2020 para ~63% no fim de 2021). A mudança de patamar resiste
+O hiato caiu cerca de 12 p.p. (de ~75% no fim de 2020 para ~63% no fim de 2021). A mudança de composição observada
+(sexo, idade, instrução e região de quem trabalha) corresponde a ~18% da queda de 2020T3 a 2021T4, com IC de −16% a 36%; acompanhando
+as mesmas pessoas entre visitas, a queda aparece bem menor, mas esse caminho é afetado por quem volta a responder e
+não confirma nem refuta a queda ([R8.2.3](docs/studies/R8.2.3/ficha.md)). A mudança de patamar resiste
 ao erro amostral, que se repete entre trimestres, mas a forma não: uma queda gradual ao longo de 2021 e uma mudança
 de patamar num único trimestre não se distinguem. A data mais provável é 2021T2, com IC de 2016T1 a 2021T4 (envelope de
 10 simulações); 2022T1 fica fora, mas perto do limite ([faseR2_r21](docs/auditoria/faseR2_r21.md),

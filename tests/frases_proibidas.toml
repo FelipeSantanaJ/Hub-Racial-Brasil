@@ -74,6 +74,14 @@ padrao = "queda fica entre 8,1 e 12,5"
 por_que = "Fase R, problema 1: a faixa da regra C1 só vai a público com o cenário adverso (−1,6 a 1,7 p.p.; 'não afirmável') no mesmo parágrafo."
 exceto_se = ["(deixa de ser|não) afirmável"]
 
+# Desvio 81 (R2.3, achado A1): a faixa usa a taxa de troca medida no limite superior; o mesmo t no cenário adverso
+# (quem troca ganha como a média da origem, −5,9 p.p.) tem de aparecer junto.
+[[regra]]
+id = "faixa_queda_sem_t_medido"
+padrao = "queda fica entre 8,1 e 12,5"
+por_que = "R2.3, achado A1: a REGRA usa o t medido no limite superior; o cenário adverso com o mesmo t (−5,9 p.p.) vai junto."
+exceto_se = ["−5,9"]
+
 [[regra]]
 id = "preta_parda_uma_janela"
 padrao = "pretas?[^.]{0,40}não (foi )?detectad|não (foi )?detectad[oa]s? entre pessoas pretas"
