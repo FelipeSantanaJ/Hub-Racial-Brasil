@@ -30,6 +30,20 @@ def test_fim_de_2021():
     assert f"~{N['h_fim_2021']}% no fim de 2021" in README
 
 
+def test_d84_numeros_sem_teste_ate_a_r23():
+    rn = " ".join(README.replace("\n> ", "\n").split())
+    esperadas = [
+        f"caiu de {N['h_2012t1']}% (2012T1) para {N['h_2026t2']}% (2026T2)",
+        f"(z entre {N['z_min']} e {N['z_max']})",
+        f"mais entre mulheres (+{N['p4_mulheres']} p.p. em média)",
+        f"o hiato era de {N['t1_2012']}% em 2012 e de {N['t1_2025']}% em 2025",
+        f"{N['pob_meio_sm_N']}% das pessoas negras viviam abaixo de meio salário mínimo por pessoa ({N['pob_meio_sm_B']}% das brancas)",
+        f"são {N['pob_ppc830_N']}% das pessoas negras e {N['pob_ppc830_B']}% das brancas",
+    ]
+    faltam = [f for f in esperadas if f not in rn]
+    assert not faltam, faltam
+
+
 def test_d82_frases_alinhadas_as_fichas():
     rn = " ".join(README.replace("\n> ", "\n").split())
     esperadas = [
@@ -67,8 +81,8 @@ def test_contagens_de_imagens():
 
 
 def test_slides_do_deck():
-    if not N["n_slides_fase1"]:
-        pytest.skip("python-pptx ou o deck indisponível")
+    # python-pptx está no lock e o deck é versionado: ausência é falha, não pulo (Desvio 84)
+    assert N["n_slides_fase1"], "python-pptx ou o deck versionado indisponível"
     assert re.search(rf"Datahub_Racial_Brasil_Fase1\.pptx\), {N['n_slides_fase1']}\s+slides", README)
 
 

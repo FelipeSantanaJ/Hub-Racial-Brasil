@@ -45,17 +45,22 @@ def test_sd0_forma_fechada_nao_viesada_e_arp_bate():
     assert lo == pytest.approx(1.0, abs=0.003) and hi == pytest.approx(1.0, abs=0.003)
 
 
-def test_tamanho_rm_sob_h0():
-    rng = np.random.default_rng(20261127)
+def test_tamanho_rm_sob_h0_caminho_hibrido():
+    """Desvio 84 (R2.3, achados B5/C13): o caminho de produção (híbrido C-LF, `cv_lf`), sob H0 (θ = 0), n = 200.
+    Limite 0,085: com tamanho real de 5%, P(> 17 rejeições em 200) ≈ 1%."""
+    rng = np.random.default_rng(20261206)
     sigma = 0.04 * np.eye(N_PRE + N_POS)
     C = np.linalg.cholesky(sigma)
-    poli = hd.poliedros_rm(N_PRE, N_POS, 1.0)
-    rej = 0
-    n = 60
+    b0 = _beta(np.zeros(N_PRE), np.zeros(N_POS))
+    comps = []
+    for A, d in hd.poliedros_rm(N_PRE, N_POS, 1.0):
+        m0 = hd._momentos(b0, sigma, A, d, L, N_PRE, 0.0)
+        comps.append((A, d, hd._cv_lf(m0, 0.005, 1000, np.random.default_rng(2))))
+    n, rej = 200, 0
     for _ in range(n):
-        beta = _beta(np.zeros(N_PRE), np.zeros(N_POS)) + C @ rng.standard_normal(N_PRE + N_POS)
-        rej += all(hd.rejeita(beta, sigma, A, d, L, N_PRE, 1.0) for A, d in poli)
-    assert rej / n <= 0.15
+        beta = b0 + C @ rng.standard_normal(N_PRE + N_POS)
+        rej += all(hd.rejeita(beta, sigma, A, d, L, N_PRE, 0.0, cv_lf=cv) for A, d, cv in comps)
+    assert rej / n <= 0.085
 
 
 # --- benchmark externo e G1 (Fase R, F4): só CSVs versionados ----------------------------------------------- #
@@ -70,6 +75,29 @@ def test_benchmark_readme_do_pacote():
     assert (pd.concat([rm.dif_lb.abs(), rm.dif_ub.abs()], axis=1).max(axis=1) / larg <= 0.10).all()
     assert (rm.lb <= rm.readme_lb + 1e-9).all() and (rm.ub >= rm.readme_ub - 1e-9).all()   # sempre mais conservador
     assert ((rm.lb <= 0) == (rm.readme_lb <= 0)).all()                    # mesma ruptura (M̄ = 2)
+
+
+def test_benchmark_recalculado_do_codigo():
+    """Desvio 84 (R2.3, achados B4/C7): recalcula do código atual, a partir de β̂ e V versionados
+    (`faseR_f4_benchmark_entrada.csv`), o FLCI(0) e as bordas do Δ^RM publicadas para M̄ = 0,5 e 2
+    (1% da largura para dentro é aceito; 1% para fora é rejeitado)."""
+    import pandas as pd
+    from src.auditoria import faseR_f4_benchmark as f
+    b, V, anos = f.ler_entrada()
+    n_pre, l = sum(a < 2013 for a in anos), np.r_[1.0, 0.0]
+    pub = pd.read_csv(f.SAIDA)
+    sd = pub[pub.restricao == "SD"].iloc[0]
+    _, _, lo, hi = hd.ic_sd0(b, V, n_pre, l)
+    assert lo == pytest.approx(sd.lb, abs=1e-6) and hi == pytest.approx(sd.ub, abs=1e-6)
+    for x in pub[(pub.restricao == "RM") & pub.M.isin([0.5, 2.0])].itertuples():
+        comps = []
+        for A, d in hd.poliedros_rm(n_pre, 2, x.M):
+            m0 = hd._momentos(b, V, A, d, l, n_pre, 0.0)
+            comps.append((A, d, hd._cv_lf(m0, 0.005, 1000, np.random.default_rng(0))))
+        aceita = lambda t: any(not hd.rejeita(b, V, A, d, l, n_pre, t, cv_lf=cv) for A, d, cv in comps)  # noqa: E731
+        dl = 0.01 * (x.ub - x.lb)
+        assert aceita(x.lb + dl) and aceita(x.ub - dl), x.M
+        assert not aceita(x.lb - dl) and not aceita(x.ub + dl), x.M
 
 
 def test_g1_regra_r845_e_textos():
@@ -137,6 +165,25 @@ def test_flci_cobertura_no_pior_caso():
         lo, hi = hd.ic_flci_sd(b, S, N_PRE, L, M)
         cobre += lo <= tau <= hi
     assert cobre / 400 >= 0.93
+
+
+def test_r22_frases_dos_adendos_nas_fichas():
+    """Desvio 84 (R2.3, achado C14): os números do adendo R2.2 nas fichas G1 e R8.4.5 saem de `faseR2_r22.csv`."""
+    import pandas as pd
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parents[1]
+    r = pd.read_csv(raiz / "docs" / "auditoria" / "faseR2_r22.csv").query("parte == 'G1'")
+    br = lambda x, c=1: (("−" if round(x, c) < 0 else "") + f"{abs(x):.{c}f}").replace(".", ",")  # noqa: E731
+    g = lambda y, m: r[(r.y == y) & (r.M == m)].iloc[0]  # noqa: E731
+    y1, y1c, y1b = g("Y1", 0.5), g("Y1c", 0), g("Y1b", 0)
+    frases = [f"Y1: M = 0,5 → {br(y1.ic_inf)} a {br(y1.ic_sup)}", f"a partir de M ≈ {br(y1.M_ruptura, 2)} p.p./ano²",
+              f"(pré {br(y1c.maior_sd_pre, 2)})", f"(1,33; só duas segundas diferenças",
+              f"Y1c: ruptura em M ≈ {br(y1c.M_ruptura, 2)}"]
+    assert br(y1.maior_sd_pre, 2) == "1,33" and bool(y1b.inclui_zero)
+    for ficha in ("G1", "R8.4.5"):
+        t = " ".join((raiz / "docs" / "studies" / ficha / "ficha.md").read_text(encoding="utf-8").split())
+        faltam = [f for f in frases if f not in t]
+        assert not faltam, (ficha, faltam)
 
 
 def test_r22_benchmark_e_regra():

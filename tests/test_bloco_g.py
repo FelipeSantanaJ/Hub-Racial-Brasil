@@ -51,6 +51,8 @@ def test_bootstrap_proximo_do_cr1():
     res = G.event_study(df, "Y1")
     _, ep = G.contraste(res, G.JANELAS_G1["2016–2019"])
     b = G.bootstrap_es(df, "Y1", {"2016–2019": G.JANELAS_G1["2016–2019"]}, n_boot=150)
+    # rel = 0,4 de propósito (Desvio 84, achado C13): 150 réplicas num painel sintético pequeno; o teste só barra erro
+    # grosseiro. A comparação fina bootstrap × CR1 do G1 real está em faseR_g1_boot.csv (passo 3b).
     assert np.std(b["2016–2019"], ddof=1) == pytest.approx(ep, rel=0.4)
 
 

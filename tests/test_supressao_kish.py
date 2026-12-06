@@ -10,7 +10,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 PROCESSED = RAIZ / "data" / "processed"
 INVENTARIO = RAIZ / "docs" / "auditoria" / "r8_f3_supressao_inventario.csv"
 
-pytestmark = pytest.mark.skipif(not (PROCESSED / "renda.parquet").exists(), reason="sem data/processed")
+def test_data_processed_versionado_presente():
+    assert (PROCESSED / "renda.parquet").exists(), "parquet versionado ausente (data/processed é versionado; Desvio 84)"
 
 
 def _tabelas():

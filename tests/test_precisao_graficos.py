@@ -221,8 +221,7 @@ def test_a5_ic_gravado_reproduzido_pelo_ep_recuperado():
     from pathlib import Path
     from src.processing.sensibilidade_populacao import Z95
     arq = Path(pg.REPO_ROOT) / "data" / "processed" / "t4_decimos_renda_domiciliar.parquet"
-    if not arq.exists():
-        pytest.skip("parquet ausente")
+    assert arq.exists(), "parquet versionado ausente (data/processed é versionado; Desvio 84): " + arq.name
     out = pg.marca_razao_de_chances(pd.read_parquet(arq))
     rc = out[out["decimo"].isin(["topo10", "base10"])]
     assert rc["publicavel"].notna().all() and len(rc) > 0

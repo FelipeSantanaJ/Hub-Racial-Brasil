@@ -93,6 +93,25 @@ def numeros() -> dict[str, str]:
         "b5_coef": br(float(b5.coef_desocupacao)), "b5_lo": br(float(b5.ic_inferior)), "b5_hi": br(float(b5.ic_superior)),
     }
 
+    # Desvio 84 (R2.3, achado C10): números do README que ainda não tinham teste
+    hr = pd.read_parquet(RAIZ / "data" / "processed" / "hiato_racial.parquet")
+    z = hr.hiato_absoluto / ((hr.ic_superior - hr.ic_inferior) / (2 * 1.959963984540054))
+    sp = pd.read_parquet(RAIZ / "data" / "processed" / "sensibilidade_hiato_populacao.parquet")
+    t1 = pd.read_parquet(RAIZ / "data" / "processed" / "t1_renda_domiciliar_per_capita.parquet")
+    t1 = t1[(t1.recorte == "raca_pessoa") & (t1.grupo == "Negra")].set_index("ano").hiato_percentual
+    t2 = pd.read_parquet(RAIZ / "data" / "processed" / "t2_pobreza.parquet")
+    t2 = t2[(t2.recorte == "raca_pessoa") & (t2.ano == 2025)].set_index(["linha", "grupo"]).fgt0_pct
+    extra |= {
+        "h_2012t1": br(h[(2012, 1)]), "h_2026t2": br(h[(2026, 2)]),
+        "z_min": br(float(z.min())), "z_max": br(float(z.max())),
+        "p4_mulheres": br(float(sp[(sp.comparacao == "Branca × Negra, mulheres") & (sp.populacao == "P4")].dif_vs_ref_pp.mean())),
+        "t1_2012": br(t1[2012], 0), "t1_2025": br(t1[2025], 0),
+        "pob_meio_sm_N": br(t2[("1/2 salário mínimo (CadÚnico)", "Negra")], 0),
+        "pob_meio_sm_B": br(t2[("1/2 salário mínimo (CadÚnico)", "Branca")], 0),
+        "pob_ppc830_N": br(t2[("US$ 8,30/dia (PPC 2021)", "Negra")], 0),
+        "pob_ppc830_B": br(t2[("US$ 8,30/dia (PPC 2021)", "Branca")], 0),
+    }
+
     return extra | {
         "t_medido": br(float(tm["t_pp"])),
         "adverso_t_medido": br(float(tm["queda_com_class_2012"])),

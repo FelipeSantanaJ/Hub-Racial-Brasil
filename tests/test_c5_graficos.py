@@ -53,8 +53,7 @@ def test_tabela_fora_do_registro_passa_igual():
 @pytest.mark.parametrize("tabela", TABELAS)
 def test_tabela_real_sem_renda_indigena_e_resto_identico(tabela):
     arq = PROC / f"{tabela}.parquet"
-    if not arq.exists():
-        pytest.skip("parquet ausente")
+    assert arq.exists(), "parquet versionado ausente (data/processed é versionado; Desvio 84): " + arq.name
     orig = pd.read_parquet(arq)
     out = c5.ler(tabela)
     if tabela == c5.I1:

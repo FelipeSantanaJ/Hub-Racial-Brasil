@@ -468,3 +468,14 @@ Felipe aprovou o texto do README, os adendos R8.1.3/B1 (marcados "aprovado") e o
 - Régua (estimativa): Comunicação +0,25; Cobertura ±0.
 - Suíte completa: 398 passed.
 - 06/12/2026 · Felipe: "aprovado, pode commitar e seguir com o 84".
+
+### Desvio 84 — testes (06/12/2026, sem commit)
+- Benchmark do HonestDiD recalculado do código no teste: β̂ e V do Medicaid versionados (`faseR_f4_benchmark_entrada.csv`, gravado por `faseR_f4_benchmark.gravar_entrada`); `test_benchmark_recalculado_do_codigo` refaz o FLCI(0) e confere as bordas do Δ^RM em M̄ = 0,5 e 2 (±1% da largura) (B4/C7).
+- Tamanho do ARP no caminho de produção (híbrido C-LF): `test_tamanho_rm_sob_h0_caminho_hibrido`, n = 200, limite 0,085 (antes: condicional, n = 60, ≤ 0,15) (B5/C13). Texto do `faseR_f4.md` atualizado pelo gerador.
+- `skip` → `assert` para parquet/deck versionados (`test_c5_graficos`, `test_precisao_graficos`, `test_supressao_kish`, `test_slides_do_deck`) (C15). Só o golden real segue pulando sem `data/raw`.
+- Números do README sem teste (74,2/65,7; z 19,5–37,2; +17,5; 99/82; 29/15; 32/16) em `faseR_numeros_readme.py` + `test_d84_numeros_sem_teste_ate_a_r23` (C10).
+- Frases do adendo R2.2 nas fichas G1/R8.4.5 testadas contra `faseR2_r22.csv` (C14).
+- README "O que é validado": linha nova dizendo que os testes de texto não recalculam as tabelas do microdado (B4/C7). `test_bloco_g` rel = 0,4 mantido com justificativa (C13).
+- Custo: +~2 min na suíte (testes do HonestDiD). Suíte completa: 402 passed (10 min).
+- Régua (estimativa): Reprodutibilidade +0,25; Inferência +0,1.
+- 06/12/2026 · Felipe: "aprovado, pode commitar o 84". Próximo: Desvio 83 (reprodução por terceiros, 1–2 sessões) em sessão nova; depois R2.4 (reavaliação final).

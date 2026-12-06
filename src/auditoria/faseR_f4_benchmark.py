@@ -25,6 +25,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 URL = "https://raw.githubusercontent.com/Mixtape-Sessions/Advanced-DID/main/Exercises/Data/ehec_data.dta"
 ARQ = RAIZ / "data" / "raw" / "externos" / "honestdid" / "ehec_data.dta"
 SAIDA = RAIZ / "docs" / "auditoria" / "faseR_f4_benchmark.csv"
+ENTRADA = RAIZ / "docs" / "auditoria" / "faseR_f4_benchmark_entrada.csv"   # β̂ e V (Desvio 84: o teste recalcula)
 # README do HonestDiD (impresso): RM com método C-LF, SD com FLCI
 README_RM = {0.5: (0.0241, 0.0673), 1.0: (0.0171, 0.0720), 1.5: (0.00859, 0.0796), 2.0: (-0.00107, 0.0883)}
 README_SD0 = (0.0259, 0.0607)
@@ -64,8 +65,20 @@ def twfe(df: pd.DataFrame):
     return b, V, anos, dict(n=n, G=G, K_total=K)
 
 
+def gravar_entrada(b, V, anos) -> None:
+    """β̂ e V do event study do Medicaid (7 coeficientes), versionados para o teste recalcular o benchmark sem o .dta."""
+    e = pd.DataFrame(V, columns=[f"V_{a}" for a in anos]); e.insert(0, "beta", b); e.insert(0, "ano", anos)
+    e.to_csv(ENTRADA, index=False, float_format="%.17g")
+
+
+def ler_entrada():
+    e = pd.read_csv(ENTRADA)
+    return e.beta.to_numpy(), e.filter(like="V_").to_numpy(), e.ano.tolist()
+
+
 def main() -> pd.DataFrame:
     b, V, anos, info = twfe(dados())
+    gravar_entrada(b, V, anos)
     n_pre = sum(a < 2013 for a in anos)
     l = np.r_[1.0, 0.0]
     linhas = []
