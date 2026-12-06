@@ -1,0 +1,45 @@
+chave,afirmacao,publicado,tolerancia,recalculado,diferenca,bate
+H_2012T1,hiato % 2012T1,74.2,0.05,74.245,0.045,True
+H_2026T2,hiato % 2026T2,65.7,0.05,65.6634,-0.0366,True
+z_min,menor z dos 58 trimestres,19.5,0.05,19.5046,0.0046,True
+z_max,maior z dos 58 trimestres,37.2,0.05,37.2007,0.0007,True
+H_2020T4,hiato no fim de 2020 (~75),75.0,0.5,75.2307,0.2307,True
+H_2021T4,hiato no fim de 2021 (~63),63.0,0.5,62.8282,-0.1718,True
+queda21_preta,"queda 2020T3-2021T4, pretas",14.1,0.05,14.1419,0.0419,True
+queda21_parda,"queda 2020T3-2021T4, pardas",13.9,0.05,13.8752,-0.0248,True
+queda_parda,"queda 2012T1-2026T2, pardas",10.7,0.05,10.6974,-0.0026,True
+queda_preta,"queda 2012T1-2026T2, pretas",-0.2,0.05,-0.2311,-0.0311,True
+queda_nac,queda com deflator nacional (= nominal),8.1,0.05,8.0699,-0.0301,True
+queda21_nac,queda 2020T3-2021T4 com deflator nacional,13.4,0.05,13.391,-0.009,True
+mn_hb,"mulher negra / homem branco, % (2026T2)",47.0,0.5,47.4086,0.4086,True
+domest_n,% domésticas entre mulheres negras (2026T2),14.0,0.5,14.3201,0.3201,True
+domest_b,% domésticas entre mulheres brancas (2026T2),8.0,0.5,7.8882,-0.1118,True
+pub_min,"hiato setor público, mínimo",42.0,0.5,41.7264,-0.2736,True
+pub_max,"hiato setor público, máximo",59.0,0.5,58.5178,-0.4822,True
+pub_med,"hiato setor público, mediana",48.0,0.5,48.1169,0.1169,True
+priv_min,"hiato setor privado, mínimo",55.0,0.5,54.4804,-0.5196,False
+priv_max,"hiato setor privado, máximo",67.0,0.5,66.7034,-0.2966,True
+priv_med,"hiato setor privado, mediana",60.0,0.5,60.2255,0.2255,True
+pub_menor,trimestres com público < privado (todos),58.0,0.0,58.0,0.0,True
+theil_t,"Theil T, % entre raças (2026T2)",7.0,0.05,6.9641,-0.0359,True
+theil_l,"Theil L, % entre raças (2026T2)",7.9,0.05,7.9211,0.0211,True
+em19_2012,"hiato médio completo aos 19, 2012",21.0,0.5,20.4902,-0.5098,False
+em19_rec,"hiato médio completo aos 19, recente",13.0,0.5,12.7788,-0.2212,True
+sup_2012,"hiato superior 25-29, 2012",15.0,0.5,15.4442,0.4442,True
+sup_rec,"hiato superior 25-29, recente",19.0,0.5,18.4988,-0.5012,False
+freq_2012,"hiato de frequência 18-24, 2012",6.9,0.05,6.861,-0.039,True
+freq_rec,"hiato de frequência 18-24, recente",11.8,0.05,11.802,0.002,True
+ols_sobra,"sobra em médias geométricas, %",10.0,0.5,9.937,-0.063,True
+ols_assoc,"parte associada em log, %",78.0,0.5,77.8285,-0.1715,True
+ppml_sobra,"sobra na razão de médias, %",16.0,0.5,16.2193,0.2193,True
+ppml_assoc,"parte associada na razão de médias, %",71.0,0.5,70.6053,-0.3947,True
+dpc_2012,hiato renda domiciliar per capita 2012,99.0,0.5,98.678,-0.322,True
+dpc_2025,hiato renda domiciliar per capita 2025,82.0,0.5,81.6954,-0.3046,True
+pob_n,% negras abaixo de 1/2 SM (2025),29.0,0.5,29.3456,0.3456,True
+pob_b,% brancas abaixo de 1/2 SM (2025),15.0,0.5,14.7997,-0.2003,True
+rais_2019,hiato RAIS dezembro 2019,44.8,0.05,44.7942,-0.0058,True
+rais_2022,hiato RAIS dezembro 2022,47.2,0.05,47.1601,-0.0399,True
+pnadc_formal,queda PNADC formal 2019T4-2022T4,2.9,0.05,2.9036,0.0036,True
+troca,"troca líquida B->N em P1, soma dos 57 pares, p.p.",6.1,0.06,6.0501,-0.0499,True
+adv_3,"queda com 3 p.p. de troca, média branca",2.1,0.05,2.1155,0.0155,True
+adv_t,"queda com a troca medida, média branca",-5.9,0.05,-5.9094,-0.0094,True

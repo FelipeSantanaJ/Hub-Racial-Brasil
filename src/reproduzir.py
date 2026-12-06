@@ -157,6 +157,7 @@ ETAPAS: tuple[Etapa, ...] = (
         P("auditoria.faseR2_r21_quebra", (), ()), P("auditoria.faseR2_r21_quebra", ("--relatorio",)),
         P("auditoria.faseR2_r22_flci"), P("auditoria.faseR2_r22_flci", ("--relatorio",)),
         P("auditoria.faseR2_d80_data"), P("auditoria.faseR2_d80_data", ("--relatorio",)),
+        P("auditoria.faseR2_r24_recalculo"),
         P("auditoria.faseR_numeros_readme", (), (), "imprime os números do README (conferidos por teste)"),
     )),
 )

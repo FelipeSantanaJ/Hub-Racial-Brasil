@@ -489,3 +489,12 @@ Felipe aprovou o texto do README, os adendos R8.1.3/B1 (marcados "aprovado") e o
 - Suíte completa: 412 passed (1ª rodada: 1 falha em test_extrator_fonte — campo sha256 ausente em info_remota; corrigido).
 - Próximo: aprovação do 83; depois merge/push do branch `faseR2/r21` (se autorizado) e R2.4 (reavaliação final) em sessão nova.
 - 06/12/2026 · Felipe: "aprovado, pode commitar, mergear na main e fazer o push" → Desvio 83 commitado; `faseR2/r21` (R2.1–R2.3 e Desvios 80–84) vai para a `main` por fast-forward, com push. Próximo: R2.4 (reavaliação final) em sessão nova. Seguem só registrados: Desvio 85 (não aprovado), divergência de `pnadc_pares_h42/` no MANIFEST e passo 7 (revisor humano, do Felipe).
+
+### R2.4 — reavaliação final (06/12/2026, sem commit, aguarda aprovação)
+- Relatório: `docs/auditoria/faseR2_r24.md`. Avaliado: main 4577e8a. Revisor IA em sessão nova (não humano); leu o ESTADO antes, com a estimativa de ~6,9 (ancoragem declarada).
+- Recálculo: `src/auditoria/faseR2_r24_recalculo.py` → `faseR2_r24_recalculo.csv` (sem importar `src/`); 41 de 44 números batem; os 3 restantes são arredondamento duplo no README (E1 "21" = 20,49 e "19" = 18,499; privado "55%" = 54,48). Script incluído em `src/reproduzir.py`.
+- **Nota: ponderada 7,0** (base 5,6; Fase R 6,6); (a) periódico 5,5; (b) divulgação 7,5. Meta de 8 não atingida.
+- Conflitos: (1) com a troca medida e renda igual à média branca a queda é −5,9, e a regra da manchete não testa essa rival; (2) IC publicado começa em 3,1, o da diferença simples em 2,6; (3) desenhos de F1, F2, R2.1, R2.2 e D80 no mesmo commit do resultado, e FR3 já preenchida (pré-registro sem prova no git); (4) triagem da R2.3 errou no setor privado.
+- README, fichas e pendências anteriores não alterados. Suíte: 412 passed.
+- Próximo: Felipe aprova a R2.4 e o commit, e decide sobre o roteiro de fechamento (§9): texto (problemas 1, 6, 7, 8, 10), reprodução inteira em clone limpo (5, 9), revisor humano (2).
+- 06/12/2026 · Felipe: "aprovado, pode commitar e seguir com a sessão de texto" → R2.4 aprovada; commit no branch `faseR2/r24` (sem merge/push). Segue a sessão de texto (§9, passo 1).
