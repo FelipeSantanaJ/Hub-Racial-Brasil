@@ -270,10 +270,37 @@ def test_r21_regras_e_readme():
     if not identificada:
         assert "queda foi gradual" not in README_N and "numa queda gradual" not in README_N
         assert "não dá para distinguir uma queda gradual de uma mudança de patamar" in README_N
-    ic = f"IC de {r.loc['T2 IC95 data início', 'rotulo']} a {r.loc['T2 IC95 data fim', 'rotulo']}"
-    assert ic in README_N
+    # desde o Desvio 80, o README cita o envelope de sementes (faseR2_d80), não a realização da R2.1
+    assert f"IC de {r.loc['T2 IC95 data início', 'rotulo']} a" not in README_N
 
 
 def test_relatorio_r21_regenera_igual():
     from src.auditoria import faseR2_r21_quebra as r21
     assert r21.relatorio() == r21.RELATORIO.read_text(encoding="utf-8")
+
+
+def test_d80_regra_readme_e_adendos():
+    import pandas as pd
+    from src.auditoria import faseR2_d80_data as d80
+    r = pd.read_csv(AUD / "faseR2_d80.csv").set_index("item")
+    v = lambda k: float(r.loc[k, "valor"])  # noqa: E731
+    rot = lambda k: r.loc[k, "rotulo"]  # noqa: E731
+    p, e = v("principal P(τ ≥ 2022T1)"), 1.96 * v("principal EP Monte Carlo")
+    fora = p + e < d80.CORTE and v("envelope sementes com fim ≥ 2022T1") == 0
+    classe = "fora" if fora else ("dentro" if p - e > d80.CORTE else "borda")
+    assert rot("H6 classe") == classe
+    ic_env = f"IC de {rot('envelope IC início (menor)')} a {rot('envelope IC fim (maior)')} (envelope de 10 simulações)"
+    assert ic_env in README_N
+    assert ("2022T1 fica fora, mas perto do limite" in README_N) == (classe == "fora")
+    assert "a mesma amostra é visitada por até cinco trimestres" not in README_N
+    assert v("correlação média de Σ, defasagem 20") > 0.1      # persistência além das 5 visitas
+    for ficha in ("B1", "R8.1.3"):
+        t = " ".join((RAIZ / "docs" / "studies" / ficha / "ficha.md").read_text(encoding="utf-8").split())
+        assert f"IC {rot('principal IC início')} a {rot('principal IC fim')} (principal)" in t
+        assert f"{rot('envelope IC início (menor)')} a {rot('envelope IC fim (maior)')} (envelope)" in t
+        assert f"p + 1,96·EP = {f'{p + e:.3f}'.replace('.', ',')} contra 0,025" in t
+
+
+def test_relatorio_d80_regenera_igual():
+    from src.auditoria import faseR2_d80_data as d80
+    assert d80.relatorio() == d80.RELATORIO.read_text(encoding="utf-8")

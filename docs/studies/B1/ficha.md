@@ -174,3 +174,5 @@ na R8.1.3 (queda gradual ao longo de 2021, forma de rampa; ver `docs/auditoria/p
 ## 14. Decisões do Felipe
 
 - 13/11/2026: "restante está aprovado" — seção 11 passa à redação da R8.1.3 (queda gradual em 2021, forma de rampa) no lugar do degrau de −5 p.p. em 2022 (adendo 10B).
+
+> **Adendo Desvio 80 (05/12/2026), aprovado pelo Felipe em 05/12/2026.** O IC da data da R2.1 foi refeito com B = 20.000 e um envelope de 10 sementes (achado B1 da R2.3; desenho fixado antes em `docs/auditoria/faseR2_d80_desenho.md`). Data mais provável 2021T2; IC 2016T4 a 2021T4 (principal) e 2016T1 a 2021T4 (envelope). 2022T1 segue fora pela regra, mas perto do corte (p + 1,96·EP = 0,024 contra 0,025); o IC básico, só de sensibilidade, contém 2022T1. Com Σ deflacionado em 7% (achado B2), a forma segue não identificada. Números em `docs/auditoria/faseR2_d80.md`.

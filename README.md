@@ -111,9 +111,11 @@ de uma pessoa branca, sem mudança desde 2012 ([T4](docs/studies/T4/ficha.md)).
 
 O hiato caiu cerca de 10 p.p. (de ~75% no fim de 2020 para ~63% no fim de 2021). A mudança de patamar resiste
 ao erro amostral, que se repete entre trimestres, mas a forma não: uma queda gradual ao longo de 2021 e uma mudança
-de patamar num único trimestre não se distinguem, e a data estimada (2021T2) tem IC de 2016T3 a 2021T4
-([faseR2_r21](docs/auditoria/faseR2_r21.md)). Antes e depois de 2021 não há tendência detectada: contando o erro amostral, que se repete entre
-trimestres porque a mesma amostra é visitada por até cinco trimestres, o dado não detectaria mudanças menores que ~1 p.p.
+de patamar num único trimestre não se distinguem. A data mais provável é 2021T2, com IC de 2016T1 a 2021T4 (envelope de
+10 simulações); 2022T1 fica fora, mas perto do limite ([faseR2_r21](docs/auditoria/faseR2_r21.md),
+[faseR2_d80](docs/auditoria/faseR2_d80.md)). Antes e depois de 2021 não há tendência detectada: contando o erro
+amostral, que se repete entre trimestres porque as mesmas áreas de amostra ficam na pesquisa por anos, o dado não
+detectaria mudanças menores que ~1 p.p.
 por ano de 2012 a 2020 e ~1,7 p.p. por ano depois de 2021 ([B1](docs/studies/B1/ficha.md),
 [R8.1.3](docs/studies/R8.1.3/ficha.md), [faseR_f1](docs/auditoria/faseR_f1.md)). Entre os empregados formais, a
 PNADC mostra só 2,9 p.p. de queda de 2019 para 2022 (IC −2,6 a 8,4), e a RAIS, registro administrativo que não

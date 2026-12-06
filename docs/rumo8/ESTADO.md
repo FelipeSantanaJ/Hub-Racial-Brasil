@@ -441,3 +441,13 @@ Felipe aprovou o texto do README, os adendos R8.1.3/B1 (marcados "aprovado") e o
 - Revisores lançados; depois: triagem (confirmado/parcial/não procede) → propostas de Desvio para o Felipe decidir.
 - 05/12/2026 · R2.3 retomada (Felipe: "sim, siga com a R2.3"). Revisor B relançado (Fable, sem histórico) → `faseR2_r23_revisor_B.md`. Triagem dos 41 achados em `docs/auditoria/faseR2_r23.md` (A 14, B 12, C 15): nenhum número do README errado contra a fonte, exceto "cerca de 10 p.p." (são 12,4); B1 conferido por esta sessão (8 sementes: IC termina em 2021T4 em todas, mas P(τ̂ ≥ 2022T1) 0,017–0,024 contra corte 0,025 → "H6 refutada" frágil). Propostas de Desvio 80–85 para decisão do Felipe; nada aplicado. Sem commit.
   - 05/12/2026 · Felipe: "aprovo 80 a 84, pode commitar a R2.3". Desvio 85 não aprovado (fica registrado). Ordem de execução: 80, 81, 82, 84, 83 (um por fase, parando ao fim de cada).
+
+### Desvio 80 — IC da data da queda com erro de Monte Carlo (05/12/2026, sem commit)
+- Desenho fixado antes: `docs/auditoria/faseR2_d80_desenho.md` (SHA-256 7ac781b7f5c01d0802a091c814f560650914ea62502061cc6b8acf55e85e23e9, 21:49).
+- `src/auditoria/faseR2_d80_data.py` → `faseR2_d80.csv`, `faseR2_d80.md` (só arquivos versionados; Σ da R2.1).
+- Resultado: principal (B = 20.000) IC 2016T4–2021T4, P(τ̂ ≥ 2022T1) 0,022 (EP MC 0,001); envelope de 10 sementes 2016T1–2021T4, 0 de 10 com 2022T1. Regra → **"fora"** (H6 segue refutada), mas p + 1,96·EP = 0,024 contra 0,025; IC básico (sensibilidade) 2020T4–2025T4 contém 2022T1. Σ deflacionado 7%: T1 p 0,006, forma segue não identificada (p 0,057). Correlação de Σ: 0,76 (1 tri.) … 0,21 (20 tri.) → persistência vem das UPAs.
+- README: IC do envelope + "2022T1 fica fora, mas perto do limite"; explicação da persistência corrigida (UPAs). Adendos B1 e R8.1.3 aprovados. Testes: `test_d80_regra_readme_e_adendos`, `test_relatorio_d80_regenera_igual`.
+- Régua (estimativa): Inferência ±0 (conclusão mantida, com margem declarada); Comunicação +0,1.
+- Próximo: aprovação do Desvio 80; depois Desvio 81.
+- 05/12/2026 · Felipe: "aprovado, pode commitar e seguir com o 81".
+

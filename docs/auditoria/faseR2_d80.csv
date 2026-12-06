@@ -1,0 +1,26 @@
+item,valor,rotulo
+principal IC início,19,2016T4
+principal IC fim,39,2021T4
+principal P(τ ≥ 2022T1),0.02195,
+principal EP Monte Carlo,0.001036055,
+principal fração no τ̂ observado,0.7556,
+básico IC início,35,2020T4
+básico IC fim,55,2025T4
+envelope IC início (menor),16,2016T1
+envelope IC fim (maior),39,2021T4
+envelope sementes com fim ≥ 2022T1,0,
+envelope P mínimo,0.017,
+envelope P máximo,0.024,
+H6 classe,0,fora
+"Σ/1,07² IC início",21,2017T2
+"Σ/1,07² IC fim",38,2021T3
+"Σ/1,07² P(τ ≥ 2022T1)",0.01645,
+"Σ/1,07² T1 p usado",0.006,
+"Σ/1,07² T3 limiar",13.718106,
+"Σ/1,07² T3 p",0.057,
+"Σ/1,07² T3 rampa identificada",0,
+D observado,12.804458,
+"correlação média de Σ, defasagem 1",0.76364766,
+"correlação média de Σ, defasagem 4",0.52513007,
+"correlação média de Σ, defasagem 8",0.41025399,
+"correlação média de Σ, defasagem 20",0.20682376,
