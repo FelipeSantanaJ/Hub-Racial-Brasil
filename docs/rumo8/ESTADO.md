@@ -434,3 +434,10 @@ Felipe aprovou o texto do README, os adendos R8.1.3/B1 (marcados "aprovado") e o
 - Fichas G1 e R8.4.5: adendo R2.2 pendente de aprovação. 4 testes novos em `test_honestdid.py` (FLCI(0) = forma fechada, monotonia, ótimo ≤ Nelder–Mead, cobertura no pior caso ≥ 93%, benchmark + relatório regenera igual).
 - Suíte completa: 392 passed.
 - Próximo: aprovação; depois R2.3 (revisão adversarial por IA, declarada como não humana).
+
+### R2.3 — revisão adversarial por IA (28/11/2026, em andamento)
+- R2.2 commitada (a2de805, branch `faseR2/r21`; Felipe: "pode seguir, autorizado").
+- Protocolo fixado antes: `docs/auditoria/faseR2_r23_protocolo.md` (3 revisores IA sem contexto, somente leitura: A afirmações × evidência (Sonnet), B métodos/código de inferência (Fable), C reprodutibilidade/testes (Opus)). **Não é revisão humana**; passo 7 segue com o Felipe.
+- Revisores lançados; depois: triagem (confirmado/parcial/não procede) → propostas de Desvio para o Felipe decidir.
+- 05/12/2026 · R2.3 retomada (Felipe: "sim, siga com a R2.3"). Revisor B relançado (Fable, sem histórico) → `faseR2_r23_revisor_B.md`. Triagem dos 41 achados em `docs/auditoria/faseR2_r23.md` (A 14, B 12, C 15): nenhum número do README errado contra a fonte, exceto "cerca de 10 p.p." (são 12,4); B1 conferido por esta sessão (8 sementes: IC termina em 2021T4 em todas, mas P(τ̂ ≥ 2022T1) 0,017–0,024 contra corte 0,025 → "H6 refutada" frágil). Propostas de Desvio 80–85 para decisão do Felipe; nada aplicado. Sem commit.
+  - 05/12/2026 · Felipe: "aprovo 80 a 84, pode commitar a R2.3". Desvio 85 não aprovado (fica registrado). Ordem de execução: 80, 81, 82, 84, 83 (um por fase, parando ao fim de cada).
