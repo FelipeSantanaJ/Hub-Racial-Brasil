@@ -4,6 +4,8 @@ import sys, runpy
 from pathlib import Path
 import numpy as np, polars as pl
 from scipy import stats
+# Uso (venv da reimplementação): python -I -X utf8 src/auditoria/r8_ic_convencoes.py <raiz_do_repo> <hiato_racial.parquet>
+HUB_PARQUET = sys.argv[2]   # antes: caminho absoluto fixo da máquina do autor (Desvio 83, achado C3 da R2.3)
 sys.argv = ['x', sys.argv[1], 'r8_out']
 M = runpy.run_path(str(Path(__file__).with_name('r8_reimpl.py')), run_name='lib')
 
@@ -40,7 +42,7 @@ def ic(full, universo, lonely, critico):
         q = stats.t.ppf(0.975, dfw)
     return ma-mb-q*ep, ma-mb+q*ep, nun
 
-hub = pl.read_parquet(sys.argv_hub if False else r'C:\Users\jfdsdsantana\Projects\datahub-racial-brasil\data\processed\_legado\pre_regen_fase1\hiato_racial.parquet')
+hub = pl.read_parquet(HUB_PARQUET)
 VAR = {'A_minha (desenho completo, UPA única=0, z=1,96)': (None, 'zero', 'z'),
        'B universo P1 B/N, UPA única=0, z': ('sub', 'zero', 'z'),
        'C universo P1 B/N, UPA única=média geral, z': ('sub', 'media_geral', 'z'),

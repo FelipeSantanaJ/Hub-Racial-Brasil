@@ -1,0 +1,235 @@
+"""Roteiro mestre de reprodução (Desvio 83; achado C1 da R2.3): ordem, comandos e flags de tudo o que gera um número
+publicado — ingestão, tabelas, gráficos, decks, auditorias do Rumo ao 8, Fase R e Roteiro 2.
+
+Uso:
+    python -m src.reproduzir                       # lista o plano (não roda nada)
+    python -m src.reproduzir --executar            # roda tudo, em ordem; para no primeiro erro (código de saída ≠ 0)
+    python -m src.reproduzir --executar --etapas 3 4   # só as etapas indicadas
+
+As etapas 1 e 2 baixam dados (FTP do IBGE e outras fontes públicas; ~15 GB). As etapas 3 a 8 leem `data/raw` e
+`data/processed`; alguns passos de auditoria também baixam dados externos (ver a docstring de cada script).
+A ordem é a das fases em que cada passo foi rodado. **NÃO VERIFICADO de ponta a ponta**: a reprodução limpa da Fase R
+(faseR_f2) cobriu só a extração de 2026T1–T2 e as tabelas de `agregacoes_pnadc`. O teste `tests/test_reproduzir.py`
+garante que todo script de `src/ingestion`, `src/processing` e `src/auditoria` está aqui, ou classificado como
+biblioteca ou ferramenta manual (com o motivo).
+
+Requisitos fora do `requirements.lock` (marcados em cada passo):
+  - 7-Zip (`7z` no PATH, ou em C:\\Program Files\\7-Zip): RAIS (`faseR_f3_rais agregar`).
+  - venv separado `~/.venvs/r8_datasus` com pyreaddbc (Desvio 39): `datasus_f5`, `datasus_f6`.
+  - `curl` do sistema: `inep_f5`.
+  - `requirements-reimpl.txt` (Polars) num venv separado: reimplementação independente R8.1.6 (ferramenta manual).
+"""
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+
+
+@dataclass(frozen=True)
+class Passo:
+    modulo: str                       # pacote.módulo (relativo a src)
+    args: tuple[str, ...] = ()
+    requer: tuple[str, ...] = ()      # requisitos fora do lock: "7z", "venv_datasus", "curl"
+    nota: str = ""
+    sem_m: bool = False               # roda como arquivo (python -I -X utf8 src/...py <raiz>), não com -m
+
+
+@dataclass(frozen=True)
+class Etapa:
+    numero: int
+    nome: str
+    passos: tuple[Passo, ...] = field(default_factory=tuple)
+
+
+P = Passo
+ETAPAS: tuple[Etapa, ...] = (
+    Etapa(1, "Microdados PNAD Contínua (FTP do IBGE)", (
+        P("ingestion.extrator_pnadc", (), (), "trimestral 2012T1–2026T2 (teto da série; --ate muda)"),
+        P("ingestion.extrator_pnadc", ("--pesos-replicados",), (),
+          "V1028001–200 → pnadc_extraido_v2/pesos_replicados (IC da C1, réplicas da Fase R)"),
+        P("ingestion.extrator_pnadc_visita_anual", (), (), "anual, Visita 1"),
+        P("ingestion.extrator_pnadc_visita_anual", ("--visita", "5", "--anos", "2020", "2021"), ()),
+        P("ingestion.pnadc_visita1_replicados", ("--anos", "2019", "2024"), ()),
+        P("ingestion.extrator_pnadc_f5", ("--modulo", "trimestre2"), (), "Fase 5"),
+        P("ingestion.extrator_pnadc_f5", ("--modulo", "visita5"), (), "Fase 5"),
+        P("ingestion.pnad_anual", (), (), "PNAD anual 2002–2015 (T)"),
+        P("ingestion.pnad2014_mobilidade", (), ()),
+        P("ingestion.baixar_deflator", (), (), "mantém o deflator versionado (base 2026T2); --atualizar rebaseia tudo"),
+        P("ingestion.linhas_pobreza_ppc", (), ()),
+        P("ingestion.manifest", ("verificar",), (), "confere data/raw contra o MANIFEST (código ≠ 0 se divergir)"),
+    )),
+    Etapa(2, "Fontes externas (Censo 2022, INEP, SAEB, DATASUS)", (
+        P("ingestion.censo_2022", (), ()),
+        P("ingestion.censo_superior_painel", (), ()),
+        P("ingestion.externos_educacao", (), ()),
+        P("ingestion.inep_f5", (), ("curl",)),
+        P("ingestion.datasus_f5", (), ("venv_datasus",), "Desvio 39: venv separado", sem_m=True),
+        P("ingestion.datasus_f6", (), ("venv_datasus",), "reextrai dos .dbc da Fase 5 (confere SHA-256)", sem_m=True),
+    )),
+    Etapa(3, "Tabelas PNAD Contínua (data/processed)", (
+        P("processing.agregacoes_pnadc", (), (), "~1h30"),
+        P("processing.analise_causal_cotas", (), ()),
+        P("processing.agregacoes_habitacao", (), ()),
+        P("processing.checagem_robustez_hiato", (), ()),
+        P("processing.tabela_crescimento", (), ()),
+    )),
+    Etapa(4, "Blocos das Ondas 1–6", (
+        P("processing.sensibilidade_populacao", (), (), "Onda 1: S e F"),
+        P("processing.bloco_t", (), (), "Onda 1: T"),
+        P("processing.bloco_a", (), (), "Onda 1: A"),
+        P("processing.bloco_s", (), (), "Onda 1: S0.3, S1.3–S1.5"),
+        P("processing.bloco_b", (), (), "Onda 2: B"),
+        P("processing.bloco_c", (), (), "Onda 2: C"),
+        P("processing.bloco_d", (), (), "Onda 3: D"),
+        P("processing.bloco_d_estrutura", (), (), "Onda 3: D3–D6"),
+        P("processing.bloco_eh", (), (), "Onda 4: E, H"),
+        P("processing.bloco_eh_externos", (), (), "Onda 4: INEP, SAEB, POF"),
+        P("processing.bloco_g", (), (), "Onda 5: G (Censo da Educação Superior)"),
+        P("processing.bloco_integracao", (), (), "Onda 6: Censo 2022, I, H4"),
+    )),
+    Etapa(5, "Gráficos e decks", (
+        P("processing.graficos_fase1"), P("processing.graficos_arvore"), P("processing.graficos_extremos"),
+        P("processing.graficos_aprofundamentos"), P("processing.graficos_causal_cotas"),
+        P("processing.graficos_onda1"), P("processing.graficos_onda2"), P("processing.graficos_onda3"),
+        P("processing.graficos_onda4"), P("processing.graficos_onda5"), P("processing.graficos_onda6"),
+        P("processing.precisao_graficos", (), (), "gera verificacoes_fase8.md (IC/asterisco dos gráficos)"),
+        P("processing.apresentacao_arvore", (), (), "docs/Datahub_Racial_Brasil_ARVORE.pptx"),
+        P("processing.apresentacao_final", ("--publicar",), (), "deck publicado docs/Datahub_Racial_Brasil_Fase1.pptx"),
+    )),
+    Etapa(6, "Auditoria do Rumo ao 8 (Fases 1–6)", (
+        P("auditoria.r8_quebra", (), (), "R8.1.3"), P("auditoria.r8_registro", (), (), "R8.1.4"),
+        P("auditoria.r8_replicados", ("extrair", "2012", "1", "2019", "4", "2026", "2"), ()),
+        P("auditoria.r8_replicados", ("comparar", "2012", "1", "2019", "4", "2026", "2"), ()),
+        P("auditoria.r8_f2_series", ("tudo",), ()), P("auditoria.r8_f2_renda", ("tudo",), ()),
+        P("auditoria.r8_f2_painel", ("tudo",), ()), P("auditoria.r8_f2_indigena", ("tudo",), ()),
+        P("auditoria.r8_f2_comp", (), ()), P("auditoria.r8_f2_v4033", (), ()),
+        P("auditoria.r8_f2_c1", (), (), "C1: faixa e cenários da manchete"),
+        P("auditoria.r8_f211_regime", ("tudo",), ()), P("auditoria.r8_f211_verif", (), ()),
+        P("auditoria.r8_f2_verif", (), ()), P("auditoria.r8_f2_relatorio"),
+        P("auditoria.r8_f3_supressao_inventario"), P("auditoria.r8_f3_regenera_supressao", (), ()),
+        P("auditoria.r8_f3_supressao_antes_depois", (), (), "precisa da cópia _legado/pre_supressao_fase3"),
+        P("auditoria.r8_f3_ppml", (), ()), P("auditoria.r8_f3_pretrat", (), ()),
+        P("auditoria.r8_f3_d44", (), ()), P("auditoria.r8_f3_h42", (), ()),
+        P("auditoria.r8_f3_i1", (), ()), P("auditoria.r8_f3_pof", ("--correspondencia",), ()),
+        P("auditoria.r8_f3_pof", (), ()), P("auditoria.r8_f3_saeb", (), ()),
+        P("auditoria.r8_f3_verif", (), ()), P("auditoria.r8_f3_relatorio"),
+        P("auditoria.r8_f4_g1"), P("auditoria.r8_f4_cs"), P("auditoria.r8_f4_dose"), P("auditoria.r8_f4_g4"),
+        P("auditoria.r8_f4_verif"), P("auditoria.r8_f4_relatorio"),
+        P("auditoria.r8_f5_qualidade_raca", (), ()), P("auditoria.r8_f5_tabnet", (), ()),
+        *(P(f"auditoria.r8_f5_{e}", (), ()) for e in ("ef1", "ef1_verif", "ef2", "ef2_verif", "ef3",
+                                                                  "ef3_verif", "ef4", "ef4_verif", "ef43", "ef43_verif",
+                                                                  "ef5", "ef5_verif", "ef6", "ef6_verif", "ef7",
+                                                                  "ef7_verif", "ef8", "ef8_verif")),
+        P("auditoria.r8_f5_fichas"), P("auditoria.r8_f5_relatorio"),
+        P("auditoria.r8_f6_qualidade", (), ("venv_datasus",)), P("auditoria.r8_f6_qualidade_verif"),
+        *(P(f"auditoria.r8_f6_{e}") for e in ("hb0", "hb0_verif", "hb1", "hb1_verif", "hb2", "hb2_verif", "hb3",
+                                              "hb3_verif", "sa1", "sa1_verif", "sa2", "sa2_verif", "sa3", "sa3_verif",
+                                              "vi1", "vi1_verif", "vi2", "vi2_verif")),
+        P("auditoria.r8_f6_fichas"), P("auditoria.r8_f6_relatorio"),
+    )),
+    Etapa(7, "Fase 8 (publicação) e registros", (
+        P("auditoria.r8_f8_c5_t4", ("--classificar",)), P("auditoria.r8_f8_c5_t4"),
+        P("auditoria.r8_f8_c5_t3", (), (), "", sem_m=True),
+        P("auditoria.r8_f8_status"), P("auditoria.r8_f8_decisoes"), P("auditoria.r8_f8_changelog"),
+        P("auditoria.r8_f8_estado_atual"), P("auditoria.r8_f8_relatorio"),
+        P("auditoria.checagem_parquets"), P("auditoria.inventario_parquets"),
+    )),
+    Etapa(8, "Fase R e Roteiro 2", (
+        P("auditoria.faseR_replicados", (), ()), P("auditoria.faseR_replicados", ("--relatorio",)),
+        P("auditoria.faseR_d1_shapley", (), (), "~40 min"),
+        P("auditoria.faseR_d1_shapley", ("--domestico-dividido",), (), "~40 min"),
+        P("auditoria.faseR_g1_boot"), P("auditoria.faseR_passo3b"),
+        P("auditoria.faseR_f1_tendencia", (), ()), P("auditoria.faseR_f1_c1", (), ()),
+        P("auditoria.faseR_f1_ef42", (), ()), P("auditoria.faseR_f1_deflator", (), ()),
+        P("auditoria.faseR_f1_relatorio"),
+        P("auditoria.faseR_f2_reproducao", ("--relatorio",), (), "a comparação exige um clone limpo (ferramenta)"),
+        P("auditoria.faseR_f3_rais", ("baixar", "2019", "2022"), ()),
+        P("ingestion.manifest", ("rais",), (), "seção da RAIS no MANIFEST, dos _fonte.json do download"),
+        P("auditoria.faseR_f3_rais", ("agregar", "2019", "2022"), ("7z",)),
+        P("auditoria.faseR_f3_rais", ("pnadc",), ()), P("auditoria.faseR_f3_rais", ("resultado",)),
+        P("auditoria.faseR_f4_benchmark", (), (), "grava também faseR_f4_benchmark_entrada.csv"),
+        P("auditoria.faseR_f4_honestdid"), P("auditoria.faseR_f4_honestdid", ("--relatorio",)),
+        P("auditoria.faseR2_r21_quebra", (), ()), P("auditoria.faseR2_r21_quebra", ("--relatorio",)),
+        P("auditoria.faseR2_r22_flci"), P("auditoria.faseR2_r22_flci", ("--relatorio",)),
+        P("auditoria.faseR2_d80_data"), P("auditoria.faseR2_d80_data", ("--relatorio",)),
+        P("auditoria.faseR_numeros_readme", (), (), "imprime os números do README (conferidos por teste)"),
+    )),
+)
+
+# Importados por outros módulos; não rodam sozinhos.
+BIBLIOTECAS = {"auditoria.__init__", "auditoria.r8_f2_base", "processing.c5_graficos"}
+
+# Rodam à mão, com argumento ou ambiente próprio; não geram tabela publicada sozinhos.
+FERRAMENTAS = {
+    "processing.apresentacao_fase1": "deck antigo, em outro formato; não sobrescreve o publicado",
+    "auditoria.antes_depois": "compara com uma pasta de _legado (argumento)",
+    "auditoria.proveniencia": "consulta a proveniência de um commit (argumento)",
+    "auditoria.regenerar_tabela": "regenera uma tabela pelo nome (argumento)",
+    "auditoria.validacao_cv": "validação pontual de CV de um trimestre (argumento)",
+    "auditoria.r8_comparar": "compara a reimplementação Polars (pastas como argumento)",
+    "auditoria.r8_reimpl": "reimplementação independente R8.1.6: venv separado com requirements-reimpl.txt",
+    "auditoria.r8_ic_convencoes": "R8.1.6: venv da reimplementação; parquet antigo como argumento",
+    "auditoria.r8_theil_defs": "R8.1.6: venv da reimplementação",
+    "auditoria.r8_f8_d76_a6": "antes/depois do Desvio 76 (pasta com os parquets anteriores como argumento)",
+    "auditoria.r8_f8_lint": "lint de frases proibidas; roda no pytest (tests/test_frases_proibidas.py)",
+}
+
+
+def todos_os_scripts() -> set[str]:
+    return {f"{p.parent.name}.{p.stem}" for d in ("ingestion", "processing", "auditoria")
+            for p in (RAIZ / "src" / d).glob("*.py")}
+
+
+def comando(p: Passo) -> list[str]:
+    if p.sem_m:
+        alvo = str(Path("src") / (p.modulo.replace(".", "/") + ".py"))
+        exe = "~/.venvs/r8_datasus/Scripts/python.exe" if "venv_datasus" in p.requer else sys.executable
+        return [exe, "-I", "-X", "utf8", alvo, str(RAIZ), *p.args]
+    return [sys.executable, "-m", f"src.{p.modulo}", *p.args]
+
+
+def plano(etapas=None) -> str:
+    L = []
+    for e in ETAPAS:
+        if etapas and e.numero not in etapas:
+            continue
+        L.append(f"\n## Etapa {e.numero} — {e.nome}")
+        for p in e.passos:
+            req = f"  [{', '.join(p.requer)}]" if p.requer else ""
+            nota = f"  # {p.nota}" if p.nota else ""
+            L.append("  " + " ".join(["python"] + comando(p)[1:]) + req + nota)
+    L.append("\nBibliotecas (não rodam sozinhas): " + ", ".join(sorted(BIBLIOTECAS)))
+    L.append("Ferramentas manuais:\n" + "\n".join(f"  {k}: {v}" for k, v in sorted(FERRAMENTAS.items())))
+    return "\n".join(L)
+
+
+def executar(etapas=None) -> int:
+    for e in ETAPAS:
+        if etapas and e.numero not in etapas:
+            continue
+        for p in e.passos:
+            if "venv_datasus" in p.requer:
+                print(f"[pulado: venv separado — rode à mão] {' '.join(comando(p))}", flush=True)
+                continue
+            cmd = comando(p)
+            print(f"[etapa {e.numero}] {' '.join(cmd)}", flush=True)
+            r = subprocess.run(cmd, cwd=RAIZ)
+            if r.returncode != 0:
+                print(f"ERRO (código {r.returncode}) em {p.modulo}; parado.", file=sys.stderr)
+                return r.returncode
+    return 0
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--executar", action="store_true")
+    ap.add_argument("--etapas", type=int, nargs="+")
+    a = ap.parse_args()
+    if a.executar:
+        sys.exit(executar(a.etapas))
+    print(plano(a.etapas))

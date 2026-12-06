@@ -1,0 +1,105 @@
+"""Conferência e manutenção de `data/raw/MANIFEST.md` (Desvio 83; achados C5 e C6 da R2.3).
+
+O inventário de 01/11/2026 foi gerado por um script que não foi versionado. Este módulo não o recria; ele:
+  verificar   recalcula o SHA-256 de cada item do MANIFEST que existe em `data/raw` (arquivo; partição parquet pela
+              fórmula de `sha_particao`, calibrada na Fase R F2) e compara.
+              Código de saída ≠ 0 se algum item presente diverge. Itens ausentes (apagados ou em outra máquina) são
+              listados, não falham.
+  rais        (re)escreve a seção da RAIS (Fase R, F3) a partir de `data/raw/externos/rais/<ano>/_fonte.json`
+              (URL, bytes, SHA-256 e MDTM gravados no download), entre os marcadores `<!-- rais:inicio/fim -->`.
+
+Uso:
+    python -m src.ingestion.manifest verificar [--so <prefixo>]
+    python -m src.ingestion.manifest rais
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[2]
+RAW = RAIZ / "data" / "raw"
+MANIFEST = RAW / "MANIFEST.md"
+INICIO, FIM = "<!-- rais:inicio -->", "<!-- rais:fim -->"
+LINHA = re.compile(r"^\| (?P<item>[^|]+?) \| (?P<tipo>arquivo|partição parquet) \|.*?`(?P<sha>[0-9a-f]{64})`")
+
+
+def sha_arquivo(p: Path) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def sha_particao(d: Path, raw: Path = RAW, excluir=("_fonte.json",)) -> str:
+    """Fórmula do MANIFEST (a mesma de `faseR_f2_reproducao.hash_particao`): linhas `relativo-a-data/raw<TAB>sha256\\n`
+    de cada arquivo, em ordem; o `_fonte.json` (gravado pelo extrator só desde 13/10/2026) fica fora."""
+    fs = sorted(f for f in d.rglob("*") if f.is_file() and f.name not in excluir)
+    return hashlib.sha256("".join(f"{f.relative_to(raw).as_posix()}\t{sha_arquivo(f)}\n" for f in fs).encode()).hexdigest()
+
+
+def itens(texto: str) -> list[dict]:
+    """Linhas do inventário no formato de 8 colunas (Item | Tipo | Arquivos | Bytes | Data | Versão | SHA-256 | URL).
+    Linhas com outro número de colunas (ex.: `rendimento_compl`, cujo SHA-256 é o do zip de origem) ficam de fora."""
+    out = []
+    for linha in texto.splitlines():
+        m = LINHA.match(linha)
+        if m and linha.count("|") == 9:
+            out.append(m.groupdict() | {"item": m["item"].strip()})
+    return out
+
+
+def verificar(prefixo: str = "") -> int:
+    res = {"igual": [], "igual (com _fonte.json)": [], "diferente": [], "ausente": []}
+    for it in itens(MANIFEST.read_text(encoding="utf-8")):
+        if not it["item"].startswith(prefixo):
+            continue
+        alvo = RAW / it["item"]
+        if not alvo.exists():
+            res["ausente"].append(it["item"]); continue
+        if it["tipo"] != "partição parquet":
+            res["igual" if sha_arquivo(alvo) == it["sha"] else "diferente"].append(it["item"]); continue
+        # partições registradas depois que o extrator passou a gravar _fonte.json entraram no hash com ele
+        if sha_particao(alvo) == it["sha"]:
+            res["igual"].append(it["item"])
+        elif sha_particao(alvo, excluir=()) == it["sha"]:
+            res["igual (com _fonte.json)"].append(it["item"])
+        else:
+            res["diferente"].append(it["item"])
+    for k, v in res.items():
+        print(f"{k}: {len(v)}")
+    for i in res["diferente"]:
+        print(f"  DIFERENTE: {i}")
+    return 1 if res["diferente"] else 0
+
+
+def secao_rais() -> str:
+    L = [INICIO, "## RAIS, vínculos (PDET/MTE, FTP) — Fase R, F3 (gerado por `python -m src.ingestion.manifest rais`)", "",
+         "Hashes gravados no download por `faseR_f3_rais baixar`; os .7z ficam em `externos/rais/<ano>/`.", "",
+         "| Arquivo | URL | Bytes | SHA-256 | MDTM (servidor) |", "|---|---|---|---|---|"]
+    for f in sorted(RAW.glob("externos/rais/*/_fonte.json")):
+        ano = f.parent.name
+        for nome, x in sorted(json.loads(f.read_text(encoding="utf-8")).items()):
+            L.append(f"| externos/rais/{ano}/{nome} | {x['url']} | {x['bytes']} | `{x['sha256']}` | {x.get('mdtm', '')} |")
+    return "\n".join(L + [FIM])
+
+
+def rais() -> None:
+    t = MANIFEST.read_text(encoding="utf-8")
+    nova = secao_rais()
+    t = (t.split(INICIO)[0] + nova + t.split(FIM)[1]) if INICIO in t else (t.rstrip("\n") + "\n\n" + nova + "\n")
+    MANIFEST.write_text(t, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["verificar"]:
+        so = sys.argv[sys.argv.index("--so") + 1] if "--so" in sys.argv else ""
+        raise SystemExit(verificar(so))
+    if sys.argv[1:2] == ["rais"]:
+        rais(); print(secao_rais())
+        raise SystemExit(0)
+    print(__doc__); raise SystemExit(2)

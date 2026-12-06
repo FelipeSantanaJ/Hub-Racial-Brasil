@@ -17,6 +17,7 @@ import ftplib
 import hashlib
 import json
 import re
+import shutil
 import socket
 import subprocess
 import sys
@@ -33,7 +34,9 @@ RAIZ = Path(__file__).resolve().parents[2]
 DIR = RAIZ / "data" / "raw" / "externos" / "rais"
 AUD = RAIZ / "docs" / "auditoria"
 FTP, BASE = "ftp.mtps.gov.br", "/pdet/microdados/RAIS"
-SETE_ZIP = r"C:\Program Files\7-Zip\7z.exe"
+# 7-Zip: no PATH (`7z`/`7za`) ou no caminho padrão do Windows (Desvio 83, achado C4 da R2.3)
+SETE_ZIP = (shutil.which("7z") or shutil.which("7za")
+            or next((c for c in (r"C:\Program Files\7-Zip\7z.exe",) if Path(c).exists()), None))
 ANOS = (2019, 2020, 2021, 2022)
 ANOS_RAIS = (2019, 2022)   # escopo reduzido (ficha FR3, decisão do Felipe de 27/11/2026)
 RACA = {"2": "Branca", "4": "Preta", "8": "Parda", "1": "Indígena", "6": "Amarela", "9": "Não identificado", "-1": "Ignorado"}
@@ -87,6 +90,8 @@ def agregar(ano: int) -> pd.DataFrame:
     partes = []
     for z in sorted((DIR / str(ano)).glob("RAIS_VINC_PUB_*.7z")):
         with tempfile.TemporaryDirectory(dir=DIR) as tmp:
+            if SETE_ZIP is None:
+                raise RuntimeError("7-Zip não encontrado: instale-o (7z no PATH) para extrair a RAIS")
             subprocess.run([SETE_ZIP, "e", "-y", f"-o{tmp}", str(z)], check=True, capture_output=True)
             txt = [p for p in Path(tmp).iterdir() if p.suffix.lower() in (".txt", ".csv", "")][0]
             cols = duckdb.sql(f"select * from read_csv('{txt.as_posix()}', delim=';', header=true, all_varchar=true, "

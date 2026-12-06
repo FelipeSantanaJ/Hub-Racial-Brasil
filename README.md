@@ -354,7 +354,16 @@ conteudo/            # SUPERSEDED (histórico): conteúdo é gerido fora do repo
 
 ## Como reproduzir
 
-Requisitos: Python 3.12, ~15 GB de download do FTP do IBGE e ~2 GB livres depois da extração.
+Requisitos: Python 3.12, ~15 GB de download do FTP do IBGE e ~2 GB livres depois da extração. Fora do
+`requirements.lock`: 7-Zip (RAIS), `curl` (INEP), um venv separado com `pyreaddbc` (DATASUS, Desvio 39) e, só para a
+reimplementação independente R8.1.6, um venv com `requirements-reimpl.txt` (Polars).
+
+**Roteiro completo** (ingestão, tabelas, blocos, gráficos, decks e todas as auditorias, na ordem e com as flags):
+`python -m src.reproduzir` lista o plano; `python -m src.reproduzir --executar [--etapas N ...]` roda e para no
+primeiro erro. A ordem é a das fases em que cada passo foi rodado e não foi verificada de ponta a ponta. O extrator
+confere o nome e o SHA-256 de cada zip contra `data/raw/pnadc_zips.csv` (zip republicado pelo IBGE → falha, salvo
+`--aceitar-nova-versao`) e sai com código ≠ 0 se algum trimestre falhar; `python -m src.ingestion.manifest verificar`
+confere `data/raw` contra o MANIFEST. Os comandos principais:
 
 ```bash
 python -m venv .venv
@@ -380,8 +389,8 @@ python -m src.processing.graficos_extremos
 python -m src.processing.graficos_aprofundamentos
 python -m src.processing.graficos_causal_cotas
 python -m src.processing.apresentacao_arvore      # docs/Datahub_Racial_Brasil_ARVORE.pptx (só a árvore)
-python -m src.processing.apresentacao_final       # deck publicado: grava docs/Datahub_Racial_Brasil_Fase1_v7.pptx;
-                                                  # renomear para docs/Datahub_Racial_Brasil_Fase1.pptx
+python -m src.processing.apresentacao_final --publicar   # deck publicado docs/Datahub_Racial_Brasil_Fase1.pptx
+                                                  # (sem --publicar grava a revisão _v7, sem sobrescrever)
 # (apresentacao_fase1 gera um deck antigo, em outro formato; NÃO sobrescreve o publicado à toa)
 python -m src.processing.sensibilidade_populacao  # Onda 1: Blocos S e F (sensibilidade P1–P5, composição, heaping)
 python -m src.processing.bloco_t                  # Onda 1: Bloco T (T1–T4, PNAD anual)

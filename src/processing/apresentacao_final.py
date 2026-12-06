@@ -28,6 +28,7 @@ MANIFESTO = A.MANIFESTO
 # Datahub_Racial_Brasil_Fase1.pptx publicado.
 VERSAO = "v7"
 DESTINO = REPO_ROOT / "docs" / f"Datahub_Racial_Brasil_Fase1_{VERSAO}.pptx"
+PUBLICADO = REPO_ROOT / "docs" / "Datahub_Racial_Brasil_Fase1.pptx"   # --publicar grava aqui (Desvio 83, achado C12)
 
 # ---- "Outras análises": curadoria do que continua (sem Preta/Parda, sem o que a
 # árvore já cobre). (título da seção, nota, [(arquivo, legenda), ...]) ---------- #
@@ -296,4 +297,7 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    if "--publicar" in sys.argv:
+        DESTINO = PUBLICADO
     main()

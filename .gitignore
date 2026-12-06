@@ -2,6 +2,7 @@
 # Exceção: o inventário data/raw/MANIFEST.md (fonte, data, tamanho, SHA-256) é versionado.
 data/raw/*
 !data/raw/MANIFEST.md
+!data/raw/pnadc_zips.csv
 
 # Python
 __pycache__/

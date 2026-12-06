@@ -1,0 +1,11 @@
+# Reimplementação independente R8.1.6 (src/auditoria/r8_reimpl.py, r8_ic_convencoes.py, r8_theil_defs.py):
+# venv SEPARADO, sem o pacote src (Desvio 83, achado C3 da R2.3). Polars na versão registrada na ficha R8.1.6
+# (rodada de 02/11/2026; a versão existe no PyPI, conferido em 06/12/2026); numpy, pyarrow e scipy nas versões do
+# requirements.lock. NÃO VERIFICADO: instalação deste arquivo num venv novo.
+#   python -m venv ~/.venvs/r8_reimpl
+#   ~/.venvs/r8_reimpl/Scripts/pip install -r requirements-reimpl.txt
+#   ~/.venvs/r8_reimpl/Scripts/python -I -X utf8 src/auditoria/r8_reimpl.py <raiz_do_repo> r8_out
+polars==2.1.0
+numpy==2.5.2
+pyarrow==25.0.1
+scipy==1.18.1

@@ -8,11 +8,18 @@ a v1 em data/raw/pnadc_extraido/ é preservada).
 Idempotente: um trimestre já processado (marcador _SUCCESS) é pulado. Pode ser
 reexecutado a qualquer momento para só buscar trimestres novos.
 
+Versão do microdado (Desvio 83, achados C2 e C11 da R2.3): cada zip baixado tem nome e SHA-256 conferidos contra o
+registro versionado `data/raw/pnadc_zips.csv`. Zip diferente do registrado (o IBGE republicou) → o trimestre falha, a
+menos que se passe `--aceitar-nova-versao` (aí o registro é atualizado). Trimestre sem registro → registrado no
+download. Qualquer trimestre que não termine "ok"/"já processado" faz o processo sair com código ≠ 0.
+
 Uso:
     python -m src.ingestion.extrator_pnadc                  # série completa 2012-atual
     python -m src.ingestion.extrator_pnadc --ano-inicial 2026 --ano-final 2026
 """
 import argparse
+import csv
+import hashlib
 import json
 import os
 import re
@@ -131,14 +138,15 @@ def baixar_arquivo(url: str, destino: Path, tentativas: int = 4) -> Path:
 
 
 ARQUIVO_FONTE = "_fonte.json"
-COLUNAS_FONTE = ["arquivo_zip", "last_modified_servidor", "tamanho_bytes", "url"]
+COLUNAS_FONTE = ["arquivo_zip", "last_modified_servidor", "tamanho_bytes", "url", "sha256"]
 
 
 def info_remota(url: str) -> dict:
     """Nome, `Last-Modified` e tamanho do arquivo no servidor (HEAD), para registrar QUAL
     publicação do IBGE foi extraída (R15 da auditoria Rodada 2: a versão dos microdados só
     era conhecida por inferência). Falha de rede não interrompe a extração: vira None."""
-    info = {"arquivo_zip": url.split("/")[-1], "url": url, "last_modified_servidor": None, "tamanho_bytes": None}
+    info = {"arquivo_zip": url.split("/")[-1], "url": url, "last_modified_servidor": None, "tamanho_bytes": None,
+            "sha256": None}   # preenchido depois do download (conferir_versao)
     try:
         r = requests.head(url, headers=HEADERS, timeout=60, allow_redirects=True)
         r.raise_for_status()
@@ -163,13 +171,60 @@ def ler_fonte(particao_dir: Path) -> dict:
     return {c: info.get(c) for c in COLUNAS_FONTE}
 
 
+REGISTRO_ZIPS = REPO_ROOT / "data" / "raw" / "pnadc_zips.csv"   # versionado (exceção no .gitignore)
+CAMPOS_REGISTRO = ["ano", "trimestre", "arquivo_zip", "sha256", "tamanho_bytes", "situacao"]
+
+
+def ler_registro() -> dict[tuple[int, int], dict]:
+    if not REGISTRO_ZIPS.exists():
+        return {}
+    with open(REGISTRO_ZIPS, encoding="utf-8", newline="") as f:
+        return {(int(r["ano"]), int(r["trimestre"])): r for r in csv.DictReader(f)}
+
+
+def gravar_registro(reg: dict[tuple[int, int], dict]) -> None:
+    with open(REGISTRO_ZIPS, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CAMPOS_REGISTRO, lineterminator="\n")
+        w.writeheader()
+        for k in sorted(reg):
+            w.writerow({c: reg[k].get(c, "") for c in CAMPOS_REGISTRO})
+
+
+def sha256_arquivo(caminho: Path) -> str:
+    h = hashlib.sha256()
+    with open(caminho, "rb") as f:
+        for bloco in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloco)
+    return h.hexdigest()
+
+
+class VersaoDiferente(RuntimeError):
+    pass
+
+
+def conferir_versao(ano: int, trimestre: int, nome_zip: str, caminho: Path, aceitar_nova: bool) -> str:
+    """Confere o zip baixado contra o registro; registra se ainda não houver entrada. Devolve o SHA-256."""
+    sha = sha256_arquivo(caminho)
+    reg = ler_registro()
+    atual = reg.get((ano, trimestre))
+    # o nome do zip traz a data da publicação; nome diferente = republicação, mesmo sem SHA registrado
+    if atual and (atual["arquivo_zip"] != nome_zip or (atual.get("sha256") and atual["sha256"] != sha)):
+        if not aceitar_nova:
+            raise VersaoDiferente(
+                f"{ano}T{trimestre}: o FTP tem {nome_zip} ({sha[:12]}…), o registro tem {atual['arquivo_zip']} "
+                f"({atual['sha256'][:12]}…). Use --aceitar-nova-versao para trocar (e regenere as tabelas).")
+    if not atual or not atual.get("sha256") or aceitar_nova:
+        reg[(ano, trimestre)] = {"ano": ano, "trimestre": trimestre, "arquivo_zip": nome_zip, "sha256": sha,
+                                 "tamanho_bytes": caminho.stat().st_size,
+                                 "situacao": f"registrado no download de {time.strftime('%Y-%m-%d')}"}
+        gravar_registro(reg)
+    return sha
+
+
 def encontrar_zip_trimestre(ano: int, trimestre: int) -> str | None:
-    """Procura, na pasta do ano, o zip de dados do trimestre."""
+    """Procura, na pasta do ano, o zip de dados do trimestre. Falha de rede sobe como erro (não vira "indisponível")."""
     url_ano = f"{BASE_URL}/{ano}/"
-    try:
-        arquivos = listar_diretorio(url_ano)
-    except Exception:
-        return None
+    arquivos = listar_diretorio(url_ano)
     padrao = re.compile(rf"^PNADC_{trimestre:02d}{ano}.*\.zip$", re.IGNORECASE)
     candidatos = sorted(a for a in arquivos if padrao.match(a))
     return url_ano + candidatos[-1] if candidatos else None
@@ -241,7 +296,7 @@ def montar_colspecs(layout: pd.DataFrame, variaveis_desejadas: list[str] | None)
     return colspecs, nomes, dtypes
 
 
-def processar_trimestre(ano: int, trimestre: int, colspecs, nomes_colunas, dtypes) -> str:
+def processar_trimestre(ano: int, trimestre: int, colspecs, nomes_colunas, dtypes, aceitar_nova: bool = False) -> str:
     """Baixa e converte um trimestre para Parquet particionado. Idempotente via marcador _SUCCESS."""
     particao_dir = OUTPUT_DIR / f"ano={ano}" / f"trimestre={trimestre}"
     marcador = particao_dir / "_SUCCESS"
@@ -256,6 +311,7 @@ def processar_trimestre(ano: int, trimestre: int, colspecs, nomes_colunas, dtype
     destino_zip = RAW_TMP_DIR / nome_zip
     fonte = info_remota(url_zip)
     baixar_arquivo(url_zip, destino_zip)
+    fonte["sha256"] = conferir_versao(ano, trimestre, nome_zip, destino_zip, aceitar_nova)
 
     pasta_extraida = RAW_TMP_DIR / f"extraido_{ano}_{trimestre}"
     pasta_extraida.mkdir(parents=True, exist_ok=True)
@@ -318,7 +374,8 @@ def processar_trimestre(ano: int, trimestre: int, colspecs, nomes_colunas, dtype
 TETO_PADRAO = (2026, 2)
 
 
-def main(ano_inicial: int, ano_final: int, pesos_replicados: bool = False, ate: tuple[int, int] = TETO_PADRAO) -> None:
+def main(ano_inicial: int, ano_final: int, pesos_replicados: bool = False, ate: tuple[int, int] = TETO_PADRAO,
+         aceitar_nova: bool = False) -> int:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     RAW_TMP_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -333,7 +390,7 @@ def main(ano_inicial: int, ano_final: int, pesos_replicados: bool = False, ate: 
     resultados = []
     for ano, trimestre in tqdm(combinacoes, desc="Trimestres PNAD Contínua"):
         try:
-            status = processar_trimestre(ano, trimestre, colspecs, nomes_colunas, dtypes)
+            status = processar_trimestre(ano, trimestre, colspecs, nomes_colunas, dtypes, aceitar_nova)
         except Exception as e:
             status = f"ERRO: {e}"
         resultados.append({"ano": ano, "trimestre": trimestre, "status": status,
@@ -356,6 +413,11 @@ def main(ano_inicial: int, ano_final: int, pesos_replicados: bool = False, ate: 
         resumo = resumo_novo
     resumo.to_csv(resumo_path, index=False)
     print(resumo)
+    falhas = resumo_novo[~resumo_novo.status.str.startswith(("ok", "já processado"))]
+    if len(falhas):
+        print(f"FALHA em {len(falhas)} trimestre(s):\n{falhas[['ano', 'trimestre', 'status']].to_string(index=False)}")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
@@ -366,6 +428,9 @@ if __name__ == "__main__":
                         help="também extrai V1028001..V1028200 (dataset separado)")
     parser.add_argument("--ate", default=f"{TETO_PADRAO[0]}T{TETO_PADRAO[1]}",
                         help="último trimestre a extrair, ex. 2026T2 (padrão: o da série publicada)")
+    parser.add_argument("--aceitar-nova-versao", action="store_true",
+                        help="aceita zip diferente do registrado em data/raw/pnadc_zips.csv e atualiza o registro")
     args = parser.parse_args()
     a, t = args.ate.upper().split("T")
-    main(args.ano_inicial, args.ano_final, args.pesos_replicados, (int(a), int(t)))
+    raise SystemExit(main(args.ano_inicial, args.ano_final, args.pesos_replicados, (int(a), int(t)),
+                          args.aceitar_nova_versao))

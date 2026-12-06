@@ -1,6 +1,6 @@
 # data/raw — MANIFEST
 
-Inventário de 01/11/2026 (Fase 0 do Rumo ao 8, tarefa 0.9), branch `rumo8/fase0`. Gerado por script; não editar à mão.
+Inventário de 01/11/2026 (Fase 0 do Rumo ao 8, tarefa 0.9), branch `rumo8/fase0`. Gerado em 01/11/2026 por um script que não foi versionado (achado C6 da R2.3). Desde o Desvio 83 (06/12/2026): conferido por `python -m src.ingestion.manifest verificar`; a seção da RAIS é gerada por `python -m src.ingestion.manifest rais`; a versão de cada zip da PNADC trimestral fica em `pnadc_zips.csv` (conferida pelo extrator). Não editar à mão.
 Arquivos avulsos: uma linha por arquivo. Datasets particionados (parquet por ano/trimestre): uma linha por partição; o hash da partição é SHA-256 sobre as linhas `caminho_relativo<TAB>sha256` de cada arquivo, em ordem.
 "data_local" é a data de modificação no disco (≈ data do download/extração), não a data de publicação.
 PNADC trimestral: os zips foram apagados após a extração; a versão indicada é o zip publicado hoje no FTP, que é o mesmo da extração [VERIFICADO por download e soma de V1028 em 2012T1 e 2026T2; INFERIDO para os demais pela data: extração 04/09/2026 > último Last-Modified 14/08/2026].
@@ -546,3 +546,26 @@ Baixados em 20/11/2026 por `src/ingestion/pnadc_visita1_replicados.py` (zip apag
 |---|---|---|---|---|
 | ano=2019/replicados.parquet | 226675858 | `e744e12755abc2981145db6ad94ff5456ac247c7f55551d2504be787e42b8db0` | 443790 | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Dados/PNADC_2019_visita1_20250822.zip; 193339990; f2350f5bd6799f2403c4a0b18b2efb3525594a60250b7ae189a892e87cad4d2e |
 | ano=2024/replicados.parquet | 206571197 | `5f4aede644a76850c8e1781c020555e27ac8cae105dad1444214407143ba776f` | 381815 | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/Dados/PNADC_2024_visita1_20251119.zip; 177508095; e6f631a6ecf55f16a486f12f56409be50ca522488ea52dd2b6446de3f63c8b52 |
+
+<!-- rais:inicio -->
+## RAIS, vínculos (PDET/MTE, FTP) — Fase R, F3 (gerado por `python -m src.ingestion.manifest rais`)
+
+Hashes gravados no download por `faseR_f3_rais baixar`; os .7z ficam em `externos/rais/<ano>/`.
+
+| Arquivo | URL | Bytes | SHA-256 | MDTM (servidor) |
+|---|---|---|---|---|
+| externos/rais/2019/RAIS_VINC_PUB_CENTRO_OESTE.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2019/RAIS_VINC_PUB_CENTRO_OESTE.7z | 224488639 | `35d780c327127d0df94ab222d478963b57784e709625da12dba3b43e1c74f53c` | 20260424185004 |
+| externos/rais/2019/RAIS_VINC_PUB_MG_ES_RJ.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2019/RAIS_VINC_PUB_MG_ES_RJ.7z | 530349639 | `a3b0e332aefdfb0593e1c3ebd705180f7cf057ba07aa3954d33ecca0e7a03f16` | 20260424185935 |
+| externos/rais/2019/RAIS_VINC_PUB_NORDESTE.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2019/RAIS_VINC_PUB_NORDESTE.7z | 385829294 | `6e22e9842339c99f412a622a4ef530ebee09f6e70665d0c1dd8f3d7f05e1105d` | 20260424185948 |
+| externos/rais/2019/RAIS_VINC_PUB_NORTE.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2019/RAIS_VINC_PUB_NORTE.7z | 123507782 | `7648de7a8bd9d146fe4f874adb5a90525961cd81bf01bc7cbc3a1d8b584323d9` | 20211217170029 |
+| externos/rais/2019/RAIS_VINC_PUB_SP.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2019/RAIS_VINC_PUB_SP.7z | 805974450 | `06328c1e4236c86ce1c3b6595e9568823c240f249f439ee06f506a4b2dbeddec` | 20260424190017 |
+| externos/rais/2019/RAIS_VINC_PUB_SUL.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2019/RAIS_VINC_PUB_SUL.7z | 502535667 | `c0ef21415c08a33ca86286c7f1a6068842bc47e55724542c52eae27bac835c1d` | 20260424190032 |
+| externos/rais/2020/RAIS_VINC_PUB_CENTRO_OESTE.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2020/RAIS_VINC_PUB_CENTRO_OESTE.7z | 223045956 | `874247a450ef883d1e4aeb8642e2d912cd81e5f5a218442b50f361ede8d200dc` | 20211220162742 |
+| externos/rais/2022/RAIS_VINC_PUB_CENTRO_OESTE.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2022/RAIS_VINC_PUB_CENTRO_OESTE.7z | 279182629 | `466e18284136c53a8a271933f56dd20ee0932b044283d8ee7125ada93815c3c4` | 20250812144657 |
+| externos/rais/2022/RAIS_VINC_PUB_MG_ES_RJ.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2022/RAIS_VINC_PUB_MG_ES_RJ.7z | 628291547 | `fcaee576c4b364d8c4e039ce7f27ac1619bccda3e434d36aae1f290d9bc991c0` | 20250812144301 |
+| externos/rais/2022/RAIS_VINC_PUB_NI.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2022/RAIS_VINC_PUB_NI.7z | 63071 | `5f49cb8614a6c2ff0edc0853910d009f36ff66225092595bc4508ceccb0a30ac` | 20250812144301 |
+| externos/rais/2022/RAIS_VINC_PUB_NORDESTE.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2022/RAIS_VINC_PUB_NORDESTE.7z | 462393275 | `943ca74e2dba77c3871a88cf9e41c65e90e6b04c7207b79723641dcca853a62b` | 20250812144355 |
+| externos/rais/2022/RAIS_VINC_PUB_NORTE.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2022/RAIS_VINC_PUB_NORTE.7z | 156214163 | `cd66982c95127ad412d28fdc463b9c007e7e8f95ef5d336640db67aeb4c90720` | 20250812144411 |
+| externos/rais/2022/RAIS_VINC_PUB_SP.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2022/RAIS_VINC_PUB_SP.7z | 947704550 | `0ffdc75b2076bc2c4afe3396559907a501a006a21f4401ed8d4a466539aa4d6d` | 20250812144555 |
+| externos/rais/2022/RAIS_VINC_PUB_SUL.7z | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/2022/RAIS_VINC_PUB_SUL.7z | 599471446 | `02b6baa6d3f749f53d5b272625f1cc8ab29e1cfa1bd840b1d2d42449e08ee2f1` | 20250812144815 |
+<!-- rais:fim -->
