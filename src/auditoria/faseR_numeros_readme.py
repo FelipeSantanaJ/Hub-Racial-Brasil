@@ -71,7 +71,29 @@ def numeros() -> dict[str, str]:
     import pandas as pd
     h = pd.read_parquet(RAIZ / "data" / "processed" / "hiato_racial.parquet").set_index(["ano", "trimestre"]).hiato_percentual
 
-    return {
+    # Desvio 82: frases do README alinhadas às fichas (Theil A4, RAIS FR3, E1, topo 10%, EF6, B5)
+    a4 = pd.read_parquet(RAIZ / "data" / "processed" / "a4_desigualdade_decomposicao.parquet").set_index(["ano", "trimestre"])
+    rais = [-float(x["delta_RAIS"]) for x in _linhas("faseR_f3_rais.csv")]   # delta_RAIS = queda; subida = −delta
+    e1 = pd.read_parquet(RAIZ / "data" / "processed" / "e1_escolarizacao_idade.parquet")
+    e1 = e1[e1.raca == "Branca − Negra"].set_index(["periodo", "indicador", "idade"]).estimativa
+    ef6 = {(x["ano"], x["grupo"]): float(x["razao_N_sobre_B"]) for x in _linhas("r8_f5_ef6_alto_retorno.csv")}
+    b5 = pd.read_parquet(RAIZ / "data" / "processed" / "b5_ciclo_tendencia.parquet")
+    b5 = b5[(b5.populacao == "P4") & (b5.comparacao == "Branca × Negra")].iloc[0]
+    t12 = r("topo10 % superior sem rateio", "Negra", "2012T1")
+    rec = "2025T3-2026T2"
+    extra = {
+        "theil_t": br(a4.theil_t_pct_entre[(2026, 2)]), "theil_l": br(a4.theil_l_pct_entre[(2026, 2)]),
+        "rais_sobe_min": br(min(rais)), "rais_sobe_max": br(max(rais)), "rais_n_espec": str(len(rais)),
+        "e1_etapa15": br(e1[(rec, "etapa_adequada", "15")], 0), "e1_etapa15_2012": br(e1[("2012", "etapa_adequada", "15")], 0),
+        "e1_freq1824_2012": br(e1[("2012", "frequenta", "18–24")]), "e1_freq1824": br(e1[(rec, "frequenta", "18–24")]),
+        "topo10_2012_sem": br(float(t12["valor"]), 0),
+        "topo10_var_comparavel": br(float(ts["valor"]) - float(t12["valor"]), 0),
+        "med_cine": br(ef6[("2023", "Medicina (CINE 0912, sensibilidade)")], 2),
+        "med_nome": br(ef6[("2023", "Medicina (E6: nome)")], 2),
+        "b5_coef": br(float(b5.coef_desocupacao)), "b5_lo": br(float(b5.ic_inferior)), "b5_hi": br(float(b5.ic_superior)),
+    }
+
+    return extra | {
         "t_medido": br(float(tm["t_pp"])),
         "adverso_t_medido": br(float(tm["queda_com_class_2012"])),
         "g5_L": br(float(g5["D_L"])), "g5_U": br(float(g5["D_U"])),

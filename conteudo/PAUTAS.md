@@ -38,7 +38,7 @@ Status de todas as pautas: ⏳ não iniciada (produção a partir de C3, fev/202
 | P18 | "Topo e base, por raça e gênero" | Topo 10%: Homem Branco R\$22.219 vs. Mulher Negra R\$8.710; base 10%: R\$943 vs. R\$378 | `ext_renda_raca_sexo_topo10.png`, `ext_renda_raca_sexo_base10.png` |
 | P07 | "O topo negro estudou mais. E aí?" | Superior completo no topo 10% negro: 38% → ~58%; no topo branco, ~83% | `topo10_escolaridade.png` |
 | P08 | "Quanto mais rico, maior a distância na escola" | Diferença de Superior completo: ~6 p.p. no Q1, ~32 p.p. no Q4 | `quartis_escolaridade.png` |
-| P25 | "Desigualdade entre raças ou dentro delas?" | Só ~7% da desigualdade total vem de diferença entre raças; Gini de Branca é maior porque a renda negra é comprimida perto da base — não "situação melhor" | `theil_decomposicao.png`, `gini_por_raca.png` |
+| P25 <!-- lint-ok: pauta histórica, superseded (conteúdo adiado para 2027 e fora do repositório) --> | "Desigualdade entre raças ou dentro delas?" | Só ~7% da desigualdade total vem de diferença entre raças; Gini de Branca é maior porque a renda negra é comprimida perto da base — não "situação melhor" | `theil_decomposicao.png`, `gini_por_raca.png` |
 
 ## Série "Trabalho"
 

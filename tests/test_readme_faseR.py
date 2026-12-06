@@ -30,6 +30,25 @@ def test_fim_de_2021():
     assert f"~{N['h_fim_2021']}% no fim de 2021" in README
 
 
+def test_d82_frases_alinhadas_as_fichas():
+    rn = " ".join(README.replace("\n> ", "\n").split())
+    esperadas = [
+        f"atribui {N['theil_t']}% da desigualdade total de renda à diferença entre as médias das raças "
+        f"({N['theil_l']}% pelo Theil L)",
+        f"ele sobe nas {N['rais_n_espec']} especificações (de {N['rais_sobe_min']} a {N['rais_sobe_max']} p.p.)",
+        f"a proporção na etapa adequada é {N['e1_etapa15']} p.p. maior entre as brancas ({N['e1_etapa15_2012']} p.p. em 2012)",
+        f"cresceu de {N['e1_freq1824_2012']} para {N['e1_freq1824']} p.p.",
+        f"de {N['topo10_2012_sem']}% para {N['topo10_sem_rateio'].split(',')[0]}%, +{N['topo10_var_comparavel']} p.p.",
+        f"razão {N['med_cine']}, Medicina pela CINE 0912; pelo nome do curso, a definição principal, a razão é {N['med_nome']}",
+        f"+{N['b5_coef']} p.p. por ponto de desocupação, IC {N['b5_lo']} a {N['b5_hi']}, descontada a tendência",
+    ]
+    faltam = [f for f in esperadas if f not in rn]
+    assert not faltam, faltam
+    for velha in ("só ~7%", "10% a mais das brancas", "Ela ficou parada", "Censo 2022 bloqueado",
+                  "primeira identificação causal", "revista em 21/11/2026"):
+        assert velha not in rn, velha
+
+
 def test_d81_manchete_t_medido_imputacao_e_queda_2021():
     rn = " ".join(README.replace("\n> ", "\n").split())
     frase = (f"Com a taxa de troca medida no painel ({N['t_medido']} p.p., a mesma usada na faixa principal), o primeiro "
@@ -76,6 +95,7 @@ def test_imagens_citadas_existem():
         ("A queda aparece entre pardas. Entre pessoas pretas não foi detectada.", "preta_parda_uma_janela"),
         ("A queda fica entre 8,1 e 12,5 p.p.; no pior caso, entre −1,6 e 1,7, e deixa de ser afirmável.",
          "faixa_queda_sem_t_medido"),
+        ("A decomposição mostra que só ~7% da desigualdade vem de diferença entre raças.", "theil_so_pct"),
     ],
 )
 def test_lint_faseR_detecta(tmp_path, frase, regra):

@@ -458,3 +458,13 @@ Felipe aprovou o texto do README, os adendos R8.1.3/B1 (marcados "aprovado") e o
 - Régua (estimativa): Comunicação +0,25; Hipóteses rivais +0,1 (rival exposta com número).
 - Suíte completa: 396 passed.
 - 06/12/2026 · Felipe: "aprovado, pode commitar e seguir com o 82".
+
+### Desvio 82 — frases do README alinhadas às fichas (06/12/2026, sem commit)
+- README: Theil com T e L (7,0% e 7,9%) e o par de contexto, sem "só"; RAIS "sobe nas 3 especificações (2,4 a 7,2 p.p.)" (frase FR3 mantida); E1 "10 p.p. maior … (18 em 2012)" + ressalva de construção + frequência 18–24 (6,9 → 11,8); topo 10% com a variação comparável (37% → 57%, +20); sobra "não mudou de forma detectável"; 23% atribuído ao hiato bruto ("não a sobra"); Medicina com razões 0,50 (CINE) e 0,68 (nome); B5 com IC 1,1–2,1 e "descontada a tendência"; status (Etapas, "primeiro desenho causal (Lei de Cotas, inconclusivo)"); limitação "Censo 2022 bloqueado" reescrita; cabeçalho "revista em 06/12/2026".
+- A7 (reclassificação "existiu") não alterado: segue a frase permitida da B2.
+- Lint `theil_so_pct` (+ exemplo) pegou mais 3 ocorrências, corrigidas: `docs/PLANO.md`; deck (slide 560, texto trocado no pptx e nos geradores `apresentacao_final.py`/`apresentacao_fase1.py`, sem regenerar o deck); `conteudo/PAUTAS.md` com `lint-ok` (histórico, superseded).
+- Adendo E1 (erro de unidade na frase permitida) aprovado.
+- Números em `faseR_numeros_readme.py` (theil_*, rais_*, e1_*, topo10_2012_sem/var_comparavel, med_*, b5_*); teste `test_d82_frases_alinhadas_as_fichas`.
+- Régua (estimativa): Comunicação +0,25; Cobertura ±0.
+- Suíte completa: 398 passed.
+- 06/12/2026 · Felipe: "aprovado, pode commitar e seguir com o 84".

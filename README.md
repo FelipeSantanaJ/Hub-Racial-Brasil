@@ -20,7 +20,7 @@ O projeto tem **duas árvores**:
 
 ✅ **Etapa 1 (PNAD Contínua) concluída** — pipeline completo (extração da PNAD Contínua,
 deflator oficial do IBGE, agregações por raça/gênero/faixa etária/geografia), análises
-descritivas, decomposições, distribuição, primeira identificação causal e testes
+descritivas, decomposições, distribuição, um primeiro desenho causal (Lei de Cotas, inconclusivo) e testes
 automatizados.
 🔧 **Auditoria científica e plano de análise em andamento (out/2026).** A Rodada 1 encontrou um erro no
 erro-padrão (corrigido: ver "O que é validado" abaixo e [docs/auditoria/](docs/auditoria/)). Ondas 1 a 4 do
@@ -28,9 +28,10 @@ erro-padrão (corrigido: ver "O que é validado" abaixo e [docs/auditoria/](docs
 INEP e POF), com fichas em [docs/studies](docs/studies/INDICE.md); Onda 5 (políticas: Lei de Cotas e poder estatístico)
 concluída; Onda 6 (integração com o Censo 2022, riqueza imobiliária e transições no emprego) concluída. O que
 ficou fora do plano está em [docs/PROXIMOS_PASSOS.md](docs/PROXIMOS_PASSOS.md).
-⏳ **Etapas 2 a 6: não iniciadas.** Ver [docs/PLANO.md](docs/PLANO.md).
+⏳ **Etapas 2 a 6: não iniciadas** como etapas completas; as Ondas 4 a 6 e a Fase R já usam Censo 2022, INEP, POF
+e RAIS em análises pontuais. Ver [docs/PLANO.md](docs/PLANO.md).
 
-> **Leitura principal (revista em 21/11/2026, Rumo ao 8):** entre quem trabalha e tem renda, o quanto a renda média de
+> **Leitura principal (revista em 06/12/2026, Rumo ao 8 e Roteiro 2):** entre quem trabalha e tem renda, o quanto a renda média de
 > pessoas brancas supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e
 > mudança de classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições
 > sobre quem muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). Em
@@ -129,14 +130,14 @@ por ano de 2012 a 2020 e ~1,7 p.p. por ano depois de 2021 ([B1](docs/studies/B1/
 [R8.1.3](docs/studies/R8.1.3/ficha.md), [faseR_f1](docs/auditoria/faseR_f1.md)). Entre os empregados formais, a
 PNADC mostra só 2,9 p.p. de queda de 2019 para 2022 (IC −2,6 a 8,4), e a RAIS, registro administrativo que não
 depende de entrevista, mostra o hiato dos vínculos subindo 2,4 p.p. (de 44,8% para 47,2%; 29% a 33% dos vínculos sem
-raça): a queda não aparece com precisão entre os formais, e a RAIS não testa a rival da mudança de coleta e de quem
+raça), e ele sobe nas 3 especificações (de 2,4 a 7,2 p.p.): a queda não aparece com precisão entre os formais, e a RAIS não testa a rival da mudança de coleta e de quem
 responde, que segue aberta ([FR3](docs/studies/FR3/ficha.md)). Na
 queda de 2021 (2020T3 a 2021T4), pessoas pretas e pardas caem quase igual (14,1 e 13,9 p.p.). De ponta a ponta
 (2012T1 a 2026T2), a queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2) e não foi detectada entre pessoas
 pretas (−0,2 p.p.; IC −8,0 a 7,5): a diferença se forma fora de 2021, e a composição dos dois grupos mudou no período
 ([R8.2.10](docs/studies/R8.2.10/ficha.md)). Por isso não há "data da igualdade" no
 ritmo recente ([B6](docs/studies/B6/ficha.md)). Entre todos os adultos, o hiato sobe com o desemprego (+1,6 p.p. por
-ponto de desocupação, [B5](docs/studies/B5/ficha.md)). A reclassificação racial existiu (mais pessoas se declaram
+ponto de desocupação, IC 1,1 a 2,1, descontada a tendência; [B5](docs/studies/B5/ficha.md)). A reclassificação racial existiu (mais pessoas se declaram
 pretas dentro das mesmas gerações, [B2](docs/studies/B2/ficha.md)). Com 0 a 3 p.p. de troca de classificação, a queda
 fica entre 8,6 e 9,9 p.p. se quem troca ganha como quem foi observado trocando, e entre 2,1 e 8,6 p.p. se ganha como a
 média da população branca ([R8.2.4](docs/studies/R8.2.4/ficha.md)); na base da
@@ -168,9 +169,9 @@ Comparando pessoas com as mesmas características observáveis, sobra uma difere
 em médias geométricas) que não está associada a essas características. Várias delas (instrução, ocupação, vínculo,
 lugar) são em parte consequência de processos ligados à raça. A sobra pode refletir discriminação, qualidade da
 educação, origem social ou erro de medida; os dados da PNAD não separam essas causas, e ela não é medida de
-discriminação nem de sua ausência ([D8](docs/studies/D8/ficha.md)). Ela ficou parada desde 2012, existe nas 27 UFs e
+discriminação nem de sua ausência ([D8](docs/studies/D8/ficha.md)). Ela não mudou de forma detectável desde 2012, existe nas 27 UFs e
 dentro da mesma ocupação detalhada (CBO de 4 dígitos, [D3](docs/studies/D3/ficha.md)), e é o dobro entre pessoas com
-diploma superior ([D2](docs/studies/D2/ficha.md)). Idade, sexo e coorte não reduzem o hiato; para anulá-lo, uma
+diploma superior ([D2](docs/studies/D2/ficha.md)). Idade, sexo e coorte não reduzem o hiato bruto; para anular esse hiato (não a sobra), uma
 característica omitida teria de explicar cerca de 23% da variância residual da cor e da renda
 ([D1](docs/studies/D1/ficha.md), [R8.3.2](docs/studies/R8.3.2/ficha.md)). Pessoas brancas e negras
 seguem tão separadas entre ocupações quanto em 2012; com a mesma instrução e o mesmo lugar, pessoas negras não têm
@@ -187,8 +188,9 @@ kernel — o Hub não afirma nem "teto de vidro" nem "piso pegajoso" ([D1](docs/
 
 ![Conclusão por idade](docs/img/onda4_e1_conclusao_por_idade.png)
 
-Até os 14 anos, crianças brancas e negras frequentam a escola na mesma proporção; aos 15, 10% a mais das brancas já
-estão no ensino médio. Desde 2012, a diferença de ensino médio completo aos 19 anos caiu de 21 para 13 pontos, mas a
+Até os 14 anos, crianças brancas e negras frequentam a escola na mesma proporção; aos 15, a proporção na etapa adequada é 10 p.p. maior entre as brancas (18 p.p. em 2012); o indicador só conta o
+atraso a partir dos 15, então a diferença pode começar antes. Aos 18–24, a diferença de frequência à escola cresceu de
+6,9 para 11,8 p.p. Desde 2012, a diferença de ensino médio completo aos 19 anos caiu de 21 para 13 pontos, mas a
 de diploma superior aos 25–29 **aumentou**, de 15 para 19 pontos ([E1](docs/studies/E1/ficha.md)). Entre jovens que
 moram com os pais, cerca de metade da diferença em ter diploma está associada à escolaridade dos pais — e entre filhos
 de pais com diploma, 65% dos brancos e 49% dos negros têm diploma ([H1](docs/studies/H1/ficha.md)). Comparar filhos de
@@ -207,7 +209,8 @@ Com dados do INEP e da POF: no 9º ano, estudantes negros têm proficiência 0,4
 e entre um terço e metade disso persiste com o mesmo nível socioeconômico e na mesma escola ([E3](docs/studies/E3/ficha.md));
 metade dos ingressantes das federais é negra ([E6](docs/studies/E6/ficha.md)), mas, entre os ingressantes do ensino
 superior com cor declarada, a proporção dos negros que entram em Medicina é cerca da metade da dos brancos (0,8% ×
-1,6% em 2023, Medicina pela CINE 0912; [EF6](docs/studies/EF6/ficha.md)); na rede pública
+1,6% em 2023, razão 0,50, Medicina pela CINE 0912; pelo nome do curso, a definição principal, a razão é 0,68;
+[EF6](docs/studies/EF6/ficha.md)); na rede pública
 do mesmo município, alunos brancos e negros estudam em escolas com a mesma infraestrutura — a diferença nacional vem de
 onde moram ([E7](docs/studies/E7/ficha.md)); e, com a mesma renda, pessoas negras têm menos carro e computador em casa
 ([H3.2](docs/studies/H3.2/ficha.md)).
@@ -258,7 +261,7 @@ e de 15 a 22 p.p. nos limites.
 
 Olhando só pra quem está no topo 10% de renda DENTRO de cada raça (não um corte único pro
 Brasil): a % com Superior completo entre os negros do topo saltou de 37% (2012 T1) para 61%
-(2026 T2) — mas ainda fica atrás do topo dos brancos (84%). Em 2026 T2 o limiar do topo dos negros é R$ 5.000, um
+(2026 T2); contando os empatados do mesmo jeito nos dois anos, de 37% para 57%, +20 p.p. — mas ainda fica atrás do topo dos brancos (84%). Em 2026 T2 o limiar do topo dos negros é R$ 5.000, um
 valor redondo com muita gente exatamente nele: o Hub reparte o peso empatado para o topo ter 10% exatos; se todos os
 empatados entrassem, seriam 57,3% (a diferença, 3,4 p.p., é maior que o erro amostral, EP 0,76 p.p.;
 [faseR_passo3](docs/auditoria/faseR_passo3.md)). E "faixa etária" não acompanha as
@@ -282,8 +285,9 @@ Quanto mais alto na distribuição de renda, maior o hiato educacional entre as 
 O hiato racial é menor no setor público (de 42% a 59% entre 2012 e 2026; mediana 48%) do que no
 privado (de 55% a 67%; mediana 60%) em todos os trimestres. Uma explicação comum é que o salário de
 concurso segue tabela padronizada (hipótese, não testada aqui). Ao mesmo tempo, uma
-decomposição do índice de Theil mostra que só ~7% da desigualdade TOTAL de renda no Brasil
-vem de diferença entre raças — os outros 93% são desigualdade dentro de cada raça. Isso não
+decomposição do índice de Theil atribui 7,0% da desigualdade total de renda à diferença entre as médias das raças
+(7,9% pelo Theil L) e o restante à desigualdade dentro de cada raça. A parcela entre grupos é baixa por construção
+quando a partição tem só 3 ou 4 grupos ([A](docs/studies/A/ficha.md)). Isso não
 diminui o hiato racial (que segue grande e estatisticamente significativo), mas mostra que a
 desigualdade brasileira tem várias fontes ao mesmo tempo.
 
@@ -429,7 +433,9 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 - Amostra pequena de Indígena e de células finas: a PNAD Contínua não é usada para renda indígena (o Censo 2022 é a
   referência, só por UF). Theil e Gini incluem Amarela (P1); a inclusão soma ~0,1 p.p. ao % entre raças.
 - Resíduo de decomposição ≠ discriminação; nenhuma conclusão causal sai das decomposições.
-- Sem origem social, qualidade da escola ou território fino (Censo 2022 bloqueado).
+- Origem social só para quem mora com os pais ([H1](docs/studies/H1/ficha.md), [H2](docs/studies/H2/ficha.md));
+  qualidade da escola só pelo SAEB ([E3](docs/studies/E3/ficha.md)); território fino só pelos agregados por setor do
+  Censo 2022 ([D4.4](docs/studies/D4.4/ficha.md)), sem o microdado do Censo.
 - Detalhes: [docs/LIMITACOES_E_METODOLOGIA.md](docs/LIMITACOES_E_METODOLOGIA.md) e
   [docs/auditoria/](docs/auditoria/).
 

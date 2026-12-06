@@ -133,3 +133,5 @@ construção; o atraso pode vir de antes. Medi-lo exige a série (`V3006`), não
 
 - "A desigualdade educacional só começa aos 15 anos" (o indicador não vê atraso dentro do fundamental).
 - Tratar as idades como trajetória de uma mesma geração.
+
+> **Adendo Desvio 82 (06/12/2026), aprovado pelo Felipe em 06/12/2026.** A frase permitida "aos 15, 10% a mais das brancas já estão no ensino médio" tem erro de unidade: é diferença de 10 p.p. na etapa adequada (achado A9 da R2.3). Forma usada no README: "aos 15, a proporção na etapa adequada é 10 p.p. maior entre as brancas (18 p.p. em 2012)", com a ressalva de construção (o indicador só conta o atraso a partir dos 15) e a diferença de frequência aos 18–24 (6,9 → 11,8 p.p.).

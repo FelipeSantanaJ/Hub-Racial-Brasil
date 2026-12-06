@@ -255,8 +255,8 @@ validadas com dados sintéticos de parâmetros conhecidos antes de rodar nos dad
   10% mais pobres ganham R\$1.500 (Branca) e R\$720 (Negra). O hiato bruto por percentil
   também tem formato em U (108% no P10, 23-50% no meio, 100% no P90).
 - **Gini e Theil**: Branca tem Gini mais alto que Negra (distribuição negra mais comprimida
-  perto da base, não "situação melhor"); só ~7% da desigualdade total vem de diferença entre
-  raças — 93% é dentro de cada raça.
+  perto da base, não "situação melhor"); pelo Theil, ~7% da desigualdade total
+  fica entre as médias das raças e o resto dentro de cada raça (baixa por construção com 3–4 grupos; ver ficha A).
 - **Topo 10% / base 10% / quartis em 3 escopos** (`gerar_extremos_racial`,
   `gerar_quartis_multi_racial`): limiar Brasil, dentro de gênero e dentro de raça×gênero.
   Negra é ~56% dos ocupados, mas 33% do topo 10% e 73% da base 10%. Renda média do topo

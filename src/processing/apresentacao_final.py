@@ -80,7 +80,7 @@ OUTRAS = [
     ]),
     ("Desigualdade interna, setor público/privado, sobre-qualificação", None, [
         ("gini_por_raca.png", "Gini DENTRO de cada raça — Branca tem mais desigualdade interna (distribuição mais comprimida na base)."),
-        ("theil_decomposicao.png", "Só ~7% da desigualdade total do Brasil vem de diferença ENTRE raças — 93% é dentro de cada uma."),
+        ("theil_decomposicao.png", "Decomposição de Theil: 7,0% da desigualdade total vem da diferença entre as médias das raças (7,9% pelo Theil L); o resto é desigualdade dentro de cada raça. Com só 3–4 grupos, a parcela entre grupos é baixa por construção."),
         ("hiato_setor_publico_privado.png", "Hiato menor no Público (mediana 48%) que no Privado (mediana 60%) em todos os trimestres."),
         ("segregacao_setorial.png", "Segregação por setor (10%) < por ocupação (17%)."),
         ("sobrequalificacao.png", "Negros com Superior completo em ocupação elementar: quase o dobro da taxa de brancos."),
