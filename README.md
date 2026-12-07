@@ -31,20 +31,31 @@ ficou fora do plano está em [docs/PROXIMOS_PASSOS.md](docs/PROXIMOS_PASSOS.md).
 ⏳ **Etapas 2 a 6: não iniciadas** como etapas completas; as Ondas 4 a 6 e a Fase R já usam Censo 2022, INEP, POF
 e RAIS em análises pontuais. Ver [docs/PLANO.md](docs/PLANO.md).
 
-> **Leitura principal (revista em 06/12/2026, Rumo ao 8 e Roteiro 2):** entre quem trabalha e tem renda, o quanto a renda média de
-> pessoas brancas supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e
-> mudança de classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições
-> sobre quem muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). Em
-> cenários mais adversos (quem muda de classificação ganha como a média das pessoas brancas, ou nenhuma suposição sobre
-> a renda ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável. Com a
-> taxa de troca medida no painel (6,1 p.p., a mesma usada na faixa principal), o primeiro desses cenários dá −5,9 p.p.;
-> se 5% da renda fosse imputada nos extremos, a faixa iria de −16,5 a 35,4 p.p. (pior caso, não estimativa;
-> [R8.2.4](docs/studies/R8.2.4/ficha.md), [R8.2.0](docs/studies/R8.2.0/ficha.md)). A
-> queda se concentra entre 2020T4 e 2021T4, mas não dá para distinguir uma queda gradual de uma mudança de patamar
-> ([faseR2_r21](docs/auditoria/faseR2_r21.md)); antes e depois de 2021 não há tendência detectada
-> ([B1](docs/studies/B1/ficha.md), [R8.1.3](docs/studies/R8.1.3/ficha.md)). Toda tendência do Hub usa erro-padrão
-> robusto a autocorrelação e, desde a Fase R, também o erro amostral que se repete entre trimestres
-> ([faseR_f1](docs/auditoria/faseR_f1.md)).
+## Leitura principal
+
+*Revista em 06/12/2026 (R2.4).*
+
+1. Entre quem trabalha e tem renda, o quanto a renda média de pessoas brancas supera a de pessoas negras, medido na PNAD
+   Contínua, caiu de 74,2% (2012T1) para 65,7% (2026T2): 8,6 p.p. a menos (IC95% 2,7 a 14,5).
+2. Não dá para afirmar quanto dessa queda é mudança real de renda. Parte das pessoas mudou de cor declarada e parte da
+   renda não é observada; conforme a suposição sobre elas, a queda é maior, menor ou vira aumento.
+3. A queda medida se concentra entre 2020T4 e 2021T4, e a causa não está identificada.
+
+| O que se supõe | Queda do hiato, 2012T1 a 2026T2 |
+|---|---|
+| Nada: a diferença medida | 8,6 p.p. (IC95% 2,7 a 14,5) |
+| Faixa principal: renda ausente entre valores baixos e altos (P10 e P90) e quem muda de cor declarada com a renda observada no painel | 8,1 a 12,5 p.p. (IC95% 3,1 a 17,2) |
+| 6,1 p.p. das pessoas ocupadas mudaram de branca para negra (soma medida no painel) e ganham como quem foi observado mudando | 10,7 p.p. |
+| A mesma mudança de 6,1 p.p., mas essas pessoas ganham como a média das brancas | −5,9 p.p. (o hiato aumenta) |
+| 5% da renda imputada nos extremos (pior caso, não estimativa) | −16,5 a 35,4 p.p. |
+
+A soma de 6,1 p.p. é um cenário, não a medida de quantas pessoas mudaram de cor declarada na população. A faixa principal
+tem limite inferior do IC maior que o da diferença medida por causa do método (Imbens–Manski), não por haver mais
+evidência. Fontes: [R8.2.0](docs/studies/R8.2.0/ficha.md) e [R8.2.4](docs/studies/R8.2.4/ficha.md).
+
+Sobre 2021, não dá para distinguir uma queda gradual de uma mudança de patamar
+([faseR2_r21](docs/auditoria/faseR2_r21.md)). Antes e depois de 2021 não há tendência detectada
+([B1](docs/studies/B1/ficha.md), [R8.1.3](docs/studies/R8.1.3/ficha.md)).
 
 > **Período:** todos os números vão de 2012T1 a 2026T2. O IBGE já publicou 2026T3, que **não foi incorporado**
 > (decisão de 28/11/2026): incorporá-lo troca a base de preços do deflator e muda o hiato de cada trimestre em ~0,16
@@ -190,8 +201,8 @@ kernel — o Hub não afirma nem "teto de vidro" nem "piso pegajoso" ([D1](docs/
 
 Até os 14 anos, crianças brancas e negras frequentam a escola na mesma proporção; aos 15, a proporção na etapa adequada é 10 p.p. maior entre as brancas (18 p.p. em 2012); o indicador só conta o
 atraso a partir dos 15, então a diferença pode começar antes. Aos 18–24, a diferença de frequência à escola cresceu de
-6,9 para 11,8 p.p. Desde 2012, a diferença de ensino médio completo aos 19 anos caiu de 21 para 13 pontos, mas a
-de diploma superior aos 25–29 **aumentou**, de 15 para 19 pontos ([E1](docs/studies/E1/ficha.md)). Entre jovens que
+6,9 para 11,8 p.p. Desde 2012, a diferença de ensino médio completo aos 19 anos caiu de 20,5 para 12,8 pontos, mas
+a de diploma superior aos 25–29 **aumentou**, de 15,4 para 18,5 pontos ([E1](docs/studies/E1/ficha.md)). Entre jovens que
 moram com os pais, cerca de metade da diferença em ter diploma está associada à escolaridade dos pais — e entre filhos
 de pais com diploma, 65% dos brancos e 49% dos negros têm diploma ([H1](docs/studies/H1/ficha.md)). Comparar filhos de
 pais com a mesma escolaridade e renda reduz em cerca de 40% a parte do hiato de renda não associada às características
@@ -283,7 +294,7 @@ Quanto mais alto na distribuição de renda, maior o hiato educacional entre as 
 ![Hiato setor público vs. privado](docs/img/hiato_setor_publico_privado.png)
 
 O hiato racial é menor no setor público (de 42% a 59% entre 2012 e 2026; mediana 48%) do que no
-privado (de 55% a 67%; mediana 60%) em todos os trimestres. Uma explicação comum é que o salário de
+privado, que inclui o trabalho doméstico (de 54% a 67%; mediana 60%), em todos os trimestres. Uma explicação comum é que o salário de
 concurso segue tabela padronizada (hipótese, não testada aqui). Ao mesmo tempo, uma
 decomposição do índice de Theil atribui 7,0% da desigualdade total de renda à diferença entre as médias das raças
 (7,9% pelo Theil L) e o restante à desigualdade dentro de cada raça. A parcela entre grupos é baixa por construção
@@ -428,6 +439,7 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 | Multiplicidade | `significativo_fdr` (Benjamini-Hochberg por família) em toda tabela com p-valor | `src/inference/multiplicidade.py` |
 | Funções estatísticas | Testes automatizados, inclusive golden-file da pipeline e guarda contra a fórmula antiga | `tests/`, CI |
 | Números citados no texto | Testes conferem que o README e as fichas trazem exatamente os números das tabelas e CSVs versionados; **não recalculam** essas tabelas a partir do microdado (o CI não tem o microdado). O que é recalculado no CI: funções estatísticas com dados sintéticos e o benchmark do HonestDiD | `tests/test_readme_faseR.py`, `tests/test_honestdid.py` |
+| Critério fixado antes do resultado | **Verificável no git** nas fichas R8, EF, G1 e I1: entraram com a seção de resultados vazia. **Sem essa prova** em F1, F2, F3 (RAIS), R2.1, R2.2 e Desvio 80: o desenho foi escrito antes, segundo o registro do projeto, mas entrou no mesmo commit do resultado | [faseR2_r24](docs/auditoria/faseR2_r24.md), `git log` |
 | Desenhos causais (cotas) | **Não validados**: resultados exploratórios; nenhum teste do Desenho B sobrevive à correção de multiplicidade | `docs/auditoria/rodada1.md` (R2, R3) |
 | Decomposição do hiato | Refeita na Onda 3 ([D1](docs/studies/D1/ficha.md)): 8 blocos, Gelbach/Shapley, sensibilidade a omitidas; o OB antigo (3 controles) fica só para comparação | R5 da auditoria; D1, D8 |
 | Gráficos com IC/asterisco | Regenerados na Fase 8 do Rumo ao 8 (25/11/2026); pontos com n_kish < 30 ou CV acima do limite suprimidos | `docs/auditoria/relatorio_fase8.md` |

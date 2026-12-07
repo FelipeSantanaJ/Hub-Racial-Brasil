@@ -81,8 +81,10 @@ Fase R não reproduziu é `VD4009` 01 a 04 (inclui domésticos).
    diz que a regra "não testa" essa rival. O README mostra o número, mas a frase principal continua "caiu", com a faixa
    favorável primeiro. [VERIFICADO: texto e conta]
 2. **O IC publicado é menos conservador que o IC sem os limites.** O limite inferior publicado é 3,1; o da diferença
-   simples (8,58, EP 3,03) é 2,6. A ficha explica que é propriedade do método (Imbens–Manski com faixa larga). O README
-   não diz. [VERIFICADO: aritmética sobre o EP da ficha]
+   simples (8,58, EP 3,03) é 2,7. A ficha explica que é propriedade do método (Imbens–Manski com faixa larga). O README
+   não diz. [VERIFICADO: aritmética sobre o EP da ficha] *Nota da sessão de texto:* o limite simples é 2,65 (2,7); a primeira versão deste relatório dizia 2,6, por conta feita com o EP já arredondado. Ele depende do EP. A R8.2.10 usa
+   2,72 (outro sorteio do mesmo bootstrap; limite 3,3) e as réplicas do IBGE dão 2,89 (limite 2,9). Com o mesmo EP, o
+   limite simples fica sempre abaixo do da faixa.
 3. **Pré-registro sem prova no git nas fases R e R2.** As fichas R8 e EF foram commitadas com a seção de resultados
    vazia, e a ordem aparece no git. Na Fase R e no Roteiro 2 isso se perdeu: os 5 desenhos conferidos (F1, F2, R2.1,
    R2.2, D80) entraram no mesmo commit do resultado, e a ficha FR3 entrou já preenchida. O SHA-256 anotado no
@@ -153,8 +155,8 @@ Fase R não reproduziu é `VD4009` 01 a 04 (inclui domésticos).
 | 3 | Rival da coleta por telefone aberta, e a RAIS não mostra queda | Manter "aberta" no texto; buscar dado que separe modo de coleta | Ficha com critério que possa dar os dois resultados |
 | 4 | Sem segundo desenho causal | G3, quando o dado chegar | Ficha commitada antes do dado |
 | 5 | Roteiro mestre nunca rodou inteiro | Rodar num clone limpo | Parquets iguais aos versionados (1e-9) |
-| 6 | Pré-registro sem prova no git (conflito 3) | Commitar o desenho antes de calcular; declarar que F1–F4 e R2 não têm essa prova | O commit do desenho é anterior ao do resultado |
-| 7 | IC 3,1 a 17,2 com limite inferior acima do simples (conflito 2) | Citar também o IC da diferença simples (2,6 a 14,5) | Número lido do CSV por teste |
+| 6 | Pré-registro sem prova no git (conflito 3) | Commitar o desenho antes de calcular; declarar que F1, F2, F3 (FR3), R2.1, R2.2 e D80 não têm essa prova | O commit do desenho é anterior ao do resultado |
+| 7 | IC 3,1 a 17,2 com limite inferior acima do simples (conflito 2) | Citar também o IC da diferença simples (2,7 a 14,5) | Número lido do CSV por teste |
 | 8 | 3 arredondamentos duplos (E1 duas vezes, setor privado) | 21 → 20; 19 → 18 (ou 15,4 → 18,5); 55% → 54% | Teste lê os parquets e arredonda uma vez só |
 | 9 | 56 zips sem SHA-256 e `pnadc_pares_h42/` divergente do MANIFEST | Registrar os SHA-256 no próximo download; refazer a linha do MANIFEST depois de confirmar que H4.2 sai igual | `manifest verificar` sem divergência |
 | 10 | Manchete difícil para o público de (b) | Três frases no topo; cenários num quadro logo abaixo | Um leitor leigo diz o que caiu, quanto e com que dúvida |

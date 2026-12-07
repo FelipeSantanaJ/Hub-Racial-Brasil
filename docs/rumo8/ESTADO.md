@@ -494,7 +494,16 @@ Felipe aprovou o texto do README, os adendos R8.1.3/B1 (marcados "aprovado") e o
 - Relatório: `docs/auditoria/faseR2_r24.md`. Avaliado: main 4577e8a. Revisor IA em sessão nova (não humano); leu o ESTADO antes, com a estimativa de ~6,9 (ancoragem declarada).
 - Recálculo: `src/auditoria/faseR2_r24_recalculo.py` → `faseR2_r24_recalculo.csv` (sem importar `src/`); 41 de 44 números batem; os 3 restantes são arredondamento duplo no README (E1 "21" = 20,49 e "19" = 18,499; privado "55%" = 54,48). Script incluído em `src/reproduzir.py`.
 - **Nota: ponderada 7,0** (base 5,6; Fase R 6,6); (a) periódico 5,5; (b) divulgação 7,5. Meta de 8 não atingida.
-- Conflitos: (1) com a troca medida e renda igual à média branca a queda é −5,9, e a regra da manchete não testa essa rival; (2) IC publicado começa em 3,1, o da diferença simples em 2,6; (3) desenhos de F1, F2, R2.1, R2.2 e D80 no mesmo commit do resultado, e FR3 já preenchida (pré-registro sem prova no git); (4) triagem da R2.3 errou no setor privado.
+- Conflitos: (1) com a troca medida e renda igual à média branca a queda é −5,9, e a regra da manchete não testa essa rival; (2) IC publicado começa em 3,1, o da diferença simples em 2,7 (corrigido; a 1ª versão dizia 2,6); (3) desenhos de F1, F2, R2.1, R2.2 e D80 no mesmo commit do resultado, e FR3 já preenchida (pré-registro sem prova no git); (4) triagem da R2.3 errou no setor privado.
 - README, fichas e pendências anteriores não alterados. Suíte: 412 passed.
 - Próximo: Felipe aprova a R2.4 e o commit, e decide sobre o roteiro de fechamento (§9): texto (problemas 1, 6, 7, 8, 10), reprodução inteira em clone limpo (5, 9), revisor humano (2).
 - 06/12/2026 · Felipe: "aprovado, pode commitar e seguir com a sessão de texto" → R2.4 aprovada; commit no branch `faseR2/r24` (sem merge/push). Segue a sessão de texto (§9, passo 1).
+
+### Sessão de texto da R2.4 (06–07/12/2026)
+- README: "Leitura principal" em 3 frases + quadro de cenários (medida 8,6, IC 2,7 a 14,5; faixa 8,1 a 12,5; troca medida 10,7 e −5,9; imputação −16,5 a 35,4); o parágrafo completo fica só na seção do hiato. E1 com 1 casa (20,5 → 12,8; 15,4 → 18,5); privado 54% a 67% (inclui domésticos); linha sobre pré-registro em "O que é validado" (sem prova no git: F1, F2, F3, R2.1, R2.2, D80).
+- Adendos E1 e R8.2.0 aprovados. EP da queda de 8,6: 3,03 (R8.2.0), 2,72 (R8.2.10), 2,89 (réplicas); o texto usa o maior.
+- Correção: o relatório da R2.4 dizia IC simples a partir de 2,6; é 2,7 (2,65). Pego pelo teste novo `test_r24_leitura_principal_e_arredondamento`.
+- Problemas 1, 6 (declaração), 7, 8 e 10 da R2.4 tratados no texto; o teste com leitor leigo (aceite do 10) não foi feito. Nota não reavaliada.
+- 07/12/2026 · Felipe: "aprovado, pode commitar, mergear na main e fazer o push" → branch `faseR2/r24` para a `main` (fast-forward) e push.
+- Próximo (só com pedido): reprodução inteira em clone limpo (problemas 5 e 9). Seguem registrados: Desvio 85 (não aprovado), `pnadc_pares_h42/` × MANIFEST e revisor humano (do Felipe).
+- Suíte completa antes do commit: 413 passed.

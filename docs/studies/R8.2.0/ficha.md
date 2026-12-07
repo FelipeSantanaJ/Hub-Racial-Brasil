@@ -175,6 +175,11 @@ Leituras:
 
 > **Adendo Fase R, F1 (27/11/2026), aprovado pelo Felipe em 27/11/2026 ("aprovado").** Segundo cálculo independente (`src/auditoria/faseR_f1_c1.py`, sem o código da ficha; EP pelos 200 pesos replicados do IBGE): os limites pontuais de todos os 12 cenários batem a ≤ 4e-12 p.p.; EP réplicas/Rao–Wu de 0,94 a 0,98 (20 de 20 em [0,9; 1,1]); o degrau é o mesmo em todos os cenários. Com o EP das réplicas, o IC da regra é 3,4 a 17,1 (publicado 3,1 a 17,2); pela regra fixada antes, o texto público mantém o mais conservador, 3,1 a 17,2. Com deflator nacional no lugar do por UF, D = 8,1 p.p. (8,6 por UF), diferença pareada de −0,5 p.p. com z = −9,7 (`faseR_f1_deflator.csv`). Relatório: `docs/auditoria/faseR_f1.md`.
 
+> **Adendo R2.4 (06/12/2026), aprovado pelo Felipe em 07/12/2026 ("aprovado").** O README abre com a diferença medida (8,6 p.p.; IC95% 2,7 a 14,5,
+> `r8_f2_c1_base.json`), diz que não dá para afirmar quanto dela é mudança real de renda e traz os cenários num quadro,
+> com a troca medida nos dois casos de renda (10,7 e −5,9 p.p.; R8.2.4). A regra do C1 e o degrau não mudam. O EP de
+> 8,6 varia com o sorteio do bootstrap: 3,03 aqui, 2,72 na R8.2.10 e 2,89 pelas réplicas do IBGE; o texto usa o maior.
+
 ## 12. Afirmações proibidas
 
 - "A queda foi causada por …" (nenhuma parte desta ficha é causal).

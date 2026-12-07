@@ -6,6 +6,7 @@ O teste tests/test_readme_faseR.py confere que o README traz exatamente estes va
 from __future__ import annotations
 
 import csv
+import json
 import re
 from pathlib import Path
 
@@ -111,6 +112,18 @@ def numeros() -> dict[str, str]:
         "pob_ppc830_N": br(t2[("US$ 8,30/dia (PPC 2021)", "Negra")], 0),
         "pob_ppc830_B": br(t2[("US$ 8,30/dia (PPC 2021)", "Branca")], 0),
     }
+
+    # R2.4: quadro de cenários da leitura principal e arredondamento único (E1, setor privado)
+    base = json.loads((AUD / "r8_f2_c1_base.json").read_text(encoding="utf-8"))
+    tr = next(x for x in lim if x["cenario_t"] == "t medido" and x["selecao"] == "ρ medido")
+    sp_ = pd.read_parquet(RAIZ / "data" / "processed" / "hiato_setor_publico_privado.parquet")
+    sp_ = sp_.groupby("setor_trabalho").hiato_percentual.agg(["min", "max", "median"])
+    extra |= {
+        "d_simples": br(base["D"]), "d_simples_LI": br(base['LI_sem_limites']), "d_simples_LS": br(base["LS_sem_limites"]),
+        "troca_rho": br(float(tr["queda_com_class_2012"])), "regra_LI": br(float(regra["LI"])), "regra_LS": br(float(regra["LS"])),
+        "e1_em19_2012": br(e1[("2012", "medio_completo", "19")]), "e1_em19": br(e1[(rec, "medio_completo", "19")]),
+        "e1_sup_2012": br(e1[("2012", "superior_completo", "25–29")]), "e1_sup": br(e1[(rec, "superior_completo", "25–29")]),
+    } | {f"{k}_{c}": br(sp_.loc[s, c], 0) for k, s in (("pub", "Público"), ("priv", "Privado")) for c in sp_.columns}
 
     return extra | {
         "t_medido": br(float(tm["t_pp"])),

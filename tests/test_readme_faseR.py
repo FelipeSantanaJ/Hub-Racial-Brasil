@@ -68,11 +68,32 @@ def test_d81_manchete_t_medido_imputacao_e_queda_2021():
     frase = (f"Com a taxa de troca medida no painel ({N['t_medido']} p.p., a mesma usada na faixa principal), o primeiro "
              f"desses cenários dá {N['adverso_t_medido']} p.p.; se 5% da renda fosse imputada nos extremos, a faixa iria "
              f"de {N['g5_L']} a {N['g5_U']} p.p. (pior caso, não estimativa;")
-    assert rn.count(frase) == 2                                   # manchete e seção do hiato
+    assert rn.count(frase) == 1                # seção do hiato; na leitura principal, o quadro (test_r24_...)
     assert (f"O hiato caiu cerca de {N['queda_2021_q4q4']} p.p. (de ~{N['h_fim_2020']}% no fim de 2020 para "
             f"~{N['h_fim_2021']}% no fim de 2021)") in rn
     assert (f"corresponde a ~{N['comp_pct']}% da queda de 2020T3 a 2021T4, com IC de {N['comp_ic_lo']}% a "
             f"{N['comp_ic_hi']}%") in rn
+
+
+def test_r24_leitura_principal_e_arredondamento():
+    topo = README[README.index("## Leitura principal"):README.index("> **Período:**")]
+    t = " ".join(topo.split())
+    ic = f"(IC95% {N['d_simples_LI']} a {N['d_simples_LS']})"
+    esperadas = [
+        f"caiu de {N['h_2012t1']}% (2012T1) para {N['h_2026t2']}% (2026T2): {N['d_simples']} p.p. a menos {ic}",
+        "Não dá para afirmar quanto dessa queda é mudança real de renda",
+        f"| Nada: a diferença medida | {N['d_simples']} p.p. {ic} |",
+        f"| {N['faixa_L']} a {N['faixa_U']} p.p. (IC95% {N['regra_LI']} a {N['regra_LS']}) |",
+        f"| {N['t_medido']} p.p. das pessoas ocupadas mudaram", f"| {N['troca_rho']} p.p. |",
+        f"A mesma mudança de {N['t_medido']} p.p.", f"| {N['adverso_t_medido']} p.p. (o hiato aumenta) |",
+        f"| {N['g5_L']} a {N['g5_U']} p.p. |",
+    ]
+    assert not [f for f in esperadas if f not in t]
+    rn = " ".join(README.split())
+    assert f"caiu de {N['e1_em19_2012']} para {N['e1_em19']} pontos" in rn
+    assert f"de {N['e1_sup_2012']} para {N['e1_sup']} pontos" in rn
+    assert f"(de {N['pub_min']}% a {N['pub_max']}% entre 2012 e 2026; mediana {N['pub_median']}%)" in rn
+    assert f"(de {N['priv_min']}% a {N['priv_max']}%; mediana {N['priv_median']}%)" in rn
 
 
 def test_contagens_de_imagens():
