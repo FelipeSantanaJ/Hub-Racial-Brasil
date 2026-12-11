@@ -1,0 +1,20 @@
+{
+ "M1": {
+  "ep_variacao_2017_2024": 4.890572461321841,
+  "emd_variacao": 13.693602891701154,
+  "ep_nivel_max": 4.258077179175748,
+  "emd_nivel": 11.922616101692094,
+  "limiar_variacao": 1.0,
+  "limiar_nivel": 2.0,
+  "nota": "EMD do hiato sem correção (5%, poder 80%); o Δ pareado da F3 tende a ter EP menor"
+ },
+ "M2": {
+  "ep_variacao_2017_2024": 5.124415385961868,
+  "emd_variacao": 14.348363080693229,
+  "ep_nivel_max": 4.278466677935469,
+  "emd_nivel": 11.979706698219314,
+  "limiar_variacao": 1.0,
+  "limiar_nivel": 2.0,
+  "nota": "EMD do hiato sem correção (5%, poder 80%); o Δ pareado da F3 tende a ter EP menor"
+ }
+}

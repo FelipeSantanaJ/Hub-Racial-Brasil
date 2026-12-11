@@ -1,0 +1,21 @@
+unidade,conta_para_validacao,teste,ir1,spe_corrigido,ok,sem_correcao
+conjuntas,True,"(a) média anual, R$",38764.391,39100.000,True,
+conjuntas,True,"(b) mediana anual, R$",17573.843,18000.000,True,
+conjuntas,True,(c) % brancos no centil 99,77.767,79.800,True,
+conjuntas,True,(c) % brancos no centil 100,78.428,78.600,True,
+conjuntas,False,"info: participação c1-c50, %",10.607,,,13.937
+conjuntas,False,"info: participação c99-c100, %",27.806,,,12.821
+conjuntas,False,"info: participação c99,9-c100, %",14.896,,,3.016
+conjuntas,False,info: junção (percentil PNADC),99.198,,,246085.991
+conjuntas,False,info: pop. sintética (% adultos),0.029,,,
+conjuntas,False,"info: média sem correção, R$",29159.203,,,
+titular,False,"(a) média anual, R$",39412.149,39100.000,True,
+titular,False,"(b) mediana anual, R$",17574.453,18000.000,True,
+titular,False,(c) % brancos no centil 99,78.307,79.800,True,
+titular,False,(c) % brancos no centil 100,78.864,78.600,True,
+titular,False,"info: participação c1-c50, %",10.445,,,13.937
+titular,False,"info: participação c99-c100, %",28.192,,,12.821
+titular,False,"info: participação c99,9-c100, %",15.066,,,3.016
+titular,False,info: junção (percentil PNADC),99.198,,,246085.991
+titular,False,info: pop. sintética (% adultos),0.030,,,
+titular,False,"info: média sem correção, R$",29159.203,,,

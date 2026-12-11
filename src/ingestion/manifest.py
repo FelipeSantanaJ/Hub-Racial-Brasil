@@ -11,6 +11,7 @@ O inventário de 01/11/2026 foi gerado por um script que não foi versionado. Es
 Uso:
     python -m src.ingestion.manifest verificar [--so <prefixo>]
     python -m src.ingestion.manifest rais
+    python -m src.ingestion.manifest receita   # seção do IRPF (IR1), dos _fonte.json de receita_irpf
 """
 from __future__ import annotations
 
@@ -88,6 +89,28 @@ def secao_rais() -> str:
     return "\n".join(L + [FIM])
 
 
+INI_RF, FIM_RF = "<!-- receita:inicio -->", "<!-- receita:fim -->"
+
+
+def secao_receita() -> str:
+    L = [INI_RF, "## Receita Federal, IRPF — estudo IR1 (gerado por `python -m src.ingestion.manifest receita`)", "",
+         "Hashes gravados no download por `python -m src.ingestion.receita_irpf`; arquivos em "
+         "`externos/receita_irpf/<série>/<AC>/`.", "",
+         "| Arquivo | URL | Bytes | SHA-256 | Acesso |", "|---|---|---|---|---|"]
+    for f in sorted(RAW.glob("externos/receita_irpf/*/*/_fonte.json")):
+        pasta = f.parent.relative_to(RAW).as_posix()
+        for nome, x in sorted(json.loads(f.read_text(encoding="utf-8")).items()):
+            L.append(f"| {pasta}/{nome} | {x['url']} | {x['bytes']} | `{x['sha256']}` | {x['acesso']} |")
+    return "\n".join(L + [FIM_RF])
+
+
+def receita() -> None:
+    t = MANIFEST.read_text(encoding="utf-8")
+    nova = secao_receita()
+    t = (t.split(INI_RF)[0] + nova + t.split(FIM_RF)[1]) if INI_RF in t else (t.rstrip("\n") + "\n\n" + nova + "\n")
+    MANIFEST.write_text(t, encoding="utf-8")
+
+
 def rais() -> None:
     t = MANIFEST.read_text(encoding="utf-8")
     nova = secao_rais()
@@ -99,6 +122,9 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["verificar"]:
         so = sys.argv[sys.argv.index("--so") + 1] if "--so" in sys.argv else ""
         raise SystemExit(verificar(so))
+    if sys.argv[1:2] == ["receita"]:
+        receita(); print(secao_receita())
+        raise SystemExit(0)
     if sys.argv[1:2] == ["rais"]:
         rais(); print(secao_rais())
         raise SystemExit(0)

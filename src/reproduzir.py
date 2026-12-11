@@ -160,6 +160,14 @@ ETAPAS: tuple[Etapa, ...] = (
         P("auditoria.faseR2_r24_recalculo"),
         P("auditoria.faseR_numeros_readme", (), (), "imprime os números do README (conferidos por teste)"),
     )),
+    Etapa(9, "IR1 — PNADC × IRPF (topo corrigido)", (
+        P("ingestion.receita_irpf", (), ("curl",), "planilhas de centis e Grandes Números, AC 2017–2024"),
+        P("ingestion.receita_irpf", ("--parquet",), ()),
+        P("ingestion.manifest", ("receita",), (), "seção do IRPF no MANIFEST, dos _fonte.json do download"),
+        P("auditoria.ir1_f1_validacao", (), (), "F1: consistência dos centis e validação (i) da ficha IR1"),
+        P("auditoria.ir1_f2_pnadc", (), (), "F2: renda anual da PNADC, validação (iii) e EMD"),
+        P("auditoria.ir1_f3_bfm", (), (), "F3: correção BFM, validação (ii), hiato corrigido e Δ"),
+    )),
 )
 
 # Importados por outros módulos; não rodam sozinhos.

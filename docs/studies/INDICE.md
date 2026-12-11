@@ -118,5 +118,11 @@ Gerado por `src/auditoria/r8_f8_status.py` (não editar à mão).
 
 <!-- r8f8:indice:fim -->
 
+## Depois do Rumo ao 8
+
+| ID | Pergunta (resumo) | Fase | Estado | Ficha | Relaciona-se a |
+|---|---|---|---|---|---|
+| IR1 | O hiato muda quando o topo da PNADC é corrigido pelo IRPF (Blanchet, Flores e Morgan)? | F4 | Concluído · §11 aprovada · sem commit | [IR1/ficha.md](IR1/ficha.md) | R8.2.7 |
+
 O que já existe no Hub e a qual pergunta corresponde está em
 [`docs/auditoria/mapa_cobertura_plano.md`](../auditoria/mapa_cobertura_plano.md).

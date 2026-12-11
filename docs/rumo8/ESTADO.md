@@ -507,3 +507,30 @@ Felipe aprovou o texto do README, os adendos R8.1.3/B1 (marcados "aprovado") e o
 - 07/12/2026 · Felipe: "aprovado, pode commitar, mergear na main e fazer o push" → branch `faseR2/r24` para a `main` (fast-forward) e push.
 - Próximo (só com pedido): reprodução inteira em clone limpo (problemas 5 e 9). Seguem registrados: Desvio 85 (não aprovado), `pnadc_pares_h42/` × MANIFEST e revisor humano (do Felipe).
 - Suíte completa antes do commit: 413 passed.
+
+## IR1 — hiato com o topo corrigido pelo IRPF (aberto em 11/12/2026)
+- Pedido do Felipe (11/12): "inicie o processo de cruzamento com dados da receita". Branch `ir1/f0` (sem commit).
+- F0 feita: ficha `docs/studies/IR1/ficha.md`, seções 1–9 em rascunho, escritas antes de baixar dado da Receita (só a lista de colunas dos metadados do AC 2024 foi vista; ancoragem no R8.2.7 e no relatório da SPE declarada).
+- Fontes: Receita, "Distribuição da Renda por Centis (estudo ampliado)", AC 2017–2024, só declarantes, sem raça; painel IRPF em Power BI (jul/2026) com raça/cor voluntária e sem download automático; PNADC 5ª visita já no disco (2016–2025).
+- Decisões pedidas ao Felipe: D1 medidas (M1 renda total de adultos, principal; M2 só trabalho); D2 período 2017–2024 (estender a 2012 com a série antiga só por desvio); D3 suposição de raça para o topo que falta (S0 principal, S1/S2 limites; S3 só se ele exportar o painel); D4 limiares de decisão (2 p.p. no nível, 1 p.p. na variação).
+- Fases propostas: F1 baixar as tabelas da Receita + MANIFEST + validação (i); F2 renda anual da PNADC + validação (iii) + EMD; F3 correção BFM + validação (ii) + hiato; F4 relatório, §11 e decisão sobre README.
+- Próximo: aprovação da ficha (1–9) e de D1–D4; depois F1. Nada baixado nem rodado.
+- 11/12/2026 · Felipe: "aprovado, pode seguir com a F1" → ficha (1–9) e D1–D4 aprovadas (§14 da ficha).
+- F1 feita (sem commit): `src/ingestion/receita_irpf.py` (24 arquivos AC 2017–2024, `_fonte.json`, seção no MANIFEST via `manifest receita`; `--parquet`), `src/auditoria/ir1_f1_validacao.py` → `ir1_f1_validacao.csv`; etapa 9 no `reproduzir`. Relatório: `docs/auditoria/ir1_f1.md`.
+- Consistência dos centis: 83/83 em todos os testes. Validação (i): passa em 2021–2024; falha em 2017–2020 (centis extraídos em set/2023, GN antes: +4,7% a +9,0% de contribuintes) e 2018 tem o último 0,001% corrompido na fonte (limite de R$ 320 bi; +43% na renda).
+- Decisões pedidas: Desvio IR1-1 (recomendo aceitar os centis e validar só 2021–2024) e IR1-2 (recomendo tirar 2018). Até lá, `ir1_f1_validacao` sai com código 1.
+- Próximo: decisões; depois F2 (renda anual da PNADC 5ª visita, validação iii, EMD).
+- 11/12/2026 · Felipe: "aprovado as duas recomendações, pode seguir com a F2" → Desvio IR1-1 (a) e IR1-2 (a); `ir1_f1_validacao` com a regra decidida (saída 0).
+- F2 feita (sem commit): `src/auditoria/ir1_f2_pnadc.py` (etapa 9). Validação (iii) passa: 1% mais rico 12,8% × 12,6% da SPE (todas as 7 faixas a ≤ 0,4 p.p.). Hiato sem correção M1 93,8 (2017) → 70,9 (2024), EP 2,2–4,3; EMD 12 p.p. (nível) e 14 p.p. (variação), registrado na ficha §5. Relatório `docs/auditoria/ir1_f2.md`.
+- Decisão pedida: Desvio IR1-3 (recomendo: "não mexe" só com IC95% do Δ dentro de ±limiar; senão "inconclusivo").
+- Próximo: decisão do IR1-3; depois F3 (correção BFM, validação ii, hiato corrigido S0/S1/S2).
+- 11/12/2026 · Felipe: "aprovado a recomendação, pode seguir com a F3" → Desvio IR1-3 (a) registrado na §14.
+- F3 parte 1 (sem commit): a Tabela 1 da SPE não tem a distribuição combinada (só PNADC e IRPF separadas; o combinado está só na Figura 13, sem números) → Desvio IR1-4 proposto e fixado na ficha antes de rodar: validar contra os números já corrigidos da SPE 2023 (média R$ 39,1 mil e mediana R$ 18,0 mil ±5%; % brancos nos centis 99 e 100 dentro do IC da SPE), com as conjuntas divididas como a SPE. `src/auditoria/ir1_f3_bfm.py` (Pareto generalizada por Hermite cúbico, reproduz os centis com erro 0,00%) → `--so-validacao` **passa** nos 4 testes (média 38,8 mil; mediana 17,6 mil; brancos 77,8 e 78,4). Junção em P99,2; 1% mais rico 12,8% → 28,2%. Relatório `docs/auditoria/ir1_f3.md`. Hiato ainda não calculado.
+- Próximo: decisão do IR1-4; depois rodar `ir1_f3_bfm` completo (hiato, Δ, FDR, sensibilidades), incluir na etapa 9 do `reproduzir` e fechar a F3.
+- 11/12/2026 · Felipe: "aprovado o IR1-4, pode rodar o completo" e "aprovado o IR1-5, pode seguir" (IR1-5: réplicas de M2 sem junção usam a junção da estimativa pontual; 0–69 de 500 por ano principal; M1 nenhuma).
+- F3 feita (sem commit): `ir1_f3_bfm` na etapa 9 do `reproduzir`; relatório `docs/auditoria/ir1_f3.md`. Junção P99,2–P99,8. S0 (decisão): nível "mexe" em todos os anos — M1 hiato 93,8→140,7 (2017), 71,0→128,3 (2023), 70,9→107,5 (2024); Δ +35 a +57 p.p.; M2 Δ +6 a +12. Queda 2017→2024 inconclusiva (M1 Δ +10,4 [−5,8; 26,6]; M2 +5,9 [−0,1; 11,9]). H1 confirmada, H2 inconclusiva, H3 refutada, H4 confirmada no nível de M1 (S2 dá Δ negativo de 2019 em diante) e refutada na variação. O replace (≤0,03% dos adultos) responde por 1/4 a 1/2 do Δ de M1. SPE implícita 2023 ≈ 108% × IR1 128% (S0) / 102% (sem replace): diferença não explicada (replace por posto no bfmcorr × sintéticos).
+- Próximo (só com pedido): F4 — seções 10–11 da ficha, sensibilidade de replace por posto para explicar a diferença com a SPE; S3 só com o painel do Felipe.
+- 11/12/2026 · Felipe: "aprovado, pode seguir com a F4".
+- F4 feita (sem commit): sensibilidade "replace por posto" (como o bfmcorr) no `ir1_f3_bfm` → 2023 M1 134% (mais longe dos ≈108% da SPE): hipótese refutada; diferença está na média dos negros (IR1 R$ 24,8 mil × SPE ≈ 26,3 mil), provavelmente abaixo da junção; fica não explicada e vai na ressalva. Relatório `docs/auditoria/ir1_f4.md`; ficha §10 preenchida e §11 proposta (3 frases); IR1 incluído no `docs/studies/INDICE.md` (seção "Depois do Rumo ao 8").
+- Próximo: aprovação da §11 da ficha IR1. Depois, só com pedido: commit/PR do branch `ir1/f0`; S3 com o painel da Receita.
+- 11/12/2026 · Felipe: "aprovado a §11" → IR1 concluído (F0–F4), sem commit. Próximo, só com pedido: commit/PR do branch `ir1/f0`; S3 com o painel da Receita.
