@@ -1,0 +1,847 @@
+ac,tabela,teste,ok,valor,detalhe
+2017,I,C1 qtd,True,0,
+2017,I,C1 soma,True,2.22045e-16,
+2017,I,C2 qtd,True,0,
+2017,I,C2 soma,True,0,
+2017,I,C3 limites c,True,0,nº de quedas
+2017,I,C3 limites m,True,0,nº de quedas
+2017,I,C3 limites dm,True,0,nº de quedas
+2017,I,C4 media,True,1.33185e-16,
+2017,I,C5 acumulada,True,0,
+2017,I,C6 tamanho,True,1.93712e-06,
+2017,I,V1 qtd × GN (informativo),True,0.0465998,centis 3.04576e+07; GN 2.91015e+07
+2017,I,V1 soma × GN (informativo),True,0.0206223,centis 1.77296e+12; GN 1.73714e+12
+2017,II,C1 qtd,True,0,
+2017,II,C1 soma,True,0,
+2017,II,C2 qtd,True,0,
+2017,II,C2 soma,True,0,
+2017,II,C3 limites c,True,0,nº de quedas
+2017,II,C3 limites m,True,0,nº de quedas
+2017,II,C3 limites dm,True,0,nº de quedas
+2017,II,C4 media,True,1.33252e-16,
+2017,II,C5 acumulada,True,2.22045e-16,
+2017,II,C6 tamanho,True,1.93712e-06,
+2017,III,C1 qtd,True,0,
+2017,III,C1 soma,True,1.11022e-16,
+2017,III,C2 qtd,True,0,
+2017,III,C2 soma,True,1.11022e-16,
+2017,III,C3 limites c,True,0,nº de quedas
+2017,III,C3 limites m,True,0,nº de quedas
+2017,III,C3 limites dm,True,0,nº de quedas
+2017,III,C4 media,True,1.32361e-16,
+2017,III,C5 acumulada,True,2.22045e-16,
+2017,III,C6 tamanho,True,1.93712e-06,
+2017,IV,C1 qtd,True,0,
+2017,IV,C1 soma,True,0,
+2017,IV,C2 qtd,True,0,
+2017,IV,C2 soma,True,2.22045e-16,
+2017,IV,C3 limites c,True,0,nº de quedas
+2017,IV,C3 limites m,True,0,nº de quedas
+2017,IV,C3 limites dm,True,0,nº de quedas
+2017,IV,C4 media,True,2.11536e-16,
+2017,IV,C5 acumulada,True,4.44089e-16,
+2017,IV,C6 tamanho,True,1.93712e-06,
+2017,IX,C1 qtd,True,0,
+2017,IX,C1 soma,True,0,
+2017,IX,C2 qtd,True,0,
+2017,IX,C2 soma,True,0,
+2017,IX,C3 limites c,True,0,nº de quedas
+2017,IX,C3 limites m,True,0,nº de quedas
+2017,IX,C3 limites dm,True,0,nº de quedas
+2017,IX,C4 media,True,1.68384e-16,
+2017,IX,C5 acumulada,True,2.22045e-16,
+2017,IX,C6 tamanho,True,1.93712e-06,
+2017,V,C1 qtd,True,0,
+2017,V,C1 soma,True,0,
+2017,V,C2 qtd,True,0,
+2017,V,C2 soma,True,0,
+2017,V,C3 limites c,True,0,nº de quedas
+2017,V,C3 limites m,True,0,nº de quedas
+2017,V,C3 limites dm,True,0,nº de quedas
+2017,V,C4 media,True,1.32796e-16,
+2017,V,C5 acumulada,True,2.22045e-16,
+2017,V,C6 tamanho,True,1.93712e-06,
+2017,VI,C1 qtd,True,0,
+2017,VI,C1 soma,True,0,
+2017,VI,C2 qtd,True,0,
+2017,VI,C2 soma,True,0,
+2017,VI,C3 limites c,True,0,nº de quedas
+2017,VI,C3 limites m,True,0,nº de quedas
+2017,VI,C3 limites dm,True,0,nº de quedas
+2017,VI,C4 media,True,2.12041e-16,
+2017,VI,C5 acumulada,True,0,
+2017,VI,C6 tamanho,True,1.93712e-06,
+2017,VII,C1 qtd,True,0,
+2017,VII,C1 soma,True,0,
+2017,VII,C2 qtd,True,0,
+2017,VII,C2 soma,True,0,
+2017,VII,C3 limites c,True,0,nº de quedas
+2017,VII,C3 limites m,True,0,nº de quedas
+2017,VII,C3 limites dm,True,0,nº de quedas
+2017,VII,C4 media,True,0,
+2017,VII,C5 acumulada,True,2.22045e-16,
+2017,VII,C6 tamanho,True,1.93712e-06,
+2017,VIII,C1 qtd,True,0,
+2017,VIII,C1 soma,True,0,
+2017,VIII,C2 qtd,True,0,
+2017,VIII,C2 soma,True,2.22045e-16,
+2017,VIII,C3 limites c,True,0,nº de quedas
+2017,VIII,C3 limites m,True,0,nº de quedas
+2017,VIII,C3 limites dm,True,0,nº de quedas
+2017,VIII,C4 media,True,1.69815e-16,
+2017,VIII,C5 acumulada,True,2.22045e-16,
+2017,VIII,C6 tamanho,True,1.93712e-06,
+2017,X,C1 qtd,True,0,
+2017,X,C1 soma,True,2.22045e-16,
+2017,X,C2 qtd,True,0,
+2017,X,C2 soma,True,0,
+2017,X,C3 limites c,True,0,nº de quedas
+2017,X,C3 limites m,True,0,nº de quedas
+2017,X,C3 limites dm,True,0,nº de quedas
+2017,X,C4 media,True,2.10431e-16,
+2017,X,C5 acumulada,True,0,
+2017,X,C6 tamanho,True,1.93712e-06,
+2018,I,C1 qtd,True,0,
+2018,I,C1 soma,True,0,
+2018,I,C2 qtd,True,0,
+2018,I,C2 soma,True,0,
+2018,I,C3 limites c,True,0,nº de quedas
+2018,I,C3 limites m,True,0,nº de quedas
+2018,I,C3 limites dm,True,0,nº de quedas
+2018,I,C4 media,True,1.38438e-16,
+2018,I,C5 acumulada,True,4.44089e-16,
+2018,I,C6 tamanho,True,2.19994e-06,
+2018,I,V1 qtd × GN (informativo),True,0.0512093,centis 3.18191e+07; GN 3.0269e+07
+2018,I,V1 soma × GN (informativo),True,0.432317,centis 2.63244e+12; GN 1.83789e+12
+2018,II,C1 qtd,True,0,
+2018,II,C1 soma,True,2.22045e-16,
+2018,II,C2 qtd,True,0,
+2018,II,C2 soma,True,0,
+2018,II,C3 limites c,True,0,nº de quedas
+2018,II,C3 limites m,True,0,nº de quedas
+2018,II,C3 limites dm,True,0,nº de quedas
+2018,II,C4 media,True,2.20619e-16,
+2018,II,C5 acumulada,True,0,
+2018,II,C6 tamanho,True,2.19994e-06,
+2018,III,C1 qtd,True,0,
+2018,III,C1 soma,True,0,
+2018,III,C2 qtd,True,0,
+2018,III,C2 soma,True,2.22045e-16,
+2018,III,C3 limites c,True,0,nº de quedas
+2018,III,C3 limites m,True,0,nº de quedas
+2018,III,C3 limites dm,True,0,nº de quedas
+2018,III,C4 media,True,1.40266e-16,
+2018,III,C5 acumulada,True,2.22045e-16,
+2018,III,C6 tamanho,True,2.19994e-06,
+2018,IV,C1 qtd,True,0,
+2018,IV,C1 soma,True,0,
+2018,IV,C2 qtd,True,0,
+2018,IV,C2 soma,True,1.11022e-16,
+2018,IV,C3 limites c,True,0,nº de quedas
+2018,IV,C3 limites m,True,0,nº de quedas
+2018,IV,C3 limites dm,True,0,nº de quedas
+2018,IV,C4 media,True,1.37623e-16,
+2018,IV,C5 acumulada,True,2.22045e-16,
+2018,IV,C6 tamanho,True,2.19994e-06,
+2018,IX,C1 qtd,True,0,
+2018,IX,C1 soma,True,0,
+2018,IX,C2 qtd,True,0,
+2018,IX,C2 soma,True,0,
+2018,IX,C3 limites c,True,0,nº de quedas
+2018,IX,C3 limites m,True,0,nº de quedas
+2018,IX,C3 limites dm,True,0,nº de quedas
+2018,IX,C4 media,True,1.40671e-16,
+2018,IX,C5 acumulada,True,0,
+2018,IX,C6 tamanho,True,2.19994e-06,
+2018,V,C1 qtd,True,0,
+2018,V,C1 soma,True,2.22045e-16,
+2018,V,C2 qtd,True,0,
+2018,V,C2 soma,True,0,
+2018,V,C3 limites c,True,0,nº de quedas
+2018,V,C3 limites m,True,0,nº de quedas
+2018,V,C3 limites dm,True,0,nº de quedas
+2018,V,C4 media,True,2.19534e-16,
+2018,V,C5 acumulada,True,1.11022e-16,
+2018,V,C6 tamanho,True,2.19994e-06,
+2018,VI,C1 qtd,True,0,
+2018,VI,C1 soma,True,2.22045e-16,
+2018,VI,C2 qtd,True,0,
+2018,VI,C2 soma,True,0,
+2018,VI,C3 limites c,True,0,nº de quedas
+2018,VI,C3 limites m,True,0,nº de quedas
+2018,VI,C3 limites dm,True,0,nº de quedas
+2018,VI,C4 media,True,0,
+2018,VI,C5 acumulada,True,2.22045e-16,
+2018,VI,C6 tamanho,True,2.19994e-06,
+2018,VII,C1 qtd,True,0,
+2018,VII,C1 soma,True,0,
+2018,VII,C2 qtd,True,0,
+2018,VII,C2 soma,True,0,
+2018,VII,C3 limites c,True,0,nº de quedas
+2018,VII,C3 limites m,True,0,nº de quedas
+2018,VII,C3 limites dm,True,0,nº de quedas
+2018,VII,C4 media,True,1.75635e-16,
+2018,VII,C5 acumulada,True,2.22045e-16,
+2018,VII,C6 tamanho,True,2.19994e-06,
+2018,VIII,C1 qtd,True,0,
+2018,VIII,C1 soma,True,0,
+2018,VIII,C2 qtd,True,0,
+2018,VIII,C2 soma,True,0,
+2018,VIII,C3 limites c,True,0,nº de quedas
+2018,VIII,C3 limites m,True,0,nº de quedas
+2018,VIII,C3 limites dm,True,0,nº de quedas
+2018,VIII,C4 media,True,1.3942e-16,
+2018,VIII,C5 acumulada,True,0,
+2018,VIII,C6 tamanho,True,2.19994e-06,
+2018,X,C1 qtd,True,0,
+2018,X,C1 soma,True,0,
+2018,X,C2 qtd,True,0,
+2018,X,C2 soma,True,1.11022e-16,
+2018,X,C3 limites c,True,0,nº de quedas
+2018,X,C3 limites m,True,0,nº de quedas
+2018,X,C3 limites dm,True,0,nº de quedas
+2018,X,C4 media,True,1.1118e-16,
+2018,X,C5 acumulada,True,0,
+2018,X,C6 tamanho,True,2.19994e-06,
+2019,I,C1 qtd,True,0,
+2019,I,C1 soma,True,0,
+2019,I,C2 qtd,True,0,
+2019,I,C2 soma,True,1.11022e-16,
+2019,I,C3 limites c,True,0,nº de quedas
+2019,I,C3 limites m,True,0,nº de quedas
+2019,I,C3 limites dm,True,0,nº de quedas
+2019,I,C4 media,True,0,
+2019,I,C5 acumulada,True,1.11022e-16,
+2019,I,C6 tamanho,True,2.65032e-06,
+2019,I,V1 qtd × GN (informativo),True,0.0886952,centis 3.32036e+07; GN 3.04985e+07
+2019,I,V1 soma × GN (informativo),True,0.0432791,centis 1.99601e+12; GN 1.91321e+12
+2019,II,C1 qtd,True,0,
+2019,II,C1 soma,True,0,
+2019,II,C2 qtd,True,0,
+2019,II,C2 soma,True,0,
+2019,II,C3 limites c,True,0,nº de quedas
+2019,II,C3 limites m,True,0,nº de quedas
+2019,II,C3 limites dm,True,0,nº de quedas
+2019,II,C4 media,True,1.45571e-16,
+2019,II,C5 acumulada,True,2.22045e-16,
+2019,II,C6 tamanho,True,2.65032e-06,
+2019,III,C1 qtd,True,0,
+2019,III,C1 soma,True,0,
+2019,III,C2 qtd,True,0,
+2019,III,C2 soma,True,2.22045e-16,
+2019,III,C3 limites c,True,0,nº de quedas
+2019,III,C3 limites m,True,0,nº de quedas
+2019,III,C3 limites dm,True,0,nº de quedas
+2019,III,C4 media,True,1.46444e-16,
+2019,III,C5 acumulada,True,2.22045e-16,
+2019,III,C6 tamanho,True,2.65032e-06,
+2019,IV,C1 qtd,True,0,
+2019,IV,C1 soma,True,2.22045e-16,
+2019,IV,C2 qtd,True,0,
+2019,IV,C2 soma,True,0,
+2019,IV,C3 limites c,True,0,nº de quedas
+2019,IV,C3 limites m,True,0,nº de quedas
+2019,IV,C3 limites dm,True,0,nº de quedas
+2019,IV,C4 media,True,1.46252e-16,
+2019,IV,C5 acumulada,True,3.33067e-16,
+2019,IV,C6 tamanho,True,2.65032e-06,
+2019,IX,C1 qtd,True,0,
+2019,IX,C1 soma,True,0,
+2019,IX,C2 qtd,True,0,
+2019,IX,C2 soma,True,0,
+2019,IX,C3 limites c,True,0,nº de quedas
+2019,IX,C3 limites m,True,0,nº de quedas
+2019,IX,C3 limites dm,True,0,nº de quedas
+2019,IX,C4 media,True,1.46189e-16,
+2019,IX,C5 acumulada,True,3.33067e-16,
+2019,IX,C6 tamanho,True,2.65032e-06,
+2019,V,C1 qtd,True,0,
+2019,V,C1 soma,True,2.22045e-16,
+2019,V,C2 qtd,True,0,
+2019,V,C2 soma,True,0,
+2019,V,C3 limites c,True,0,nº de quedas
+2019,V,C3 limites m,True,0,nº de quedas
+2019,V,C3 limites dm,True,0,nº de quedas
+2019,V,C4 media,True,1.47163e-16,
+2019,V,C5 acumulada,True,0,
+2019,V,C6 tamanho,True,2.65032e-06,
+2019,VI,C1 qtd,True,0,
+2019,VI,C1 soma,True,0,
+2019,VI,C2 qtd,True,0,
+2019,VI,C2 soma,True,2.22045e-16,
+2019,VI,C3 limites c,True,0,nº de quedas
+2019,VI,C3 limites m,True,0,nº de quedas
+2019,VI,C3 limites dm,True,0,nº de quedas
+2019,VI,C4 media,True,0,
+2019,VI,C5 acumulada,True,1.11022e-16,
+2019,VI,C6 tamanho,True,2.65032e-06,
+2019,VII,C1 qtd,True,0,
+2019,VII,C1 soma,True,0,
+2019,VII,C2 qtd,True,0,
+2019,VII,C2 soma,True,0,
+2019,VII,C3 limites c,True,0,nº de quedas
+2019,VII,C3 limites m,True,0,nº de quedas
+2019,VII,C3 limites dm,True,0,nº de quedas
+2019,VII,C4 media,True,1.46742e-16,
+2019,VII,C5 acumulada,True,0,
+2019,VII,C6 tamanho,True,2.65032e-06,
+2019,VIII,C1 qtd,True,0,
+2019,VIII,C1 soma,True,0,
+2019,VIII,C2 qtd,True,0,
+2019,VIII,C2 soma,True,0,
+2019,VIII,C3 limites c,True,0,nº de quedas
+2019,VIII,C3 limites m,True,0,nº de quedas
+2019,VIII,C3 limites dm,True,0,nº de quedas
+2019,VIII,C4 media,True,1.85846e-16,
+2019,VIII,C5 acumulada,True,3.33067e-16,
+2019,VIII,C6 tamanho,True,2.65032e-06,
+2019,X,C1 qtd,True,0,
+2019,X,C1 soma,True,0,
+2019,X,C2 qtd,True,0,
+2019,X,C2 soma,True,0,
+2019,X,C3 limites c,True,0,nº de quedas
+2019,X,C3 limites m,True,0,nº de quedas
+2019,X,C3 limites dm,True,0,nº de quedas
+2019,X,C4 media,True,1.84094e-16,
+2019,X,C5 acumulada,True,0,
+2019,X,C6 tamanho,True,2.65032e-06,
+2020,I,C1 qtd,True,0,
+2020,I,C1 soma,True,0,
+2020,I,C2 qtd,True,0,
+2020,I,C2 soma,True,0,
+2020,I,C3 limites c,True,0,nº de quedas
+2020,I,C3 limites m,True,0,nº de quedas
+2020,I,C3 limites dm,True,0,nº de quedas
+2020,I,C4 media,True,1.5302e-16,
+2020,I,C5 acumulada,True,0,
+2020,I,C6 tamanho,True,2.26175e-06,
+2020,I,V1 qtd × GN (informativo),True,0.0901468,centis 3.44866e+07; GN 3.16348e+07
+2020,I,V1 soma × GN (informativo),True,0.0412054,centis 2.05683e+12; GN 1.97543e+12
+2020,II,C1 qtd,True,0,
+2020,II,C1 soma,True,0,
+2020,II,C2 qtd,True,0,
+2020,II,C2 soma,True,0,
+2020,II,C3 limites c,True,0,nº de quedas
+2020,II,C3 limites m,True,0,nº de quedas
+2020,II,C3 limites dm,True,0,nº de quedas
+2020,II,C4 media,True,1.47939e-16,
+2020,II,C5 acumulada,True,2.22045e-16,
+2020,II,C6 tamanho,True,2.26175e-06,
+2020,III,C1 qtd,True,0,
+2020,III,C1 soma,True,0,
+2020,III,C2 qtd,True,0,
+2020,III,C2 soma,True,0,
+2020,III,C3 limites c,True,0,nº de quedas
+2020,III,C3 limites m,True,0,nº de quedas
+2020,III,C3 limites dm,True,0,nº de quedas
+2020,III,C4 media,True,1.52507e-16,
+2020,III,C5 acumulada,True,0,
+2020,III,C6 tamanho,True,2.26175e-06,
+2020,IV,C1 qtd,True,0,
+2020,IV,C1 soma,True,0,
+2020,IV,C2 qtd,True,0,
+2020,IV,C2 soma,True,2.22045e-16,
+2020,IV,C3 limites c,True,0,nº de quedas
+2020,IV,C3 limites m,True,0,nº de quedas
+2020,IV,C3 limites dm,True,0,nº de quedas
+2020,IV,C4 media,True,1.52668e-16,
+2020,IV,C5 acumulada,True,1.11022e-16,
+2020,IV,C6 tamanho,True,2.26175e-06,
+2020,IX,C1 qtd,True,0,
+2020,IX,C1 soma,True,0,
+2020,IX,C2 qtd,True,0,
+2020,IX,C2 soma,True,0,
+2020,IX,C3 limites c,True,0,nº de quedas
+2020,IX,C3 limites m,True,0,nº de quedas
+2020,IX,C3 limites dm,True,0,nº de quedas
+2020,IX,C4 media,True,1.53045e-16,
+2020,IX,C5 acumulada,True,0,
+2020,IX,C6 tamanho,True,2.26175e-06,
+2020,V,C1 qtd,True,0,
+2020,V,C1 soma,True,0,
+2020,V,C2 qtd,True,0,
+2020,V,C2 soma,True,2.22045e-16,
+2020,V,C3 limites c,True,0,nº de quedas
+2020,V,C3 limites m,True,0,nº de quedas
+2020,V,C3 limites dm,True,0,nº de quedas
+2020,V,C4 media,True,1.49584e-16,
+2020,V,C5 acumulada,True,0,
+2020,V,C6 tamanho,True,2.26175e-06,
+2020,VI,C1 qtd,True,0,
+2020,VI,C1 soma,True,0,
+2020,VI,C2 qtd,True,0,
+2020,VI,C2 soma,True,0,
+2020,VI,C3 limites c,True,0,nº de quedas
+2020,VI,C3 limites m,True,0,nº de quedas
+2020,VI,C3 limites dm,True,0,nº de quedas
+2020,VI,C4 media,True,1.48158e-16,
+2020,VI,C5 acumulada,True,1.11022e-16,
+2020,VI,C6 tamanho,True,2.26175e-06,
+2020,VII,C1 qtd,True,0,
+2020,VII,C1 soma,True,0,
+2020,VII,C2 qtd,True,0,
+2020,VII,C2 soma,True,0,
+2020,VII,C3 limites c,True,0,nº de quedas
+2020,VII,C3 limites m,True,0,nº de quedas
+2020,VII,C3 limites dm,True,0,nº de quedas
+2020,VII,C4 media,True,1.52265e-16,
+2020,VII,C5 acumulada,True,1.11022e-16,
+2020,VII,C6 tamanho,True,2.26175e-06,
+2020,VIII,C1 qtd,True,0,
+2020,VIII,C1 soma,True,2.22045e-16,
+2020,VIII,C2 qtd,True,0,
+2020,VIII,C2 soma,True,1.11022e-16,
+2020,VIII,C3 limites c,True,0,nº de quedas
+2020,VIII,C3 limites m,True,0,nº de quedas
+2020,VIII,C3 limites dm,True,0,nº de quedas
+2020,VIII,C4 media,True,1.49795e-16,
+2020,VIII,C5 acumulada,True,2.22045e-16,
+2020,VIII,C6 tamanho,True,2.26175e-06,
+2020,X,C1 qtd,True,0,
+2020,X,C1 soma,True,0,
+2020,X,C2 qtd,True,0,
+2020,X,C2 soma,True,0,
+2020,X,C3 limites c,True,0,nº de quedas
+2020,X,C3 limites m,True,0,nº de quedas
+2020,X,C3 limites dm,True,0,nº de quedas
+2020,X,C4 media,True,1.91451e-16,
+2020,X,C5 acumulada,True,0,
+2020,X,C6 tamanho,True,2.26175e-06,
+2021,I,C1 qtd,True,0,
+2021,I,C1 soma,True,0,
+2021,I,C2 qtd,True,0,
+2021,I,C2 soma,True,0,
+2021,I,C3 limites c,True,0,nº de quedas
+2021,I,C3 limites m,True,0,nº de quedas
+2021,I,C3 limites dm,True,0,nº de quedas
+2021,I,C4 media,True,1.55799e-16,
+2021,I,C5 acumulada,True,0,
+2021,I,C6 tamanho,True,1.61142e-06,
+2021,I,V1 qtd × GN,True,-8.33494e-08,centis 3.59931e+07; GN 3.59931e+07
+2021,I,V1 soma × GN,True,-1.19576e-06,centis 2.25531e+12; GN 2.25531e+12
+2021,II,C1 qtd,True,0,
+2021,II,C1 soma,True,0,
+2021,II,C2 qtd,True,0,
+2021,II,C2 soma,True,0,
+2021,II,C3 limites c,True,0,nº de quedas
+2021,II,C3 limites m,True,0,nº de quedas
+2021,II,C3 limites dm,True,0,nº de quedas
+2021,II,C4 media,True,1.59211e-16,
+2021,II,C5 acumulada,True,2.22045e-16,
+2021,II,C6 tamanho,True,1.61142e-06,
+2021,III,C1 qtd,True,0,
+2021,III,C1 soma,True,1.11022e-16,
+2021,III,C2 qtd,True,0,
+2021,III,C2 soma,True,2.22045e-16,
+2021,III,C3 limites c,True,0,nº de quedas
+2021,III,C3 limites m,True,0,nº de quedas
+2021,III,C3 limites dm,True,0,nº de quedas
+2021,III,C4 media,True,1.54526e-16,
+2021,III,C5 acumulada,True,0,
+2021,III,C6 tamanho,True,1.61142e-06,
+2021,IV,C1 qtd,True,0,
+2021,IV,C1 soma,True,0,
+2021,IV,C2 qtd,True,0,
+2021,IV,C2 soma,True,0,
+2021,IV,C3 limites c,True,0,nº de quedas
+2021,IV,C3 limites m,True,0,nº de quedas
+2021,IV,C3 limites dm,True,0,nº de quedas
+2021,IV,C4 media,True,1.98288e-16,
+2021,IV,C5 acumulada,True,0,
+2021,IV,C6 tamanho,True,1.61142e-06,
+2021,IX,C1 qtd,True,0,
+2021,IX,C1 soma,True,0,
+2021,IX,C2 qtd,True,0,
+2021,IX,C2 soma,True,2.22045e-16,
+2021,IX,C3 limites c,True,0,nº de quedas
+2021,IX,C3 limites m,True,0,nº de quedas
+2021,IX,C3 limites dm,True,0,nº de quedas
+2021,IX,C4 media,True,1.58808e-16,
+2021,IX,C5 acumulada,True,0,
+2021,IX,C6 tamanho,True,1.61142e-06,
+2021,V,C1 qtd,True,0,
+2021,V,C1 soma,True,2.22045e-16,
+2021,V,C2 qtd,True,0,
+2021,V,C2 soma,True,0,
+2021,V,C3 limites c,True,0,nº de quedas
+2021,V,C3 limites m,True,0,nº de quedas
+2021,V,C3 limites dm,True,0,nº de quedas
+2021,V,C4 media,True,1.97231e-16,
+2021,V,C5 acumulada,True,2.22045e-16,
+2021,V,C6 tamanho,True,1.61142e-06,
+2021,VI,C1 qtd,True,0,
+2021,VI,C1 soma,True,2.22045e-16,
+2021,VI,C2 qtd,True,0,
+2021,VI,C2 soma,True,0,
+2021,VI,C3 limites c,True,0,nº de quedas
+2021,VI,C3 limites m,True,0,nº de quedas
+2021,VI,C3 limites dm,True,0,nº de quedas
+2021,VI,C4 media,True,0,
+2021,VI,C5 acumulada,True,2.22045e-16,
+2021,VI,C6 tamanho,True,1.61142e-06,
+2021,VII,C1 qtd,True,0,
+2021,VII,C1 soma,True,0,
+2021,VII,C2 qtd,True,0,
+2021,VII,C2 soma,True,0,
+2021,VII,C3 limites c,True,0,nº de quedas
+2021,VII,C3 limites m,True,0,nº de quedas
+2021,VII,C3 limites dm,True,0,nº de quedas
+2021,VII,C4 media,True,1.59779e-16,
+2021,VII,C5 acumulada,True,2.22045e-16,
+2021,VII,C6 tamanho,True,1.61142e-06,
+2021,VIII,C1 qtd,True,0,
+2021,VIII,C1 soma,True,2.22045e-16,
+2021,VIII,C2 qtd,True,0,
+2021,VIII,C2 soma,True,0,
+2021,VIII,C3 limites c,True,0,nº de quedas
+2021,VIII,C3 limites m,True,0,nº de quedas
+2021,VIII,C3 limites dm,True,0,nº de quedas
+2021,VIII,C4 media,True,1.59496e-16,
+2021,VIII,C5 acumulada,True,0,
+2021,VIII,C6 tamanho,True,1.61142e-06,
+2021,X,C1 qtd,True,0,
+2021,X,C1 soma,True,1.11022e-16,
+2021,X,C2 qtd,True,0,
+2021,X,C2 soma,True,0,
+2021,X,C3 limites c,True,0,nº de quedas
+2021,X,C3 limites m,True,0,nº de quedas
+2021,X,C3 limites dm,True,0,nº de quedas
+2021,X,C4 media,True,0,
+2021,X,C5 acumulada,True,0,
+2021,X,C6 tamanho,True,1.61142e-06,
+2022,I,C1 qtd,True,0,
+2022,I,C1 soma,True,0,
+2022,I,C2 qtd,True,0,
+2022,I,C2 soma,True,0,
+2022,I,C3 limites c,True,0,nº de quedas
+2022,I,C3 limites m,True,0,nº de quedas
+2022,I,C3 limites dm,True,0,nº de quedas
+2022,I,C4 media,True,0,
+2022,I,C5 acumulada,True,2.22045e-16,
+2022,I,C6 tamanho,True,2.14446e-06,
+2022,I,V1 qtd × GN,True,0,centis 4.05697e+07; GN 4.05697e+07
+2022,I,V1 soma × GN,True,0,centis 2.63797e+12; GN 2.63797e+12
+2022,II,C1 qtd,True,0,
+2022,II,C1 soma,True,0,
+2022,II,C2 qtd,True,0,
+2022,II,C2 soma,True,0,
+2022,II,C3 limites c,True,0,nº de quedas
+2022,II,C3 limites m,True,0,nº de quedas
+2022,II,C3 limites dm,True,0,nº de quedas
+2022,II,C4 media,True,0,
+2022,II,C5 acumulada,True,0,
+2022,II,C6 tamanho,True,2.14446e-06,
+2022,III,C1 qtd,True,0,
+2022,III,C1 soma,True,0,
+2022,III,C2 qtd,True,0,
+2022,III,C2 soma,True,0,
+2022,III,C3 limites c,True,0,nº de quedas
+2022,III,C3 limites m,True,0,nº de quedas
+2022,III,C3 limites dm,True,0,nº de quedas
+2022,III,C4 media,True,0,
+2022,III,C5 acumulada,True,2.22045e-16,
+2022,III,C6 tamanho,True,2.14446e-06,
+2022,IV,C1 qtd,True,0,
+2022,IV,C1 soma,True,0,
+2022,IV,C2 qtd,True,0,
+2022,IV,C2 soma,True,0,
+2022,IV,C3 limites c,True,0,nº de quedas
+2022,IV,C3 limites m,True,0,nº de quedas
+2022,IV,C3 limites dm,True,0,nº de quedas
+2022,IV,C4 media,True,0,
+2022,IV,C5 acumulada,True,0,
+2022,IV,C6 tamanho,True,2.14446e-06,
+2022,IX,C1 qtd,True,0,
+2022,IX,C1 soma,True,0,
+2022,IX,C2 qtd,True,0,
+2022,IX,C2 soma,True,0,
+2022,IX,C3 limites c,True,0,nº de quedas
+2022,IX,C3 limites m,True,0,nº de quedas
+2022,IX,C3 limites dm,True,0,nº de quedas
+2022,IX,C4 media,True,0,
+2022,IX,C5 acumulada,True,2.22045e-16,
+2022,IX,C6 tamanho,True,2.14446e-06,
+2022,V,C1 qtd,True,0,
+2022,V,C1 soma,True,2.22045e-16,
+2022,V,C2 qtd,True,0,
+2022,V,C2 soma,True,0,
+2022,V,C3 limites c,True,0,nº de quedas
+2022,V,C3 limites m,True,0,nº de quedas
+2022,V,C3 limites dm,True,0,nº de quedas
+2022,V,C4 media,True,0,
+2022,V,C5 acumulada,True,0,
+2022,V,C6 tamanho,True,2.14446e-06,
+2022,VI,C1 qtd,True,0,
+2022,VI,C1 soma,True,0,
+2022,VI,C2 qtd,True,0,
+2022,VI,C2 soma,True,2.22045e-16,
+2022,VI,C3 limites c,True,0,nº de quedas
+2022,VI,C3 limites m,True,0,nº de quedas
+2022,VI,C3 limites dm,True,0,nº de quedas
+2022,VI,C4 media,True,0,
+2022,VI,C5 acumulada,True,0,
+2022,VI,C6 tamanho,True,2.14446e-06,
+2022,VII,C1 qtd,True,0,
+2022,VII,C1 soma,True,0,
+2022,VII,C2 qtd,True,0,
+2022,VII,C2 soma,True,2.22045e-16,
+2022,VII,C3 limites c,True,0,nº de quedas
+2022,VII,C3 limites m,True,0,nº de quedas
+2022,VII,C3 limites dm,True,0,nº de quedas
+2022,VII,C4 media,True,0,
+2022,VII,C5 acumulada,True,3.33067e-16,
+2022,VII,C6 tamanho,True,2.14446e-06,
+2022,VIII,C1 qtd,True,0,
+2022,VIII,C1 soma,True,0,
+2022,VIII,C2 qtd,True,0,
+2022,VIII,C2 soma,True,0,
+2022,VIII,C3 limites c,True,0,nº de quedas
+2022,VIII,C3 limites m,True,0,nº de quedas
+2022,VIII,C3 limites dm,True,0,nº de quedas
+2022,VIII,C4 media,True,1.87773e-16,
+2022,VIII,C5 acumulada,True,2.22045e-16,
+2022,VIII,C6 tamanho,True,2.14446e-06,
+2022,X,C1 qtd,True,0,
+2022,X,C1 soma,True,2.22045e-16,
+2022,X,C2 qtd,True,0,
+2022,X,C2 soma,True,1.11022e-16,
+2022,X,C3 limites c,True,0,nº de quedas
+2022,X,C3 limites m,True,0,nº de quedas
+2022,X,C3 limites dm,True,0,nº de quedas
+2022,X,C4 media,True,0,
+2022,X,C5 acumulada,True,0,
+2022,X,C6 tamanho,True,2.14446e-06,
+2022,XI,C1 qtd,True,0,
+2022,XI,C1 soma,True,0,
+2022,XI,C2 qtd,True,0,
+2022,XI,C2 soma,True,2.22045e-16,
+2022,XI,C3 limites c,True,0,nº de quedas
+2022,XI,C3 limites m,True,0,nº de quedas
+2022,XI,C3 limites dm,True,0,nº de quedas
+2022,XI,C4 media,True,0,
+2022,XI,C5 acumulada,True,0,
+2022,XI,C6 tamanho,True,2.14446e-06,
+2023,I,C1 qtd,True,0,
+2023,I,C1 soma,True,0,
+2023,I,C2 qtd,True,0,
+2023,I,C2 soma,True,0,
+2023,I,C3 limites c,True,0,nº de quedas
+2023,I,C3 limites m,True,0,nº de quedas
+2023,I,C3 limites dm,True,0,nº de quedas
+2023,I,C4 media,True,0,
+2023,I,C5 acumulada,True,2.22045e-16,
+2023,I,C6 tamanho,True,2.4342e-06,
+2023,I,V1 qtd × GN,True,0,centis 4.06705e+07; GN 4.06705e+07
+2023,I,V1 soma × GN,True,2.22045e-16,centis 2.8628e+12; GN 2.8628e+12
+2023,II,C1 qtd,True,0,
+2023,II,C1 soma,True,0,
+2023,II,C2 qtd,True,0,
+2023,II,C2 soma,True,0,
+2023,II,C3 limites c,True,0,nº de quedas
+2023,II,C3 limites m,True,0,nº de quedas
+2023,II,C3 limites dm,True,0,nº de quedas
+2023,II,C4 media,True,0,
+2023,II,C5 acumulada,True,0,
+2023,II,C6 tamanho,True,2.4342e-06,
+2023,III,C1 qtd,True,0,
+2023,III,C1 soma,True,0,
+2023,III,C2 qtd,True,0,
+2023,III,C2 soma,True,0,
+2023,III,C3 limites c,True,0,nº de quedas
+2023,III,C3 limites m,True,0,nº de quedas
+2023,III,C3 limites dm,True,0,nº de quedas
+2023,III,C4 media,True,0,
+2023,III,C5 acumulada,True,2.22045e-16,
+2023,III,C6 tamanho,True,2.4342e-06,
+2023,IV,C1 qtd,True,0,
+2023,IV,C1 soma,True,0,
+2023,IV,C2 qtd,True,0,
+2023,IV,C2 soma,True,0,
+2023,IV,C3 limites c,True,0,nº de quedas
+2023,IV,C3 limites m,True,0,nº de quedas
+2023,IV,C3 limites dm,True,0,nº de quedas
+2023,IV,C4 media,True,0,
+2023,IV,C5 acumulada,True,2.22045e-16,
+2023,IV,C6 tamanho,True,2.4342e-06,
+2023,IX,C1 qtd,True,0,
+2023,IX,C1 soma,True,0,
+2023,IX,C2 qtd,True,0,
+2023,IX,C2 soma,True,0,
+2023,IX,C3 limites c,True,0,nº de quedas
+2023,IX,C3 limites m,True,0,nº de quedas
+2023,IX,C3 limites dm,True,0,nº de quedas
+2023,IX,C4 media,True,0,
+2023,IX,C5 acumulada,True,0,
+2023,IX,C6 tamanho,True,2.4342e-06,
+2023,V,C1 qtd,True,0,
+2023,V,C1 soma,True,0,
+2023,V,C2 qtd,True,0,
+2023,V,C2 soma,True,0,
+2023,V,C3 limites c,True,0,nº de quedas
+2023,V,C3 limites m,True,0,nº de quedas
+2023,V,C3 limites dm,True,0,nº de quedas
+2023,V,C4 media,True,0,
+2023,V,C5 acumulada,True,2.22045e-16,
+2023,V,C6 tamanho,True,2.4342e-06,
+2023,VI,C1 qtd,True,0,
+2023,VI,C1 soma,True,2.22045e-16,
+2023,VI,C2 qtd,True,0,
+2023,VI,C2 soma,True,0,
+2023,VI,C3 limites c,True,0,nº de quedas
+2023,VI,C3 limites m,True,0,nº de quedas
+2023,VI,C3 limites dm,True,0,nº de quedas
+2023,VI,C4 media,True,0,
+2023,VI,C5 acumulada,True,0,
+2023,VI,C6 tamanho,True,2.4342e-06,
+2023,VII,C1 qtd,True,0,
+2023,VII,C1 soma,True,0,
+2023,VII,C2 qtd,True,0,
+2023,VII,C2 soma,True,0,
+2023,VII,C3 limites c,True,0,nº de quedas
+2023,VII,C3 limites m,True,0,nº de quedas
+2023,VII,C3 limites dm,True,0,nº de quedas
+2023,VII,C4 media,True,0,
+2023,VII,C5 acumulada,True,1.11022e-16,
+2023,VII,C6 tamanho,True,2.4342e-06,
+2023,VIII,C1 qtd,True,0,
+2023,VIII,C1 soma,True,0,
+2023,VIII,C2 qtd,True,0,
+2023,VIII,C2 soma,True,0,
+2023,VIII,C3 limites c,True,0,nº de quedas
+2023,VIII,C3 limites m,True,0,nº de quedas
+2023,VIII,C3 limites dm,True,0,nº de quedas
+2023,VIII,C4 media,True,0,
+2023,VIII,C5 acumulada,True,1.11022e-16,
+2023,VIII,C6 tamanho,True,2.4342e-06,
+2023,X,C1 qtd,True,0,
+2023,X,C1 soma,True,0,
+2023,X,C2 qtd,True,0,
+2023,X,C2 soma,True,1.11022e-16,
+2023,X,C3 limites c,True,0,nº de quedas
+2023,X,C3 limites m,True,0,nº de quedas
+2023,X,C3 limites dm,True,0,nº de quedas
+2023,X,C4 media,True,0,
+2023,X,C5 acumulada,True,0,
+2023,X,C6 tamanho,True,2.4342e-06,
+2023,XI,C1 qtd,True,0,
+2023,XI,C1 soma,True,2.22045e-16,
+2023,XI,C2 qtd,True,0,
+2023,XI,C2 soma,True,0,
+2023,XI,C3 limites c,True,0,nº de quedas
+2023,XI,C3 limites m,True,0,nº de quedas
+2023,XI,C3 limites dm,True,0,nº de quedas
+2023,XI,C4 media,True,0,
+2023,XI,C5 acumulada,True,4.44089e-16,
+2023,XI,C6 tamanho,True,2.4342e-06,
+2024,I,C1 qtd,True,0,
+2024,I,C1 soma,True,0,
+2024,I,C2 qtd,True,0,
+2024,I,C2 soma,True,1.11022e-16,
+2024,I,C3 limites c,True,0,nº de quedas
+2024,I,C3 limites m,True,0,nº de quedas
+2024,I,C3 limites dm,True,0,nº de quedas
+2024,I,C4 media,True,0,
+2024,I,C5 acumulada,True,0,
+2024,I,C6 tamanho,True,2.37544e-06,
+2024,I,V1 qtd × GN,True,0,centis 4.16765e+07; GN 4.16765e+07
+2024,I,V1 soma × GN,True,2.22045e-16,centis 3.08585e+12; GN 3.08585e+12
+2024,II,C1 qtd,True,0,
+2024,II,C1 soma,True,2.22045e-16,
+2024,II,C2 qtd,True,0,
+2024,II,C2 soma,True,0,
+2024,II,C3 limites c,True,0,nº de quedas
+2024,II,C3 limites m,True,0,nº de quedas
+2024,II,C3 limites dm,True,0,nº de quedas
+2024,II,C4 media,True,0,
+2024,II,C5 acumulada,True,0,
+2024,II,C6 tamanho,True,2.37544e-06,
+2024,III,C1 qtd,True,0,
+2024,III,C1 soma,True,0,
+2024,III,C2 qtd,True,0,
+2024,III,C2 soma,True,2.22045e-16,
+2024,III,C3 limites c,True,0,nº de quedas
+2024,III,C3 limites m,True,0,nº de quedas
+2024,III,C3 limites dm,True,0,nº de quedas
+2024,III,C4 media,True,0,
+2024,III,C5 acumulada,True,0,
+2024,III,C6 tamanho,True,2.37544e-06,
+2024,IV,C1 qtd,True,0,
+2024,IV,C1 soma,True,0,
+2024,IV,C2 qtd,True,0,
+2024,IV,C2 soma,True,0,
+2024,IV,C3 limites c,True,0,nº de quedas
+2024,IV,C3 limites m,True,0,nº de quedas
+2024,IV,C3 limites dm,True,0,nº de quedas
+2024,IV,C4 media,True,0,
+2024,IV,C5 acumulada,True,4.44089e-16,
+2024,IV,C6 tamanho,True,2.37544e-06,
+2024,IX,C1 qtd,True,0,
+2024,IX,C1 soma,True,0,
+2024,IX,C2 qtd,True,0,
+2024,IX,C2 soma,True,2.22045e-16,
+2024,IX,C3 limites c,True,0,nº de quedas
+2024,IX,C3 limites m,True,0,nº de quedas
+2024,IX,C3 limites dm,True,0,nº de quedas
+2024,IX,C4 media,True,0,
+2024,IX,C5 acumulada,True,2.22045e-16,
+2024,IX,C6 tamanho,True,2.37544e-06,
+2024,V,C1 qtd,True,0,
+2024,V,C1 soma,True,2.22045e-16,
+2024,V,C2 qtd,True,0,
+2024,V,C2 soma,True,0,
+2024,V,C3 limites c,True,0,nº de quedas
+2024,V,C3 limites m,True,0,nº de quedas
+2024,V,C3 limites dm,True,0,nº de quedas
+2024,V,C4 media,True,0,
+2024,V,C5 acumulada,True,0,
+2024,V,C6 tamanho,True,2.37544e-06,
+2024,VI,C1 qtd,True,0,
+2024,VI,C1 soma,True,0,
+2024,VI,C2 qtd,True,0,
+2024,VI,C2 soma,True,0,
+2024,VI,C3 limites c,True,0,nº de quedas
+2024,VI,C3 limites m,True,0,nº de quedas
+2024,VI,C3 limites dm,True,0,nº de quedas
+2024,VI,C4 media,True,0,
+2024,VI,C5 acumulada,True,0,
+2024,VI,C6 tamanho,True,2.37544e-06,
+2024,VII,C1 qtd,True,0,
+2024,VII,C1 soma,True,0,
+2024,VII,C2 qtd,True,0,
+2024,VII,C2 soma,True,0,
+2024,VII,C3 limites c,True,0,nº de quedas
+2024,VII,C3 limites m,True,0,nº de quedas
+2024,VII,C3 limites dm,True,0,nº de quedas
+2024,VII,C4 media,True,0,
+2024,VII,C5 acumulada,True,0,
+2024,VII,C6 tamanho,True,2.37544e-06,
+2024,VIII,C1 qtd,True,0,
+2024,VIII,C1 soma,True,0,
+2024,VIII,C2 qtd,True,0,
+2024,VIII,C2 soma,True,2.22045e-16,
+2024,VIII,C3 limites c,True,0,nº de quedas
+2024,VIII,C3 limites m,True,0,nº de quedas
+2024,VIII,C3 limites dm,True,0,nº de quedas
+2024,VIII,C4 media,True,0,
+2024,VIII,C5 acumulada,True,0,
+2024,VIII,C6 tamanho,True,2.37544e-06,
+2024,X,C1 qtd,True,0,
+2024,X,C1 soma,True,2.22045e-16,
+2024,X,C2 qtd,True,0,
+2024,X,C2 soma,True,1.11022e-16,
+2024,X,C3 limites c,True,0,nº de quedas
+2024,X,C3 limites m,True,0,nº de quedas
+2024,X,C3 limites dm,True,0,nº de quedas
+2024,X,C4 media,True,0,
+2024,X,C5 acumulada,True,0,
+2024,X,C6 tamanho,True,2.37544e-06,
+2024,XI,C1 qtd,True,0,
+2024,XI,C1 soma,True,0,
+2024,XI,C2 qtd,True,0,
+2024,XI,C2 soma,True,0,
+2024,XI,C3 limites c,True,0,nº de quedas
+2024,XI,C3 limites m,True,0,nº de quedas
+2024,XI,C3 limites dm,True,0,nº de quedas
+2024,XI,C4 media,True,0,
+2024,XI,C5 acumulada,True,1.11022e-16,
+2024,XI,C6 tamanho,True,2.37544e-06,
