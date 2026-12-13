@@ -1,0 +1,175 @@
+ano,regiao,S,medida,estimativa,ep,ic_inf,ic_sup,s0_regra,p_junc,branca_topo_s0,q,decisao
+2022,Brasil,S0,hiato_sem,72.161,2.238,67.776,76.547,,,,,
+2022,Brasil,S0,hiato_corrigido,106.830,5.894,95.277,118.383,,,,,
+2022,Brasil,S0,delta,34.669,4.764,25.331,44.006,,,,0.000,mexe
+2022,Brasil,S1,hiato_corrigido,114.116,5.255,103.816,124.415,,,,,
+2022,Brasil,S1,delta,41.954,4.086,33.945,49.963,,,,,
+2022,Brasil,S2,hiato_corrigido,71.735,4.195,63.513,79.958,,,,,
+2022,Brasil,S2,delta,-0.426,3.274,-6.842,5.990,,,,,
+2022,Norte,S0,hiato_sem,47.252,6.406,34.696,59.807,empilhado 2022–2024 (n=115),0.996,43.474,,
+2022,Norte,S0,hiato_corrigido,72.215,8.588,55.383,89.047,empilhado 2022–2024 (n=115),0.996,43.474,,
+2022,Norte,S0,delta,24.963,4.918,15.325,34.602,empilhado 2022–2024 (n=115),0.996,43.474,0.000,mexe
+2022,Norte,S0,delta_menos_brasil,-9.705,6.731,-22.899,3.488,empilhado 2022–2024 (n=115),0.996,43.474,,inconclusivo
+2022,Norte,S1,hiato_corrigido,98.164,9.252,80.030,116.299,empilhado 2022–2024 (n=115),0.996,43.474,,
+2022,Norte,S1,delta,50.913,5.331,40.465,61.361,empilhado 2022–2024 (n=115),0.996,43.474,,
+2022,Norte,S1,delta_menos_brasil,8.959,6.591,-3.960,21.878,empilhado 2022–2024 (n=115),0.996,43.474,,
+2022,Norte,S2,hiato_corrigido,53.602,8.161,37.607,69.598,empilhado 2022–2024 (n=115),0.996,43.474,,
+2022,Norte,S2,delta,6.351,4.722,-2.905,15.607,empilhado 2022–2024 (n=115),0.996,43.474,,
+2022,Norte,S2,delta_menos_brasil,6.777,5.723,-4.441,17.995,empilhado 2022–2024 (n=115),0.996,43.474,,
+2022,Nordeste,S0,hiato_sem,44.583,4.486,35.790,53.377,empilhado 2022–2024 (n=218),0.960,54.421,,
+2022,Nordeste,S0,hiato_corrigido,69.126,12.095,45.420,92.832,empilhado 2022–2024 (n=218),0.960,54.421,,
+2022,Nordeste,S0,delta,24.543,8.817,7.261,41.825,empilhado 2022–2024 (n=218),0.960,54.421,0.005,mexe
+2022,Nordeste,S0,delta_menos_brasil,-10.126,7.506,-24.838,4.586,empilhado 2022–2024 (n=218),0.960,54.421,,inconclusivo
+2022,Nordeste,S1,hiato_corrigido,76.413,12.496,51.921,100.905,empilhado 2022–2024 (n=218),0.960,54.421,,
+2022,Nordeste,S1,delta,31.830,9.197,13.803,49.857,empilhado 2022–2024 (n=218),0.960,54.421,,
+2022,Nordeste,S1,delta_menos_brasil,-10.124,7.491,-24.806,4.557,empilhado 2022–2024 (n=218),0.960,54.421,,
+2022,Nordeste,S2,hiato_corrigido,60.461,11.627,37.671,83.251,empilhado 2022–2024 (n=218),0.960,54.421,,
+2022,Nordeste,S2,delta,15.878,8.383,-0.553,32.308,empilhado 2022–2024 (n=218),0.960,54.421,,
+2022,Nordeste,S2,delta_menos_brasil,16.304,7.314,1.967,30.640,empilhado 2022–2024 (n=218),0.960,54.421,,
+2022,Sudeste,S0,hiato_sem,65.700,3.409,59.019,72.381,empilhado 2022–2024 (n=185),0.993,85.039,,
+2022,Sudeste,S0,hiato_corrigido,113.181,6.056,101.311,125.050,empilhado 2022–2024 (n=185),0.993,85.039,,
+2022,Sudeste,S0,delta,47.480,4.329,38.995,55.965,empilhado 2022–2024 (n=185),0.993,85.039,0.000,mexe
+2022,Sudeste,S0,delta_menos_brasil,12.812,4.420,4.149,21.474,empilhado 2022–2024 (n=185),0.993,85.039,,inconclusivo
+2022,Sudeste,S1,hiato_corrigido,130.472,6.662,117.415,143.529,empilhado 2022–2024 (n=185),0.993,85.039,,
+2022,Sudeste,S1,delta,64.771,4.831,55.304,74.239,empilhado 2022–2024 (n=185),0.993,85.039,,
+2022,Sudeste,S1,delta_menos_brasil,22.817,4.501,13.996,31.638,empilhado 2022–2024 (n=185),0.993,85.039,,
+2022,Sudeste,S2,hiato_corrigido,33.424,3.697,26.177,40.671,empilhado 2022–2024 (n=185),0.993,85.039,,
+2022,Sudeste,S2,delta,-32.276,2.906,-37.972,-26.581,empilhado 2022–2024 (n=185),0.993,85.039,,
+2022,Sudeste,S2,delta_menos_brasil,-31.850,3.406,-38.526,-25.175,empilhado 2022–2024 (n=185),0.993,85.039,,
+2022,Sul,S0,hiato_sem,47.998,2.830,42.451,53.544,empilhado 2022–2024 (n=167),0.993,93.547,,
+2022,Sul,S0,hiato_corrigido,73.520,7.762,58.307,88.734,empilhado 2022–2024 (n=167),0.993,93.547,,
+2022,Sul,S0,delta,25.523,5.975,13.813,37.233,empilhado 2022–2024 (n=167),0.993,93.547,0.000,mexe
+2022,Sul,S0,delta_menos_brasil,-9.146,6.591,-22.064,3.772,empilhado 2022–2024 (n=167),0.993,93.547,,inconclusivo
+2022,Sul,S1,hiato_corrigido,80.445,8.244,64.287,96.602,empilhado 2022–2024 (n=167),0.993,93.547,,
+2022,Sul,S1,delta,32.447,6.421,19.863,45.032,empilhado 2022–2024 (n=167),0.993,93.547,,
+2022,Sul,S1,delta_menos_brasil,-9.507,6.690,-22.619,3.606,empilhado 2022–2024 (n=167),0.993,93.547,,
+2022,Sul,S2,hiato_corrigido,-1.255,3.601,-8.312,5.802,empilhado 2022–2024 (n=167),0.993,93.547,,
+2022,Sul,S2,delta,-49.253,2.792,-54.726,-43.780,empilhado 2022–2024 (n=167),0.993,93.547,,
+2022,Sul,S2,delta_menos_brasil,-48.827,3.909,-56.489,-41.165,empilhado 2022–2024 (n=167),0.993,93.547,,
+2022,Centro-Oeste,S0,hiato_sem,49.942,4.298,41.519,58.366,nacional (n empilhado=81),0.970,82.949,,
+2022,Centro-Oeste,S0,hiato_corrigido,101.348,8.822,84.057,118.640,nacional (n empilhado=81),0.970,82.949,,
+2022,Centro-Oeste,S0,delta,51.406,6.845,37.990,64.821,nacional (n empilhado=81),0.970,82.949,0.000,mexe
+2022,Centro-Oeste,S0,delta_menos_brasil,16.737,6.275,4.437,29.036,nacional (n empilhado=81),0.970,82.949,,inconclusivo
+2022,Centro-Oeste,S1,hiato_corrigido,115.924,8.358,99.543,132.305,nacional (n empilhado=81),0.970,82.949,,
+2022,Centro-Oeste,S1,delta,65.981,6.132,53.962,78.001,nacional (n empilhado=81),0.970,82.949,,
+2022,Centro-Oeste,S1,delta_menos_brasil,24.027,6.752,10.793,37.261,nacional (n empilhado=81),0.970,82.949,,
+2022,Centro-Oeste,S2,hiato_corrigido,38.243,5.392,27.674,48.812,nacional (n empilhado=81),0.970,82.949,,
+2022,Centro-Oeste,S2,delta,-11.699,3.931,-19.404,-3.994,nacional (n empilhado=81),0.970,82.949,,
+2022,Centro-Oeste,S2,delta_menos_brasil,-11.273,4.764,-20.612,-1.935,nacional (n empilhado=81),0.970,82.949,,
+2022,Sul/Sudeste − Norte/Nordeste,S0,h2_min_SSE_menos_max_NNE,0.559,8.075,-15.268,16.387,,,,,
+2023,Brasil,S0,hiato_sem,71.013,2.410,66.289,75.737,,,,,
+2023,Brasil,S0,hiato_corrigido,128.318,8.504,111.651,144.985,,,,,
+2023,Brasil,S0,delta,57.305,7.065,43.457,71.153,,,,0.000,mexe
+2023,Brasil,S1,hiato_corrigido,145.887,4.884,136.315,155.459,,,,,
+2023,Brasil,S1,delta,74.874,3.460,68.093,81.655,,,,,
+2023,Brasil,S2,hiato_corrigido,46.673,2.852,41.084,52.262,,,,,
+2023,Brasil,S2,delta,-24.340,2.040,-28.337,-20.342,,,,,
+2023,Norte,S0,hiato_sem,37.795,3.531,30.875,44.716,empilhado 2022–2024 (n=115),0.995,43.474,,
+2023,Norte,S0,hiato_corrigido,53.429,6.762,40.176,66.681,empilhado 2022–2024 (n=115),0.995,43.474,,
+2023,Norte,S0,delta,15.633,4.700,6.420,24.846,empilhado 2022–2024 (n=115),0.995,43.474,0.001,mexe
+2023,Norte,S0,delta_menos_brasil,-41.672,7.910,-57.174,-26.169,empilhado 2022–2024 (n=115),0.995,43.474,,diferente
+2023,Norte,S1,hiato_corrigido,78.968,7.559,64.153,93.784,empilhado 2022–2024 (n=115),0.995,43.474,,
+2023,Norte,S1,delta,41.173,5.429,30.531,51.814,empilhado 2022–2024 (n=115),0.995,43.474,,
+2023,Norte,S1,delta_menos_brasil,-33.701,5.841,-45.150,-22.252,empilhado 2022–2024 (n=115),0.995,43.474,,
+2023,Norte,S2,hiato_corrigido,35.138,6.241,22.906,47.370,empilhado 2022–2024 (n=115),0.995,43.474,,
+2023,Norte,S2,delta,-2.658,4.257,-11.002,5.687,empilhado 2022–2024 (n=115),0.995,43.474,,
+2023,Norte,S2,delta_menos_brasil,21.682,4.490,12.883,30.482,empilhado 2022–2024 (n=115),0.995,43.474,,
+2023,Nordeste,S0,hiato_sem,51.094,3.654,43.933,58.256,empilhado 2022–2024 (n=218),0.960,54.421,,
+2023,Nordeste,S0,hiato_corrigido,83.255,6.439,70.634,95.875,empilhado 2022–2024 (n=218),0.960,54.421,,
+2023,Nordeste,S0,delta,32.160,4.728,22.894,41.426,empilhado 2022–2024 (n=218),0.960,54.421,0.000,mexe
+2023,Nordeste,S0,delta_menos_brasil,-25.145,7.647,-40.132,-10.157,empilhado 2022–2024 (n=218),0.960,54.421,,diferente
+2023,Nordeste,S1,hiato_corrigido,102.586,6.887,89.087,116.085,empilhado 2022–2024 (n=218),0.960,54.421,,
+2023,Nordeste,S1,delta,51.492,5.067,41.561,61.422,empilhado 2022–2024 (n=218),0.960,54.421,,
+2023,Nordeste,S1,delta_menos_brasil,-23.382,5.264,-33.700,-13.064,empilhado 2022–2024 (n=218),0.960,54.421,,
+2023,Nordeste,S2,hiato_corrigido,61.406,5.977,49.690,73.121,empilhado 2022–2024 (n=218),0.960,54.421,,
+2023,Nordeste,S2,delta,10.311,4.421,1.646,18.977,empilhado 2022–2024 (n=218),0.960,54.421,,
+2023,Nordeste,S2,delta_menos_brasil,34.651,4.671,25.495,43.807,empilhado 2022–2024 (n=218),0.960,54.421,,
+2023,Sudeste,S0,hiato_sem,63.833,3.737,56.508,71.157,empilhado 2022–2024 (n=185),0.899,85.039,,
+2023,Sudeste,S0,hiato_corrigido,124.038,6.982,110.353,137.722,empilhado 2022–2024 (n=185),0.899,85.039,,
+2023,Sudeste,S0,delta,60.205,5.129,50.152,70.258,empilhado 2022–2024 (n=185),0.899,85.039,0.000,mexe
+2023,Sudeste,S0,delta_menos_brasil,2.900,5.499,-7.877,13.677,empilhado 2022–2024 (n=185),0.899,85.039,,inconclusivo
+2023,Sudeste,S1,hiato_corrigido,148.143,7.937,132.586,163.700,empilhado 2022–2024 (n=185),0.899,85.039,,
+2023,Sudeste,S1,delta,84.311,5.920,72.707,95.914,empilhado 2022–2024 (n=185),0.899,85.039,,
+2023,Sudeste,S1,delta_menos_brasil,9.437,3.904,1.785,17.088,empilhado 2022–2024 (n=185),0.899,85.039,,
+2023,Sudeste,S2,hiato_corrigido,23.116,4.014,15.249,30.983,empilhado 2022–2024 (n=185),0.899,85.039,,
+2023,Sudeste,S2,delta,-40.717,3.561,-47.697,-33.736,empilhado 2022–2024 (n=185),0.899,85.039,,
+2023,Sudeste,S2,delta_menos_brasil,-16.377,2.867,-21.996,-10.758,empilhado 2022–2024 (n=185),0.899,85.039,,
+2023,Sul,S0,hiato_sem,44.259,2.436,39.484,49.034,empilhado 2022–2024 (n=167),0.994,93.547,,
+2023,Sul,S0,hiato_corrigido,85.596,3.779,78.189,93.002,empilhado 2022–2024 (n=167),0.994,93.547,,
+2023,Sul,S0,delta,41.337,2.492,36.453,46.221,empilhado 2022–2024 (n=167),0.994,93.547,0.000,mexe
+2023,Sul,S0,delta_menos_brasil,-15.968,7.303,-30.281,-1.655,empilhado 2022–2024 (n=167),0.994,93.547,,inconclusivo
+2023,Sul,S1,hiato_corrigido,94.823,4.061,86.864,102.782,empilhado 2022–2024 (n=167),0.994,93.547,,
+2023,Sul,S1,delta,50.564,2.695,45.281,55.847,empilhado 2022–2024 (n=167),0.994,93.547,,
+2023,Sul,S1,delta_menos_brasil,-24.310,4.165,-32.472,-16.147,empilhado 2022–2024 (n=167),0.994,93.547,,
+2023,Sul,S2,hiato_corrigido,-5.349,1.771,-8.819,-1.878,empilhado 2022–2024 (n=167),0.994,93.547,,
+2023,Sul,S2,delta,-49.607,2.030,-53.586,-45.629,empilhado 2022–2024 (n=167),0.994,93.547,,
+2023,Sul,S2,delta_menos_brasil,-25.268,2.760,-30.678,-19.858,empilhado 2022–2024 (n=167),0.994,93.547,,
+2023,Centro-Oeste,S0,hiato_sem,59.179,6.064,47.294,71.064,nacional (n empilhado=81),0.995,84.957,,
+2023,Centro-Oeste,S0,hiato_corrigido,102.592,8.169,86.581,118.603,nacional (n empilhado=81),0.995,84.957,,
+2023,Centro-Oeste,S0,delta,43.413,5.944,31.762,55.064,nacional (n empilhado=81),0.995,84.957,0.000,mexe
+2023,Centro-Oeste,S0,delta_menos_brasil,-13.892,6.580,-26.789,-0.995,nacional (n empilhado=81),0.995,84.957,,inconclusivo
+2023,Centro-Oeste,S1,hiato_corrigido,112.498,7.692,97.421,127.575,nacional (n empilhado=81),0.995,84.957,,
+2023,Centro-Oeste,S1,delta,53.319,5.561,42.419,64.219,nacional (n empilhado=81),0.995,84.957,,
+2023,Centro-Oeste,S1,delta_menos_brasil,-21.555,5.954,-33.224,-9.885,nacional (n empilhado=81),0.995,84.957,,
+2023,Centro-Oeste,S2,hiato_corrigido,50.783,5.493,40.016,61.550,nacional (n empilhado=81),0.995,84.957,,
+2023,Centro-Oeste,S2,delta,-8.396,4.639,-17.488,0.697,nacional (n empilhado=81),0.995,84.957,,
+2023,Centro-Oeste,S2,delta_menos_brasil,15.944,4.737,6.660,25.228,nacional (n empilhado=81),0.995,84.957,,
+2023,Sul/Sudeste − Norte/Nordeste,S0,h2_min_SSE_menos_max_NNE,9.177,5.467,-1.539,19.893,,,,,
+2024,Brasil,S0,hiato_sem,70.903,2.490,66.022,75.783,,,,,
+2024,Brasil,S0,hiato_corrigido,107.469,7.447,92.873,122.065,,,,,
+2024,Brasil,S0,delta,36.566,5.905,24.992,48.139,,,,0.000,mexe
+2024,Brasil,S1,hiato_corrigido,120.985,5.601,110.007,131.964,,,,,
+2024,Brasil,S1,delta,50.082,4.026,42.192,57.973,,,,,
+2024,Brasil,S2,hiato_corrigido,60.669,4.451,51.946,69.393,,,,,
+2024,Brasil,S2,delta,-10.233,3.275,-16.653,-3.814,,,,,
+2024,Norte,S0,hiato_sem,44.597,5.105,34.591,54.603,empilhado 2022–2024 (n=115),0.995,43.474,,
+2024,Norte,S0,hiato_corrigido,62.535,8.395,46.080,78.990,empilhado 2022–2024 (n=115),0.995,43.474,,
+2024,Norte,S0,delta,17.938,5.155,7.834,28.042,empilhado 2022–2024 (n=115),0.995,43.474,0.001,mexe
+2024,Norte,S0,delta_menos_brasil,-18.628,7.578,-33.480,-3.776,empilhado 2022–2024 (n=115),0.995,43.474,,inconclusivo
+2024,Norte,S1,hiato_corrigido,87.397,9.119,69.524,105.269,empilhado 2022–2024 (n=115),0.995,43.474,,
+2024,Norte,S1,delta,42.800,5.801,31.429,54.170,empilhado 2022–2024 (n=115),0.995,43.474,,
+2024,Norte,S1,delta_menos_brasil,-7.283,6.817,-20.645,6.079,empilhado 2022–2024 (n=115),0.995,43.474,,
+2024,Norte,S2,hiato_corrigido,44.691,7.920,29.168,60.214,empilhado 2022–2024 (n=115),0.995,43.474,,
+2024,Norte,S2,delta,0.094,4.763,-9.241,9.429,empilhado 2022–2024 (n=115),0.995,43.474,,
+2024,Norte,S2,delta_menos_brasil,10.327,5.635,-0.718,21.372,empilhado 2022–2024 (n=115),0.995,43.474,,
+2024,Nordeste,S0,hiato_sem,43.189,3.794,35.752,50.626,empilhado 2022–2024 (n=218),0.950,54.421,,
+2024,Nordeste,S0,hiato_corrigido,72.707,6.380,60.201,85.212,empilhado 2022–2024 (n=218),0.950,54.421,,
+2024,Nordeste,S0,delta,29.518,4.224,21.239,37.797,empilhado 2022–2024 (n=218),0.950,54.421,0.000,mexe
+2024,Nordeste,S0,delta_menos_brasil,-7.048,6.879,-20.531,6.436,empilhado 2022–2024 (n=218),0.950,54.421,,inconclusivo
+2024,Nordeste,S1,hiato_corrigido,91.184,6.855,77.747,104.620,empilhado 2022–2024 (n=218),0.950,54.421,,
+2024,Nordeste,S1,delta,47.995,4.537,39.102,56.887,empilhado 2022–2024 (n=218),0.950,54.421,,
+2024,Nordeste,S1,delta_menos_brasil,-2.088,5.634,-13.131,8.955,empilhado 2022–2024 (n=218),0.950,54.421,,
+2024,Nordeste,S2,hiato_corrigido,51.814,5.902,40.246,63.382,empilhado 2022–2024 (n=218),0.950,54.421,,
+2024,Nordeste,S2,delta,8.625,3.983,0.818,16.432,empilhado 2022–2024 (n=218),0.950,54.421,,
+2024,Nordeste,S2,delta_menos_brasil,18.858,4.869,9.316,28.401,empilhado 2022–2024 (n=218),0.950,54.421,,
+2024,Sudeste,S0,hiato_sem,67.281,4.115,59.216,75.346,empilhado 2022–2024 (n=185),0.994,85.039,,
+2024,Sudeste,S0,hiato_corrigido,112.959,7.920,97.435,128.482,empilhado 2022–2024 (n=185),0.994,85.039,,
+2024,Sudeste,S0,delta,45.677,5.754,34.399,56.956,empilhado 2022–2024 (n=185),0.994,85.039,0.000,mexe
+2024,Sudeste,S0,delta_menos_brasil,9.112,4.848,-0.391,18.615,empilhado 2022–2024 (n=185),0.994,85.039,,inconclusivo
+2024,Sudeste,S1,hiato_corrigido,126.285,8.467,109.690,142.880,empilhado 2022–2024 (n=185),0.994,85.039,,
+2024,Sudeste,S1,delta,59.004,6.207,46.838,71.170,empilhado 2022–2024 (n=185),0.994,85.039,,
+2024,Sudeste,S1,delta_menos_brasil,8.922,4.308,0.478,17.366,empilhado 2022–2024 (n=185),0.994,85.039,,
+2024,Sudeste,S2,hiato_corrigido,46.777,5.488,36.021,57.534,empilhado 2022–2024 (n=185),0.994,85.039,,
+2024,Sudeste,S2,delta,-20.504,4.084,-28.509,-12.498,empilhado 2022–2024 (n=185),0.994,85.039,,
+2024,Sudeste,S2,delta_menos_brasil,-10.270,3.472,-17.075,-3.465,empilhado 2022–2024 (n=185),0.994,85.039,,
+2024,Sul,S0,hiato_sem,41.706,2.398,37.006,46.405,empilhado 2022–2024 (n=167),0.991,93.547,,
+2024,Sul,S0,hiato_corrigido,79.548,4.726,70.286,88.810,empilhado 2022–2024 (n=167),0.991,93.547,,
+2024,Sul,S0,delta,37.842,3.422,31.134,44.550,empilhado 2022–2024 (n=167),0.991,93.547,0.000,mexe
+2024,Sul,S0,delta_menos_brasil,1.276,6.631,-11.720,14.272,empilhado 2022–2024 (n=167),0.991,93.547,,inconclusivo
+2024,Sul,S1,hiato_corrigido,86.392,5.005,76.583,96.202,empilhado 2022–2024 (n=167),0.991,93.547,,
+2024,Sul,S1,delta,44.687,3.667,37.500,51.873,empilhado 2022–2024 (n=167),0.991,93.547,,
+2024,Sul,S1,delta_menos_brasil,-5.396,5.194,-15.576,4.784,empilhado 2022–2024 (n=167),0.991,93.547,,
+2024,Sul,S2,hiato_corrigido,4.195,2.299,-0.310,8.700,empilhado 2022–2024 (n=167),0.991,93.547,,
+2024,Sul,S2,delta,-37.511,1.938,-41.310,-33.712,empilhado 2022–2024 (n=167),0.991,93.547,,
+2024,Sul,S2,delta_menos_brasil,-27.277,3.798,-34.722,-19.833,empilhado 2022–2024 (n=167),0.991,93.547,,
+2024,Centro-Oeste,S0,hiato_sem,55.776,4.872,46.227,65.325,nacional (n empilhado=81),0.994,79.714,,
+2024,Centro-Oeste,S0,hiato_corrigido,81.600,11.109,59.826,103.373,nacional (n empilhado=81),0.994,79.714,,
+2024,Centro-Oeste,S0,delta,25.824,8.103,9.942,41.706,nacional (n empilhado=81),0.994,79.714,0.002,mexe
+2024,Centro-Oeste,S0,delta_menos_brasil,-10.742,7.954,-26.332,4.849,nacional (n empilhado=81),0.994,79.714,,inconclusivo
+2024,Centro-Oeste,S1,hiato_corrigido,89.249,11.232,67.233,111.265,nacional (n empilhado=81),0.994,79.714,,
+2024,Centro-Oeste,S1,delta,33.473,8.084,17.628,49.319,nacional (n empilhado=81),0.994,79.714,,
+2024,Centro-Oeste,S1,delta_menos_brasil,-16.609,8.004,-32.297,-0.921,nacional (n empilhado=81),0.994,79.714,,
+2024,Centro-Oeste,S2,hiato_corrigido,53.093,9.388,34.694,71.493,nacional (n empilhado=81),0.994,79.714,,
+2024,Centro-Oeste,S2,delta,-2.682,6.435,-15.295,9.931,nacional (n empilhado=81),0.994,79.714,,
+2024,Centro-Oeste,S2,delta_menos_brasil,7.551,6.519,-5.226,20.328,nacional (n empilhado=81),0.994,79.714,,
+2024,Sul/Sudeste − Norte/Nordeste,S0,h2_min_SSE_menos_max_NNE,8.324,5.353,-2.169,18.817,,,,,

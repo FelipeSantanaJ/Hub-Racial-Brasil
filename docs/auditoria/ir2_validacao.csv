@@ -1,0 +1,5 @@
+medida,papel,estimado,oficial,dif_pct,ok,tau_pj
+beneficiarios,validação,13926010.1475,14000000.0000,-0.5285,True,0.3109
+renuncia,validação,24698212161.3198,25840000000.0000,-4.4187,True,0.3109
+pagantes_min,declarado,193598.9560,141000.0000,37.3042,,0.3109
+arrecadacao_min,calibração,25219999999.9938,25220000000.0000,-0.0000,,0.3109

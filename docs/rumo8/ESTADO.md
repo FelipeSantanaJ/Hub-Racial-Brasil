@@ -535,3 +535,18 @@ Felipe aprovou o texto do README, os adendos R8.1.3/B1 (marcados "aprovado") e o
 - Próximo: aprovação da §11 da ficha IR1. Depois, só com pedido: commit/PR do branch `ir1/f0`; S3 com o painel da Receita.
 - 11/12/2026 · Felipe: "aprovado a §11" → IR1 concluído (F0–F4), sem commit. Próximo, só com pedido: commit/PR do branch `ir1/f0`; S3 com o painel da Receita.
 - 11/12/2026 · Felipe: "faz o commit e abre o PR do ir1/f0" e "quando o CI passar, faz o merge" → commit 6707b13, PR #18, CI verde, merge na main (bde11c8). Pendente só com pedido: S3 (painel de raça da Receita, exportação manual do Felipe).
+
+## IR2–IR5 — estudos com os dados da Receita, foco em raça (abertos em 11/12/2026)
+- Pedido do Felipe (11/12): "pode fazer todas" (ideias propostas após o IR1). Branch `ir2/f0` (sem commit).
+- F0 feita: fichas (seções 1–9) IR2 reforma do IR 2026 por raça; IR3 alíquota efetiva por raça e hiato depois do IR; IR4 trabalho × capital no Δ do IR1; IR5 Δ por região (centis por UF: 2024 confirmado na página da Receita, 2017 não tem). Nenhum dado novo aberto. INDICE atualizado.
+- Fora das fichas: S3 (painel de raça da Receita) depende de exportação manual do Felipe; patrimônio por centil de renda proposto como não fazer (bens por centil de renda não medem hiato de riqueza; POF/HB3 é melhor).
+- Próximo: aprovação das fichas e das decisões (ordem: IR3+IR4 primeiro, reaproveitam o IR1; depois IR2; IR5 por último).
+- 11/12/2026 · Felipe: "aprovado, pode seguir com a F1 do IR3 e IR4" → fichas 1–9 aprovadas (IR2–IR5), ordem e patrimônio fora registrados.
+- F1 IR3/IR4 (sem commit): `src/auditoria/ir3_ir4_topo.py --so-validacao` → as duas validações falham; nenhum número por raça lido. IR3: IR reconstruído −6% a −12% (PNADC entre P90 e a junção tem 6–30% menos renda que o IR). IR4: partes da RB3 explodem nos centis de RB3≈0 e somam 103–114% da RB3 em 2022–2024. Desvios IR3-1 e IR4-1 propostos (`docs/auditoria/ir3_ir4_f1.md`).
+- 12/12: Desvios IR3-1 (a) e IR4-1 (a) aprovados; validações passam (alíquota agregada −0,24 a −0,31 p.p.; partes da RB3 ±1,4% do c50 em 2017–2019, 2022–2024 declarado). Bootstrap completo rodado (`ir3_ir4_resultados.csv`, relatório em `ir3_ir4_f1.md`; script na etapa 9 do reproduzir).
+- Resultados S0: IR reduz o hiato em 4,9–7,3 p.p. (mexe); alíquota brancos 5,2–5,6%, negros 2,2–3,2%. Capital = 59–72% do Δ do IR1 (H1 do IR4 confirmada; mudança no tempo inconclusiva).
+- 12/12: resultados e §11 do IR3/IR4 aprovados; F1 do IR2 pedida.
+- F1 IR2 (sem commit): `src/auditoria/ir2_reforma.py --so-validacao` falha (beneficiários +34% com IPCA; imposto mínimo depende de τ_PJ sem dado). Desvios IR2-1 (a) e IR2-2 (a) aprovados 12/12 (renda R$ 2024; τ_PJ calibrado 0,311); validação passa; 500 réplicas rodadas (`ir2_resultados.csv`; script na etapa 9).
+- Resultados IR2 (S0): negros 38,7% do alívio × 55,4% da população (H2); brancos 80% do imposto mínimo (H3, IC cruza 75); hiato líquido −0,71 p.p. (H4 inconclusiva).
+- 12/12: resultados e §11 do IR2 aprovados; F1 do IR5 pedida.
+- F1 IR5 (sem commit): centis por UF (Tabela IV) só para AC 2022–2024; downloader `receita_irpf.py` ganhou a série `centis_uf` (MANIFEST regenerado; parquet `irpf_centis_uf`). `src/auditoria/ir5_regioes.py --so-validacao` falha só nos dm9–dm10 (até −3,1% em pessoas). Desvio IR5-1 proposto (`docs/auditoria/ir5_f1.md`). 12/12: IR5-1 (a) aprovado e aplicado (dm9–dm10: ±5% pessoas / ±1% RB3); validação passa; 500 réplicas rodadas (`ir5_resultados.csv`). Δ "mexe" nas 15 região×ano; H1 refutada (Norte e Nordeste 2023 abaixo do Brasil além de 10 p.p.); H2 inconclusiva (IC inclui 0; inverte em S2). Ficha §10 e §11 aprovadas em 13/12. IR2–IR5 concluídos. Próximo, só com pedido, commit/PR do branch `ir2/f0` (IR2–IR5) e atualização do INDICE.

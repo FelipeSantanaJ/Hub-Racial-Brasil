@@ -122,7 +122,11 @@ Gerado por `src/auditoria/r8_f8_status.py` (não editar à mão).
 
 | ID | Pergunta (resumo) | Fase | Estado | Ficha | Relaciona-se a |
 |---|---|---|---|---|---|
-| IR1 | O hiato muda quando o topo da PNADC é corrigido pelo IRPF (Blanchet, Flores e Morgan)? | F4 | Concluído · §11 aprovada · sem commit | [IR1/ficha.md](IR1/ficha.md) | R8.2.7 |
+| IR1 | O hiato muda quando o topo da PNADC é corrigido pelo IRPF (Blanchet, Flores e Morgan)? | F4 | Concluído · §11 aprovada · PR #18 | [IR1/ficha.md](IR1/ficha.md) | R8.2.7 |
+| IR2 | Quem ganha e quem paga com a reforma do IR de 2026, por raça (isenção até R$ 5 mil; imposto mínimo) | F1 | Concluído · §11 aprovada | [IR2/ficha.md](IR2/ficha.md) | IR1 |
+| IR3 | Alíquota efetiva de IRPF de brancos e negros e o hiato depois do imposto | F1 | Concluído · §11 aprovada | [IR3/ficha.md](IR3/ficha.md) | IR1 |
+| IR4 | O hiato do topo corrigido é renda do trabalho ou do capital? | F1 | Concluído · §11 aprovada | [IR4/ficha.md](IR4/ficha.md) | IR1 |
+| IR5 | A correção do topo muda o hiato de forma diferente entre as regiões? (centis por UF) | F1 | Concluído · §11 aprovada | [IR5/ficha.md](IR5/ficha.md) | IR1 |
 
 O que já existe no Hub e a qual pergunta corresponde está em
 [`docs/auditoria/mapa_cobertura_plano.md`](../auditoria/mapa_cobertura_plano.md).
