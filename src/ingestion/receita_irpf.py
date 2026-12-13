@@ -26,6 +26,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DESTINO = REPO_ROOT / "data" / "raw" / "externos" / "receita_irpf"
 ANOS = range(2017, 2025)
+ANOS_UF = (2022, 2023, 2024)   # anos com centis por UF publicados (IR5)
 UA = "Mozilla/5.0"
 GOV = "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/estudos"
 CENTIS = f"{GOV}/distribuicao-da-renda/distribuicao-de-renda-por-centis-estudo-ampliado-2017-a-2023"
@@ -50,7 +51,7 @@ def links(pagina: str) -> list[str]:
 
 
 def alvos() -> list[tuple[str, int, str]]:
-    """(série, AC, URL) de tudo que o IR1 usa."""
+    """(série, AC, URL) de tudo que o IR1 e o IR5 usam."""
     out = []
     for ac in ANOS:
         ls = [u for u in links(f"{CENTIS}/{ac}") if u.startswith(f"{CENTIS}/{ac}/")]
@@ -59,6 +60,11 @@ def alvos() -> list[tuple[str, int, str]]:
         if len(br) != 1 or not meta:
             raise RuntimeError(f"centis AC {ac}: esperado 1 planilha BR e metadados; achei {br} {meta}")
         out += [("centis", ac, br[0])] + [("centis", ac, m) for m in meta]
+        if ac in ANOS_UF:                                   # IR5: Tabela IV (RB3) por UF
+            uf = [u for u in ls if re.search(r"centis-rb3-ufiv[^/]*\.xlsx$", u)]
+            if len(uf) != 1:
+                raise RuntimeError(f"centis por UF AC {ac}: esperado 1 planilha RB3/UF IV; achei {uf}")
+            out.append(("centis_uf", ac, uf[0]))
     gn = [u for p in (GN, f"{GN}?b_start:int=20") for u in links(p) if u.startswith(GN + "/")]
     for ac in ANOS:
         ex = ac + 1
@@ -129,7 +135,7 @@ def _chave(s) -> str:
     return re.sub(r"\s+", " ", s.replace("\n", " ")).strip()
 
 
-def ler_centis_planilha(p: Path, ac: int):
+def ler_centis_planilha(p: Path, ac: int, uf: bool = False):
     """Abas BRI…BRXI → linhas (ac, tabela, nivel, ordem, coluna, valor em R$ ou unidades).
 
     nivel: 'c' = centil 1–100 (o 100 é o total do 1% do topo); 'm' = décimos do centil 100 (0,1% cada);
@@ -139,7 +145,8 @@ def ler_centis_planilha(p: Path, ac: int):
     import openpyxl
     wb = openpyxl.load_workbook(p, read_only=True, data_only=True)
     linhas = []
-    for aba in [a for a in wb.sheetnames if re.fullmatch(r"BR[IVX]+", a)]:
+    padrao = r"[A-Z]{2}IV" if uf else r"BR[IVX]+"            # uf=True: planilha da Tabela IV por UF (abas ACIV…EXIV)
+    for aba in [a for a in wb.sheetnames if re.fullmatch(padrao, a)]:
         tab = aba[2:]
         ws = wb[aba]
         ordenacao = _chave(next(c for c in next(ws.iter_rows(min_row=4, max_row=4, values_only=True)) if c))
@@ -174,7 +181,7 @@ def ler_centis_planilha(p: Path, ac: int):
             for j, (nome, esc) in cols.items():
                 v = r[j] if j < len(r) else None
                 if isinstance(v, (int, float)):
-                    linhas.append((ac, tab, ordenacao, nivel, ordem, nome, float(v) * esc))
+                    linhas.append((ac, tab, ordenacao, nivel, ordem, nome, float(v) * esc) + ((aba[:2],) if uf else ()))
     return linhas
 
 
@@ -228,6 +235,12 @@ def parquet() -> None:
     c = pd.DataFrame(linhas, columns=["ac", "tabela", "ordenacao", "nivel", "ordem", "coluna", "valor"])
     c.to_parquet(PARQUET / "irpf_centis.parquet", index=False)
     pd.DataFrame(gn).to_parquet(PARQUET / "irpf_gn_totais.parquet", index=False)
+    lu = []
+    for ac in ANOS_UF:
+        (p,) = [x for x in (DESTINO / "centis_uf" / str(ac)).glob("*.xlsx")]
+        lu += ler_centis_planilha(p, ac, uf=True)
+    pd.DataFrame(lu, columns=["ac", "tabela", "ordenacao", "nivel", "ordem", "coluna", "valor", "uf"]).to_parquet(
+        PARQUET / "irpf_centis_uf.parquet", index=False)
     print(f"{len(c)} valores → {PARQUET / 'irpf_centis.parquet'}; totais dos GN → irpf_gn_totais.parquet")
 
 
