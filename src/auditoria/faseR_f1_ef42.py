@@ -44,7 +44,8 @@ def amostra(ano: int) -> pd.DataFrame:
         FROM b JOIN dom USING (UPA, V1008, V1014)
         WHERE b.V2009 BETWEEN 19 AND 29 AND b.V2010 IN ('1', '2', '4') AND b.V2007 IN ('1', '2')
           AND b.VD5008 IS NOT NULL AND b.VD3004 IS NOT NULL
-          AND b.V2005 IN ('04', '05', '06') AND dom.pais IS NOT NULL""").df()
+          AND b.V2005 IN ('04', '05', '06') AND dom.pais IS NOT NULL
+        ORDER BY b.UPA, b.V1008, b.V1014, b.V2003""").df()  # ordem fixa (r25 A1)
     d["decil"] = np.clip(np.searchsorted(cortes, d.rpc_sem.to_numpy(), side="right") + 1, 1, 10)
     d["origem"] = np.select([d.pais <= 2, d.pais <= 4, d.pais <= 6], ["G1", "G2", "G3"], "G4")
     d["medio"] = (d.nivel >= 5).astype(float)
@@ -101,7 +102,7 @@ def calcula(d: pd.DataFrame, yv: str) -> dict:
     Z = np.column_stack([X, dd]); A = (Z * w[:, None]).T @ Z
     coef = np.linalg.solve(A, (Z * w[:, None]).T @ y)
     res = y - Z @ coef
-    cl = pd.factorize(d.estrato.astype(str) + "|" + d.upa.astype(str))[0]
+    cl = pd.factorize(d.estrato.astype(str) + "|" + d.upa.astype(str), sort=True)[0]
     sc = np.zeros((cl.max() + 1, Z.shape[1])); np.add.at(sc, cl, Z * (w * res)[:, None])
     Ai = np.linalg.inv(A); G, N, K = cl.max() + 1, len(y), Z.shape[1]
     V = Ai @ (sc.T @ sc) @ Ai * G / (G - 1) * (N - 1) / (N - K)

@@ -68,7 +68,7 @@ def out(nome: str):
 # ferramentas de estimação (razão de totais, linearização Estrato/UPA)
 # ===================================================================================================== #
 def upa_ids(df: pd.DataFrame) -> np.ndarray:
-    return pd.factorize(df["estrato"].astype(str) + "|" + df["upa"].astype(str))[0]
+    return pd.factorize(df["estrato"].astype(str) + "|" + df["upa"].astype(str), sort=True)[0]
 
 
 def razoes(y_cols: list[np.ndarray], d_cols: list[np.ndarray], w: np.ndarray, upa, estrato):
@@ -122,7 +122,8 @@ def micro_trimestral(tris: list[tuple[int, int]], imin: int = 14, imax: int = 19
         FROM read_parquet('{PARQUET_GLOB}', hive_partitioning = 1) m
         LEFT JOIN read_parquet('{DEFLATOR}') d ON m.ano = d.ano AND m.trimestre = d.trimestre AND m.UF = d.UF
         WHERE ({filtro}) AND m.V2009 BETWEEN {imin} AND {imax} AND m.V2010 IN ('1','2','4','5')
-          AND m.V2007 IN ('1','2') AND m.V3002 IN ('1','2')""").df()
+          AND m.V2007 IN ('1','2') AND m.V3002 IN ('1','2')
+        ORDER BY m.ano, m.trimestre, m.UPA, m.V1008, m.V1014, m.V2003""").df()  # ordem fixa (r25 A1)
 
 
 def categorias(m: pd.DataFrame) -> dict[str, np.ndarray]:
@@ -274,12 +275,12 @@ class RaoWu:
     juntos num pseudoestrato), sorteio vetorizado."""
 
     def __init__(self, estrato: np.ndarray, upa: np.ndarray):
-        self.cod_upa = pd.factorize(pd.Series(estrato).astype(str) + "|" + pd.Series(upa).astype(str))[0]
+        self.cod_upa = pd.factorize(pd.Series(estrato).astype(str) + "|" + pd.Series(upa).astype(str), sort=True)[0]
         est_da_upa = pd.Series(estrato).astype(str).groupby(self.cod_upa).first().sort_index()
-        est = pd.factorize(est_da_upa)[0]
+        est = pd.factorize(est_da_upa, sort=True)[0]
         nh = np.bincount(est)
         est = np.where(nh[est] == 1, est.max() + 1, est)
-        est = pd.factorize(est)[0]
+        est = pd.factorize(est, sort=True)[0]
         ordem = np.argsort(est, kind="stable")  # UPAs agrupadas por estrato
         self.ordem, self.est_ord = ordem, est[ordem]
         self.nh = np.bincount(est)

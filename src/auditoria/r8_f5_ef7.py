@@ -59,6 +59,7 @@ SQL = """
     LEFT JOIN read_parquet('{defl}') d ON m.ano = d.ano AND m.trimestre = d.trimestre AND m.UF = d.UF
     WHERE ({filtro}) AND m.V2009 BETWEEN {imin} AND {imax} AND m.V2010 IN ('1','2','4') AND m.V2007 IN ('1','2')
           AND {ref} AND m.VD4016 * d.deflator_habitual > 0
+    ORDER BY m.ano, m.trimestre, m.UPA, m.V1008, m.V1014, m.V2003  -- ordem fixa: o sorteio depende dela (r25 A1)
 """
 
 
@@ -94,10 +95,10 @@ class Motor:
 
     def __init__(self, upa: np.ndarray, estrato: np.ndarray, celula: np.ndarray, K: int, w: np.ndarray,
                  valores: list[np.ndarray]):
-        cod, uniq = pd.factorize(pd.Series(upa))
+        cod, uniq = pd.factorize(pd.Series(upa), sort=True)
         self.n_upa = len(uniq)
         est = pd.Series(estrato).groupby(cod).first().to_numpy()
-        self.est = pd.factorize(pd.Series(est))[0]
+        self.est = pd.factorize(pd.Series(est), sort=True)[0]
         self.V, self.K = 1 + len(valores), K
         cols = [w] + [w * v for v in valores]
         linhas = np.concatenate([cod] * self.V)

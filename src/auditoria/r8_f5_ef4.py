@@ -403,7 +403,8 @@ def micro_v5_faixa(ano: int, imin: int, imax: int) -> pd.DataFrame:
                m.V1032 AS w, m.UPA AS upa, m.Estrato AS estrato
         FROM t m
         WHERE m.V2009 BETWEEN {imin} AND {imax} AND m.V2010 IN ('1','2','4') AND m.V2007 IN ('1','2')
-          AND m.VD5008 IS NOT NULL AND m.VD3004 IS NOT NULL""").df()
+          AND m.VD5008 IS NOT NULL AND m.VD3004 IS NOT NULL
+        ORDER BY m.UPA, m.V1008, m.V1014, m.V2003""").df()  # ordem fixa (r25 A1)
     m["rpc_sem"] = np.maximum(m["renda_dom"] - m["renda_propria"], 0.0) / m["n_dom"]
     m["decil"] = np.clip(np.searchsorted(limiares, m["rpc_sem"].to_numpy(), side="right") + 1, 1, 10)
     m["origem"] = pd.cut(m["educ_pais"], [0, 2, 4, 6, 7], labels=["G1", "G2", "G3", "G4"]).astype(object)

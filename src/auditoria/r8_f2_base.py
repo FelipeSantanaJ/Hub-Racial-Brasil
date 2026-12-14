@@ -32,7 +32,8 @@ def micro(ano: int, tri: int, extras: tuple[str, ...] = (), so_18: bool = True) 
         SELECT {sel}, d.deflator_habitual AS defl_hab, d.deflator_efetivo AS defl_efe
         FROM read_parquet('{PARQUET_GLOB}', hive_partitioning = 1) m
         LEFT JOIN read_parquet('{DEFLATOR}') d ON m.ano = d.ano AND m.trimestre = d.trimestre AND m.UF = d.UF
-        WHERE m.ano = {ano} AND m.trimestre = {tri} {f}""").df()
+        WHERE m.ano = {ano} AND m.trimestre = {tri} {f}
+        ORDER BY m.UPA, m.V1008, m.V1014, m.V2003""").df()  # ordem fixa: hot-deck e sorteios dependem dela (r25 A1)
     con.close()
     d["raca"] = d["V2010"].map(RACAS)
     d["renda"] = pd.to_numeric(d["VD4016"], errors="coerce").astype(float) * d["defl_hab"].astype(float)
