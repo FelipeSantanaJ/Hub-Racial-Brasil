@@ -132,7 +132,7 @@ ressalva" só seria alcançável com D ≥ ~9,9 p.p. e faixa estreita. A regra c
 
 ## 10. Resultados
 
-**Degrau do C1 pela regra: mantida com par de contexto.** D = 8,58 p.p. (EP 3,03). Faixa 8,08 a 12,48; IC de Imbens–Manski 3,09 a 17,20 (c = 1,65). [VERIFICADO: pontuais por SQL; ver `verificacoes_fase2.md`]
+**Degrau do C1 pela regra: mantida com par de contexto.** D = 8,58 p.p. (EP 3,03). Faixa 8,08 a 12,48; IC de Imbens–Manski 3,09 a 17,39 (c = 1,65). [VERIFICADO: pontuais por SQL; ver `verificacoes_fase2.md`]
 
 **Cláusula de composição: não dispara** (parcela 17,8%; R8.2.3).
 
@@ -165,7 +165,7 @@ Leituras:
 
 > **Aprovada pelo Felipe em 13/11/2026** ("restante está aprovado"). Aplicação em texto público só na Fase 8.
 
-- Entre quem trabalha e tem renda, o quanto a renda média de pessoas brancas supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e mudança de classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições sobre quem muda de classificação e sobre a renda imputada pelo IBGE. A queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC −8,0 a 7,5). <!-- lint-ok: frase aprovada em 13/11/2026 (registro); complemento da Fase R no adendo abaixo -->
+- Entre quem trabalha e tem renda, o quanto a renda média de pessoas brancas supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e mudança de classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,4); o resultado depende de suposições sobre quem muda de classificação e sobre a renda imputada pelo IBGE. A queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC −8,0 a 7,5). <!-- lint-ok: frase aprovada em 13/11/2026 (registro); complemento da Fase R no adendo abaixo -->
 - Ressalva obrigatória na mesma tela: razão de médias, população P1, dois trimestres, renda imputada pelo IBGE não observável.
 
 > **Adendo Fase R (25/11/2026), aprovado pelo Felipe em 26/11/2026 ("aprovados").** No texto público, a frase acima vem com: "Em
@@ -173,7 +173,7 @@ Leituras:
 > a renda ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável." Fonte:
 > `docs/auditoria/r8_f2_c1.csv`, cenários (c) e (e) com t = 3. A parte Preta × Parda segue o adendo da R8.2.10.
 
-> **Adendo Fase R, F1 (27/11/2026), aprovado pelo Felipe em 27/11/2026 ("aprovado").** Segundo cálculo independente (`src/auditoria/faseR_f1_c1.py`, sem o código da ficha; EP pelos 200 pesos replicados do IBGE): os limites pontuais de todos os 12 cenários batem a ≤ 4e-12 p.p.; EP réplicas/Rao–Wu de 0,94 a 0,98 (20 de 20 em [0,9; 1,1]); o degrau é o mesmo em todos os cenários. Com o EP das réplicas, o IC da regra é 3,4 a 17,1 (publicado 3,1 a 17,2); pela regra fixada antes, o texto público mantém o mais conservador, 3,1 a 17,2. Com deflator nacional no lugar do por UF, D = 8,1 p.p. (8,6 por UF), diferença pareada de −0,5 p.p. com z = −9,7 (`faseR_f1_deflator.csv`). Relatório: `docs/auditoria/faseR_f1.md`.
+> **Adendo Fase R, F1 (27/11/2026), aprovado pelo Felipe em 27/11/2026 ("aprovado").** Segundo cálculo independente (`src/auditoria/faseR_f1_c1.py`, sem o código da ficha; EP pelos 200 pesos replicados do IBGE): os limites pontuais de todos os 12 cenários batem a ≤ 4e-12 p.p.; EP réplicas/Rao–Wu de 0,94 a 0,98 (20 de 20 em [0,9; 1,1]); o degrau é o mesmo em todos os cenários. Com o EP das réplicas, o IC da regra é 3,4 a 17,1 (publicado 3,1 a 17,4); pela regra fixada antes, o texto público mantém o mais conservador, 3,1 a 17,4. Com deflator nacional no lugar do por UF, D = 8,1 p.p. (8,6 por UF), diferença pareada de −0,5 p.p. com z = −9,7 (`faseR_f1_deflator.csv`). Relatório: `docs/auditoria/faseR_f1.md`.
 
 > **Adendo R2.4 (06/12/2026), aprovado pelo Felipe em 07/12/2026 ("aprovado").** O README abre com a diferença medida (8,6 p.p.; IC95% 2,7 a 14,5,
 > `r8_f2_c1_base.json`), diz que não dá para afirmar quanto dela é mudança real de renda e traz os cenários num quadro,

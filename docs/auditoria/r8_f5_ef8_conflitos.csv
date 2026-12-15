@@ -1,12 +1,12 @@
 checagem,janela,leitura_a,leitura_b,situacao,mesma_pergunta
 c1,2025T3-2026T2,EF1: elo dominante de ln(N4_B/N4_N) = τ3,EF7 PPML: maior Shapley do hiato de renda = τ3,consistente,False
-c2,2025T3-2026T2,EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim,EF7 PPML: (τ3 + τ4) − (τ1 + τ2) = 4.3105 [3.4276; 5.1933],consistente,False
+c2,2025T3-2026T2,EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim,EF7 PPML: (τ3 + τ4) − (τ1 + τ2) = 4.3105 [3.4599; 5.1610],consistente,False
 c1,2025T3-2026T2,EF1: elo dominante de ln(N4_B/N4_N) = τ3,EF7 log: maior Shapley do hiato de renda = τ3,consistente,False
 c2,2025T3-2026T2,EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim,EF7 log: (τ3 + τ4) − (τ1 + τ2) = -0.0095 [-0.0140; -0.0050],conflito,False
 c1,2016,EF1: elo dominante de ln(N4_B/N4_N) = τ3,EF7 PPML: maior Shapley do hiato de renda = τ1,conflito,False
-c2,2016,EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim,EF7 PPML: (τ3 + τ4) − (τ1 + τ2) = -5.0612 [-6.0319; -4.0904],conflito,False
+c2,2016,EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim,EF7 PPML: (τ3 + τ4) − (τ1 + τ2) = -5.0612 [-6.0400; -4.0823],conflito,False
 c1,2016,EF1: elo dominante de ln(N4_B/N4_N) = τ3,EF7 log: maior Shapley do hiato de renda = τ1,conflito,False
-c2,2016,EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim,EF7 log: (τ3 + τ4) − (τ1 + τ2) = -0.0756 [-0.0809; -0.0703],conflito,False
+c2,2016,EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim,EF7 log: (τ3 + τ4) − (τ1 + τ2) = -0.0756 [-0.0807; -0.0705],conflito,False
 c3,2025T3-2026T2,EF1: dominante = τ3,EF6: acesso domina,consistente,True
 c3,2016,EF1: dominante = τ3,EF6: acesso domina,consistente,True
 c4,2016,EF1: τ1 difere,EF3: distorção aparece no 3º EF,consistente,True

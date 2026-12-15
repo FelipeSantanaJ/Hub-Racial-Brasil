@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "d2_quantis_nivel.parquet",
   "n_linhas": 12,
-  "gerado_em": "2026-10-14T04:30:58.994608+00:00",
+  "gerado_em": "2026-12-15T00:05:11.542046+00:00",
   "codigo": {
-    "commit": "18b352e924197af6684e1e8b976306e2885276a3",
+    "commit": "0ee47b7ff3f00791e698114e9f6629d290dbfdbe",
     "modulo": "__main__"
   },
   "insumos": {

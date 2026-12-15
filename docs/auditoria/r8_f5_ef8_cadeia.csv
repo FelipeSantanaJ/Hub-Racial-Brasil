@@ -15,7 +15,7 @@ elo,nivel,pergunta,dado,hipotese,refutaria,resultado
 τ4,2,"Onde, na trajetória, a diferença do elo se forma?",EF6,regras das fichas de origem,ver ficha de origem,evasão: não identificado pela declaração
 τ4,3,Com que fator observado a diferença diminui mais?,EF4,algum fator reduz a diferença a menos da metade,R da origem com classe 'persiste'/'não suficiente',"origem (escolaridade e ocupação dos pais, UF e área aos 15; S4): R 0.638 (persiste; nível acumulado, 25–64, PNAD 2014)"
 τ4,4,Por que esse fator (ou o resto) difere por raça?,nenhum nesta trilha,—,—,limite do dado: EF6+EF4
-S,1,O elo S difere entre Branca e Negra?,EF7,difere,"IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7)",difere (EF7: hiato > 0): 67.62% [64.55; 70.69] (PPML); 0.4462 lp
+S,1,O elo S difere entre Branca e Negra?,EF7,difere,"IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7)",difere (EF7: hiato > 0): 67.62% [64.45; 70.79] (PPML); 0.4462 lp
 S,2,"Onde, na trajetória, a diferença do elo se forma?",EF7.1,regras das fichas de origem,ver ficha de origem,hiato dentro do nível maior no superior completo (ver EF7 §10)
 S,3,Com que fator observado a diferença diminui mais?,EF7,algum fator reduz a diferença a menos da metade,R da origem com classe 'persiste'/'não suficiente',instrução (trilha; maior elo Shapley τ3): R 0.469 (A maior parte fica dentro do nível; o próprio elo)
 S,4,Por que esse fator (ou o resto) difere por raça?,nenhum nesta trilha,—,—,limite do dado: EF7

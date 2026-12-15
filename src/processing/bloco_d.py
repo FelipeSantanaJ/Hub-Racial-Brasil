@@ -68,6 +68,7 @@ def micro_d(con, tris: list[tuple[int, int]]) -> pd.DataFrame:
         LEFT JOIN read_parquet('{DEFLATOR_PATH}') d ON m.ano = d.ano AND m.trimestre = d.trimestre AND m.UF = d.UF
         WHERE ({filtro}) AND m.V2009 >= {pop.IDADE_MINIMA_REFERENCIA} AND m.V2010 IN ('1','2','4','5')
           AND m.V2007 IN ('1','2')
+        ORDER BY m.ano, m.trimestre, m.UPA, m.V1008, m.V1014, m.V2003  -- ordem fixa (r25 A1)
     """).df()
 
 

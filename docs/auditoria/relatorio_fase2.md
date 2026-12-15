@@ -6,11 +6,11 @@ Data: 08/11/2026. Branch `rumo8/fase2`, a partir de `rumo8/fase1` (Desvio 17), s
 
 | Critério | Resultado |
 |---|---|
-| **C1, queda** | **Manchete mantida com par de contexto.** Faixa 8,08 a 12,48 p.p.; IC 3,09 a 17,20 |
+| **C1, queda** | **Manchete mantida com par de contexto.** Faixa 8,08 a 12,48 p.p.; IC 3,09 a 17,39 |
 | **C1, composição** | **Não dispara.** Parcela 17,8% (IC −15,8 a 35,9) |
 | **C5, Indígena** | **Dispara. PNADC fora de toda peça sobre renda indígena.** Resíduo 12,2 (IC 1,1 a 23,3) |
 
-Frase proposta para o C1: "Entre quem trabalha e tem renda, o quanto a renda média de pessoas brancas supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e mudança de classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,2); o resultado depende de suposições sobre quem muda de classificação e sobre a renda imputada pelo IBGE. A queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC −8,0 a 7,5)."
+Frase proposta para o C1: "Entre quem trabalha e tem renda, o quanto a renda média de pessoas brancas supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e mudança de classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,4); o resultado depende de suposições sobre quem muda de classificação e sobre a renda imputada pelo IBGE. A queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2). Entre pessoas pretas não foi detectada (−0,2 p.p.; IC −8,0 a 7,5)."
 
 **Sensibilidades que trocam o degrau** (não decidem): Manski (−1,6 sem IC); quem troca com a média branca (LI −3,6); parcela imputada oculta de 5% ou mais (LI −21,3). Sem IC, a regra daria "sem ressalva".
 
@@ -40,7 +40,7 @@ Frase proposta para o C1: "Entre quem trabalha e tem renda, o quanto a renda mé
 
 | Número | Antes | Depois |
 |---|---|---|
-| Queda 2012T1→2026T2 | 8,6 p.p., sem faixa | faixa 8,1 a 12,5; IC 3,1 a 17,2 |
+| Queda 2012T1→2026T2 | 8,6 p.p., sem faixa | faixa 8,1 a 12,5; IC 3,1 a 17,4 |
 | Cenário de troca (Passada A) | 2,5 p.p. = −5,9 p.p. | taxa medida com ressalvas; efeito de 9,9 a 2,1 p.p. de queda com t = 3, conforme a seleção |
 | Hiato Branca × Indígena na PNADC | 40% | fora de peças (12 trimestres: 67,4) |
 | "Negra" como grupo único | queda de 8,6 | Preta −0,2, Parda 10,7 |

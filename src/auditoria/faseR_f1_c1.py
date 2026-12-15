@@ -54,7 +54,8 @@ def ler(ano: int, tri: int, replicas: bool) -> pd.DataFrame:
         FROM read_parquet('{EXTRATO.as_posix()}/ano={ano}/trimestre={tri}/*.parquet') p
         JOIN read_parquet('{DEFLATOR.as_posix()}') d ON d.ano = {ano} AND d.trimestre = {tri} AND d.UF = p.UF
         {junta}
-        WHERE p.V2009 >= 18 AND p.V2010 IN ('1', '2', '4')""").df()
+        WHERE p.V2009 >= 18 AND p.V2010 IN ('1', '2', '4')
+        ORDER BY p.UPA, p.V1008, p.V1014, p.V2003""").df()  # ordem fixa (r25 A1)
     if replicas:
         assert len(out) == n, f"{ano}T{tri}: junção com as réplicas perdeu linhas ({len(out)} de {n})"
     return out
