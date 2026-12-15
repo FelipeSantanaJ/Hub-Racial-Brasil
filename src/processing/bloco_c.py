@@ -78,6 +78,7 @@ def micro_c(con, ano: int, tri: int) -> pd.DataFrame:
         FROM t m
         LEFT JOIN read_parquet('{DEFLATOR_PATH}') d ON m.ano = d.ano AND m.trimestre = d.trimestre AND m.UF = d.UF
         WHERE m.V2009 >= {pop.IDADE_MINIMA_REFERENCIA} AND m.V2010 IN ('1','2','3','4','5') AND m.V2007 IN ('1','2')
+        ORDER BY m.UPA, m.V1008, m.V1014, m.V2003  -- ordem fixa (r25 A1)
     """).df()
 
 
@@ -120,6 +121,24 @@ def combinacoes(mz: dict, combos: dict[str, dict], upa, est, log: bool = True) -
     return pd.DataFrame({"metrica": nomes, "estimativa": ests, "ep": ep})
 
 
+def _independentes(Xd: np.ndarray, wd: np.ndarray, usa: np.ndarray, tol: float = 1e-9) -> np.ndarray:
+    """Tira, na ordem das colunas, as que são combinação linear das anteriores no domínio (ex.: faixa 35–44 sem a
+    idade de referência → dummies de idade somam a constante). As primeiras colunas (constante, variável de
+    interesse) ficam sempre que não forem nulas. Sem isso, `solve` numa X'WX singular dá β e EP instáveis (r25)."""
+    idx = np.flatnonzero(usa)
+    A = (Xd[:, idx] * wd[:, None]).T @ Xd[:, idx]
+    s = np.sqrt(np.diag(A))
+    C = A / np.outer(s, s)                                  # escala de correlação: tolerância não depende da unidade
+    fica = []
+    for j in range(len(idx)):
+        sub = C[np.ix_(fica + [j], fica + [j])]
+        if np.linalg.eigvalsh(sub)[0] > tol:
+            fica.append(j)
+    out = np.zeros_like(usa)
+    out[idx[fica]] = True
+    return out
+
+
 def wls_design(y, X, w, upa, est, dominio=None, apenas: list[int] | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """WLS com EP design-based: ψ_i = (X'WX)⁻¹ x_i w_i e_i (zero fora do domínio), linearizado por
     Estrato/UPA. Devolve (β, EP, ψ n×k) — ψ permite combinar coeficientes de regressões em domínios
@@ -129,6 +148,7 @@ def wls_design(y, X, w, upa, est, dominio=None, apenas: list[int] | None = None)
     d = d & np.isfinite(y) & np.isfinite(X).all(axis=1)
     # colunas sem nenhum valor no domínio (ex.: dummy de idade fora da faixa) saem; β = NaN nelas
     usa = np.abs(X[d]).sum(axis=0) > 0
+    usa = _independentes(X[d], w[d], usa)
     Xd, yd, wd = X[d][:, usa], y[d], w[d]
     A = (Xd * wd[:, None]).T @ Xd
     b_ = np.linalg.solve(A, (Xd * wd[:, None]).T @ yd)
