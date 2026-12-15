@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "c6_conjugal_chefia.parquet",
   "n_linhas": 72,
-  "gerado_em": "2026-11-02T15:19:18.070335+00:00",
+  "gerado_em": "2026-12-14T23:46:44.671240+00:00",
   "codigo": {
-    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
+    "commit": "0ee47b7ff3f00791e698114e9f6629d290dbfdbe",
     "modulo": "__main__"
   },
   "insumos": {

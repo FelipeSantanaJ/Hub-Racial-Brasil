@@ -1,0 +1,1530 @@
+arquivo,classe,nota
+data/processed/a3_hiato_quantis.parquet,igual_bytes,
+data/processed/b3_hiato_quantis_serie.parquet,igual_bytes,
+data/processed/b3_quantis_janelas.parquet,igual_bytes,
+data/processed/b3_tendencia_quantis.parquet,igual_bytes,
+data/processed/c1_quantis_celulas.parquet,igual_bytes,
+data/processed/d2_quantis_nivel.parquet,igual_bytes,
+data/processed/d44_segregacao_residencial.parquet,igual_bytes,
+data/processed/deflator_ibge.parquet,igual_bytes,
+data/processed/deflator_ibge.parquet._meta.json,igual_bytes,
+data/processed/e3_saeb_proficiencia.parquet,igual_bytes,
+data/processed/e6_superior_composicao.parquet,igual_bytes,
+data/processed/e7_escolas_segregacao.parquet,igual_bytes,
+data/processed/funcao_quantil_racial.parquet,igual_bytes,
+data/processed/g1_sensibilidade_rr.parquet,igual_bytes,
+data/processed/g1_sensibilidade_rr.parquet._meta.json,igual_bytes,
+data/processed/g1_series_grupos.parquet,igual_bytes,
+data/processed/h32_pof_bens.parquet,igual_bytes,
+data/processed/h34_riqueza_imobiliaria.parquet,igual_bytes,
+data/processed/h3_patrimonio_proxy.parquet,igual_bytes,
+data/processed/linhas_pobreza_ppc.parquet,igual_bytes,
+data/processed/precisao_graficos_registro.json,igual_bytes,
+data/processed/sensibilidade_hiato_p5_anual.parquet,igual_bytes,
+docs/ANALISE_CAUSAL_COTAS.md,igual_bytes,
+docs/ANALISE_FASE1.md,igual_bytes,
+docs/ANALISE_RACA_GENERO.md,igual_bytes,
+docs/LIMITACOES_E_METODOLOGIA.md,igual_bytes,
+docs/PLANO.md,igual_bytes,
+docs/PLANO_DE_ANALISE.md,igual_bytes,
+docs/PROXIMOS_PASSOS.md,igual_bytes,
+docs/arvore_manifest.json,igual_bytes,
+docs/auditoria/antes_depois.json,igual_bytes,
+docs/auditoria/antes_depois.md,igual_bytes,
+docs/auditoria/antes_depois_e6.json,igual_bytes,
+docs/auditoria/antes_depois_e6.tabela.md,igual_bytes,
+docs/auditoria/antes_depois_fase1.json,igual_bytes,
+docs/auditoria/antes_depois_fase1.tabela.md,igual_bytes,
+docs/auditoria/antes_depois_fase3_supressao.json,igual_bytes,
+docs/auditoria/antes_depois_onda1.json,igual_bytes,
+docs/auditoria/antes_depois_onda1.tabela.md,igual_bytes,
+docs/auditoria/antes_depois_onda1_rotulo_rmsp.json,igual_bytes,
+docs/auditoria/antes_depois_pre_b1_onda2.json,igual_bytes,
+docs/auditoria/antes_depois_pre_b1_onda2.tabela.md,igual_bytes,
+docs/auditoria/antes_depois_pre_ppc.json,igual_bytes,
+docs/auditoria/antes_depois_pre_ppc.tabela.md,igual_bytes,
+docs/auditoria/baseline_rumo8.md,igual_bytes,
+docs/auditoria/checagem_parquets_onda1.json,igual_bytes,
+docs/auditoria/extrato_v1_v2_identicos.json,igual_bytes,
+docs/auditoria/fase0_relatorio.md,igual_bytes,
+docs/auditoria/faseR2_d80.csv,igual_bytes,
+docs/auditoria/faseR2_d80.md,igual_bytes,
+docs/auditoria/faseR2_d80_desenho.md,igual_bytes,
+docs/auditoria/faseR2_r21.csv,igual_bytes,
+docs/auditoria/faseR2_r21.md,igual_bytes,
+docs/auditoria/faseR2_r21_desenho.md,igual_bytes,
+docs/auditoria/faseR2_r21_sigma.csv,igual_bytes,
+docs/auditoria/faseR2_r22.csv,igual_bytes,
+docs/auditoria/faseR2_r22.md,igual_bytes,
+docs/auditoria/faseR2_r22_desenho.md,igual_bytes,
+docs/auditoria/faseR2_r23.md,igual_bytes,
+docs/auditoria/faseR2_r23_protocolo.md,igual_bytes,
+docs/auditoria/faseR2_r23_revisor_A.md,igual_bytes,
+docs/auditoria/faseR2_r23_revisor_B.md,igual_bytes,
+docs/auditoria/faseR2_r23_revisor_C.md,igual_bytes,
+docs/auditoria/faseR2_r24.md,igual_bytes,
+docs/auditoria/faseR_f1_coerencia.csv,igual_bytes,
+docs/auditoria/faseR_f1_desenho.md,igual_bytes,
+docs/auditoria/faseR_f1_tendencia.csv,igual_bytes,
+docs/auditoria/faseR_f2.md,igual_bytes,
+docs/auditoria/faseR_f2_desenho.md,igual_bytes,
+docs/auditoria/faseR_f2_r1_extrato.csv,igual_bytes,
+docs/auditoria/faseR_f2_r2_deflator.csv,igual_bytes,
+docs/auditoria/faseR_f2_r2b_efeito_deflator.csv,igual_bytes,
+docs/auditoria/faseR_f2_r3_tabelas.csv,igual_bytes,
+docs/auditoria/faseR_f3.md,igual_bytes,
+docs/auditoria/faseR_f3_pnadc_formal.csv,igual_bytes,
+docs/auditoria/faseR_f3_rais.csv,igual_bytes,
+docs/auditoria/faseR_f4.md,igual_bytes,
+docs/auditoria/faseR_f4_benchmark.csv,igual_bytes,
+docs/auditoria/faseR_f4_benchmark_entrada.csv,igual_bytes,
+docs/auditoria/faseR_f4_honestdid.csv,igual_bytes,
+docs/auditoria/faseR_g1_boot.csv,igual_bytes,
+docs/auditoria/faseR_passo3.md,igual_bytes,
+docs/auditoria/faseR_passo3b.md,igual_bytes,
+docs/auditoria/faseR_replicados.csv,igual_bytes,
+docs/auditoria/faseR_replicados_comparacao.csv,igual_bytes,
+docs/auditoria/graficos_a_regenerar.md,igual_bytes,
+docs/auditoria/ir1_f1.md,igual_bytes,
+docs/auditoria/ir1_f1_validacao.csv,igual_bytes,
+docs/auditoria/ir1_f2.md,igual_bytes,
+docs/auditoria/ir1_f2_consistencia.csv,igual_bytes,
+docs/auditoria/ir1_f2_emd.json,igual_bytes,
+docs/auditoria/ir1_f2_hiato_sem_correcao.csv,igual_bytes,
+docs/auditoria/ir1_f2_validacao_iii.csv,igual_bytes,
+docs/auditoria/ir1_f3.md,igual_bytes,
+docs/auditoria/ir1_f3_hiato.csv,igual_bytes,
+docs/auditoria/ir1_f3_juncao.csv,igual_bytes,
+docs/auditoria/ir1_f3_sensibilidades.csv,igual_bytes,
+docs/auditoria/ir1_f3_theta.csv,igual_bytes,
+docs/auditoria/ir1_f3_validacao_ii.csv,igual_bytes,
+docs/auditoria/ir1_f4.md,igual_bytes,
+docs/auditoria/ir2_f1.md,igual_bytes,
+docs/auditoria/ir2_resultados.csv,igual_bytes,
+docs/auditoria/ir2_sensibilidades.csv,igual_bytes,
+docs/auditoria/ir2_validacao.csv,igual_bytes,
+docs/auditoria/ir3_ir4_f1.md,igual_bytes,
+docs/auditoria/ir3_ir4_resultados.csv,igual_bytes,
+docs/auditoria/ir3_ir4_sensibilidades.csv,igual_bytes,
+docs/auditoria/ir3_ir4_validacao.csv,igual_bytes,
+docs/auditoria/ir5_f1.md,igual_bytes,
+docs/auditoria/ir5_resultados.csv,igual_bytes,
+docs/auditoria/ir5_validacao.csv,igual_bytes,
+docs/auditoria/mapa_cobertura_plano.md,igual_bytes,
+docs/auditoria/pareceres_20-10-2026/PARECER_PASSADA_A.md,igual_bytes,
+docs/auditoria/pareceres_20-10-2026/PARECER_PASSADA_B.md,igual_bytes,
+docs/auditoria/r8_f211_janela.json,igual_bytes,
+docs/auditoria/r8_f2_nivelamento.csv,igual_bytes,
+docs/auditoria/r8_f2_nr_motivos.csv,igual_bytes,
+docs/auditoria/r8_f2_nr_motivos_fontes.json,igual_bytes,
+docs/auditoria/r8_f2_repeticao_exploratorio.csv,igual_bytes,
+docs/auditoria/r8_f2_troca_bruta_total.csv,igual_bytes,
+docs/auditoria/r8_f3_d44_decisao.json,igual_bytes,
+docs/auditoria/r8_f3_d44_escalas.csv,igual_bytes,
+docs/auditoria/r8_f3_d8_classificacao.csv,igual_bytes,
+docs/auditoria/r8_f3_pof_correspondencia.csv,igual_bytes,
+docs/auditoria/r8_f3_pof_decisao.json,igual_bytes,
+docs/auditoria/r8_f3_pof_razoes.csv,igual_bytes,
+docs/auditoria/r8_f3_saeb.csv,igual_bytes,
+docs/auditoria/r8_f3_saeb_decisao.json,igual_bytes,
+docs/auditoria/r8_f4_cs_agregados.csv,igual_bytes,
+docs/auditoria/r8_f4_cs_att.csv,igual_bytes,
+docs/auditoria/r8_f4_cs_coortes.csv,igual_bytes,
+docs/auditoria/r8_f4_cs_decisao.json,igual_bytes,
+docs/auditoria/r8_f4_cs_pretendencia.csv,igual_bytes,
+docs/auditoria/r8_f4_dose_base.csv,igual_bytes,
+docs/auditoria/r8_f4_dose_decisao.json,igual_bytes,
+docs/auditoria/r8_f4_dose_modelos.csv,igual_bytes,
+docs/auditoria/r8_f4_g4_painel.csv,igual_bytes,
+docs/auditoria/r8_f5_ef1_reproducao_e1.csv,igual_bytes,
+docs/auditoria/r8_f5_ef2_corresidencia.csv,igual_bytes,
+docs/auditoria/r8_f5_ef2_ep_rao_wu.csv,igual_bytes,
+docs/auditoria/r8_f5_ef2_motivo.csv,igual_bytes,
+docs/auditoria/r8_f5_ef2_motivo_cobertura.csv,igual_bytes,
+docs/auditoria/r8_f5_ef2_motivo_v3034b_exploratoria.csv,igual_bytes,
+docs/auditoria/r8_f5_ef2_trabalho_infantil.csv,igual_bytes,
+docs/auditoria/r8_f5_ef3_decisao.json,igual_bytes,
+docs/auditoria/r8_f5_ef3_dentro.csv,igual_bytes,
+docs/auditoria/r8_f5_ef3_ecologico.csv,igual_bytes,
+docs/auditoria/r8_f5_ef3_ecologico_qualidade.csv,igual_bytes,
+docs/auditoria/r8_f5_ef3_etapas.csv,igual_bytes,
+docs/auditoria/r8_f5_ef3_exclusoes.csv,igual_bytes,
+docs/auditoria/r8_f5_ef3_nd_uf.csv,igual_bytes,
+docs/auditoria/r8_f5_ef3_series.csv,igual_bytes,
+docs/auditoria/r8_f5_ef3_series_v2009_exploratoria.csv,igual_bytes,
+docs/auditoria/r8_f5_ef43_delta_uf.csv,igual_bytes,
+docs/auditoria/r8_f5_ef43_escolar.csv,igual_bytes,
+docs/auditoria/r8_f5_ef43_lado_a_lado.csv,igual_bytes,
+docs/auditoria/r8_f5_ef43_residencial.csv,igual_bytes,
+docs/auditoria/r8_f5_ef43_spearman.csv,igual_bytes,
+docs/auditoria/r8_f5_ef4_41_corresidencia.csv,igual_bytes,
+docs/auditoria/r8_f5_ef4_41_indigena.csv,igual_bytes,
+docs/auditoria/r8_f5_ef4_41_resultados.csv,igual_bytes,
+docs/auditoria/r8_f5_ef4_41_suporte.csv,igual_bytes,
+docs/auditoria/r8_f5_ef4_decisao.json,igual_bytes,
+docs/auditoria/r8_f5_ef4_rodada1_descartada/r8_f5_ef4_41_corresidencia.csv,igual_bytes,
+docs/auditoria/r8_f5_ef4_rodada1_descartada/r8_f5_ef4_41_indigena.csv,igual_bytes,
+docs/auditoria/r8_f5_ef4_rodada1_descartada/r8_f5_ef4_41_resultados.csv,igual_bytes,
+docs/auditoria/r8_f5_ef4_rodada1_descartada/r8_f5_ef4_41_suporte.csv,igual_bytes,
+docs/auditoria/r8_f5_ef4_rodada1_descartada/r8_f5_ef4_42_pnadc.csv,igual_bytes,
+docs/auditoria/r8_f5_ef4_rodada1_descartada/r8_f5_ef4_verificacao.csv,igual_bytes,
+docs/auditoria/r8_f5_ef5_fdr.csv,igual_bytes,
+docs/auditoria/r8_f5_ef5_r1a_serie_contagem.csv,igual_bytes,
+docs/auditoria/r8_f5_ef5_r1a_uf.csv,igual_bytes,
+docs/auditoria/r8_f5_ef5_r1b.csv,igual_bytes,
+docs/auditoria/r8_f5_ef5_r1c.csv,igual_bytes,
+docs/auditoria/r8_f5_ef5_r2_correlacoes.csv,igual_bytes,
+docs/auditoria/r8_f5_ef5_r2_uf.csv,igual_bytes,
+docs/auditoria/r8_f5_ef5_r3.csv,igual_bytes,
+docs/auditoria/r8_f5_ef6_alto_retorno.csv,igual_bytes,
+docs/auditoria/r8_f5_ef6_decisao.json,igual_bytes,
+docs/auditoria/r8_f5_ef6_declaracao.csv,igual_bytes,
+docs/auditoria/r8_f5_ef6_pnadc.csv,igual_bytes,
+docs/auditoria/r8_f5_ef6_pseudocoorte.csv,igual_bytes,
+docs/auditoria/r8_f5_ef6_segmentacao.csv,igual_bytes,
+docs/auditoria/r8_f5_ef6_totais_e6.csv,igual_bytes,
+docs/auditoria/r8_f5_ef8_dado_novo.csv,igual_bytes,
+docs/auditoria/r8_f5_ef8_parada.csv,igual_bytes,
+docs/auditoria/r8_f5_qualidade_raca.md,igual_bytes,
+docs/auditoria/r8_f5_qualidade_raca_censo_escolar.csv,igual_bytes,
+docs/auditoria/r8_f5_qualidade_raca_pnadc.csv,igual_bytes,
+docs/auditoria/r8_f5_qualidade_raca_sim.csv,igual_bytes,
+docs/auditoria/r8_f5_qualidade_raca_sinasc.csv,igual_bytes,
+docs/auditoria/r8_f5_tabnet_conferencia.csv,igual_bytes,
+docs/auditoria/r8_f5_tabnet_sim_2022_15-29.csv,igual_bytes,
+docs/auditoria/r8_f5_tabnet_sim_2022_todas.csv,igual_bytes,
+docs/auditoria/r8_f5_tabnet_sinasc_2022_mae_15-19.csv,igual_bytes,
+docs/auditoria/r8_f5_tabnet_sinasc_2022_todas.csv,igual_bytes,
+docs/auditoria/r8_f6_hb0_censo_marcas.csv,igual_bytes,
+docs/auditoria/r8_f6_hb0_censo_uf.csv,igual_bytes,
+docs/auditoria/r8_f6_hb0_pnadc.csv,igual_bytes,
+docs/auditoria/r8_f6_hb1_antes_depois.csv,igual_bytes,
+docs/auditoria/r8_f6_hb1_contagens.csv,igual_bytes,
+docs/auditoria/r8_f6_hb1_degraus.csv,igual_bytes,
+docs/auditoria/r8_f6_hb1_replicados.csv,igual_bytes,
+docs/auditoria/r8_f6_hb1_vintage2025.csv,igual_bytes,
+docs/auditoria/r8_f6_hb2_amostra.csv,igual_bytes,
+docs/auditoria/r8_f6_hb2_decisao.json,igual_bytes,
+docs/auditoria/r8_f6_hb2_fdr.csv,igual_bytes,
+docs/auditoria/r8_f6_hb2_pessoas.csv,igual_bytes,
+docs/auditoria/r8_f6_hb2_sidra.json,igual_bytes,
+docs/auditoria/r8_f6_hb2_universo.csv,igual_bytes,
+docs/auditoria/r8_f6_hb2_universo_decomp.csv,igual_bytes,
+docs/auditoria/r8_f6_hb3_descritivo.csv,igual_bytes,
+docs/auditoria/r8_f6_inventario.md,igual_bytes,
+docs/auditoria/r8_f6_q_completude.csv,igual_bytes,
+docs/auditoria/r8_f6_q_pns.csv,igual_bytes,
+docs/auditoria/r8_f6_q_regras.csv,igual_bytes,
+docs/auditoria/r8_f6_q_tendencia.csv,igual_bytes,
+docs/auditoria/r8_f6_q_vi0_esc.csv,igual_bytes,
+docs/auditoria/r8_f6_q_vi0_limite_reclassificacao.csv,igual_bytes,
+docs/auditoria/r8_f6_q_vi0_peso_indeterminada.csv,igual_bytes,
+docs/auditoria/r8_f6_q_vi0_y35_ano.csv,igual_bytes,
+docs/auditoria/r8_f6_q_vi0_y35_trienio.csv,igual_bytes,
+docs/auditoria/r8_f6_sa1_descartes.csv,igual_bytes,
+docs/auditoria/r8_f6_sa1_mal_definidas.csv,igual_bytes,
+docs/auditoria/r8_f6_sa1_por_raca.csv,igual_bytes,
+docs/auditoria/r8_f6_sa1_por_uf.csv,igual_bytes,
+docs/auditoria/r8_f6_sa1_principal.csv,igual_bytes,
+docs/auditoria/r8_f6_sa1_sensibilidades.csv,igual_bytes,
+docs/auditoria/r8_f6_sa1_tabnet_2022.txt,igual_bytes,
+docs/auditoria/r8_f6_sa2_descartes.csv,igual_bytes,
+docs/auditoria/r8_f6_sa2_exploratoria_ignorados.csv,igual_bytes,
+docs/auditoria/r8_f6_sa2_prenatal.csv,igual_bytes,
+docs/auditoria/r8_f6_sa2_prenatal_serie.csv,igual_bytes,
+docs/auditoria/r8_f6_sa2_regras.csv,igual_bytes,
+docs/auditoria/r8_f6_sa2_rmm.csv,igual_bytes,
+docs/auditoria/r8_f6_sa2_rmm_exclusoes.csv,igual_bytes,
+docs/auditoria/r8_f6_sa2_tabnet.txt,igual_bytes,
+docs/auditoria/r8_f6_sa2_tmi.csv,igual_bytes,
+docs/auditoria/r8_f6_sa2_tmi_exclusoes.csv,igual_bytes,
+docs/auditoria/r8_f6_sa2_tmi_serie.csv,igual_bytes,
+docs/auditoria/r8_f6_sa2_tmi_uf.csv,igual_bytes,
+docs/auditoria/r8_f6_sa3_ancoras_calc.csv,igual_bytes,
+docs/auditoria/r8_f6_sa3_descartes.csv,igual_bytes,
+docs/auditoria/r8_f6_sa3_sidra.json,igual_bytes,
+docs/auditoria/r8_f6_verif_hb0.csv,igual_bytes,
+docs/auditoria/r8_f6_verif_qualidade.csv,igual_bytes,
+docs/auditoria/r8_f6_verif_sa2.csv,igual_bytes,
+docs/auditoria/r8_f6_vi1_ancora_ef5.json,igual_bytes,
+docs/auditoria/r8_f6_vi1_descartes.csv,igual_bytes,
+docs/auditoria/r8_f6_vi1_faixas.csv,igual_bytes,
+docs/auditoria/r8_f6_vi1_por_raca.csv,igual_bytes,
+docs/auditoria/r8_f6_vi1_por_uf.csv,igual_bytes,
+docs/auditoria/r8_f6_vi1_principal.csv,igual_bytes,
+docs/auditoria/r8_f6_vi1_sens_trienio.csv,igual_bytes,
+docs/auditoria/r8_f6_vi1_y35_serie.csv,igual_bytes,
+docs/auditoria/r8_f6_vi1_y35_taxas.csv,igual_bytes,
+docs/auditoria/r8_f6_vi2_decisao.json,igual_bytes,
+docs/auditoria/r8_f6_vi2_obitos_limite_alto.csv,igual_bytes,
+docs/auditoria/r8_f6_vi2_obitos_limite_baixo.csv,igual_bytes,
+docs/auditoria/r8_f6_vi2_obitos_principal.csv,igual_bytes,
+docs/auditoria/r8_f6_vi2_padronizada.csv,igual_bytes,
+docs/auditoria/r8_f6_vi2_pop.csv,igual_bytes,
+docs/auditoria/r8_f6_vi2_por_uf.csv,igual_bytes,
+docs/auditoria/r8_f6_vi2_replicas_lnpop.csv,igual_bytes,
+docs/auditoria/r8_f6_vi2_taxas.csv,igual_bytes,
+docs/auditoria/r8_f8_c5_graficos_desenho.md,igual_bytes,
+docs/auditoria/r8_f8_d76_a6.json,igual_bytes,
+docs/auditoria/r8_f8_precisao_graficos_adendo_d76.md,igual_bytes,
+docs/auditoria/r8_f8_precisao_graficos_desenho.md,igual_bytes,
+docs/auditoria/r8_f8_texto_estado_atual.md,igual_bytes,
+docs/auditoria/r8_quebra_tamanho.csv,igual_bytes,
+docs/auditoria/r8_reimpl_comparacao.csv,igual_bytes,
+docs/auditoria/r8_replicados.csv,igual_bytes,
+docs/auditoria/relatorio_fase0.md,igual_bytes,
+docs/auditoria/relatorio_fase1.md,igual_bytes,
+docs/auditoria/relatorio_fase6.md,igual_bytes,
+docs/auditoria/relatorio_fase8.md,igual_bytes,
+docs/auditoria/relatorio_faseR.md,igual_bytes,
+docs/auditoria/rodada1.md,igual_bytes,
+docs/auditoria/rodada2.md,igual_bytes,
+docs/auditoria/validacao_cv.json,igual_bytes,
+docs/auditoria/verificacoes_fase0.md,igual_bytes,
+docs/auditoria/verificacoes_fase1.md,igual_bytes,
+docs/auditoria/verificacoes_fase8.md,igual_bytes,
+docs/img/alfabetizacao_60mais.png,igual_bytes,
+docs/img/apr_capital_interior.png,igual_bytes,
+docs/img/apr_desocupacao_escolaridade.png,igual_bytes,
+docs/img/apr_dupla_desvantagem.png,igual_bytes,
+docs/img/apr_efetiva_habitual.png,igual_bytes,
+docs/img/apr_formal_informal.png,igual_bytes,
+docs/img/apr_oaxaca_temporal.png,igual_bytes,
+docs/img/apr_premio_escolaridade.png,igual_bytes,
+docs/img/apr_rif_temporal.png,igual_bytes,
+docs/img/apr_sm_acima3.png,igual_bytes,
+docs/img/apr_sm_ate1.png,igual_bytes,
+docs/img/apr_validacao_ibge.png,igual_bytes,
+docs/img/arv_escol_comb_serie_branca.png,igual_bytes,
+docs/img/arv_escol_comb_serie_negra.png,igual_bytes,
+docs/img/arv_escol_fundamental_compl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_escol_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_escol_fundamental_incompl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_escol_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_escol_hiato_comb_serie_ne.png,igual_bytes,
+docs/img/arv_escol_hiato_snapshot_ne.png,igual_bytes,
+docs/img/arv_escol_medio_compl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_escol_medio_compl_serie.png,igual_bytes,
+docs/img/arv_escol_medio_incompl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_escol_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_escol_sem_instrucao_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_escol_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_escol_superior_compl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_escol_superior_compl_serie.png,igual_bytes,
+docs/img/arv_escol_superior_incompl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_escol_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_faixa_18_24_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_faixa_18_24_serie.png,igual_bytes,
+docs/img/arv_faixa_25_39_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_faixa_25_39_serie.png,igual_bytes,
+docs/img/arv_faixa_40_59_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_faixa_40_59_serie.png,igual_bytes,
+docs/img/arv_faixa_60mais_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_faixa_60mais_serie.png,igual_bytes,
+docs/img/arv_faixa_comb_serie_branca.png,igual_bytes,
+docs/img/arv_faixa_comb_serie_negra.png,igual_bytes,
+docs/img/arv_faixa_hiato_comb_serie_ne.png,igual_bytes,
+docs/img/arv_faixa_hiato_snapshot_ne.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_medio_compl_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_superior_compl_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_baby_boomer_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_medio_compl_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_superior_compl_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_x_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_medio_compl_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_superior_compl_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_geracao_z_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_ge_hiato_ne.png,igual_bytes,
+docs/img/arv_ge_millennial_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_medio_compl_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_superior_compl_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_ge_millennial_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_geracao_baby_boomer_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_geracao_baby_boomer_serie.png,igual_bytes,
+docs/img/arv_geracao_comb_serie_branca.png,igual_bytes,
+docs/img/arv_geracao_comb_serie_negra.png,igual_bytes,
+docs/img/arv_geracao_geracao_x_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_geracao_geracao_x_serie.png,igual_bytes,
+docs/img/arv_geracao_geracao_z_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_geracao_geracao_z_serie.png,igual_bytes,
+docs/img/arv_geracao_hiato_comb_serie_ne.png,igual_bytes,
+docs/img/arv_geracao_hiato_snapshot_ne.png,igual_bytes,
+docs/img/arv_geracao_millennial_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_geracao_millennial_serie.png,igual_bytes,
+docs/img/arv_ges_homens_comb_serie_branca.png,igual_bytes,
+docs/img/arv_ges_homens_comb_serie_negra.png,igual_bytes,
+docs/img/arv_ges_homens_fundamental_compl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_homens_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_ges_homens_fundamental_incompl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_homens_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_ges_homens_hiato_comb_serie_ne.png,igual_bytes,
+docs/img/arv_ges_homens_hiato_snapshot_ne.png,igual_bytes,
+docs/img/arv_ges_homens_medio_compl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_homens_medio_compl_serie.png,igual_bytes,
+docs/img/arv_ges_homens_medio_incompl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_homens_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_ges_homens_sem_instrucao_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_homens_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_ges_homens_superior_compl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_homens_superior_compl_serie.png,igual_bytes,
+docs/img/arv_ges_homens_superior_incompl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_homens_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_ges_mulheres_comb_serie_branca.png,igual_bytes,
+docs/img/arv_ges_mulheres_comb_serie_negra.png,igual_bytes,
+docs/img/arv_ges_mulheres_fundamental_compl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_mulheres_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_ges_mulheres_fundamental_incompl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_mulheres_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_ges_mulheres_hiato_comb_serie_ne.png,igual_bytes,
+docs/img/arv_ges_mulheres_hiato_snapshot_ne.png,igual_bytes,
+docs/img/arv_ges_mulheres_medio_compl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_mulheres_medio_compl_serie.png,igual_bytes,
+docs/img/arv_ges_mulheres_medio_incompl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_mulheres_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_ges_mulheres_sem_instrucao_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_mulheres_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_ges_mulheres_superior_compl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_mulheres_superior_compl_serie.png,igual_bytes,
+docs/img/arv_ges_mulheres_superior_incompl_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_ges_mulheres_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_18_24_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_25_39_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_40_59_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_60mais_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_homens_hiato_ne.png,igual_bytes,
+docs/img/arv_gfe_mulheres_18_24_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_18_24_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_18_24_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_18_24_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_18_24_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_18_24_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_18_24_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_18_24_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_18_24_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_18_24_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_18_24_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_18_24_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_25_39_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_40_59_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_60mais_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gfe_mulheres_hiato_ne.png,igual_bytes,
+docs/img/arv_gfx_homens_18_24_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gfx_homens_18_24_serie.png,igual_bytes,
+docs/img/arv_gfx_homens_25_39_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gfx_homens_25_39_serie.png,igual_bytes,
+docs/img/arv_gfx_homens_40_59_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gfx_homens_40_59_serie.png,igual_bytes,
+docs/img/arv_gfx_homens_60mais_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gfx_homens_60mais_serie.png,igual_bytes,
+docs/img/arv_gfx_homens_comb_serie_branca.png,igual_bytes,
+docs/img/arv_gfx_homens_comb_serie_negra.png,igual_bytes,
+docs/img/arv_gfx_homens_hiato_comb_serie_ne.png,igual_bytes,
+docs/img/arv_gfx_homens_hiato_snapshot_ne.png,igual_bytes,
+docs/img/arv_gfx_mulheres_18_24_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gfx_mulheres_18_24_serie.png,igual_bytes,
+docs/img/arv_gfx_mulheres_25_39_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gfx_mulheres_25_39_serie.png,igual_bytes,
+docs/img/arv_gfx_mulheres_40_59_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gfx_mulheres_40_59_serie.png,igual_bytes,
+docs/img/arv_gfx_mulheres_60mais_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gfx_mulheres_60mais_serie.png,igual_bytes,
+docs/img/arv_gfx_mulheres_comb_serie_branca.png,igual_bytes,
+docs/img/arv_gfx_mulheres_comb_serie_negra.png,igual_bytes,
+docs/img/arv_gfx_mulheres_hiato_comb_serie_ne.png,igual_bytes,
+docs/img/arv_gfx_mulheres_hiato_snapshot_ne.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_baby_boomer_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_x_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_geracao_z_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_hiato_ne.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_homens_millennial_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_baby_boomer_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_x_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_z_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_z_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_z_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_z_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_z_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_z_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_z_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_z_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_z_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_z_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_z_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_geracao_z_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_hiato_ne.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_fundamental_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_fundamental_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_fundamental_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_fundamental_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_medio_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_medio_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_medio_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_medio_incompl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_sem_instrucao_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_sem_instrucao_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_superior_compl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_superior_compl_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_superior_incompl_hiato_serie.png,igual_bytes,
+docs/img/arv_gge2_mulheres_millennial_superior_incompl_serie.png,igual_bytes,
+docs/img/arv_gge_homens_baby_boomer_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gge_homens_baby_boomer_serie.png,igual_bytes,
+docs/img/arv_gge_homens_comb_serie_branca.png,igual_bytes,
+docs/img/arv_gge_homens_comb_serie_negra.png,igual_bytes,
+docs/img/arv_gge_homens_geracao_x_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gge_homens_geracao_x_serie.png,igual_bytes,
+docs/img/arv_gge_homens_geracao_z_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gge_homens_geracao_z_serie.png,igual_bytes,
+docs/img/arv_gge_homens_hiato_comb_serie_ne.png,igual_bytes,
+docs/img/arv_gge_homens_hiato_snapshot_ne.png,igual_bytes,
+docs/img/arv_gge_homens_millennial_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gge_homens_millennial_serie.png,igual_bytes,
+docs/img/arv_gge_mulheres_baby_boomer_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gge_mulheres_baby_boomer_serie.png,igual_bytes,
+docs/img/arv_gge_mulheres_comb_serie_branca.png,igual_bytes,
+docs/img/arv_gge_mulheres_comb_serie_negra.png,igual_bytes,
+docs/img/arv_gge_mulheres_geracao_x_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gge_mulheres_geracao_x_serie.png,igual_bytes,
+docs/img/arv_gge_mulheres_geracao_z_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gge_mulheres_geracao_z_serie.png,igual_bytes,
+docs/img/arv_gge_mulheres_hiato_comb_serie_ne.png,igual_bytes,
+docs/img/arv_gge_mulheres_hiato_snapshot_ne.png,igual_bytes,
+docs/img/arv_gge_mulheres_millennial_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_gge_mulheres_millennial_serie.png,igual_bytes,
+docs/img/arv_raca_hiato_serie_ne.png,igual_bytes,
+docs/img/arv_raca_hiato_snapshot.png,igual_bytes,
+docs/img/arv_raca_serie.png,igual_bytes,
+docs/img/arv_rg_comb_serie.png,igual_bytes,
+docs/img/arv_rg_hiato_comb_serie_ne.png,igual_bytes,
+docs/img/arv_rg_hiato_homens_serie_ne.png,igual_bytes,
+docs/img/arv_rg_hiato_mulheres_serie_ne.png,igual_bytes,
+docs/img/arv_rg_hiato_snapshot_ne.png,igual_bytes,
+docs/img/arv_rg_homens_serie.png,igual_bytes,
+docs/img/arv_rg_mulheres_serie.png,igual_bytes,
+docs/img/causal_cohortes_universitaria_indigena.png,igual_bytes,
+docs/img/causal_cohortes_universitaria_negra.png,igual_bytes,
+docs/img/causal_eventstudy_hiato_renda.png,igual_bytes,
+docs/img/causal_eventstudy_participacao_indigena.png,igual_bytes,
+docs/img/causal_eventstudy_participacao_negra.png,igual_bytes,
+docs/img/causal_eventstudy_participacao_parda.png,igual_bytes,
+docs/img/causal_eventstudy_participacao_preta.png,igual_bytes,
+docs/img/decomposicao_hiato_ocupacional.png,igual_bytes,
+docs/img/desalento.png,igual_bytes,
+docs/img/escolaridade_por_raca_genero.png,igual_bytes,
+docs/img/escolaridade_por_raca_genero_fundamental_compl.png,igual_bytes,
+docs/img/escolaridade_por_raca_genero_fundamental_incompl.png,igual_bytes,
+docs/img/escolaridade_por_raca_genero_medio_compl.png,igual_bytes,
+docs/img/escolaridade_por_raca_genero_medio_incompl.png,igual_bytes,
+docs/img/escolaridade_por_raca_genero_sem_instrucao.png,igual_bytes,
+docs/img/escolaridade_por_raca_genero_superior_incompl.png,igual_bytes,
+docs/img/ext_comp_raca_base10_faixa_etaria.png,igual_bytes,
+docs/img/ext_comp_raca_base10_geracao.png,igual_bytes,
+docs/img/ext_comp_raca_base10_nivel_instrucao.png,igual_bytes,
+docs/img/ext_comp_raca_sexo_base10_faixa_etaria.png,igual_bytes,
+docs/img/ext_comp_raca_sexo_base10_geracao.png,igual_bytes,
+docs/img/ext_comp_raca_sexo_base10_nivel_instrucao.png,igual_bytes,
+docs/img/ext_comp_raca_sexo_topo10_faixa_etaria.png,igual_bytes,
+docs/img/ext_comp_raca_sexo_topo10_geracao.png,igual_bytes,
+docs/img/ext_comp_raca_sexo_topo10_nivel_instrucao.png,igual_bytes,
+docs/img/ext_comp_raca_topo10_faixa_etaria.png,igual_bytes,
+docs/img/ext_comp_raca_topo10_geracao.png,igual_bytes,
+docs/img/ext_comp_raca_topo10_nivel_instrucao.png,igual_bytes,
+docs/img/ext_dist_brasil.png,igual_bytes,
+docs/img/ext_dist_genero_base10.png,igual_bytes,
+docs/img/ext_dist_genero_topo10.png,igual_bytes,
+docs/img/ext_quartil_raca_faixa_etaria.png,igual_bytes,
+docs/img/ext_quartil_raca_geracao.png,igual_bytes,
+docs/img/ext_quartil_raca_nivel_instrucao.png,igual_bytes,
+docs/img/ext_quartil_raca_sexo.png,igual_bytes,
+docs/img/ext_quartil_raca_sexo_faixa_etaria.png,igual_bytes,
+docs/img/ext_quartil_raca_sexo_geracao.png,igual_bytes,
+docs/img/ext_quartil_raca_sexo_nivel_instrucao.png,igual_bytes,
+docs/img/ext_renda_raca_base10.png,igual_bytes,
+docs/img/ext_renda_raca_sexo_base10.png,igual_bytes,
+docs/img/ext_renda_raca_sexo_topo10.png,igual_bytes,
+docs/img/ext_renda_raca_topo10.png,igual_bytes,
+docs/img/funcao_quantil_racial.png,igual_bytes,
+docs/img/gini_por_raca.png,igual_bytes,
+docs/img/hiato_escolaridade_historico_pretaparda.png,igual_bytes,
+docs/img/hiato_escolaridade_historico_todas.png,igual_bytes,
+docs/img/hiato_escolaridade_pretaparda.png,igual_bytes,
+docs/img/hiato_escolaridade_todas.png,igual_bytes,
+docs/img/hiato_faixa_etaria_escolaridade_pretaparda.png,igual_bytes,
+docs/img/hiato_faixa_etaria_escolaridade_todas.png,igual_bytes,
+docs/img/hiato_faixa_etaria_historico_pretaparda.png,igual_bytes,
+docs/img/hiato_faixa_etaria_historico_todas.png,igual_bytes,
+docs/img/hiato_faixa_etaria_pretaparda.png,igual_bytes,
+docs/img/hiato_faixa_etaria_todas.png,igual_bytes,
+docs/img/hiato_genero_escolaridade_pretaparda.png,igual_bytes,
+docs/img/hiato_genero_escolaridade_todas.png,igual_bytes,
+docs/img/hiato_genero_faixa_etaria_escolaridade_pretaparda.png,igual_bytes,
+docs/img/hiato_genero_faixa_etaria_escolaridade_todas.png,igual_bytes,
+docs/img/hiato_genero_faixa_etaria_pretaparda.png,igual_bytes,
+docs/img/hiato_genero_faixa_etaria_todas.png,igual_bytes,
+docs/img/hiato_genero_geracao_escolaridade_pretaparda.png,igual_bytes,
+docs/img/hiato_genero_geracao_escolaridade_todas.png,igual_bytes,
+docs/img/hiato_genero_geracao_pretaparda.png,igual_bytes,
+docs/img/hiato_genero_geracao_todas.png,igual_bytes,
+docs/img/hiato_genero_historico_pretaparda.png,igual_bytes,
+docs/img/hiato_genero_historico_todas.png,igual_bytes,
+docs/img/hiato_genero_pretaparda.png,igual_bytes,
+docs/img/hiato_genero_todas.png,igual_bytes,
+docs/img/hiato_geracao_escolaridade_pretaparda.png,igual_bytes,
+docs/img/hiato_geracao_escolaridade_todas.png,igual_bytes,
+docs/img/hiato_geracao_historico_pretaparda.png,igual_bytes,
+docs/img/hiato_geracao_pretaparda.png,igual_bytes,
+docs/img/hiato_geracao_todas.png,igual_bytes,
+docs/img/hiato_por_percentil.png,igual_bytes,
+docs/img/hiato_preta_parda_percentual.png,igual_bytes,
+docs/img/hiato_quebra_estrutural.png,igual_bytes,
+docs/img/hiato_racial_absoluto.png,igual_bytes,
+docs/img/hiato_racial_percentual.png,igual_bytes,
+docs/img/hiato_racial_por_geracao.png,igual_bytes,
+docs/img/hiato_racial_por_regiao.png,igual_bytes,
+docs/img/hiato_setor_publico_privado.png,igual_bytes,
+docs/img/informalidade_carteira_assinada.png,igual_bytes,
+docs/img/oaxaca_blinder_decomposicao.png,igual_bytes,
+docs/img/oaxaca_blinder_quantis.png,igual_bytes,
+docs/img/onda1_a3_hiato_por_quantil.png,igual_bytes,
+docs/img/onda1_a5_representacao_decimos.png,igual_bytes,
+docs/img/onda1_s14_margens_hiato.png,igual_bytes,
+docs/img/onda1_s15_selecao_no_tempo.png,igual_bytes,
+docs/img/onda1_s1_hiato_por_populacao.png,igual_bytes,
+docs/img/onda1_t1_hiato_domiciliar_per_capita.png,igual_bytes,
+docs/img/onda1_t2_pobreza_meio_sm.png,igual_bytes,
+docs/img/onda1_t4_topo_base_domiciliar.png,igual_bytes,
+docs/img/onda2_b3_hiato_quantis_janelas.png,igual_bytes,
+docs/img/onda2_b4_efeitos_coorte.png,igual_bytes,
+docs/img/onda2_b6_projecao_condicional.png,igual_bytes,
+docs/img/onda2_c1_celulas_pct_homem_branco.png,igual_bytes,
+docs/img/onda2_c3_shapley_raca_genero.png,igual_bytes,
+docs/img/onda2_c4_penalidade_maternidade.png,igual_bytes,
+docs/img/onda2_c5_trabalho_domestico.png,igual_bytes,
+docs/img/onda3_d1_contribuicoes.png,igual_bytes,
+docs/img/onda3_d1_serie_aninhada.png,igual_bytes,
+docs/img/onda4_e1_conclusao_por_idade.png,igual_bytes,
+docs/img/onda4_e3_saeb_inse_escola.png,igual_bytes,
+docs/img/onda4_e7_infraestrutura_municipio.png,igual_bytes,
+docs/img/onda4_h1_superior_por_origem.png,igual_bytes,
+docs/img/onda4_h2_residuo_com_origem.png,igual_bytes,
+docs/img/onda4_h3_patrimonio_condicional.png,igual_bytes,
+docs/img/onda5_g1_limites.png,igual_bytes,
+docs/img/onda6_d44_segregacao_renda_setor.png,igual_bytes,
+docs/img/onda6_h34_riqueza_imobiliaria.png,igual_bytes,
+docs/img/onda6_h42_transicoes.png,igual_bytes,
+docs/img/onda6_i1_censo_pnadc.png,igual_bytes,
+docs/img/percentil_de_valor_racial.png,igual_bytes,
+docs/img/preta_parda_faixa_etaria_escolaridade.png,igual_bytes,
+docs/img/preta_parda_genero_escolaridade.png,igual_bytes,
+docs/img/preta_parda_genero_faixa_etaria.png,igual_bytes,
+docs/img/preta_parda_genero_faixa_etaria_escolaridade.png,igual_bytes,
+docs/img/preta_parda_genero_geracao.png,igual_bytes,
+docs/img/preta_parda_genero_geracao_escolaridade.png,igual_bytes,
+docs/img/preta_parda_geracao_escolaridade.png,igual_bytes,
+docs/img/quartis_escolaridade.png,igual_bytes,
+docs/img/quartis_escolaridade_composicao.png,igual_bytes,
+docs/img/quartis_faixa_etaria.png,igual_bytes,
+docs/img/quartis_genero.png,igual_bytes,
+docs/img/quartis_geracao.png,igual_bytes,
+docs/img/raca_escolaridade_ocupacao.png,igual_bytes,
+docs/img/raca_faixa_etaria_escolaridade.png,igual_bytes,
+docs/img/raca_faixa_etaria_ocupacao.png,igual_bytes,
+docs/img/raca_genero_geracao.png,igual_bytes,
+docs/img/raca_genero_geracao_escolaridade.png,igual_bytes,
+docs/img/raca_genero_ocupacao.png,igual_bytes,
+docs/img/raca_geracao_escolaridade.png,igual_bytes,
+docs/img/raca_geracao_ocupacao.png,igual_bytes,
+docs/img/renda_completa_heatmap.png,igual_bytes,
+docs/img/renda_por_faixa_etaria_raca_genero.png,igual_bytes,
+docs/img/renda_por_geracao_raca.png,igual_bytes,
+docs/img/renda_por_hora.png,igual_bytes,
+docs/img/renda_por_raca.png,igual_bytes,
+docs/img/renda_por_raca_escolaridade.png,igual_bytes,
+docs/img/renda_por_raca_escolaridade_fundamental_compl.png,igual_bytes,
+docs/img/renda_por_raca_escolaridade_fundamental_incompl.png,igual_bytes,
+docs/img/renda_por_raca_escolaridade_homens.png,igual_bytes,
+docs/img/renda_por_raca_escolaridade_medio_compl.png,igual_bytes,
+docs/img/renda_por_raca_escolaridade_medio_incompl.png,igual_bytes,
+docs/img/renda_por_raca_escolaridade_mulheres.png,igual_bytes,
+docs/img/renda_por_raca_escolaridade_sem_instrucao.png,igual_bytes,
+docs/img/renda_por_raca_escolaridade_superior_compl.png,igual_bytes,
+docs/img/renda_por_raca_escolaridade_superior_incompl.png,igual_bytes,
+docs/img/renda_por_raca_faixa_18_24.png,igual_bytes,
+docs/img/renda_por_raca_faixa_25_39.png,igual_bytes,
+docs/img/renda_por_raca_faixa_40_59.png,igual_bytes,
+docs/img/renda_por_raca_faixa_60mais.png,igual_bytes,
+docs/img/renda_por_raca_faixa_etaria.png,igual_bytes,
+docs/img/renda_por_raca_genero.png,igual_bytes,
+docs/img/renda_por_raca_geracao_baby_boomer.png,igual_bytes,
+docs/img/renda_por_raca_geracao_geracao_x.png,igual_bytes,
+docs/img/renda_por_raca_geracao_geracao_z.png,igual_bytes,
+docs/img/renda_por_raca_geracao_millennial.png,igual_bytes,
+docs/img/renda_por_raca_homens.png,igual_bytes,
+docs/img/renda_por_raca_mulheres.png,igual_bytes,
+docs/img/renda_por_raca_ocupacao.png,igual_bytes,
+docs/img/renda_preta_parda.png,igual_bytes,
+docs/img/renda_preta_parda_escolaridade.png,igual_bytes,
+docs/img/renda_preta_parda_escolaridade_fundamental_compl.png,igual_bytes,
+docs/img/renda_preta_parda_escolaridade_fundamental_incompl.png,igual_bytes,
+docs/img/renda_preta_parda_escolaridade_medio_compl.png,igual_bytes,
+docs/img/renda_preta_parda_escolaridade_medio_incompl.png,igual_bytes,
+docs/img/renda_preta_parda_escolaridade_sem_instrucao.png,igual_bytes,
+docs/img/renda_preta_parda_escolaridade_superior_compl.png,igual_bytes,
+docs/img/renda_preta_parda_escolaridade_superior_incompl.png,igual_bytes,
+docs/img/renda_preta_parda_faixa_18_24.png,igual_bytes,
+docs/img/renda_preta_parda_faixa_25_39.png,igual_bytes,
+docs/img/renda_preta_parda_faixa_40_59.png,igual_bytes,
+docs/img/renda_preta_parda_faixa_60mais.png,igual_bytes,
+docs/img/renda_preta_parda_faixa_etaria.png,igual_bytes,
+docs/img/renda_preta_parda_genero.png,igual_bytes,
+docs/img/renda_preta_parda_geracao.png,igual_bytes,
+docs/img/renda_preta_parda_geracao_baby_boomer.png,igual_bytes,
+docs/img/renda_preta_parda_geracao_geracao_x.png,igual_bytes,
+docs/img/renda_preta_parda_geracao_geracao_z.png,igual_bytes,
+docs/img/renda_preta_parda_geracao_millennial.png,igual_bytes,
+docs/img/renda_preta_parda_homens.png,igual_bytes,
+docs/img/renda_preta_parda_mulheres.png,igual_bytes,
+docs/img/segregacao_ocupacional.png,igual_bytes,
+docs/img/segregacao_setorial.png,igual_bytes,
+docs/img/sobrequalificacao.png,igual_bytes,
+docs/img/theil_decomposicao.png,igual_bytes,
+docs/img/topo10_escolaridade.png,igual_bytes,
+docs/img/topo10_escolaridade_composicao.png,igual_bytes,
+docs/img/topo10_faixa_etaria.png,igual_bytes,
+docs/img/topo10_genero.png,igual_bytes,
+docs/img/topo10_geracao.png,igual_bytes,
+docs/rumo8/00_MESTRE.md,igual_bytes,
+docs/rumo8/01_METAS_E_TETO.md,igual_bytes,
+docs/rumo8/02_REGUA_DE_ACEITE.md,igual_bytes,
+docs/rumo8/ANEXO_A_consolidacao.md,igual_bytes,
+docs/rumo8/ANEXO_B_ajustes_do_felipe.md,igual_bytes,
+docs/rumo8/ANEXO_C_criterios_manchete.md,igual_bytes,
+docs/rumo8/ESTADO.md,igual_bytes,
+docs/rumo8/FASE_0_baseline.md,igual_bytes,
+docs/rumo8/FASE_1_inferencia.md,igual_bytes,
+docs/rumo8/FASE_2_estimando_e_rivais.md,igual_bytes,
+docs/rumo8/FASE_3_decomposicao.md,igual_bytes,
+docs/rumo8/FASE_4_causal_g1.md,igual_bytes,
+docs/rumo8/FASE_5_trilha_educacional.md,igual_bytes,
+docs/rumo8/FASE_6_saude_habitacao_violencia.md,igual_bytes,
+docs/rumo8/FASE_7_dados_que_chegam.md,igual_bytes,
+docs/rumo8/FASE_8_fechamento.md,igual_bytes,
+docs/rumo8/FASE_P_pedidos.md,igual_bytes,
+docs/rumo8/FASE_R_reavaliacao.md,igual_bytes,
+docs/rumo8/LEIA-ME.md,igual_bytes,
+docs/rumo8/ORQUESTRADOR.md,igual_bytes,
+docs/studies/A/ficha.md,igual_bytes,
+docs/studies/B1/ficha.md,igual_bytes,
+docs/studies/B2/ficha.md,igual_bytes,
+docs/studies/B3/ficha.md,igual_bytes,
+docs/studies/B4/ficha.md,igual_bytes,
+docs/studies/B5/ficha.md,igual_bytes,
+docs/studies/B6/ficha.md,igual_bytes,
+docs/studies/C1/ficha.md,igual_bytes,
+docs/studies/C2/ficha.md,igual_bytes,
+docs/studies/C3/ficha.md,igual_bytes,
+docs/studies/C4/ficha.md,igual_bytes,
+docs/studies/C5/ficha.md,igual_bytes,
+docs/studies/C6/ficha.md,igual_bytes,
+docs/studies/D2/ficha.md,igual_bytes,
+docs/studies/D3/ficha.md,igual_bytes,
+docs/studies/D4.4/ficha.md,igual_bytes,
+docs/studies/D4/ficha.md,igual_bytes,
+docs/studies/D5/ficha.md,igual_bytes,
+docs/studies/D6/ficha.md,igual_bytes,
+docs/studies/D8/ficha.md,igual_bytes,
+docs/studies/E1/ficha.md,igual_bytes,
+docs/studies/E3/ficha.md,igual_bytes,
+docs/studies/E4/ficha.md,igual_bytes,
+docs/studies/E6/ficha.md,igual_bytes,
+docs/studies/E7/ficha.md,igual_bytes,
+docs/studies/EF1/ficha.md,igual_bytes,
+docs/studies/EF2/ficha.md,igual_bytes,
+docs/studies/EF3/ficha.md,igual_bytes,
+docs/studies/EF5/ficha.md,igual_bytes,
+docs/studies/F/ficha.md,igual_bytes,
+docs/studies/FR3/ficha.md,igual_bytes,
+docs/studies/G2/ficha.md,igual_bytes,
+docs/studies/G3/ficha.md,igual_bytes,
+docs/studies/G4/ficha.md,igual_bytes,
+docs/studies/G5/ficha.md,igual_bytes,
+docs/studies/G6/ficha.md,igual_bytes,
+docs/studies/H1/ficha.md,igual_bytes,
+docs/studies/H2/ficha.md,igual_bytes,
+docs/studies/H3.2/ficha.md,igual_bytes,
+docs/studies/H3.4/ficha.md,igual_bytes,
+docs/studies/H3/ficha.md,igual_bytes,
+docs/studies/H4.2/ficha.md,igual_bytes,
+docs/studies/HB0/ficha.md,igual_bytes,
+docs/studies/HB2/ficha.md,igual_bytes,
+docs/studies/I1/ficha.md,igual_bytes,
+docs/studies/INDICE.md,igual_bytes,
+docs/studies/IR1/ficha.md,igual_bytes,
+docs/studies/IR2/ficha.md,igual_bytes,
+docs/studies/IR3/ficha.md,igual_bytes,
+docs/studies/IR4/ficha.md,igual_bytes,
+docs/studies/IR5/ficha.md,igual_bytes,
+docs/studies/R8.1.1/ficha.md,igual_bytes,
+docs/studies/R8.1.3/ficha.md,igual_bytes,
+docs/studies/R8.1.6/ficha.md,igual_bytes,
+docs/studies/R8.2.11/ficha.md,igual_bytes,
+docs/studies/R8.3.1/ficha.md,igual_bytes,
+docs/studies/R8.3.2/ficha.md,igual_bytes,
+docs/studies/R8.3.3/ficha.md,igual_bytes,
+docs/studies/R8.3.4/ficha.md,igual_bytes,
+docs/studies/R8.3.5/ficha.md,igual_bytes,
+docs/studies/R8.3.8/ficha.md,igual_bytes,
+docs/studies/R8.4.1/ficha.md,igual_bytes,
+docs/studies/R8.4.4/ficha.md,igual_bytes,
+docs/studies/R8.4.6/ficha.md,igual_bytes,
+docs/studies/R8.4.7/ficha.md,igual_bytes,
+docs/studies/R8.4.9/ficha.md,igual_bytes,
+docs/studies/S0.3/ficha.md,igual_bytes,
+docs/studies/S0/ficha.md,igual_bytes,
+docs/studies/S1.3/ficha.md,igual_bytes,
+docs/studies/S1.4/ficha.md,igual_bytes,
+docs/studies/S1.5/ficha.md,igual_bytes,
+docs/studies/S1/ficha.md,igual_bytes,
+docs/studies/SA0/ficha.md,igual_bytes,
+docs/studies/SA1/ficha.md,igual_bytes,
+docs/studies/SA2/ficha.md,igual_bytes,
+docs/studies/SA3/ficha.md,igual_bytes,
+docs/studies/T/ficha.md,igual_bytes,
+docs/studies/T4/ficha.md,igual_bytes,
+docs/studies/VI0/ficha.md,igual_bytes,
+docs/studies/VI1/ficha.md,igual_bytes,
+docs/studies/VI2/ficha.md,igual_bytes,
+docs/studies/_modelo/ficha.md,igual_bytes,
+docs/tabela_crescimento_renda.csv,igual_bytes,
+data/processed/a2_metricas_hiato.parquet,igual_1e9,pior dif rel 6.84e-15
+data/processed/a2_metricas_hiato.parquet._meta.json,so_metadado,chaves: 
+data/processed/a2_metricas_hiato_preta_parda.parquet,igual_1e9,pior dif rel 9.24e-13
+data/processed/a2_metricas_hiato_preta_parda.parquet._meta.json,so_metadado,chaves: 
+data/processed/a3_hiato_quantis.parquet._meta.json,so_metadado,chaves: 
+data/processed/a4_desigualdade_decomposicao.parquet,igual_1e9,pior dif rel 1.35e-14
+data/processed/a4_desigualdade_decomposicao.parquet._meta.json,so_metadado,chaves: 
+data/processed/a5_representacao_decimos.parquet,igual_1e9,pior dif rel 3.44e-15
+data/processed/a5_representacao_decimos.parquet._meta.json,so_metadado,chaves: 
+data/processed/a6_dominancia.parquet,igual_1e9,pior dif rel 3.49e-14
+data/processed/a6_dominancia.parquet._meta.json,so_metadado,chaves: 
+data/processed/alfabetizacao.parquet,igual_1e9,pior dif rel 6.88e-15
+data/processed/alfabetizacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/b1_degraus_hiato.parquet,igual_1e9,pior dif rel 1.38e-13
+data/processed/b1_degraus_hiato.parquet._meta.json,so_metadado,chaves: 
+data/processed/b1_tendencia_hiato.parquet,igual_1e9,pior dif rel 2.44e-14
+data/processed/b1_tendencia_hiato.parquet._meta.json,so_metadado,chaves: 
+data/processed/b2_composicao_racial_coortes.parquet,igual_1e9,pior dif rel 5.85e-16
+data/processed/b2_composicao_racial_coortes.parquet._meta.json,so_metadado,chaves: 
+data/processed/b2_decomposicao_tempo.parquet,igual_1e9,pior dif rel 5.56e-14
+data/processed/b2_decomposicao_tempo.parquet._meta.json,so_metadado,chaves: 
+data/processed/b3_hiato_quantis_serie.parquet._meta.json,so_metadado,chaves: 
+data/processed/b3_quantis_janelas.parquet._meta.json,so_metadado,chaves: 
+data/processed/b3_tendencia_quantis.parquet._meta.json,so_metadado,chaves: 
+data/processed/b4_apc.parquet,igual_1e9,pior dif rel 3.64e-14
+data/processed/b4_apc.parquet._meta.json,so_metadado,chaves: 
+data/processed/b4_celulas_idade_ano.parquet,igual_1e9,pior dif rel 7.22e-16
+data/processed/b4_celulas_idade_ano.parquet._meta.json,so_metadado,chaves: 
+data/processed/b4_mesma_idade_coortes.parquet,igual_1e9,pior dif rel 1.16e-15
+data/processed/b4_mesma_idade_coortes.parquet._meta.json,so_metadado,chaves: 
+data/processed/b5_ciclo_tendencia.parquet,igual_1e9,pior dif rel 6.68e-14
+data/processed/b5_ciclo_tendencia.parquet._meta.json,so_metadado,chaves: 
+data/processed/b5_taxa_desocupacao.parquet,igual_1e9,pior dif rel 3.11e-16
+data/processed/b5_taxa_desocupacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/b6_projecao_condicional.parquet,DIFERENTE,ano_central: ausente diferente
+data/processed/b6_projecao_condicional.parquet._meta.json,so_metadado,chaves: 
+data/processed/c123_racaxsexo_celulas.parquet,igual_1e9,pior dif rel 9.09e-13
+data/processed/c123_racaxsexo_celulas.parquet._meta.json,so_metadado,chaves: 
+data/processed/c123_racaxsexo_domiciliar_anual.parquet,DIFERENTE,"forma (952, 12)→(952, 14)"
+data/processed/c123_racaxsexo_domiciliar_anual.parquet._meta.json,so_metadado,chaves: 
+data/processed/c1_quantis_celulas.parquet._meta.json,so_metadado,chaves: 
+data/processed/c1_theil_celulas.parquet,igual_1e9,pior dif rel 8.08e-14
+data/processed/c1_theil_celulas.parquet._meta.json,so_metadado,chaves: 
+data/processed/c2_interacao_regressao.parquet,igual_1e9,pior dif rel 1.70e-11
+data/processed/c2_interacao_regressao.parquet._meta.json,so_metadado,chaves: 
+data/processed/c2_interacao_tendencia.parquet,igual_1e9,pior dif rel 2.10e-14
+data/processed/c2_interacao_tendencia.parquet._meta.json,so_metadado,chaves: 
+data/processed/c4_penalidade_maternidade.parquet,DIFERENTE,significativo_nominal: texto diferente
+data/processed/c4_penalidade_maternidade.parquet._meta.json,so_metadado,chaves: 
+data/processed/c5_tendencia.parquet,igual_1e9,pior dif rel 8.63e-15
+data/processed/c5_tendencia.parquet._meta.json,so_metadado,chaves: 
+data/processed/c5_trabalho_domestico.parquet,igual_1e9,pior dif rel 5.83e-10
+data/processed/c5_trabalho_domestico.parquet._meta.json,so_metadado,chaves: 
+data/processed/c6_conjugal_chefia.parquet,igual_1e9,pior dif rel 4.25e-12
+data/processed/c6_conjugal_chefia.parquet._meta.json,so_metadado,chaves: 
+data/processed/c6_hiato_condicional.parquet,igual_1e9,pior dif rel 7.86e-13
+data/processed/c6_hiato_condicional.parquet._meta.json,so_metadado,chaves: 
+data/processed/checagem_robustez_hiato_racial.parquet,igual_1e9,pior dif rel 1.75e-15
+data/processed/checagem_robustez_hiato_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/composicao_populacao_referencia.parquet,igual_1e9,pior dif rel 6.27e-16
+data/processed/composicao_populacao_referencia.parquet._meta.json,so_metadado,chaves: 
+data/processed/composicao_racial_declarada.parquet,igual_1e9,pior dif rel 5.01e-15
+data/processed/composicao_racial_declarada.parquet._meta.json,so_metadado,chaves: 
+data/processed/d1_aninhada.parquet,igual_1e9,pior dif rel 1.21e-12
+data/processed/d1_aninhada.parquet._meta.json,so_metadado,chaves: 
+data/processed/d1_contribuicao_blocos.parquet,igual_1e9,pior dif rel 1.10e-12
+data/processed/d1_contribuicao_blocos.parquet._meta.json,so_metadado,chaves: 
+data/processed/d1_extensiva_p1.parquet,igual_1e9,pior dif rel 5.14e-13
+data/processed/d1_extensiva_p1.parquet._meta.json,so_metadado,chaves: 
+data/processed/d1_mudanca_janelas.parquet,igual_1e9,pior dif rel 3.34e-14
+data/processed/d1_mudanca_janelas.parquet._meta.json,so_metadado,chaves: 
+data/processed/d1_ob_reimers.parquet,igual_1e9,pior dif rel 1.22e-13
+data/processed/d1_ob_reimers.parquet._meta.json,so_metadado,chaves: 
+data/processed/d1_rif_ob.parquet,igual_1e9,pior dif rel 2.23e-13
+data/processed/d1_rif_ob.parquet._meta.json,so_metadado,chaves: 
+data/processed/d1_sensibilidade_omitidas.parquet,igual_1e9,pior dif rel 3.76e-13
+data/processed/d1_sensibilidade_omitidas.parquet._meta.json,so_metadado,chaves: 
+data/processed/d2_hiato_por_nivel.parquet,igual_1e9,pior dif rel 1.88e-13
+data/processed/d2_hiato_por_nivel.parquet._meta.json,so_metadado,chaves: 
+data/processed/d2_quantis_nivel.parquet._meta.json,so_metadado,chaves: 
+data/processed/d2_sobrequalificacao.parquet,igual_1e9,pior dif rel 4.36e-13
+data/processed/d2_sobrequalificacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/d3_hiato_dentro_ocupacao.parquet,igual_1e9,pior dif rel 1.18e-13
+data/processed/d3_hiato_dentro_ocupacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/d3_segregacao.parquet,DIFERENTE,pior dif rel 1.31e-03
+data/processed/d3_segregacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/d44_segregacao_residencial.parquet._meta.json,so_metadado,chaves: 
+data/processed/d4_territorio.parquet,igual_1e9,pior dif rel 2.51e-12
+data/processed/d4_territorio.parquet._meta.json,so_metadado,chaves: 
+data/processed/d5_posicao_ocupacao.parquet,igual_1e9,pior dif rel 1.07e-12
+data/processed/d5_posicao_ocupacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/d6_hiato_idade.parquet,igual_1e9,pior dif rel 3.45e-13
+data/processed/d6_hiato_idade.parquet._meta.json,so_metadado,chaves: 
+data/processed/decomposicao_hiato_ocupacional.parquet,igual_1e9,pior dif rel 6.42e-16
+data/processed/decomposicao_hiato_ocupacional.parquet._meta.json,so_metadado,chaves: 
+data/processed/decomposicao_oaxaca_blinder.parquet,igual_1e9,pior dif rel 3.51e-13
+data/processed/decomposicao_oaxaca_blinder.parquet._meta.json,so_metadado,chaves: 
+data/processed/decomposicao_oaxaca_blinder_indigena.parquet,igual_1e9,pior dif rel 1.85e-13
+data/processed/decomposicao_oaxaca_blinder_indigena.parquet._meta.json,so_metadado,chaves: 
+data/processed/decomposicao_oaxaca_blinder_pretaparda.parquet,igual_1e9,pior dif rel 1.59e-10
+data/processed/decomposicao_oaxaca_blinder_pretaparda.parquet._meta.json,so_metadado,chaves: 
+data/processed/decomposicao_raca_genero.parquet,igual_1e9,pior dif rel 4.32e-15
+data/processed/decomposicao_raca_genero.parquet._meta.json,so_metadado,chaves: 
+data/processed/desalento_subutilizacao.parquet,igual_1e9,pior dif rel 1.02e-14
+data/processed/desalento_subutilizacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/desocupacao_por_escolaridade.parquet,igual_1e9,pior dif rel 8.80e-15
+data/processed/desocupacao_por_escolaridade.parquet._meta.json,so_metadado,chaves: 
+data/processed/did_cotas_servico_publico.parquet,igual_1e9,pior dif rel 2.22e-13
+data/processed/did_cotas_servico_publico.parquet._meta.json,so_metadado,chaves: 
+data/processed/did_cotas_servico_publico_curvas.parquet,igual_1e9,pior dif rel 1.28e-13
+data/processed/did_cotas_servico_publico_curvas.parquet._meta.json,so_metadado,chaves: 
+data/processed/did_cotas_servico_publico_heterogeneidade.parquet,igual_1e9,pior dif rel 6.16e-13
+data/processed/did_cotas_servico_publico_heterogeneidade.parquet._meta.json,so_metadado,chaves: 
+data/processed/did_cotas_servico_publico_heterogeneidade_curvas.parquet,igual_1e9,pior dif rel 9.24e-14
+data/processed/did_cotas_servico_publico_heterogeneidade_curvas.parquet._meta.json,so_metadado,chaves: 
+data/processed/did_cotas_universitarias.parquet,igual_1e9,pior dif rel 4.55e-15
+data/processed/did_cotas_universitarias.parquet._meta.json,so_metadado,chaves: 
+data/processed/did_cotas_universitarias_heterogeneidade.parquet,igual_1e9,pior dif rel 2.23e-14
+data/processed/did_cotas_universitarias_heterogeneidade.parquet._meta.json,so_metadado,chaves: 
+data/processed/dupla_desvantagem.parquet,igual_1e9,pior dif rel 3.36e-15
+data/processed/dupla_desvantagem.parquet._meta.json,so_metadado,chaves: 
+data/processed/e1_escolarizacao_idade.parquet,igual_1e9,pior dif rel 2.11e-13
+data/processed/e1_escolarizacao_idade.parquet._meta.json,so_metadado,chaves: 
+data/processed/e3_saeb_proficiencia.parquet._meta.json,so_metadado,chaves: 
+data/processed/e4_rede_escola.parquet,igual_1e9,pior dif rel 5.69e-13
+data/processed/e4_rede_escola.parquet._meta.json,so_metadado,chaves: 
+data/processed/e6_superior_composicao.parquet._meta.json,so_metadado,chaves: 
+data/processed/e7_escolas_segregacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/escolaridade.parquet,igual_1e9,pior dif rel 4.98e-15
+data/processed/escolaridade.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/extremos_composicao_racial.parquet,igual_1e9,pior dif rel 2.27e-13
+data/processed/extremos_composicao_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/extremos_distribuicao_racial.parquet,igual_1e9,pior dif rel 3.96e-14
+data/processed/extremos_distribuicao_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/extremos_renda_racial.parquet,igual_1e9,pior dif rel 5.06e-14
+data/processed/extremos_renda_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/faixas_salario_minimo.parquet,igual_1e9,pior dif rel 2.40e-14
+data/processed/faixas_salario_minimo.parquet._meta.json,so_metadado,chaves: 
+data/processed/funcao_quantil_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/g1_cotas_federais.parquet,igual_1e9,pior dif rel 6.82e-13
+data/processed/g1_cotas_federais.parquet._meta.json,so_metadado,chaves: 
+data/processed/g1_series_grupos.parquet._meta.json,so_metadado,chaves: 
+data/processed/g6_emd.parquet,igual_1e9,pior dif rel 1.25e-13
+data/processed/g6_emd.parquet._meta.json,so_metadado,chaves: 
+data/processed/gini_por_raca.parquet,igual_1e9,pior dif rel 1.78e-15
+data/processed/gini_por_raca.parquet._meta.json,so_metadado,chaves: 
+data/processed/h1_corresidencia.parquet,igual_1e9,pior dif rel 2.13e-14
+data/processed/h1_corresidencia.parquet._meta.json,so_metadado,chaves: 
+data/processed/h1_transmissao_educacional.parquet,igual_1e9,pior dif rel 2.84e-14
+data/processed/h1_transmissao_educacional.parquet._meta.json,so_metadado,chaves: 
+data/processed/h2_mobilidade_quintis.parquet,igual_1e9,pior dif rel 1.78e-15
+data/processed/h2_mobilidade_quintis.parquet._meta.json,so_metadado,chaves: 
+data/processed/h2_origem_renda.parquet,igual_1e9,pior dif rel 2.18e-12
+data/processed/h2_origem_renda.parquet._meta.json,so_metadado,chaves: 
+data/processed/h32_pof_bens.parquet._meta.json,so_metadado,chaves: 
+data/processed/h34_riqueza_imobiliaria.parquet._meta.json,so_metadado,chaves: 
+data/processed/h3_patrimonio_proxy.parquet._meta.json,so_metadado,chaves: 
+data/processed/h42_atrito_tendencia.parquet,igual_1e9,pior dif rel 2.74e-14
+data/processed/h42_atrito_tendencia.parquet._meta.json,so_metadado,chaves: 
+data/processed/h42_transicoes.parquet,igual_1e9,pior dif rel 8.47e-13
+data/processed/h42_transicoes.parquet._meta.json,so_metadado,chaves: 
+data/processed/habitacao_hiato_racial.parquet,igual_1e9,pior dif rel 3.47e-18
+data/processed/habitacao_hiato_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/habitacao_hiato_racial_domicilio.parquet,igual_1e9,pior dif rel 6.94e-18
+data/processed/habitacao_hiato_racial_domicilio.parquet._meta.json,so_metadado,chaves: 
+data/processed/habitacao_hiato_racial_genero.parquet,igual_1e9,pior dif rel 3.47e-18
+data/processed/habitacao_hiato_racial_genero.parquet._meta.json,so_metadado,chaves: 
+data/processed/habitacao_hiato_regional.parquet,igual_1e9,pior dif rel 3.47e-18
+data/processed/habitacao_hiato_regional.parquet._meta.json,so_metadado,chaves: 
+data/processed/heaping_renda.parquet,igual_1e9,pior dif rel 4.10e-16
+data/processed/heaping_renda.parquet._meta.json,so_metadado,chaves: 
+data/processed/heaping_renda_faixas.parquet,igual_1e9,pior dif rel 3.76e-15
+data/processed/heaping_renda_faixas.parquet._meta.json,so_metadado,chaves: 
+data/processed/hiato_arvore.parquet,igual_1e9,pior dif rel 9.36e-13
+data/processed/hiato_arvore.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_branca_indigena.parquet,igual_1e9,pior dif rel 1.73e-15
+data/processed/hiato_branca_indigena.parquet._meta.json,so_metadado,chaves: 
+data/processed/hiato_capital_interior.parquet,igual_1e9,pior dif rel 1.32e-15
+data/processed/hiato_capital_interior.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_escolaridade_historico_pretaparda.parquet,igual_1e9,pior dif rel 7.84e-13
+data/processed/hiato_escolaridade_historico_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_escolaridade_historico_todas.parquet,igual_1e9,pior dif rel 2.15e-15
+data/processed/hiato_escolaridade_historico_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_escolaridade_pretaparda.parquet,igual_1e9,pior dif rel 2.04e-14
+data/processed/hiato_escolaridade_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_escolaridade_todas.parquet,igual_1e9,pior dif rel 8.89e-16
+data/processed/hiato_escolaridade_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_faixa_etaria_escolaridade_pretaparda.parquet,igual_1e9,pior dif rel 3.55e-13
+data/processed/hiato_faixa_etaria_escolaridade_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_faixa_etaria_escolaridade_todas.parquet,igual_1e9,pior dif rel 2.05e-15
+data/processed/hiato_faixa_etaria_escolaridade_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_faixa_etaria_historico_pretaparda.parquet,igual_1e9,pior dif rel 2.73e-13
+data/processed/hiato_faixa_etaria_historico_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_faixa_etaria_historico_todas.parquet,igual_1e9,pior dif rel 2.10e-15
+data/processed/hiato_faixa_etaria_historico_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_faixa_etaria_pretaparda.parquet,igual_1e9,pior dif rel 9.96e-15
+data/processed/hiato_faixa_etaria_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_faixa_etaria_todas.parquet,igual_1e9,pior dif rel 7.75e-16
+data/processed/hiato_faixa_etaria_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_formal_informal.parquet,igual_1e9,pior dif rel 1.54e-15
+data/processed/hiato_formal_informal.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_escolaridade_pretaparda.parquet,igual_1e9,pior dif rel 7.07e-14
+data/processed/hiato_genero_escolaridade_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_escolaridade_todas.parquet,igual_1e9,pior dif rel 2.22e-15
+data/processed/hiato_genero_escolaridade_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_faixa_etaria_escolaridade_pretaparda.parquet,igual_1e9,pior dif rel 2.27e-13
+data/processed/hiato_genero_faixa_etaria_escolaridade_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_faixa_etaria_escolaridade_todas.parquet,igual_1e9,pior dif rel 9.17e-15
+data/processed/hiato_genero_faixa_etaria_escolaridade_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_faixa_etaria_pretaparda.parquet,igual_1e9,pior dif rel 1.69e-14
+data/processed/hiato_genero_faixa_etaria_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_faixa_etaria_todas.parquet,igual_1e9,pior dif rel 1.84e-15
+data/processed/hiato_genero_faixa_etaria_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_geracao_escolaridade_pretaparda.parquet,igual_1e9,pior dif rel 1.56e-13
+data/processed/hiato_genero_geracao_escolaridade_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_geracao_escolaridade_todas.parquet,igual_1e9,pior dif rel 1.09e-14
+data/processed/hiato_genero_geracao_escolaridade_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_geracao_pretaparda.parquet,igual_1e9,pior dif rel 5.63e-15
+data/processed/hiato_genero_geracao_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_geracao_todas.parquet,igual_1e9,pior dif rel 1.31e-15
+data/processed/hiato_genero_geracao_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_historico_pretaparda.parquet,igual_1e9,pior dif rel 4.55e-13
+data/processed/hiato_genero_historico_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_historico_todas.parquet,igual_1e9,pior dif rel 1.20e-15
+data/processed/hiato_genero_historico_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_pretaparda.parquet,igual_1e9,pior dif rel 5.22e-15
+data/processed/hiato_genero_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_genero_todas.parquet,igual_1e9,pior dif rel 3.82e-16
+data/processed/hiato_genero_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_geracao_escolaridade_pretaparda.parquet,igual_1e9,pior dif rel 6.32e-14
+data/processed/hiato_geracao_escolaridade_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_geracao_escolaridade_todas.parquet,igual_1e9,pior dif rel 3.32e-15
+data/processed/hiato_geracao_escolaridade_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_geracao_historico_pretaparda.parquet,igual_1e9,pior dif rel 4.55e-13
+data/processed/hiato_geracao_historico_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_geracao_pretaparda.parquet,igual_1e9,pior dif rel 9.65e-15
+data/processed/hiato_geracao_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_geracao_todas.parquet,igual_1e9,pior dif rel 6.13e-16
+data/processed/hiato_geracao_todas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_por_geracao.parquet,igual_1e9,pior dif rel 3.00e-15
+data/processed/hiato_por_geracao.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_preta_parda.parquet,igual_1e9,pior dif rel 4.55e-13
+data/processed/hiato_preta_parda.parquet._meta.json,so_metadado,chaves: 
+data/processed/hiato_racial.parquet,igual_1e9,pior dif rel 1.51e-15
+data/processed/hiato_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/hiato_regional.parquet,igual_1e9,pior dif rel 1.44e-15
+data/processed/hiato_regional.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_regional_indigena.parquet,igual_1e9,pior dif rel 9.03e-14
+data/processed/hiato_regional_indigena.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_regional_pretaparda.parquet,igual_1e9,pior dif rel 9.09e-13
+data/processed/hiato_regional_pretaparda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/hiato_setor_publico_privado.parquet,igual_1e9,pior dif rel 2.12e-15
+data/processed/hiato_setor_publico_privado.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/horas_trabalhadas.parquet,igual_1e9,pior dif rel 1.06e-14
+data/processed/horas_trabalhadas.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/i1_censo_pnadc.parquet,igual_1e9,pior dif rel 9.09e-13
+data/processed/i1_censo_pnadc.parquet._meta.json,so_metadado,chaves: 
+data/processed/informalidade.parquet,igual_1e9,pior dif rel 1.02e-14
+data/processed/informalidade.parquet._meta.json,so_metadado,chaves: 
+data/processed/linhas_pobreza_ppc.parquet._meta.json,so_metadado,chaves: 
+data/processed/mecanismo_renda_cohortes_cotas.parquet,igual_1e9,pior dif rel 5.34e-13
+data/processed/mecanismo_renda_cohortes_cotas.parquet._meta.json,so_metadado,chaves: 
+data/processed/oaxaca_blinder_temporal.parquet,igual_1e9,pior dif rel 5.01e-13
+data/processed/oaxaca_blinder_temporal.parquet._meta.json,so_metadado,chaves: 
+data/processed/ocupacao.parquet,igual_1e9,pior dif rel 7.45e-15
+data/processed/ocupacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/painel_cohortes_superior_completo.parquet,igual_1e9,pior dif rel 4.16e-16
+data/processed/painel_cohortes_superior_completo.parquet._meta.json,so_metadado,chaves: 
+data/processed/painel_cohortes_superior_completo_area.parquet,igual_1e9,pior dif rel 3.58e-16
+data/processed/painel_cohortes_superior_completo_area.parquet._meta.json,so_metadado,chaves: 
+data/processed/painel_cohortes_superior_completo_regiao.parquet,igual_1e9,pior dif rel 6.25e-16
+data/processed/painel_cohortes_superior_completo_regiao.parquet._meta.json,so_metadado,chaves: 
+data/processed/percentil_de_valor_racial.parquet,igual_1e9,pior dif rel 5.83e-16
+data/processed/percentil_de_valor_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/perfil_quartis_racial.parquet,igual_1e9,pior dif rel 5.00e-14
+data/processed/perfil_quartis_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/perfil_quartis_racial_indigena.parquet,igual_1e9,pior dif rel 4.43e-16
+data/processed/perfil_quartis_racial_indigena.parquet._meta.json,so_metadado,chaves: 
+data/processed/perfil_quartis_racial_pretaparda.parquet,igual_1e9,pior dif rel 4.88e-15
+data/processed/perfil_quartis_racial_pretaparda.parquet._meta.json,so_metadado,chaves: 
+data/processed/perfil_topo10_racial.parquet,igual_1e9,pior dif rel 1.99e-13
+data/processed/perfil_topo10_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/perfil_topo10_racial_indigena.parquet,igual_1e9,pior dif rel 3.63e-16
+data/processed/perfil_topo10_racial_indigena.parquet._meta.json,so_metadado,chaves: 
+data/processed/perfil_topo10_racial_pretaparda.parquet,igual_1e9,pior dif rel 1.91e-14
+data/processed/perfil_topo10_racial_pretaparda.parquet._meta.json,so_metadado,chaves: 
+data/processed/precisao_graficos.parquet,igual_1e9,pior dif rel 8.11e-16
+data/processed/precisao_graficos.parquet._meta.json,so_metadado,chaves: 
+data/processed/quartis_multi_racial.parquet,igual_1e9,pior dif rel 1.69e-14
+data/processed/quartis_multi_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/quebra_estrutural.parquet,igual_1e9,pior dif rel 7.47e-13
+data/processed/quebra_estrutural.parquet._meta.json,so_metadado,chaves: 
+data/processed/renda.parquet,igual_1e9,pior dif rel 1.40e-14
+data/processed/renda.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/renda_completa.parquet,igual_1e9,pior dif rel 6.80e-15
+data/processed/renda_completa.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/renda_completa_geracao.parquet,igual_1e9,pior dif rel 5.39e-15
+data/processed/renda_completa_geracao.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/renda_multidimensional_faixa.parquet,igual_1e9,pior dif rel 1.90e-15
+data/processed/renda_multidimensional_faixa.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/renda_multidimensional_geracao.parquet,igual_1e9,pior dif rel 1.85e-15
+data/processed/renda_multidimensional_geracao.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/renda_por_escolaridade.parquet,igual_1e9,pior dif rel 7.59e-15
+data/processed/renda_por_escolaridade.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/renda_por_geracao.parquet,igual_1e9,pior dif rel 7.43e-15
+data/processed/renda_por_geracao.parquet._meta.json,DIFERENTE,chaves: codigo
+data/processed/ritmo_convergencia_hiatos.parquet,igual_1e9,pior dif rel 4.36e-15
+data/processed/ritmo_convergencia_hiatos.parquet._meta.json,so_metadado,chaves: 
+data/processed/s03_perfil_fora_populacao_referencia.parquet,igual_1e9,pior dif rel 1.60e-14
+data/processed/s03_perfil_fora_populacao_referencia.parquet._meta.json,so_metadado,chaves: 
+data/processed/s13_limites_hiato.parquet,DIFERENTE,limite_superior: ausente diferente
+data/processed/s13_limites_hiato.parquet._meta.json,so_metadado,chaves: 
+data/processed/s14_margens_intensiva_extensiva.parquet,igual_1e9,pior dif rel 9.41e-14
+data/processed/s14_margens_intensiva_extensiva.parquet._meta.json,so_metadado,chaves: 
+data/processed/s15_selecao_episodios.parquet,igual_1e9,pior dif rel 1.57e-13
+data/processed/s15_selecao_episodios.parquet._meta.json,so_metadado,chaves: 
+data/processed/s15_selecao_no_tempo.parquet,igual_1e9,pior dif rel 2.81e-13
+data/processed/s15_selecao_no_tempo.parquet._meta.json,so_metadado,chaves: 
+data/processed/segregacao_ocupacional.parquet,igual_1e9,pior dif rel 6.38e-16
+data/processed/segregacao_ocupacional.parquet._meta.json,so_metadado,chaves: 
+data/processed/segregacao_ocupacional_indigena.parquet,igual_1e9,pior dif rel 8.33e-17
+data/processed/segregacao_ocupacional_indigena.parquet._meta.json,so_metadado,chaves: 
+data/processed/segregacao_ocupacional_pretaparda.parquet,igual_1e9,pior dif rel 9.78e-16
+data/processed/segregacao_ocupacional_pretaparda.parquet._meta.json,so_metadado,chaves: 
+data/processed/segregacao_setorial.parquet,igual_1e9,pior dif rel 6.94e-16
+data/processed/segregacao_setorial.parquet._meta.json,so_metadado,chaves: 
+data/processed/segregacao_setorial_pretaparda.parquet,igual_1e9,pior dif rel 1.21e-15
+data/processed/segregacao_setorial_pretaparda.parquet._meta.json,so_metadado,chaves: 
+data/processed/selecao_entrada_populacao_referencia.parquet,igual_1e9,pior dif rel 2.20e-13
+data/processed/selecao_entrada_populacao_referencia.parquet._meta.json,so_metadado,chaves: 
+data/processed/sensibilidade_hiato_p5_anual.parquet._meta.json,so_metadado,chaves: 
+data/processed/sensibilidade_hiato_populacao.parquet,igual_1e9,pior dif rel 1.14e-13
+data/processed/sensibilidade_hiato_populacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/sobrequalificacao.parquet,igual_1e9,pior dif rel 1.59e-14
+data/processed/sobrequalificacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/t1_renda_domiciliar_per_capita.parquet,igual_1e9,pior dif rel 5.91e-15
+data/processed/t1_renda_domiciliar_per_capita.parquet._meta.json,so_metadado,chaves: 
+data/processed/t2_pobreza.parquet,igual_1e9,pior dif rel 1.15e-15
+data/processed/t2_pobreza.parquet._meta.json,so_metadado,chaves: 
+data/processed/t3_fontes_de_renda.parquet,igual_1e9,pior dif rel 6.53e-16
+data/processed/t3_fontes_de_renda.parquet._meta.json,so_metadado,chaves: 
+data/processed/t4_decimos_renda_domiciliar.parquet,igual_1e9,pior dif rel 4.20e-14
+data/processed/t4_decimos_renda_domiciliar.parquet._meta.json,so_metadado,chaves: 
+data/processed/theil_racial.parquet,igual_1e9,pior dif rel 1.11e-14
+data/processed/theil_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/transicao_desemprego_emprego.parquet,igual_1e9,pior dif rel 2.88e-16
+data/processed/transicao_desemprego_emprego.parquet._meta.json,so_metadado,chaves: 
+data/processed/transicao_informal_formal.parquet,igual_1e9,pior dif rel 2.35e-16
+data/processed/transicao_informal_formal.parquet._meta.json,so_metadado,chaves: 
+docs/CHANGELOG_METODOLOGICO.md,DIFERENTE,binário/texto não tabular
+docs/Datahub_Racial_Brasil_ARVORE.pptx,DIFERENTE,binário/texto não tabular
+docs/Datahub_Racial_Brasil_Fase1.pptx,DIFERENTE,binário/texto não tabular
+docs/auditoria/baseline.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/checagem_parquets.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/faseR2_r24_recalculo.csv,igual_1e9,pior dif rel 0.00e+00
+docs/auditoria/faseR_d1_shapley.csv,DIFERENTE,pior dif rel 1.01e-09
+docs/auditoria/faseR_d1_shapley_domestico_dividido.csv,DIFERENTE,pior dif rel 1.90e-09
+docs/auditoria/faseR_f1.md,DIFERENTE,binário/texto não tabular
+docs/auditoria/faseR_f1_c1.csv,DIFERENTE,ponto_L: texto diferente
+docs/auditoria/faseR_f1_deflator.csv,igual_1e9,pior dif rel 5.97e-13
+docs/auditoria/faseR_f1_ef42.csv,DIFERENTE,pior dif rel 9.40e-02
+docs/auditoria/pendencias_textuais.md,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f211_e1_regime.csv,igual_1e9,pior dif rel 5.59e-16
+docs/auditoria/r8_f211_n_visita.csv,igual_1e9,pior dif rel 8.23e-16
+docs/auditoria/r8_f211_resultados.csv,igual_1e9,pior dif rel 1.63e-12
+docs/auditoria/r8_f211_resumo.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f211_serie.csv,igual_1e9,pior dif rel 3.58e-12
+docs/auditoria/r8_f211_verif.csv,igual_1e9,pior dif rel 3.15e-12
+docs/auditoria/r8_f2_c1.csv,DIFERENTE,pior dif rel 4.36e-02
+docs/auditoria/r8_f2_c1_base.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f2_composicao.csv,igual_1e9,pior dif rel 8.03e-14
+docs/auditoria/r8_f2_fluxos_queda.csv,igual_1e9,pior dif rel 1.40e-15
+docs/auditoria/r8_f2_indigena_decisao.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f2_indigena_passos.csv,igual_1e9,pior dif rel 5.64e-14
+docs/auditoria/r8_f2_janelas.csv,igual_1e9,pior dif rel 4.34e-14
+docs/auditoria/r8_f2_limites_troca_selecao.csv,igual_1e9,pior dif rel 7.39e-14
+docs/auditoria/r8_f2_medida_renda.csv,igual_1e9,pior dif rel 1.17e-13
+docs/auditoria/r8_f2_nao_resposta.csv,igual_1e9,pior dif rel 1.03e-15
+docs/auditoria/r8_f2_nivelamento_fluxos.csv,igual_1e9,pior dif rel 2.05e-15
+docs/auditoria/r8_f2_nr_contrastes.csv,igual_1e9,pior dif rel 2.33e-15
+docs/auditoria/r8_f2_persistencia.csv,igual_1e9,pior dif rel 2.42e-14
+docs/auditoria/r8_f2_preta_parda.csv,igual_1e9,pior dif rel 1.42e-13
+docs/auditoria/r8_f2_rotacao.csv,igual_1e9,pior dif rel 2.85e-14
+docs/auditoria/r8_f2_rotacao_contato.csv,igual_1e9,pior dif rel 3.94e-16
+docs/auditoria/r8_f2_serie.csv,igual_1e9,pior dif rel 2.13e-15
+docs/auditoria/r8_f2_topo.csv,igual_1e9,pior dif rel 0.00e+00
+docs/auditoria/r8_f2_troca_bruta_ano.csv,igual_1e9,pior dif rel 2.45e-16
+docs/auditoria/r8_f2_troca_coorte.csv,igual_1e9,pior dif rel 7.63e-15
+docs/auditoria/r8_f2_troca_efeito_visita.csv,igual_1e9,pior dif rel 4.29e-15
+docs/auditoria/r8_f2_troca_liquida.csv,igual_1e9,pior dif rel 1.13e-14
+docs/auditoria/r8_f2_troca_liquida_faixa.csv,igual_1e9,pior dif rel 2.69e-15
+docs/auditoria/r8_f2_troca_liquida_trimestre.csv,igual_1e9,pior dif rel 4.57e-14
+docs/auditoria/r8_f2_troca_rho.csv,igual_1e9,pior dif rel 3.81e-16
+docs/auditoria/r8_f2_troca_rho_liquido.csv,igual_1e9,pior dif rel 5.00e-15
+docs/auditoria/r8_f2_universo_grade.csv,igual_1e9,pior dif rel 4.62e-14
+docs/auditoria/r8_f2_universo_hotdeck.csv,DIFERENTE,pior dif rel 1.12e-01
+docs/auditoria/r8_f2_universo_resumo.csv,igual_1e9,pior dif rel 4.51e-15
+docs/auditoria/r8_f2_verificacoes.csv,igual_1e9,pior dif rel 2.53e-12
+docs/auditoria/r8_f2_vintage_saltos.csv,igual_1e9,pior dif rel 5.98e-16
+docs/auditoria/r8_f2_vintage_v1027.csv,igual_1e9,pior dif rel 1.28e-13
+docs/auditoria/r8_f3_d1_escalas.csv,igual_1e9,pior dif rel 4.00e-13
+docs/auditoria/r8_f3_d1_fechamento.csv,igual_1e9,pior dif rel 5.74e-16
+docs/auditoria/r8_f3_d1_h1.csv,igual_1e9,pior dif rel 1.89e-12
+docs/auditoria/r8_f3_d1_shapley.csv,igual_1e9,pior dif rel 9.09e-13
+docs/auditoria/r8_f3_h42_decisao.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f3_h42_manski.csv,igual_1e9,pior dif rel 8.88e-15
+docs/auditoria/r8_f3_h42_transicoes.csv,igual_1e9,pior dif rel 1.14e-12
+docs/auditoria/r8_f3_i1_cortes.csv,igual_1e9,pior dif rel 8.53e-14
+docs/auditoria/r8_f3_i1_decisao.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f3_i1_ufs.csv,igual_1e9,pior dif rel 1.65e-15
+docs/auditoria/r8_f3_pt_coeficientes.csv,igual_1e9,pior dif rel 4.17e-14
+docs/auditoria/r8_f3_pt_decisao.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f3_pt_sensibilidade.csv,igual_1e9,pior dif rel 2.79e-13
+docs/auditoria/r8_f3_supressao_inventario.csv,DIFERENTE,"forma (62, 7)→(68, 7)"
+docs/auditoria/r8_f3_verif.csv,DIFERENTE,"forma (183, 7)→(54, 7)"
+docs/auditoria/r8_f4_g1_contrastes.csv,igual_1e9,pior dif rel 4.43e-13
+docs/auditoria/r8_f4_g1_decisao.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f4_g1_manski.csv,igual_1e9,pior dif rel 2.72e-13
+docs/auditoria/r8_f4_g1_poder.csv,igual_1e9,pior dif rel 1.42e-14
+docs/auditoria/r8_f4_g1_pretendencia.csv,igual_1e9,pior dif rel 1.83e-13
+docs/auditoria/r8_f4_g1_retrodesign.csv,igual_1e9,pior dif rel 2.88e-15
+docs/auditoria/r8_f4_g1_sensibilidade.csv,igual_1e9,pior dif rel 3.84e-13
+docs/auditoria/r8_f4_g4_emd.csv,igual_1e9,pior dif rel 1.87e-13
+docs/auditoria/r8_f4_verif.csv,DIFERENTE,"forma (162, 7)→(135, 7)"
+docs/auditoria/r8_f5_ef1_coortes.csv,igual_1e9,pior dif rel 1.04e-16
+docs/auditoria/r8_f5_ef1_decisao.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f5_ef1_ep_universo.csv,igual_1e9,pior dif rel 1.57e-16
+docs/auditoria/r8_f5_ef1_inclinacoes.csv,igual_1e9,pior dif rel 0.00e+00
+docs/auditoria/r8_f5_ef1_niveis_elos.csv,igual_1e9,pior dif rel 2.45e-14
+docs/auditoria/r8_f5_ef1_particao.csv,igual_1e9,pior dif rel 2.44e-15
+docs/auditoria/r8_f5_ef1_replicados.csv,igual_1e9,pior dif rel 5.55e-16
+docs/auditoria/r8_f5_ef1_verif.csv,igual_1e9,pior dif rel 2.84e-14
+docs/auditoria/r8_f5_ef2_condicional.csv,igual_1e9,pior dif rel 1.52e-14
+docs/auditoria/r8_f5_ef2_condicional_replicas.csv.gz,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f5_ef2_decisao.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f5_ef2_fdr.csv,igual_1e9,pior dif rel 3.11e-15
+docs/auditoria/r8_f5_ef2_painel.csv,igual_1e9,pior dif rel 3.07e-16
+docs/auditoria/r8_f5_ef2_painel_atrito.csv,igual_1e9,pior dif rel 1.65e-15
+docs/auditoria/r8_f5_ef2_painel_contrastes.csv,igual_1e9,pior dif rel 4.54e-16
+docs/auditoria/r8_f5_ef2_serie_t2.csv,igual_1e9,pior dif rel 4.30e-14
+docs/auditoria/r8_f5_ef2_situacao.csv,igual_1e9,pior dif rel 4.26e-14
+docs/auditoria/r8_f5_ef2_verif.csv,igual_1e9,pior dif rel 5.00e-16
+docs/auditoria/r8_f5_ef3_verif.csv,igual_1e9,pior dif rel 5.55e-17
+docs/auditoria/r8_f5_ef43_verificacao.csv,igual_1e9,pior dif rel 4.26e-14
+docs/auditoria/r8_f5_ef4_41_replicas.csv.gz,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f5_ef4_42_pnadc.csv,DIFERENTE,pior dif rel 9.40e-02
+docs/auditoria/r8_f5_ef4_verificacao.csv,igual_1e9,pior dif rel 3.19e-16
+docs/auditoria/r8_f5_ef5_decisao.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f5_ef5_r4.csv,igual_1e9,pior dif rel 7.73e-16
+docs/auditoria/r8_f5_ef5_verificacao.csv,igual_1e9,pior dif rel 7.28e-14
+docs/auditoria/r8_f5_ef6_verif.csv,igual_1e9,pior dif rel 7.77e-16
+docs/auditoria/r8_f5_ef7_caminhos.csv,DIFERENTE,pior dif rel 1.45e-01
+docs/auditoria/r8_f5_ef7_decisao.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f5_ef7_fdr.csv,DIFERENTE,pior dif rel 3.40e-03
+docs/auditoria/r8_f5_ef7_niveis.csv,DIFERENTE,pior dif rel 4.37e-09
+docs/auditoria/r8_f5_ef7_niveis_reponderado.csv,DIFERENTE,pior dif rel 1.42e-09
+docs/auditoria/r8_f5_ef7_quantis.csv,igual_1e9,pior dif rel 3.61e-16
+docs/auditoria/r8_f5_ef7_sobrequalificacao.csv,igual_1e9,pior dif rel 4.82e-10
+docs/auditoria/r8_f5_ef7_verif.csv,DIFERENTE,pior dif rel 4.59e-09
+docs/auditoria/r8_f5_ef8_cadeia.csv,DIFERENTE,resultado: texto diferente
+docs/auditoria/r8_f5_ef8_candidatas.csv,DIFERENTE,pior dif rel 5.50e-04
+docs/auditoria/r8_f5_ef8_conflitos.csv,DIFERENTE,leitura_b: texto diferente
+docs/auditoria/r8_f5_ef8_decisao.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f5_ef8_mapa.csv,DIFERENTE,pior dif rel 9.67e-02
+docs/auditoria/r8_f5_ef8_verif.csv,DIFERENTE,publicado: texto diferente
+docs/auditoria/r8_f5_tabnet_conferencia.md,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f6_hb1_checklist.csv,DIFERENTE,evidencia: texto diferente
+docs/auditoria/r8_f6_hb3_coeficientes.csv,igual_1e9,pior dif rel 1.55e-13
+docs/auditoria/r8_f6_hb3_decisao.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f6_hb3_resultados.csv,igual_1e9,pior dif rel 5.00e-15
+docs/auditoria/r8_f6_sa1_serie_pnadc.csv,igual_1e9,pior dif rel 3.85e-16
+docs/auditoria/r8_f6_sa3_resultados.csv,igual_1e9,pior dif rel 2.71e-13
+docs/auditoria/r8_f6_verif_hb1.csv,igual_1e9,pior dif rel 1.67e-15
+docs/auditoria/r8_f6_verif_hb2.csv,igual_1e9,pior dif rel 4.11e-15
+docs/auditoria/r8_f6_verif_hb3.csv,igual_1e9,pior dif rel 6.90e-12
+docs/auditoria/r8_f6_verif_sa1.csv,igual_1e9,pior dif rel 1.05e-15
+docs/auditoria/r8_f6_verif_sa3.csv,igual_1e9,pior dif rel 3.11e-15
+docs/auditoria/r8_f6_verif_vi1.csv,igual_1e9,pior dif rel 8.88e-16
+docs/auditoria/r8_f6_verif_vi2.csv,igual_1e9,pior dif rel 3.28e-15
+docs/auditoria/r8_f6_vi1_serie_pnadc.csv,igual_1e9,pior dif rel 3.79e-16
+docs/auditoria/r8_f8_c5_t3.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f8_c5_t4.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_f8_precisao_graficos_testes.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/r8_quebra_degraus_corrigidos.csv,igual_1e9,pior dif rel 4.88e-14
+docs/auditoria/r8_quebra_formas.csv,igual_1e9,pior dif rel 6.08e-14
+docs/auditoria/r8_quebra_resumo.json,DIFERENTE,binário/texto não tabular
+docs/auditoria/registro_especificacoes.csv,DIFERENTE,"forma (87, 17)→(88, 17)"
+docs/auditoria/registro_testes.csv.gz,DIFERENTE,binário/texto não tabular
+docs/auditoria/relatorio_fase2.md,DIFERENTE,binário/texto não tabular
+docs/auditoria/relatorio_fase3.md,DIFERENTE,binário/texto não tabular
+docs/auditoria/relatorio_fase4.md,DIFERENTE,binário/texto não tabular
+docs/auditoria/relatorio_fase5.md,DIFERENTE,binário/texto não tabular
+docs/auditoria/verificacoes_fase2.md,DIFERENTE,binário/texto não tabular
+docs/auditoria/verificacoes_fase3.md,DIFERENTE,binário/texto não tabular
+docs/auditoria/verificacoes_fase4.md,DIFERENTE,binário/texto não tabular
+docs/auditoria/verificacoes_fase5.md,DIFERENTE,binário/texto não tabular
+docs/auditoria/verificacoes_fase6.md,DIFERENTE,binário/texto não tabular
+docs/img/onda2_b1_rampa_hiato.png,DIFERENTE,binário/texto não tabular
+docs/studies/D1/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/EF4/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/EF6/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/EF7/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/EF8/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/G1/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/HB1/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/HB3/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.2.0/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.2.1/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.2.10/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.2.2/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.2.3/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.2.4/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.2.5/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.2.6/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.2.7/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.2.8/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.2.9/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.3.6/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.3.7/ficha.md,DIFERENTE,binário/texto não tabular
+docs/studies/R8.4.5/ficha.md,DIFERENTE,binário/texto não tabular
+docs/tabela_crescimento_renda.xlsx,DIFERENTE,binário/texto não tabular

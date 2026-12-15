@@ -97,7 +97,7 @@ decidida; é associação, não causa (regra 4).
 | τ2 EM \| EF, aos 19 | 10,8 p.p. [9,0; 12,6] | 0,138 [0,114; 0,161] · difere | descritiva | **associacional** | origem (escolaridade e ocupação dos pais, UF e área aos 15; S4) — R 0,571, persiste (EF4; nível acumulado, 25–64, PNAD 2014) | PP EF3, EF4, EF5 |
 | τ3 ingresso no superior \| EM, 18–24 | 17,8 p.p. [16,6; 19,0] | 0,430 [0,402; 0,459] · difere | descritiva | **associacional** | renda domiciliar per capita (terços de VD5008) — R 0,666, não suficiente (EF5 R4; o próprio elo) | PP EF5, EF6 |
 | τ4 conclusão do superior \| ingresso, 25–29 | 11,8 p.p. [9,9; 13,6] | 0,180 [0,151; 0,209] · difere | descritiva | **associacional** | origem (escolaridade e ocupação dos pais, UF e área aos 15; S4) — R 0,638, persiste (EF4; nível acumulado, 25–64, PNAD 2014) | PP EF6, EF4 |
-| S salário: hiato de renda, P1 da manchete, 25–64 | 67,6% [64,6; 70,7] (PPML); 0,446 lp [0,434; 0,459] | R = 0,469 (PPML), 0,427 (log) | descritiva | **associacional** | instrução (trilha; maior elo Shapley τ3) — R 0,469, A maior parte fica dentro do nível (EF7; o próprio elo) | PP EF7 |
+| S salário: hiato de renda, P1 da manchete, 25–64 | 67,6% [64,4; 70,8] (PPML); 0,446 lp [0,433; 0,460] | R = 0,469 (PPML), 0,427 (log) | descritiva | **associacional** | instrução (trilha; maior elo Shapley τ3) — R 0,469, A maior parte fica dentro do nível (EF7; o próprio elo) | PP EF7 |
 
 **Mapa — 2016:**
 
@@ -109,7 +109,7 @@ decidida; é associação, não causa (regra 4).
 | τ2 EM \| EF, aos 19 | 13,5 p.p. [11,6; 15,4] | 0,202 [0,173; 0,231] · difere | descritiva | **associacional** | origem (escolaridade e ocupação dos pais, UF e área aos 15; S4) — R 0,571, persiste (EF4; nível acumulado, 25–64, PNAD 2014) | PP EF3, EF4, EF5 |
 | τ3 ingresso no superior \| EM, 18–24 | 17,5 p.p. [16,3; 18,7] | 0,450 [0,420; 0,481] · difere | descritiva | **associacional** | renda domiciliar per capita (terços de VD5008) — R 0,551, não suficiente (EF5 R4; o próprio elo) | PP EF5, EF6 |
 | τ4 conclusão do superior \| ingresso, 25–29 | 12,5 p.p. [10,7; 14,3] | 0,201 [0,171; 0,232] · difere | descritiva | **associacional** | origem (escolaridade e ocupação dos pais, UF e área aos 15; S4) — R 0,638, persiste (EF4; nível acumulado, 25–64, PNAD 2014) | PP EF6, EF4 |
-| S salário: hiato de renda, P1 da manchete, 25–64 | 77,3% [71,4; 83,2] (PPML); 0,494 lp [0,475; 0,513] | R = 0,524 (PPML), 0,455 (log) | descritiva | **associacional** | instrução (trilha; maior elo Shapley τ1) — R 0,524, A maior parte acompanha a trilha (EF7; o próprio elo) | PP EF7 |
+| S salário: hiato de renda, P1 da manchete, 25–64 | 77,3% [71,1; 83,5] (PPML); 0,494 lp [0,473; 0,515] | R = 0,524 (PPML), 0,455 (log) | descritiva | **associacional** | instrução (trilha; maior elo Shapley τ1) — R 0,524, A maior parte acompanha a trilha (EF7; o próprio elo) | PP EF7 |
 
 Leitura das colunas: a diferença de cada elo é **descritiva** (sem condicionamento). A classe da evidência é a da
 linha (L6): associacional quando alguma análise ligada decidiu; não identificada quando as análises ligadas não
@@ -139,13 +139,13 @@ superior em log nas duas janelas e em PPML em 2016, e o maior elo de 2016 é τ1
 | Checagem | Janela | Leitura A | Leitura B | Situação | Bloqueia a decisão? |
 |---|---|---|---|---|---|
 | c1 | 2025T3–2026T2 | EF1: elo dominante de ln(N4_B/N4_N) = τ3 | EF7 PPML: maior Shapley do hiato de renda = τ3 | consistente | não |
-| c2 | 2025T3–2026T2 | EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim | EF7 PPML: (τ3 + τ4) − (τ1 + τ2) = 4,31 [3,43; 5,19] | consistente | não |
+| c2 | 2025T3–2026T2 | EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim | EF7 PPML: (τ3 + τ4) − (τ1 + τ2) = 4,31 [3,46; 5,16] | consistente | não |
 | c1 | 2025T3–2026T2 | EF1: elo dominante de ln(N4_B/N4_N) = τ3 | EF7 log: maior Shapley do hiato de renda = τ3 | consistente | não |
 | c2 | 2025T3–2026T2 | EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim | EF7 log: (τ3 + τ4) − (τ1 + τ2) = −0,0095 [−0,0140; −0,0050] | conflito | não |
 | c1 | 2016 | EF1: elo dominante de ln(N4_B/N4_N) = τ3 | EF7 PPML: maior Shapley do hiato de renda = τ1 | conflito | não |
-| c2 | 2016 | EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim | EF7 PPML: (τ3 + τ4) − (τ1 + τ2) = −5,06 [−6,03; −4,09] | conflito | não |
+| c2 | 2016 | EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim | EF7 PPML: (τ3 + τ4) − (τ1 + τ2) = −5,06 [−6,04; −4,08] | conflito | não |
 | c1 | 2016 | EF1: elo dominante de ln(N4_B/N4_N) = τ3 | EF7 log: maior Shapley do hiato de renda = τ1 | conflito | não |
-| c2 | 2016 | EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim | EF7 log: (τ3 + τ4) − (τ1 + τ2) = −0,0756 [−0,0809; −0,0703] | conflito | não |
+| c2 | 2016 | EF1: τ3 + τ4 ≥ 50% de ln(N4_B/N4_N): sim | EF7 log: (τ3 + τ4) − (τ1 + τ2) = −0,0756 [−0,0807; −0,0705] | conflito | não |
 | c3 | 2025T3–2026T2 | EF1: dominante = τ3 | EF6: acesso domina | consistente | não |
 | c3 | 2016 | EF1: dominante = τ3 | EF6: acesso domina | consistente | não |
 | c4 | 2016 | EF1: τ1 difere | EF3: distorção aparece no 3º EF | consistente | não |
@@ -173,7 +173,7 @@ superior em log nas duas janelas e em PPML em 2016, e o maior elo de 2016 é τ1
 | τ4 | 2 | Onde, na trajetória, a diferença do elo se forma? | EF6 | regras das fichas de origem | ver ficha de origem | evasão: não identificado pela declaração |
 | τ4 | 3 | Com que fator observado a diferença diminui mais? | EF4 | algum fator reduz a diferença a menos da metade | R da origem com classe 'persiste'/'não suficiente' | origem (escolaridade e ocupação dos pais, UF e área aos 15; S4): R 0,6380 (persiste; nível acumulado, 25–64, PNAD 2014) |
 | τ4 | 4 | Por que esse fator (ou o resto) difere por raça? | nenhum nesta trilha | — | — | limite do dado: EF6+EF4 |
-| S | 1 | O elo S difere entre Branca e Negra? | EF7 | difere | IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7) | difere (EF7: hiato > 0): 67,62% [64,55; 70,69] (PPML); 0,4462 lp |
+| S | 1 | O elo S difere entre Branca e Negra? | EF7 | difere | IC da ln-razão dentro de ±0,05 (EF1) / hiato com IC incluindo 0 (EF7) | difere (EF7: hiato > 0): 67,62% [64,45; 70,79] (PPML); 0,4462 lp |
 | S | 2 | Onde, na trajetória, a diferença do elo se forma? | EF7.1 | regras das fichas de origem | ver ficha de origem | hiato dentro do nível maior no superior completo (ver EF7 §10) |
 | S | 3 | Com que fator observado a diferença diminui mais? | EF7 | algum fator reduz a diferença a menos da metade | R da origem com classe 'persiste'/'não suficiente' | instrução (trilha; maior elo Shapley τ3): R 0,4690 (A maior parte fica dentro do nível; o próprio elo) |
 | S | 4 | Por que esse fator (ou o resto) difere por raça? | nenhum nesta trilha | — | — | limite do dado: EF7 |

@@ -19,5 +19,5 @@ janela,elo,fonte,analise,fator,desfecho,R,R_ic_inf,R_ic_sup,classe,decidida
 2016,τ4,EF4,"superior completo, versão A (PNAD 2014, 25–64)","origem (escolaridade e ocupação dos pais, UF e área aos 15; S4)","nível acumulado, 25–64, PNAD 2014",0.6383491040033694,,,persiste,True
 2025T3-2026T2,τ4,EF4,"superior completo, versão B (PNAD 2014, 25–64)","origem (escolaridade e ocupação dos pais, UF e área aos 15; S4)","nível acumulado, 25–64, PNAD 2014",0.6500459644023412,,,persiste,True
 2016,τ4,EF4,"superior completo, versão B (PNAD 2014, 25–64)","origem (escolaridade e ocupação dos pais, UF e área aos 15; S4)","nível acumulado, 25–64, PNAD 2014",0.6500459644023412,,,persiste,True
-2025T3-2026T2,S,EF7,"regra §5, PPML (log ao lado no mapa)",instrução (trilha; maior elo Shapley τ3),o próprio elo,0.4694713932744617,0.4533561358365111,0.4855866507124123,A maior parte fica dentro do nível,True
-2016,S,EF7,"regra §5, PPML (log ao lado no mapa)",instrução (trilha; maior elo Shapley τ1),o próprio elo,0.5240494802626595,0.5034480908303802,0.5446508696949388,A maior parte acompanha a trilha,True
+2025T3-2026T2,S,EF7,"regra §5, PPML (log ao lado no mapa)",instrução (trilha; maior elo Shapley τ3),o próprio elo,0.46947139327446064,0.4550265851163638,0.4839162014325575,A maior parte fica dentro do nível,True
+2016,S,EF7,"regra §5, PPML (log ao lado no mapa)",instrução (trilha; maior elo Shapley τ1),o próprio elo,0.5240494802626616,0.505079747276265,0.5430192132490582,A maior parte acompanha a trilha,True

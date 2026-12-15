@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "c2_interacao_regressao.parquet",
   "n_linhas": 580,
-  "gerado_em": "2026-11-14T20:35:49.753653+00:00",
+  "gerado_em": "2026-12-14T23:41:46.886278+00:00",
   "codigo": {
-    "commit": "9a20f2bcfe2cf187bb9aea72acc353be6e75e692",
+    "commit": "0ee47b7ff3f00791e698114e9f6629d290dbfdbe",
     "modulo": "__main__"
   },
   "insumos": {

@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "d4_territorio.parquet",
   "n_linhas": 158,
-  "gerado_em": "2026-10-14T04:35:14.555220+00:00",
+  "gerado_em": "2026-12-15T00:05:19.317771+00:00",
   "codigo": {
-    "commit": "18b352e924197af6684e1e8b976306e2885276a3",
+    "commit": "0ee47b7ff3f00791e698114e9f6629d290dbfdbe",
     "modulo": "__main__"
   },
   "insumos": {

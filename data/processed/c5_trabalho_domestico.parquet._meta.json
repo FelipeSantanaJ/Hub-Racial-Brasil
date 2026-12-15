@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "c5_trabalho_domestico.parquet",
   "n_linhas": 1450,
-  "gerado_em": "2026-11-14T20:37:24.144013+00:00",
+  "gerado_em": "2026-12-14T23:48:40.337141+00:00",
   "codigo": {
-    "commit": "9a20f2bcfe2cf187bb9aea72acc353be6e75e692",
+    "commit": "0ee47b7ff3f00791e698114e9f6629d290dbfdbe",
     "modulo": "__main__"
   },
   "insumos": {

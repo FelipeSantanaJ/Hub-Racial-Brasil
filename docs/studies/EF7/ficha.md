@@ -150,24 +150,24 @@ sensibilidade "só transições" (L4).
 
 | Grupo | Janela | Escala | h(C0) | h(C4) | R [IC] | Classe (§5) | Parcelas τ1/τ2/τ3/τ4 (%) | Elo de maior contribuição | H3 | R′ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Negra | 2025T3–2026T2 | PPML | 67,6 | 35,9 | 0,469 [0,453; 0,486] | A maior parte fica dentro do nível | 30 / 14 / 51 / 6 | τ3 | não refutada | 0,469 |
-| Negra | 2025T3–2026T2 | log | 0,446 | 0,256 | 0,427 [0,416; 0,438] | A maior parte fica dentro do nível | 38 / 15 / 43 / 5 | τ3 | não refutada | 0,425 |
-| Negra | 2016 | PPML | 77,3 | 36,8 | 0,524 [0,503; 0,545] | A maior parte acompanha a trilha | 42 / 14 / 38 / 6 | τ1 | refutada | 0,521 |
-| Negra | 2016 | log | 0,494 | 0,269 | 0,455 [0,444; 0,466] | A maior parte fica dentro do nível | 54 / 13 / 29 / 4 | τ1 | refutada | 0,444 |
+| Negra | 2025T3–2026T2 | PPML | 67,6 | 35,9 | 0,469 [0,455; 0,484] | A maior parte fica dentro do nível | 30 / 14 / 51 / 6 | τ3 | não refutada | 0,469 |
+| Negra | 2025T3–2026T2 | log | 0,446 | 0,256 | 0,427 [0,418; 0,437] | A maior parte fica dentro do nível | 38 / 15 / 43 / 5 | τ3 | não refutada | 0,425 |
+| Negra | 2016 | PPML | 77,3 | 36,8 | 0,524 [0,505; 0,543] | A maior parte acompanha a trilha | 42 / 14 / 38 / 6 | τ1 | refutada | 0,521 |
+| Negra | 2016 | log | 0,494 | 0,269 | 0,455 [0,443; 0,466] | A maior parte fica dentro do nível | 54 / 13 / 29 / 4 | τ1 | refutada | 0,444 |
 | Preta | 2025T3–2026T2 | PPML | 75,2 | 43,7 | 0,419 [0,395; 0,442] | A maior parte fica dentro do nível | 28 / 11 / 53 / 8 | τ3 | não refutada | 0,418 |
-| Preta | 2025T3–2026T2 | log | 0,458 | 0,276 | 0,398 [0,382; 0,413] | A maior parte fica dentro do nível | 36 / 13 / 45 / 6 | τ3 | não refutada | 0,395 |
+| Preta | 2025T3–2026T2 | log | 0,458 | 0,276 | 0,398 [0,381; 0,415] | A maior parte fica dentro do nível | 36 / 13 / 45 / 6 | τ3 | não refutada | 0,395 |
 | Preta | 2016 | PPML | 80,8 | 43,4 | 0,463 [0,433; 0,494] | A maior parte fica dentro do nível | 39 / 14 / 41 / 6 | não identificado | refutada (pelo grupo) | 0,460 |
 | Preta | 2016 | log | 0,470 | 0,269 | 0,427 [0,406; 0,448] | A maior parte fica dentro do nível | 49 / 13 / 32 / 5 | τ1 | refutada | 0,417 |
-| Parda | 2025T3–2026T2 | PPML | 65,7 | 34,0 | 0,482 [0,464; 0,500] | comparáveis | 30 / 14 / 50 / 6 | τ3 | não refutada | 0,481 |
-| Parda | 2025T3–2026T2 | log | 0,443 | 0,250 | 0,435 [0,423; 0,447] | A maior parte fica dentro do nível | 38 / 15 / 42 / 4 | τ3 | não refutada | 0,432 |
-| Parda | 2016 | PPML | 76,6 | 35,6 | 0,536 [0,514; 0,557] | A maior parte acompanha a trilha | 43 / 14 / 38 / 5 | τ1 | refutada | 0,532 |
-| Parda | 2016 | log | 0,499 | 0,270 | 0,460 [0,448; 0,471] | A maior parte fica dentro do nível | 54 / 13 / 28 / 4 | τ1 | refutada | 0,449 |
+| Parda | 2025T3–2026T2 | PPML | 65,7 | 34,0 | 0,482 [0,466; 0,498] | A maior parte fica dentro do nível | 30 / 14 / 50 / 6 | τ3 | não refutada | 0,481 |
+| Parda | 2025T3–2026T2 | log | 0,443 | 0,250 | 0,435 [0,424; 0,446] | A maior parte fica dentro do nível | 38 / 15 / 42 / 4 | τ3 | não refutada | 0,432 |
+| Parda | 2016 | PPML | 76,6 | 35,6 | 0,536 [0,516; 0,555] | A maior parte acompanha a trilha | 43 / 14 / 38 / 5 | τ1 | refutada | 0,532 |
+| Parda | 2016 | log | 0,499 | 0,270 | 0,460 [0,448; 0,472] | A maior parte fica dentro do nível | 54 / 13 / 28 / 4 | τ1 | refutada | 0,449 |
 
 Negra, contribuições absolutas (mesma unidade de h):
 
 | Janela | Escala | Sequencial τ1/τ2/τ3/τ4 | Shapley τ1/τ2/τ3/τ4 | Maior − segundo (Shapley) | (τ3 + τ4) − (τ1 + τ2) |
 |---|---|---|---|---|---|
-| 2025T3–2026T2 | PPML | 9,3 / 4,1 / 16,2 / 2,1 | 9,4 / 4,3 / 16,1 / 1,9 | 6,7 (EP 0,4) | 4,3 (EP 0,5) |
+| 2025T3–2026T2 | PPML | 9,3 / 4,1 / 16,2 / 2,1 | 9,4 / 4,3 / 16,1 / 1,9 | 6,7 (EP 0,4) | 4,3 (EP 0,4) |
 | 2025T3–2026T2 | log | 0,065 / 0,026 / 0,088 / 0,012 | 0,072 / 0,028 / 0,081 / 0,009 | 0,009 (EP 0,002) | −0,010 (EP 0,002) |
 | 2016 | PPML | 16,8 / 5,4 / 15,7 / 2,6 | 17,1 / 5,6 / 15,5 / 2,2 | 1,7 (EP 0,4) | −5,1 (EP 0,5) |
 | 2016 | log | 0,109 / 0,028 / 0,074 / 0,013 | 0,120 / 0,030 / 0,065 / 0,009 | 0,055 (EP 0,002) | −0,076 (EP 0,003) |
@@ -175,14 +175,14 @@ Negra, contribuições absolutas (mesma unidade de h):
 Supressão (L6): células negras que falham 0 (Preta 2,
 peso contrafactual 0,8%); nenhuma janela "frágil". Nenhuma célula vazia com
 brancos presentes (L5); nenhuma réplica de Rao–Wu com valor indefinido. EP de Rao–Wu ÷ EP linearizado de R:
-1,00 a 1,08.
+0,89 a 1,05.
 
 **Regras da §5 e hipóteses (§7–§8).**
 
-- Janela principal: R = 0,469 [0,453; 0,486] (PPML) e 0,427
-  [0,416; 0,438] (log) → **"A maior parte fica dentro do nível" nas duas escalas**. **H1 refutada; H2 não
+- Janela principal: R = 0,469 [0,455; 0,484] (PPML) e 0,427
+  [0,418; 0,437] (log) → **"A maior parte fica dentro do nível" nas duas escalas**. **H1 refutada; H2 não
   refutada.** **H4 refutada** (mesma classe nas duas escalas).
-- 2016 (mesma regra, ao lado): PPML 0,524 [0,503; 0,545] → "A maior parte acompanha a trilha";
+- 2016 (mesma regra, ao lado): PPML 0,524 [0,505; 0,543] → "A maior parte acompanha a trilha";
   log 0,455 → "A maior parte fica dentro do nível". Em 2016 as escalas discordam.
 - Elo de maior contribuição, janela principal: **τ3** nas duas escalas → **H3
   não refutada**. Em log, porém, a soma τ3 + τ4 é menor que τ1 + τ2
@@ -193,13 +193,13 @@ brancos presentes (L5); nenhuma réplica de Rao–Wu com valor indefinido. EP de
   9,4 p.p. no Shapley). Corte repetido: isso mistura coortes (§9).
 - R′ ≈ R em todas as linhas: atribuir as repartições s1/s2 aos elos (L4) não muda a leitura.
 
-**FDR (BH 5%, 18 testes, L9):** 18 de 18 rejeitam (maior q 2,2e−02);
-nenhuma classe depende de teste não rejeitado. **EMD** (2,80 × EP): R 0,023 (PPML) e
-0,016 (log); hiato do superior completo 5,1% (PPML).
+**FDR (BH 5%, 18 testes, L9):** 18 de 18 rejeitam (maior q 1,3e−02);
+nenhuma classe depende de teste não rejeitado. **EMD** (2,80 × EP): R 0,021 (PPML) e
+0,014 (log); hiato do superior completo 5,1% (PPML).
 
 **Verificação (regra 3):** 61 de 61 dentro da tolerância (maior diferença pontual
-4,7e−13; somas 7,1e−15;
-EP relativo 2,4e−09): hiato PPML por nível em DuckDB SQL e por GLM
+3,4e−13; somas 3,6e−15;
+EP relativo 2,5e−09): hiato PPML por nível em DuckDB SQL e por GLM
 Poisson do statsmodels; hiato log por nível em SQL; h(C4) por reponderação linha a linha; somas sequencial e Shapley;
 âncora 2026T2 18+ = R8.3.1 (65,66%); EP de h(C0) log por influência linha a linha; % sobrequalificado em SQL. Sem
 segundo cálculo: Shapley e sequencial por elo (só a soma), EPs de Rao–Wu, quantis, reponderados por faixa × sexo ×
