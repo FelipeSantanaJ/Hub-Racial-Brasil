@@ -6,7 +6,8 @@ por ano/trimestre (data/raw/pnadc_extraido_v2/parquet/ano=AAAA/trimestre=T/parte
 a v1 em data/raw/pnadc_extraido/ é preservada).
 
 Idempotente: um trimestre já processado (marcador _SUCCESS) é pulado. Pode ser
-reexecutado a qualquer momento para só buscar trimestres novos.
+reexecutado a qualquer momento para só buscar trimestres novos. Com `--pesos-replicados`, um trimestre
+processado sem a partição dos replicados é baixado de novo (r25 A5).
 
 Versão do microdado (Desvio 83, achados C2 e C11 da R2.3): cada zip baixado tem nome e SHA-256 conferidos contra o
 registro versionado `data/raw/pnadc_zips.csv`. Zip diferente do registrado (o IBGE republicou) → o trimestre falha, a
@@ -296,11 +297,23 @@ def montar_colspecs(layout: pd.DataFrame, variaveis_desejadas: list[str] | None)
     return colspecs, nomes, dtypes
 
 
+def faltam_replicados(ano: int, trimestre: int, nomes_colunas) -> bool:
+    """Pediu os pesos replicados e a partição deles não existe (r25 A5).
+
+    As partes dos replicados são gravadas antes do `_SUCCESS` da partição principal, na mesma passada; com o
+    `_SUCCESS` presente, ter alguma parte basta para saber que os replicados saíram completos.
+    """
+    if not any(c in PESOS_REPLICADOS for c in nomes_colunas):
+        return False
+    particao_rep = OUTPUT_DIR_REPLICADOS / f"ano={ano}" / f"trimestre={trimestre}"
+    return not any(particao_rep.glob("parte_*.parquet"))
+
+
 def processar_trimestre(ano: int, trimestre: int, colspecs, nomes_colunas, dtypes, aceitar_nova: bool = False) -> str:
     """Baixa e converte um trimestre para Parquet particionado. Idempotente via marcador _SUCCESS."""
     particao_dir = OUTPUT_DIR / f"ano={ano}" / f"trimestre={trimestre}"
     marcador = particao_dir / "_SUCCESS"
-    if marcador.exists():
+    if marcador.exists() and not faltam_replicados(ano, trimestre, nomes_colunas):
         return "já processado"
 
     url_zip = encontrar_zip_trimestre(ano, trimestre)

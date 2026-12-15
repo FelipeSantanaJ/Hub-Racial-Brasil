@@ -25,7 +25,7 @@ def test_roteiro_cobre_todos_os_scripts():
 
 def test_plano_lista_comandos_e_readme_aponta():
     plano = R.plano()
-    assert "python -m src.ingestion.extrator_pnadc --pesos-replicados" in plano
+    assert "python -m src.auditoria.r8_replicados extrair 2012 1 2019 4 2025 2 2026 2" in plano
     assert "python -m src.processing.apresentacao_final --publicar" in plano
     assert "`python -m src.reproduzir` lista o plano" in README
     assert "renomear para" not in README
@@ -81,6 +81,32 @@ def test_extrator_falha_de_rede_nao_vira_indisponivel(monkeypatch):
     monkeypatch.setattr(E, "listar_diretorio", falha)
     with pytest.raises(ConnectionError):
         E.encontrar_zip_trimestre(2020, 1)
+
+
+def test_extrator_refaz_trimestre_sem_replicados(tmp_path, monkeypatch):
+    """r25 A5: com --pesos-replicados, trimestre com _SUCCESS mas sem a partição dos replicados não é pulado."""
+    from src.ingestion import extrator_pnadc as E
+    monkeypatch.setattr(E, "OUTPUT_DIR", tmp_path / "parquet")
+    monkeypatch.setattr(E, "OUTPUT_DIR_REPLICADOS", tmp_path / "pesos_replicados")
+    monkeypatch.setattr(E, "encontrar_zip_trimestre", lambda a, t: None)   # chegou a tentar baixar
+    p = tmp_path / "parquet" / "ano=2020" / "trimestre=1"
+    p.mkdir(parents=True); (p / "_SUCCESS").write_text("1")
+    sem, com = ["V2007"], ["V2007", E.PESOS_REPLICADOS[0]]
+    assert E.processar_trimestre(2020, 1, None, sem, None) == "já processado"
+    assert E.processar_trimestre(2020, 1, None, com, None) == "indisponível no servidor"
+    r = tmp_path / "pesos_replicados" / "ano=2020" / "trimestre=1"
+    r.mkdir(parents=True); (r / "parte_0000.parquet").write_bytes(b"")
+    assert E.processar_trimestre(2020, 1, None, com, None) == "já processado"
+
+
+def test_roteiro_r25_a6():
+    """r25 A6: o que o roteiro não roda virou ferramenta; o resto recebe os argumentos de que precisa."""
+    passos = {(p.modulo, p.args) for e in R.ETAPAS for p in e.passos}
+    for m in ("auditoria.r8_f3_regenera_supressao", "auditoria.r8_f3_supressao_antes_depois",
+              "auditoria.r8_f8_estado_atual", "auditoria.r8_f8_relatorio"):
+        assert m in R.FERRAMENTAS
+    assert ("ingestion.extrator_pnadc", ("--pesos-replicados",)) not in passos   # r25 A5: réplicas vêm do r8_replicados
+    assert "len(sys.argv) > 1" in (RAIZ / "src/auditoria/r8_f6_hb0_verif.py").read_text(encoding="utf-8")
 
 
 def test_registro_de_zips_versionado_bate_com_o_manifest():
