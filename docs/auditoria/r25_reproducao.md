@@ -8,10 +8,12 @@ divergência. Cerca de 20 h de máquina.
 
 ## Situação
 
-- **Rodaram:** 166 de 174 passos.
-- **Pendentes:** os passos 51, 52 e 58 (`r8_replicados`, `r8_replicados comparar` e `r8_f2_v4033`) dependem do
-  FTP do IBGE, que está fora do ar desde 13/12 por volta das 17h40.
-- **Não rodam pelo roteiro:** 5 passos (65, 66, 108, 133 e 134), por problemas do próprio roteiro (achado A6).
+- **Rodaram:** 166 de 174 passos na rodada de 13–14/12; os 3 restantes (51, 52 e 58) rodaram em 15/12 (ver
+  "Passos do FTP").
+- **Passos do FTP:** os passos 51, 52 e 58 (`r8_replicados`, `r8_replicados comparar` e `r8_f2_v4033`) dependem do
+  FTP do IBGE, que ficou fora do ar de 13/12, por volta das 17h40, até 15/12.
+- **Não rodam pelo roteiro:** 5 passos (65, 66, 108, 133 e 134), por problemas do próprio roteiro (achado A6;
+  corrigido em 15/12, ver "Correções").
 
 ## Comparação com os arquivos versionados (1.529 arquivos em `data/processed` e `docs/`)
 
@@ -84,11 +86,39 @@ As estimativas pontuais do Hub se reproduzem do zero, com o código de hoje e os
 é bit a bit por dois motivos: os sorteios dependem da ordem das linhas do DuckDB (A1), e dois parquets versionados
 estão desatualizados (A2). O caminho "do zero" também depende de insumos que só existem na máquina em uso (A3–A5).
 
-O que fica pendente (correções em A1, A2, A5 e A6; downloader ou URLs para A3 e A4; os 3 passos do FTP) só
-será feito com pedido.
+Na rodada, ficaram pendentes as correções de A1, A2, A5 e A6, o downloader ou as URLs de A3 e A4, e os 3 passos
+do FTP. Tudo foi feito em 14–15/12 (seções abaixo).
+
+## Correções (14–15/12/2026)
+
+| Achado | O que mudou | Onde |
+|---|---|---|
+| A1 | Ordem determinística antes dos sorteios; resultados regerados | PR #20 (`ab58165`) |
+| A2 | `c123` e `c4` regenerados (no `c4`, `wls_design` sem colunas colineares) | PR #20 (`ab58165`) |
+| A5 | Réplicas saem do `r8_replicados extrair`, agora com o 2025T2; o extrator com `--pesos-replicados` refaz o trimestre que não tem a partição | PR #21 (`4b7bc40`) |
+| A6 | 65, 66, 133 e 134 viraram ferramentas manuais (registros de fase); 108 sem argumento usa pasta temporária; `r8_f8_relatorio` ganhou `--rodar-pytest` | PR #21 (`4b7bc40`) |
+| A3/A4 | Registro `data/raw/insumos_externos.csv` (67 insumos, URL e SHA-256) e downloader `src/ingestion/insumos_externos.py`; a v1 da Visita 1 é derivada da v2 (`pnadc_visita1_v1.py`, mesmos bytes); MANIFEST com as URLs | PR #22 (`28a222c`) |
+
+Sobre A5: a divergência de partições no MANIFEST não existe. Ele lista as 4 partições (2012T1, 2019T4, 2025T2 e
+2026T2), e as 4 estão na pasta. Sobre A3/A4: só `censo_2022/doc/dic_setores.xlsx` ficou sem URL, porque não está no
+FTP e nenhum script o lê.
+
+## Passos do FTP (15/12/2026)
+
+Os 3 passos rodaram do zero num export da `main` (`b891cf7`). Só as partições da PNADC que eles leem e o deflator
+foram copiados, e os zips foram baixados do FTP.
+
+| Passo | Resultado |
+|---|---|
+| 51 `r8_replicados extrair` (2012T1, 2019T4, 2025T2, 2026T2; 10 min) | zips com o mesmo SHA-256; partições de pesos replicados idênticas byte a byte |
+| 52 `r8_replicados comparar` | `r8_replicados.csv` igual (maior diferença 1,7e-13) |
+| 58 `r8_f2_v4033` (5 trimestres; 3 min) | zips e partições de `rendimento_compl` idênticos byte a byte; `r8_f2_nr_motivos.csv` igual |
+
+Com isso, todos os passos do roteiro foram reproduzidos do zero, e nenhum achado da rodada ficou em aberto.
 
 ## Arquivos
 
 `docs/auditoria/r25_reproducao/`: os scripts da rodada (`retomar`, `comparar`, `detalhar`, `causas`, `decisoes`,
 `baixar_pnad_anual`, `copiar_insumos`), mais `comparacao.csv`, `repro_tempos.csv` e as listas de insumos copiados.
-Os logs de execução ficaram no scratchpad da sessão. O clone continua em `~/Projects/hub_limpo_r25` (17,8 GB).
+Os logs de execução ficaram no scratchpad da sessão. O clone `~/Projects/hub_limpo_r25` (17,8 GB) foi apagado
+em 15/12; ele só tinha as saídas desta rodada, já comparadas acima.
