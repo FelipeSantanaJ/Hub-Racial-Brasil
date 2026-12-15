@@ -51,6 +51,7 @@ ETAPAS: tuple[Etapa, ...] = (
     Etapa(1, "Microdados PNAD Contínua (FTP do IBGE)", (
         P("ingestion.extrator_pnadc", (), (), "trimestral 2012T1–2026T2 (teto da série; --ate muda)"),
         P("ingestion.extrator_pnadc_visita_anual", (), (), "anual, Visita 1"),
+        P("ingestion.pnadc_visita1_v1", (), (), "extração v1 derivada da v2 (mesmos bytes; r25 A3)"),
         P("ingestion.extrator_pnadc_visita_anual", ("--visita", "5", "--anos", "2020", "2021"), ()),
         P("ingestion.pnadc_visita1_replicados", ("--anos", "2019", "2024"), ()),
         P("ingestion.extrator_pnadc_f5", ("--modulo", "trimestre2"), (), "Fase 5"),
@@ -62,6 +63,8 @@ ETAPAS: tuple[Etapa, ...] = (
         P("ingestion.manifest", ("verificar",), (), "confere data/raw contra o MANIFEST (código ≠ 0 se divergir)"),
     )),
     Etapa(2, "Fontes externas (Censo 2022, INEP, SAEB, DATASUS)", (
+        P("ingestion.insumos_externos", ("baixar",), ("curl",),
+          "Censo 2022, POF, PNS, INEP, SIDRA: registro insumos_externos.csv, confere SHA-256 (r25 A3/A4)"),
         P("ingestion.censo_2022", (), ()),
         P("ingestion.censo_superior_painel", (), ()),
         P("ingestion.externos_educacao", (), ()),

@@ -109,6 +109,29 @@ def test_roteiro_r25_a6():
     assert "len(sys.argv) > 1" in (RAIZ / "src/auditoria/r8_f6_hb0_verif.py").read_text(encoding="utf-8")
 
 
+def test_insumos_externos_registro_bate_com_o_manifest():
+    """r25 A3/A4: todo insumo do registro está no MANIFEST com o mesmo SHA-256 e a mesma URL; só o dic_setores fica
+    sem URL (saiu do FTP e nenhum script o lê)."""
+    from src.ingestion import insumos_externos as I
+    from src.ingestion import manifest as M
+    reg = {r["caminho"]: r for r in I.ler_registro()}
+    texto = M.MANIFEST.read_text(encoding="utf-8")
+    man = {i["item"]: i for i in M.itens(texto)}
+    for c, r in reg.items():
+        assert c in man and man[c]["sha"] == r["sha256"], c
+        assert r["via"] in ("requests", "curl") or not r["url"], c
+        assert (r["url"] and r["url"] in texto) or c == "externos/censo_2022/doc/dic_setores.xlsx", c
+    assert "[URL exata a confirmar]" not in texto
+    passos = [(p.modulo, p.args) for e in R.ETAPAS for p in e.passos]
+    assert ("ingestion.insumos_externos", ("baixar",)) in passos
+    assert passos.index(("ingestion.pnadc_visita1_v1", ())) > passos.index(("ingestion.extrator_pnadc_visita_anual", ()))
+
+
+def test_pnadc_visita1_v1_colunas():
+    from src.ingestion import pnadc_visita1_v1 as V
+    assert len(V.COLUNAS_V1) == 63 and V.ANOS == [2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
+
+
 def test_registro_de_zips_versionado_bate_com_o_manifest():
     with open(RAIZ / "data" / "raw" / "pnadc_zips.csv", encoding="utf-8", newline="") as f:
         reg = {(int(r["ano"]), int(r["trimestre"])): r for r in csv.DictReader(f)}
