@@ -2,9 +2,9 @@
   "esquema": "hub-racial-meta/1",
   "arquivo": "c1_quantis_celulas.parquet",
   "n_linhas": 36,
-  "gerado_em": "2026-12-14T23:42:48.503309+00:00",
+  "gerado_em": "2026-12-15T01:46:51.142275+00:00",
   "codigo": {
-    "commit": "0ee47b7ff3f00791e698114e9f6629d290dbfdbe",
+    "commit": "a8632a5f68e5f212cf90396a02710b2b66ec1423",
     "modulo": "__main__"
   },
   "insumos": {
