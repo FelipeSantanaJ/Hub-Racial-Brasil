@@ -17,65 +17,83 @@ Total: 271 itens, 724 arquivos, 4,43 GB.
 
 ## Inventário
 
-### IBGE, Censo Demográfico 2022 (FTP) [URL exata a confirmar]
+### IBGE, Censo Demográfico 2022 (FTP) — URLs confirmadas em 15/12/2026 (r25; `insumos_externos.csv`)
 
 | Item | Tipo | Arquivos | Bytes | Data local | Versão | SHA-256 | URL |
 |---|---|---|---|---|---|---|---|
-| externos/censo_2022/Agregados_por_setores_basico_BR_20260520.zip | arquivo | 1 | 15418417 | 2026-10-20 | 20260520 | `ec04624286233d699ebe69c7b9625744a1cfdfc8352126f30245bdef5e9bdc63` |  |
-| externos/censo_2022/Agregados_por_setores_cor_ou_raca_BR.zip | arquivo | 1 | 43838759 | 2026-10-20 |  | `cd4d628878f619b69c9e0d06e613011a05b67643edbb3cfc25735ae6b6941b1a` |  |
-| externos/censo_2022/Agregados_por_setores_renda_responsavel_BR_20260508_csv.zip | arquivo | 1 | 9370011 | 2026-10-20 | 20260508 | `141c83e7635674e7e2c941e55f98811e538fcbf2e1e1125b0aa7892c260f4a23` |  |
-| externos/censo_2022/dicionario_de_dados_renda_responsavel_20260508.xlsx | arquivo | 1 | 10197 | 2026-10-20 | 20260508 | `fea6e2b2439eeb167c6fa9c136ed7cb13ebcb06f4c875d634e3e2578c668a48d` |  |
+| externos/censo_2022/Agregados_por_setores_basico_BR_20260520.zip | arquivo | 1 | 15418417 | 2026-10-20 | 20260520 | `ec04624286233d699ebe69c7b9625744a1cfdfc8352126f30245bdef5e9bdc63` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Setor_csv/Agregados_por_setores_basico_BR_20260520.zip |
+| externos/censo_2022/Agregados_por_setores_cor_ou_raca_BR.zip | arquivo | 1 | 43838759 | 2026-10-20 |  | `cd4d628878f619b69c9e0d06e613011a05b67643edbb3cfc25735ae6b6941b1a` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Setor_csv/Agregados_por_setores_cor_ou_raca_BR.zip |
+| externos/censo_2022/Agregados_por_setores_renda_responsavel_BR_20260508_csv.zip | arquivo | 1 | 9370011 | 2026-10-20 | 20260508 | `141c83e7635674e7e2c941e55f98811e538fcbf2e1e1125b0aa7892c260f4a23` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios_Rendimento_do_Responsavel/Agregados_por_setores_renda_responsavel_BR_20260508_csv.zip |
+| externos/censo_2022/dicionario_de_dados_renda_responsavel_20260508.xlsx | arquivo | 1 | 10197 | 2026-10-20 | 20260508 | `fea6e2b2439eeb167c6fa9c136ed7cb13ebcb06f4c875d634e3e2578c668a48d` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios_Rendimento_do_Responsavel/dicionario_de_dados_renda_responsavel_20260508.xlsx |
 | externos/censo_2022/doc/dic_setores.xlsx | arquivo | 1 | 118369 | 2026-10-20 |  | `0b8aedece57f6125d785b6aa2234cfd587e92dfb6ce5ca6ace8c67f140831344` |  |
-| externos/censo_2022/doc/layout_publico.xlsx | arquivo | 1 | 37172 | 2026-10-20 |  | `cb7d175e7d43dc5040a002ea2e6387c0a5e1199f40bf4aa5577604338420e4a6` |  |
-| externos/censo_2022/microdados/11_RO.zip | arquivo | 1 | 8665562 | 2026-10-20 |  | `d44b4a7dc69bcf787ffe93ab65d1bcdae13c66b85c84021367a2028d09bd81f5` |  |
-| externos/censo_2022/microdados/12_AC.zip | arquivo | 1 | 5498057 | 2026-10-20 |  | `56541ea0a1717928a4968665e96cf49bb1b45fdcf86f9d7b6b6005f3f9694cb4` |  |
-| externos/censo_2022/microdados/13_AM.zip | arquivo | 1 | 16874370 | 2026-10-20 |  | `ab01bb9f0eebb3e7186371d5d1c162d2001a0bcc93545988c172356eda47acfe` |  |
-| externos/censo_2022/microdados/14_RR.zip | arquivo | 1 | 3905185 | 2026-10-20 |  | `5670a530c35713e11503bc235998f8b02c0c154c1c3d93222b6f9152177b73d3` |  |
-| externos/censo_2022/microdados/15_PA.zip | arquivo | 1 | 39258741 | 2026-10-20 |  | `041909f47d45ce54c09996e8384338395b18136636042f914582bfdba1551a49` |  |
-| externos/censo_2022/microdados/16_AP.zip | arquivo | 1 | 3129032 | 2026-10-20 |  | `c3d4f768026d813e72e43bd3162200fdcc5290bffc9e566059ac745ea7975981` |  |
-| externos/censo_2022/microdados/17_TO.zip | arquivo | 1 | 13711736 | 2026-10-20 |  | `af536537c44e2065c91ebca72976ef76e5c2a79b0f41250135817e53477748e0` |  |
-| externos/censo_2022/microdados/21_MA.zip | arquivo | 1 | 38118123 | 2026-10-20 |  | `1565ee4d3788047b8b5eb19f8fd62dda4de31a3598cd8b17bf5261734a11ccf6` |  |
-| externos/censo_2022/microdados/22_PI.zip | arquivo | 1 | 24605259 | 2026-10-20 |  | `530ad5063f9c92e49c0f702acfbd8f6e750fa9e73e659b436498653a5ac80658` |  |
-| externos/censo_2022/microdados/23_CE.zip | arquivo | 1 | 44112101 | 2026-10-20 |  | `384184c63d5297fb8d3d53890f7b01eb7dd45518686e3c46efe50d5c5cecc320` |  |
-| externos/censo_2022/microdados/24_RN.zip | arquivo | 1 | 22341102 | 2026-10-20 |  | `db40e1ea95b3f9dd71013c75381ee63ea8fafdd3bee83d7d30fd925a98fade8a` |  |
-| externos/censo_2022/microdados/25_PB.zip | arquivo | 1 | 29112332 | 2026-10-20 |  | `2bc9da47bcf8507c0b406208a07aba5c7a16ea0f6aa36a9c726f78725e184e39` |  |
-| externos/censo_2022/microdados/26_PE.zip | arquivo | 1 | 46122294 | 2026-10-20 |  | `c16fbbab2c549a2994c37a539722cb16f42cafe783b8fb0bb634bedcf566b058` |  |
-| externos/censo_2022/microdados/27_AL.zip | arquivo | 1 | 17079691 | 2026-10-20 |  | `306baa7fb12f52c027819885dfa55dffd9e18a947cfd438ce37f75f63737ef10` |  |
-| externos/censo_2022/microdados/28_SE.zip | arquivo | 1 | 13280571 | 2026-10-20 |  | `51cfb4fae46c1067e86d2039fd8b4a3c650ac64e49c622fd1dcf65f79da7ce31` |  |
-| externos/censo_2022/microdados/29_BA.zip | arquivo | 1 | 82004831 | 2026-10-20 |  | `2303bd69b02497aaff1eaf961ab5ffef16bb542d12d58268f0fbd61484404604` |  |
-| externos/censo_2022/microdados/31_MG.zip | arquivo | 1 | 131343782 | 2026-10-20 |  | `b72a9e7f23e2d1337180516da1aef2b3bcc4dca3c06ab37347d68d4dd312ee17` |  |
-| externos/censo_2022/microdados/32_ES.zip | arquivo | 1 | 21559214 | 2026-10-20 |  | `520eb44619d6f7f0b88ff231ce173fa3325de26c4d23941598b51adf8ea611e5` |  |
-| externos/censo_2022/microdados/33_RJ.zip | arquivo | 1 | 58566954 | 2026-10-20 |  | `3adda2628ecf098772c2b2f4874daa1dc9d24acbf0443a09d150b6064f967baa` |  |
-| externos/censo_2022/microdados/35_SP.zip | arquivo | 1 | 190356656 | 2026-10-20 |  | `4e597eebb94d340be536d1cf82592ee616b417b782b5654233a0e2a312b4a68f` |  |
-| externos/censo_2022/microdados/41_PR.zip | arquivo | 1 | 71211326 | 2026-10-20 |  | `f4d086d3fd53e675ee2d314e1328a728a1f3fe9671ab0cf2f9920e05c120f391` |  |
-| externos/censo_2022/microdados/42_SC.zip | arquivo | 1 | 48386531 | 2026-10-20 |  | `4665e662a3ca95c94ac63a4a13e9443f7689f9cd1be6868b7bc248aadd2ee7a3` |  |
-| externos/censo_2022/microdados/43_RS.zip | arquivo | 1 | 72213323 | 2026-10-20 |  | `37ad195b76b7272ebf38ea541da9316e70171ccad5a2a759a4675c1c7b352e30` |  |
-| externos/censo_2022/microdados/50_MS.zip | arquivo | 1 | 15262755 | 2026-10-20 |  | `1c5e388cd2ec438a2e03ab974d76284f6ffd5d3a873fb6e6d040f1389bd494f0` |  |
-| externos/censo_2022/microdados/51_MT.zip | arquivo | 1 | 22437079 | 2026-10-20 |  | `cc2e75376fc85b48650dc10436a12031987982e140ee113754f226ba79fe9e00` |  |
-| externos/censo_2022/microdados/52_GO.zip | arquivo | 1 | 41449037 | 2026-10-20 |  | `6b7784e8ff7c36ade1a5996f9563e524f9711714ca2c8ad626a364262043a840` |  |
-| externos/censo_2022/microdados/53_DF.zip | arquivo | 1 | 7142861 | 2026-10-20 |  | `35ceec19fd2e0fc6c9fa7f62b137087d15a4bf12c9d17090ee6b03559d00640d` |  |
+| externos/censo_2022/doc/layout_publico.xlsx | arquivo | 1 | 37172 | 2026-10-20 |  | `cb7d175e7d43dc5040a002ea2e6387c0a5e1199f40bf4aa5577604338420e4a6` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Documentacao/Layout%20e%20dicion%c3%a1rio/Layout%20Microdados%20CD2022%20-%20acesso%20P%c3%bablico.xlsx |
+| externos/censo_2022/microdados/11_RO.zip | arquivo | 1 | 8665562 | 2026-10-20 |  | `d44b4a7dc69bcf787ffe93ab65d1bcdae13c66b85c84021367a2028d09bd81f5` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/11_RO.zip |
+| externos/censo_2022/microdados/12_AC.zip | arquivo | 1 | 5498057 | 2026-10-20 |  | `56541ea0a1717928a4968665e96cf49bb1b45fdcf86f9d7b6b6005f3f9694cb4` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/12_AC.zip |
+| externos/censo_2022/microdados/13_AM.zip | arquivo | 1 | 16874370 | 2026-10-20 |  | `ab01bb9f0eebb3e7186371d5d1c162d2001a0bcc93545988c172356eda47acfe` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/13_AM.zip |
+| externos/censo_2022/microdados/14_RR.zip | arquivo | 1 | 3905185 | 2026-10-20 |  | `5670a530c35713e11503bc235998f8b02c0c154c1c3d93222b6f9152177b73d3` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/14_RR.zip |
+| externos/censo_2022/microdados/15_PA.zip | arquivo | 1 | 39258741 | 2026-10-20 |  | `041909f47d45ce54c09996e8384338395b18136636042f914582bfdba1551a49` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/15_PA.zip |
+| externos/censo_2022/microdados/16_AP.zip | arquivo | 1 | 3129032 | 2026-10-20 |  | `c3d4f768026d813e72e43bd3162200fdcc5290bffc9e566059ac745ea7975981` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/16_AP.zip |
+| externos/censo_2022/microdados/17_TO.zip | arquivo | 1 | 13711736 | 2026-10-20 |  | `af536537c44e2065c91ebca72976ef76e5c2a79b0f41250135817e53477748e0` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/17_TO.zip |
+| externos/censo_2022/microdados/21_MA.zip | arquivo | 1 | 38118123 | 2026-10-20 |  | `1565ee4d3788047b8b5eb19f8fd62dda4de31a3598cd8b17bf5261734a11ccf6` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/21_MA.zip |
+| externos/censo_2022/microdados/22_PI.zip | arquivo | 1 | 24605259 | 2026-10-20 |  | `530ad5063f9c92e49c0f702acfbd8f6e750fa9e73e659b436498653a5ac80658` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/22_PI.zip |
+| externos/censo_2022/microdados/23_CE.zip | arquivo | 1 | 44112101 | 2026-10-20 |  | `384184c63d5297fb8d3d53890f7b01eb7dd45518686e3c46efe50d5c5cecc320` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/23_CE.zip |
+| externos/censo_2022/microdados/24_RN.zip | arquivo | 1 | 22341102 | 2026-10-20 |  | `db40e1ea95b3f9dd71013c75381ee63ea8fafdd3bee83d7d30fd925a98fade8a` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/24_RN.zip |
+| externos/censo_2022/microdados/25_PB.zip | arquivo | 1 | 29112332 | 2026-10-20 |  | `2bc9da47bcf8507c0b406208a07aba5c7a16ea0f6aa36a9c726f78725e184e39` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/25_PB.zip |
+| externos/censo_2022/microdados/26_PE.zip | arquivo | 1 | 46122294 | 2026-10-20 |  | `c16fbbab2c549a2994c37a539722cb16f42cafe783b8fb0bb634bedcf566b058` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/26_PE.zip |
+| externos/censo_2022/microdados/27_AL.zip | arquivo | 1 | 17079691 | 2026-10-20 |  | `306baa7fb12f52c027819885dfa55dffd9e18a947cfd438ce37f75f63737ef10` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/27_AL.zip |
+| externos/censo_2022/microdados/28_SE.zip | arquivo | 1 | 13280571 | 2026-10-20 |  | `51cfb4fae46c1067e86d2039fd8b4a3c650ac64e49c622fd1dcf65f79da7ce31` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/28_SE.zip |
+| externos/censo_2022/microdados/29_BA.zip | arquivo | 1 | 82004831 | 2026-10-20 |  | `2303bd69b02497aaff1eaf961ab5ffef16bb542d12d58268f0fbd61484404604` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/29_BA.zip |
+| externos/censo_2022/microdados/31_MG.zip | arquivo | 1 | 131343782 | 2026-10-20 |  | `b72a9e7f23e2d1337180516da1aef2b3bcc4dca3c06ab37347d68d4dd312ee17` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/31_MG.zip |
+| externos/censo_2022/microdados/32_ES.zip | arquivo | 1 | 21559214 | 2026-10-20 |  | `520eb44619d6f7f0b88ff231ce173fa3325de26c4d23941598b51adf8ea611e5` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/32_ES.zip |
+| externos/censo_2022/microdados/33_RJ.zip | arquivo | 1 | 58566954 | 2026-10-20 |  | `3adda2628ecf098772c2b2f4874daa1dc9d24acbf0443a09d150b6064f967baa` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/33_RJ.zip |
+| externos/censo_2022/microdados/35_SP.zip | arquivo | 1 | 190356656 | 2026-10-20 |  | `4e597eebb94d340be536d1cf82592ee616b417b782b5654233a0e2a312b4a68f` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/35_SP.zip |
+| externos/censo_2022/microdados/41_PR.zip | arquivo | 1 | 71211326 | 2026-10-20 |  | `f4d086d3fd53e675ee2d314e1328a728a1f3fe9671ab0cf2f9920e05c120f391` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/41_PR.zip |
+| externos/censo_2022/microdados/42_SC.zip | arquivo | 1 | 48386531 | 2026-10-20 |  | `4665e662a3ca95c94ac63a4a13e9443f7689f9cd1be6868b7bc248aadd2ee7a3` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/42_SC.zip |
+| externos/censo_2022/microdados/43_RS.zip | arquivo | 1 | 72213323 | 2026-10-20 |  | `37ad195b76b7272ebf38ea541da9316e70171ccad5a2a759a4675c1c7b352e30` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/43_RS.zip |
+| externos/censo_2022/microdados/50_MS.zip | arquivo | 1 | 15262755 | 2026-10-20 |  | `1c5e388cd2ec438a2e03ab974d76284f6ffd5d3a873fb6e6d040f1389bd494f0` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/50_MS.zip |
+| externos/censo_2022/microdados/51_MT.zip | arquivo | 1 | 22437079 | 2026-10-20 |  | `cc2e75376fc85b48650dc10436a12031987982e140ee113754f226ba79fe9e00` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/51_MT.zip |
+| externos/censo_2022/microdados/52_GO.zip | arquivo | 1 | 41449037 | 2026-10-20 |  | `6b7784e8ff7c36ade1a5996f9563e524f9711714ca2c8ad626a364262043a840` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/52_GO.zip |
+| externos/censo_2022/microdados/53_DF.zip | arquivo | 1 | 7142861 | 2026-10-20 |  | `35ceec19fd2e0fc6c9fa7f62b137087d15a4bf12c9d17090ee6b03559d00640d` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Microdados_de_acesso_Publico/csv/53_DF.zip |
 
-### INEP, microdados (download.inep.gov.br) [URL exata a confirmar]
+### INEP, microdados (download.inep.gov.br) — URLs confirmadas em 15/12/2026 (r25; `insumos_externos.csv`)
 
 | Item | Tipo | Arquivos | Bytes | Data local | Versão | SHA-256 | URL |
 |---|---|---|---|---|---|---|---|
-| externos/inep/microdados_censo_da_educacao_superior_2009.zip | arquivo | 1 | 4583371 | 2026-10-20 |  | `e8c597a12a780266bee5a780edd091fcf6e2120dd1bfcbf181f77b622bccb660` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2010.zip | arquivo | 1 | 5113986 | 2026-10-20 |  | `33e1b9d0ce1cc604dcae537dae1329e2a0ed191eb600878ef76d2655136985c4` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2011.zip | arquivo | 1 | 5855660 | 2026-10-20 |  | `23bfbc1688d4af73347c6bee3f0e5e9ea774c06b33e4bed5a9bd09cf7cd0c18a` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2012.zip | arquivo | 1 | 10033479 | 2026-10-20 |  | `5616b17dd2bb36435807a6ae479eca48542abba695cdf151d2c99d4fbf3c7d92` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2013.zip | arquivo | 1 | 6526456 | 2026-10-20 |  | `9fea82d72630d6455295e627ef4118964613672829b16a853967355d9711a47e` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2014.zip | arquivo | 1 | 8534227 | 2026-10-20 |  | `d1f348af3ef6738eac3d2a901ef5113c15c22aab68dbecd8e9f9c7a425d457e5` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2015.zip | arquivo | 1 | 8400033 | 2026-10-20 |  | `e1559a328c494acaebfe03a03e8f9f7666735354649ddc82be9e86c2ab23f4f4` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2016.zip | arquivo | 1 | 9099395 | 2026-10-20 |  | `4e679c25bd6034653db62281dea9cbf9f3bb8336da55c54dfbc789adc805bf41` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2017.zip | arquivo | 1 | 10668382 | 2026-10-20 |  | `424eba0a9ca7cc6dc91ea4090bc8e4fc6b307c145224349c5a331de258fd36e2` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2018.zip | arquivo | 1 | 13216969 | 2026-10-20 |  | `8095b602240e361420653853a03d07656b30f3d4ea9dace53856aecc994d94b1` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2019.zip | arquivo | 1 | 16905590 | 2026-10-20 |  | `97a4169d006474f3337fd42ee6479f10033dd286deda4e91c3576fd3d4130aee` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2020.zip | arquivo | 1 | 22263418 | 2026-10-20 |  | `3d0d9fd2549b0d78785f71cdd10a0dfa25ee54d29f7b7b8c2caf923d6f6c8449` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2021.zip | arquivo | 1 | 26554655 | 2026-10-20 |  | `75e9c5dfd9ab205cd59f113098e5e225dabd915819afa509be7cc20b763ce06c` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2022.zip | arquivo | 1 | 33161794 | 2026-10-20 |  | `f30830c26956a3575c3786634e51c9a643faa3907f5f895c8c326386ff1df6e8` |  |
-| externos/inep/microdados_censo_da_educacao_superior_2023.zip | arquivo | 1 | 38411202 | 2026-10-20 |  | `a7a3b905777a7ddbaf287c242bf6ed55c056f17350d042a4199fb1e10cf3b2c5` |  |
-| externos/inep/microdados_censo_escolar_2024.zip | arquivo | 1 | 33829396 | 2026-10-20 |  | `ae29d81d45ddecef59e11eda39788cbfd30dfa1cc71be9d29f23051fc2d640db` |  |
-| externos/inep/microdados_saeb_2023.zip | arquivo | 1 | 693837927 | 2026-10-20 |  | `817945f439d650766b27376a645811cf19efd721ba05c8eecc8fbeb753889cad` |  |
+| externos/inep/microdados_censo_da_educacao_superior_2009.zip | arquivo | 1 | 4583371 | 2026-10-20 |  | `e8c597a12a780266bee5a780edd091fcf6e2120dd1bfcbf181f77b622bccb660` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2009.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2010.zip | arquivo | 1 | 5113986 | 2026-10-20 |  | `33e1b9d0ce1cc604dcae537dae1329e2a0ed191eb600878ef76d2655136985c4` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2010.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2011.zip | arquivo | 1 | 5855660 | 2026-10-20 |  | `23bfbc1688d4af73347c6bee3f0e5e9ea774c06b33e4bed5a9bd09cf7cd0c18a` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2011.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2012.zip | arquivo | 1 | 10033479 | 2026-10-20 |  | `5616b17dd2bb36435807a6ae479eca48542abba695cdf151d2c99d4fbf3c7d92` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2012.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2013.zip | arquivo | 1 | 6526456 | 2026-10-20 |  | `9fea82d72630d6455295e627ef4118964613672829b16a853967355d9711a47e` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2013.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2014.zip | arquivo | 1 | 8534227 | 2026-10-20 |  | `d1f348af3ef6738eac3d2a901ef5113c15c22aab68dbecd8e9f9c7a425d457e5` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2014.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2015.zip | arquivo | 1 | 8400033 | 2026-10-20 |  | `e1559a328c494acaebfe03a03e8f9f7666735354649ddc82be9e86c2ab23f4f4` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2015.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2016.zip | arquivo | 1 | 9099395 | 2026-10-20 |  | `4e679c25bd6034653db62281dea9cbf9f3bb8336da55c54dfbc789adc805bf41` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2016.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2017.zip | arquivo | 1 | 10668382 | 2026-10-20 |  | `424eba0a9ca7cc6dc91ea4090bc8e4fc6b307c145224349c5a331de258fd36e2` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2017.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2018.zip | arquivo | 1 | 13216969 | 2026-10-20 |  | `8095b602240e361420653853a03d07656b30f3d4ea9dace53856aecc994d94b1` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2018.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2019.zip | arquivo | 1 | 16905590 | 2026-10-20 |  | `97a4169d006474f3337fd42ee6479f10033dd286deda4e91c3576fd3d4130aee` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2019.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2020.zip | arquivo | 1 | 22263418 | 2026-10-20 |  | `3d0d9fd2549b0d78785f71cdd10a0dfa25ee54d29f7b7b8c2caf923d6f6c8449` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2020.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2021.zip | arquivo | 1 | 26554655 | 2026-10-20 |  | `75e9c5dfd9ab205cd59f113098e5e225dabd915819afa509be7cc20b763ce06c` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2021.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2022.zip | arquivo | 1 | 33161794 | 2026-10-20 |  | `f30830c26956a3575c3786634e51c9a643faa3907f5f895c8c326386ff1df6e8` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2022.zip |
+| externos/inep/microdados_censo_da_educacao_superior_2023.zip | arquivo | 1 | 38411202 | 2026-10-20 |  | `a7a3b905777a7ddbaf287c242bf6ed55c056f17350d042a4199fb1e10cf3b2c5` | https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2023.zip |
+| externos/inep/microdados_censo_escolar_2024.zip | arquivo | 1 | 33829396 | 2026-10-20 |  | `ae29d81d45ddecef59e11eda39788cbfd30dfa1cc71be9d29f23051fc2d640db` | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip |
+| externos/inep/microdados_saeb_2023.zip | arquivo | 1 | 693837927 | 2026-10-20 |  | `817945f439d650766b27376a645811cf19efd721ba05c8eecc8fbeb753889cad` | https://download.inep.gov.br/microdados/microdados_saeb_2023.zip |
+
+### Insumos fora do inventário de 01/11 (r25, achado A4; registrados em 15/12/2026)
+
+| Item | Tipo | Arquivos | Bytes | Data local | Versão | SHA-256 | URL |
+|---|---|---|---|---|---|---|---|
+| externos/censo_2022/Agregados_por_setores_caracteristicas_domicilio1_BR_20261021.zip | arquivo | 1 | 24197389 | 2026-11-20 |  | `29db91e0a65776a317addbb1a2a1367c5ca2e1d72f5ffd223f80304800657810` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Setor_csv/Agregados_por_setores_caracteristicas_domicilio1_BR_20261021.zip |
+| externos/censo_2022/Agregados_por_setores_caracteristicas_domicilio2_BR_20250417.zip | arquivo | 1 | 83971374 | 2026-11-20 |  | `513f8a0d9c84b1325487f651f6d5d90bbc6f5ad7af60460b53598555ac008759` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Setor_xlsx/Agregados_por_setores_caracteristicas_domicilio2_BR_20250417.zip |
+| externos/censo_2022/Agregados_por_setores_caracteristicas_domicilio3_BR_20250417.zip | arquivo | 1 | 52708037 | 2026-11-20 |  | `f38010582b8329f4b3d63708f3e8aae3b8df1c1b471398b2c67f5ef3ad1ba5c7` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Setor_xlsx/Agregados_por_setores_caracteristicas_domicilio3_BR_20250417.zip |
+| externos/censo_2022/dicionario_de_dados_agregados_por_setores_censitarios_20261113.xlsx | arquivo | 1 | 124013 | 2026-11-20 |  | `c2630e685e1156e4bd3a62c79c62b93a83d8a41bfa0da75f6e21b9404619c3f0` | https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/dicionario_de_dados_agregados_por_setores_censitarios_20261113.xlsx |
+| externos/pns/2013/Chaves_PNS_2013.pdf | arquivo | 1 | 113997 | 2026-11-20 |  | `9070df13454591c5cee1525b5c5b4ae2ee848cb1982c9ec62fad72ccffca88bb` | https://ftp.ibge.gov.br/PNS/2013/Microdados/Documentacao/Chaves_PNS_2013.pdf |
+| externos/pns/2013/Dicionario_e_input_20200930.zip | arquivo | 1 | 139560 | 2026-11-20 |  | `df8c7df2223c3335076000016ef59e486d3a3a40914c5d3e6257a2b1d77b6624` | https://ftp.ibge.gov.br/PNS/2013/Microdados/Documentacao/Dicionario_e_input_20200930.zip |
+| externos/pns/2013/PNS_2013.zip | arquivo | 1 | 20519716 | 2026-11-20 |  | `623137c58238293f065a51dc96c490656ce8fcbcfaa777abacc5aa5b94cfb913` | https://ftp.ibge.gov.br/PNS/2013/Microdados/Dados/PNS_2013.zip |
+| externos/pns/2019/Chaves_PNS_2019.pdf | arquivo | 1 | 113841 | 2026-11-20 |  | `abf8cf0ab09791fa7daa094fd6d1dd332476c6a192428c4e848fb7aa7edb595a` | https://ftp.ibge.gov.br/PNS/2019/Microdados/Documentacao/Chaves_PNS_2019.pdf |
+| externos/pns/2019/Dicionario_e_input_20220530.zip | arquivo | 1 | 172422 | 2026-11-20 |  | `bcfed57f8835c07cac38b7343950a500759692974359e007e43217904a2f78da` | https://ftp.ibge.gov.br/PNS/2019/Microdados/Documentacao/Dicionario_e_input_20220530.zip |
+| externos/pns/2019/PNS_2019_20220525.zip | arquivo | 1 | 29512476 | 2026-11-20 |  | `a789f6b0cbf6057111939fb3d1fe62ad1d5e848ba9c1f7860d7b44daa4be6057` | https://ftp.ibge.gov.br/PNS/2019/Microdados/Dados/PNS_2019_20220525.zip |
+| externos/sidra_1736_inpc_setembro_2002_2015.json | arquivo | 1 | 4311 | 2026-11-14 |  | `dfae8d986010b301db8b704b792a9084e2169a4e2938ac447e7421f3a07f43cf` | https://apisidra.ibge.gov.br/values/t/1736/n1/all/v/2289/p/200209,200309,200409,200509,200609,200709,200809,200909,201109,201209,201309,201409,201509 |
+| externos/sidra_9606_censo2022_uf_cor_sexo_15a29.json | arquivo | 1 | 328109 | 2026-11-19 |  | `d340c17f3a85b095d3a3fd7157c5606d2b95dea809fc426346b41b7d7f122d5a` | https://apisidra.ibge.gov.br/values/t/9606/n1/all/n3/all/v/93/p/2022/c86/2776,2777,2778,2779,2780/c2/4,5/c287/93086,93087,93088 |
+| externos/sidra_9606_censo2022_uf_cor_sexo_quinquenal.json | arquivo | 1 | 2749172 | 2026-11-20 |  | `4b297325349f8ceaec4c992a156abbcaf7f1cd36c77b08cc1fb7f97b6d283733` | https://apisidra.ibge.gov.br/values/t/9606/n1/all/n3/all/v/93/p/2022/c86/95251,2776,2777,2778,2779,2780/c2/4,5/c287/93070,93084,93085,93086,93087,93088,93089,93090,93091,93092,93093,93094,93095,93096,93097,93098,49108,49109,60040,60041,6653 |
 
 ### Derivado local de externos/ (parquet intermediário) — não é dado baixado
 
@@ -120,14 +138,14 @@ Total: 271 itens, 724 arquivos, 4,43 GB.
 | externos/parquet/saeb_2023_5EF.parquet | arquivo | 1 | 44884420 | 2026-10-20 |  | `39a1722cccd6d5834dffb0eadde13b087a4c940ce59f39603dd74f6ca3b9c764` |  |
 | externos/parquet/saeb_2023_9EF.parquet | arquivo | 1 | 45221276 | 2026-10-20 |  | `3a5f246a8c0c8dfb8c0dc02754745efc123062f46d4fc182dc01a8dcafe149b3` |  |
 
-### IBGE, POF 2017–2018, microdados (FTP) [URL exata a confirmar]
+### IBGE, POF 2017–2018, microdados (FTP) — URLs confirmadas em 15/12/2026 (r25; `insumos_externos.csv`)
 
 | Item | Tipo | Arquivos | Bytes | Data local | Versão | SHA-256 | URL |
 |---|---|---|---|---|---|---|---|
-| externos/pof_2017_18/Dados_20230713.zip | arquivo | 1 | 146294013 | 2026-10-20 | 20230713 | `f5b71f85452345e6e82caee15c70578c948981d8a8e5f99bd90ec60fac5b7932` |  |
-| externos/pof_2017_18/Documentacao_20230713.zip | arquivo | 1 | 5203471 | 2026-10-20 | 20230713 | `cbb075d2a8b986f0ddbe4800b09f972139d1d757dc3f3d373c76e9432048d755` |  |
-| externos/pof_2017_18/Programas_de_Leitura_20230713.zip | arquivo | 1 | 6702 | 2026-10-20 | 20230713 | `5449c6c85c6294d85173ae56557cf3e171e1379a35525b9a6ed3767c57d9a080` |  |
-| externos/pof_2017_18/Tradutores_20230713.zip | arquivo | 1 | 469982 | 2026-10-20 | 20230713 | `7589e60701db494e70af87a98459904df7f70adef8d3be1de05ed54b0610d430` |  |
+| externos/pof_2017_18/Dados_20230713.zip | arquivo | 1 | 146294013 | 2026-10-20 | 20230713 | `f5b71f85452345e6e82caee15c70578c948981d8a8e5f99bd90ec60fac5b7932` | https://ftp.ibge.gov.br/Orcamentos_Familiares/Pesquisa_de_Orcamentos_Familiares_2017_2018/Microdados/Dados_20230713.zip |
+| externos/pof_2017_18/Documentacao_20230713.zip | arquivo | 1 | 5203471 | 2026-10-20 | 20230713 | `cbb075d2a8b986f0ddbe4800b09f972139d1d757dc3f3d373c76e9432048d755` | https://ftp.ibge.gov.br/Orcamentos_Familiares/Pesquisa_de_Orcamentos_Familiares_2017_2018/Microdados/Documentacao_20230713.zip |
+| externos/pof_2017_18/Programas_de_Leitura_20230713.zip | arquivo | 1 | 6702 | 2026-10-20 | 20230713 | `5449c6c85c6294d85173ae56557cf3e171e1379a35525b9a6ed3767c57d9a080` | https://ftp.ibge.gov.br/Orcamentos_Familiares/Pesquisa_de_Orcamentos_Familiares_2017_2018/Microdados/Programas_de_Leitura_20230713.zip |
+| externos/pof_2017_18/Tradutores_20230713.zip | arquivo | 1 | 469982 | 2026-10-20 | 20230713 | `7589e60701db494e70af87a98459904df7f70adef8d3be1de05ed54b0610d430` | https://ftp.ibge.gov.br/Orcamentos_Familiares/Pesquisa_de_Orcamentos_Familiares_2017_2018/Microdados/Tradutores_20230713.zip |
 
 ### Banco Mundial, API v2 (api.worldbank.org) — linhas_pobreza_ppc.py
 

@@ -3,6 +3,7 @@
 data/raw/*
 !data/raw/MANIFEST.md
 !data/raw/pnadc_zips.csv
+!data/raw/insumos_externos.csv
 
 # Python
 __pycache__/
