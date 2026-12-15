@@ -190,5 +190,19 @@ def escrever(pytest_txt: Path) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pytest", type=Path, required=True, help="arquivo com a saída de `python -m pytest -q`")
-    escrever(ap.parse_args().pytest)
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--pytest", type=Path, help="arquivo com a saída de `python -m pytest -q`")
+    g.add_argument("--rodar-pytest", action="store_true",
+                   help="roda `python -m pytest -q` e usa a saída (roteiro de reprodução; r25 A6)")
+    a = ap.parse_args()
+    if a.rodar_pytest:
+        import sys
+        import tempfile
+        r = subprocess.run([sys.executable, "-m", "pytest", "-q"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", cwd=Path(__file__).resolve().parents[2])
+        with tempfile.TemporaryDirectory() as tmp:
+            saida = Path(tmp) / "pytest.txt"
+            saida.write_text(r.stdout + r.stderr, encoding="utf-8")
+            escrever(saida)
+    else:
+        escrever(a.pytest)

@@ -4,7 +4,8 @@ O principal (r8_f6_hb0.py) lê o Censo em pandas; aqui cada CSV é extraído par
 com a concordância calculada por GROUP BY domicílio (o principal usa mapeamento em pandas). PNADC também em SQL.
 Saída: docs/auditoria/r8_f6_verif_hb0.csv.
 
-Uso: .venv/Scripts/python.exe -X utf8 -m src.auditoria.r8_f6_hb0_verif <pasta_temporaria>
+Uso: .venv/Scripts/python.exe -X utf8 -m src.auditoria.r8_f6_hb0_verif [pasta_temporaria]
+(sem a pasta, usa uma temporária que é apagada no fim)
 """
 from __future__ import annotations
 
@@ -83,4 +84,9 @@ def main(tmp: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    if len(sys.argv) > 1:
+        main(Path(sys.argv[1]))
+    else:  # sem argumento, pasta temporária própria (roteiro de reprodução; r25 A6)
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            main(Path(tmp))

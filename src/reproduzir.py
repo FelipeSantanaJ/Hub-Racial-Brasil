@@ -50,8 +50,6 @@ P = Passo
 ETAPAS: tuple[Etapa, ...] = (
     Etapa(1, "Microdados PNAD Contínua (FTP do IBGE)", (
         P("ingestion.extrator_pnadc", (), (), "trimestral 2012T1–2026T2 (teto da série; --ate muda)"),
-        P("ingestion.extrator_pnadc", ("--pesos-replicados",), (),
-          "V1028001–200 → pnadc_extraido_v2/pesos_replicados (IC da C1, réplicas da Fase R)"),
         P("ingestion.extrator_pnadc_visita_anual", (), (), "anual, Visita 1"),
         P("ingestion.extrator_pnadc_visita_anual", ("--visita", "5", "--anos", "2020", "2021"), ()),
         P("ingestion.pnadc_visita1_replicados", ("--anos", "2019", "2024"), ()),
@@ -103,7 +101,8 @@ ETAPAS: tuple[Etapa, ...] = (
     )),
     Etapa(6, "Auditoria do Rumo ao 8 (Fases 1–6)", (
         P("auditoria.r8_quebra", (), (), "R8.1.3"), P("auditoria.r8_registro", (), (), "R8.1.4"),
-        P("auditoria.r8_replicados", ("extrair", "2012", "1", "2019", "4", "2026", "2"), ()),
+        P("auditoria.r8_replicados", ("extrair", "2012", "1", "2019", "4", "2025", "2", "2026", "2"), (),
+          "V1028001–200 → pesos_replicados; 2025T2 é da EF1 e da Fase R (r25 A5)"),
         P("auditoria.r8_replicados", ("comparar", "2012", "1", "2019", "4", "2026", "2"), ()),
         P("auditoria.r8_f2_series", ("tudo",), ()), P("auditoria.r8_f2_renda", ("tudo",), ()),
         P("auditoria.r8_f2_painel", ("tudo",), ()), P("auditoria.r8_f2_indigena", ("tudo",), ()),
@@ -111,8 +110,7 @@ ETAPAS: tuple[Etapa, ...] = (
         P("auditoria.r8_f2_c1", (), (), "C1: faixa e cenários da manchete"),
         P("auditoria.r8_f211_regime", ("tudo",), ()), P("auditoria.r8_f211_verif", (), ()),
         P("auditoria.r8_f2_verif", (), ()), P("auditoria.r8_f2_relatorio"),
-        P("auditoria.r8_f3_supressao_inventario"), P("auditoria.r8_f3_regenera_supressao", (), ()),
-        P("auditoria.r8_f3_supressao_antes_depois", (), (), "precisa da cópia _legado/pre_supressao_fase3"),
+        P("auditoria.r8_f3_supressao_inventario"),
         P("auditoria.r8_f3_ppml", (), ()), P("auditoria.r8_f3_pretrat", (), ()),
         P("auditoria.r8_f3_d44", (), ()), P("auditoria.r8_f3_h42", (), ()),
         P("auditoria.r8_f3_i1", (), ()), P("auditoria.r8_f3_pof", ("--correspondencia",), ()),
@@ -136,7 +134,6 @@ ETAPAS: tuple[Etapa, ...] = (
         P("auditoria.r8_f8_c5_t4", ("--classificar",)), P("auditoria.r8_f8_c5_t4"),
         P("auditoria.r8_f8_c5_t3", (), (), "", sem_m=True),
         P("auditoria.r8_f8_status"), P("auditoria.r8_f8_decisoes"), P("auditoria.r8_f8_changelog"),
-        P("auditoria.r8_f8_estado_atual"), P("auditoria.r8_f8_relatorio"),
         P("auditoria.checagem_parquets"), P("auditoria.inventario_parquets"),
     )),
     Etapa(8, "Fase R e Roteiro 2", (
@@ -189,6 +186,14 @@ FERRAMENTAS = {
     "auditoria.r8_theil_defs": "R8.1.6: venv da reimplementação",
     "auditoria.r8_f8_d76_a6": "antes/depois do Desvio 76 (pasta com os parquets anteriores como argumento)",
     "auditoria.r8_f8_lint": "lint de frases proibidas; roda no pytest (tests/test_frases_proibidas.py)",
+    "auditoria.r8_f3_regenera_supressao": "regeneração pontual da Fase 3; exige árvore limpa (regra 13); os blocos "
+                                          "que ela chama já estão nas etapas 3 e 4 (r25 A6)",
+    "auditoria.r8_f3_supressao_antes_depois": "registro da Fase 3: compara com _legado/pre_supressao_fase3, fora do "
+                                              "git (r25 A6)",
+    "auditoria.r8_f8_estado_atual": "registro da Fase 8: âncoras no README de então; o README foi revisto na R2.4 "
+                                    "(r25 A6)",
+    "auditoria.r8_f8_relatorio": "registro da Fase 8: rodar hoje reescreve commits e testes da fase; --pytest <arquivo> "
+                                 "ou --rodar-pytest (r25 A6)",
 }
 
 
