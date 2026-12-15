@@ -11,7 +11,9 @@ Passos (ficha IR1, §5):
     todas as faixas (último cruzamento de θ por 1). Sensibilidades: junção fixa em P90 e P95.
  3. Pesos acima da junção × θ da faixa; abaixo, reescalados para manter a população.
  4. Acima do máximo da PNADC, observações sintéticas com renda do IRPF (≤ 200 grupos de massa igual) e raça
-    por S0 (composição dos 0,1% mais ricos da PNADC no ano), S1 (todos brancos) ou S2 (todos negros).
+    por S0 (composição dos 0,1% mais ricos da PNADC no ano), S1 (todos brancos) ou S2 (todos negros); S3a/S3b
+    (Desvio IR1-6): composição da faixa acima de R$ 1,2 mi do painel do IRPF de 2026, "não informado" todo
+    branco / todo negro.
 Unidade principal: declaração = pessoa (titular). Sensibilidades: renda das conjuntas dividida pelo casal
 (como a SPE; só AC 2023–2024, que têm a contagem) e renda dividida entre titular e dependentes.
 Incerteza: Rao–Wu (mesmas 500 réplicas e semente da F2), correção refeita em cada réplica; Δ pareado.
@@ -197,8 +199,24 @@ def corrigir(y, w, rc, ir: DistIR, y_conf, junc="endogena", replace=True, y_rese
             "p_junc": float(cw[idx[j0]] / N), "theta": theta, "e": e, "j0": j0}
 
 
+CENARIOS = ("S0", "S1", "S2", "S3a", "S3b")
+_S3: dict[str, np.ndarray] = {}
+
+
+def composicao_s3() -> dict[str, np.ndarray]:
+    """Desvio IR1-6 (a): composição (branca, negra, outra) da faixa acima de R$ 1,2 mi do painel do IRPF, exercício
+    2026, fixa em todos os anos; "não informado" todo branco (S3a) ou todo negro (S3b). Sai de `ir1_s3_f1`."""
+    if not _S3:
+        d = pd.read_csv(AUD / "ir1_s3_f1_composicao.csv")
+        d = d[d.faixa == "Superior a R$ 1,2 mi"].set_index("S")
+        for S in ("S3a", "S3b"):
+            _S3[S] = d.loc[S, ["branca", "negra", "outra"]].to_numpy(float)
+    return _S3
+
+
 def combinado(y, rc, c, S="S0"):
-    comp = {"S0": c["comp_s0"], "S1": np.array([1.0, 0, 0]), "S2": np.array([0, 1.0, 0])}[S]
+    fixas = {"S1": np.array([1.0, 0, 0]), "S2": np.array([0, 1.0, 0])}
+    comp = c["comp_s0"] if S == "S0" else fixas[S] if S in fixas else composicao_s3()[S]
     ns = len(c["ys"])
     Y = np.concatenate([y if c.get("y_novo") is None else c["y_novo"]] + [c["ys"]] * 3)
     W = np.concatenate([c["wn"]] + [c["ws"] * comp[r] for r in range(3)])
@@ -297,7 +315,7 @@ def rodar_ano(ano, d, pool):
         b = colchetes(ano, med)
         ir = DistIR(b)
         cf = pool[med] if topo_racial(y, w, rc)[1] < 100 else None   # ficha §5: empilha 2017–2024 se n < 100
-        h = {S: np.empty(B_REP + 1) for S in ("sem", "S0", "S1", "S2")}
+        h = {S: np.empty(B_REP + 1) for S in ("sem",) + CENARIOS}
         junc = np.empty(B_REP + 1)
         reserva = np.zeros(B_REP + 1, bool)
         for r in range(B_REP + 1):
@@ -310,7 +328,7 @@ def rodar_ano(ano, d, pool):
                 c = corrigir(y, wr, rc, ir, LIMITE[ano], y_reserva=c0["y_junc"], comp_fixa=cf)
                 reserva[r] = True
             h["sem"][r] = hiato(y, wr, rc)
-            for S in ("S0", "S1", "S2"):
+            for S in CENARIOS:
                 h[S][r] = hiato(*combinado(y, rc, c, S))
             junc[r] = c["p_junc"]
             if r == 0:
@@ -367,7 +385,7 @@ def main() -> int:
     reps = {(r["medida"], r["ano"]): r["reps"] for r in res}
     res_ = {(r["medida"], r["ano"]): r["reserva"] for r in res}
     for r in res:
-        for S in ("S0", "S1", "S2"):
+        for S in CENARIOS:
             dl = r["reps"][S] - r["reps"]["sem"]
             linhas.append({"medida": r["medida"], "ano": r["ano"], "tipo": "nivel", "S": S,
                            "principal": r["ano"] in ANOS, "hiato_sem": r["reps"]["sem"][0],
@@ -375,7 +393,7 @@ def main() -> int:
                            "ep_corr": float(np.std(r["reps"][S][1:], ddof=1)), "reps_reserva": r["reps_reserva"],
                            "ep_delta_so_juncao_propria": float(np.std(dl[1:][~r["reserva"][1:]], ddof=1))})
     for med in MEDIDAS:
-        for S in ("S0", "S1", "S2"):
+        for S in CENARIOS:
             vs = reps[(med, 2017)]["sem"] - reps[(med, 2024)]["sem"]
             vc = reps[(med, 2017)][S] - reps[(med, 2024)][S]
             dl = vc - vs

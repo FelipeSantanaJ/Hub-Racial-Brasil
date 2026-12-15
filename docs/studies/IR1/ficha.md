@@ -159,6 +159,10 @@ Leituras:
   [VERIFICADO]
 - A SPE implica cerca de 108% em 2023; o IR1 dá 128%. A diferença está na média dos negros, e trocar o modo do
   replace não a reduz (F4). Provavelmente vem de baixo da junção. [HIPÓTESE]
+- S3 (Desvio IR1-6, painel do IRPF de 2026): com o "não informado" todo negro (S3b), o Δ de M1 fica entre
+  +14,5 e +25,2 p.p. (IC inferior ≥ 8,2) e o de M2 entre +3,1 e +9,7 (IC inferior ≥ 0,3); com ele todo branco (S3a),
+  M1 +39,7 a +68,6. O Δ negativo do S2 fica fora do intervalo do painel. Variação 2017→2024: M1 +2,8 a +10,0,
+  M2 +4,9 a +6,6, ICs cruzam 0 (exceto M2 S3b, [0,7; 12,5]). Descritivo (`ir1_s3_f2.md`). [VERIFICADO]
 
 | Saída | Arquivo | `se_metodo` | Commit |
 |---|---|---|---|
@@ -169,14 +173,16 @@ Leituras:
 
 ## 11. Afirmações permitidas
 
-> **Proposta em 11/12/2026 (F4); aprovada pelo Felipe em 11/12/2026 ("aprovado a §11").** Nada disso muda o indicador principal do hub.
+> **Proposta em 11/12/2026 (F4); aprovada pelo Felipe em 11/12/2026 ("aprovado a §11"); ressalva trocada pelo S3 em 15/12/2026 ("aprovado a troca da ressalva da §11").** Nada disso muda o indicador principal do hub.
 
 - Somando os dados do Imposto de Renda à PNADC, com o método usado pela Fazenda, a renda média anual de adultos
   brancos supera a de adultos negros em 107% a 141% entre 2017 e 2024. Só com a PNADC, a diferença é de 71% a 94%.
   O cálculo supõe que os mais ricos que a pesquisa não alcança têm a composição racial do 0,1% mais rico que ela
   alcança (cerca de 80% a 89% brancos).
 - Ressalva obrigatória na mesma tela: o resultado depende da raça suposta para os mais ricos que a pesquisa não
-  vê. Se fossem todos negros, a diferença corrigida ficaria entre 47% e 98%. Renda anual de todas as fontes,
+  vê. Com a raça declarada no painel do IRPF de 2026 (metade dos declarantes de renda acima de R$ 1,2 milhão não
+  informa), a diferença corrigida fica entre 86% e 119% se todos os que não informaram forem negros, e entre 112%
+  e 143% se forem brancos: acima dos 71% a 94% só com a PNADC nos dois casos. Renda anual de todas as fontes,
   adultos de 18 anos ou mais; não é o indicador trimestral do hub. Para 2023, a Fazenda publica números que dão
   cerca de 108%; a diferença não está explicada.
 - Com a correção, não dá para dizer se a queda da diferença entre 2017 e 2024 foi maior ou menor do que a PNADC
@@ -199,9 +205,12 @@ Leituras:
 | 2026-12-11 | Claude Code | IR1-4 e IR1-5 aprovados; F3 feita (`docs/auditoria/ir1_f3.md`): validação (ii) passa; nível "mexe" (M1 +35 a +57 p.p., M2 +6 a +12); queda 2017→2024 inconclusiva; H4 confirmada no nível |
 | 2026-12-11 | Claude Code | F4: replace por posto testado (não explica a diferença com a SPE; `docs/auditoria/ir1_f4.md`); §10 preenchida; §11 proposta |
 | 2026-12-11 | Claude Code | §11 aprovada pelo Felipe |
+| 2026-12-15 | Claude Code | S3: painel do IRPF coletado pela API pública (`ir1_s3_f1.md`); Desvio IR1-6 (a) aprovado; F2 do S3 |
+| 2026-12-15 | Claude Code | S3 F2 feita (`ir1_s3_f2.md`); ressalva da §11 trocada, aprovada pelo Felipe |
 
 ## 14. Decisões do Felipe
 
+- 15/12/2026: "aprovado a opção (a), pode seguir com a F2" — **Desvio IR1-6** (a). O painel do IRPF com raça/cor só tem o exercício 2026 (AC 2025) e 4 faixas de rendimento total (`docs/auditoria/ir1_s3_f1.md`). O S3 usa, nos sintéticos de **todos os anos** (2017–2024, M1 e M2), a composição fixa da faixa **acima de R$ 1,2 mi**, em dois limites: "não informado" todo branco (S3a) e todo negro (S3b). Descritivo, fora da família FDR, como S1/S2.
 - 11/12/2026: "aprovado o IR1-5, pode seguir" — **Desvio IR1-5** aprovado (fixado antes de rodar o bootstrap completo). Em algumas réplicas Rao–Wu de **M2** (0 a 70 de 500, por ano; M1 nenhuma), θ < 1 na última faixa e a regra da junção endógena não acha ponto. Regra: nessas réplicas, usar a junção da estimativa pontual do mesmo ano e medida; publicar quantas réplicas usaram isso e, como conferência, o EP só com as réplicas que tiveram junção própria.
 
 - 11/12/2026: "aprovado a recomendação, pode seguir com a F3" — **Desvio IR1-3** (a): "a correção **não mexe**"

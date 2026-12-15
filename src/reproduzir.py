@@ -163,9 +163,11 @@ ETAPAS: tuple[Etapa, ...] = (
     Etapa(9, "IR1 — PNADC × IRPF (topo corrigido)", (
         P("ingestion.receita_irpf", (), ("curl",), "planilhas de centis e Grandes Números, AC 2017–2024"),
         P("ingestion.receita_irpf", ("--parquet",), ()),
+        P("ingestion.receita_painel_irpf", (), ("curl",), "painel do IRPF com raça/cor (S3; API pública do Power BI)"),
         P("ingestion.manifest", ("receita",), (), "seção do IRPF no MANIFEST, dos _fonte.json do download"),
         P("auditoria.ir1_f1_validacao", (), (), "F1: consistência dos centis e validação (i) da ficha IR1"),
         P("auditoria.ir1_f2_pnadc", (), (), "F2: renda anual da PNADC, validação (iii) e EMD"),
+        P("auditoria.ir1_s3_f1", (), (), "S3: conferência do painel e composição racial do topo (Desvio IR1-6)"),
         P("auditoria.ir1_f3_bfm", (), (), "F3: correção BFM, validação (ii), hiato corrigido e Δ"),
         P("auditoria.ir3_ir4_topo", (), (), "IR3/IR4: alíquota efetiva e capital × trabalho no hiato corrigido"),
         P("auditoria.ir2_reforma", (), (), "IR2: reforma do IRPF de 2026 por raça (alívio, imposto mínimo, hiato)"),
