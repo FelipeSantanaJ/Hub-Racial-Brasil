@@ -77,12 +77,14 @@ IR4 F1 (12/12/2026, `docs/auditoria/ir3_ir4_f1.md`, `ir3_ir4_resultados.csv`), S
 - Sócio ME/EPP como trabalho: 52%–62%, IC cruza 50% em 2017 e 2022.
 - H3: 2024 − 2017 = +13,0 p.p. [4,2; 21,7], inconclusiva.
 - S2: Δ do IR1 ≈ 0, fração não definida.
+- S3 (Desvio IR4-2, painel do IRPF de 2026): S3a 59,7% a 73,8% (IC acima de 50% todos os anos); S3b 46,2% a 62,5%, IC cruza 50% em 2017–2023. Variação 2024 − 2017 inconclusiva nos dois (`docs/auditoria/ir34_s3.md`).
 
 ## 11. Afirmações permitidas
 
-*Aprovadas em 12/12/2026:*
-- "Entre 59% e 72% do hiato racial que a correção pelo IR revela vem da renda de capital do centil, se o topo que
-  falta tem a composição racial do 0,1% mais rico da PNADC."
+*Aprovadas em 12/12/2026; trocada pelo S3 em 15/12/2026 ("aprovado a troca da §11 do IR3 e IR4"):*
+- "Se o topo que falta tem a composição racial do 0,1% mais rico da PNADC, ou a do painel do IRPF com o 'não
+  informado' branco, entre 59% e 74% do hiato que a correção pelo IR revela vem da renda de capital do centil. Com o
+  'não informado' negro, fica entre 46% e 62,5% e só em 2024 passa de 50% com segurança."
 - "Não dá para afirmar que essa parte cresceu de 2017 a 2024."
 
 ## 12. Afirmações proibidas
@@ -96,9 +98,12 @@ IR4 F1 (12/12/2026, `docs/auditoria/ir3_ir4_f1.md`, `ir3_ir4_resultados.csv`), S
 | 2026-12-11 | Claude Code | criação (seções 1–9), sem dado novo aberto |
 | 2026-12-11 | Claude Code | F1: validação falha; Desvio IR4-1 proposto, nada por raça calculado para leitura |
 | 2026-12-12 | Claude Code | Desvio IR4-1 (a) aprovado; validação passa; bootstrap completo; §10 preenchida, §11 proposta |
+| 2026-12-15 | Claude Code | Desvio IR4-2 aprovado; S3a/S3b rodados (`docs/auditoria/ir34_s3.md`); troca da §11 proposta |
 
 ## 14. Decisões do Felipe
 
 - 11/12/2026: "aprovado, pode seguir com a F1 do IR3 e IR4" — seções 1–9 aprovadas como redigidas; ordem IR3+IR4 → IR2 → IR5; patrimônio fora.
 - **Desvio IR4-1 (a) (proposto em 11/12/2026; aprovado em 12/12/2026: "aprovado os dois desvios, pode rodar o completo").** A soma das partes da RB3 não bate com a RB3: explode nos centis de RB3 ≈ 0 e passa de 103% a 114% em 2022–2024 (2017–2019: 98,6%–100%). Proposta: fração de capital ÷ soma das partes; validação do c50 para cima, com a diferença de 2022–2024 declarada (`docs/auditoria/ir3_ir4_f1.md`).
 - 12/12/2026: "aprovado, pode seguir com a F1 do IR2" — Desvio IR4-1 (a), resultados da F1 (§10) e afirmações da §11 aprovados.
+- **Desvio IR4-2 (proposto em 15/12/2026; aprovado em 15/12/2026: "aprovado os desvios, pode rodar o completo").** Proposta: rodar o IR4 também em S3a e S3b (composição do topo pelo painel do IRPF de 2026, Desvio IR1-6 (a), "não informado" todo branco ou todo negro), só trocando a lista de cenários em `ir3_ir4_topo.py` por `bfm.CENARIOS`. S0 continua principal; validação, decisões (FDR e regras) e afirmações do S0 não mudam; S0–S2 devem sair iguais byte a byte. S3a/S3b entram como sensibilidade descritiva, com as mesmas regras de decisão aplicadas só para leitura. Fixado antes de ver os números: se em S3a ou S3b o IC da fração de capital cruzar 50%, proponho trocar a §11 (hoje condicionada à composição do 0,1% mais rico da PNADC); senão, a §11 troca a condição pela faixa S3a–S3b. Limite herdado do IR1-6: composição de 2026 fixa em todos os anos.
+- 15/12/2026: "aprovado a troca da §11 do IR3 e IR4" — §11 trocada pelo texto do S3 (`docs/auditoria/ir34_s3.md`).
