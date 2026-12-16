@@ -193,7 +193,7 @@ def main() -> int:
             except ValueError:
                 c = bfm.corrigir(y, wr, rc, ir, bfm.LIMITE[ANO], y_reserva=c0["y_junc"])
         linha = {"rep": r}
-        for S in ("S0", "S1", "S2"):
+        for S in bfm.CENARIOS:  # Desvio IR2-3: + S3a/S3b
             for k, x in medidas(y, wr, rc, c, S, pes, cv, fdiv, tau).items():
                 linha[f"{S}_{k}"] = x
         if r == 0:
@@ -210,7 +210,8 @@ def main() -> int:
     for col in rp.columns[1:]:
         v = rp[col].to_numpy()
         ep = float(np.std(v[1:], ddof=1))
-        res.append({"cenario": col[:2], "medida": col[3:], "estimativa": v[0], "ep": ep,
+        cen, med = col.split("_", 1)
+        res.append({"cenario": cen, "medida": med, "estimativa": v[0], "ep": ep,
                     "ic_inf": v[0] - 1.96 * ep, "ic_sup": v[0] + 1.96 * ep})
     res = pd.DataFrame(res)
     m = (res.cenario == "S0") & (res.medida == "dif_part_negra")

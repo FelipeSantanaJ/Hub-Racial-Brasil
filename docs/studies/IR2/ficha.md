@@ -95,14 +95,16 @@ IR2 F1 (12/12/2026, `docs/auditoria/ir2_f1.md`, `ir2_resultados.csv`), PNADC 202
 - Imposto mínimo (calibrado a R$ 25,22 bi): 80,2% [72,1; 88,4] sobre brancos em S0 (S1 96%, S2 19%). H3 confirmada
   pela estimativa pontual.
 - Hiato de renda líquida: −0,71 p.p. [−1,08; −0,35] em S0 (S1 −1,34; S2 +1,09). H4 inconclusiva.
+- S3 (Desvio IR2-3, painel do IRPF de 2026): alívio igual ao S0; imposto mínimo sobre brancos 91,6% (S3a) e 54,4% (S3b); Δ hiato líquido −1,18 (S3a) e +0,18 p.p. (S3b) (`docs/auditoria/ir2_s3.md`).
 
 ## 11. Afirmações permitidas
 
-*Aprovadas em 12/12/2026:*
+*Aprovadas em 12/12/2026; 2ª frase trocada pelo S3 em 16/12/2026 ("aprovado a troca da §11 do IR2"):*
 - "Pela regra de 2026, cerca de 39% do alívio do IRPF vai para pessoas negras, que são 55% dos adultos: a parte
   delas no alívio acompanha a parte na renda, não na população, porque a maioria das pessoas negras já era isenta."
 - "Se o topo que a pesquisa não vê tiver a composição racial do 0,1% mais rico da PNADC, cerca de 80% do imposto
-  mínimo recai sobre pessoas brancas."
+  mínimo recai sobre pessoas brancas; com a composição do painel do IRPF, fica entre 54% (com o 'não informado'
+  negro) e 92% (com ele branco)."
 - "O efeito da reforma sobre o hiato racial de renda líquida é pequeno, menos de 1,5 p.p., e o sinal depende da
   raça do topo que falta."
 
@@ -118,9 +120,12 @@ IR2 F1 (12/12/2026, `docs/auditoria/ir2_f1.md`, `ir2_resultados.csv`), PNADC 202
 | 2026-12-11 | Claude Code | criação (seções 1–9), sem dado novo aberto |
 | 2026-12-12 | Claude Code | F1: parâmetros conferidos na lei; validação falha (beneficiários +34%, imposto mínimo); Desvios IR2-1 e IR2-2 propostos |
 | 2026-12-12 | Claude Code | Desvios IR2-1 (a) e IR2-2 (a) aprovados; validação passa; 500 réplicas; §10 preenchida, §11 proposta |
+| 2026-12-16 | Claude Code | Desvio IR2-3 aprovado; S3a/S3b rodados (`docs/auditoria/ir2_s3.md`); troca da §11 proposta |
 
 ## 14. Decisões do Felipe
 
 - 11/12/2026: "aprovado, pode seguir com a F1 do IR3 e IR4" — seções 1–9 aprovadas como redigidas; ordem IR3+IR4 → IR2 → IR5; patrimônio fora.
 - **Desvios IR2-1 (a) e IR2-2 (a) (propostos em 12/12/2026; aprovados em 12/12/2026: "aprovado os dois desvios, pode rodar o completo").** Validação falha: beneficiários +34% com o IPCA (−0,5% sem); pagantes do imposto mínimo +37% a +86% e arrecadação −43% a +144% conforme a alíquota efetiva da empresa no redutor, que não tem dado. Propostas: renda em R$ de 2024 (IPCA como sensibilidade) e τ_PJ calibrado à arrecadação oficial (`docs/auditoria/ir2_f1.md`).
 - 12/12/2026: "aprovado, pode seguir com a F1 do IR5" — resultados da F1 (§10) e afirmações da §11 aprovados.
+- **Desvio IR2-3 (proposto em 15/12/2026; aprovado em 16/12/2026: "aprovado o desvio, pode rodar o completo").** Proposta: rodar o IR2 também em S3a e S3b (composição racial do topo pelo painel do IRPF de 2026, Desvio IR1-6 (a), "não informado" todo branco ou todo negro; composição do exercício 2026 aplicada à PNADC 2024), trocando a lista de cenários em `ir2_reforma.py` por `bfm.CENARIOS` e o corte do nome da coluna (`col[:2]`/`col[3:]`, que só serve a nomes de 2 letras) por divisão no primeiro "_". S0 continua principal; τ_PJ calibrado no S0, validação, decisões e sensibilidades não mudam; S0–S2 devem sair iguais byte a byte. S3a/S3b entram como sensibilidade descritiva. Fixado antes de ver os números: (i) imposto mínimo sobre brancos — a §11 troca a condição "composição do 0,1% mais rico da PNADC" pela faixa S3a–S3b; se S3b ficar abaixo de 75%, proponho dizer que H3 depende do "não informado"; (ii) alívio — se em S3a ou S3b a diferença negra sair da decisão H2, proponho ressalva; (iii) hiato líquido — se S3a ou S3b passar de 1,5 p.p. em módulo, proponho trocar o "menos de 1,5 p.p." da §11.
+- 16/12/2026: "aprovado a troca da §11 do IR2" — 2ª frase da §11 trocada pelo texto do S3 (`docs/auditoria/ir2_s3.md`).
