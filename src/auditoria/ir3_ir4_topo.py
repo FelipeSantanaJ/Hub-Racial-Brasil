@@ -1,6 +1,6 @@
 """IR3 (alíquota efetiva de IRPF por raça) e IR4 (trabalho × capital no Δ do IR1), F1.
 
-Ambos usam a PNADC corrigida do IR1 (M1, adultos 18+, Tabela IV/RB3, unidade titular, S0/S1/S2) e curvas por posto
+Ambos usam a PNADC corrigida do IR1 (M1, adultos 18+, Tabela IV/RB3, unidade titular, S0/S1/S2; S3a/S3b pelos Desvios IR3-2/IR4-2) e curvas por posto
 da população adulta tiradas dos colchetes do IRPF (c1–c99, m1–m9, dm1–dm10):
   t(p) = Imposto Devido ÷ RB3 do colchete (IR3);  c(p) = renda de capital ÷ RB3 do colchete (IR4),
 interpoladas linearmente entre os pontos médios dos colchetes no posto; abaixo do primeiro colchete, 0; acima do
@@ -151,7 +151,7 @@ def rodar_ano(ano, nrep=B_REP):
             c0 = c
         h_sem = bfm.hiato(y, wr, rc)
         linha = {"rep": r}
-        for S in ("S0", "S1", "S2"):
+        for S in bfm.CENARIOS:  # Desvios IR3-2/IR4-2: + S3a/S3b
             for k, v in medidas(*amostra(y, wr, rc, c, S), cv, h_sem).items():
                 linha[f"{S}_{k}"] = v
         if r == 0:
@@ -213,7 +213,7 @@ def main() -> int:
                              ("IR4", ok4, ["delta_cap", "frac_cap", "delta_cap_socio_trab", "frac_cap_socio_trab"])):
         if not ok:
             continue
-        for S in ("S0", "S1", "S2"):
+        for S in bfm.CENARIOS:
             for col in cols:
                 rs = resumo(reps, f"{S}_{col}", ANOS)
                 for _, x in rs.iterrows():
