@@ -4,6 +4,8 @@ Para cada região e ano com centis do IRPF por UF (AC 2022–2024; Tabela IV/RB3
 soma das distribuições das suas UFs (cada UF interpolada como no IR1, `DistIR`); a correção do IR1 (`corrigir`, junção
 endógena, replace) é feita só com os adultos da PNADC residentes na região. S0 da região: composição racial do 0,1%
 mais rico dela; com n < 100, empilha 2022–2024; se ainda < 100, usa o S0 nacional do ano (ficha §5).
+S3a/S3b (Desvio IR5-2): composição da faixa acima de R$ 1,2 mi do painel do IRPF na própria região, exercício 2026,
+fixa nos anos (`ir5_s3_f1`); o Brasil usa o S3 nacional do IR1. Sensibilidade descritiva; decisões só em S0.
 Rao–Wu, 500 réplicas, correção refeita; o Brasil corrigido entra em cada réplica para a diferença pareada.
 
 Validação (ficha §8) antes de qualquer número por raça: soma das UFs (com o exterior) = Brasil na Tabela IV —
@@ -120,7 +122,14 @@ def main() -> int:
     return rodar(dados)
 
 
+def composicao_s3_regiao() -> dict:
+    d = pd.read_csv(AUD / "ir5_s3_f1_composicao.csv").set_index(["regiao", "S"])
+    return {(r, S): d.loc[(nome, S), ["branca", "negra", "outra"]].to_numpy(float)
+            for r, nome in REGIOES.items() for S in ("S3a", "S3b")}
+
+
 def rodar(dados) -> int:
+    s3 = composicao_s3_regiao()
     prep = {ac: preparar_ano(ac) for ac in ANOS}
     # S0 por região: n do 0,1% mais rico; empilhamento 2022–2024; nacional se ainda < 100
     comp, regra = {}, {}
@@ -155,7 +164,7 @@ def rodar(dados) -> int:
                 cb = bfm.corrigir(y, wr, rc, ir_br, bfm.LIMITE[ac], y_reserva=c0["BR"]["y_junc"])
             c0.setdefault("BR", cb)
             linha["BR_sem"] = bfm.hiato(y, wr, rc)
-            for S in ("S0", "S1", "S2"):
+            for S in bfm.CENARIOS:
                 linha[f"BR_{S}"] = bfm.hiato(*bfm.combinado(y, rc, cb, S))
             for r in REGIOES:
                 m = reg == r
@@ -171,6 +180,8 @@ def rodar(dados) -> int:
                 linha[f"{r}_sem"] = bfm.hiato(yy, ww, rr)
                 for S in ("S0", "S1", "S2"):
                     linha[f"{r}_{S}"] = bfm.hiato(*bfm.combinado(yy, rr, c, S))
+                for S in ("S3a", "S3b"):     # composição da região, não a nacional que `combinado` usaria
+                    linha[f"{r}_{S}"] = bfm.hiato(*bfm.combinado(yy, rr, {**c, "comp_s0": s3[r, S]}, "S0"))
                 if rep == 0:
                     linha[f"{r}_p_junc"] = c["p_junc"]
                     linha[f"{r}_branca_s0"] = 100 * c["comp_s0"][0]
@@ -183,7 +194,7 @@ def rodar(dados) -> int:
         x = rp[rp.ano == ac]
         for g in ["BR"] + list(REGIOES):
             nome = "Brasil" if g == "BR" else REGIOES[g]
-            for S in ("S0", "S1", "S2"):
+            for S in bfm.CENARIOS:
                 v = (x[f"{g}_{S}"] - x[f"{g}_sem"]).to_numpy()
                 dv = v - (x[f"BR_{S}"] - x["BR_sem"]).to_numpy()
                 for med, vv in (("hiato_sem", x[f"{g}_sem"].to_numpy()), ("hiato_corrigido", x[f"{g}_{S}"].to_numpy()),
@@ -199,11 +210,13 @@ def rodar(dados) -> int:
                                 "p_junc": x[f"{g}_p_junc"].iloc[0] if g != "BR" else np.nan,
                                 "branca_topo_s0": x[f"{g}_branca_s0"].iloc[0] if g != "BR" else np.nan})
         # H2: menor Δ entre Sul e Sudeste − maior Δ entre Norte e Nordeste
-        dS0 = {r: (x[f"{r}_S0"] - x[f"{r}_sem"]).to_numpy() for r in REGIOES}
-        h2 = np.minimum(dS0[3], dS0[4]) - np.maximum(dS0[1], dS0[2])
-        ep = float(np.std(h2[1:], ddof=1))
-        res.append({"ano": ac, "regiao": "Sul/Sudeste − Norte/Nordeste", "S": "S0", "medida": "h2_min_SSE_menos_max_NNE",
-                    "estimativa": h2[0], "ep": ep, "ic_inf": h2[0] - 1.96 * ep, "ic_sup": h2[0] + 1.96 * ep})
+        for S in ("S0", "S3a", "S3b"):
+            dS = {r: (x[f"{r}_{S}"] - x[f"{r}_sem"]).to_numpy() for r in REGIOES}
+            h2 = np.minimum(dS[3], dS[4]) - np.maximum(dS[1], dS[2])
+            ep = float(np.std(h2[1:], ddof=1))
+            res.append({"ano": ac, "regiao": "Sul/Sudeste − Norte/Nordeste", "S": S,
+                        "medida": "h2_min_SSE_menos_max_NNE", "estimativa": h2[0], "ep": ep,
+                        "ic_inf": h2[0] - 1.96 * ep, "ic_sup": h2[0] + 1.96 * ep})
     res = pd.DataFrame(res)
     m = (res.S == "S0") & (res.medida == "delta")
     q = bfm_bh(2 * norm.sf(np.abs(res.loc[m, "estimativa"] / res.loc[m, "ep"])))

@@ -171,6 +171,7 @@ ETAPAS: tuple[Etapa, ...] = (
         P("auditoria.ir1_f3_bfm", (), (), "F3: correção BFM, validação (ii), hiato corrigido e Δ"),
         P("auditoria.ir3_ir4_topo", (), (), "IR3/IR4: alíquota efetiva e capital × trabalho no hiato corrigido"),
         P("auditoria.ir2_reforma", (), (), "IR2: reforma do IRPF de 2026 por raça (alívio, imposto mínimo, hiato)"),
+        P("auditoria.ir5_s3_f1", (), (), "IR5, S3: composição racial do topo por região no painel (Desvio IR5-2)"),
         P("auditoria.ir5_regioes", (), (), "IR5: correção do topo pelo IRPF por grande região (AC 2022–2024)"),
     )),
 )

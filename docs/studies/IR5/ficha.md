@@ -72,15 +72,20 @@ Só 2022–2024, com o Desvio IR5-1. Detalhes em `docs/auditoria/ir5_f1.md` e `i
 - **H2 inconclusiva:** o menor Δ de Sul/Sudeste fica acima do maior Δ de Norte/Nordeste em 0,6, 9,2 e 8,3 p.p.,
   com todos os IC incluindo zero; em S2 a ordem se inverte.
 - O Centro-Oeste usa o S0 nacional (n=81 empilhado).
+- S3 por região (Desvio IR5-2, `docs/auditoria/ir5_s3.md`): em S3a, Δ de +29,6 a +77,3 p.p.; em S3b, de +8,5 a +23,2 fora do Sul e de −19,7 a −7,4 no Sul (muda de sinal). Norte e Nordeste em 2023 abaixo do Brasil só em S0 e S3a. H2: inconclusiva em S3a; em S3b a ordem se inverte.
 
 ## 11. Afirmações permitidas
 
-*Aprovadas em 13/12/2026:*
-- "Em S0, a correção do topo aumenta o hiato racial de renda em todas as regiões, de 16 a 60 p.p., entre 2022 e
-  2024."
-- "Em S0, em 2023, o aumento foi menor no Norte e no Nordeste do que no Brasil como um todo."
-- "Não dá para dizer que o efeito é maior no Sul e no Sudeste do que no Norte e no Nordeste: a ordem vai nessa
-  direção em S0, mas sem precisão, e se inverte em S2."
+*Aprovadas em 13/12/2026; trocadas pelo S3 por região em 16/12/2026 ("aprovado a troca da §11 do IR5"):*
+- "Em S0, a correção do topo aumenta o hiato racial de renda em todas as regiões, de 16 a 60 p.p., entre 2022 e 2024.
+  Com a composição racial do painel do IRPF em cada região, o aumento vai de 30 a 77 p.p. se o 'não informado' for
+  todo branco; se for todo negro, fica entre 8 e 23 p.p. fora do Sul (sem precisão no Norte em 2023 e no Centro-Oeste
+  em 2024), e no Sul o hiato diminui."
+- "Em 2023, o aumento foi menor no Norte e no Nordeste do que no Brasil como um todo em S0 e com o painel do IRPF se o
+  'não informado' for todo branco; se for todo negro, não dá para afirmar essa diferença."
+- "Não dá para dizer que o efeito é maior no Sul e no Sudeste do que no Norte e no Nordeste: em S0 a ordem vai nessa
+  direção, mas sem precisão; com o painel do IRPF, ela não aparece se o 'não informado' for todo branco e se inverte se
+  for todo negro, como em S2."
 
 ## 12. Afirmações proibidas
 
@@ -93,9 +98,18 @@ Só 2022–2024, com o Desvio IR5-1. Detalhes em `docs/auditoria/ir5_f1.md` e `i
 | 2026-12-11 | Claude Code | criação (seções 1–9), sem dado novo aberto |
 | 2026-12-12 | Claude Code | F1: centis por UF baixados (AC 2022–2024; 2017–2021 não existem); validação falha só nos 0,02% mais ricos; Desvio IR5-1 proposto, nada da PNADC calculado |
 | 2026-12-12 | Claude Code | Desvio IR5-1 (a) aplicado; validação passa; 500 réplicas; §10 preenchida e §11 proposta (H1 refutada em 2023, H2 inconclusiva) |
+| 2026-12-16 | Claude Code | Desvio IR5-2 (a) aprovado; painel coletado por região; S3a/S3b rodados (`docs/auditoria/ir5_s3.md`); troca da §11 proposta |
 
 ## 14. Decisões do Felipe
 
 - 11/12/2026: "aprovado, pode seguir com a F1 do IR3 e IR4" — seções 1–9 aprovadas como redigidas; ordem IR3+IR4 → IR2 → IR5; patrimônio fora.
 - **Desvio IR5-1 (proposto e aprovado em 12/12/2026, opção a).** Soma das UFs = Brasil passa nos totais e até o dm8; falha nos dm9–dm10 (pessoas −0,6% a −3,1%; RB3 −0,66% em 2023). Proposta: ±0,5% até o dm8 e ±5% (pessoas) / ±1% (renda) nos dm9–dm10, declarado (`docs/auditoria/ir5_f1.md`). Anos: só 2022–2024.
 - 13/12/2026: "aprovado os resultados e a §11 do IR5" — §10 e §11 aprovadas como redigidas.
+- **Desvio IR5-2 (proposto em 16/12/2026; opção (a) aprovada em 16/12/2026: "aprovado o desvio IR5-2, pode rodar o completo").** O painel do IRPF abre por região e cruza com raça/cor e faixa de rendimento total (consulta de 16/12/2026; a soma das regiões no exercício 2026 = Brasil, 42.349.111 declarantes).
+  - **Proposta (a), recomendada:** rodar o IR5 também em S3a e S3b com a composição racial da faixa acima de R$ 1,2 mi **da própria região** ("não informado" todo branco ou todo negro, a mesma suposição em todas as regiões), exercício 2026, fixa em 2022–2024. O Brasil de comparação usa o S3 nacional do Desvio IR1-6. Alternativas: (b) composição nacional em todas as regiões; (c) não fazer.
+  - **Dado novo:** coleta por região em `receita_painel_irpf.py`, com a contagem do próprio painel (`qtd_Contribuintes_Minino9`, que protege células com menos de 10), `_fonte.json` e MANIFEST. Conferência antes de rodar: soma das regiões (com o exterior) = coleta nacional por raça × faixa, com folga só do arredondamento das células pequenas; se falhar, para. Declarantes do exterior ficam fora das regiões.
+  - **Não muda:** S0 principal, validação e decisões do S0; S0–S2 devem sair iguais às de antes. S3a/S3b são sensibilidade descritiva.
+  - **Já visto ao propor:** a composição racial por região no painel. **Não visto:** nenhum hiato regional em S3.
+  - **Regras fixadas antes dos hiatos:** (i) 1ª frase da §11: ganha a faixa S3a–S3b; se alguma região × ano deixar de "mexer" (IC do Δ incluindo 0 ou |Δ| < 2 p.p.), a frase diz quais. (ii) 2ª frase (Norte e Nordeste em 2023): só fica sem ressalva se o Δ das duas regiões seguir abaixo do nacional além de 10 p.p. (IC) em S3a e em S3b. (iii) 3ª frase (H2): só muda se o IC da diferença Sul/Sudeste − Norte/Nordeste excluir 0 nos três anos; nos dois cenários, proponho H2 sustentada com o painel; num só, H2 depende do "não informado"; senão, segue inconclusiva.
+  - **Limites:** raça só no exercício 2026; corte de R$ 1,2 mi igual em todo o país, embora o topo que falta possa começar abaixo disso em regiões mais pobres; região do domicílio fiscal, não da residência; 45% a 57% de "não informado" por região.
+- 16/12/2026: "aprovado a troca da §11 do IR5" — as 3 frases da §11 trocadas pelo texto do S3 por região (`docs/auditoria/ir5_s3.md`).

@@ -1,0 +1,25 @@
+raca_cor,faixa,soma_regioes,ok
+Amarela,0 a R$ 200 mil,237992,True
+Amarela,R$ 200 mil a R$ 600 mil,61088,True
+Amarela,"R$ 600 mil a R$ 1,2 mi",11961,True
+Amarela,"Superior a R$ 1,2 mi",5032,True
+Branca,0 a R$ 200 mil,10908292,True
+Branca,R$ 200 mil a R$ 600 mil,2119516,True
+Branca,"R$ 600 mil a R$ 1,2 mi",383547,True
+Branca,"Superior a R$ 1,2 mi",207408,True
+Indígena,0 a R$ 200 mil,43791,True
+Indígena,R$ 200 mil a R$ 600 mil,3276,True
+Indígena,"R$ 600 mil a R$ 1,2 mi",339,True
+Indígena,"Superior a R$ 1,2 mi",119,True
+Não Informado,0 a R$ 200 mil,18216803,True
+Não Informado,R$ 200 mil a R$ 600 mil,2140335,True
+Não Informado,"R$ 600 mil a R$ 1,2 mi",353881,True
+Não Informado,"Superior a R$ 1,2 mi",217709,True
+Parda,0 a R$ 200 mil,5477881,True
+Parda,R$ 200 mil a R$ 600 mil,583675,True
+Parda,"R$ 600 mil a R$ 1,2 mi",57759,True
+Parda,"Superior a R$ 1,2 mi",18123,True
+Preta,0 a R$ 200 mil,1195477,True
+Preta,R$ 200 mil a R$ 600 mil,97496,True
+Preta,"R$ 600 mil a R$ 1,2 mi",6239,True
+Preta,"Superior a R$ 1,2 mi",1395,True
