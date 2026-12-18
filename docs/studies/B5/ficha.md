@@ -79,10 +79,39 @@ de desocupação, com tendência, dummy 2020–21 e trimestre (IC 95% EWC):
 crise); a associação não passa no critério dos três métodos. H3 refutada para P4. Desocupação e tendência juntas
 explicam 75% da variância de P4; sem a desocupação, 43%.
 
+**Atualização T3 (18/12/2026; desenho na §14, commit 98c23a2).** `docs/auditoria/b5_t3_desenho.csv` e
+`b5_t3_canais.csv` (`src/auditoria/b5_t3_desenho.py`). Conferências: B5-1, B5-2 e B5-4 com diferença ≤ 1e-12; B5-3
+(D2 ÷ D) de 1,00 a 1,01. O erro de desenho (covariância entre trimestres e erro na
+desocupação) é maior que o da EWC nas 6 séries, e o IC conservador passa a ser o de desenho:
+
+| População | Comparação | Coeficiente | IC EWC (§10) | IC conservador | EP desenho ÷ EP EWC | EMD conservador | p BH conservador | Confiável (4 critérios)? |
+|---|---|---|---|---|---|---|---|---|
+| P1 | Branca × Negra | +0,60 | 0,20 a 1,00 | −0,10 a 1,30 | 2,3 | 1,00 | 0,137 | não |
+| P1 | homens | +0,56 | 0,08 a 1,05 | −0,23 a 1,36 | 2,1 | 1,14 | 0,165 | não |
+| P1 | mulheres | +0,56 | 0,19 a 0,93 | −0,14 a 1,26 | 2,5 | 0,99 | 0,137 | não |
+| P4 | Branca × Negra | +1,58 | 1,06 a 2,11 | 0,78 a 2,39 | 2,0 | 1,15 | 0,003 | sim |
+| P4 | homens | +1,62 | 0,89 a 2,35 | 0,74 a 2,49 | 1,6 | 1,25 | 0,005 | sim |
+| P4 | mulheres | +1,41 | 0,97 a 1,84 | 0,53 a 2,28 | 2,6 | 1,25 | 0,005 | sim |
+
+Atenuação pelo erro na desocupação: λ = 0,998 (acima de 0,9: sem correção). Canais em P4 (EP de desenho):
+
+| Comparação | L4 (P4, log-pontos ×100) | LE (inserção em P1) | L1 (renda em P1) | Fração do emprego |
+|---|---|---|---|---|
+| Branca × Negra | 0,87 (EP 0,22) | 0,52 (EP 0,05) | 0,35 (EP 0,21) | 60% |
+| homens | 0,89 (EP 0,24) | 0,56 (EP 0,05) | 0,32 (EP 0,23) | 64% |
+| mulheres | 0,76 (EP 0,24) | 0,43 (EP 0,07) | 0,33 (EP 0,21) | 56% |
+
+**Leitura das hipóteses após a T3.** H1 mantida: em P4 a associação exclui zero nos 4 critérios. Em P1 o IC
+conservador inclui zero nas 3 séries: sem associação detectada (EMD conservador 1,0). Pelo critério da §8, H2
+deixa de ser refutada (o IC passa a incluir zero), mas o sinal pontual segue positivo e não a apoia. Pela regra da §14.4 (fração do emprego entre 1/3 e 2/3), os dois canais contribuem; a parte da
+renda (L1), sozinha, não é distinguível de zero, e a do emprego (LE) é.
+
 ## 11. Afirmações permitidas
 
 - "Quando o desemprego sobe 1 ponto, o hiato de renda do trabalho entre todos os adultos brancos e negros sobe cerca
-  de 1,6 ponto (IC 95%: 1,1 a 2,1), descontada a tendência."
+  de 1,6 ponto (IC 95%: 0,8 a 2,4), descontada a tendência, com o erro amostral entre trimestres incluído. Cerca de
+  60% dessa associação vem da diferença de ocupação entre os grupos, e o resto da renda de quem segue ocupado."
+- Registro: até 17/12/2026 a frase citava o IC só da EWC (1,1 a 2,1); trocada pela T3 (§14).
 
 ## 12. Afirmações proibidas
 
@@ -95,6 +124,7 @@ explicam 75% da variância de P4; sem a desocupação, 43%.
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
 | 2026-12-17 | Claude Code | §14: adendo de desenho T3 (antes de rodar) |
+| 2026-12-18 | Claude Code | §10 atualização T3 e §11 com o IC conservador e os canais (aprovado pelo Felipe) |
 
 ## 14. Adendo de desenho T3 (17/12/2026), escrito antes de rodar
 

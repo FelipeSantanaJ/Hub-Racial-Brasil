@@ -66,7 +66,9 @@ def test_d82_frases_alinhadas_as_fichas():
         f"cresceu de {N['e1_freq1824_2012']} para {N['e1_freq1824']} p.p.",
         f"de {N['topo10_2012_sem']}% para {N['topo10_sem_rateio'].split(',')[0]}%, +{N['topo10_var_comparavel']} p.p.",
         f"razão {N['med_cine']}, Medicina pela CINE 0912; pelo nome do curso, a definição principal, a razão é {N['med_nome']}",
-        f"+{N['b5_coef']} p.p. por ponto de desocupação, IC {N['b5_lo']} a {N['b5_hi']}, descontada a tendência",
+        f"+{N['b5_coef']} p.p. por ponto de desocupação, IC {N['b5_lo']} a {N['b5_hi']}, descontada a tendência, "
+        "com o erro amostral entre trimestres incluído",
+        f"Cerca de {N['b5_frac_emprego']}% dessa associação vem da diferença de ocupação entre os grupos",
     ]
     faltam = [f for f in esperadas if f not in rn]
     assert not faltam, faltam

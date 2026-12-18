@@ -84,8 +84,9 @@ def numeros() -> dict[str, str]:
     e1 = pd.read_parquet(RAIZ / "data" / "processed" / "e1_escolarizacao_idade.parquet")
     e1 = e1[e1.raca == "Branca − Negra"].set_index(["periodo", "indicador", "idade"]).estimativa
     ef6 = {(x["ano"], x["grupo"]): float(x["razao_N_sobre_B"]) for x in _linhas("r8_f5_ef6_alto_retorno.csv")}
-    b5 = pd.read_parquet(RAIZ / "data" / "processed" / "b5_ciclo_tendencia.parquet")
-    b5 = b5[(b5.populacao == "P4") & (b5.comparacao == "Branca × Negra")].iloc[0]
+    # T3 (B5 §14): IC conservador (EWC × desenho com covariância entre trimestres) e canal do emprego
+    b5 = next(x for x in _linhas("b5_t3_desenho.csv") if x["populacao"] == "P4" and x["comparacao"] == "Branca × Negra")
+    b5c = next(x for x in _linhas("b5_t3_canais.csv") if x["canal"] == "LE" and x["comparacao"] == "Branca × Negra")
     t12 = r("topo10 % superior sem rateio", "Negra", "2012T1")
     rec = "2025T3-2026T2"
     extra = {
@@ -97,7 +98,8 @@ def numeros() -> dict[str, str]:
         "topo10_var_comparavel": br(float(ts["valor"]) - float(t12["valor"]), 0),
         "med_cine": br(ef6[("2023", "Medicina (CINE 0912, sensibilidade)")], 2),
         "med_nome": br(ef6[("2023", "Medicina (E6: nome)")], 2),
-        "b5_coef": br(float(b5.coef_desocupacao)), "b5_lo": br(float(b5.ic_inferior)), "b5_hi": br(float(b5.ic_superior)),
+        "b5_coef": br(float(b5["coef"])), "b5_lo": br(float(b5["ic_cons_inf"])), "b5_hi": br(float(b5["ic_cons_sup"])),
+        "b5_frac_emprego": str(int(round(100 * float(b5c["fracao_emprego"]), -1))),   # "cerca de X%", dezena
     }
 
     # Desvio 84 (R2.3, achado C10): números do README que ainda não tinham teste

@@ -158,6 +158,7 @@ ETAPAS: tuple[Etapa, ...] = (
         P("auditoria.faseR2_r22_flci"), P("auditoria.faseR2_r22_flci", ("--relatorio",)),
         P("auditoria.faseR2_d80_data"), P("auditoria.faseR2_d80_data", ("--relatorio",)),
         P("auditoria.faseR2_r24_recalculo"),
+        P("auditoria.b5_t3_desenho", (), (), "T3 da revisão de 17/12: erro de desenho da B5 (antes dos números do README)"),
         P("auditoria.faseR_numeros_readme", (), (), "imprime os números do README (conferidos por teste)"),
     )),
     Etapa(9, "IR1 — PNADC × IRPF (topo corrigido)", (

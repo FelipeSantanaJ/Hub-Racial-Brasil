@@ -150,7 +150,9 @@ queda de 2021 (2020T3 a 2021T4), pessoas pretas e pardas caem quase igual (14,1 
 pretas (−0,2 p.p.; IC −8,0 a 7,5): a diferença se forma fora de 2021, e a composição dos dois grupos mudou no período
 ([R8.2.10](docs/studies/R8.2.10/ficha.md)). Por isso não há "data da igualdade" no
 ritmo recente ([B6](docs/studies/B6/ficha.md)). Entre todos os adultos, o hiato sobe com o desemprego (+1,6 p.p. por
-ponto de desocupação, IC 1,1 a 2,1, descontada a tendência; [B5](docs/studies/B5/ficha.md)). A reclassificação racial existiu (mais pessoas se declaram
+ponto de desocupação, IC 0,8 a 2,4, descontada a tendência, com o erro amostral entre trimestres incluído;
+[B5](docs/studies/B5/ficha.md)). Cerca de 60% dessa associação vem da diferença de ocupação entre os grupos, e o resto
+da renda de quem segue ocupado. A reclassificação racial existiu (mais pessoas se declaram
 pretas dentro das mesmas gerações, [B2](docs/studies/B2/ficha.md)). Com 0 a 3 p.p. de troca de classificação, a queda
 fica entre 8,6 e 9,9 p.p. se quem troca ganha como quem foi observado trocando, e entre 2,1 e 8,6 p.p. se ganha como a
 média da população branca ([R8.2.4](docs/studies/R8.2.4/ficha.md)); na base da
