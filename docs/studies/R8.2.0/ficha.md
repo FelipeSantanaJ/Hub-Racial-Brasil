@@ -180,6 +180,15 @@ Leituras:
 > com a troca medida nos dois casos de renda (10,7 e −5,9 p.p.; R8.2.4). A regra do C1 e o degrau não mudam. O EP de
 > 8,6 varia com o sorteio do bootstrap: 3,03 aqui, 2,72 na R8.2.10 e 2,89 pelas réplicas do IBGE; o texto usa o maior.
 
+> **Adendo da revisão independente (17/12/2026), aprovado pelo Felipe em 17/12/2026 ("aprovado todos, com a frase da data
+> da queda").** Achado 10 de `docs/auditoria/revisao_independente_1712.md`: o adendo Fase R de 26/11 punha limites
+> **pontuais** (−1,6 em (c), 1,7 em (e) com t = 3) ao lado de um veredito que, em (e), só vale **com IC**. No texto
+> público, a frase passa a ser: "Em cenários mais adversos, a queda deixa de ser afirmável: se quem muda de
+> classificação ganha como a média das pessoas brancas (troca de 3 p.p.), o limite inferior com IC é −3,6 p.p. (pontual
+> 1,7); sem nenhuma suposição sobre a renda ausente, o limite pontual já é −1,6 p.p." Fonte: `r8_f2_c1.csv`, colunas
+> `LI` e `D_L` dos cenários (e) t = 3 e (c). Números lidos por `faseR_numeros_readme` (`adverso_origem_LI`,
+> `adverso_max`, `adverso_min`). A regra do C1 e o degrau não mudam.
+
 ## 12. Afirmações proibidas
 
 - "A queda foi causada por …" (nenhuma parte desta ficha é causal).

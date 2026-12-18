@@ -39,14 +39,15 @@ e RAIS em análises pontuais. Ver [docs/PLANO.md](docs/PLANO.md).
    Contínua, caiu de 74,2% (2012T1) para 65,7% (2026T2): 8,6 p.p. a menos (IC95% 2,7 a 14,5).
 2. Não dá para afirmar quanto dessa queda é mudança real de renda. Parte das pessoas mudou de cor declarada e parte da
    renda não é observada; conforme a suposição sobre elas, a queda é maior, menor ou vira aumento.
-3. A queda medida se concentra entre 2020T4 e 2021T4, e a causa não está identificada.
+3. A série tem uma mudança de patamar, com data mais provável em 2021T2 (IC de 2016T1 a 2021T4); uma queda gradual
+   desde cerca de 2016 não é excluída, e a causa não está identificada.
 
 | O que se supõe | Queda do hiato, 2012T1 a 2026T2 |
 |---|---|
 | Nada: a diferença medida | 8,6 p.p. (IC95% 2,7 a 14,5) |
 | Faixa principal: renda ausente entre valores baixos e altos (P10 e P90) e quem muda de cor declarada com a renda observada no painel | 8,1 a 12,5 p.p. (IC95% 3,1 a 17,4) |
-| 6,1 p.p. das pessoas ocupadas mudaram de branca para negra (soma medida no painel) e ganham como quem foi observado mudando | 10,7 p.p. |
-| A mesma mudança de 6,1 p.p., mas essas pessoas ganham como a média das brancas | −5,9 p.p. (o hiato aumenta) |
+| Troca de 6,1 p.p. de branca para negra (soma das trocas no painel, que não mede deslocamento da população), com quem troca ganhando como quem foi observado trocando | 10,7 p.p. |
+| A mesma troca de 6,1 p.p., com quem troca ganhando como a média das pessoas brancas | −5,9 p.p. (o hiato aumenta) |
 | 5% da renda imputada nos extremos (pior caso, não estimativa) | −16,5 a 35,4 p.p. |
 
 A soma de 6,1 p.p. é um cenário, não a medida de quantas pessoas mudaram de cor declarada na população. A faixa principal
@@ -87,13 +88,14 @@ significativos (z entre 19,5 e 37,2). Entre quem trabalha e tem renda, o quanto 
 supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considerando renda ausente e mudança de
 classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,4); o resultado depende de suposições sobre quem
 muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). Em cenários mais
-adversos (quem muda de classificação ganha como a média das pessoas brancas, ou nenhuma suposição sobre a renda
-ausente), o limite inferior da queda fica entre −1,6 e 1,7 p.p., e a queda deixa de ser afirmável. Com a taxa de
+adversos, a queda deixa de ser afirmável: se quem muda de classificação ganha como a média das pessoas brancas (troca
+de 3 p.p.), o limite inferior com IC é −3,6 p.p. (pontual 1,7); sem nenhuma suposição sobre a renda ausente, o limite
+pontual já é −1,6 p.p. Com a taxa de
 troca medida no painel (6,1 p.p., a mesma usada na faixa principal), o primeiro desses cenários dá −5,9 p.p.; se 5% da
 renda fosse imputada nos extremos, a faixa iria de −16,5 a 35,4 p.p. (pior caso, não estimativa;
 [R8.2.4](docs/studies/R8.2.4/ficha.md), [R8.2.0](docs/studies/R8.2.0/ficha.md)). Com um deflator
-nacional no lugar do deflator por UF, a queda de ponta a ponta é 8,1 p.p. (8,6 com o deflator por UF) e a de 2021 é
-13,4 p.p. (13,9) ([faseR_f1](docs/auditoria/faseR_f1.md)). O hiato % é **relativo à renda média Negra** (Branca ganha ~66% a mais; Negra ganha ~60% da
+nacional no lugar do deflator por UF, a queda de ponta a ponta é 8,1 p.p. (8,6 com o deflator por UF) e a de 2021 (2020T3 a
+2021T4) é 13,4 p.p. (13,9) ([faseR_f1](docs/auditoria/faseR_f1.md)). O hiato % é **relativo à renda média Negra** (Branca ganha ~66% a mais; Negra ganha ~60% da
 renda Branca). **População:** ocupados de 18+ com renda habitual do trabalho principal > 0 (desde a
 Onda 1, 13/10/2026); com todos os adultos (não ocupados = 0) o hiato fica maior, sobretudo entre
 mulheres — ver [`docs/studies/S1/ficha.md`](docs/studies/S1/ficha.md). A banda de IC do hiato % usa o método
@@ -372,8 +374,8 @@ reimplementação independente R8.1.6, um venv com `requirements-reimpl.txt` (Po
 **Roteiro completo** (ingestão, tabelas, blocos, gráficos, decks e todas as auditorias, na ordem e com as flags):
 `python -m src.reproduzir` lista o plano; `python -m src.reproduzir --executar [--etapas N ...]` roda e para no
 primeiro erro. A ordem é a das fases em que cada passo foi rodado e não foi verificada de ponta a ponta. O extrator
-confere o nome e o SHA-256 de cada zip contra `data/raw/pnadc_zips.csv` (zip republicado pelo IBGE → falha, salvo
-`--aceitar-nova-versao`) e sai com código ≠ 0 se algum trimestre falhar; `python -m src.ingestion.manifest verificar`
+confere o nome de cada zip contra `data/raw/pnadc_zips.csv` e, nos 2 de 58 trimestres com SHA-256 registrado, também o
+hash (zip republicado pelo IBGE → falha, salvo `--aceitar-nova-versao`); nos demais, grava o hash no próximo download, e sai com código ≠ 0 se algum trimestre falhar; `python -m src.ingestion.manifest verificar`
 confere `data/raw` contra o MANIFEST. Os comandos principais:
 
 ```bash

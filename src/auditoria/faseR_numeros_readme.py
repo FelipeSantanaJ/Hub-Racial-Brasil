@@ -25,6 +25,12 @@ def _linhas(nome: str) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def _linhas_raw(nome: str) -> list[dict]:
+    """CSV versionado em data/raw (registro, não microdado)."""
+    with open(RAIZ / "data" / "raw" / nome, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
 def _pp(estatistica: str) -> float:
     for r in _linhas("r8_f2_preta_parda.csv"):
         if r["estatistica"] == estatistica:
@@ -146,6 +152,14 @@ def numeros() -> dict[str, str]:
         "faixa_U": br(float(regra["D_U"])),
         "adverso_min": br(float(manski["D_L"])),
         "adverso_max": br(float(origem_t3["D_L"])),
+        "adverso_origem_LI": br(float(origem_t3["LI"])),   # (e) t = 3, limite inferior com IC (revisão 17/12, achado 10)
+        # data da queda (faseR2_r21 e faseR2_d80): data mais provável e envelope de 10 sementes
+        "data_queda": next(r["rotulo"] for r in _linhas("faseR2_r21.csv") if r["item"] == "τ̂ observado"),
+        "data_ic_ini": next(r["rotulo"] for r in _linhas("faseR2_d80.csv") if r["item"] == "envelope IC início (menor)"),
+        "data_ic_fim": next(r["rotulo"] for r in _linhas("faseR2_d80.csv") if r["item"] == "envelope IC fim (maior)"),
+        # zips da PNADC com SHA-256 registrado (data/raw/pnadc_zips.csv, versionado; revisão 17/12, achado 8)
+        "zips_com_sha": str(sum(bool(r["sha256"]) for r in _linhas_raw("pnadc_zips.csv"))),
+        "zips_total": str(sum(1 for _ in _linhas_raw("pnadc_zips.csv"))),
         # Preta x Parda (R8.2.10): ponta a ponta e janela da queda de 2021
         "d_preta_pontas": br(_pp("D_Preta 2012T1→2026T2")),
         "d_parda_pontas": br(_pp("D_Parda 2012T1→2026T2")),

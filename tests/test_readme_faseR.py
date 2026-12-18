@@ -17,7 +17,19 @@ N = fr.numeros()
 
 def test_manchete_traz_faixa_e_cenario_adverso():
     assert f"entre {N['faixa_L']} e {N['faixa_U']} p.p." in README
-    assert f"entre {N['adverso_min']} e {N['adverso_max']} p.p., e a queda deixa de ser afirmável" in README
+    rn = " ".join(README.split())
+    # revisão 17/12, achado 10: limite com IC e limite pontual ditos como tais
+    assert (f"o limite inferior com IC é {N['adverso_origem_LI']} p.p. (pontual {N['adverso_max']}); sem nenhuma "
+            f"suposição sobre a renda ausente, o limite pontual já é {N['adverso_min']} p.p.") in rn
+    assert "a queda deixa de ser afirmável" in rn
+    assert "se concentra entre 2020T4 e 2021T4" not in rn   # achado 6
+
+
+def test_sha256_dos_zips_no_readme():
+    """Revisão 17/12, achado 8: o README diz quantos trimestres têm SHA-256 registrado."""
+    rn = " ".join(README.split())
+    assert f"nos {N['zips_com_sha']} de {N['zips_total']} trimestres com SHA-256 registrado" in rn
+    assert "confere o nome e o SHA-256 de cada zip" not in rn
 
 
 def test_preta_parda_com_as_duas_janelas():
@@ -84,8 +96,11 @@ def test_r24_leitura_principal_e_arredondamento():
         "Não dá para afirmar quanto dessa queda é mudança real de renda",
         f"| Nada: a diferença medida | {N['d_simples']} p.p. {ic} |",
         f"| {N['faixa_L']} a {N['faixa_U']} p.p. (IC95% {N['regra_LI']} a {N['regra_LS']}) |",
-        f"| {N['t_medido']} p.p. das pessoas ocupadas mudaram", f"| {N['troca_rho']} p.p. |",
-        f"A mesma mudança de {N['t_medido']} p.p.", f"| {N['adverso_t_medido']} p.p. (o hiato aumenta) |",
+        f"| Troca de {N['t_medido']} p.p. de branca para negra (soma das trocas no painel, que não mede deslocamento "
+        f"da população)", f"| {N['troca_rho']} p.p. |",
+        f"A mesma troca de {N['t_medido']} p.p.", f"| {N['adverso_t_medido']} p.p. (o hiato aumenta) |",
+        f"data mais provável em {N['data_queda']} (IC de {N['data_ic_ini']} a {N['data_ic_fim']})",
+        "uma queda gradual desde cerca de 2016 não é excluída",
         f"| {N['g5_L']} a {N['g5_U']} p.p. |",
     ]
     assert not [f for f in esperadas if f not in t]
@@ -249,7 +264,7 @@ def test_f1_deflator_no_readme():
     from src.auditoria import faseR_f1_relatorio as f1
     n = f1.numeros()
     assert n["deflator_muda"] == "sim"   # pela regra: se mudar, o README tem de dizer
-    assert (f"a queda de ponta a ponta é {n['d_nac']} p.p. ({n['d_uf']} com o deflator por UF) e a de 2021 é "
+    assert (f"a queda de ponta a ponta é {n['d_nac']} p.p. ({n['d_uf']} com o deflator por UF) e a de 2021 (2020T3 a 2021T4) é "
             f"{n['q21_nac']} p.p. ({n['q21_uf']})") in README_N
     assert (_f1()["deflator"].dif_nacional_nominal < 1e-9).all()
 

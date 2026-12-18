@@ -147,6 +147,21 @@ na R8.1.3 (queda gradual ao longo de 2021, forma de rampa; ver `docs/auditoria/p
 
 ## 11. Afirmações permitidas
 
+> **Redação vigente** (revisão independente de 17/12/2026, achados 6 e 14; aprovada pelo Felipe em 17/12/2026: "aprovado
+> todos, com a frase da data da queda"). Consolida os adendos F1, R2.1 e D80 abaixo, que ficam como registro, com o
+> texto-base desta seção ("~10 p.p.", "~64%", "queda gradual", "estável"), que **não vale mais**.
+>
+> - "O hiato caiu cerca de 12 p.p. do fim de 2020 ao fim de 2021 (de ~75% para ~63%; 2020T4 a 2021T4). A série tem uma
+>   mudança de patamar, com data mais provável em 2021T2 (IC de 2016T1 a 2021T4, envelope de 10 simulações); uma queda
+>   gradual desde cerca de 2016 não é excluída, e não dá para distinguir uma queda gradual de uma mudança de patamar.
+>   Antes e depois de 2021 não há tendência detectada: contando o erro amostral, que se repete entre trimestres, o dado
+>   não detectaria mudanças menores que ~1 p.p. por ano de 2012 a 2020 e ~1,7 p.p. por ano depois de 2021."
+> - Janelas: "~12 p.p." é 2020T4 a 2021T4 (`queda_2021_q4q4`); 13,9 p.p. (13,4 com deflator nacional) é 2020T3 a 2021T4
+>   (faseR_f1). Citar sempre a janela junto do número.
+> - "Não há evidência de que o hiato entre pessoas brancas e indígenas esteja aumentando ou diminuindo."
+>
+> Texto-base de 13/11/2026 (registro, não vale mais):
+
 - "O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~64% no fim de 2021), numa queda
   gradual de cerca de um ano. De 2012 a 2020 ficou estável; depois de 2021 não há tendência detectada (o dado não
   detectaria mudanças menores que ~1 p.p. por ano)." (redação da R8.1.3, aprovada em 13/11/2026; §14)
