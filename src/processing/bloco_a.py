@@ -109,7 +109,8 @@ def multiplicadores_rao_wu(upa, estrato, n_boot: int = N_BOOT, seed: int = 0):
     """(código da UPA de cada observação, matriz n_upas × n_boot de multiplicadores de peso) do
     bootstrap de Rao-Wu: em cada estrato sorteia n_h − 1 UPAs com reposição e reescala por
     n_h/(n_h − 1) × multiplicidade; estratos de UPA única ficam fixos (mesma convenção de
-    `variancia.erro_padrao_bootstrap_estrato_upa`)."""
+    `variancia.erro_padrao_bootstrap_estrato_upa`). Medido em `src/auditoria/t10_estratos_upa_unica.py`: em 16 dos
+    58 trimestres há de 1 a 6 estratos assim, com no máximo 0,12% do peso de P1 (2020T4)."""
     upa_cod, estrato_da_upa, n_estratos = variancia._codigos_upa_estrato(upa, estrato)
     n_upas = len(estrato_da_upa)
     n_h = np.bincount(estrato_da_upa, minlength=n_estratos)

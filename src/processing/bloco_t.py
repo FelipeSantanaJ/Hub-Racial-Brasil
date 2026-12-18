@@ -213,7 +213,8 @@ def t4(m: pd.DataFrame, ano: int, visita: int) -> list[dict]:
             share = wd[sel].sum() / wd.sum()
             linhas.append({"ano": ano, "visita": visita, "decimo": f"D{d + 1:02d}", "raca": g,
                            "pct_do_decimo": 100 * share, "pct_da_populacao": 100 * pop_share[g],
-                           "indice_representacao": share / pop_share[g],
+                           # grupo ausente da amostra (participação 0): índice indefinido, NaN explícito
+                           "indice_representacao": share / pop_share[g] if pop_share[g] > 0 else np.nan,
                            "prob_no_decimo_pct": 100 * prob, "prob_ic_inferior": 100 * (prob - Z95 * ep),
                            "prob_ic_superior": 100 * (prob + Z95 * ep), "n": int(sel.sum()),
                            "n_no_decimo": int((sel & (f > 0)).sum()),
