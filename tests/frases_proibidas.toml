@@ -71,7 +71,7 @@ exceto_se = ["não é possível afirmar", "não prova que","entre (−|-) ?\\d+[
 [[regra]]
 id = "faixa_queda_sem_adverso"
 padrao = "queda fica entre 8,1 e 12,5"
-por_que = "Fase R, problema 1: a faixa da regra C1 só vai a público com o cenário adverso (−1,6 a 1,7 p.p.; 'não afirmável') no mesmo parágrafo."
+por_que = "Fase R, problema 1: a faixa da regra C1 só vai a público com o cenário adverso ('não afirmável': LI com IC −3,6 em (e), pontual −1,6 em (c)) no mesmo parágrafo."
 exceto_se = ["(deixa de ser|não) afirmável"]
 
 # Desvio 81 (R2.3, achado A1): a faixa usa a taxa de troca medida no limite superior; o mesmo t no cenário adverso
@@ -93,3 +93,11 @@ exceto_se = ["14,1[^.]{0,60}13,9"]
 id = "theil_so_pct"
 padrao = '\bsó ~? ?\d+(,\d+)? ?% da desigualdade'
 por_que = "Ficha A §12 e PLANO_DE_ANALISE A4: a parcela entre raças do Theil não é 'só' racial; dar T e L e o par de contexto."
+
+# Revisão independente 17/12/2026, achado 3: a soma das trocas no painel (R8.2.4) não mede deslocamento da população,
+# e a §12 da R8.2.4 proíbe "as pessoas mudaram de raça".
+[[regra]]
+id = "troca_como_deslocamento"
+padrao = "mudaram de (branca para negra|negra para branca|raça)|mudou de raça"
+por_que = "R8.2.4 §11/§12: a soma das trocas no painel é cenário, não deslocamento; dizer 'troca de t p.p.' e 'cor declarada'."
+exceto_se = []

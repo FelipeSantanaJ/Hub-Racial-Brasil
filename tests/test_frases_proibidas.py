@@ -40,6 +40,8 @@ def _ids(tmp_path, cfg, texto):
         ("O resíduo representa discriminação no mercado.", "residuo_discriminacao"),
         ("As cotas aumentaram a participação de negros.", "cotas_sem_dois_limites"),
         ("A Lei de Cotas não tem efeito afirmável.", "cotas_sem_dois_limites"),
+        ("6,1 p.p. das pessoas ocupadas mudaram de branca para negra.", "troca_como_deslocamento"),
+        ("Muita gente mudou de raça entre 2012 e 2019.", "troca_como_deslocamento"),
     ],
 )
 def test_detecta(tmp_path, cfg, frase, regra):
