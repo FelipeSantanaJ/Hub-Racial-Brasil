@@ -217,13 +217,11 @@ def main() -> None:
     y99 = _q_pond(t26.y[t26.p1], t26.w[t26.p1], 0.99)
     y99_12 = _q_pond(t12.y[t12.p1], t12.w[t12.p1], 0.99)
     # (c) Manski: teto = P99 nacional de cada trimestre
-    m_ = avalia(t12, t26, gt, medido, "x", teto=y99)  # sobrescrito abaixo com o teto de 2012
     t12_c, t26_c = t12.massas(None, y99_12), t26.massas(None, y99)
     l_, u_ = limites_2012(t12_c)
     l6, u6, _, _ = limites_2026(t26_c, gt, medido)
     linhas.append({"cenario": "(c) Manski [0; P99 nacional] (pontual; sem IC)", "H_2012_L": l_, "H_2012_U": u_, "H_2026_L": l6, "H_2026_U": u6,
                    "D_L": l_ - u6, "D_U": u_ - l6, "degrau_sem_IC": "sem ressalva" if l_ - u6 >= 4 else ("par de contexto" if l_ - u6 > 0 else "não afirmável")})
-    del m_
     t12d, t26d = Trimestre(q12, 121, qs=(0.25, 0.75)), Trimestre(q26, 262, qs=(0.25, 0.75))
     linhas.append(avalia(t12d, t26d, gt, medido, "(d) P25–P75"))
     for nome, g_t in (("t = 3", np.array([0.0, 3.0])), ("t da coorte", np.array([0.0, t_coorte]))):
