@@ -138,7 +138,7 @@ Trilha educacional (EF1–EF8) e saúde, habitação e violência (SA0–SA3, HB
   - **D4.4** (antes bloqueado): segregação residencial Branca × Negra — dissimilaridade 0,39 entre setores do país e
     0,21 dentro do município (0,04 por acaso); 70% do Theil entre municípios; a renda dos setores de pessoas brancas é
     55% maior (30% dentro do mesmo município; 70% nas capitais). Salvador é a grande cidade mais segregada (0,40).
-  - **I1** (novo): o Censo 2022 confirma o hiato nacional da PNADC (Branca × Negra 69,7% × 66,4% em 2022, diferença
+  - **I1** (novo): o Censo 2022 confirma o hiato nacional da PNADC (Branca × Negra 69,7% × 66,4% em 2022, diferença <!-- lint-ok: registro histórico do CHANGELOG (revisão 17/12) -->
     +3,3 p.p., IC −1,2 a 7,9) e a composição racial (±0,2 p.p.); por UF a concordância é fraca (correlação 0,59); o
     hiato Branca × Indígena é 117% no Censo × 40% na PNADC — os números indígenas de renda da PNADC são frágeis.
     **Desvio:** 18+ → 20+ (idade em faixas no Censo público); uma primeira rodada com a idade lida errado foi
@@ -222,7 +222,7 @@ Trilha educacional (EF1–EF8) e saúde, habitação e violência (SA0–SA3, HB
 ## 14/10/2026 — Onda 3: Bloco D (branch `onda3/d`)
 
 - **Decisões do Felipe (20/10/2026, "pode seguir"):** fichas D1–D6 e D8 aprovadas com ressalvas; leitura do D8
-  adotada (a parte não associada fica entre 0 e ~9 log-pontos e não é robusta a omitidas); gráficos `onda3_*` no deck
+  adotada (a parte não associada fica entre 0 e ~9 log-pontos e não é robusta a omitidas); gráficos `onda3_*` no deck <!-- lint-ok: registro histórico do CHANGELOG (revisão 17/12) -->
   publicado; textos antigos que citavam o resíduo do OB de 3 controles (≈ 23%) e "piso pegajoso / teto de vidro"
   passam a remeter ao D1; PR #10 liberado; Onda 4 autorizada.
 

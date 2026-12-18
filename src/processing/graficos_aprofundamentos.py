@@ -136,19 +136,7 @@ def construir() -> list[dict]:
     # ---- #11 Quanto tempo até fechar o hiato? --------------------- #
     # Desde a Onda 2 (13/10/2026, estudo B6): projeção CONDICIONAL com IC do ritmo (EWC) e duas premissas; a
     # extrapolação simples sem incerteza que estava aqui saiu (contradizia o B1: a queda foi uma rampa em 2021).
-    b6p = P / "b6_projecao_condicional.parquet"
-    if b6p.exists() and (g.OUTPUT_DIR / "onda2_b6_projecao_condicional.png").exists():
-        b6 = pd.read_parquet(b6p)
-        b6 = b6[b6["serie"] == "P1 · Branca × Negra"].set_index("premissa")
-        pa, pb = b6.loc["P-a ritmo linear de todo o período"], b6.loc["P-b ritmo linear desde 2022"]
-        fmt = lambda v: f"{v:+.2f}".replace(".", ",")  # noqa: E731
-        f.append(_folha("grafico", "Hiato Branca vs. Negra — projeção condicional (não é previsão)",
-                        f"se o ritmo de 2012–2026 ({fmt(pa['ritmo_pp_ano'])} p.p./ano) continuar: zero por volta de "
-                        f"{pa['ano_central']:.0f} ({pa['ano_mais_cedo']:.0f}–{pa['ano_mais_tarde']:.0f}); no ritmo desde "
-                        f"2022 ({fmt(pb['ritmo_pp_ano'])} p.p./ano): sem data",
-                        "onda2_b6_projecao_condicional.png",
-                        "O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~64% no fim de 2021), numa queda gradual de cerca de um ano. "
-                        "De 2012 a 2020 ficou estável; depois de 2021 não há tendência detectada (o dado não detectaria mudanças menores que ~1 p.p. por ano) (B1). Ficha: docs/studies/B6."))
+    # 17/12/2026 (revisão, achado 2): a projeção do B6 saiu do deck; ela supõe uma tendência 2012–26 que a B1 não detecta.
     (g.OUTPUT_DIR / "apr_convergencia.png").unlink(missing_ok=True)
 
     # ---- #3 Capital vs. Interior --------------------------------- #
@@ -235,16 +223,16 @@ def construir() -> list[dict]:
                      colors=["#3a5a9a", g.COR_NEGRA], alpha=0.85)
         ax.set_ylim(0, 100)
         ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
-        ax.annotate("explicada\n(composição)", xy=(med["ano"].iloc[-1], med["pct_explicada"].iloc[-1] / 2),
+        ax.annotate("associada\n(composição)", xy=(med["ano"].iloc[-1], med["pct_explicada"].iloc[-1] / 2),
                     color=g.SUPERFICIE, fontsize=9, fontweight="bold", ha="right")
-        ax.annotate("NÃO-explicada\n(retorno diferente)", xy=(med["ano"].iloc[-1], 100 - med["pct_nao_explicada"].iloc[-1] / 2),
+        ax.annotate("não associada\n(às covariáveis)", xy=(med["ano"].iloc[-1], 100 - med["pct_nao_explicada"].iloc[-1] / 2),
                     color=g.SUPERFICIE, fontsize=9, fontweight="bold", ha="right", va="center")
         ax.grid(axis="y", color=g.GRADE, linewidth=0.8, zorder=0)
         _salvar(fig, "apr_oaxaca_temporal.png")
         f.append(_folha("grafico", "Decomposição de Oaxaca-Blinder do hiato Branca vs. Negra — ano a ano",
-                        "controles: faixa etária + escolaridade + ocupação · parcela explicada por composição vs. não-explicada (não explicada = parte não associada às covariáveis incluídas)",
+                        "controles: faixa etária + escolaridade + ocupação · parcela associada à composição vs. não associada às covariáveis incluídas (não é medida de discriminação)",
                         "apr_oaxaca_temporal.png",
-                        "A parte não-explicada está caindo conforme a escolaridade de negros sobe, ou fica travada?"))
+                        "A parte não associada está caindo conforme a escolaridade de negros sobe, ou fica travada? (especificação antiga; referência atual: D1)"))
 
         rif = ob[ob["ponto"].isin(["p10", "p50", "p90"])].copy()
         rif["hiato_resid_pct"] = 100 * (np.exp(rif["residuo_restrito_coef"]) - 1)
@@ -253,7 +241,7 @@ def construir() -> list[dict]:
         piv.index = pd.to_datetime(piv.index.astype(str) + "-07-01")
         _fig_serie(piv, {"p10": "#3a5a9a", "p50": g.TINTA_MUTED, "p90": g.COR_NEGRA},
                    "apr_rif_temporal.png", pct=True)
-        f.append(_folha("grafico", "Hiato residual (não-explicado) por ponto da distribuição — ano a ano",
+        f.append(_folha("grafico", "Hiato residual (não associado) por ponto da distribuição — ano a ano",
                         "RIF de P10/P50/P90, mesmos controles · o resíduo em forma de U ('piso pegajoso' na base, 'teto de vidro' no topo) é estável?",
                         "apr_rif_temporal.png",
                         "P10 = base, P50 = mediana, P90 = topo. Cada linha é o hiato que sobra depois dos controles."))

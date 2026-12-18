@@ -273,7 +273,7 @@ validadas com dados sintéticos de parâmetros conhecidos antes de rodar nos dad
 - **Jornada**: parecida entre os grupos (38,8h / 37,7h / 36,7h), mas o hiato por hora
   (~65%) é quase igual ao mensal (67%) — é remuneração por hora, não jornada.
 - **Alfabetização 60+**: Branca 93%, Negra 80%, Indígena 72%.
-- **Desalento**: Negra e Indígena desistem de procurar emprego a taxas 2-4× a de Branca.
+- **Desalento**: pessoas negras e indígenas estão em desalento 2 a 4 vezes mais que pessoas brancas.
 - **Frequência escolar (V3014) fora do escopo**: cobertura de só ~6-8% na população de
   14-17 anos em vários trimestres, sem confirmação de que a subamostra é aleatória.
 - **Quebra estrutural** (OLS com dummy pós-evento + interação com tendência):

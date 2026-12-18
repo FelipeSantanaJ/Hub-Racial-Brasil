@@ -4091,15 +4091,6 @@
         {
           "tipo": "grafico",
           "ramo": "—",
-          "sub": "Hiato Branca vs. Negra — projeção condicional (não é previsão)",
-          "titulo": "Hiato Branca vs. Negra — projeção condicional (não é previsão)",
-          "subtitulo": "se o ritmo de 2012–2026 (-0,78 p.p./ano) continuar: zero por volta de 2110 (2079–2231); no ritmo desde 2022 (+0,55 p.p./ano): sem data",
-          "arquivo": "onda2_b6_projecao_condicional.png",
-          "legenda": "O hiato caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020 para ~64% no fim de 2021), numa queda gradual de cerca de um ano. De 2012 a 2020 ficou estável; depois de 2021 não há tendência detectada (o dado não detectaria mudanças menores que ~1 p.p. por ano) (B1). Ficha: docs/studies/B6."
-        },
-        {
-          "tipo": "grafico",
-          "ramo": "—",
           "sub": "Hiato de renda Branca vs. Negra — Capital vs. Interior — Brasil",
           "titulo": "Hiato de renda Branca vs. Negra — Capital vs. Interior — Brasil",
           "subtitulo": "% de diferença · Welch trimestre a trimestre · série 2012–2026",
@@ -4147,15 +4138,15 @@
           "ramo": "—",
           "sub": "Decomposição de Oaxaca-Blinder do hiato Branca vs. Negra — ano a ano",
           "titulo": "Decomposição de Oaxaca-Blinder do hiato Branca vs. Negra — ano a ano",
-          "subtitulo": "controles: faixa etária + escolaridade + ocupação · parcela explicada por composição vs. não-explicada (não explicada = parte não associada às covariáveis incluídas)",
+          "subtitulo": "controles: faixa etária + escolaridade + ocupação · parcela associada à composição vs. não associada às covariáveis incluídas (não é medida de discriminação)",
           "arquivo": "apr_oaxaca_temporal.png",
-          "legenda": "A parte não-explicada está caindo conforme a escolaridade de negros sobe, ou fica travada?"
+          "legenda": "A parte não associada está caindo conforme a escolaridade de negros sobe, ou fica travada? (especificação antiga; referência atual: D1)"
         },
         {
           "tipo": "grafico",
           "ramo": "—",
-          "sub": "Hiato residual (não-explicado) por ponto da distribuição — ano a ano",
-          "titulo": "Hiato residual (não-explicado) por ponto da distribuição — ano a ano",
+          "sub": "Hiato residual (não associado) por ponto da distribuição — ano a ano",
+          "titulo": "Hiato residual (não associado) por ponto da distribuição — ano a ano",
           "subtitulo": "RIF de P10/P50/P90, mesmos controles · o resíduo em forma de U ('piso pegajoso' na base, 'teto de vidro' no topo) é estável?",
           "arquivo": "apr_rif_temporal.png",
           "legenda": "P10 = base, P50 = mediana, P90 = topo. Cada linha é o hiato que sobra depois dos controles."

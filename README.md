@@ -319,7 +319,7 @@ construção, e a incerteza fica na fração de pessoas abaixo do valor.
 **622 imagens em `docs/img`** (417 da árvore `arv_*`; regeneradas na Fase 8 do Rumo ao 8, com os pontos sem precisão
 suficiente suprimidos e sem renda indígena da PNADC; a galeria narrada em `docs/ANALISE_FASE1.md` usa 85 delas).
 Contagens conferidas por `python -m src.auditoria.faseR_numeros_readme`. O deck em PPTX
-([docs/Datahub_Racial_Brasil_Fase1.pptx](docs/Datahub_Racial_Brasil_Fase1.pptx), 567
+([docs/Datahub_Racial_Brasil_Fase1.pptx](docs/Datahub_Racial_Brasil_Fase1.pptx), 565
 slides) é organizado como uma **árvore cruzada** de renda por raça (Branca /
 Negra=Preta+Parda; a renda indígena da PNADC saiu na Fase 8, ver [R8.2.9](docs/studies/R8.2.9/ficha.md)): 11 itens —
 Raça; ×Gênero; ×Faixa Etária; ×Geração; ×Escolaridade; e os cruzamentos até
