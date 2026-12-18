@@ -101,3 +101,29 @@ id = "troca_como_deslocamento"
 padrao = "mudaram de (branca para negra|negra para branca|raça)|mudou de raça"
 por_que = "R8.2.4 §11/§12: a soma das trocas no painel é cenário, não deslocamento; dizer 'troca de t p.p.' e 'cor declarada'."
 exceto_se = []
+
+# Revisão independente 17/12/2026, T1 (deck): frases retiradas pelas fichas que seguiam no deck publicado.
+[[regra]]
+id = "i1_confirma"
+padrao = "censo[^.]{0,40}\\bconfirma\\b|\\bconfirma\\b[^.]{0,40}hiato da pnad"
+por_que = "I1 §11 (adendo 10B): pelo critério fixado antes, a validação Censo × PNADC falhou nas UFs; não 'confirma'."
+exceto_se = ["não confirma"]
+
+[[regra]]
+id = "caiu_em_2022"
+padrao = "caiu em 2022"
+por_que = "B1 (R2.1, D80): mudança de patamar com data mais provável em 2021T2; 2022T1 fica fora do IC."
+exceto_se = []
+
+[[regra]]
+id = "fragil_a_omitidas"
+padrao = "frágil a omitidas|não é robust[ao] a omitidas"
+por_que = "D1 (tarefa 3.2): a D1.4 foi calculada com mediadoras no modelo e não vale como sensibilidade a omitidas."
+exceto_se = []
+
+[[regra]]
+id = "desalento_desistem"
+padrao = "desistem de procurar"
+por_que = "Revisão 17/12, achado 11: o indicador de desalento não mede decisão; dizer 'estão em desalento'."
+exceto_se = []
+

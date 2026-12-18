@@ -42,6 +42,10 @@ def _ids(tmp_path, cfg, texto):
         ("A Lei de Cotas não tem efeito afirmável.", "cotas_sem_dois_limites"),
         ("6,1 p.p. das pessoas ocupadas mudaram de branca para negra.", "troca_como_deslocamento"),
         ("Muita gente mudou de raça entre 2012 e 2019.", "troca_como_deslocamento"),
+        ("O Censo 2022 confirma o hiato da PNADC.", "i1_confirma"),
+        ("O hiato bruto caiu em 2022.", "caiu_em_2022"),
+        ("A parte não associada é frágil a omitidas.", "fragil_a_omitidas"),
+        ("Negra e Indígena desistem de procurar emprego.", "desalento_desistem"),
     ],
 )
 def test_detecta(tmp_path, cfg, frase, regra):
