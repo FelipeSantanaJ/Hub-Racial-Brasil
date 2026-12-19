@@ -148,3 +148,29 @@ def test_legendas_ondas_montadas_com_os_numeros_do_script():
     textos = " ".join(_legendas_ondas())
     for k in ("b4_2012", "t1_ini", "d1_assoc_ppml", "e1_medio19", "h2_reducao", "i1_pearson", "h34_variavel", "c1_p4"):
         assert o[k] in textos, k
+
+
+# ---- Divisor da Onda 5 (19/12/2026): números da decisão C3 do G1, lidos por `legendas_ondas` ------------------------ #
+ROTULOS_DIVISOR = re.compile(r"Ondas? \d( a \d)?|\b(19|20)\d\d–(19|20)\d\d\b|\bG1\b")
+
+
+def _partes_fixas_do_divisor():
+    import ast
+    fonte = (RAIZ / "src" / "processing" / "apresentacao_final.py").read_text(encoding="utf-8")
+    no = next(n for n in ast.parse(fonte).body
+              if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "DIVISOR_ONDAS")
+    pedacos = no.value.values if isinstance(no.value, ast.JoinedStr) else [no.value]
+    return " ".join(p.value for p in pedacos if isinstance(p, ast.Constant))
+
+
+def test_divisor_onda5_sem_numero_digitado():
+    soltos = NUM.findall(ROTULOS_DIVISOR.sub(" ", _partes_fixas_do_divisor()))
+    assert not soltos, soltos
+
+
+def test_divisor_onda5_montado_com_a_decisao_do_g1():
+    from src.processing.legendas_ondas import numeros as ondas
+    o = ondas()
+    assert (f"mudou entre {o['g1_ponto_ini']} e {o['g1_ponto_fim']} p.p. em 2016–2019; com a incerteza, "
+            f"de {o['g1_ic_ini']} a {o['g1_ic_fim']} p.p.") in af.DIVISOR_ONDAS
+    assert (o["g1_ponto_ini"], o["g1_ponto_fim"], o["g1_ic_ini"], o["g1_ic_fim"]) == ("−3", "+15", "−19", "+25")

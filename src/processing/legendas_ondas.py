@@ -27,6 +27,10 @@ def _n(x: float, casas: int = 0) -> str:
     return f"{x:.{casas}f}".replace(".", ",").replace("-", "−")
 
 
+def _sinal(x: float) -> str:
+    return ("+" if round(x) > 0 else "") + _n(x)
+
+
 def _terco(x: float) -> str:
     return f"{round(3 * x)}/3"
 
@@ -134,6 +138,12 @@ def numeros() -> dict[str, str]:
     c5d = c5d[c5d["indicador"] == "pct_domesticas_entre_ocupadas_p1"].sort_values(["ano", "trimestre"])
     for r, k in (("Negra", "c5_negra"), ("Branca", "c5_branca")):
         L[k] = _n(c5d[c5d["raca"] == r]["estimativa"].iloc[-1])
+    # Onda 5, divisor do deck: decisão principal da regra C3 do G1 (mesmo JSON que escreve a ficha, r8_f4_relatorio).
+    g1 = json.loads((AUD / "r8_f4_g1_decisao.json").read_text(encoding="utf-8"))["principal"]
+    if g1["saida"] != "C":  # o texto do divisor ("não é possível afirmar…") só vale para a saída C (não identificado)
+        raise ValueError(f"G1: saída {g1['saida']!r}, o divisor da Onda 5 foi escrito para a saída C")
+    L["g1_ponto_ini"], L["g1_ponto_fim"] = _sinal(g1["theta_Y1b"]), _sinal(g1["theta_Y1c"])
+    L["g1_ic_ini"], L["g1_ic_fim"] = _sinal(g1["li_Y1b"]), _sinal(g1["ls_Y1c"])
     return L
 
 

@@ -168,11 +168,14 @@ FONTE_ANUAL = ("Fonte: IBGE, PNAD Contínua anual (Visita 1; Visita 5 em 2020–
                "capita (VD5008). Elaboração própria.")
 
 
+DIVISOR_ONDAS = (
+    "Estudos com ficha, hipóteses escritas antes de rodar e IC design-based (docs/studies). Onda 5 (Lei de Cotas): a parcela de negros nas federais mudou entre "
+    f"{O['g1_ponto_ini']} e {O['g1_ponto_fim']} p.p. em 2016–2019; com a incerteza, de {O['g1_ic_ini']} a {O['g1_ic_fim']} p.p. — não é possível afirmar que a lei "
+    "aumentou nem que não aumentou a presença negra (ficha G1).")
+
+
 def secao_ondas(prs, n):
-    A.slide_divisor(prs, "Leitura principal (Ondas 1 a 6)",
-                    "Estudos com ficha, hipóteses escritas antes de rodar e IC design-based (docs/studies). Onda 5 (Lei de Cotas): a parcela de negros nas federais mudou entre "
-                    "−3 e +15 p.p. em 2016–2019; com a incerteza, de −19 a +25 p.p. — não é possível afirmar que a lei "
-                    "aumentou nem que não aumentou a presença negra (ficha G1).")
+    A.slide_divisor(prs, "Leitura principal (Ondas 1 a 6)", DIVISOR_ONDAS)
     n += 1
     for titulo, nota, imgs in ONDAS:
         A.slide_subdivisor(prs, titulo)

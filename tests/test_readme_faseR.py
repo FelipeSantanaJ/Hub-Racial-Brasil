@@ -225,6 +225,15 @@ def test_g1_segundo_calculo_bate_e_readme():
     assert "cerca de 9 p.p. entre declarados" in README_N and "de 15 a 22 p.p. nos limites" in README_N
 
 
+def test_g1_conjunto_em_ponto_do_readme_bate_com_a_decisao_c3():
+    # 19/12/2026 (divisor da Onda 5): "entre −3 e +15 p.p." vem da decisão principal da regra C3 (r8_f4_g1_decisao.json),
+    # o mesmo arquivo que escreve a ficha G1 e o divisor do deck.
+    from src.processing.legendas_ondas import numeros as ondas
+    o = ondas()
+    assert f"mudou entre {o['g1_ponto_ini']} e {o['g1_ponto_fim']} p.p. em 2016–2019" in README_N
+    assert f"vai de {o['g1_ic_ini']} a {o['g1_ic_fim']} p.p." in README_N
+
+
 def test_relatorio_passo3b_regenera_igual():
     from src.auditoria import faseR_passo3b as p3b
     assert p3b.relatorio() == p3b.RELATORIO.read_text(encoding="utf-8")
