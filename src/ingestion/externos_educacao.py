@@ -36,7 +36,7 @@ ESCOLAR_COLS = ["CO_ENTIDADE", "CO_MUNICIPIO", "TP_DEPENDENCIA", "TP_LOCALIZACAO
                 "IN_QUADRA_ESPORTES", "IN_ESGOTO_REDE_PUBLICA"]
 CORES = ["BRANCA", "PRETA", "PARDA", "AMARELA", "INDIGENA", "CORND"]
 SUPERIOR_COLS = (["NU_ANO_CENSO", "TP_REDE", "TP_CATEGORIA_ADMINISTRATIVA", "TP_MODALIDADE_ENSINO", "TP_NIVEL_ACADEMICO",
-                  "TP_GRAU_ACADEMICO", "NO_CURSO", "NO_CINE_AREA_GERAL", "QT_ING", "QT_MAT", "QT_CONC",
+                  "TP_GRAU_ACADEMICO", "NO_CURSO", "NO_CINE_AREA_GERAL", "CO_CINE_AREA_DETALHADA", "QT_ING", "QT_MAT", "QT_CONC",
                   "QT_ING_RESERVA_VAGA", "QT_ING_RVETNICO"]
                  + [f"QT_{k}_{c}" for k in ("ING", "MAT", "CONC") for c in CORES])
 # leiautes do programa de leitura do IBGE ("Leitura dos Microdados - R.R", 13/07/2023)
@@ -78,10 +78,21 @@ def _fwf_do_zip(zip_path: Path, membro: str, leiaute, destino: Path) -> int:
     return len(df)
 
 
-def main() -> None:
+def superior(tmp: Path) -> None:
+    for ano in (2014, 2023):
+        n = _csv_do_zip(EXT / "inep" / f"microdados_censo_da_educacao_superior_{ano}.zip",
+                        f"MICRODADOS_CADASTRO_CURSOS_{ano}.CSV", SUPERIOR_COLS,
+                        DESTINO / f"censo_superior_{ano}.parquet", tmp)
+        print(f"Censo Superior {ano}: {n:,}".replace(",", "."), flush=True)
+
+
+def main(so_superior: bool = False) -> None:
     DESTINO.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(dir=EXT))
     try:
+        if so_superior:  # Desvio 87: refaz só o Censo Superior (coluna CINE detalhada)
+            superior(tmp)
+            return
         saeb = EXT / "inep" / "microdados_saeb_2023.zip"
         for serie in ("5EF", "9EF", "34EM"):
             n = _csv_do_zip(saeb, f"TS_ALUNO_{serie}.csv", SAEB_COLS, DESTINO / f"saeb_2023_{serie}.parquet", tmp)
@@ -89,11 +100,7 @@ def main() -> None:
         n = _csv_do_zip(EXT / "inep" / "microdados_censo_escolar_2024.zip", "microdados_ed_basica_2024.csv",
                         ESCOLAR_COLS, DESTINO / "censo_escolar_2024.parquet", tmp)
         print(f"Censo Escolar 2024: {n:,}".replace(",", "."), flush=True)
-        for ano in (2014, 2023):
-            n = _csv_do_zip(EXT / "inep" / f"microdados_censo_da_educacao_superior_{ano}.zip",
-                            f"MICRODADOS_CADASTRO_CURSOS_{ano}.CSV", SUPERIOR_COLS,
-                            DESTINO / f"censo_superior_{ano}.parquet", tmp)
-            print(f"Censo Superior {ano}: {n:,}".replace(",", "."), flush=True)
+        superior(tmp)
         pof = EXT / "pof_2017_18" / "Dados_20230713.zip"
         for membro, leiaute, nome in (("MORADOR.txt", POF_MORADOR, "pof_morador"),
                                       ("INVENTARIO.txt", POF_INVENTARIO, "pof_inventario")):
@@ -104,4 +111,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(so_superior="--so-superior" in sys.argv)

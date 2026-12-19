@@ -90,6 +90,7 @@ ETAPAS: tuple[Etapa, ...] = (
         P("processing.bloco_d_estrutura", (), (), "Onda 3: D3–D6"),
         P("processing.bloco_eh", (), (), "Onda 4: E, H"),
         P("processing.bloco_eh_externos", (), (), "Onda 4: INEP, SAEB, POF"),
+        P("auditoria.e6_cine_verif", (), (), "Desvio 87: % negra em Medicina (CINE 0912) do E6 em SQL"),
         P("processing.bloco_g", (), (), "Onda 5: G (Censo da Educação Superior)"),
         P("processing.bloco_integracao", (), (), "Onda 6: Censo 2022, I, H4"),
     )),

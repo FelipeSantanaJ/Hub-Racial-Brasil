@@ -186,6 +186,9 @@ def e6() -> pd.DataFrame:
                   "Direito": d["curso"].str.contains("DIREITO"), "Engenharias": d["curso"].str.contains("ENGENHARIA")}
         for nome, sel in cursos.items():
             linhas += _composicao(d[sel], {"ano": ano, "recorte": "curso (palavra-chave)", "grupo": nome})
+        # Desvio 87 (19/12/2026): Medicina pela CINE detalhada 0912 (sem Biomedicina) é a definição principal
+        linhas += _composicao(d[d["CO_CINE_AREA_DETALHADA"] == "0912"],
+                              {"ano": ano, "recorte": "curso (CINE detalhada)", "grupo": "Medicina (CINE 0912)"})
         for c_, g in d.groupby("categoria"):
             ing = g["QT_ING"].sum()
             linhas.append({"ano": ano, "recorte": "reserva de vagas", "grupo": c_, "fluxo": "ingressantes", "total": int(ing),

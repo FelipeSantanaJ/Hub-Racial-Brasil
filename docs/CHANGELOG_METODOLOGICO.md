@@ -5,6 +5,16 @@ calculá-lo: data, o quê, por quê, impacto. Mais recente primeiro.
 
 ---
 
+## 19/12/2026 — Medicina pela CINE 0912 no EF6 e no E6 (Desvios 86 e 87; revisão independente de 17/12)
+
+- **O quê:** Medicina passa a ser `CO_CINE_AREA_DETALHADA` = 0912; a palavra-chave "MEDICINA" no nome do curso, que pega
+  Biomedicina, fica como sensibilidade. EF6: "Três cursos (Medicina pela CINE)" ao lado do grupo antigo. E6: grupo
+  "Medicina (CINE 0912)" em `e6_superior_composicao`; a ingestão do Censo Superior ganhou a coluna da CINE detalhada.
+- **Impacto:** E6, % negra em Medicina (matriculados, 2023) 32,5% → 29,2%; a H3 passa de "confirmada em matriculados e
+  concluintes, no limite em ingressantes" para "confirmada nos três fluxos". EF6, três cursos (razão negros ÷ brancos,
+  2023) 0,93 → 0,96. A entrada de 20/10 abaixo, que cita os 32%, fica como registro.
+- **Verificação:** `src/auditoria/e6_cine_verif.py` (SQL direto do CSV do INEP, 12 de 12) e `r8_f5_ef6_verif` (48 de 48).
+
 <!-- r8f8:changelog:inicio -->
 ## 25/11/2026 — Rumo ao 8 (Fases 0–8): defeitos corrigidos e números antes e depois (branch `rumo8/fase8`)
 
