@@ -119,7 +119,7 @@ novo a baixar.
   troca está medida, não presumida.
 - **EP de 2016–2019** é de 113 conglomerados; o bootstrap pode ser maior que o CR1 (regra do maior).
 - **Retrodesign** usa o EP realizado como verdadeiro (subestima a incerteza do próprio EP).
-- **Adoção gradual** (25% ao ano até 2016 [a confirmar no texto da lei]) — 2013–2015 mistura implantação; por isso
+- **Adoção gradual** (25% ao ano até 2016; Lei 12.711, art. 8º, conferido na [R8.4.4](../R8.4.4/ficha.md) §10.1) — 2013–2015 mistura implantação; por isso
   2016–2019 é a principal.
 
 ## 10. Resultados
@@ -221,6 +221,7 @@ Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-14 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-12-19 | Claude Code | Marca "a confirmar" de lei retirada: implantação de no mínimo 25% da reserva por ano, em até 4 anos (Lei 12.711, art. 8º), conferida na R8.4.4 §10.1 |
 
 ## 14. Decisões do Felipe
 

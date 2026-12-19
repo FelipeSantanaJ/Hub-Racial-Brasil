@@ -44,7 +44,7 @@ dado). Coortes sem ano anterior no painel (g = 2009) saem. Distribuição de coo
 [VERIFICADO: `painel_g1`, 14/11/2026].
 
 **Implantação gradual (a documentar na seção 10):** a Lei 12.711/2012, art. 8º, dá 4 anos para o cumprimento integral,
-com no mínimo 25% da reserva implantada a cada ano [a confirmar no texto da lei em planalto.gov.br, lido na execução].
+com no mínimo 25% da reserva implantada a cada ano (conferido no texto da lei em planalto.gov.br: §10.1).
 
 ## 5. Método
 
@@ -151,6 +151,7 @@ Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 |---|---|---|
 | 2026-11-14 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
+| 2026-12-19 | Claude Code | Marca "a confirmar" de lei retirada: o art. 8º da Lei 12.711 já estava conferido na §10.1 (planalto.gov.br, 14/11/2026) |
 
 ## 14. Decisões do Felipe
 

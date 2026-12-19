@@ -16,11 +16,13 @@
 > Seções 1–9 escritas antes de abrir qualquer dado novo. Reaproveita a PNADC corrigida do IR1 (já vista).
 > **Ancoragem declarada:** quem escreveu conhece os resultados do IR1 (topo ~80%–89% branco em S0) e as
 > estimativas oficiais divulgadas com o projeto de lei (cerca de 10 milhões de isentos novos, renúncia da ordem de
-> R$ 25 bilhões e cerca de 140 mil pagantes do imposto mínimo) *(a confirmar)*.
+> R$ 25 bilhões e cerca de 140 mil pagantes do imposto mínimo) *(conferido na F1, `docs/auditoria/ir2_f1.md`: renúncia de
+> R$ 25,84 bi e 141 mil pagantes; o material oficial fala em 14 milhões de beneficiados, isenção e redução juntas; os
+> 10 milhões de isentos novos não foram conferidos)*.
 
 ## 1. Pergunta
 
-Na regra do IRPF de 2026 (Lei 15.270/2025 *(a confirmar o número e os parâmetros na F1)*), que parte (a) do alívio
+Na regra do IRPF de 2026 (Lei 15.270/2025 *(número e parâmetros conferidos na F1, `docs/auditoria/ir2_f1.md`)*), que parte (a) do alívio
 dado pela isenção até R$ 5 mil por mês e pela redução parcial até R$ 7.350 e (b) do imposto mínimo cobrado das
 rendas acima de R$ 600 mil por ano recai sobre pessoas brancas e negras?
 
@@ -38,7 +40,7 @@ Para cada raça (Branca, Negra; Outra no total):
 - **(b) imposto mínimo:** R$ por ano de imposto a mais, total e por adulto; participação no total;
 - **(c) saldo:** (a) − (b) por adulto, e o hiato de renda líquida (média Branca ÷ média Negra − 1) antes e depois.
 
-Ano de renda: **AC 2024** (PNADC 2024 corrigida pelo IR1, valores levados a 2026 pelo IPCA *(a confirmar)*), regra
+Ano de renda: **AC 2024** (PNADC 2024 corrigida pelo IR1, valores levados a 2026 pelo IPCA *(SIDRA 1737, conferido na F1)*), regra
 de 2025 × regra de 2026.
 
 ## 4. População
@@ -50,7 +52,7 @@ anual (M1) para (b).
 ## 5. Método
 
 - **(a)** Imposto mensal pela tabela progressiva de 2025 e pela de 2026 (redução de até R$ 312,89 até R$ 5 mil;
-  redução decrescente entre R$ 5 mil e R$ 7.350) *(parâmetros a confirmar no texto da lei)*, × 13 meses para quem
+  redução decrescente entre R$ 5 mil e R$ 7.350) *(parâmetros conferidos no texto da lei na F1: R$ 312,89 até R$ 5 mil; R$ 978,62 − 0,133145 × renda até R$ 7.350)*, × 13 meses para quem
   tem 13º. Sem deduções (desconto simplificado mensal). Essa faixa fica abaixo do ponto de junção do IR1
   (P99,2–P99,8): a raça é a **observada** na PNADC, sem suposição.
 - **(b)** Para renda anual acima de R$ 600 mil, alíquota mínima de 0% a 10% (linear até R$ 1,2 milhão)
@@ -63,7 +65,7 @@ anual (M1) para (b).
 ## 6. Dados
 
 PNADC 2024 5ª visita (já no disco); centis do IRPF AC 2024 (IR1); texto da Lei 15.270/2025 e exposição de motivos
-do PL 1.087/2025 (a baixar na F1, só para parâmetros e números de validação); IPCA (já no hub, a confirmar).
+do PL 1.087/2025 (a baixar na F1, só para parâmetros e números de validação); IPCA (SIDRA 1737, conferido na F1).
 
 ## 7. Hipóteses concorrentes
 
@@ -126,6 +128,7 @@ IR2 F1 (12/12/2026, `docs/auditoria/ir2_f1.md`, `ir2_resultados.csv`), PNADC 202
 | 2026-12-12 | Claude Code | Desvios IR2-1 (a) e IR2-2 (a) aprovados; validação passa; 500 réplicas; §10 preenchida, §11 proposta |
 | 2026-12-16 | Claude Code | Desvio IR2-3 aprovado; S3a/S3b rodados (`docs/auditoria/ir2_s3.md`); troca da §11 proposta |
 | 2026-12-19 | Claude Code | Declaração de pré-registro no cabeçalho (revisão de 17/12/2026, T8, achado 17), conferida no git |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de lei retiradas: número da Lei 15.270/2025, parâmetros da redução, IPCA (SIDRA 1737) e estimativas oficiais já estavam conferidos na F1 (`docs/auditoria/ir2_f1.md`); os 10 milhões de isentos novos da ancoragem ficam registrados como não conferidos |
 
 ## 14. Decisões do Felipe
 

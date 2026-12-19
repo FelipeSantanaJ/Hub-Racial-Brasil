@@ -28,8 +28,8 @@ from src.processing import bloco_g as G
 
 PARQUET = REPO_ROOT / "data" / "raw" / "pnad_anual" / "parquet" / "pes_*.parquet"
 INPC = REPO_ROOT / "data" / "raw" / "externos" / "sidra_1736_inpc_setembro_2002_2015.json"
-# SM nominal vigente na semana de referência (setembro) [a confirmar nas leis/MPs; conferido pela massa de V4718 no
-# valor exato do SM em `verif_sm`]
+# SM nominal vigente na semana de referência (setembro): conferido na série mensal do DIEESE (salarioMinimo.html,
+# 19/12/2026; os atos legais não foram lidos) e pela massa de V4718 no valor exato do SM em `verif_sm`
 SM_SETEMBRO = {2002: 200, 2003: 240, 2004: 260, 2005: 300, 2006: 350, 2007: 380, 2008: 415, 2009: 465, 2011: 545,
                2012: 622, 2013: 678, 2014: 724, 2015: 788}
 UF_NORTE_RURAL_FORA = (11, 12, 13, 14, 15, 16)

@@ -86,6 +86,7 @@ Painel Estatístico de Pessoal passou a trazer cor/raça depois de 2021 (NÃO VE
 | 2026-10-20 | Claude Code | criação; verificação de disponibilidade de dado |
 | 2026-11-14 | Claude Code | seção 15: pré-registro do desenho (Rumo ao 8, tarefa 4.8), antes de qualquer dado |
 | 2026-12-19 | Claude Code | Declaração de pré-registro no cabeçalho (revisão de 17/12/2026, T8, achado 17), conferida no git |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de lei retiradas: Lei 12.990, art. 1º, § 1º (3 vagas) e revogação pela Lei 15.142/2025 (art. 5º, 2 vagas; art. 11; art. 13), lidas em planalto.gov.br; bancas pela ON SEGRT/MP nº 3/2016 e Portaria Normativa nº 4/2018, conferidas em fontes secundárias (LegisWeb, Agência Brasil), texto integral da ON não lido |
 
 ## 14. Decisões do Felipe
 
@@ -101,7 +102,9 @@ Painel Estatístico de Pessoal passou a trazer cor/raça depois de 2021 (NÃO VE
 ### 15.1 Pergunta
 
 A Lei 12.990/2014 (reserva de 20% das vagas de concursos do Executivo federal para pessoas negras quando o concurso
-oferece 3 vagas ou mais [a confirmar no texto da lei]) aumentou a % de negros entre os **ingressantes** do Executivo
+oferece 3 vagas ou mais: art. 1º, § 1º, conferido em planalto.gov.br em 19/12/2026; a lei foi revogada pela
+Lei 15.142/2025, que reserva 30% a pessoas pretas e pardas, indígenas e quilombolas a partir de 2 vagas, ressalvados
+os editais já publicados) aumentou a % de negros entre os **ingressantes** do Executivo
 federal civil?
 
 ### 15.2 Dado esperado (pedido P2, Fase P)
@@ -164,7 +167,8 @@ reproduzida] → o teto mecânico é ~+14 p.p. se toda vaga reservada fosse acr�
 ### 15.9 Armadilhas
 
 Concursos abertos antes de junho/2014 empossando depois (ingresso de 2014–2016 mistura regimes); vagas < 3 sem
-reserva; heteroidentificação (bancas a partir de 2016 [a confirmar]) muda quem se declara; não informados em queda
+reserva; heteroidentificação (bancas a partir de 2016: Orientação Normativa SEGRT/MP nº 3, de 1º/08/2016; depois Portaria Normativa nº 4, de
+06/04/2018) muda quem se declara; não informados em queda
 (17% em 1999 → 6% em 2020, IPEA); supressão de células pequenas pelo MGI; sobrevivência não afeta (fluxo), salvo se
 o MGI mandar estoque.
 
