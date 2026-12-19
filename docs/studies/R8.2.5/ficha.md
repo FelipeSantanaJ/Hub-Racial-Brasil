@@ -19,7 +19,7 @@ As republicações pontuais e a calibração mudam a distribuição dos pesos en
 ## 2. Tipo
 
 `D`. **Limite:** só existem os pesos atuais; os anteriores às republicações não ficaram guardados (não há vintage antiga local) e
-o IBGE publica só o arquivo vigente [a confirmar]. **O "refaça com vintage única" da fase não tem o que comparar:** a série já está em uma; o que se testa é a evidência indireta.
+o IBGE publica só o arquivo vigente [VERIFICADO em parte: o FTP só lista a versão em vigor e o histórico de atualizações registra substituição de arquivos, 22/11/2017 e nova ponderação em 15/08/2025]. **O "refaça com vintage única" da fase não tem o que comparar:** a série já está em uma; o que se testa é a evidência indireta.
 
 ## 3. Estimando
 
@@ -86,6 +86,7 @@ Não há vintage anterior guardada: V1027 é sensibilidade, não reprodução da
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
 | 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+| 2026-12-19 | Claude Code | Marca "a confirmar" retirada (F2b das marcas restantes): listagem do FTP dos microdados trimestrais e `atualizacoes_divulgacao_trimestral_20261118.txt`; não há declaração geral do IBGE, por isso "em parte" |
 
 ## 14. Decisões do Felipe
 

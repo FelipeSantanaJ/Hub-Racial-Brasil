@@ -107,7 +107,7 @@ PNAD Contínua trimestral v2 (`data/raw/pnadc_extraido_v2`): `V2009`, `V2007`, `
   conclusão de quantil só vale se estável nas três bandas.
 - **Oster/Cinelli-Hazlett** são para inferir robustez do coeficiente; não dão a "parte da discriminação".
 - **Quebras:** 2020–21 (pandemia, coleta por telefone) fora das janelas; 4T2015 (questionário de educação) não afeta
-  `VD3004` de forma conhecida (a confirmar).
+  `VD3004` de forma conhecida [INFERIDO: a nota do IBGE sobre o questionário do 4T2015 muda o quesito 9 (curso mais elevado) na numeração e com creche e especialização; `VD3004` foi criada em 16/05/2019 para a série toda; nenhuma das duas fontes indica quebra].
 - **Reclassificação racial** (B2): as janelas comparam composições raciais diferentes; o B2 mostrou efeito pequeno na
   média.
 
@@ -333,6 +333,7 @@ Redação do adendo 10B, aprovada em 21/11/2026 (§14):
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18); RIF-OB passa a citar também FFL (2018), onde está a decomposição (2009 é a regressão RIF) |
+| 2026-12-19 | Claude Code | Marca "a confirmar" retirada (F2b das marcas restantes): nota técnica do IBGE sobre a reformulação do questionário no 4T2015 (quesito 9) e histórico de atualizações dos microdados no FTP (`VD3004` em 16/05/2019); efeito na `VD3004` segue [INFERIDO] |
 
 ## 14. Decisões do Felipe
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10B aprovada como redigida (Fase 8 aplica nos textos públicos).

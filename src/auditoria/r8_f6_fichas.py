@@ -805,8 +805,8 @@ linhas (todas ligadas; V1032 do arquivo de replicados idêntico ao da extração
 
 **{ok_rp} de {n_rp}** dentro do critério pré-fixado → item 4 **falha**. Nas {n_rp - ok_rp} que falham, o EP de Taylor é
 **maior** que o dos replicados (Taylor conservador); o esgoto de 2019 concentra 3 das 4. Explicação candidata: os
-replicados do IBGE refazem a calibração dos pesos e a linearização não [HIPÓTESE; a confirmar na nota metodológica dos
-replicados da Visita 1]. Na Fase 1 (trimestral), 18/18 passaram. Desvio 64 → (a), decidido pelo Felipe em
+replicados do IBGE refazem a calibração dos pesos e a linearização não [INFERIDO: a NT 04/2021 do IBGE refaz a calibração em cada réplica (pesos trimestrais); a
+Visita 1 não tem nota própria lida]. Na Fase 1 (trimestral), 18/18 passaram. Desvio 64 → (a), decidido pelo Felipe em
 20/11/2026: o EP de Taylor fica nas tabelas; item 4 registrado como falha no sentido conservador, sem ajuste do critério.
 
 **Vintage de 2025:** a extração v1 (input 20260508) e a v2 (20260923) têm as mesmas {mil(vt.v1.iloc[0])} linhas e

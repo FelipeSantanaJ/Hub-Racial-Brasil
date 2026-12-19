@@ -26,7 +26,7 @@ trimestre); UPAs inteiramente fora dele não entram — aproximação documentad
 
 **Estratos com uma só UPA (lonely PSU).** Política explícita, nunca descarte silencioso:
 `"centrar_media_geral"` (padrão; equivale a `options(survey.lonely.psu = "adjust")` do
-pacote `survey` do R — *a confirmar*) centra o total da UPA solitária na média de TODOS os
+pacote `survey` do R — conferido em `surveyoptions` do manual) centra o total da UPA solitária na média de TODOS os
 totais de UPA em vez da média do estrato (que seria ela mesma, variância zero). Como
 Σ z_i = 0, essa média geral é ≈ 0 e a contribuição é z_hj². `"erro"` levanta exceção.
 O número de estratos afetados é sempre devolvido nos diagnósticos.

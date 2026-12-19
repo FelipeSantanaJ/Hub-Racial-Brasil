@@ -59,7 +59,7 @@ e TV tiverem diferença condicional < 0 com IC excluindo zero de mesma ordem que
 - 2017–2018: anterior à pandemia; não há POF mais recente (a POF 2024–25 saiu em 27/11/2026, primeiros resultados, depois desta ficha; não usada).
 - O inventário é da UC; atribuir à pessoa repete a informação para todos os moradores.
 - Moto e automóvel dependem de território (rural/Norte–Nordeste) — por isso UF e situação.
-- A renda disponível da POF inclui renda não monetária (a confirmar a definição exata no tradutor do IBGE).
+- A renda disponível da POF inclui renda não monetária (conferido no tradutor do IBGE `Renda_disponível_dedução_micro_v1.xlsx`: renda disponível = monetária + não monetária − deduções; a não monetária inclui produtos e serviços).
 
 ## 10. Resultados
 
@@ -101,3 +101,4 @@ Indígena − Branca (condicional): automóvel −15,6; computador −11,8; ar-c
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2b, fonte externa): POF 2024–25: primeiros resultados em 27/11/2026 (Leiame dos microdados no FTP do IBGE), depois desta ficha |
+| 2026-12-19 | Claude Code | Marca "a confirmar" retirada (F2b das marcas restantes): definição de renda disponível conferida no Leia-me do tradutor `Renda_disponível_dedução_micro_v1.xlsx` (POF 2017–18, no disco) |

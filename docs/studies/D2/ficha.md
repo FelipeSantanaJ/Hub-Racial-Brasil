@@ -31,7 +31,7 @@ instituição (Bloco E); um hiato dentro do nível pode refletir essas diferenç
 - **D2.3 — quantis dentro do nível:** hiato Branca − Negra em P10, P50 e P90 de ln renda entre pessoas com **superior
   completo** e com **médio completo/superior incompleto**; bootstrap de Rao-Wu (200 réplicas).
 - **D2.4 — sobrequalificação:** entre pessoas com superior completo em P1, % em ocupação de grupamento `VD4011` 04–09
-  (abaixo do nível de competência 3–4 da ISCO-08 *(a confirmar)*); sensibilidade: só grupo 09 (critério da tabela
+  (abaixo do nível de competência 3–4 da ISCO-08; ISCO-08 vol. I, tabela 1: grupos 4–8 no nível 2, grupo 9 no nível 1); sensibilidade: só grupo 09 (critério da tabela
   antiga `sobrequalificacao`) e 03–09 (estrito). Diferença Negra − Branca bruta e condicional (idade, sexo,
   território). Gelbach do hiato entre diplomados com o bloco "sobrequalificado" ao lado de idade, sexo e território.
 - **Períodos:** janelas 2012 e 2025T3–2026T2.
@@ -152,3 +152,9 @@ aumentou entre os diplomados (das duas raças) e passou a pesar o dobro no hiato
   o que muda é o hiato relativo).
 - Atribuir o hiato entre diplomados à discriminação: qualidade, curso e instituição não são observados.
 - Citar o IC do P10 de diplomados (heaping).
+
+## 13. Revisão
+
+| Data | Quem | O que mudou |
+|---|---|---|
+| 2026-12-19 | Claude Code | Marca "a confirmar" retirada (F2b das marcas restantes): ISCO-08 vol. I (OIT), tabela 1, grupos principais × nível de competência |

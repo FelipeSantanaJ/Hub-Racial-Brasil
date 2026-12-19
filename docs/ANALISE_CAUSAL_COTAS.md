@@ -174,7 +174,7 @@ ressalvas:
 1. **Multiplicidade.** São 40 testes de DiD no Desenho B (5 nacionais + 35 de heterogeneidade),
    e não ~6, como dizia a versão anterior deste texto. Nenhum sobrevive ao FDR. Um p nominal de
    0,014 escolhido entre 40 testes tende, além disso, a superestimar o tamanho do efeito
-   ("maldição do vencedor", *a confirmar: Gelman & Carlin, 2014*).
+   ("maldição do vencedor", erro do tipo M: Gelman & Carlin, 2014, *Perspectives on Psychological Science* 9(6)).
 2. **Esfera de governo.** `setor_trabalho` não distingue federal de estadual/municipal, e só o
    federal foi atingido pela Lei 12.990/2014. A categoria "Público" mistura tratados e nunca
    tratados. Isso torna o coeficiente difícil de interpretar como efeito da lei, e não permite

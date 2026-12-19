@@ -193,7 +193,7 @@ Fazer o teste: por raça (Branca × Negra, e também Preta × Parda × Indígena
 |---|---|---|---|---|
 | S1.1 | O hiato racial é diferente em P1, P2, P3, P4, P5? De quanto? | D | Hiatos comparados com IC e critério acima | Em P4 o "zero" dos não ocupados é uma convenção forte; ler junto com S1.3 |
 | S1.2 | Idem para raça × gênero | D | Idem | O efeito de seleção costuma ser maior para mulheres Negras (hipótese, não achado) |
-| S1.3 | Limites (bounds) do hiato sob suposições explícitas sobre os não observados | C | Limites de Manski; Lee bounds *(a confirmar)* | Heckman só com variável de exclusão crível; usar limites, não correção pontual |
+| S1.3 | Limites (bounds) do hiato sob suposições explícitas sobre os não observados | C | Limites de Manski; Lee bounds (Lee, 2009, *Review of Economic Studies* 76(3)) | Heckman só com variável de exclusão crível; usar limites, não correção pontual |
 | S1.4 | Margem intensiva (horas) vs. extensiva (emprego) | C | Decomposição em Pr(emprego) × horas × renda por hora | |
 | S1.5 | A seleção mudou no tempo (recessão 2015–16, pandemia)? | D | Série de S0.1 e S1.1 | Pandemia: coleta por telefone e saída de trabalhadores informais |
 

@@ -121,7 +121,7 @@ def test_rif_tem_media_igual_ao_quantil_e_rif_ob_soma():
 
 
 def test_valor_de_robustez_do_exemplo_publicado():
-    # Exemplo de Darfur do sensemakr (Cinelli e Hazlett, 2020 — a confirmar): t = 4,18 com 783 g.l. → RV ≈ 13,9%
+    # Exemplo de Darfur do sensemakr (Cinelli e Hazlett, 2020; conferido na vinheta do sensemakr no CRAN): t = 4,18 com 783 g.l. → RV ≈ 13,9%
     t, gl = 4.18, 783
     assert D.valor_robustez(t * t / (t * t + gl)) == pytest.approx(0.139, abs=0.001)
 
