@@ -479,7 +479,7 @@ escola única colapsados; passa em 6 de 6 (itens "Rao–Wu" acima). Troca de mé
 - **R8.3.7:** D aleatório de subdistrito e distrito (só o do setor reproduz o publicado, com a mesma semente); D na
   exploratória por bairro.
 - **R8.3.8:** n_kish e CV fora das tabelas verificadas (364 + 32 células); o teste de aceite cobre a marca nas 62.
-- Citações de método (Oster, Cinelli-Hazlett, Gelbach, Rao–Wu, Manski, Imbens–Manski) seguem *(a confirmar)* nas fichas.
+- Citações de método (Oster, Cinelli-Hazlett, Gelbach, Rao–Wu, Manski, Imbens–Manski) ficaram *(a confirmar)* nas fichas nesta fase e foram conferidas depois na revisão de 17/12/2026 (T9, `tests/test_referencias_conferidas.py`).
 """
 (A / "verificacoes_fase3.md").write_text(verif, encoding="utf-8")
 

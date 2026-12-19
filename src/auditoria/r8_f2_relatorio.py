@@ -389,7 +389,7 @@ Suíte: 186 passed. Verificação independente: {int((ve['resultado'] == 'ok').s
 
 ## O que ficou sem verificação
 
-Ver [verificacoes_fase2.md](verificacoes_fase2.md): EPs por bootstrap, grade e hot-deck, fluxos, boa parte da tabela de limites, diagnósticos exploratórios. Citações de método ficam *(a confirmar)*. O regime de coleta não tem documento do IBGE que o explique.
+Ver [verificacoes_fase2.md](verificacoes_fase2.md): EPs por bootstrap, grade e hot-deck, fluxos, boa parte da tabela de limites, diagnósticos exploratórios. Citações de método ficaram *(a confirmar)* nesta fase e foram conferidas depois na revisão de 17/12/2026 (T9, `tests/test_referencias_conferidas.py`). O regime de coleta não tem documento do IBGE que o explique.
 
 ## O que exige decisão do Felipe
 

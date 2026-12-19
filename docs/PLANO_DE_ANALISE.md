@@ -8,7 +8,7 @@
 
 | Tema | Decisão | Consequência |
 |---|---|---|
-| Renda de referência (F2) | **Rendimento habitual do trabalho principal** (`VD4016`/equivalente a confirmar no dicionário; o Hub hoje usa `VD4019`, que é o habitual de todos os trabalhos: **confirmar qual é qual antes de mudar**) | Se o Hub hoje usa "todos os trabalhos", a regeneração muda o estimando. Reportar a diferença entre as duas definições (Bloco F) |
+| Renda de referência (F2) | **Rendimento habitual do trabalho principal** (`VD4016`; conferido no dicionário na Fase 0: `VD4016` é o habitual do trabalho principal e `VD4019`, o de todos os trabalhos, que o Hub usava; ver `docs/auditoria/fase0_relatorio.md`) | Se o Hub hoje usa "todos os trabalhos", a regeneração muda o estimando. Reportar a diferença entre as duas definições (Bloco F) |
 | População de referência (F3) | **Ocupados com renda do trabalho principal > 0, 18 anos ou mais** (decidido no Ponto de parada 0, 12/10/2026; substitui "25–64 a confirmar"). **14+** (o recorte histórico do Hub) fica como teste de sensibilidade | Todo resultado dos Blocos A–D vale para essa população e declara isso na legenda |
 | Quem fica de fora | Não ocupados; ocupados sem rendimento (ex.: trabalhador familiar auxiliar); rendimento zero | **Bloco S** mede quanto essa exclusão importa; **Bloco T** repete a análise com a população inteira |
 | Educação × decomposição | Educação (E) **depois** da decomposição (D) | Onda 3 = D; Onda 4 = E + H |
@@ -363,7 +363,7 @@ Usa variáveis que **ainda não estão extraídas** (frequência escolar, atraso
 
 | ID | Pergunta | Tipo | Fonte | Observação |
 |---|---|---|---|---|
-| H3.1 | Casa própria e condição de ocupação do domicílio por raça | D | PNADC (variável de condição do domicílio, a confirmar), Censo 2022 (bloqueado) | Proxy fraca de patrimônio |
+| H3.1 | Casa própria e condição de ocupação do domicílio por raça | D | PNADC (`S01017`, condição do domicílio, só na Visita 1; ver ficha H3), Censo 2022 (bloqueado) | Proxy fraca de patrimônio |
 | H3.2 | Posse de bens duráveis e ativos | D | POF (microdados IBGE) | A POF amostra menos que a PNADC; limites de desagregação |
 | H3.3 | Renda de capital/aluguel/aposentadoria por raça | D | PNADC (rendimentos de outras fontes) | Subdeclaração conhecida |
 | H3.4 | Riqueza: qual o tamanho da lacuna, com intervalo? | D | POF; estudos externos; RAIS/IR (não acessível) | **Limite assumido:** com dados públicos só dá proxy. Dizer explicitamente que a lacuna de riqueza é maior que o de renda na literatura (a confirmar) e que o Hub não a mede diretamente |

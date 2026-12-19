@@ -111,7 +111,7 @@ homens 11/14 (+10,5); Branca × Indígena 7/14 (+24,5; EP grande).
 **Leitura.** O conceito de renda dentro dos ocupados (P1 × P3) e a inclusão dos ocupados sem rendimento (P2)
 quase não mexem no hiato. O que mexe é **quem não está ocupado** (P4) e **a unidade domiciliar** (P5): os dois
 aumentam o hiato, e o aumento é concentrado nas **mulheres**. Pelo critério fixado no plano, a diferença é
-"grande" ⇒ **o Bloco T deixa de ser opcional e vira eixo principal** (decisão a confirmar no Ponto de parada).
+"grande" ⇒ **o Bloco T deixa de ser opcional e vira eixo principal** (decisão tomada, delegada, nas Decisões da Onda 1 de 13/10/2026: `PLANO_DE_ANALISE.md`, item 2; `CHANGELOG_METODOLOGICO.md`).
 
 ## 11. Afirmações permitidas
 
@@ -125,3 +125,9 @@ aumentam o hiato, e o aumento é concentrado nas **mulheres**. Pelo critério fi
 
 - "O hiato real é X%" sem dizer a população e o conceito de renda.
 - Qualquer leitura causal de Δ ("a discriminação no acesso ao emprego explica Y p.p.").
+
+## 13. Revisão
+
+| Data | Quem | O que mudou |
+|---|---|---|
+| 2026-12-19 | Claude Code | Marca "a confirmar" retirada (F2a das marcas restantes): a decisão do Bloco T como eixo principal foi tomada (delegada) nas Decisões da Onda 1, `PLANO_DE_ANALISE.md` item 2 e `CHANGELOG_METODOLOGICO.md` |
