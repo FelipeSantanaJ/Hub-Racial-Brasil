@@ -157,8 +157,13 @@ Leituras:
   divididas, replace por posto). Dependentes divididos não têm junção em M2. [VERIFICADO]
 - As observações acima do máximo da PNADC são ≤ 0,03% dos adultos e respondem por um quarto a metade do Δ de M1.
   [VERIFICADO]
-- A SPE implica cerca de 108% em 2023; o IR1 dá 128%. A diferença está na média dos negros, e trocar o modo do
-  replace não a reduz (F4). Provavelmente vem de baixo da junção. [HIPÓTESE]
+- A SPE implica cerca de 108% em 2023; o IR1 dá 128% (125,5% com as conjuntas divididas, a unidade da SPE). A
+  diferença está na média dos negros, e trocar o modo do replace não a reduz (F4). T6 (§15): com a média de cada raça
+  calculada por centésimos de renda, o hiato cai para 115,5% e fecha 10,0 dos 17,5 p.p. (explica em parte); com o
+  centésimo 100 em milésimos, 121,0%. O efeito vem do topo corrigido (na PNADC sem correção, o grão quase não muda o
+  hiato: 69,8%). Anualização do trabalho formal só no principal (124,8%) e pesos de pretos e pardos da Tabela 4 da
+  SPE (125,5%) não explicam. O relatório da SPE diz que os dados "foram estimados por centésimos", sem dizer como
+  as médias por raça foram calculadas. O resto da diferença não foi identificado. [VERIFICADO; mecanismo na SPE: HIPÓTESE]
 - S3 (Desvio IR1-6, painel do IRPF de 2026): com o "não informado" todo negro (S3b), o Δ de M1 fica entre
   +14,5 e +25,2 p.p. (IC inferior ≥ 8,2) e o de M2 entre +3,1 e +9,7 (IC inferior ≥ 0,3); com ele todo branco (S3a),
   M1 +39,7 a +68,6. O Δ negativo do S2 fica fora do intervalo do painel. Variação 2017→2024: M1 +2,8 a +10,0,
@@ -171,13 +176,15 @@ Leituras:
 | sensibilidades, junção, θ | `docs/auditoria/ir1_f3_sensibilidades.csv`, `ir1_f3_juncao.csv`, `ir1_f3_theta.csv` | estimativa pontual | 6707b13 (PR #18, merge bde11c8) |
 | relatórios | `docs/auditoria/ir1_f1.md` a `ir1_f4.md` | — | 6707b13 (PR #18, merge bde11c8) |
 | S3 (Desvio IR1-6) | `docs/auditoria/ir1_s3_f1_composicao.csv`, `ir1_s3_f1_conferencia.csv`, `ir1_s3_f1.md`, `ir1_s3_f2.md` | Rao-Wu, 500 réplicas (F2) | 8f5c6aa (PR #23, merge bab1589) |
+| T6 (§15): onde está a diferença com a Fazenda | `docs/auditoria/ir1_t6_spe.csv`, `ir1_t6_spe.md` | estimativa pontual | desenho 2f21e91; resultado no commit da F3 da T6 |
 
 ## 11. Afirmações permitidas
 
 > **Proposta em 11/12/2026 (F4); aprovada pelo Felipe em 11/12/2026 ("aprovado a §11"); ressalva trocada pelo S3 em 15/12/2026 ("aprovado a troca da ressalva da §11"); divergência com a Fazenda no começo em 19/12/2026 (T6 da revisão).** Nada disso muda o indicador principal do hub.
 
 - Para 2023, esta correção dá uma diferença cerca de 20 p.p. maior que a implícita nos números publicados pela
-  Fazenda (128% contra cerca de 108%), e a origem dessa divergência não foi identificada. Com essa ressalva:
+  Fazenda (128% contra cerca de 108%). Parte dessa divergência pode vir do jeito de calcular a média de cada raça:
+  calculada por centésimos de renda, ela cai para cerca da metade; o resto não foi identificado. Com essa ressalva:
   somando os dados do Imposto de Renda à PNADC, com o método usado pela Fazenda, a renda média anual de adultos
   brancos supera a de adultos negros em 107% a 141% entre 2017 e 2024. Só com a PNADC, a diferença é de 71% a 94%.
   O cálculo supõe que os mais ricos que a pesquisa não alcança têm a composição racial do 0,1% mais rico que ela
@@ -210,9 +217,11 @@ Leituras:
 | 2026-12-15 | Claude Code | S3: painel do IRPF coletado pela API pública (`ir1_s3_f1.md`); Desvio IR1-6 (a) aprovado; F2 do S3 |
 | 2026-12-15 | Claude Code | S3 F2 feita (`ir1_s3_f2.md`); ressalva da §11 trocada, aprovada pelo Felipe |
 | 2026-12-19 | Claude Code | T6 F1 da revisão de 17/12 (achados 9 e 23): divergência de ~20 p.p. com a Fazenda no começo da §11 (sai do fim da ressalva); commits na tabela de saídas e linha do S3 |
+| 2026-12-19 | Claude Code | T6 F2/F3: §15 rodada (`ir1_t6_spe`); média por raça por centésimos explica em parte a diferença com a Fazenda; §10 e §11 atualizadas |
 
 ## 14. Decisões do Felipe
 
+- 19/12/2026: "aprovado, pode aplicar a F3" — §11: "Parte dessa divergência pode vir do jeito de calcular a média de cada raça: calculada por centésimos de renda, ela cai para cerca da metade; o resto não foi identificado."; §10 com o resultado da §15 no lugar da hipótese "de baixo da junção".
 - 19/12/2026: "aprovado, pode buscar o relatório da SPE e aplicar a F1" — §11: a divergência de ~20 p.p. com a Fazenda em 2023 passa a abrir o 1º item (achado 9 da revisão de 17/12); a frase do fim da ressalva sai.
 - 15/12/2026: "aprovado a opção (a), pode seguir com a F2" — **Desvio IR1-6** (a). O painel do IRPF com raça/cor só tem o exercício 2026 (AC 2025) e 4 faixas de rendimento total (`docs/auditoria/ir1_s3_f1.md`). O S3 usa, nos sintéticos de **todos os anos** (2017–2024, M1 e M2), a composição fixa da faixa **acima de R$ 1,2 mi**, em dois limites: "não informado" todo branco (S3a) e todo negro (S3b). Descritivo, fora da família FDR, como S1/S2.
 - 11/12/2026: "aprovado o IR1-5, pode seguir" — **Desvio IR1-5** aprovado (fixado antes de rodar o bootstrap completo). Em algumas réplicas Rao–Wu de **M2** (0 a 70 de 500, por ano; M1 nenhuma), θ < 1 na última faixa e a regra da junção endógena não acha ponto. Regra: nessas réplicas, usar a junção da estimativa pontual do mesmo ano e medida; publicar quantas réplicas usaram isso e, como conferência, o EP só com as réplicas que tiveram junção própria.
@@ -276,3 +285,9 @@ redação proposta para aprovação; o número principal do IR1 (média das pess
 
 **Saídas previstas.** `src/auditoria/ir1_t6_spe.py` (lê o que o `ir1_f3_bfm` já monta; sem bootstrap),
 `docs/auditoria/ir1_t6_spe.csv` e `ir1_t6_spe.md`; teste com a identidade "média geral igual nos dois grãos".
+
+**Resultado (19/12/2026, `docs/auditoria/ir1_t6_spe.md`).** Base 125,5%. H-T6a: **explica em parte** pela regra
+acima (115,5% por centésimos; fecha 10,0 dos 17,5 p.p., 57%); com o centésimo 100 em milésimos,
+121,0% (não explica), ou seja, o resultado depende do grão. PNADC sem correção por centésimos: 69,8%. (b) 124,8% e
+(c) 125,5%: não explicam. A hipótese anterior ("vem de baixo da junção") fica sem apoio: o que fecha parte da
+diferença está no topo corrigido. O número principal do IR1 (média das pessoas) não muda.
