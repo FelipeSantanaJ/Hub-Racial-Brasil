@@ -135,6 +135,39 @@ def test_limites_de_sensibilidade_casos_triviais():
     assert D.oster(-0.4, 0.1, -0.2, 0.4, 0.7)["beta_ajustado_delta1"] == pytest.approx(0.0)
 
 
+def test_parada_de_r2zxj_do_sensemakr_ja_coberta_pela_de_r2dz():
+    # R²zxj ≥ 1 ⇔ k·R²dxj ≥ 1 − R²dxj ⇔ R²dz ≥ 1: a checagem de R²dz já cobre a segunda parada do sensemakr
+    r = np.linspace(0.001, 0.999, 999)[:, None]
+    k = np.linspace(0.1, 10.0, 991)[None, :]
+    r2dz = k * r / (1 - r)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        r2zxj = k * r ** 2 / ((1 - k * r) * (1 - r))
+    vale = r2dz < 1
+    assert vale.any() and not ((r2zxj >= 1) & vale).any() and not ((r2zxj < 0) & vale).any()
+
+
+@pytest.mark.parametrize("arq", ["data/processed/d1_sensibilidade_omitidas.parquet",
+                                 "docs/auditoria/r8_f3_pt_sensibilidade.csv"])
+def test_limite_ch_reproduz_as_linhas_salvas(arq):
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[1] / arq
+    if not p.exists():
+        pytest.skip(f"{arq} ausente")
+    d = pd.read_parquet(p) if p.suffix == ".parquet" else pd.read_csv(p)
+    chaves = [c for c in d.columns if c in ("periodo", "janela", "amostra")]
+    beta = "beta_completo" if "beta_completo" in d.columns else "beta_longo"
+    rv = d[d["parametro"] == "RV (q = 1)"]
+    om = d[d["parametro"].astype(str).str.startswith("omitida")]
+    assert len(om)
+    for _, l in om.iterrows():
+        mesma = rv
+        for c in chaves:
+            mesma = mesma[mesma[c] == l[c]]
+        k = float(l["parametro"].split()[1].rstrip("×"))
+        out = D.limite_ch(l["r2_parcial_d_bloco"], l["r2_parcial_y_bloco"], k, l[beta], float(mesma["razao_dp"].iloc[0]))
+        assert out["vies"] == pytest.approx(l["vies"], rel=1e-9)
+
+
 def test_montar_x_blocos_tem_referencia_omitida():
     m = pd.DataFrame({"raca": ["Branca", "Negra", "Indígena", "Negra"], "sexo": ["1", "2", "2", "1"],
                       "idade": [20, 35, 50, 70], "instrucao": ["1", "2", "2", None], "uf": ["11", "35", "35", "35"],
