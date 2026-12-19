@@ -1,10 +1,10 @@
 {
   "esquema": "hub-racial-meta/1",
   "arquivo": "e6_superior_composicao.parquet",
-  "n_linhas": 164,
-  "gerado_em": "2026-11-02T17:08:59.891744+00:00",
+  "n_linhas": 170,
+  "gerado_em": "2026-12-19T16:22:13.704375+00:00",
   "codigo": {
-    "commit": "57b94d025db02bbdb4bfcd033782a1e3c90f2c6e",
+    "commit": "68a10f2302c6cb1b86eec53f2aeb6ff2a660a0a1",
     "modulo": "__main__"
   },
   "insumos": {
