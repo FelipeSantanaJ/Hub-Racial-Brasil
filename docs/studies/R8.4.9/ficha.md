@@ -69,7 +69,7 @@ A regra da seção 5, no pior caso da grade de ρ, sem trocar a grade depois de 
 
 - 13 pontos no tempo: a variação de ln SM real é quase uma tendência; com EF de ano, o que identifica β é E_u ×
   (desvio do SM em relação à média) — pode ser pouco.
-- Pesos da PNAD reponderados após o Censo 2010 em algumas edições [a confirmar]; conferir vintage.
+- Pesos da PNAD reponderados após o Censo 2010 em algumas edições [2001–2012 reponderados pela projeção de 2013, nota técnica do IBGE]; conferir vintage.
 - Mudança de questionário (2004: área rural do Norte; 2007: trabalho infantil 5+ anos) [a confirmar].
 - Cor/raça da PNAD anual com a mesma pergunta da PNADC, mas reclassificação no período (B2).
 
@@ -104,7 +104,7 @@ texto bruto, com as posições do dicionário em Excel (máx. |dif| 5,6e-13 e 2,
 AR(1) contra 2.000 simulações nas 12 combinações (máx. 2,4%; tolerância 25%); SM nos 13 anos (exato). 27 de 27.
 
 Não verificado: a vintage de 2013–2015 (pesos originais) é a mesma projeção da reponderação de 2002–2012
-[INFERIDO pela nota técnica da reponderação, não lida por inteiro; a confirmar]. Nenhum β foi estimado.
+[INFERIDO: nota técnica da reponderação 2001–2012 (projeção de 2013) e release da PNAD 2013, que saiu com a mesma projeção; 2014–2015 sem reponderação própria]. Nenhum β foi estimado.
 
 ## 11. Afirmações permitidas
 
@@ -125,6 +125,7 @@ Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 | 2026-11-14 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-11-14 | Claude Code | §10 e §11 (proposta) depois de rodar; estado segue Bloqueado (por poder) |
 | 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): INPC pela SIDRA 1736 (arquivo do G4); área rural do Norte só a partir de 2004, conferido no dado |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2b, fonte externa): vintage: reponderação 2001–2012 pela projeção de 2013 (nota técnica do IBGE) e PNAD 2013 com a mesma projeção (release do IBGE); 2014–2015 segue INFERIDO |
 
 ## 14. Decisões do Felipe
 

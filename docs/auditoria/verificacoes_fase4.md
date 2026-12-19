@@ -216,5 +216,5 @@ publicado e independente trazem o valor de referência e a coluna Dif. traz a ma
 - **R8.4.6:** VIF e correlação S × ΔY3 (descritivos); q do BH.
 - **R8.4.7:** EP e IC das 14 rodadas (só os θ têm segundo cálculo).
 - **R8.4.9:** ρ̂ (AR(1) dos resíduos) e a série do INPC (SIDRA 1736, conferida por leitura); vintage dos pesos de
-  2013–2015 [a confirmar].
+  2013–2015 [INFERIDO: projeção de 2013, a mesma da reponderação 2001–2012; release da PNAD 2013].
 - Texto da Lei 12.711 (art. 8º, implantação de 25%/ano em 4 anos) conferido uma vez, por leitura.

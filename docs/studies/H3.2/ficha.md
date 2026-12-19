@@ -56,7 +56,7 @@ e TV tiverem diferença condicional < 0 com IC excluindo zero de mesma ordem que
 
 ## 9. Armadilhas
 
-- 2017–2018: anterior à pandemia; não há POF mais recente (POF 2024–25 a confirmar).
+- 2017–2018: anterior à pandemia; não há POF mais recente (a POF 2024–25 saiu em 27/11/2026, primeiros resultados, depois desta ficha; não usada).
 - O inventário é da UC; atribuir à pessoa repete a informação para todos os moradores.
 - Moto e automóvel dependem de território (rural/Norte–Nordeste) — por isso UF e situação.
 - A renda disponível da POF inclui renda não monetária (a confirmar a definição exata no tradutor do IBGE).
@@ -95,3 +95,9 @@ Indígena − Branca (condicional): automóvel −15,6; computador −11,8; ar-c
 
 - "A riqueza dos negros é X% menor" (bens duráveis não são patrimônio).
 - Usar 2017–2018 como retrato atual sem dizer a data.
+
+## 13. Revisão
+
+| Data | Quem | O que mudou |
+|---|---|---|
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2b, fonte externa): POF 2024–25: primeiros resultados em 27/11/2026 (Leiame dos microdados no FTP do IBGE), depois desta ficha |

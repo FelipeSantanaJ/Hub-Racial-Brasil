@@ -32,7 +32,7 @@ de renda baixa.
   nominal ≤ 1,05 × salário mínimo, nos 4 trimestres de 2012.
 - **Regressor:** `X_ut = E_u × ln(SM real_ut)`; SM real = SM nominal do mês de referência × deflator habitual da UF
   (`deflator_ibge`). SM nominal: tabela `SALARIO_MINIMO_NOMINAL` do Hub, com 2023 = R$ 1.302 em 2023T1 e R$ 1.320 de
-  2023T2 em diante (mudança em maio de 2023; a confirmar contra o microdado).
+  2023T2 em diante (mudança em maio de 2023, conferida na série mensal do DIEESE; microdado não conferido).
 - **Parâmetro:** β em `hiato_ut = α_u + γ_t + β·X_ut + ε_ut`. **Interpretação pré-registrada:** se o aumento do mínimo
   passasse integralmente para quem ganha até 1 SM e para mais ninguém, a média de ln renda do grupo g subiria s_g·Δln SM
   e o hiato mudaria −E_u·Δln SM, isto é, **β = −1**. β = 0: nenhuma compressão diferencial. β < −1: transbordamento
@@ -135,6 +135,7 @@ de 3,41 para 1,43, mas não chega a 1. Nenhum β foi estimado.
 |---|---|---|
 | 2026-10-20 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2b, fonte externa): SM de R$ 1.320 a partir de maio de 2023 conferido na série mensal do DIEESE (microdado não conferido) |
 
 ## 14. Decisões do Felipe
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10b aprovada como redigida (Fase 8 aplica nos textos públicos).

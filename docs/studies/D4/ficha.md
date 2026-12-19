@@ -68,7 +68,7 @@ PNAD Contínua trimestral v2: `UF`, `V1022`, `V1023`, demais variáveis do D1.
   "entre UFs" sim (superestima a diferença real de bem-estar).
 - **Migração seletiva** (quem migra para SP não é igual a quem fica).
 - 27 comparações: FDR obrigatório; UFs pequenas do Norte têm IC largos.
-- Mudança de amostra/reponderação da PNADC (2021, a confirmar) muda pesos por UF.
+- Mudança de amostra/reponderação da PNADC (divulgada em 30/11/2021, com calibração também por sexo e idade, Notas técnicas 03 e 04/2021 do IBGE; nova reponderação pelo Censo 2022, Nota técnica 02/2025) muda pesos por UF.
 
 ## 10. Resultados
 
@@ -145,3 +145,9 @@ Fonte: `docs/auditoria/registro_especificacoes.csv` e `registro_testes.csv.gz` (
 ## 14. Decisões do Felipe
 
 - 13/11/2026: "restante está aprovado" — "dentro da mesma UF, capital > interior" marcada como exploratória (primeira das duas opções propostas; não retirada).
+
+## 13. Revisão
+
+| Data | Quem | O que mudou |
+|---|---|---|
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2b, fonte externa): reponderação da PNADC de 30/11/2021 conferida (Notas técnicas 03 e 04/2021 do IBGE, por busca na web) |

@@ -75,7 +75,7 @@ condicional excluir zero.
   quem mora em áreas sem mercado de aluguel (rural, periferias).
 - *Cap rate* desconhecido e heterogêneo → intervalo, não ponto.
 - Riqueza domiciliar atribuída por pessoa supõe partilha igual no domicílio.
-- POF 2017–18 é antiga (a POF 2024–25 ainda não saiu, *a confirmar*); não há série.
+- POF 2017–18 é antiga (a POF 2024–25 saiu em 27/11/2026, primeiros resultados, depois desta ficha; não usada); não há série.
 - Não inclui outros imóveis, terra, veículos, aplicações, empresas, dívidas (financiamento imobiliário).
 
 ## 10. Resultados
@@ -140,3 +140,4 @@ A razão ≈ 2 da moradia não é confirmada por outra proxy; a refutação não
 | 2026-10-20 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-20 | Claude Code | resultados (seções 10–11) |
 | 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): marca tirada de uma regra (não era pendência) |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2b, fonte externa): POF 2024–25: primeiros resultados em 27/11/2026 (Leiame dos microdados no FTP do IBGE), depois desta ficha |
