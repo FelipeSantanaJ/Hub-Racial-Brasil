@@ -115,3 +115,36 @@ def test_legenda_t4_le_os_numeros_do_readme():
     n = numeros()
     t4 = next(leg for leg in _legendas_ondas() if leg.endswith("(T4)."))
     assert f"{n['t4_rc']} em 2025 e {n['t4_rc_2012']} em 2012" in t4
+
+
+# ---- Conferência das legendas das ONDAS (19/12/2026): números das legendas vêm de `legendas_ondas` ou do README --- #
+# Lê o código-fonte: nas legendas de ONDAS, todo número fora de `{...}` tem de ser rótulo (faixa de idade ou de anos,
+# ano, percentil, série escolar, ficha, "os 10% com maior renda", escala "em 10 partes").
+ROTULOS_ONDAS = re.compile(r"\b\d+–\d+\b|\b[PQ]\d+\b|\b(19|20)\d\d(T\d)?\b|\b[A-Z]{1,2}\d(\.\d+)*\b|\d+º"
+                           r"|\b\d+ a \d+ anos|\baos \d+(–\d+)?\b|em 10 partes|\b10% com maior renda")
+
+
+def _partes_fixas_das_ondas():
+    import ast
+    fonte = (RAIZ / "src" / "processing" / "apresentacao_final.py").read_text(encoding="utf-8")
+    no = next(n for n in ast.parse(fonte).body
+              if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "ONDAS")
+    for grupo in no.value.elts:
+        for img in grupo.elts[2].elts:
+            leg = img.elts[1]
+            pedacos = leg.values if isinstance(leg, ast.JoinedStr) else [leg]
+            yield img.elts[0].value, " ".join(p.value for p in pedacos if isinstance(p, ast.Constant))
+
+
+def test_legendas_ondas_sem_numero_digitado():
+    soltos = [(arq, NUM.findall(ROTULOS_ONDAS.sub(" ", fixo))) for arq, fixo in _partes_fixas_das_ondas()]
+    soltos = [s for s in soltos if s[1]]
+    assert not soltos, soltos
+
+
+def test_legendas_ondas_montadas_com_os_numeros_do_script():
+    from src.processing.legendas_ondas import numeros as ondas
+    o = ondas()
+    textos = " ".join(_legendas_ondas())
+    for k in ("b4_2012", "t1_ini", "d1_assoc_ppml", "e1_medio19", "h2_reducao", "i1_pearson", "h34_variavel", "c1_p4"):
+        assert o[k] in textos, k

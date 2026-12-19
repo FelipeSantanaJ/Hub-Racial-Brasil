@@ -95,7 +95,7 @@ como conglomerado.
 |---|---|---|---|---|---|
 | 5º ano | LP | 0,29 | 0,16 | 0,11 | 0,09 |
 | | MT | 0,32 | 0,16 | 0,11 | 0,08 |
-| 9º ano | LP | **0,42** | 0,29 | 0,24 | **0,21** |
+| 9º ano | LP | **0,42** | 0,29 | 0,24 | **0,20** |
 | | MT | 0,41 | 0,24 | 0,19 | 0,14 |
 | 3ª/4ª EM | LP | 0,42 | 0,30 | 0,25 | 0,18 |
 | | MT | 0,42 | 0,26 | 0,21 | 0,14 |
@@ -183,6 +183,12 @@ sem efeito fixo, e (e) (d) + rede, lugar e UF; (f) é o "dentro da escola" desta
 - "A escola não importa" (a segregação entre escolas é grande — E7; o resultado é que a diferença **também** existe
   dentro da escola).
 - Ler o crescimento entre séries como trajetória de uma mesma coorte.
+
+## 13. Revisão
+
+| Data | Quem | O que mudou |
+|---|---|---|
+| 2026-12-19 | Claude Code | §10, tabela "Diferença Branca − Negra (DP)": 9º ano LP dentro da escola 0,21 → 0,20 ((f) = 0,205 sai do parquet como 0,2050; o 0,21 vinha de arredondar duas vezes). Mesmo número da legenda do deck v9 (`legendas_ondas`) |
 
 ## 14. Decisões do Felipe
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10B aprovada como redigida (Fase 8 aplica nos textos públicos).

@@ -22,6 +22,7 @@ from pptx.enum.text import PP_ALIGN
 
 from src.auditoria.faseR_numeros_readme import numeros as _numeros_readme
 from src.processing import apresentacao_arvore as A
+from src.processing.legendas_ondas import numeros as _numeros_ondas
 from src.processing.legendas_outras import numeros as _numeros_outras
 
 # Números das legendas que o README também cita: lidos das tabelas versionadas (revisão de 17/12/2026, T1). As
@@ -29,13 +30,14 @@ from src.processing.legendas_outras import numeros as _numeros_outras
 N = _numeros_readme()
 # Legendas de "Outras análises": números lidos das tabelas das figuras (revisão de 17/12/2026, T7, achado 19).
 L = _numeros_outras()
+O = _numeros_ondas()  # números das legendas de ONDAS (lidos das tabelas das figuras)
 _TOPO10_RATEIO = N['topo10_com_rateio']
 
 REPO_ROOT = A.REPO_ROOT
 MANIFESTO = A.MANIFESTO
 # Cada revisão gera um arquivo versionado — não sobrescreve o
 # Datahub_Racial_Brasil_Fase1.pptx publicado.
-VERSAO = "v8"
+VERSAO = "v9"
 DESTINO = REPO_ROOT / "docs" / f"Datahub_Racial_Brasil_Fase1_{VERSAO}.pptx"
 PUBLICADO = REPO_ROOT / "docs" / "Datahub_Racial_Brasil_Fase1.pptx"   # --publicar grava aqui (Desvio 83, achado C12)
 
@@ -110,42 +112,42 @@ ONDAS = [
      "Erro-padrão robusto a autocorrelação (EWC). Fichas B1–B6.", [
         ("onda2_b1_rampa_hiato.png", f"O hiato caiu cerca de {N['queda_2021_q4q4']} p.p. do fim de 2020 ao fim de 2021 (de ~{N['h_fim_2020']}% para ~{N['h_fim_2021']}%). A série tem uma mudança de patamar, com data mais provável em {N['data_queda']} (IC de {N['data_ic_ini']} a {N['data_ic_fim']}); uma queda gradual desde cerca de 2016 não é excluída. Antes e depois de 2021 não há tendência detectada (B1)."),
         # B6 (projeção de paridade) saiu do deck em 17/12/2026 (revisão, achado 2): supõe uma tendência 2012–26 que a B1 não detecta.
-        ("onda2_b3_hiato_quantis_janelas.png", "Na base (P10) o hiato aumentou (+0,08 lp); no salário mínimo caiu pouco; no topo (P90) não mudou (B3)."),
-        ("onda2_b4_efeitos_coorte.png", "Quem nasceu depois de 1990 tem hiato menor na mesma idade (25–34: 0,48 → 0,44 lp), sob restrição declarada (B4)."),
+        ("onda2_b3_hiato_quantis_janelas.png", f"Na base (P10) o hiato aumentou ({O['b3_p10']} lp); no salário mínimo caiu pouco; no topo (P90) não mudou (B3)."),
+        ("onda2_b4_efeitos_coorte.png", f"Quem nasceu depois de 1990 tem hiato menor na mesma idade (25–34: {O['b4_2012']} → {O['b4_recente']} lp), sob restrição declarada (B4)."),
      ]),
     ("Quem fica de fora e a população inteira (Onda 1, Blocos S e T)", "Fichas S0–S1.5, T, T4.", [
         ("onda1_s1_hiato_por_populacao.png", "Contando todos os adultos (quem não tem renda entra com zero), o hiato é maior, sobretudo entre mulheres (S1)."),
-        ("onda1_s14_margens_hiato.png", "Cerca de 9 em 10 partes do hiato por adulto vêm da renda por hora; entre mulheres, 15% vêm de estar menos ocupadas (S1.4)."),
+        ("onda1_s14_margens_hiato.png", f"Cerca de {O['s14_hora_em_10']} em 10 partes do hiato por adulto vêm da renda por hora; entre mulheres, {O['s14_mulheres_pr']}% vêm de estar menos ocupadas (S1.4)."),
         ("onda1_s15_selecao_no_tempo.png", "A desvantagem negra em estar ocupado com renda aumentou na recessão de 2015–16, ficou maior em 2017–19 e voltou ao nível de 2012–14 depois de 2022 (S1.5)."),
-        ("onda1_t1_hiato_domiciliar_per_capita.png", "Renda domiciliar per capita: hiato de 99% (2012) para 82% (2025), população inteira (T1)."),
-        ("onda1_t2_pobreza_meio_sm.png", "Abaixo de ½ salário mínimo per capita: 29% das pessoas negras e 15% das brancas em 2025 (T2)."),
+        ("onda1_t1_hiato_domiciliar_per_capita.png", f"Renda domiciliar per capita: hiato de {O['t1_ini']}% (2012) para {O['t1_fim']}% (2025), população inteira (T1)."),
+        ("onda1_t2_pobreza_meio_sm.png", f"Abaixo de ½ salário mínimo per capita: {O['t2_negra']}% das pessoas negras e {O['t2_branca']}% das brancas em 2025 (T2)."),
         ("onda1_t4_topo_base_domiciliar.png", f"Razão de chances de estar entre os 10% com maior renda domiciliar per capita: {N['t4_rc']} em 2025 e {N['t4_rc_2012']} em 2012 (T4)."),
      ]),
     ("O que se associa à diferença? (Onda 3, Bloco D)", "Gelbach e Shapley; parte não associada às covariáveis (R5). Fichas D1–D8.", [
-        ("onda3_d1_contribuicoes.png", "Na escala da manchete (razão de médias), cerca de 71% do hiato está associado às características observáveis; instrução, ocupação e vínculo são os maiores blocos (78% em médias geométricas, log) (D1)."),
-        ("onda3_d1_serie_aninhada.png", "A parte não associada (≈16% da renda média; ≈0,09 lp em log) não mudou de forma detectável desde 2012 e não mede discriminação nem sua ausência (D1, D8)."),
+        ("onda3_d1_contribuicoes.png", f"Na escala da manchete (razão de médias), cerca de {O['d1_assoc_ppml']}% do hiato está associado às características observáveis; instrução, ocupação e vínculo são os maiores blocos ({O['d1_assoc_log']}% em médias geométricas, log) (D1)."),
+        ("onda3_d1_serie_aninhada.png", f"A parte não associada (≈{O['d1_nao_assoc_renda']}% da renda média; ≈{O['d1_nao_assoc_lp']} lp em log) não mudou de forma detectável desde 2012 e não mede discriminação nem sua ausência (D1, D8)."),
      ]),
     ("Educação, origem e patrimônio (Onda 4, Blocos E e H)",
      "PNAD Contínua, SAEB, Censo Escolar e POF. Fichas E1–E7, H1–H3.2.", [
-        ("onda4_e1_conclusao_por_idade.png", "Médio completo aos 19: a distância caiu 7,7 p.p. desde 2012; diploma superior aos 25–29: subiu 3,1 p.p. (E1)."),
-        ("onda4_e3_saeb_inse_escola.png", "No 9º ano, 0,42 DP de diferença; com o mesmo INSE e na mesma escola, 0,14–0,21 DP. Cresce do 5º ao 9º ano (E3)."),
-        ("onda4_e7_infraestrutura_municipio.png", "Segregação entre escolas: Duncan 0,51. Na rede pública do mesmo município, a infraestrutura é igual (E7)."),
-        ("onda4_h1_superior_por_origem.png", "Com pais de mesma escolaridade, a diferença persiste; é maior entre filhos de pais com diploma (65% × 49%; H1)."),
-        ("onda4_h2_residuo_com_origem.png", "Incluir a escolaridade e a renda dos pais reduz em 42% (IC 30–53%) a parte não associada do D1 entre jovens (H2)."),
-        ("onda4_h3_patrimonio_condicional.png", "Com a mesma renda e lugar, negros têm menos dos 7 bens (automóvel −8,8 p.p.) e menos casa quitada (−4,7; H3, H3.2)."),
+        ("onda4_e1_conclusao_por_idade.png", f"Médio completo aos 19: a distância caiu {O['e1_medio19']} p.p. desde 2012; diploma superior aos 25–29: subiu {O['e1_superior']} p.p. (E1)."),
+        ("onda4_e3_saeb_inse_escola.png", f"No 9º ano, {O['e3_bruto']} DP de diferença; com o mesmo INSE e na mesma escola, {O['e3_escola_min']}–{O['e3_escola_max']} DP. Cresce do 5º ao 9º ano (E3)."),
+        ("onda4_e7_infraestrutura_municipio.png", f"Segregação entre escolas: Duncan {O['e7_duncan']}. Na rede pública do mesmo município, a infraestrutura é igual (E7)."),
+        ("onda4_h1_superior_por_origem.png", f"Com pais de mesma escolaridade, a diferença persiste; é maior entre filhos de pais com diploma ({O['h1_branca']}% × {O['h1_negra']}%; H1)."),
+        ("onda4_h2_residuo_com_origem.png", f"Incluir a escolaridade e a renda dos pais reduz em {O['h2_reducao']}% (IC {O['h2_ic_ini']}–{O['h2_ic_fim']}%) a parte não associada do D1 entre jovens (H2)."),
+        ("onda4_h3_patrimonio_condicional.png", f"Com a mesma renda e lugar, negros têm menos dos {O['h3_n_bens']} bens (automóvel {O['h3_auto']} p.p.) e menos casa quitada ({O['h3_quitada']}; H3, H3.2)."),
      ]),
     ("Integração: Censo 2022, riqueza e transições (Onda 6)",
      "Censo 2022 (universo e amostra), POF e painel da PNAD Contínua. Fichas D4.4, I1, H3.4, H4.2.", [
-        ("onda6_i1_censo_pnadc.png", "No Brasil, Censo 2022 e PNADC ficam a 3,3 p.p. uma da outra no hiato (sem diferença detectada); pelo critério fixado antes, a validação falhou nas UFs (correlação 0,586, abaixo de 0,6). Para renda indígena, a referência é o Censo (I1, R8.2.9)."),
-        ("onda6_d44_segregacao_renda_setor.png", "Dentro da mesma cidade, setores de brancos têm renda 30% maior; nas capitais, 70%. Segregação 0,21 (0,28 nas capitais; D4.4)."),
-        ("onda6_h34_riqueza_imobiliaria.png", "Mesma % de casa própria quitada, mas o valor por pessoa é 2,0–2,2 vezes maior entre brancos (renda: 1,8; H3.4)."),
-        ("onda6_h42_transicoes.png", "Negros sem carteira obtêm carteira menos (12% × 15%) e perdem mais; com as mesmas características, quase some (H4.2)."),
+        ("onda6_i1_censo_pnadc.png", f"No Brasil, Censo 2022 e PNADC ficam a {O['i1_dif']} p.p. uma da outra no hiato (sem diferença detectada); pelo critério fixado antes, a validação falhou nas UFs (correlação {O['i1_pearson']}, abaixo de {O['i1_criterio']}). Para renda indígena, a referência é o Censo (I1, R8.2.9)."),
+        ("onda6_d44_segregacao_renda_setor.png", f"Dentro da mesma cidade, setores de brancos têm renda {O['d44_renda_br']}% maior; nas capitais, {O['d44_renda_cap']}%. Segregação {O['d44_d_br']} ({O['d44_d_cap']} nas capitais; D4.4)."),
+        ("onda6_h34_riqueza_imobiliaria.png", f"Mesma % de casa própria quitada, mas o valor por pessoa é {O['h34_uniforme']}–{O['h34_variavel']} vezes maior entre brancos (renda: {O['h34_renda']}; H3.4)."),
+        ("onda6_h42_transicoes.png", f"Negros sem carteira obtêm carteira menos ({O['h42_negra']}% × {O['h42_branca']}%) e perdem mais; com as mesmas características, quase some (H4.2)."),
      ]),
     ("Raça × gênero (Onda 2, Bloco C)", "Fichas C1–C6.", [
-        ("onda2_c1_celulas_pct_homem_branco.png", "Entre ocupados, mulheres negras ganham 47% do que ganham homens brancos; entre todos os adultos, 32% (C1)."),
-        ("onda2_c3_shapley_raca_genero.png", "Da distância homem branco − mulher negra entre ocupados, ~2/3 se associam a raça e ~1/3 a gênero (Shapley; C3)."),
-        ("onda2_c4_penalidade_maternidade.png", "Mulheres de 25 a 44 anos com filho de 0–5 anos em casa: 16 p.p. a menos de chance de estar ocupada com renda (negras) e 14 (brancas), com a mesma idade, escolaridade e região; associação, não efeito (C4)."),
-        ("onda2_c5_trabalho_domestico.png", "Trabalho doméstico: 14% das ocupadas negras, 8% das brancas — razão estável desde 2012 (C5)."),
+        ("onda2_c1_celulas_pct_homem_branco.png", f"Entre ocupados, mulheres negras ganham {O['c1_p1']}% do que ganham homens brancos; entre todos os adultos, {O['c1_p4']}% (C1)."),
+        ("onda2_c3_shapley_raca_genero.png", f"Da distância homem branco − mulher negra entre ocupados, ~{O['c3_raca']} se associam a raça e ~{O['c3_genero']} a gênero (Shapley; C3)."),
+        ("onda2_c4_penalidade_maternidade.png", f"Mulheres de 25 a 44 anos com filho de 0–5 anos em casa: {O['c4_negra']} p.p. a menos de chance de estar ocupada com renda (negras) e {O['c4_branca']} (brancas), com a mesma idade, escolaridade e região; associação, não efeito (C4)."),
+        ("onda2_c5_trabalho_domestico.png", f"Trabalho doméstico: {O['c5_negra']}% das ocupadas negras, {O['c5_branca']}% das brancas — razão estável desde 2012 (C5)."),
      ]),
 ]
 
