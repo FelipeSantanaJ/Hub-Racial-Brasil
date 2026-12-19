@@ -166,16 +166,19 @@ Leituras:
 
 | Saída | Arquivo | `se_metodo` | Commit |
 |---|---|---|---|
-| validação (ii) | `docs/auditoria/ir1_f3_validacao_ii.csv` | — | sem commit |
-| hiato corrigido, Δ, FDR, decisão | `docs/auditoria/ir1_f3_hiato.csv` | Rao-Wu, 500 réplicas, correção refeita em cada uma | sem commit |
-| sensibilidades, junção, θ | `docs/auditoria/ir1_f3_sensibilidades.csv`, `ir1_f3_juncao.csv`, `ir1_f3_theta.csv` | estimativa pontual | sem commit |
-| relatórios | `docs/auditoria/ir1_f1.md` a `ir1_f4.md` | — | sem commit |
+| validação (ii) | `docs/auditoria/ir1_f3_validacao_ii.csv` | — | 6707b13 (PR #18, merge bde11c8) |
+| hiato corrigido, Δ, FDR, decisão | `docs/auditoria/ir1_f3_hiato.csv` | Rao-Wu, 500 réplicas, correção refeita em cada uma | 6707b13; atualizado em 8f5c6aa (PR #23, merge bab1589) |
+| sensibilidades, junção, θ | `docs/auditoria/ir1_f3_sensibilidades.csv`, `ir1_f3_juncao.csv`, `ir1_f3_theta.csv` | estimativa pontual | 6707b13 (PR #18, merge bde11c8) |
+| relatórios | `docs/auditoria/ir1_f1.md` a `ir1_f4.md` | — | 6707b13 (PR #18, merge bde11c8) |
+| S3 (Desvio IR1-6) | `docs/auditoria/ir1_s3_f1_composicao.csv`, `ir1_s3_f1_conferencia.csv`, `ir1_s3_f1.md`, `ir1_s3_f2.md` | Rao-Wu, 500 réplicas (F2) | 8f5c6aa (PR #23, merge bab1589) |
 
 ## 11. Afirmações permitidas
 
-> **Proposta em 11/12/2026 (F4); aprovada pelo Felipe em 11/12/2026 ("aprovado a §11"); ressalva trocada pelo S3 em 15/12/2026 ("aprovado a troca da ressalva da §11").** Nada disso muda o indicador principal do hub.
+> **Proposta em 11/12/2026 (F4); aprovada pelo Felipe em 11/12/2026 ("aprovado a §11"); ressalva trocada pelo S3 em 15/12/2026 ("aprovado a troca da ressalva da §11"); divergência com a Fazenda no começo em 19/12/2026 (T6 da revisão).** Nada disso muda o indicador principal do hub.
 
-- Somando os dados do Imposto de Renda à PNADC, com o método usado pela Fazenda, a renda média anual de adultos
+- Para 2023, esta correção dá uma diferença cerca de 20 p.p. maior que a implícita nos números publicados pela
+  Fazenda (128% contra cerca de 108%), e a origem dessa divergência não foi identificada. Com essa ressalva:
+  somando os dados do Imposto de Renda à PNADC, com o método usado pela Fazenda, a renda média anual de adultos
   brancos supera a de adultos negros em 107% a 141% entre 2017 e 2024. Só com a PNADC, a diferença é de 71% a 94%.
   O cálculo supõe que os mais ricos que a pesquisa não alcança têm a composição racial do 0,1% mais rico que ela
   alcança (cerca de 80% a 89% brancos).
@@ -183,8 +186,7 @@ Leituras:
   vê. Com a raça declarada no painel do IRPF de 2026 (metade dos declarantes de renda acima de R$ 1,2 milhão não
   informa), a diferença corrigida fica entre 86% e 119% se todos os que não informaram forem negros, e entre 112%
   e 143% se forem brancos: acima dos 71% a 94% só com a PNADC nos dois casos. Renda anual de todas as fontes,
-  adultos de 18 anos ou mais; não é o indicador trimestral do hub. Para 2023, a Fazenda publica números que dão
-  cerca de 108%; a diferença não está explicada.
+  adultos de 18 anos ou mais; não é o indicador trimestral do hub.
 - Com a correção, não dá para dizer se a queda da diferença entre 2017 e 2024 foi maior ou menor do que a PNADC
   mostra (+10,4 p.p. a mais, IC95% de −5,8 a +26,6).
 
@@ -207,9 +209,11 @@ Leituras:
 | 2026-12-11 | Claude Code | §11 aprovada pelo Felipe |
 | 2026-12-15 | Claude Code | S3: painel do IRPF coletado pela API pública (`ir1_s3_f1.md`); Desvio IR1-6 (a) aprovado; F2 do S3 |
 | 2026-12-15 | Claude Code | S3 F2 feita (`ir1_s3_f2.md`); ressalva da §11 trocada, aprovada pelo Felipe |
+| 2026-12-19 | Claude Code | T6 F1 da revisão de 17/12 (achados 9 e 23): divergência de ~20 p.p. com a Fazenda no começo da §11 (sai do fim da ressalva); commits na tabela de saídas e linha do S3 |
 
 ## 14. Decisões do Felipe
 
+- 19/12/2026: "aprovado, pode buscar o relatório da SPE e aplicar a F1" — §11: a divergência de ~20 p.p. com a Fazenda em 2023 passa a abrir o 1º item (achado 9 da revisão de 17/12); a frase do fim da ressalva sai.
 - 15/12/2026: "aprovado a opção (a), pode seguir com a F2" — **Desvio IR1-6** (a). O painel do IRPF com raça/cor só tem o exercício 2026 (AC 2025) e 4 faixas de rendimento total (`docs/auditoria/ir1_s3_f1.md`). O S3 usa, nos sintéticos de **todos os anos** (2017–2024, M1 e M2), a composição fixa da faixa **acima de R$ 1,2 mi**, em dois limites: "não informado" todo branco (S3a) e todo negro (S3b). Descritivo, fora da família FDR, como S1/S2.
 - 11/12/2026: "aprovado o IR1-5, pode seguir" — **Desvio IR1-5** aprovado (fixado antes de rodar o bootstrap completo). Em algumas réplicas Rao–Wu de **M2** (0 a 70 de 500, por ano; M1 nenhuma), θ < 1 na última faixa e a regra da junção endógena não acha ponto. Regra: nessas réplicas, usar a junção da estimativa pontual do mesmo ano e medida; publicar quantas réplicas usaram isso e, como conferência, o EP só com as réplicas que tiveram junção própria.
 
@@ -232,3 +236,43 @@ Leituras:
 - 11/12/2026: "aprovado, pode seguir com a F1" — seções 1–9 aprovadas como redigidas; D1–D4 aprovadas como
   propostas (M1 principal e M2; 2017–2024; S0 principal com S1/S2 como limites e S3 só com exportação manual;
   limiares de 2 p.p. no nível e 1 p.p. na variação).
+
+## 15. Adendo T6 — onde está a diferença com a Fazenda (desenho escrito antes de rodar, 19/12/2026)
+
+Achado 9 da revisão independente de 17/12/2026. Nenhum número deste adendo foi calculado antes de ele ser escrito.
+
+**Passo 0 (feito, só leitura).** Relatório da SPE (IRPF 2023, dez/2025), lido em PDF público: seções 5.1–5.4,
+Tabela 4 e notas 6–8 e 13. O que ele diz e o IR1 já segue: PNADC anual, 5ª visita de 2023; renda de todas as fontes
+(habitual do trabalho, efetivo das demais); aposentadoria × 13, trabalho formal × 13⅓, seguro-desemprego/defeso × 5,
+demais × 12; deflação pelos índices da própria pesquisa; população adulta; equal-split das conjuntas; `bfmcorr` com
+junção endógena. O que ele **não** publica: médias por raça só com a PNADC (sem correção). Assim a comparação direta
+abaixo da junção não é possível. Uma frase da seção 5.1 abre um caminho: "Os dados foram estimados por centésimos".
+
+**Hipótese principal (H-T6a, grão da média).** A SPE calculou a média de cada raça a partir dos centésimos da
+distribuição corrigida, com cada pessoa recebendo a média do seu centésimo: m_r = Σ_c N_rc·μ_c ÷ Σ_c N_rc. Isso dá aos
+negros do centésimo 100 a média do centésimo, puxada pelos brancos mais ricos, e eleva a média dos negros. O IR1 usa
+a média das pessoas (microdado). A média geral não muda com o grão, o que combina com a média geral já bater
+(R$ 38,8 mil × R$ 39,1 mil).
+
+**Hipóteses secundárias, abaixo da junção:**
+- (b) trabalho formal: × 13⅓ sobre todos os trabalhos quando o principal é formal (IR1) × só sobre o trabalho
+  principal formal (`VD4016`) e × 12 sobre os secundários;
+- (c) raça: Negra = preta + parda com pesos da PNADC (IR1) × média de pretos e pardos ponderada pela população da
+  Tabela 4 (como a referência de ≈ 108% foi montada; deve dar o mesmo e serve de conferência).
+- Não testável e só registrado: reponderação do `bfmcorr` abaixo da junção (calibração por covariáveis, se houver),
+  porque o relatório não diz quais opções foram usadas.
+
+**Cálculo.** 2023, M1, S0 com conjuntas divididas (a unidade da SPE; 125,5% no F4). Centésimos da população adulta
+pela renda corrigida, com os pesos corrigidos (observações sintéticas incluídas). H-T6a: m_r pela fórmula acima.
+Conferência do grão: o mesmo cálculo na PNADC sem correção (o hiato sem correção, 71,0%, também muda com o grão) e
+com o centésimo 100 dividido em 10 (milésimos), para mostrar quanto o resultado depende do grão. (b) e (c): hiato
+pelo microdado, como no IR1. Só estimativa pontual: o objetivo é localizar a diferença, não um número novo para a §11.
+
+**Regra (fixada aqui).** Um candidato **explica** a diferença se levar o hiato de 2023 para 108 ± 5 (103 a 113) com
+a média geral a ±5% de R$ 39,1 mil; **explica em parte** se fechar ao menos metade dos ~17,5 p.p. (125,5 → ≤ 116,7)
+sem passar de 103; senão, **não explica**. Se nada explicar, a §11 continua com "a origem não foi identificada". Se
+H-T6a explicar, a §11 passa a dizer que a diferença vem do grão da média (a Fazenda calcula por centésimo), com
+redação proposta para aprovação; o número principal do IR1 (média das pessoas) não muda.
+
+**Saídas previstas.** `src/auditoria/ir1_t6_spe.py` (lê o que o `ir1_f3_bfm` já monta; sem bootstrap),
+`docs/auditoria/ir1_t6_spe.csv` e `ir1_t6_spe.md`; teste com a identidade "média geral igual nos dois grãos".
