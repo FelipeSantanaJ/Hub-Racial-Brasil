@@ -112,6 +112,9 @@ Medicina: matriculados 32,5% negros e concluintes 31,6% (total da graduação: 4
 - "Metade dos ingressantes das universidades e institutos federais em cursos presenciais é negra (2023); 18% entraram
   pela reserva de vagas étnico-racial."
 - "Em Medicina, 32% dos estudantes são negros, contra 45% no conjunto da graduação (2023)."
+  - **Não vale sem recálculo (19/12/2026, Desvio 86 do EF6):** os 32% são Medicina por palavra-chave no nome do
+    curso, que pega Biomedicina. Antes de citar, recalcular com Medicina = CINE detalhada 0912; até lá, usar a razão
+    negros ÷ brancos do EF6 (0,50 pela CINE, Desvio 71 (b)).
 
 ## 12. Afirmações proibidas
 
@@ -120,3 +123,4 @@ Medicina: matriculados 32,5% negros e concluintes 31,6% (total da graduação: 4
 
 ## 14. Decisões do Felipe
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 71 (b): o README deixa de citar "em Medicina são 32%" (a palavra-chave pega Biomedicina) e passa a citar a razão negros ÷ brancos em Medicina pela CINE 0912 do EF6 (0,50); o E6 não é recalculado.
+- 19/12/2026: "faz o (b)" (T5 da revisão de 17/12) — a frase dos 32% em Medicina na §11 fica marcada "não vale sem recálculo" (palavra-chave pega Biomedicina; Desvio 86 do EF6). Nenhuma conta refeita.

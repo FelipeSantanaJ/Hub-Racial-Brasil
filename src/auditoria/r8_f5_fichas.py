@@ -1121,8 +1121,10 @@ Cursos de alto retorno (% dos ingressantes declarados de cada raça; definição
 
 {tab(["Ano", "Grupo", "% dos negros", "% dos brancos", "Negros ÷ brancos"], l_ar)}
 
-A definição do E6 por nome pega também Biomedicina (L5); com Medicina = CINE 0912, a razão de 2023 é
-{f(me23['razao_N_sobre_B'], 2)} (contra {f(ar[(ar['ano'] == 2023) & (ar['grupo'] == 'Medicina (E6: nome)')].iloc[0]['razao_N_sobre_B'], 2)}).
+Medicina = CINE 0912 é a definição principal desde o Desvio 86 (L5): a razão de 2023 é
+{f(me23['razao_N_sobre_B'], 2)}. Pela definição do E6 por nome, que pega também Biomedicina, é
+{f(ar[(ar['ano'] == 2023) & (ar['grupo'] == 'Medicina (E6: nome)')].iloc[0]['razao_N_sobre_B'], 2)} (sensibilidade). O rótulo "sensibilidade" da CINE no CSV é o fixado antes de rodar.
+Os "Três cursos (E6)" somam Medicina por nome (com Biomedicina) e não foram recalculados (registrado no Desvio 86).
 
 **C. Declaração de cor (L9).** % sem cor declarada:
 

@@ -129,8 +129,10 @@ Cursos de alto retorno (% dos ingressantes declarados de cada raça; definição
 | 2023 | Engenharias (E6: nome) | 6,4 | 6,6 | 0,97 |
 | 2023 | Três cursos (E6) | 14,1 | 15,1 | 0,93 |
 
-A definição do E6 por nome pega também Biomedicina (L5); com Medicina = CINE 0912, a razão de 2023 é
-0,50 (contra 0,68).
+Medicina = CINE 0912 é a definição principal desde o Desvio 86 (L5): a razão de 2023 é
+0,50. Pela definição do E6 por nome, que pega também Biomedicina, é
+0,68 (sensibilidade). O rótulo "sensibilidade" da CINE no CSV é o fixado antes de rodar.
+Os "Três cursos (E6)" somam Medicina por nome (com Biomedicina) e não foram recalculados (registrado no Desvio 86).
 
 **C. Declaração de cor (L9).** % sem cor declarada:
 
@@ -236,6 +238,7 @@ Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF6 aprovada"; Desvio 51 (a);
 |---|---|---|
 | 2026-11-15 | Claude Code | criação (seções 1–9 e 12 antes de rodar) |
 | 2026-11-20 | Claude Code | **Leituras fixadas antes de rodar** (nenhum D, R_r, % por raça ou parcela do EF6 calculado; já vistos: E6 publicado 2014/2023, R8.4.1, EF1–EF5 aprovados). Vistos agora, só estrutura: cabeçalhos de `MICRODADOS_CADASTRO_CURSOS` 2014–2023, dicionário xlsx de 2023, códigos distintos, unicidade de linhas, persistência de `CO_CURSO` e totais gerais de ingressantes/concluintes (sem raça). Ver itens L1–L12 abaixo. |
+| 2026-12-19 | Claude Code | Desvio 86 (achado 7 da revisão de 17/12): Medicina = CINE 0912 vira a definição principal (L5, §10); nome do curso fica como sensibilidade; nenhuma conta refeita |
 
 **Leituras fixadas em 20/11/2026 (antes de rodar):**
 
@@ -257,6 +260,11 @@ Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF6 aprovada"; Desvio 51 (a);
   ENGENHARIA). **Observação antes de rodar:** a cadeia "MEDICINA" também pega "BIOMEDICINA" (rótulo CINE 0914B01);
   sensibilidade com Medicina = `CO_CINE_AREA_DETALHADA` 0912 ao lado; nenhuma regra usa esse número. Registrado em
   `pendencias_textuais.md` como possível defeito do E6.
+  - **Adendo de 19/12/2026 (Desvio 86, depois de rodar):** Medicina = `CO_CINE_AREA_DETALHADA` 0912 passa a ser a
+    definição principal; a palavra-chave fica como sensibilidade. Motivo: a cadeia "MEDICINA" pega Biomedicina e
+    infla o curso (2023: 2,7% dos ingressantes negros pelo nome contra 0,8% pela CINE). A troca foi decidida depois
+    de ver os resultados (decisão 71 de 21/11/2026; achado 7 da revisão de 17/12/2026); nenhuma conta foi refeita.
+    "Três cursos (E6)" segue somando Medicina por nome; recalcular com a CINE é número novo (regra 3), só registrado.
 - **L6 · k da pseudo-coorte (Desvio 50 (a)).** Os arquivos 2014–2023 não têm duração do curso. k por
   `TP_GRAU_ACADEMICO`: 1 bacharelado = 5 (Medicina, CINE detalhada 0912 = 6); 2 licenciatura = 4; 3 tecnológico = 3;
   4 bacharelado e licenciatura = 5; grau ausente/0 (área básica de ingresso) **fora** da pseudo-coorte. Sensibilidades
@@ -292,3 +300,4 @@ Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF6 aprovada"; Desvio 51 (a);
 - 20/11/2026: "seção 11 do EF6 aprovada" — §11 aprovada como redigida (fd2a8c5).
 - 20/11/2026: "Desvio 51: a" — no EF6, as cotas ficam só com a saída C do C3 do anexo C até o Felipe decidir a §11 do G1.
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — a §11 do G1 foi aprovada (Desvio 70 (a)); o Desvio 51 (a) deixa de ser necessário, mas a frase do EF6 (saída C do C3) não muda: ela já é compatível com a §11 aprovada.
+- 19/12/2026: "aprovado o Desvio 86, faz o (b) e registra o (a)" — Medicina = CINE 0912 vira a definição principal (L5, §10); nome do curso como sensibilidade; "Três cursos (E6)" com Medicina por nome só registrado.

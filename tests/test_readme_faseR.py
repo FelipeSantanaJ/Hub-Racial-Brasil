@@ -72,7 +72,7 @@ def test_d82_frases_alinhadas_as_fichas():
         f"branca ({N['t4_p_negra']}% contra {N['t4_p_branca']}% em 2025; razão de chances {N['t4_rc']}). "
         f"A razão de chances era {N['t4_rc_2012']} em 2012, e a mudança não é detectada "
         f"(razão 2025/2012 de {N['t4_mud_lo']} a {N['t4_mud_hi']};",
-        f"razão {N['med_cine']}, Medicina pela CINE 0912; pelo nome do curso, a definição principal, a razão é {N['med_nome']}",
+        f"razão {N['med_cine']}, Medicina pela CINE 0912; pelo nome do curso, que inclui Biomedicina, a razão é {N['med_nome']}",
         f"+{N['b5_coef']} p.p. por ponto de desocupação, IC {N['b5_lo']} a {N['b5_hi']}, descontada a tendência, "
         "com o erro amostral entre trimestres incluído",
         f"Cerca de {N['b5_frac_emprego']}% dessa associação vem da diferença de ocupação entre os grupos",
@@ -81,7 +81,8 @@ def test_d82_frases_alinhadas_as_fichas():
     assert not faltam, faltam
     for velha in ("só ~7%", "10% a mais das brancas", "Ela ficou parada", "Censo 2022 bloqueado",
                   "primeira identificação causal", "revista em 21/11/2026", "um quarto da", "saltou de 37%",
-                  "Por que a diferença existe", "barreira à formalidade", "três grupos"):
+                  "Por que a diferença existe", "barreira à formalidade", "três grupos",
+                  "a definição principal, a razão"):
         assert velha not in rn, velha
 
 

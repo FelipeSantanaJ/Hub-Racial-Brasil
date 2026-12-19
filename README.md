@@ -227,7 +227,7 @@ Com dados do INEP e da POF: no 9º ano, estudantes negros têm proficiência 0,4
 e entre um terço e metade disso persiste com o mesmo nível socioeconômico e na mesma escola ([E3](docs/studies/E3/ficha.md));
 metade dos ingressantes das federais é negra ([E6](docs/studies/E6/ficha.md)), mas, entre os ingressantes do ensino
 superior com cor declarada, a proporção dos negros que entram em Medicina é cerca da metade da dos brancos (0,8% ×
-1,6% em 2023, razão 0,50, Medicina pela CINE 0912; pelo nome do curso, a definição principal, a razão é 0,68;
+1,6% em 2023, razão 0,50, Medicina pela CINE 0912; pelo nome do curso, que inclui Biomedicina, a razão é 0,68;
 [EF6](docs/studies/EF6/ficha.md)); na rede pública
 do mesmo município, alunos brancos e negros estudam em escolas com a mesma infraestrutura — a diferença nacional vem de
 onde moram ([E7](docs/studies/E7/ficha.md)); e, com a mesma renda, pessoas negras têm menos carro e computador em casa
