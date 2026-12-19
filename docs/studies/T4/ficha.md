@@ -96,8 +96,11 @@ Na base há: a RC caiu de 3,00 para 2,38 (ICs disjuntos).
 
 ## 11. Afirmações permitidas
 
-- "Em 2025, uma pessoa negra tinha cerca de um quarto da chance de uma pessoa branca de estar entre os 10% com maior
-  renda domiciliar per capita (razão de chances 0,27); em 2012 era 0,26."
+- "Em 2025, a probabilidade de uma pessoa negra estar entre os 10% com maior renda domiciliar per capita era cerca de
+  31% da de uma pessoa branca (5,1% contra 16,3%; razão de chances 0,27). A razão de chances era 0,25 em 2012, e a
+  mudança não é detectada (razão 2025/2012 de 0,99 a 1,17)."
+  - A razão 2025/2012 usa o EP do log da RC tirado do IC 95% de cada ano e supõe amostras independentes (as visitas
+    de 2012 e 2025 não têm domicílios em comum). Números de `src/auditoria/faseR_numeros_readme.py` (chaves `t4_*`).
 - "A sobre-representação de pessoas negras entre os 10% mais pobres diminuiu: a razão de chances caiu de 3,0 (2012)
   para 2,4 (2025)."
 
@@ -112,3 +115,4 @@ Na base há: a RC caiu de 3,00 para 2,38 (ICs disjuntos).
 |---|---|---|
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
+| 2026-12-18 | Claude Code | T4 da revisão de 17/12 (achado 13): §11 em razão de probabilidades + RC, RC de 2012 corrigida (0,25) e IC da mudança 2025/2012. A frase anterior, "cerca de um quarto da chance", misturava probabilidade com razão de chances (1/4 é a RC; a razão de probabilidades é 0,31); "em 2012 era 0,26" arredondava errado a RC de 0,2545 |

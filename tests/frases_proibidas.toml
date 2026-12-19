@@ -127,3 +127,28 @@ padrao = "desistem de procurar"
 por_que = "Revisão 17/12, achado 11: o indicador de desalento não mede decisão; dizer 'estão em desalento'."
 exceto_se = []
 
+
+# Revisão independente 17/12/2026, T4 (texto do README e fichas): achados 11, 12 e 13.
+[[regra]]
+id = "barreira_formalidade"
+padrao = "barreira (à|a) (formalidade|carteira)"
+por_que = "D5 (achado 11): o modelo dá diferença condicional com os mesmos controles, não identifica barreira."
+exceto_se = []
+
+[[regra]]
+id = "um_quarto_da_chance"
+padrao = "um quarto da (chance|probabilidade)"
+por_que = "T4 §11 (achado 13): 1/4 é a razão de chances; a razão de probabilidades é cerca de 31%. Dizer as duas."
+exceto_se = []
+
+[[regra]]
+id = "por_que_diferenca_existe"
+padrao = "por que a diferença existe"
+por_que = "Onda 3 (achado 11): a decomposição mede associação, não causa; título 'O que se associa à diferença?'."
+exceto_se = ["(não|nada aqui) diz por que a diferença existe"]
+
+[[regra]]
+id = "topo10_saltou_61"
+padrao = "saltou de 37"
+por_que = "faseR_passo3 (achado 12): 61% usa rateio só em 2026; a comparação na mesma regra é 37% → 57%."
+exceto_se = []

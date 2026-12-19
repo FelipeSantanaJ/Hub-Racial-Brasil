@@ -88,6 +88,15 @@ def numeros() -> dict[str, str]:
     b5 = next(x for x in _linhas("b5_t3_desenho.csv") if x["populacao"] == "P4" and x["comparacao"] == "Branca × Negra")
     b5c = next(x for x in _linhas("b5_t3_canais.csv") if x["canal"] == "LE" and x["comparacao"] == "Branca × Negra")
     t12 = r("topo10 % superior sem rateio", "Negra", "2012T1")
+    # T4 (revisão 17/12, achado 13): razão de probabilidades e de chances no topo 10%; mudança 2025/2012 com
+    # EP do log da RC tirado do IC 95% de cada ano, supondo amostras independentes (sem domicílios em comum)
+    import math
+    t4 = pd.read_parquet(RAIZ / "data" / "processed" / "t4_decimos_renda_domiciliar.parquet")
+    t4 = t4[(t4.decimo == "topo10") & (t4.raca == "Negra")].set_index("ano")
+    t4a, t4b = t4.loc[2012], t4.loc[2025]
+    _ep = lambda x: (math.log(x.rc_ic_superior) - math.log(x.rc_ic_inferior)) / (2 * 1.96)
+    _lr = math.log(t4b.razao_de_chances / t4a.razao_de_chances)
+    _ser = math.hypot(_ep(t4a), _ep(t4b))
     rec = "2025T3-2026T2"
     extra = {
         "theil_t": br(a4.theil_t_pct_entre[(2026, 2)]), "theil_l": br(a4.theil_l_pct_entre[(2026, 2)]),
@@ -96,6 +105,11 @@ def numeros() -> dict[str, str]:
         "e1_freq1824_2012": br(e1[("2012", "frequenta", "18–24")]), "e1_freq1824": br(e1[(rec, "frequenta", "18–24")]),
         "topo10_2012_sem": br(float(t12["valor"]), 0),
         "topo10_var_comparavel": br(float(ts["valor"]) - float(t12["valor"]), 0),
+        "topo10_com_rateio": br(float(tc["valor"]), 0),
+        "t4_rr": br(100 * t4b.prob_grupo_pct / t4b.prob_branca_pct, 0),
+        "t4_p_negra": br(t4b.prob_grupo_pct), "t4_p_branca": br(t4b.prob_branca_pct),
+        "t4_rc": br(t4b.razao_de_chances, 2), "t4_rc_2012": br(t4a.razao_de_chances, 2),
+        "t4_mud_lo": br(math.exp(_lr - 1.96 * _ser), 2), "t4_mud_hi": br(math.exp(_lr + 1.96 * _ser), 2),
         "med_cine": br(ef6[("2023", "Medicina (CINE 0912, sensibilidade)")], 2),
         "med_nome": br(ef6[("2023", "Medicina (E6: nome)")], 2),
         "b5_coef": br(float(b5["coef"])), "b5_lo": br(float(b5["ic_cons_inf"])), "b5_hi": br(float(b5["ic_cons_sup"])),

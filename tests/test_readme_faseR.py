@@ -64,7 +64,14 @@ def test_d82_frases_alinhadas_as_fichas():
         f"ele sobe nas {N['rais_n_espec']} especificações (de {N['rais_sobe_min']} a {N['rais_sobe_max']} p.p.)",
         f"a proporção na etapa adequada é {N['e1_etapa15']} p.p. maior entre as brancas ({N['e1_etapa15_2012']} p.p. em 2012)",
         f"cresceu de {N['e1_freq1824_2012']} para {N['e1_freq1824']} p.p.",
-        f"de {N['topo10_2012_sem']}% para {N['topo10_sem_rateio'].split(',')[0]}%, +{N['topo10_var_comparavel']} p.p.",
+        f"subiu de {N['topo10_2012_sem']}% (2012 T1) para {N['topo10_sem_rateio'].split(',')[0]}% (2026 T2), contando "
+        f"os empatados do mesmo jeito nos dois anos (+{N['topo10_var_comparavel']} p.p.)",
+        f"Com o peso empatado repartido, como no resto do Hub, seriam {N['topo10_com_rateio']}%.",
+        # T4 (revisão 17/12, achado 13): razão de probabilidades + RC, e IC da mudança desde 2012
+        f"a probabilidade de uma pessoa negra estar entre os 10% mais ricos é cerca de {N['t4_rr']}% da de uma pessoa "
+        f"branca ({N['t4_p_negra']}% contra {N['t4_p_branca']}% em 2025; razão de chances {N['t4_rc']}). "
+        f"A razão de chances era {N['t4_rc_2012']} em 2012, e a mudança não é detectada "
+        f"(razão 2025/2012 de {N['t4_mud_lo']} a {N['t4_mud_hi']};",
         f"razão {N['med_cine']}, Medicina pela CINE 0912; pelo nome do curso, a definição principal, a razão é {N['med_nome']}",
         f"+{N['b5_coef']} p.p. por ponto de desocupação, IC {N['b5_lo']} a {N['b5_hi']}, descontada a tendência, "
         "com o erro amostral entre trimestres incluído",
@@ -73,7 +80,8 @@ def test_d82_frases_alinhadas_as_fichas():
     faltam = [f for f in esperadas if f not in rn]
     assert not faltam, faltam
     for velha in ("só ~7%", "10% a mais das brancas", "Ela ficou parada", "Censo 2022 bloqueado",
-                  "primeira identificação causal", "revista em 21/11/2026"):
+                  "primeira identificação causal", "revista em 21/11/2026", "um quarto da", "saltou de 37%",
+                  "Por que a diferença existe", "barreira à formalidade", "três grupos"):
         assert velha not in rn, velha
 
 

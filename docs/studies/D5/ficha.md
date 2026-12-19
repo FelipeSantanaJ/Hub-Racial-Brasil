@@ -90,7 +90,7 @@ e −2,1 no fundamental incompleto; ≈ 0 no superior.
 
 - **H1 (barreira ao emprego formal privado):** **refutada** para pessoas negras — com a mesma instrução, idade, sexo e
   lugar, elas têm **mais** carteira (+2,3 p.p.) e menos conta própria; o déficit bruto de formalidade (−11,9 p.p. de
-  previdência) quase some (−0,6). **Não vale para indígenas:** a barreira à carteira (−6,5) e à previdência (−8,0)
+  previdência) quase some (−0,6). **Não vale para indígenas:** a diferença condicional na carteira (−6,5) e na previdência (−8,0)
   persiste com os controles.
 - **H2 (setor público como canal de entrada):** **confirmada** (+2,0 p.p. condicional; já +2,2 em 2012, antes das cotas
   em concurso de 2014 — a lei de cotas não aparece como mudança).

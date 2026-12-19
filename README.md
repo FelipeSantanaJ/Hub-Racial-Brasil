@@ -2,10 +2,11 @@
 
 > Leitura principal em revisão (ver [docs/auditoria](docs/auditoria/)).
 
-Datahub aberto que compara historicamente três grupos — população **negra** (preta + parda),
-**branca** e **indígena** no Brasil (Amarela sempre explicitada, nunca descartada) — renda,
+Datahub aberto que compara historicamente as populações **negra** (preta + parda) e **branca** no
+Brasil, e a **indígena** onde a fonte permite (a renda indígena vem só do Censo 2022, por UF) — renda,
 escolaridade, mercado de trabalho, saúde e moradia, de forma agregada e segmentada por
-gênero — a partir de dados públicos (IBGE, DataSUS e outras fontes, ver roadmap).
+gênero — a partir de dados públicos (IBGE, DataSUS e outras fontes, ver roadmap). Amarela e cor
+ignorada ficam fora das comparações principais e entram nas medidas de desigualdade total (Theil e Gini).
 
 Projeto pessoal. Plano de projeto e status em [docs/PLANO.md](docs/PLANO.md).
 
@@ -120,8 +121,9 @@ vêm de estar menos ocupadas com renda ([S1.4](docs/studies/S1.4/ficha.md)). Ess
 recessão de 2015–16, foi máxima em 2017–19 e voltou ao nível de 2012–14 depois de 2022 ([S1.5](docs/studies/S1.5/ficha.md)).
 Sem nenhuma suposição sobre quem não trabalha, nem o sinal do hiato "potencial" é identificado; supondo que essas
 pessoas ganhariam entre o P10 e a média do próprio grupo, ele fica entre 24% e 136% ([S1.3](docs/studies/S1.3/ficha.md)).
-Na renda domiciliar per capita, a chance de uma pessoa negra estar entre os 10% mais ricos é cerca de um quarto da
-de uma pessoa branca, sem mudança desde 2012 ([T4](docs/studies/T4/ficha.md)).
+Na renda domiciliar per capita, a probabilidade de uma pessoa negra estar entre os 10% mais ricos é cerca de 31% da
+de uma pessoa branca (5,1% contra 16,3% em 2025; razão de chances 0,27). A razão de chances era 0,25 em 2012, e a
+mudança não é detectada (razão 2025/2012 de 0,99 a 1,17; [T4](docs/studies/T4/ficha.md)).
 
 ![Pobreza por raça](docs/img/onda1_t2_pobreza_meio_sm.png)
 
@@ -166,7 +168,7 @@ associam à raça e um terço ao gênero; contando todos os adultos, gênero e r
 ([C1](docs/studies/C1/ficha.md), [C3](docs/studies/C3/ficha.md)). 14% das mulheres negras ocupadas com renda são
 trabalhadoras domésticas, contra 8% das brancas ([C5](docs/studies/C5/ficha.md)).
 
-### Por que a diferença existe? (Onda 3)
+### O que se associa à diferença? (Onda 3)
 
 ![Contribuições ao hiato](docs/img/onda3_d1_contribuicoes.png)
 
@@ -175,14 +177,15 @@ Na escala da manchete (razão de médias), cerca de 71% do hiato de renda entre 
 equivalem a cerca de 16% de renda média e não são medida de discriminação nem de sua ausência. Em médias geométricas
 (log), a parte associada é 78%; a escala muda a leitura em cerca de 7 p.p. Na escala da manchete, instrução, ocupação
 e vínculo são os blocos com maior parte associada. Desde 2012, a parte associada à instrução caiu de 27% para 22% do
-hiato ([D1](docs/studies/D1/ficha.md), [R8.3.1](docs/studies/R8.3.1/ficha.md)). Essas características são, em boa
-parte, resultado de desigualdades anteriores — "associado" não quer dizer "explicado" no sentido de justificado.
+hiato ([D1](docs/studies/D1/ficha.md), [R8.3.1](docs/studies/R8.3.1/ficha.md)). Segundo a literatura, parte
+dessas características resulta de desigualdades anteriores (premissa, não estudada aqui) — "associado" não quer dizer
+"explicado" no sentido de justificado.
 
 ![Hiato aninhado no tempo](docs/img/onda3_d1_serie_aninhada.png)
 
 Comparando pessoas com as mesmas características observáveis, sobra uma diferença de cerca de 16% na renda média (10%
 em médias geométricas) que não está associada a essas características. Várias delas (instrução, ocupação, vínculo,
-lugar) são em parte consequência de processos ligados à raça. A sobra pode refletir discriminação, qualidade da
+lugar) são, segundo a literatura, em parte consequência de processos ligados à raça. A sobra pode refletir discriminação, qualidade da
 educação, origem social ou erro de medida; os dados da PNAD não separam essas causas, e ela não é medida de
 discriminação nem de sua ausência ([D8](docs/studies/D8/ficha.md)). Ela não mudou de forma detectável desde 2012, existe nas 27 UFs e
 dentro da mesma ocupação detalhada (CBO de 4 dígitos, [D3](docs/studies/D3/ficha.md)), e é o dobro entre pessoas com
@@ -191,7 +194,7 @@ característica omitida teria de explicar cerca de 23% da variância residual da
 ([D1](docs/studies/D1/ficha.md), [R8.3.2](docs/studies/R8.3.2/ficha.md)). Pessoas brancas e negras
 seguem tão separadas entre ocupações quanto em 2012; com a mesma instrução e o mesmo lugar, pessoas negras não têm
 menos carteira assinada, mas são empregadoras 2,4 p.p. menos ([D5](docs/studies/D5/ficha.md)); para indígenas, a
-barreira à formalidade persiste com os controles. Dentro da mesma UF, o hiato é maior na capital ([D4](docs/studies/D4/ficha.md))
+diferença condicional na carteira assinada e na previdência persiste com os controles. Dentro da mesma UF, o hiato é maior na capital ([D4](docs/studies/D4/ficha.md))
 e cresce até os 35 anos, ficando estável depois ([D6](docs/studies/D6/ficha.md)).
 
 As tabelas antigas (`decomposicao_oaxaca_blinder*`, `decomposicao_hiato_ocupacional` e o gráfico de RIF por quantil)
@@ -275,8 +278,9 @@ e de 15 a 22 p.p. nos limites.
 ![Topo 10% por escolaridade](docs/img/topo10_escolaridade.png)
 
 Olhando só pra quem está no topo 10% de renda DENTRO de cada raça (não um corte único pro
-Brasil): a % com Superior completo entre os negros do topo saltou de 37% (2012 T1) para 61%
-(2026 T2); contando os empatados do mesmo jeito nos dois anos, de 37% para 57%, +20 p.p. — mas ainda fica atrás do topo dos brancos (84%). Em 2026 T2 o limiar do topo dos negros é R$ 5.000, um
+Brasil): a % com Superior completo entre os negros do topo subiu de 37% (2012 T1) para 57%
+(2026 T2), contando os empatados do mesmo jeito nos dois anos (+20 p.p.), e ainda fica atrás do topo dos brancos (84%).
+Com o peso empatado repartido, como no resto do Hub, seriam 61%. Em 2026 T2 o limiar do topo dos negros é R$ 5.000, um
 valor redondo com muita gente exatamente nele: o Hub reparte o peso empatado para o topo ter 10% exatos; se todos os
 empatados entrassem, seriam 57,3% (a diferença, 3,4 p.p., é maior que o erro amostral, EP 0,76 p.p.;
 [faseR_passo3](docs/auditoria/faseR_passo3.md)). E "faixa etária" não acompanha as
