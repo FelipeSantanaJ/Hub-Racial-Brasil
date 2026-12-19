@@ -9,6 +9,9 @@
 | Estado de publicação | **Aprovado com ressalvas** (aprovado pelo Felipe em 13/10/2026) |
 | PR | Onda 1, parte 2 (`onda1/parte2`) |
 
+> **Pré-registro (revisão de 17/12/2026, achado 17):** não comprovável pelo git: o primeiro commit da ficha (2f5fa72,
+> 13/10/2026) já traz os resultados.
+
 ## 1. Pergunta
 
 De quanto é a diferença de renda do trabalho entre pessoas brancas, negras e indígenas, medida de várias formas,

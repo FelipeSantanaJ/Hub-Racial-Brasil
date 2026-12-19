@@ -159,6 +159,7 @@ ETAPAS: tuple[Etapa, ...] = (
         P("auditoria.faseR2_d80_data"), P("auditoria.faseR2_d80_data", ("--relatorio",)),
         P("auditoria.faseR2_r24_recalculo"),
         P("auditoria.t10_estratos_upa_unica", (), (), "T10 da revisão de 17/12: estratos de UPA única no Rao–Wu"),
+        P("auditoria.indice_desvios", (), (), "T8 da revisão de 17/12: índice de desvios (docs/DESVIOS.md)"),
         P("auditoria.b5_t3_desenho", (), (), "T3 da revisão de 17/12: erro de desenho da B5 (antes dos números do README)"),
         P("auditoria.faseR_numeros_readme", (), (), "imprime os números do README (conferidos por teste)"),
     )),

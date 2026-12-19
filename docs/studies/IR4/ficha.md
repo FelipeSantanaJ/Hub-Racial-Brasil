@@ -9,6 +9,10 @@
 | Estado de publicação | **Bloqueado** (seções 1–9 aprovadas em 11/12/2026) |
 | PR | branch `ir2/f0` |
 
+> **Pré-registro (revisão de 17/12/2026, achado 17):** não comprovável pelo git: a ficha entrou na main num commit
+> único com os resultados (63deaee, 13/12/2026). O `docs/rumo8/ESTADO.md` registra a aprovação das seções 1–9 em
+> 11/12/2026, antes da F1 (12/12/2026); é registro de texto, não prova.
+
 > Seções 1–9 escritas antes de abrir as colunas de rendimento por tipo do IRPF. **Ancoragem declarada:** o
 > relatório da SPE diz que, no 0,1% mais rico, a renda tributável é só 5,8% do total; os resultados do IR1 são
 > conhecidos (Δ do hiato de +35 a +57 p.p. em M1, S0).
@@ -99,6 +103,7 @@ IR4 F1 (12/12/2026, `docs/auditoria/ir3_ir4_f1.md`, `ir3_ir4_resultados.csv`), S
 | 2026-12-11 | Claude Code | F1: validação falha; Desvio IR4-1 proposto, nada por raça calculado para leitura |
 | 2026-12-12 | Claude Code | Desvio IR4-1 (a) aprovado; validação passa; bootstrap completo; §10 preenchida, §11 proposta |
 | 2026-12-15 | Claude Code | Desvio IR4-2 aprovado; S3a/S3b rodados (`docs/auditoria/ir34_s3.md`); troca da §11 proposta |
+| 2026-12-19 | Claude Code | Declaração de pré-registro no cabeçalho (revisão de 17/12/2026, T8, achado 17), conferida no git |
 
 ## 14. Decisões do Felipe
 

@@ -9,6 +9,9 @@
 | Estado de publicação | **Aprovado com ressalvas** (aprovado pelo Felipe em 13/10/2026; F4 e F6 parciais) |
 | PR | Onda 1 (`onda1/regeneracao`) |
 
+> **Pré-registro (revisão de 17/12/2026, achado 17):** não se aplica: ficha de definições (F1–F6), sem as seções 1–9
+> do modelo.
+
 Esta ficha é o **documento de definições** do critério de saída da Onda 1. Cada conceito tem uma definição, a
 variável do IBGE, onde está no código e o que foi medido sobre ele.
 

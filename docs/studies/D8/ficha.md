@@ -9,6 +9,9 @@
 | Estado de publicação | **Aprovado com ressalvas** (aprovado pelo Felipe em 20/10/2026) |
 | PR | `onda3/d` |
 
+> **Pré-registro (revisão de 17/12/2026, achado 17):** não se aplica: ficha de síntese, escrita depois dos resultados
+> de D1–D6 por desenho.
+
 > Ficha de síntese, escrita **depois** dos resultados de D1–D6 (não tem hipóteses próprias; as hipóteses estão nas
 > fichas de origem).
 

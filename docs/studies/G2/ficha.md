@@ -9,6 +9,9 @@
 | Estado de publicação | **Bloqueado** (por dado; aprovado pelo Felipe em 20/10/2026) |
 | PR | `onda5/g` |
 
+> **Pré-registro (revisão de 17/12/2026, achado 17):** comprovado pelo git: as seções 1–9 foram commitadas em 372e951
+> (20/10/2026), com a §10 "Nenhum"; o estudo não foi rodado.
+
 ## 1. Pergunta
 
 Estudantes que entraram pela reserva de vagas concluem o curso e ganham mais, depois, do que teriam ganhado sem a
@@ -64,3 +67,4 @@ Nenhum.
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-10-20 | Claude Code | criação; avaliação de viabilidade |
+| 2026-12-19 | Claude Code | Declaração de pré-registro no cabeçalho (revisão de 17/12/2026, T8, achado 17), conferida no git |

@@ -9,6 +9,10 @@
 | Estado de publicação | **Bloqueado** (por dado; aprovado pelo Felipe em 20/10/2026) |
 | PR | `onda5/g` |
 
+> **Pré-registro (revisão de 17/12/2026, achado 17):** comprovado pelo git: as seções 1–9 foram commitadas em 372e951
+> (20/10/2026), com a §10 "Nenhum"; o desenho novo (seções 1–9) foi commitado em 1a6b669 (14/11/2026), antes de
+> qualquer análise; o estudo não foi rodado.
+
 ## 1. Pergunta
 
 A Lei 12.990/2014 aumentou a proporção de pessoas negras entre os ingressantes do Poder Executivo federal?
@@ -81,6 +85,7 @@ Painel Estatístico de Pessoal passou a trazer cor/raça depois de 2021 (NÃO VE
 |---|---|---|
 | 2026-10-20 | Claude Code | criação; verificação de disponibilidade de dado |
 | 2026-11-14 | Claude Code | seção 15: pré-registro do desenho (Rumo ao 8, tarefa 4.8), antes de qualquer dado |
+| 2026-12-19 | Claude Code | Declaração de pré-registro no cabeçalho (revisão de 17/12/2026, T8, achado 17), conferida no git |
 
 ## 14. Decisões do Felipe
 

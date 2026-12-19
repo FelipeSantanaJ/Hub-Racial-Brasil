@@ -9,6 +9,9 @@
 | Estado de publicação | **Aprovado com ressalvas** (aprovado pelo Felipe em 13/10/2026) |
 | PR | Onda 1, parte 2 (`onda1/parte2`); linhas em PPC na Onda 2 (`onda2/b-c`, PR #9) |
 
+> **Pré-registro (revisão de 17/12/2026, achado 17):** não comprovável pelo git: o primeiro commit da ficha (2f5fa72,
+> 13/10/2026) já traz os resultados.
+
 ## 1. Pergunta
 
 Quando se olha **todo mundo** (inclusive quem não trabalha, crianças e idosos) pela renda do domicílio, qual é a

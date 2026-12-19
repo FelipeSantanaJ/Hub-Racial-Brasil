@@ -9,6 +9,10 @@
 | Estado de publicação | **Bloqueado** (seções 1–9 aprovadas em 11/12/2026) |
 | PR | branch `ir2/f0` |
 
+> **Pré-registro (revisão de 17/12/2026, achado 17):** não comprovável pelo git: a ficha entrou na main num commit
+> único com os resultados (63deaee, 13/12/2026). O `docs/rumo8/ESTADO.md` registra a aprovação das seções 1–9 em
+> 11/12/2026, antes da F1 (12/12/2026); é registro de texto, não prova.
+
 > Seções 1–9 escritas antes de abrir qualquer dado novo. Reaproveita a PNADC corrigida do IR1 (já vista).
 > **Ancoragem declarada:** quem escreveu conhece os resultados do IR1 (topo ~80%–89% branco em S0) e as
 > estimativas oficiais divulgadas com o projeto de lei (cerca de 10 milhões de isentos novos, renúncia da ordem de
@@ -121,6 +125,7 @@ IR2 F1 (12/12/2026, `docs/auditoria/ir2_f1.md`, `ir2_resultados.csv`), PNADC 202
 | 2026-12-12 | Claude Code | F1: parâmetros conferidos na lei; validação falha (beneficiários +34%, imposto mínimo); Desvios IR2-1 e IR2-2 propostos |
 | 2026-12-12 | Claude Code | Desvios IR2-1 (a) e IR2-2 (a) aprovados; validação passa; 500 réplicas; §10 preenchida, §11 proposta |
 | 2026-12-16 | Claude Code | Desvio IR2-3 aprovado; S3a/S3b rodados (`docs/auditoria/ir2_s3.md`); troca da §11 proposta |
+| 2026-12-19 | Claude Code | Declaração de pré-registro no cabeçalho (revisão de 17/12/2026, T8, achado 17), conferida no git |
 
 ## 14. Decisões do Felipe
 

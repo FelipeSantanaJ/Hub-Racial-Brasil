@@ -9,6 +9,9 @@
 | Estado de publicação | **Aprovado com ressalvas** (aprovado pelo Felipe em 13/10/2026) |
 | PR | Onda 1 (`onda1/regeneracao`) |
 
+> **Pré-registro (revisão de 17/12/2026, achado 17):** não comprovável pelo git: o primeiro commit da ficha (4068b8e,
+> 13/10/2026) já traz os resultados.
+
 ## 1. Pergunta
 
 Que parcela das pessoas de 18+ de cada raça e sexo está em P1 (ocupados com renda do trabalho principal > 0), e
