@@ -125,6 +125,15 @@ def verif_alto(con, ar: pd.DataFrame) -> None:
     linha = ar[(ar["ano"] == 2023) & (ar["grupo"] == "Três cursos (E6)")].iloc[0]
     registrar("EF6 alto retorno 2023 % dos ingressantes negros", linha["pct_dos_ing_negros"], 100 * r[0], TOL_P)
     registrar("EF6 alto retorno 2023 % dos ingressantes brancos", linha["pct_dos_ing_brancos"], 100 * r[1], TOL_P)
+    r = con.execute("""
+        SELECT SUM(CASE WHEN sel THEN inn END) / SUM(inn), SUM(CASE WHEN sel THEN ib END) / SUM(ib) FROM (
+          SELECT inn, ib, (cine_det = '0912' OR nome LIKE '%DIREITO%' OR nome LIKE '%ENGENHARIA%') AS sel
+          FROM cel WHERE ano = 2023)""").fetchone()
+    linha = ar[(ar["ano"] == 2023) & (ar["grupo"] == "Três cursos (Medicina pela CINE)")].iloc[0]
+    registrar("EF6 alto retorno (Medicina pela CINE) 2023 % dos ingressantes negros", linha["pct_dos_ing_negros"],
+              100 * r[0], TOL_P)
+    registrar("EF6 alto retorno (Medicina pela CINE) 2023 % dos ingressantes brancos", linha["pct_dos_ing_brancos"],
+              100 * r[1], TOL_P)
 
 
 # ===================================================================================================== #

@@ -114,7 +114,8 @@ rede × modalidade × área geral CINE (células sem ingressante declarado não 
 | 2023 | todas as modalidades | 62 | 0,051 | [0,047; 0,074] |
 | 2023 | só presencial | 33 | 0,088 | [0,081; 0,096] |
 
-Cursos de alto retorno (% dos ingressantes declarados de cada raça; definição do E6 por nome, L5):
+Cursos de alto retorno (% dos ingressantes declarados de cada raça; Direito e Engenharias por nome; Medicina pela
+CINE 0912 ou por nome, L5):
 
 | Ano | Grupo | % dos negros | % dos brancos | Negros ÷ brancos |
 |---|---|---|---|---|
@@ -123,16 +124,20 @@ Cursos de alto retorno (% dos ingressantes declarados de cada raça; definição
 | 2014 | Direito (E6: nome) | 8,2 | 9,1 | 0,91 |
 | 2014 | Engenharias (E6: nome) | 11,9 | 14,3 | 0,84 |
 | 2014 | Três cursos (E6) | 21,4 | 25,3 | 0,85 |
+| 2014 | Três cursos (Medicina pela CINE) | 20,7 | 24,6 | 0,84 |
 | 2023 | Medicina (E6: nome) | 2,7 | 4,0 | 0,68 |
 | 2023 | Medicina (CINE 0912, sensibilidade) | 0,8 | 1,6 | 0,50 |
 | 2023 | Direito (E6: nome) | 5,0 | 4,5 | 1,11 |
 | 2023 | Engenharias (E6: nome) | 6,4 | 6,6 | 0,97 |
 | 2023 | Três cursos (E6) | 14,1 | 15,1 | 0,93 |
+| 2023 | Três cursos (Medicina pela CINE) | 12,2 | 12,7 | 0,96 |
 
 Medicina = CINE 0912 é a definição principal desde o Desvio 86 (L5): a razão de 2023 é
 0,50. Pela definição do E6 por nome, que pega também Biomedicina, é
 0,68 (sensibilidade). O rótulo "sensibilidade" da CINE no CSV é o fixado antes de rodar.
-Os "Três cursos (E6)" somam Medicina por nome (com Biomedicina) e não foram recalculados (registrado no Desvio 86).
+Três cursos com Medicina pela CINE (Desvio 86 (a), 19/12/2026): razão 0,84 em 2014 e
+0,96 em 2023. Com Medicina por nome (rótulo "Três cursos (E6)", fixado antes de rodar):
+0,85 e 0,93.
 
 **C. Declaração de cor (L9).** % sem cor declarada:
 
@@ -189,14 +194,15 @@ dos ingressantes e 14,2% dos concluintes dos pares estão sem cor.
   todos os k.
 - **H1 (acesso): não refutada. H2 (evasão): refutada** (s3 dá "acesso domina"; e R_N ÷ R_B ≥ 0,9 no limite B+).
   **H3 (tipo): refutada** (D 0,051 < 0,10).
-- Ao lado da regra, descritivo: a diferença de presença em cursos de alto retorno existe e diminuiu (três cursos:
-  negros ÷ brancos 0,93 em 2023); Medicina (CINE) segue com a metade da proporção.
+- Ao lado da regra, descritivo: a diferença de presença em cursos de alto retorno existe e diminuiu (três cursos,
+  com Medicina pela CINE: negros ÷ brancos de 0,84 em 2014 para
+  0,96 em 2023); Medicina (CINE) segue com a metade da proporção.
 
 **FDR:** nenhum teste novo (§5); a regra de s3 usa IC, não p-valor. **EMD:** herdado do EF1.
 
-**Verificação (regra 3):** 46 de 46 dentro da tolerância (maior diferença pontual
-6,9e−15; EP relativo
-5,1e−15): D 2014/2023 e % de alto retorno em DuckDB SQL direto do
+**Verificação (regra 3):** 48 de 48 dentro da tolerância (maior diferença pontual
+7,2e−15; EP relativo
+4,7e−15): D 2014/2023 e % de alto retorno em DuckDB SQL direto do
 CSV do INEP; R_N, R_B e razões (central, N+, B+) de t = 2014 e do agregado em SQL; ingressantes Brancos e Negros = E6
 publicado; L3, L4 e s3 por totais SQL e EP por linearização reescrita. Sem segundo cálculo: faixas de estabilidade do
 D, limites cruzados, variantes k ± 1 e "ausente = 0", recortes por rede, t e k.
@@ -239,6 +245,7 @@ Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF6 aprovada"; Desvio 51 (a);
 | 2026-11-15 | Claude Code | criação (seções 1–9 e 12 antes de rodar) |
 | 2026-11-20 | Claude Code | **Leituras fixadas antes de rodar** (nenhum D, R_r, % por raça ou parcela do EF6 calculado; já vistos: E6 publicado 2014/2023, R8.4.1, EF1–EF5 aprovados). Vistos agora, só estrutura: cabeçalhos de `MICRODADOS_CADASTRO_CURSOS` 2014–2023, dicionário xlsx de 2023, códigos distintos, unicidade de linhas, persistência de `CO_CURSO` e totais gerais de ingressantes/concluintes (sem raça). Ver itens L1–L12 abaixo. |
 | 2026-12-19 | Claude Code | Desvio 86 (achado 7 da revisão de 17/12): Medicina = CINE 0912 vira a definição principal (L5, §10); nome do curso fica como sensibilidade; nenhuma conta refeita |
+| 2026-12-19 | Claude Code | Desvio 86 (a) executado: grupo "Três cursos (Medicina pela CINE)" no `alto_retorno` (rodado só ele, `--alto-retorno`; 10 linhas antigas idênticas), verificação (iv) estendida (48 de 48), §10/§11 pelo gerador; "Três cursos (E6)" fica com o rótulo fixado |
 
 **Leituras fixadas em 20/11/2026 (antes de rodar):**
 
@@ -264,7 +271,8 @@ Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF6 aprovada"; Desvio 51 (a);
     definição principal; a palavra-chave fica como sensibilidade. Motivo: a cadeia "MEDICINA" pega Biomedicina e
     infla o curso (2023: 2,7% dos ingressantes negros pelo nome contra 0,8% pela CINE). A troca foi decidida depois
     de ver os resultados (decisão 71 de 21/11/2026; achado 7 da revisão de 17/12/2026); nenhuma conta foi refeita.
-    "Três cursos (E6)" segue somando Medicina por nome; recalcular com a CINE é número novo (regra 3), só registrado.
+    "Três cursos (E6)" segue somando Medicina por nome (rótulo fixado); ao lado, "Três cursos (Medicina pela CINE)",
+    calculado em 19/12/2026 (Desvio 86 (a)) e conferido em SQL na verificação (iv).
 - **L6 · k da pseudo-coorte (Desvio 50 (a)).** Os arquivos 2014–2023 não têm duração do curso. k por
   `TP_GRAU_ACADEMICO`: 1 bacharelado = 5 (Medicina, CINE detalhada 0912 = 6); 2 licenciatura = 4; 3 tecnológico = 3;
   4 bacharelado e licenciatura = 5; grau ausente/0 (área básica de ingresso) **fora** da pseudo-coorte. Sensibilidades
@@ -301,3 +309,4 @@ Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF6 aprovada"; Desvio 51 (a);
 - 20/11/2026: "Desvio 51: a" — no EF6, as cotas ficam só com a saída C do C3 do anexo C até o Felipe decidir a §11 do G1.
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — a §11 do G1 foi aprovada (Desvio 70 (a)); o Desvio 51 (a) deixa de ser necessário, mas a frase do EF6 (saída C do C3) não muda: ela já é compatível com a §11 aprovada.
 - 19/12/2026: "aprovado o Desvio 86, faz o (b) e registra o (a)" — Medicina = CINE 0912 vira a definição principal (L5, §10); nome do curso como sensibilidade; "Três cursos (E6)" com Medicina por nome só registrado.
+- 19/12/2026: "pode seguir com o Três cursos (E6) com CINE" e "aprovado, pode aplicar a F2" — Desvio 86 (a) executado: três cursos com Medicina pela CINE (números na §10); o grupo por nome fica ao lado com o rótulo fixado.

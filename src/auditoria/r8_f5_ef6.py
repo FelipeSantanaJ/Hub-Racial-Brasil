@@ -143,6 +143,9 @@ def alto_retorno(cs: dict[int, pd.DataFrame]) -> pd.DataFrame:
                   "Engenharias (E6: nome)": nome.str.contains("ENGENHARIA")}
         grupos["Três cursos (E6)"] = grupos["Medicina (E6: nome)"] | grupos["Direito (E6: nome)"] | \
             grupos["Engenharias (E6: nome)"]
+        # Desvio 86 (a), 19/12/2026: Medicina pela CINE 0912 (sem Biomedicina); o grupo acima fica com o rótulo fixado
+        grupos["Três cursos (Medicina pela CINE)"] = grupos["Medicina (CINE 0912, sensibilidade)"] | \
+            grupos["Direito (E6: nome)"] | grupos["Engenharias (E6: nome)"]
         for g, sel in grupos.items():
             pn = 100 * c.loc[sel, "ING_N"].sum() / c["ING_N"].sum()
             pb = 100 * c.loc[sel, "ING_B"].sum() / c["ING_B"].sum()
@@ -299,4 +302,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--alto-retorno" in sys.argv:  # regrava só o alto retorno (Desvio 86 (a)), sem PNADC nem bootstrap
+        alto_retorno(cursos()).to_csv(SAIDA / "r8_f5_ef6_alto_retorno.csv", index=False)
+    else:
+        main()

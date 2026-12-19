@@ -1100,7 +1100,8 @@ def ef6() -> None:
     s23 = seg[(seg["ano"] == 2023) & (seg["recorte"] == "todas as modalidades")].iloc[0]
     s23p = seg[(seg["ano"] == 2023) & (seg["recorte"] == "só presencial")].iloc[0]
     s14 = seg[(seg["ano"] == 2014) & (seg["recorte"] == "todas as modalidades")].iloc[0]
-    tr23 = ar[(ar["ano"] == 2023) & (ar["grupo"] == "Três cursos (E6)")].iloc[0]
+    tr = {a: ar[(ar["ano"] == a) & (ar["grupo"] == "Três cursos (Medicina pela CINE)")].iloc[0] for a in (2014, 2023)}
+    tn = {a: ar[(ar["ano"] == a) & (ar["grupo"] == "Três cursos (E6)")].iloc[0] for a in (2014, 2023)}
     me23 = ar[(ar["ano"] == 2023) & (ar["grupo"] == "Medicina (CINE 0912, sensibilidade)")].iloc[0]
     sec10 = f"""
 Gerado por `src/auditoria/r8_f5_fichas.py` a partir de `docs/auditoria/r8_f5_ef6_*.csv` (código e verificação
@@ -1117,14 +1118,17 @@ rede × modalidade × área geral CINE (células sem ingressante declarado não 
 
 {tab(["Ano", "Recorte", "Células", "D", "Estabilidade (1.000 réplicas de cursos)"], l_seg)}
 
-Cursos de alto retorno (% dos ingressantes declarados de cada raça; definição do E6 por nome, L5):
+Cursos de alto retorno (% dos ingressantes declarados de cada raça; Direito e Engenharias por nome; Medicina pela
+CINE 0912 ou por nome, L5):
 
 {tab(["Ano", "Grupo", "% dos negros", "% dos brancos", "Negros ÷ brancos"], l_ar)}
 
 Medicina = CINE 0912 é a definição principal desde o Desvio 86 (L5): a razão de 2023 é
 {f(me23['razao_N_sobre_B'], 2)}. Pela definição do E6 por nome, que pega também Biomedicina, é
 {f(ar[(ar['ano'] == 2023) & (ar['grupo'] == 'Medicina (E6: nome)')].iloc[0]['razao_N_sobre_B'], 2)} (sensibilidade). O rótulo "sensibilidade" da CINE no CSV é o fixado antes de rodar.
-Os "Três cursos (E6)" somam Medicina por nome (com Biomedicina) e não foram recalculados (registrado no Desvio 86).
+Três cursos com Medicina pela CINE (Desvio 86 (a), 19/12/2026): razão {f(tr[2014]['razao_N_sobre_B'], 2)} em 2014 e
+{f(tr[2023]['razao_N_sobre_B'], 2)} em 2023. Com Medicina por nome (rótulo "Três cursos (E6)", fixado antes de rodar):
+{f(tn[2014]['razao_N_sobre_B'], 2)} e {f(tn[2023]['razao_N_sobre_B'], 2)}.
 
 **C. Declaração de cor (L9).** % sem cor declarada:
 
@@ -1153,8 +1157,9 @@ dos ingressantes e {f(nd_c, 1)}% dos concluintes dos pares estão sem cor.
   todos os k.
 - **H1 (acesso): {dec['H1']}. H2 (evasão): {dec['H2']}** (s3 dá "acesso domina"; e R_N ÷ R_B ≥ 0,9 no limite B+).
   **H3 (tipo): {dec['H3']}** (D {f(dec['D_2023'], 3)} < 0,10).
-- Ao lado da regra, descritivo: a diferença de presença em cursos de alto retorno existe e diminuiu (três cursos:
-  negros ÷ brancos {f(tr23['razao_N_sobre_B'], 2)} em 2023); Medicina (CINE) segue com a metade da proporção.
+- Ao lado da regra, descritivo: a diferença de presença em cursos de alto retorno existe e diminuiu (três cursos,
+  com Medicina pela CINE: negros ÷ brancos de {f(tr[2014]['razao_N_sobre_B'], 2)} em 2014 para
+  {f(tr[2023]['razao_N_sobre_B'], 2)} em 2023); Medicina (CINE) segue com a metade da proporção.
 
 **FDR:** nenhum teste novo (§5); a regra de s3 usa IC, não p-valor. **EMD:** herdado do EF1.
 
