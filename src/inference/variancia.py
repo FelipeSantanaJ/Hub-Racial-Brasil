@@ -3,7 +3,7 @@
 Desenho tratado: amostragem estratificada (`Estrato`) de conglomerados (`UPA`), com um
 estágio de UPA e seleção tratada como com reposição dentro do estrato — a aproximação
 usual de "último estágio" (ultimate cluster) para pesquisas domiciliares complexas.
-Referências (de memória, *a confirmar* antes de citar em texto público): Cochran (1977),
+Referências (conferidas em 19/12/2026): Cochran (1977), *Sampling Techniques*, 3ª ed., Wiley,
 cap. 5 e 11; Wolter (2007), *Introduction to Variance Estimation*; Lumley (2010),
 *Complex Surveys*.
 
@@ -19,7 +19,7 @@ quando os pesos são iguais e cada observação é a sua própria UPA num estrat
 
 **Domínios (subpopulações).** Para a média de um grupo (ex.: Negra), o estimador correto
 NÃO recorta a amostra antes de calcular: mantém todas as UPAs do universo passado e zera
-z_i fora do domínio (Cochran 1977, §2.13; Lumley 2010, cap. 2 — *a confirmar*). Recortar
+z_i fora do domínio (Cochran 1977, §2.12–2.13; Lumley 2010; vinheta "domain" do pacote survey). Recortar
 antes descarta UPAs sem ninguém do grupo, muda n_h e cria estratos de UPA única
 artificiais. Aqui o "universo" é o DataFrame passado (ex.: ocupados com renda do
 trimestre); UPAs inteiramente fora dele não entram — aproximação documentada.
@@ -198,7 +198,7 @@ def _agregados_upa(y, w, upa, estrato, dominios):
 
 def erro_padrao_bootstrap_estrato_upa(y, w, upa, estrato, dominio_a=None, dominio_b=None,
                                       n_boot: int = 500, seed: int = 0) -> float:
-    """Erro-padrão por bootstrap de Rao-Wu (1988, *JASA* — *a confirmar*) que reamostra
+    """Erro-padrão por bootstrap de Rao-Wu (1988, *JASA* 83(401), 231–241) que reamostra
     UPAs **dentro de cada estrato**: em cada réplica, sorteia n_h − 1 UPAs com reposição
     no estrato h e reescala os pesos por n_h/(n_h − 1) × multiplicidade. Com m_h = n_h − 1
     o estimador de variância do bootstrap é não viesado para o caso linear (o bootstrap

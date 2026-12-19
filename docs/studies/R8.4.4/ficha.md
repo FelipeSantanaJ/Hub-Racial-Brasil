@@ -21,7 +21,7 @@ sobre os limites [Y1b, Y1c] leva à mesma saída do C3 que o event study da R8.4
 
 ## 2. Tipo
 
-`Q` (DiD escalonado; Callaway & Sant'Anna 2021, *Journal of Econometrics* [a confirmar]). O tratamento é medido pelo
+`Q` (DiD escalonado; Callaway & Sant'Anna 2021, *Journal of Econometrics* 225(2), 200–230). O tratamento é medido pelo
 dado (reserva informada), com erro.
 
 ## 3. Estimando
@@ -150,6 +150,7 @@ Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-14 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
 
 ## 14. Decisões do Felipe
 

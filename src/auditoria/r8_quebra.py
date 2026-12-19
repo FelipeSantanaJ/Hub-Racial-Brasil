@@ -5,7 +5,7 @@
     reimplementação do EWC em numpy (`_ewc_t_independente`).
 (B) Crítico simulado (maior quantil 95% de |t| na grade de ρ ∪ {ρ̂}) e bootstrap em blocos, se o tamanho sair de 4–7%.
 (C) Data: sup-Wald de patamar (tendência comum) e de patamar + inclinação, crítico simulado; data = argmin SSR; IC por
-    bootstrap paramétrico AR(1) e por Bai (1997) *(a confirmar)*; Bai-Perron (patamares, tendência comum, m ≤ 3,
+    bootstrap paramétrico AR(1) e por Bai (1997); Bai-Perron (patamares, tendência comum, m ≤ 3,
     h = 8) por busca exaustiva do mínimo global do SSR, m por BIC (LWZ ao lado).
 (D) Forma: AIC/BIC dos modelos i–vi da ficha.
 (E) Estabilidade antes/depois da queda (`tendencia.tendencia_hac`), margem de equivalência ±0,5 p.p./ano.
@@ -37,7 +37,7 @@ N_BOOT = 2000
 APARO = 0.15
 H_BP = 8
 MARGEM_ESTAVEL = 0.5  # p.p./ano
-BAI97_C95 = 11.03  # a confirmar
+BAI97_C95 = 11.03  # quantil 97,5% de argmax W(s) − |s|/2 (Bai 1997, REStat 79(4)); conferido pela distribuição fechada
 
 
 # ========================================================================================================= #

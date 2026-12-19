@@ -61,7 +61,7 @@ habitual). Negra = Preta + Parda. D = H_2012T1 − H_2026T2, em p.p. do hiato.
 4. **Faixa:** D_L = L_2012T1 − U_2026T2 e D_U = U_2012T1 − L_2026T2.
 5. **Incerteza:** EP de cada limite por bootstrap de Rao-Wu Estrato/UPA (`bloco_a.multiplicadores_rao_wu`, 500 réplicas
    por trimestre, sorteios independentes), com t e ρ fixados no ponto da grade que dá o limite (a incerteza deles já
-   está na grade). IC de Imbens–Manski *(a confirmar: Imbens & Manski 2004)* com `bloco_s.c_imbens_manski`:
+   está na grade). IC de Imbens–Manski (Imbens & Manski 2004, *Econometrica* 72(6), 1845–1857) com `bloco_s.c_imbens_manski`:
    LI = D_L − c·σ_L; LS = D_U + c·σ_U.
 
 **Decisão (só LI decide; texto do C1):**
@@ -202,6 +202,7 @@ Leituras:
 | 2026-11-08 | Claude Code (decisões do Felipe em 08/11/2026) | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
 | 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
 
 ## 14. Decisões do Felipe
 

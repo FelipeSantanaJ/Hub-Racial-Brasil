@@ -81,7 +81,7 @@ deslocamento de estudantes negros de estaduais/privadas para federais); efeito e
   (≈ metade ou mais) → ≈ 25% das vagas reservadas para PPI de escola pública; parte deles entraria de qualquer forma
   (deslocamento), o que deixa o efeito líquido plausível entre poucos pontos e ~10 p.p. Literatura com efeitos
   positivos sobre o ingresso de estudantes de escola pública e PPI: Vieira & Arends-Kuenning (2019, *Economics of
-  Education Review*) e Mello (2022, *AEJ: Economic Policy*) *(a confirmar)*.
+  Education Review* 73, 101931) e Mello (2022, *AEJ: Economic Policy* 14(3), 166–197).
 - **Regra de decisão:** a da ficha G6.
 - **Família de testes (FDR):** {Y1, Y1b, Y2, Y3} × {2013–15, 2016–19, 2020–23} (12 testes), BH.
 - **Regra de amostra:** instituição × ano com < 30 ingressantes declarados sai do Y1 (vira ausente).
@@ -281,6 +281,7 @@ Redação do adendo 10c, aprovada em 21/11/2026 (§14):
 | 2026-10-20 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-20 | Claude Code | resultados (seções 10–12) depois do G6 |
 | 2026-10-20 | Claude Code | 10b: Rambachan–Roth (posterior, não pré-registrada) |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
 
 ## 14. Decisões do Felipe
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10c (nova §11) aprovada como redigida (Fase 8 aplica nos textos públicos).

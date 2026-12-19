@@ -26,8 +26,8 @@ coorte sob uma restrição declarada, há efeito de coorte?
    35–44 anos, em 2012 (nascidos em 1978–87 e 1968–77) × 2025T3–2026T2 (nascidos em 1991–2001 e 1981–91).
 2. **APC (C):** células ano (2012–2025) × idade simples (25–59) → coorte = ano − idade. Modelo para o hiato em
    log-pontos da célula: g = idade (7 grupos de 5 anos) + coorte (grupos de 5 anos de nascimento) + período.
-   **Restrição que identifica o modelo (declarada):** normalização de Deaton-Paxson *(a confirmar: Deaton & Paxson
-   1994; Deaton 1997)* — os efeitos de período somam zero e são ortogonais a uma tendência linear; **todo movimento
+   **Restrição que identifica o modelo (declarada):** normalização de Deaton-Paxson (Deaton & Paxson
+   1994, *Journal of Political Economy* 102(3), 437–467; Deaton 1997, *The Analysis of Household Surveys*) — os efeitos de período somam zero e são ortogonais a uma tendência linear; **todo movimento
    linear no tempo é atribuído a idade e coorte**, e o período só capta ciclo. Sensibilidade: modelo sem período (AC).
 
 ## 4. População
@@ -111,3 +111,4 @@ refutada como explicação única (a curvatura entre coortes não é período).
 |---|---|---|
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |

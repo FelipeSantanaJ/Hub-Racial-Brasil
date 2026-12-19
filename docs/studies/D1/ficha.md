@@ -33,14 +33,14 @@ incluídas** — nunca "discriminação" (regra R5; D8.3).
   `V1022`, tipo de área `V1023`) → E5 + horas (ln das horas habituais do trabalho principal, `V4039`) → E6 + vínculo
   (posição `VD4009` e contribuição à previdência `VD4012`) → E7 + ocupação (grupamento `VD4011`) → E8 + atividade
   (grupamento `VD4010`). "Parte associada" em E_k = hiato bruto − coeficiente em E_k.
-- **D1.2 — contribuição de cada bloco sem depender da ordem:** (a) **Gelbach (2016)** *(a confirmar)*: a queda do
+- **D1.2 — contribuição de cada bloco sem depender da ordem:** (a) **Gelbach (2016)** (*Journal of Labor Economics* 34(2), 509–543): a queda do
   coeficiente de E0 para E8 repartida em Σ_k Γ_k β_k (identidade exata); (b) **Shapley-Shorrocks** sobre os 8 blocos
   (256 regressões), como checagem.
 - **OB de dois termos (Reimers, pesos ½–½)** na especificação completa, por comparação com as tabelas antigas.
-- **D1.3 — quantis:** RIF-OB (Firpo-Fortin-Lemieux, 2009 *(a confirmar)*) em P10, P25, P50, P75, P90 de ln renda,
+- **D1.3 — quantis:** RIF-OB (regressão RIF de Firpo, Fortin & Lemieux 2009, *Econometrica* 77(3), 953–973; decomposição em Firpo, Fortin & Lemieux 2018, *Econometrics* 6(2), 28) em P10, P25, P50, P75, P90 de ln renda,
   Reimers, especificação completa; banda do kernel × 0,5, × 1 e × 2 (R4: heaping).
-- **D1.4 / D8.1 — sensibilidade a omitidas:** (a) Oster (2019) *(a confirmar)*: β* com δ = 1 e R²max = min(1,3 R̃, 1)
-  (fórmula aproximada) e o δ que zeraria o coeficiente; (b) Cinelli-Hazlett (2020) *(a confirmar)*: valor de robustez
+- **D1.4 / D8.1 — sensibilidade a omitidas:** (a) Oster (2019, *Journal of Business & Economic Statistics* 37(2), 187–204): β* com δ = 1 e R²max = min(1,3 R̃, 1)
+  (fórmula aproximada) e o δ que zeraria o coeficiente; (b) Cinelli & Hazlett (2020, *JRSS B* 82(1), 39–67): valor de robustez
   RV (q = 1) e limites para uma omitida "k vezes tão forte quanto" instrução e quanto território (k = 1, 2, 3).
 - **Lado do Bloco T (P4):** a diferença de Pr(estar em P1) entre adultos 18+ Brancos e Negros repartida por Gelbach com
   os blocos que existem para quem não trabalha (idade, sexo, instrução, território). A renda de quem está em P1 é a
@@ -327,6 +327,12 @@ Redação do adendo 10B, aprovada em 21/11/2026 (§14):
 - "A desigualdade racial é maior no topo" (teto de vidro) ou "na base" (piso pegajoso) como resultado do D1.3.
 - Citar os IC do RIF-OB sem as três bandas e a ressalva de heaping.
 - Comparar o tamanho da parte não associada entre Negra e Indígena (IC do Indígena ≈ ±0,06).
+
+## 13. Revisão
+
+| Data | Quem | O que mudou |
+|---|---|---|
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18); RIF-OB passa a citar também FFL (2018), onde está a decomposição (2009 é a regressão RIF) |
 
 ## 14. Decisões do Felipe
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10B aprovada como redigida (Fase 8 aplica nos textos públicos).

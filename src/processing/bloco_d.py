@@ -364,7 +364,7 @@ def rif_ob(X: np.ndarray, y: np.ndarray, w: np.ndarray, domA: np.ndarray, domB: 
 # sensibilidade a omitidas
 # ----------------------------------------------------------------------------------------- #
 def oster(beta_curto: float, r2_curto: float, beta_longo: float, r2_longo: float, r2max: float) -> dict:
-    """Aproximação de Oster (2019, a confirmar): β* = β̃ − δ(β̊ − β̃)(Rmax − R̃)/(R̃ − R̊), δ = 1; e o δ que zera β."""
+    """Aproximação de Oster (2019, *JBES* 37(2), 187–204): β* = β̃ − δ(β̊ − β̃)(Rmax − R̃)/(R̃ − R̊), δ = 1; e o δ que zera β."""
     mov = (beta_curto - beta_longo) * (r2max - r2_longo) / (r2_longo - r2_curto)
     return {"beta_ajustado_delta1": beta_longo - mov, "delta_para_zero": beta_longo / mov if mov else np.nan}
 
@@ -377,8 +377,8 @@ def valor_robustez(r2_parcial: float, q: float = 1.0) -> float:
 
 
 def limite_ch(r2dxj: float, r2yxj: float, k: float, beta: float, razao_dp: float) -> dict:
-    """Limite de Cinelli-Hazlett para uma omitida k vezes tão forte quanto o bloco j (fórmulas do sensemakr,
-    a confirmar). razao_dp = √(SSR(y|D,X)/SSR(D|X)) (= EP·√gl em MQO)."""
+    """Limite de Cinelli-Hazlett para uma omitida k vezes tão forte quanto o bloco j (fórmulas de `ovb_partial_r2_bound` e `bias` do
+    sensemakr). razao_dp = √(SSR(y|D,X)/SSR(D|X)) (= EP·√gl em MQO)."""
     r2dz = k * r2dxj / (1 - r2dxj)
     if r2dz >= 1:
         return {"r2dz_x": r2dz, "r2yz_dx": np.nan, "vies": np.nan, "beta_ajustado": np.nan}

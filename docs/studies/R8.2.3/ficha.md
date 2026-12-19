@@ -32,7 +32,7 @@ P1 de cada trimestre; base de composição P1 de 2019. P4 = 18+ com não ocupado
 
 ## 5. Método
 
-- **Reponderação tipo DFL** *(a confirmar: DiNardo, Fortin & Lemieux 1996)*: ω = participação da célula em 2019 / participação
+- **Reponderação tipo DFL** (DiNardo, Fortin & Lemieux 1996, *Econometrica* 64(5), 1001–1044): ω = participação da célula em 2019 / participação
   em q, por raça. **Células principais:** sexo × idade (18–29, 30–39, 40–49, 50–59, 60+) × instrução (4) × região (5) = 200.
   Célula vazia em q: colapsa região, depois instrução; a massa reponderada é relatada.
 - **Decisão C1 (principal):** parcela de composição pontual ≥ 50% aciona a frase obrigatória (R8.2.0).
@@ -122,6 +122,7 @@ Só células observadas: é limite inferior da composição, e reclassificação
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
 | 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
 
 ## 14. Decisões do Felipe
 

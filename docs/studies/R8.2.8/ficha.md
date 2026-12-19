@@ -31,7 +31,7 @@ Duas: **(A)** ocupados sem renda em P1 (excluídos só por R8.2.1); **(B)** todo
 
 - **Grade:** teto ∈ {P50, média, P75, P90 do grupo}; piso ∈ {0, P5, P10, P25 do grupo}, com piso ≤ teto.
 - **Manski:** suporte [0, y_max], y_max ∈ {P95, P99, P99,9 nacional em P1}.
-- **Hot-deck:** doador sorteado na célula raça × sexo × idade × instrução × UF (colapso como em R8.2.0), 20 imputações (seed fixa); regra de Rubin *(a confirmar: Rubin 1987)*. Em (B), renda 0 é uma variante.
+- **Hot-deck:** doador sorteado na célula raça × sexo × idade × instrução × UF (colapso como em R8.2.0), 20 imputações (seed fixa); regra de Rubin (Rubin 1987, *Multiple Imputation for Nonresponse in Surveys*, Wiley). Em (B), renda 0 é uma variante.
 - **Decisão:** a afirmação "o hiato existe para além do recorte" **falha** em um ponto da grade se o limite inferior do hiato for ≤ 0 em uma comparação Branca × Negra. Reporta-se o **ponto de ruptura** (o par menos extremo em que falha) e a fração da grade em que falha. "Robusta" só se falhar em 0 pontos da grade com teto ≥ média.
 - **Incerteza:** Rao-Wu, 200 réplicas; IC de Imbens–Manski como na S1.3 (`bloco_s`).
 - **Família FDR:** não se aplica (limites).
@@ -113,6 +113,7 @@ Manski em B contém zero (H3 passa). Em A, limite inferior > 0 em todos os y_max
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
 | 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
 
 ## 14. Decisões do Felipe
 

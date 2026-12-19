@@ -23,7 +23,7 @@ quanto ao termo não aditivo — sem que a resposta dependa da ordem em que se "
 ## 3. Estimando
 
 Em log-pontos das médias (L_c = ln média da célula) e em R$:
-- **Shapley** *(a confirmar: Shorrocks 2013)*: φ_raça = ½[(L_HB − L_HN) + (L_MB − L_MN)];
+- **Shapley** (Shorrocks 2013, *Journal of Economic Inequality* 11(1), 99–126): φ_raça = ½[(L_HB − L_HN) + (L_MB − L_MN)];
   φ_gênero = ½[(L_HB − L_MB) + (L_HN − L_MN)]; φ_raça + φ_gênero = L_HB − L_MN (exato).
 - **Interação** (o que Shapley reparte meio a meio): I = (L_HB − L_HN) − (L_MB − L_MN), reportada à parte.
 - **As duas ordens sequenciais** (raça primeiro; gênero primeiro), para mostrar a dependência de ordem (= ±I/2).
@@ -106,3 +106,4 @@ renda domiciliar (85%). H2 confirmada: entre todos os adultos, gênero pesa um p
 |---|---|---|
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |

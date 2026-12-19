@@ -35,7 +35,7 @@ do grupo. Com p_g = Pr(P1 | g) e F_obs,g a distribuição observada em P1:
 | S-a **sem suposição** (só suporte [0, y_max]; y_max = P99 nacional de P1 na janela) | [p·m, p·m + (1−p)·y_max] | Manski: [Q(1 − 0,5/p), Q(0,5/p)] se p > 0,5; senão [0, y_max] |
 | S-b **seleção positiva** (quem está fora ganharia no máximo a média do próprio grupo; dominância estocástica para a mediana) | [p·m, m] | [Q(1 − 0,5/p) ou 0, mediana observada] |
 | S-c **seleção positiva com piso** (quem está fora ganharia entre o P10 observado do grupo e a média) | [p·m + (1−p)·P10, m] | não se aplica |
-| S-d **aparamento à la Lee** *(a confirmar: Lee 2009)* | o grupo com maior p é aparado em (p_maior − p_menor)/p_maior pelo topo (limite inferior) ou pela base (limite superior); o outro fica na média observada | não se aplica |
+| S-d **aparamento à la Lee** (Lee 2009, *Review of Economic Studies* 76(3), 1071–1102) | o grupo com maior p é aparado em (p_maior − p_menor)/p_maior pelo topo (limite inferior) ou pela base (limite superior); o outro fica na média observada | não se aplica |
 
 Hiato % = 100 × (θ_Branca/θ_grupo − 1) ∈ [100·(L_B/U_g − 1), 100·(U_B/L_g − 1)].
 Comparações: Branca × Negra (total, homens, mulheres), Branca × Indígena. Janelas: 2012 e 2025T3–2026T2.
@@ -54,7 +54,7 @@ Comparações: Branca × Negra (total, homens, mulheres), Branca × Indígena. J
   "raça" não é tratamento, e o aparamento só pergunta "e se os que sobram no grupo de maior participação fossem os
   de maior/menor renda?".
 - **Incerteza:** bootstrap de Rao-Wu Estrato/UPA (`bloco_a.multiplicadores_rao_wu`, 200 réplicas) para os dois
-  limites; IC de Imbens–Manski *(a confirmar: Imbens & Manski 2004)*: [L − c·σ_L, U + c·σ_U], com c tal que
+  limites; IC de Imbens–Manski (Imbens & Manski 2004, *Econometrica* 72(6), 1845–1857): [L − c·σ_L, U + c·σ_U], com c tal que
   Φ(c + Δ/max(σ_L, σ_U)) − Φ(−c) = 0,95 (Δ = U − L). y_max fica fixo (não reamostrado).
 - **FDR:** não se aplica (limites, sem teste de hipótese nula pontual).
 - **EMD:** não se aplica.
@@ -156,6 +156,7 @@ Fonte: `docs/auditoria/registro_especificacoes.csv` e `registro_testes.csv.gz` (
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
 | 2026-11-02 | Claude Code | Rumo ao 8 1.4: adendo do registro global de especificações |
 | 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
 
 ## 14. Decisões do Felipe
 

@@ -15,7 +15,7 @@
 
 ## 1. Pergunta
 
-Com o procedimento exato de Rambachan & Roth (2023, *Review of Economic Studies* [a confirmar]), quanto o efeito de
+Com o procedimento exato de Rambachan & Roth (2023, *Review of Economic Studies* 90(5), 2555–2591), quanto o efeito de
 2016–2019 (Y1, Y1b, Y1c; base 2012, a do pacote) resiste a violações de tendências paralelas limitadas por suavidade
 (Δ^SD(M)) e por magnitudes relativas (Δ^RM(M̄))? O que isso diz que a versão conservadora não dizia?
 
@@ -107,6 +107,7 @@ Y1c: 11,8 a 47,0. Δ^RM: o IC inclui 0 a partir de M̄ = 0,25 em Y1 e Y1c, e já
 |---|---|---|
 | 2026-11-14 | Claude Code | criação (seções 1–9 antes de rodar); bloqueio por ambiente registrado |
 | 2026-11-28 | Claude Code | §10 e proposta de §11 (Fase R, F4; Python) |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
 
 ## 14. Decisões do Felipe
 

@@ -55,7 +55,7 @@ P1 (ocupados 18+, `VD4016` > 0), Branca × Negra; janelas do D1 (2012; 2025T3–
 ## 5. Método
 
 - Estimadores: `bloco_d.Sistema` (log-OLS), IRLS de Poisson do R8.3.1 (PPML), `bloco_d.oster`,
-  `bloco_d.valor_robustez`, `bloco_d.limite_ch` (fórmulas inalteradas, [a confirmar] contra o `sensemakr`).
+  `bloco_d.valor_robustez`, `bloco_d.limite_ch` (fórmulas inalteradas; conferidas contra o código do `sensemakr`, `ovb_partial_r2_bound` e `bias`).
 - Oster em PPML: não se aplica (a aproximação é de MQO); PPML entra só para o coeficiente PT1.
 - **Exploratória (fora do FDR):** PT1 + UF de residência ("proxy contaminado" da região de nascimento).
 - **Família FDR:** nenhum teste de zero novo; uma regra de decisão (H1/H2 abaixo).
@@ -197,6 +197,7 @@ Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 |---|---|---|
 | 2026-11-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-11-13 | Claude Code | seções 10–11 depois de rodar; Desvio 27 (δ negativo) |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
 
 ## 14. Decisões do Felipe
 

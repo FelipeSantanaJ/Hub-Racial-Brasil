@@ -19,7 +19,7 @@ Quanto disso é idade (acúmulo de desvantagem) e quanto é coorte (gerações m
 ## 2. Tipo
 
 `D`/`C`. Em um só corte, idade e coorte são o mesmo eixo; a separação vem do B4 (mesma idade, coortes diferentes) e
-fica limitada pela identificação APC (Deaton-Paxson, a confirmar).
+fica limitada pela identificação APC (Deaton & Paxson 1994, *Journal of Political Economy* 102(3), 437–467).
 
 ## 3. Estimando
 
@@ -95,3 +95,9 @@ Tabela: `d6_hiato_idade`. Branca × Negra, lp; condicional = sexo, instrução, 
 - "A desigualdade racial vai acabar quando os jovens de hoje envelhecerem" (o perfil por idade é corte transversal;
   B4/B6).
 - "A desvantagem cresce com a idade para cada pessoa" (não há painel longo).
+
+## 13. Revisão
+
+| Data | Quem | O que mudou |
+|---|---|---|
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |

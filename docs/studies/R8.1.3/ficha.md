@@ -64,7 +64,7 @@ sensibilidade. Depois, re-estimação dos ICs/p-valores de B1 com o crítico cor
 - Sensibilidade: sup-Wald de mudança de patamar **e** inclinação (Chow, 2 restrições).
 - IC 95% da data: bootstrap paramétrico (modelo ajustado com τ̂, resíduo AR(1) com ρ̂, 2.000 réplicas, τ̂* re-estimado
   por argmin SSR; percentis 2,5 e 97,5). Sensibilidade: IC de Bai (1997) para mudança de patamar
-  *(fórmula e crítico 11,03 a confirmar)*, com variância de longo prazo EWC.
+  (Bai 1997, *Review of Economics and Statistics* 79(4), 551–563; 11,03 = quantil 97,5% de argmax W(s) − |s|/2, conferido pela distribuição fechada), com variância de longo prazo EWC.
 - Bai-Perron: mudanças de patamar (tendência comum), m ≤ 3, segmento mínimo h = 8 trimestres, datas por minimização
   global do SSR (programação dinâmica), m escolhido por BIC (LWZ como sensibilidade).
 
@@ -166,7 +166,7 @@ Os "degraus" de P4 (2015T1 +4,8; 2022T1 −10,3), que B1 dava como significativo
 **(C) Data** (série principal):
 - sup-Wald de patamar: 329,2; crítico 95% entre 105 e 121 conforme ρ; p conservador 0,006 (BH na família: 0,011). Data
   argmin SSR = **2021T2**; IC 95% por bootstrap paramétrico: 2021T2–2021T2 (1.951 de 2.000 réplicas em 2021T2); IC de Bai
-  (1997) *(fórmula a confirmar)*: **2020T4 a 2021T4**.
+  (1997): **2020T4 a 2021T4**.
 - sup-Wald de patamar + inclinação: p = 0,29 (não rejeita; com ν = 5 e 2 restrições o teste tem pouco poder).
 - Bai-Perron: m = 1 por BIC e LWZ, em 2021T2; supF p conservador 0,0075.
 - **H6 refutada** [VERIFICADO]: nenhum IC contém 2022T1. A data estimada cai em 2021 (teste de aceite do anexo A).
@@ -228,6 +228,7 @@ global).
 |---|---|---|
 | 2026-11-01 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
 
 ## 14. Decisões do Felipe
 

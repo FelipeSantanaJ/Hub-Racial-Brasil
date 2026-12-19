@@ -58,14 +58,14 @@ Renda: `VD4016` × deflator habitual (R$ do último trimestre do deflator). Méd
 - **EP replicados:** θ_r calculado com o peso V1028r no lugar de V1028, r = 1…200;
   Var = (1/(R−1)) · Σ_r (θ_r − θ̂)², centrado na estimativa com V1028 (`mse = TRUE`).
   Escala 1/(R−1) é a convenção de `survey::svrepdesign(type = "bootstrap")` usada pelo pacote `PNADcIBGE`
-  *(a confirmar na documentação do IBGE e do pacote)*. Sensibilidade obrigatória ao lado: escala 1/R e centragem na
+  (conferido no código: `PNADcIBGE::pnadc_design` usa `svrepdesign(type = "bootstrap", mse = TRUE)` com os 200 pesos V1028001–V1028200, e o `survey` fixa `scale = 1/(R−1)` nesse tipo). Sensibilidade obrigatória ao lado: escala 1/R e centragem na
   média das réplicas. A diferença entre 1/(R−1) e 1/R é ×0,9975 no EP — não pode mudar a decisão sozinha.
 - **Verificação independente (regra 3):** (a) EP replicados por duas implementações distintas — numpy matricial e
   agregação SQL em DuckDB —, tolerância 1e-6 relativa; (b) EP Taylor do Hub contra uma reimplementação do zero em
   numpy (sem importar `variancia.py`), tolerância 1e-6 relativa; (c) θ̂ pontual do Hub contra o parquet publicado
   (`a2_metricas_hiato`, `sensibilidade_hiato_populacao`), tolerância 1e-9 relativa.
 - **Precisão da própria razão:** com R = 200 réplicas o EP por replicados tem erro de Monte Carlo relativo
-  ≈ 1/√(2(R−1)) ≈ 5% *(aproximação qui-quadrado, a confirmar)*. Reporto para cada razão um intervalo 95% aproximado
+  ≈ 1/√(2(R−1)) ≈ 5% (se (R−1)·EP²_rep/EP² ~ χ²(R−1), CV(EP²) = √(2/(R−1)) e, pelo delta, CV(EP) ≈ 1/√(2(R−1))). Reporto para cada razão um intervalo 95% aproximado
   [R·√(χ²_{0,025;199}/199), R·√(χ²_{0,975;199}/199)] ≈ [0,90R; 1,10R]. É **diagnóstico**, não muda a regra.
 - **Família de testes (FDR):** não se aplica (não há teste de hipótese; a decisão é por faixa).
 - **EMD:** não se aplica no sentido de teste. O análogo é a precisão acima: a faixa de ±10% é da mesma ordem que o
@@ -163,6 +163,7 @@ Verificações independentes (regra 3): EP Taylor do Hub × reimplementação do
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-01 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
 
 ## 14. Decisões do Felipe
 

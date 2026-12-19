@@ -5,8 +5,8 @@ o mesmo domicílio fica 5 trimestres na amostra (rotação) e o hiato tem inérc
 tendência por OLS com EP i.i.d. (`ritmo_convergencia_hiatos`, `quebra_estrutural`) subestima a
 incerteza.
 
-**Estimador principal: EWC** (*equal-weighted cosine*; Lazarus, Lewis, Stock & Watson 2018 —
-*a confirmar*): a variância de longo prazo de z_t = x_t·û_t é a média dos quadrados das projeções
+**Estimador principal: EWC** (*equal-weighted cosine*; Lazarus, Lewis, Stock & Watson 2018,
+*JBES* 36(4), 541–559): a variância de longo prazo de z_t = x_t·û_t é a média dos quadrados das projeções
 de z em ν cossenos, Λ_j = √(2/T) Σ_t cos(πj(t − ½)/T) z_t, com ν = ⌊0,4·T^(2/3)⌋ (= 5 para T = 58)
 e valores críticos t de Student com ν graus de liberdade. Escolhido por simulação (13/10/2026,
 `tests/test_bloco_s.py`): com T = 58 e erro AR(1), a cobertura nominal de 95% fica em ≈ 92% (ρ = 0),

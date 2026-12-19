@@ -30,7 +30,7 @@ discriminação.
 2. **Teste de reclassificação por coorte.** % Preta entre as pessoas de 18+ de coortes de nascimento fixas
    (1950–1994) em 2012 × 2025: se sobe dentro da mesma coorte, não é demografia (nascimentos), é declaração
    (com ressalva de mortalidade e migração diferenciais).
-3. **Juhn-Murphy-Pierce (versão de médias)** *(a confirmar: Juhn, Murphy & Pierce 1991)* do hiato médio em log:
+3. **Juhn-Murphy-Pierce (versão de médias)** (Juhn, Murphy & Pierce 1991, em Kosters (org.), *Workers and Their Wages*, AEI Press, 107–143) do hiato médio em log:
    D_t = ΔX_t·β_t + Δθ_t·σ_t, com β e σ (desvio-padrão do resíduo) da regressão de ln(renda) dos **brancos** e θ = média
    do resíduo padronizado do grupo. Mudança D_1 − D_0 = (ΔX_1 − ΔX_0)β_1 [características] + ΔX_0(β_1 − β_0) [retornos]
    + (Δθ_1 − Δθ_0)σ_1 [posição não associada às covariáveis] + Δθ_0(σ_1 − σ_0) [dispersão residual].
@@ -130,3 +130,4 @@ metade da convergência. H4 confirmada: a parte não associada às covariáveis 
 |---|---|---|
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |

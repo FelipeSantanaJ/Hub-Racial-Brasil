@@ -20,7 +20,7 @@ a parcela de trabalhadores negros ganhando até um salário mínimo era maior qu
 ## 2. Tipo
 
 `C` (apresentado como contabilidade/associação), embora o desenho seja de exposição diferencial (*bite*, tipo
-Lee 1999; para o Brasil, Engbom & Moser 2022, *AER* *(a confirmar)*). **Não permite concluir** que o mínimo "causou"
+Lee 1999; para o Brasil, Engbom & Moser 2022, *AER* 112(12), 3803–3847). **Não permite concluir** que o mínimo "causou"
 a queda do hiato: a variação do mínimo real é nacional e coincide com o ciclo econômico, que também afeta mais as UFs
 de renda baixa.
 
@@ -134,6 +134,7 @@ de 3,41 para 1,43, mas não chega a 1. Nenhum β foi estimado.
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-10-20 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
 
 ## 14. Decisões do Felipe
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10b aprovada como redigida (Fase 8 aplica nos textos públicos).

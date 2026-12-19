@@ -438,7 +438,7 @@ def log_hiato_delta(y, w, upa, est, dom_a, dom_b) -> tuple[float, float]:
 
 
 def deaton_paxson(periodos: np.ndarray) -> np.ndarray:
-    """Dummies de período transformadas (Deaton 1997 — *a confirmar*): para t = 3…T,
+    """Dummies de período transformadas (Deaton 1997, *The Analysis of Household Surveys*): para t = 3…T,
     d*_t = d_t − [(t − 1)·d_2 − (t − 2)·d_1]; efeitos de período somam zero e são ortogonais a
     uma tendência linear."""
     ps = np.sort(np.unique(periodos))

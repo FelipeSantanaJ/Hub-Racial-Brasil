@@ -233,7 +233,7 @@ def limites_lee(p_b: float, p_g: float, vb, wb, vg, wg) -> tuple[float, float]:
 
 
 def c_imbens_manski(delta: float, sigma: float, nivel: float = 0.95) -> float:
-    """c tal que Φ(c + Δ/σ) − Φ(−c) = nível (Imbens & Manski 2004 — *a confirmar*)."""
+    """c tal que Φ(c + Δ/σ) − Φ(−c) = nível (Imbens & Manski 2004, *Econometrica* 72(6), 1845–1857)."""
     from scipy import optimize, stats
     if not np.isfinite(delta) or sigma <= 0:
         return float(stats.norm.ppf(nivel))
@@ -306,7 +306,7 @@ def gerar_s13(con, n_boot: int = 200) -> pd.DataFrame:
         print(f"S1.3 {nome}", flush=True)
     df = pd.concat(partes, ignore_index=True)
     salvar_tabela(df, OUTPUT_DIR / "s13_limites_hiato.parquet", se_metodo=f"bootstrap_rao_wu_estrato_upa_{n_boot}",
-                  ic="Imbens-Manski sobre os limites (a confirmar: Imbens & Manski 2004)",
+                  ic="Imbens-Manski sobre os limites (Imbens & Manski 2004)",
                   nota="Renda real VD4016 (deflator habitual); 4 visitas empilhadas por janela; y_max = P99 nacional de P1")
     return df
 
