@@ -22,17 +22,20 @@ from pptx.enum.text import PP_ALIGN
 
 from src.auditoria.faseR_numeros_readme import numeros as _numeros_readme
 from src.processing import apresentacao_arvore as A
+from src.processing.legendas_outras import numeros as _numeros_outras
 
 # Números das legendas que o README também cita: lidos das tabelas versionadas (revisão de 17/12/2026, T1). As
 # demais legendas com ficha são conferidas contra o texto da ficha por tests/test_deck_legendas.py.
 N = _numeros_readme()
-_TOPO10_RATEIO = str(round(float(N['topo10_sem_rateio'].replace(',', '.')) + float(N['topo10_dif_convencao'].replace(',', '.'))))
+# Legendas de "Outras análises": números lidos das tabelas das figuras (revisão de 17/12/2026, T7, achado 19).
+L = _numeros_outras()
+_TOPO10_RATEIO = N['topo10_com_rateio']
 
 REPO_ROOT = A.REPO_ROOT
 MANIFESTO = A.MANIFESTO
 # Cada revisão gera um arquivo versionado — não sobrescreve o
 # Datahub_Racial_Brasil_Fase1.pptx publicado.
-VERSAO = "v7"
+VERSAO = "v8"
 DESTINO = REPO_ROOT / "docs" / f"Datahub_Racial_Brasil_Fase1_{VERSAO}.pptx"
 PUBLICADO = REPO_ROOT / "docs" / "Datahub_Racial_Brasil_Fase1.pptx"   # --publicar grava aqui (Desvio 83, achado C12)
 
@@ -43,8 +46,8 @@ OUTRAS = [
     #  série de hiato — com Indígena — nos itens 1-8.)
     ("Decomposições antigas do hiato (comparação)",
      "Quanto se associa a idade, escolaridade e ocupação (especificação antiga; referência atual: D1).", [
-        ("decomposicao_hiato_ocupacional.png", "Padronização direta: 66% bruto → 31% (+escolaridade) → 25% (+ocupação, residual). Ocupação sozinha: 34%."),
-        ("oaxaca_blinder_decomposicao.png", "Especificação antiga (3 controles): resíduo +23%. A referência atual é o D1 (Onda 3): a parte não associada é ≈16% da renda média (10% em médias geométricas) e não mede discriminação."),
+        ("decomposicao_hiato_ocupacional.png", f"Padronização direta: {L['dec_bruto']}% bruto → {L['dec_escol']}% (+escolaridade) → {L['dec_ocup']}% (+ocupação, residual). Ocupação sozinha: {L['dec_so_ocup']}%."),
+        ("oaxaca_blinder_decomposicao.png", f"Especificação antiga (3 controles): resíduo +{L['ob_residuo']}%. A referência atual é o D1 (Onda 3): a parte não associada é ≈16% da renda média (10% em médias geométricas) e não mede discriminação."),
         ("oaxaca_blinder_quantis.png", "Especificação antiga: resíduo em U por quantil. No D1 (Onda 3) a ordem base × topo depende da banda: nem piso pegajoso nem teto de vidro afirmados."),
         ("renda_por_raca_ocupacao.png", "Dentro de CADA categoria ocupacional, Branca ganha mais que Negra."),
      ]),
@@ -59,43 +62,43 @@ OUTRAS = [
         ("raca_escolaridade_ocupacao.png", "Mesmo nível de instrução E mesma ocupação — o hiato ainda aparece na maioria das células."),
      ]),
     ("Região, segregação e quebras estruturais", None, [
-        ("hiato_racial_por_regiao.png", "O hiato varia MUITO por região: 60–83% no Sudeste vs. 39–52% no Sul (2012–2026)."),
-        ("segregacao_ocupacional.png", "Duncan: ~17% de um grupo precisaria trocar de categoria ocupacional pra igualar o outro."),
+        ("hiato_racial_por_regiao.png", f"O hiato varia MUITO por região: {L['reg_se_min']}–{L['reg_se_max']}% no Sudeste vs. {L['reg_sul_min']}–{L['reg_sul_max']}% no Sul (2012–2026)."),
+        ("segregacao_ocupacional.png", f"Duncan: ~{L['duncan_ocup']}% de um grupo precisaria trocar de categoria ocupacional pra igualar o outro."),
         ("hiato_quebra_estrutural.png", "Teste tipo Chow com datas fixadas (2015T1, 2017T3, 2019T4). Com o crítico nominal da EWC o teste rejeita demais (R8.1.3), e o Hub não afirma quebra nesses eventos."),
     ]),
     ("Novas variáveis da PNAD", "Informalidade, jornada, alfabetização, desalento.", [
-        ("informalidade_carteira_assinada.png", "% com carteira (só CLT, entre empregados): Branca 72%, Negra 63%, Indígena 48% (2026 T2)."),
+        ("informalidade_carteira_assinada.png", f"% com carteira (só CLT, entre empregados): Branca {L['cart_Branca']}%, Negra {L['cart_Negra']}%, Indígena {L['cart_Indígena']}% (2026 T2; Indígena em média móvel de 4 trimestres)."),
         ("renda_por_hora.png", "O hiato quase não muda na renda por hora: não vem de diferença de jornada."),
-        ("alfabetizacao_60mais.png", "60+ anos: Branca 93%, Negra 80%, Indígena 72% alfabetizados."),
-        ("desalento.png", "Fora da força de trabalho, pessoas negras e indígenas estão em desalento 2 a 4 vezes mais que pessoas brancas."),
+        ("alfabetizacao_60mais.png", f"60+ anos: Branca {L['alf_Branca']}%, Negra {L['alf_Negra']}%, Indígena {L['alf_Indígena']}% alfabetizados (2026 T2; Indígena em média móvel de 4 trimestres)."),
+        ("desalento.png", f"Fora da força de trabalho, pessoas negras e indígenas estão em desalento {L['des_vezes_min']} a {L['des_vezes_max']} vezes mais que pessoas brancas (2026 T2)."),
     ]),
     ("Topo 10% — limiar DENTRO de cada raça (série histórica)",
      "Complementa a seção de topo 10% / base 10% / quartis (limiares Brasil / gênero / raça×gênero): aqui o P90 é calculado dentro de cada raça, 2012–2026.", [
         ("topo10_genero.png", "% de mulheres no topo 10% de cada raça."),
-        ("topo10_escolaridade.png", f"% com Superior completo no topo 10% — negros {N['topo10_2012_sem']}%→{N['topo10_sem_rateio'].split(',')[0]}% com a mesma regra de empate nos dois anos ({_TOPO10_RATEIO}% com o peso repartido), brancos 84% (2012→2026)."),
-        ("topo10_escolaridade_composicao.png", "Distribuição pelos 7 níveis — o topo negro tem mais Médio completo (22%) que o branco (9%)."),
+        ("topo10_escolaridade.png", f"% com Superior completo no topo 10% — negros {N['topo10_2012_sem']}%→{N['topo10_sem_rateio'].split(',')[0]}% com a mesma regra de empate nos dois anos ({_TOPO10_RATEIO}% com o peso repartido), brancos {L['topo10_sup_branca_2026']}% (2012→2026)."),
+        ("topo10_escolaridade_composicao.png", f"Distribuição pelos 7 níveis — o topo negro tem mais Médio completo ({L['topo10_medio_negra']}%) que o branco ({L['topo10_medio_branca']}%)."),
         ("topo10_faixa_etaria.png", "Composição por faixa etária do topo 10%."),
         ("topo10_geracao.png", "Composição por geração — topo negro pende a Millennial/Z; branco a Boomer/X."),
     ]),
     ("4 quartis — limiar DENTRO de cada raça (série histórica)",
      "Complementa a seção de topo 10% / base 10% / quartis: P25/P50/P75 dentro de cada raça, 2012–2026.", [
         ("quartis_genero.png", "% de mulheres por quartil — maioria entre as mais pobres nas duas raças."),
-        ("quartis_escolaridade.png", "% com Superior completo cresce em todo quartil, mas o hiato se abre no Q4 (73% vs. 43%)."),
+        ("quartis_escolaridade.png", f"% com Superior completo cresce em todo quartil, mas o hiato se abre no Q4 ({L['q4_sup_Branca']}% vs. {L['q4_sup_Negra']}%)."),
         ("quartis_escolaridade_composicao.png", "Distribuição pelos 7 níveis, um painel por quartil."),
         ("quartis_faixa_etaria.png", "Composição por faixa etária, um painel por quartil."),
         ("quartis_geracao.png", "Composição por geração, um painel por quartil."),
     ]),
     ("Desigualdade interna, setor público/privado, sobre-qualificação", None, [
         ("gini_por_raca.png", "Gini DENTRO de cada raça — Branca tem mais desigualdade interna (distribuição mais comprimida na base)."),
-        ("theil_decomposicao.png", "Decomposição de Theil: 7,0% da desigualdade total vem da diferença entre as médias das raças (7,9% pelo Theil L); o resto é desigualdade dentro de cada raça. Com só 3–4 grupos, a parcela entre grupos é baixa por construção."),
-        ("hiato_setor_publico_privado.png", "Hiato menor no Público (mediana 48%) que no Privado (mediana 60%) em todos os trimestres."),
-        ("segregacao_setorial.png", "Segregação por setor (10%) < por ocupação (17%)."),
-        ("sobrequalificacao.png", "Definição antiga (só ocupações elementares): 2,1% dos negros com diploma × 1,0% dos brancos. Na definição principal (grupos 04–09): 31,4% × 24,9% (D2)."),
+        ("theil_decomposicao.png", f"Decomposição de Theil: {N['theil_t']}% da desigualdade total vem da diferença entre as médias das raças ({N['theil_l']}% pelo Theil L); o resto é desigualdade dentro de cada raça. Com só 3–4 grupos, a parcela entre grupos é baixa por construção."),
+        ("hiato_setor_publico_privado.png", f"Hiato menor no Público (mediana {L['setor_pub_mediana']}%) que no Privado (mediana {L['setor_priv_mediana']}%) em todos os trimestres."),
+        ("segregacao_setorial.png", f"Segregação por setor ({L['duncan_setor']}%) < por ocupação ({L['duncan_ocup']}%)."),
+        ("sobrequalificacao.png", f"Definição antiga (só ocupações elementares): {L['sobreq_negra']}% dos negros com diploma × {L['sobreq_branca']}% dos brancos. Na definição principal (grupos 04–09): 31,4% × 24,9% (D2)."),
     ]),
     ("A função quantil da renda em R$, e sua inversa", None, [
-        ("funcao_quantil_racial.png", "Em R$: P10 R$1.500 vs R$766; P50 R$3.000 vs R$2.000; P90 R$10.000 vs R$5.000."),
-        ("hiato_por_percentil.png", "O hiato bruto por percentil não é uniforme — maior na base (96% no P10) e no topo (100% no P90)."),
-        ("percentil_de_valor_racial.png", "R$3.000 = P58 entre brancos (meio), mas P77 entre negros (quase o topo)."),
+        ("funcao_quantil_racial.png", f"Em R$: P10 {L['fq_p10_branca']} vs {L['fq_p10_negra']}; P50 {L['fq_p50_branca']} vs {L['fq_p50_negra']}; P90 {L['fq_p90_branca']} vs {L['fq_p90_negra']}."),
+        ("hiato_por_percentil.png", f"O hiato bruto por percentil não é uniforme — maior na base ({L['hiato_p10']}% no P10) e no topo ({L['hiato_p90']}% no P90)."),
+        ("percentil_de_valor_racial.png", f"{L['pv_3000']} = P{L['pv_branca']} entre brancos (meio), mas P{L['pv_negra']} entre negros (quase o topo)."),
     ]),
 ]
 
@@ -116,7 +119,7 @@ ONDAS = [
         ("onda1_s15_selecao_no_tempo.png", "A desvantagem negra em estar ocupado com renda aumentou na recessão de 2015–16, ficou maior em 2017–19 e voltou ao nível de 2012–14 depois de 2022 (S1.5)."),
         ("onda1_t1_hiato_domiciliar_per_capita.png", "Renda domiciliar per capita: hiato de 99% (2012) para 82% (2025), população inteira (T1)."),
         ("onda1_t2_pobreza_meio_sm.png", "Abaixo de ½ salário mínimo per capita: 29% das pessoas negras e 15% das brancas em 2025 (T2)."),
-        ("onda1_t4_topo_base_domiciliar.png", "Razão de chances de estar entre os 10% com maior renda domiciliar per capita: 0,27 em 2025 e 0,26 em 2012 (T4)."),
+        ("onda1_t4_topo_base_domiciliar.png", f"Razão de chances de estar entre os 10% com maior renda domiciliar per capita: {N['t4_rc']} em 2025 e {N['t4_rc_2012']} em 2012 (T4)."),
      ]),
     ("O que se associa à diferença? (Onda 3, Bloco D)", "Gelbach e Shapley; parte não associada às covariáveis (R5). Fichas D1–D8.", [
         ("onda3_d1_contribuicoes.png", "Na escala da manchete (razão de médias), cerca de 71% do hiato está associado às características observáveis; instrução, ocupação e vínculo são os maiores blocos (78% em médias geométricas, log) (D1)."),

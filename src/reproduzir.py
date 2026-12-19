@@ -180,7 +180,8 @@ ETAPAS: tuple[Etapa, ...] = (
 )
 
 # Importados por outros módulos; não rodam sozinhos.
-BIBLIOTECAS = {"auditoria.__init__", "auditoria.r8_f2_base", "processing.c5_graficos"}
+BIBLIOTECAS = {"auditoria.__init__", "auditoria.r8_f2_base", "processing.c5_graficos",
+               "processing.legendas_outras"}   # T7: lido pelo apresentacao_final
 
 # Rodam à mão, com argumento ou ambiente próprio; não geram tabela publicada sozinhos.
 FERRAMENTAS = {

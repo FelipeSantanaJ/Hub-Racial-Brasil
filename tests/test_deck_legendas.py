@@ -82,3 +82,36 @@ def test_deck_publicado_sem_redacao_retirada():
         t = " ".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame)
         achados += [(i, f) for f in RETIRADAS if f in t]
     assert not achados, achados
+
+
+# ---- T7 (revisão de 17/12/2026, achado 19): "Outras análises" sem número digitado --------------------------------- #
+# Rótulos que não são números de resultado: percentis/quartis (P10, Q4), códigos (grupos 04–09), contagens fixas do
+# desenho (7 níveis, 3 controles, 3–4 grupos, 60+ anos, 8 trimestres), datas e trimestres, ondas e fichas.
+ROTULOS = re.compile(r"\b[PQ]\d+\b|\bgrupos? \d+–\d+|\b\d+ (níveis|controles|grupos|bens|trimestres)\b|\b3–4 grupos"
+                     r"|\b\d+\+ anos|\b(19|20)\d\d(T\d| T\d)?\b|\bOnda \d|\b[A-Z]{1,2}\d(\.\d+)*\b|\d+º")
+
+
+def _sem_rotulos(legenda: str) -> str:
+    return ROTULOS.sub(" ", legenda)
+
+
+def test_legendas_outras_sem_numero_digitado():
+    from src.processing.legendas_outras import numeros as outras
+    valores = set(outras().values()) | set(numeros().values())
+    valores.add(numeros()['topo10_sem_rateio'].split(',')[0])   # inteiro, como no README (test_readme_faseR)
+    soltos = []
+    for leg in _legendas(af.OUTRAS):
+        resto = _sem_rotulos(leg)
+        ids = _ids_de_ficha(leg)
+        ficha = " ".join((FICHAS / i / "ficha.md").read_text(encoding="utf-8") for i in ids)
+        for v in sorted(valores, key=len, reverse=True):
+            if re.search(r"\d", v):
+                resto = re.sub(rf"(?<![\d,]){re.escape(v.replace('R$', ''))}(?![\d,])", " ", resto.replace("R$", ""))
+        soltos += [(n, leg[:60]) for n in NUM.findall(resto) if n not in ficha]
+    assert not soltos, soltos
+
+
+def test_legenda_t4_le_os_numeros_do_readme():
+    n = numeros()
+    t4 = next(leg for leg in _legendas_ondas() if leg.endswith("(T4)."))
+    assert f"{n['t4_rc']} em 2025 e {n['t4_rc_2012']} em 2012" in t4
