@@ -56,7 +56,7 @@ anual (M1) para (b).
   tem 13º. Sem deduções (desconto simplificado mensal). Essa faixa fica abaixo do ponto de junção do IR1
   (P99,2–P99,8): a raça é a **observada** na PNADC, sem suposição.
 - **(b)** Para renda anual acima de R$ 600 mil, alíquota mínima de 0% a 10% (linear até R$ 1,2 milhão)
-  *(a confirmar)*, menos o IR já pago estimado pela alíquota efetiva do centil do IRPF de mesma renda (Tabela IV:
+  *(art. 16-A da Lei 15.270, conferido na F1, `docs/auditoria/ir2_f1.md`)*, menos o IR já pago estimado pela alíquota efetiva do centil do IRPF de mesma renda (Tabela IV:
   imposto devido ÷ RB3). Raça por S0/S1/S2, como no IR1. Redutor pela tributação da empresa (teto de 34%) aplicado
   com a fração de lucros e dividendos do centil *(simplificação declarada)*.
 - **Incerteza:** Rao–Wu, 500 réplicas, correção do IR1 refeita em cada uma.
@@ -129,6 +129,7 @@ IR2 F1 (12/12/2026, `docs/auditoria/ir2_f1.md`, `ir2_resultados.csv`), PNADC 202
 | 2026-12-16 | Claude Code | Desvio IR2-3 aprovado; S3a/S3b rodados (`docs/auditoria/ir2_s3.md`); troca da §11 proposta |
 | 2026-12-19 | Claude Code | Declaração de pré-registro no cabeçalho (revisão de 17/12/2026, T8, achado 17), conferida no git |
 | 2026-12-19 | Claude Code | Marcas "a confirmar" de lei retiradas: número da Lei 15.270/2025, parâmetros da redução, IPCA (SIDRA 1737) e estimativas oficiais já estavam conferidos na F1 (`docs/auditoria/ir2_f1.md`); os 10 milhões de isentos novos da ancoragem ficam registrados como não conferidos |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): parâmetros do imposto mínimo (art. 16-A) já conferidos em `ir2_f1.md` |
 
 ## 14. Decisões do Felipe
 

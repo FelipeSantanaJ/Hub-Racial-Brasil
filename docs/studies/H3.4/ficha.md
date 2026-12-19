@@ -131,7 +131,7 @@ A razão ≈ 2 da moradia não é confirmada por outra proxy; a refutação não
 ## 12. Afirmações proibidas
 
 - "A lacuna de riqueza racial no Brasil é de X" (o Hub mede só a moradia própria, por proxy).
-- Citar números de riqueza total de estudos externos sem conferi-los (*a confirmar*).
+- Citar números de riqueza total de estudos externos sem conferi-los.
 
 ## 13. Revisão
 
@@ -139,3 +139,4 @@ A razão ≈ 2 da moradia não é confirmada por outra proxy; a refutação não
 |---|---|---|
 | 2026-10-20 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-20 | Claude Code | resultados (seções 10–11) |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): marca tirada de uma regra (não era pendência) |

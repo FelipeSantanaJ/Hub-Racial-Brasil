@@ -53,7 +53,7 @@ As 73 tratadas da R8.4.1 (a tendência do controle é uma constante comum e cai 
 ## 6. Dados
 
 Censo da Educação Superior 2009–2023 (o do G1): `QT_ING`, `QT_ING_RVETNICO`, cor/raça e `QT_ING_CORND`. O que conta
-como `QT_ING_RVETNICO` (subcota PPI da Lei 12.711 ou também reservas próprias) [a confirmar no dicionário do INEP].
+como `QT_ING_RVETNICO` (subcota PPI da Lei 12.711 ou também reservas próprias) [o dicionário do INEP (2014 e 2023) diz só "alunos que participam do programa de reserva de vagas – cunho étnico": não separa a Lei 12.711 de reservas próprias].
 
 ## 7. Hipóteses concorrentes
 
@@ -130,6 +130,7 @@ Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-11-14 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): `QT_ING_RVETNICO` lido no dicionário do INEP 2014 e 2023: não separa a Lei 12.711 de reservas próprias |
 
 ## 14. Decisões do Felipe
 

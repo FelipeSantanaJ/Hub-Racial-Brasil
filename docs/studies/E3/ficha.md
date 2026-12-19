@@ -68,7 +68,7 @@ INSE. H4 refutada se o IC da diferença Preta − Parda incluir zero.
 
 - **Não resposta** à cor/raça (nulo ou "não quero declarar") e ao questionário (sem INSE): reportar a proporção por série;
   quem não responde pode ser diferente.
-- **Autodeclaração de crianças** (5º ano) é menos estável que a de adultos (a confirmar).
+- **Autodeclaração de crianças** (5º ano) é menos estável que a de adultos [HIPÓTESE].
 - **Seleção por etapa:** no médio, quem evadiu ou atrasou não está na série (E1) — a diferença no médio é entre quem
   chegou lá, o que a **subestima**.
 - Coortes diferentes no mesmo ano: o "crescimento" entre etapas é transversal.
@@ -189,6 +189,7 @@ sem efeito fixo, e (e) (d) + rede, lugar e UF; (f) é o "dentro da escola" desta
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-12-19 | Claude Code | §10, tabela "Diferença Branca − Negra (DP)": 9º ano LP dentro da escola 0,21 → 0,20 ((f) = 0,205 sai do parquet como 0,2050; o 0,21 vinha de arredondar duas vezes). Mesmo número da legenda do deck v9 (`legendas_ondas`) |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): afirmação sem dado passa a [HIPÓTESE] |
 
 ## 14. Decisões do Felipe
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10B aprovada como redigida (Fase 8 aplica nos textos públicos).

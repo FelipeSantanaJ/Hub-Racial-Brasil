@@ -41,10 +41,10 @@ escola, ou o contrário?
   frequentam e não trabalham em t, c = Pr(começa a trabalhar em t+1). Por raça.
 - **EF2.4 — motivo declarado (Trimestre 2, 2016–19, 2022–25):** entre 14–29 que não frequentam e não concluíram o
   médio, distribuição do motivo principal de não frequentar (precisa trabalhar/procurar trabalho; afazeres domésticos ou
-  cuidado; gravidez; não tem interesse; outros) [nomes e códigos a confirmar no dicionário do Trimestre 2], por raça ×
+  cuidado; gravidez; não tem interesse; outros) [`V3034` 2016–18 e `V3034C` 2019–25; §13 e Desvio 43], por raça ×
   sexo. Diferença Negra − Branca em "trabalho" em p.p.
 - **EF2.5 — trabalho infantil (Visita 5, 2016–19, 2022–25):** % de 5–17 em trabalho infantil segundo o conceito do
-  módulo [variáveis e conceito a confirmar no dicionário da Visita 5], por raça e faixa (5–13, 14–15, 16–17).
+  módulo [`SD06004`, Nota técnica 01/2020; §13], por raça e faixa (5–13, 14–15, 16–17).
 
 ## 4. População
 
@@ -78,10 +78,10 @@ escola, ou o contrário?
 
 | Fonte | Variáveis | Período | Extrato / arquivo | Acesso |
 |---|---|---|---|---|
-| PNADC trimestral | `V2009`, `V2010`, `V2007`, `V2005`, `V3002`, `VD3004`, `VD4002`, `V4039`, `VD4019`, `VD5008`/`VD5011` [a confirmar qual dá a renda domiciliar per capita sem o jovem], `V1022`, `V1023`, `UF` | 2016–2026 | `pnadc_extraido_v2` | público |
+| PNADC trimestral | `V2009`, `V2010`, `V2007`, `V2005`, `V3002`, `VD3004`, `VD4002`, `V4039`, `VD4019`, `VD5008`/`VD5011` [renda sem o jovem pelo `VD5007`, décimos pelo `VD5008`; §13], `V1022`, `V1023`, `UF` | 2016–2026 | `pnadc_extraido_v2` | público |
 | Painel PNADC (pares) | as mesmas + chave de pessoa (`V1008`, `V1014`, `V2003`, data de nascimento) | 2016T1–2019T4, 2022T2–2026T2 | a montar (como `pnadc_pares_*`) | público |
-| PNADC anual Trimestre 2 (Educação) | motivo de não frequentar [a confirmar] | 2016–19, 2022–25 | baixar (FTP IBGE; MANIFEST) | público |
-| PNADC anual Visita 5 (Trabalho de crianças e adolescentes) | módulo [a confirmar] | 2016–19, 2022–25 | baixar (FTP IBGE; MANIFEST) | público |
+| PNADC anual Trimestre 2 (Educação) | motivo de não frequentar (`V3034`/`V3034C`; §13) | 2016–19, 2022–25 | baixar (FTP IBGE; MANIFEST) | público |
+| PNADC anual Visita 5 (Trabalho de crianças e adolescentes) | módulo (`SD06004`; §13) | 2016–19, 2022–25 | baixar (FTP IBGE; MANIFEST) | público |
 
 ## 7. Hipóteses concorrentes
 
@@ -383,6 +383,7 @@ Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF2 aprovada"; ver seção 14
 |---|---|---|
 | 2026-11-15 | Claude Code | criação (seções 1–9 e 12 antes de rodar) |
 | 2026-11-19 | Claude Code | **Leituras fixadas antes de rodar** (nenhum número do EF2 visto): (1) Desvio 42 (a): EF2.2 na Visita 5 de 2016 e 2025, peso `V1032`; renda sem o jovem = (`VD5007` − `VD4019` − Σ`V500xA2` do jovem, mínimo 0) ÷ moradores fora de `V2005` 17–19 (o jovem conta no denominador); décimos = limiares nacionais ponderados do `VD5008` do ano (todas as pessoas com `VD5008`), aplicados à renda sem o jovem. (2) Escolaridade dos pais = máximo de `VD3004` entre responsável e cônjuge, 4 grupos do H1 (`ORIGEM`); corresidente = `V2005` 04–06 com pais de escolaridade conhecida. (3) R = condicional ÷ bruta **no mesmo universo**: (i) em todos; (ii) e (iii) nos corresidentes; a regra §5 usa (iii) e a bruta dos corresidentes; a bruta de todos vai ao lado. (4) DFL: logit Branca × Negra com efeitos principais (dummies de décimo, origem, UF, `V1022`, `V1023`, idade simples, sexo), ponderado; Negra reponderada por [p/(1−p)]·[P(N)/P(B)]. (5) Trabalha = `VD4002` = 1 (vazio = não ocupado); frequenta = `V3002` = 1. (6) Painel: pares t → t+1 com t de 2016T1 a 2019T3 e de 2022T2 a 2026T1, 14–17 em t, visita ≤ 4, chaves do H4.2; raça e peso de t. (7) EF2.4 (Desvio 43): duas séries, cada uma empilhada com peso ÷ nº de anos; H5 na série inteira, sexo total; `V3034B` exploratória. (8) EF2.5: `SD06004` = 1, peso `V1032`, por ano. |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): motivo (`V3034`/`V3034C`, Desvio 43), trabalho infantil (`SD06004`) e renda sem o jovem já fixados na §13 |
 
 ## 14. Decisões do Felipe
 

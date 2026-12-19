@@ -111,8 +111,8 @@ A regra pode dar os dois resultados. O que refutaria H1: uma única razão princ
 - Escala do bootstrap do IBGE não verificada em documento oficial: se a escala estiver errada, a razão erra junto.
 - Domínio: o Taylor do Hub usa como universo a amostra de P1 (aproximação documentada em `variancia.py`); os
   replicados não dependem disso. Uma diferença pode vir do universo, não do método.
-- Junção por chave: V2003 (ordem no domicílio) é única dentro de (UPA, V1008, V1014) por trimestre *(a confirmar no
-  dado: teste de unicidade)*.
+- Junção por chave: V2003 (ordem no domicílio) é única dentro de (UPA, V1008, V1014) por trimestre *(conferido no
+  dado: chave única, §10)*.
 - Os pareceres de 20/10 sugerem H1 sem ter visto replicados; nada aqui foi rodado antes desta ficha.
 
 ## 10. Resultados
@@ -164,6 +164,7 @@ Verificações independentes (regra 3): EP Taylor do Hub × reimplementação do
 |---|---|---|
 | 2026-11-01 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): unicidade da chave já conferida na §10 |
 
 ## 14. Decisões do Felipe
 

@@ -31,7 +31,7 @@ Fase 4.
   (presencial, EaD) × área CINE geral; e % em três cursos de alto retorno (Medicina, Direito, Engenharias; definição do
   E6). D também só entre presenciais.
 - **Evasão por pseudo-coorte (Censo Superior):** razão R_r = concluintes da raça r no curso em t+k ÷ ingressantes da
-  raça r no mesmo curso em t, com k = duração padrão do curso [variável a confirmar] arredondada, t = 2014–2017;
+  raça r no mesmo curso em t, com k = duração padrão do curso [a variável não existe nos arquivos 2014–2023; k pelo grau, Desvio 50 (a), L6] arredondada, t = 2014–2017;
   agregada por rede × modalidade; razão R_N ÷ R_B. **Não é taxa de conclusão:** mistura transferências, retenção e a
   mudança de declaração de cor entre ingresso e conclusão; dito em toda tabela.
 - **Declaração:** % não declarada entre ingressantes e entre concluintes por ano e rede; a pseudo-coorte é calculada
@@ -65,7 +65,7 @@ Fase 4.
 
 | Fonte | Variáveis | Período | Extrato / arquivo | Acesso |
 |---|---|---|---|---|
-| Censo da Educação Superior | curso, IES, rede, modalidade, área CINE, ingressantes e concluintes por cor/raça, duração [a confirmar] | 2014–2023 | `data/raw/externos/inep/microdados_censo_da_educacao_superior_*.zip` | público |
+| Censo da Educação Superior | curso, IES, rede, modalidade, área CINE, ingressantes e concluintes por cor/raça, duração (não existe nos arquivos públicos; L6) | 2014–2023 | `data/raw/externos/inep/microdados_censo_da_educacao_superior_*.zip` | público |
 | PNADC | do EF1 | — | — | público |
 
 ## 7. Hipóteses concorrentes
@@ -246,6 +246,7 @@ Aprovada pelo Felipe em 20/11/2026 ("seção 11 do EF6 aprovada"; Desvio 51 (a);
 | 2026-11-20 | Claude Code | **Leituras fixadas antes de rodar** (nenhum D, R_r, % por raça ou parcela do EF6 calculado; já vistos: E6 publicado 2014/2023, R8.4.1, EF1–EF5 aprovados). Vistos agora, só estrutura: cabeçalhos de `MICRODADOS_CADASTRO_CURSOS` 2014–2023, dicionário xlsx de 2023, códigos distintos, unicidade de linhas, persistência de `CO_CURSO` e totais gerais de ingressantes/concluintes (sem raça). Ver itens L1–L12 abaixo. |
 | 2026-12-19 | Claude Code | Desvio 86 (achado 7 da revisão de 17/12): Medicina = CINE 0912 vira a definição principal (L5, §10); nome do curso fica como sensibilidade; nenhuma conta refeita |
 | 2026-12-19 | Claude Code | Desvio 86 (a) executado: grupo "Três cursos (Medicina pela CINE)" no `alto_retorno` (rodado só ele, `--alto-retorno`; 10 linhas antigas idênticas), verificação (iv) estendida (48 de 48), §10/§11 pelo gerador; "Três cursos (E6)" fica com o rótulo fixado |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): duração do curso: não existe nos arquivos públicos (dicionário do INEP 2014 e 2023), resolvido no L6 (Desvio 50 (a)) |
 
 **Leituras fixadas em 20/11/2026 (antes de rodar):**
 

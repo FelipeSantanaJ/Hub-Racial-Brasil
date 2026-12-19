@@ -61,7 +61,7 @@ condicional em casa própria quitada for negativa para negros com IC excluindo z
 
 - "Próprio" não diz valor do imóvel, regularidade fundiária nem localização (autoconstrução em área irregular conta
   como própria): a proxy pode até favorecer quem tem menos patrimônio de fato.
-- Renda de aluguel e de aplicações é muito subdeclarada nas pesquisas domiciliares (a confirmar).
+- Renda de aluguel e de aplicações é muito subdeclarada nas pesquisas domiciliares [HIPÓTESE].
 - `S01017` só na Visita 1 (sem 2020–21).
 - A unidade é a pessoa (cada morador herda a condição do domicílio).
 
@@ -102,3 +102,9 @@ Indígena − Branca (2025, condicional): casa própria quitada −8,5 (−13,0 
 
 - "A diferença de riqueza é de X%" (o Hub não mede patrimônio; H3.4).
 - "Negros têm tanta casa própria quanto brancos" sem a comparação condicional.
+
+## 13. Revisão
+
+| Data | Quem | O que mudou |
+|---|---|---|
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): afirmação sem dado passa a [HIPÓTESE] |

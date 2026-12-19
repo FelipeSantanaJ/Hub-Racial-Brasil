@@ -75,7 +75,7 @@ deslocamento de estudantes negros de estaduais/privadas para federais); efeito e
 - **Incerteza:** EP agrupado por instituição (CR1) e bootstrap por instituição (999 reamostragens, percentil) — o
   reportado é o maior dos dois.
 - **Pré-tendência:** δ_2009, δ_2010, δ_2011 conjuntamente iguais a zero (Wald); e o limite de Rambachan–Roth não é
-  feito (sem pacote validado; a confirmar se vale implementar).
+  feito (sem pacote validado; feito depois em implementação própria: adendos da Fase R F4 e do Roteiro 2 R2.2, abaixo).
 - **EMD:** ficha G6 (simulação só com 2009–2012). **Efeitos plausíveis (pré-registro):** de **2 a 10 p.p.** em Y1.
   Conta mecânica: com a lei completa, ≈ 50% das vagas para escola pública e, dentro delas, ≈ a proporção de PPI da UF
   (≈ metade ou mais) → ≈ 25% das vagas reservadas para PPI de escola pública; parte deles entraria de qualquer forma
@@ -282,6 +282,7 @@ Redação do adendo 10c, aprovada em 21/11/2026 (§14):
 | 2026-10-20 | Claude Code | resultados (seções 10–12) depois do G6 |
 | 2026-10-20 | Claude Code | 10b: Rambachan–Roth (posterior, não pré-registrada) |
 | 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): Rambachan–Roth feito depois (adendos Fase R F4 e R2.2) |
 
 ## 14. Decisões do Felipe
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10c (nova §11) aprovada como redigida (Fase 8 aplica nos textos públicos).

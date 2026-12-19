@@ -91,7 +91,7 @@ sensibilidade (a 5ª visita desses anos foi afetada pela pandemia). Variação p
 
 | Fonte | Variáveis | Período | Extrato / arquivo | Acesso |
 |---|---|---|---|---|
-| PNADC anual, 5ª visita | `V2009`, `V2010`, `V1032`, `UPA`, `Estrato`, `VD4019`, `VD4052` *(a confirmar no dicionário: renda de todas as fontes)*, componentes de outras fontes, posição na ocupação | 2017–2019, 2022–2024 (2020–21 sensibilidade) | `data/raw/pnadc_f5/visita5`, `data/raw/pnadc_anual_v2/visita5` | público, já no disco |
+| PNADC anual, 5ª visita | `V2009`, `V2010`, `V1032`, `UPA`, `Estrato`, `VD4019`, `VD4052` *(dicionário da 5ª visita de 2024: "rendimento recebido em todas as fontes", habitual de todos os trabalhos e efetivo de outras fontes)*, componentes de outras fontes, posição na ocupação | 2017–2019, 2022–2024 (2020–21 sensibilidade) | `data/raw/pnadc_f5/visita5`, `data/raw/pnadc_anual_v2/visita5` | público, já no disco |
 | IRPF — Distribuição da Renda por Centis (estudo ampliado) | Tabelas I (RTB) e IV (RB3), Brasil: quantidade, limite, soma e média por centil; colunas de rendimento | AC 2017–2024 | `data/raw/externos/receita_irpf/` (a baixar na F1) | público (gov.br/receitafederal) |
 | IRPF — Grandes Números | totais por AC (validação i) | AC 2017–2024 | idem | público |
 | SPE/MF, Relatório da distribuição pessoal da renda — IRPF 2023 | Tabela 1 (validação ii) | AC 2023 | PDF, só como referência | público |
@@ -218,6 +218,7 @@ Leituras:
 | 2026-12-15 | Claude Code | S3 F2 feita (`ir1_s3_f2.md`); ressalva da §11 trocada, aprovada pelo Felipe |
 | 2026-12-19 | Claude Code | T6 F1 da revisão de 17/12 (achados 9 e 23): divergência de ~20 p.p. com a Fazenda no começo da §11 (sai do fim da ressalva); commits na tabela de saídas e linha do S3 |
 | 2026-12-19 | Claude Code | T6 F2/F3: §15 rodada (`ir1_t6_spe`); média por raça por centésimos explica em parte a diferença com a Fazenda; §10 e §11 atualizadas |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): `VD4052` lido no dicionário da 5ª visita de 2024 |
 
 ## 14. Decisões do Felipe
 

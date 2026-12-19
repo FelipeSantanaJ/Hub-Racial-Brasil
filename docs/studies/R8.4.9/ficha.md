@@ -28,14 +28,14 @@ O do G4, trocando a fonte:
 - **Hiato:** média de ln(renda do trabalho principal) Branca − Negra, ocupados 18+ com renda > 0, peso da pessoa.
 - **Exposição:** E_u = s_Negra,u − s_Branca,u (% com renda ≤ 1,05 SM) em **2002**; sensibilidade com 2002–2003.
 - **Regressor:** E_u × ln(SM real), SM nominal de setembro (mês de referência da PNAD) deflacionado pelo INPC
-  [a confirmar a série do Hub; se não houver, a do IBGE].
+  [SIDRA 1736, `sidra_1736_inpc_setembro_2002_2015.json`, como no G4].
 - **EMD:** método da G6 (estimador linear; resíduos de um modelo só com EF de UF e ano; AR(1) por UF; grade de ρ
   {0; 0,5; 0,8} e ρ estimado; pior caso), conferido por simulação.
 
 ## 4. População
 
 Ocupados 18+, Branca e Negra, com renda do trabalho principal > 0. **Cobertura:** até 2003 a PNAD não cobria a área
-rural de RO, AC, AM, RR, PA e AP [a confirmar]; principal sem a área rural do Norte em todos os anos (área comparável);
+rural de RO, AC, AM, RR, PA e AP [conferido no dado: 2004 é o primeiro ano com a área rural do Norte]; principal sem a área rural do Norte em todos os anos (área comparável);
 sensibilidade com tudo a partir de 2004.
 
 ## 5. Método
@@ -124,6 +124,7 @@ Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 |---|---|---|
 | 2026-11-14 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-11-14 | Claude Code | §10 e §11 (proposta) depois de rodar; estado segue Bloqueado (por poder) |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): INPC pela SIDRA 1736 (arquivo do G4); área rural do Norte só a partir de 2004, conferido no dado |
 
 ## 14. Decisões do Felipe
 

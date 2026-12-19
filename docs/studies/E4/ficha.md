@@ -85,7 +85,7 @@ depois da primeira rodada, como sensibilidade; a hipótese é julgada pela espec
   pais, sobram 45% e 55%: cerca de metade da diferença de acesso à escola privada não está associada a escolaridade,
   renda dos pais e lugar.
 - **H2 (graduação pública mais negra que a privada):** **confirmada** (+3,7 p.p.), mas a distância **diminuiu** desde
-  2016 (+6,2): a privada ficou mais negra mais depressa (ProUni/FIES/EAD, a confirmar).
+  2016 (+6,2): a privada ficou mais negra mais depressa (ProUni/FIES/EAD [HIPÓTESE]).
 
 ## 11. Afirmações permitidas
 
@@ -97,3 +97,9 @@ depois da primeira rodada, como sensibilidade; a hipótese é julgada pela espec
 
 - "Escola privada é melhor" (a PNADC não mede qualidade; a pública inclui as federais).
 - Atribuir a mudança da composição da graduação às cotas (descrição, sem desenho causal; Bloco G).
+
+## 13. Revisão
+
+| Data | Quem | O que mudou |
+|---|---|---|
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): afirmação sem dado passa a [HIPÓTESE] |

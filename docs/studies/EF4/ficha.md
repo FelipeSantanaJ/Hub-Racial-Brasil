@@ -27,7 +27,7 @@ quanto a subamostra de corresidentes da PNADC (H1) distorce essa resposta?
 ## 3. Estimando
 
 **EF4.1 — PNAD 2014, Suplemento de Mobilidade (principal):**
-- Pessoas selecionadas para o suplemento (`V0305`), 25–64 anos [faixa a confirmar com a seleção do suplemento].
+- Pessoas selecionadas para o suplemento (`V0305`), 25–64 anos [seleção fixada na §13: `V0305` = 2 e `V32000` = 1].
 - Desfechos: médio completo; superior completo; anos de estudo [variáveis de nível e anos de estudo da PNAD 2014 a
   confirmar no dicionário].
 - Origem aos 15 anos: escolaridade do pai e da mãe (`V32012`/`V32013`/`V32014`, `V32026`/`V32027`/`V32028`;
@@ -47,7 +47,7 @@ quanto a subamostra de corresidentes da PNADC (H1) distorce essa resposta?
   renda domiciliar per capita sem a renda do jovem (T4), UF, área (`V1022`, `V1023`). Janela 2025T3–2026T2.
 - **Viés de corresidência:** com a PNAD 2014 é possível medir o que a PNADC não mede: em 2014, comparar Δ_S1 entre
   todos e entre os que moravam com os pais no momento da entrevista (variáveis de relação com o responsável da PNAD
-  2014 [a confirmar]) — a diferença é o viés de restringir a corresidentes, em 2014, nas mesmas idades.
+  2014: `V0402` = 3, fixado na §13) — a diferença é o viés de restringir a corresidentes, em 2014, nas mesmas idades.
 
 **EF4.3 — território (ecológico, reuso):** segregação residencial (D4.4, R8.3.7) e escolar (E7) por UF ao lado de Δ
 condicional por UF da PNADC — descritivo, sem regra.
@@ -55,12 +55,12 @@ condicional por UF da PNADC — descritivo, sem regra.
 ## 4. População
 
 - **EF4.1:** PNAD 2014, selecionados do suplemento, 25–64, Branca × Negra (Preta, Parda secundárias; Indígena só se
-  n_kish ≥ 30). Peso do suplemento [a confirmar se há peso próprio; senão `V4729`].
+  n_kish ≥ 30). Peso do suplemento [peso próprio `V32039`, fixado na §13].
 - **EF4.2:** PNADC trimestral, corresidentes (`V2005` 04/05/06).
 
 ## 5. Método
 
-- **Incerteza:** PNAD 2014: linearização com estrato e UPA da PNAD (`V4617`, `V4618`) [a confirmar]; DFL com
+- **Incerteza:** PNAD 2014: linearização com estrato e UPA da PNAD (`V4617`, `V4618`) [no arquivo de domicílios; §13]; DFL com
   bootstrap de Rao–Wu (200). PNADC: linearização Estrato/UPA.
 - **Regra (pré-fixada, por desfecho, EF4.1):** com R = Δ_S4 ÷ Δ0:
   - **"some com origem e território"** se o IC de Δ_S4 incluir 0 **e** R ≤ 0,25;
@@ -80,7 +80,7 @@ condicional por UF da PNADC — descritivo, sem regra.
 
 | Fonte | Variáveis | Período | Extrato / arquivo | Acesso |
 |---|---|---|---|---|
-| PNAD 2014 (pessoas) | `V0305`, `V32001`–`V32033`, `V0302`, `V8005`, `V0404`, nível/anos de estudo, relação com o responsável, peso, estrato/UPA [a confirmar] | 2014 | `data/raw/pnad_anual/2014__Dados_20170323.zip` (ingestão nova, largura fixa) | público |
+| PNAD 2014 (pessoas) | `V0305`, `V32001`–`V32033`, `V0302`, `V8005`, `V0404`, nível/anos de estudo, relação com o responsável, peso, estrato/UPA [fixados na §13] | 2014 | `data/raw/pnad_anual/2014__Dados_20170323.zip` (ingestão nova, largura fixa) | público |
 | PNADC trimestral | as do H1/H2 | 2025T3–2026T2 | `pnadc_extraido_v2` | público |
 | D4.4, E7 | tabelas publicadas | — | `data/processed` | — |
 
@@ -487,6 +487,7 @@ Aprovada pelo Felipe em 19/11/2026 ("seção 11 do EF4 aprovada"; item do EF4.3 
 | 2026-11-19 | Claude Code | **Complementos fixados antes de rodar (Desvio 47 → (a)).** *Regra §5:* Δ_S4 = DFL com o código "máximo dos dois" (o principal da §3), por versão A e B; Δ0 do R = bruta na **mesma amostra** de estimação (dentro do suporte); a bruta no universo inteiro da versão vai ao lado. *FDR:* BH dentro de cada versão (A, B), 6 testes cada, como na §5. *EF4.2 (Desvio 47 (a)):* Visita 5 de 2025 (e 2016 ao lado, como no EF2), peso `V1032`, corresidentes `V2005` 04/05/06 com origem observada; desfechos do H1 (médio completo `VD3004` ≥ 5 aos 19–24; superior completo `VD3004` = 7 aos 25–29); covariáveis = escolaridade máxima de responsável/cônjuge (`VD3004`, 4 grupos do EF2), décimo T4 da renda per capita sem a renda do jovem (construção do EF2), UF, `V1022`, `V1023`, idade e sexo; DFL e MQO; Rao–Wu 200; descritivo, sem regra. *EF4.3:* sem regra (como na §3). |
 | 2026-11-19 | Claude Code | **Correção antes de rodar** (vista só a estrutura: frequências dos códigos do suplemento sem raça nem desfecho; 57.896 entrevistas realizadas, 41.006 com 25–64; 728 estratos, 6.318 PSU, 1 estrato com PSU única). (i) Erro meu na codificação acima: ginasial (c = 5) sem a 1ª série concluída é **G2** (o primário estava completo), não G1; G1 com s = 2 fica só para c ∈ {4, 7}. (ii) Área aos 15 ausente (`V32004` em branco, 189 casos) = categoria "ignorada". (iii) `V4745` = 8 (não determinado, 158 casos) sai da população. (iv) `V32015`/`V32029` = 2 prevalece sobre um código de ocupação preenchido. |
 | 2026-11-19 | Claude Code | **EF4.3 — leituras fixadas antes de rodar (nenhum valor por UF lido; D4.4, R8.3.7 e E7 só publicaram totais nacionais).** Descritivo, ecológico, **sem regra e fora do FDR** (como na §3). Unidade: as 27 UFs. *(i) Segregação residencial (D4.4/R8.3.7, escala setor):* Censo 2022, agregados por setor (`censo2022_setores.parquet`), Branca × Negra (preta + parda), setores com contagem suprimida fora (contados por UF); por UF: D de Duncan dentro do município = média dos D municipais da UF ponderada pela população Branca + Negra; D aleatório (200 réplicas binomiais com a composição do município, semente 20261020, como no D4.4) e **D − aleatório** (principal); renda do responsável no setor, Branca ÷ Negra − 1 dentro do município (%). Funções do D4.4 (`bloco_integracao.duncan_dentro`, `linha_base`, `renda_bairro`) reaproveitadas. *(ii) Segregação escolar (E7):* Censo Escolar 2024, escolas em atividade com matrícula na educação básica, `QT_MAT_BAS_BRANCA` × `QT_MAT_BAS_PRETA` + `QT_MAT_BAS_PARDA`; por UF: D médio dentro dos municípios ponderado pelas matrículas negras (definição do E7) e % das matrículas sem cor/raça; sensibilidade: escolas com ≤ 50% sem cor/raça. *(iii) Δ por UF (PNADC):* janela 2025T3–2026T2 do EF1 (4 trimestres empilhados, peso `V1028` ÷ 4, EP linearizado Estrato/UPA), 25–64 anos, Branca × Negra, desfechos da EF4.1 (médio completo `VD3004` ≥ 5; superior completo `VD3004` = 7; NaN fora). Por UF: Δ0 = diferença de proporções Branca − Negra; **Δ condicional** = coeficiente de Branca no MQO (WLS) com dummies de idade (8 grupos de 5 anos), sexo (`V2007`), situação (`V1022`) e tipo de área (`V1023`), só efeitos principais. A PNADC não tem origem para adultos: este Δ é "no mesmo território fino, idade e sexo", **não** o Δ_S4 da EF4.1, e não se compara a ele. Supressão: Δ da UF sai se n_kish < 30 em alguma das raças ou CV do nível > 30%. *(iv) Leitura lado a lado:* tabela das 27 UFs e correlação de Spearman entre Δ condicional e cada índice (D − aleatório residencial; D escolar), só descritiva, sem IC nem teste; proibido ler como efeito do território (falácia ecológica; 27 pontos). *Verificação (regra 3):* D residencial e renda por UF recalculados em DuckDB SQL direto do parquet (1e-9; o aleatório não, por ser simulação); média das UFs ponderada reproduz o D dentro do município nacional publicado no D4.4, 0,2126 (1e-9); D escolar por UF em DuckDB (1e-9) e média ponderada = 0,264 do E7 (contra a tabela publicada, 1e-9); Δ0 por UF em SQL (1e-9); coeficiente do MQO por `numpy.linalg.lstsq` contra a solução QR do código (1e-9); EP do Δ0 por Taylor reescrito (1e-6). |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): seleção, peso próprio, estrato/UPA e `V0402` já fixados na §13 (19/11/2026) |
 
 ## 14. Decisões do Felipe
 

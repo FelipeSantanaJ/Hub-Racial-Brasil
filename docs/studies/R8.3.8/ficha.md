@@ -31,7 +31,7 @@ Regra de qualidade (pré-requisito de publicação). Não produz número substan
   - **hiato publicado como razão − 1 (%)**: CV da **razão** R = M_B / M_g, isto é, EP(R)/R = EP(H)/(1 + H), com EP por
     linearização conjunta das duas médias (mesmo domínio, mesmo desenho);
   - hiato em log-pontos ou p.p.: idem pela razão correspondente (exp(lp) ou p_B/p_g).
-- **Escolha a confirmar pelo Felipe (antes de rodar):** usar o CV da razão, e **não** EP(H)/|H|. Motivo: com H perto
+- **Escolha confirmada pelo Felipe em 13/11/2026, antes de rodar (§14):** usar o CV da razão, e **não** EP(H)/|H|. Motivo: com H perto
   de zero, EP(H)/|H| explode e a regra suprimiria justamente as células sem hiato — uma censura que puxa o que se
   publica para hiatos grandes. A alternativa (EP(H)/|H|) é registrada como sensibilidade (quantas células mudam).
 - **Regra nova:** publicável ⇔ n_kish ≥ 30 **e** CV do estimando publicado ≤ 30% (CV indefinido ⇒ não publicável);
@@ -154,6 +154,7 @@ Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 |---|---|---|
 | 2026-11-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-11-14 | Claude Code | §10 (resultados) e §11 (propostas); estado segue Bloqueado até a decisão do Felipe |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): escolha do CV da razão já decidida pelo Felipe em 13/11/2026 (§14) |
 
 ## 14. Decisões do Felipe
 

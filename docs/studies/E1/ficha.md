@@ -74,7 +74,7 @@ PNAD Contínua trimestral v2: `V2009`, `V2010`, `V3002`, `V3003` (2012–4T2015)
 
 - **Quebra do questionário de educação em 4T2015** (F6): `V3003` → `V3003A`; a harmonização das etapas regulares é
   própria (fundamental 03→04, médio 05→06, superior 07→08; conferida pela idade média de cada código) e fica
-  *(a confirmar)* contra o dicionário.
+  conferida contra o dicionário trimestral (`V3003` até o 3º tri/2015, `V3003A` desde o 4º tri/2015).
 - **Coorte e período:** a idade 19 em 2012 e em 2026 são coortes diferentes; não é trajetória individual.
 - **Reclassificação racial** (B2): a composição de quem se declara negro muda entre as janelas.
 - EJA mistura idades; aparece como etapa abaixo da adequada para quem tem 15–24.
@@ -139,3 +139,9 @@ construção; o atraso pode vir de antes. Medi-lo exige a série (`V3006`), não
 > de 15,4 para 18,5 pontos".
 
 > **Adendo Desvio 82 (06/12/2026), aprovado pelo Felipe em 06/12/2026.** A frase permitida "aos 15, 10% a mais das brancas já estão no ensino médio" tem erro de unidade: é diferença de 10 p.p. na etapa adequada (achado A9 da R2.3). Forma usada no README: "aos 15, a proporção na etapa adequada é 10 p.p. maior entre as brancas (18 p.p. em 2012)", com a ressalva de construção (o indicador só conta o atraso a partir dos 15) e a diferença de frequência aos 18–24 (6,9 → 11,8 p.p.).
+
+## 13. Revisão
+
+| Data | Quem | O que mudou |
+|---|---|---|
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): harmonização `V3003`→`V3003A` conferida no dicionário trimestral |

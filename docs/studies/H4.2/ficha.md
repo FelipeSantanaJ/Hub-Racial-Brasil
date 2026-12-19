@@ -78,7 +78,7 @@ H3, se a série não tiver degrau significante (EWC) nos anos de crise.
   diferir por raça se a qualidade da resposta diferir (informante proxy).
 - **Atrito** não aleatório (mudança de domicílio) → medido e reponderado.
 - Viés de grupo de rotação; 2020–21 (telefone) com mais atrito.
-- VD4009 muda com a reforma do questionário? (a confirmar no dicionário; o Hub usa VD4009 desde 2012).
+- VD4009 muda com a reforma do questionário? (não: no dicionário trimestral os códigos 1–10 valem de 2012 até a versão do disco; o Hub usa VD4009 desde 2012).
 
 ## 10. Resultados
 
@@ -145,3 +145,4 @@ nas três definições. Detalhes, tabelas e propostas de redação: `docs/studie
 |---|---|---|
 | 2026-10-20 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-20 | Claude Code | resultados; desvio: atrito por células em vez de logit |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): `VD4009` conferido no dicionário trimestral (mesmos códigos desde 2012) |

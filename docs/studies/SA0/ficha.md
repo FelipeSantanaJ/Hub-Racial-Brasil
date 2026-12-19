@@ -29,7 +29,7 @@ bastante para SA1–SA3, e a melhora do preenchimento no tempo pode, sozinha, pr
   - SIM: todas as causas; óbitos < 1 ano; óbitos maternos (`CAUSABAS` O00–O95, O98–O99, mulheres 10–49); por grupo de
     causa de SA1 (ver SA1 §3).
   - SINASC: raça da mãe (`RACACORMAE`) e raça do recém-nascido (`RACACOR`), todos os nascidos vivos.
-  - PNS 2013 e 2019: cor/raça do morador selecionado [variável a confirmar no dicionário, provavelmente `C009`],
+  - PNS 2013 e 2019: cor/raça do morador selecionado [`C009`, fixado na §13],
     % ignorado ponderado.
 - **Mudança no tempo:** variação 2015 → 2024 da % ignorada (p.p.), nacional e por UF.
 - **Limite de tendência espúria:** para a razão Negra ÷ Branca de óbitos (contagem), o intervalo entre as duas
@@ -63,7 +63,7 @@ PNS: moradores selecionados, 2013 e 2019.
 |---|---|---|---|---|
 | SIM | `RACACOR`, `CAUSABAS`, `IDADE`, `SEXO`, `CODMUNRES`, `DTOBITO` | 2015–2024 | `data/raw/externos/datasus/sim/parquet` | público |
 | SINASC | `RACACORMAE`, `RACACOR`, `CODMUNRES`, `DTNASC` | 2015–2024 | `data/raw/externos/datasus/sinasc/parquet` | público |
-| PNS | cor/raça [a confirmar], peso, estrato, UPA | 2013, 2019 | FTP `ftp.ibge.gov.br/PNS/` (Desvio 55; baixar, MANIFEST) | público |
+| PNS | cor/raça (`C009`; §13), peso, estrato, UPA | 2013, 2019 | FTP `ftp.ibge.gov.br/PNS/` (Desvio 55; baixar, MANIFEST) | público |
 
 ## 7. Hipóteses concorrentes
 
@@ -83,7 +83,7 @@ entre as alocações extremas. As duas saídas são possíveis com as regras aci
 - Ignorado ≠ erro de classificação: um campo completo pode estar errado (raça atribuída por terceiros no óbito, pela
   equipe no RN). A completude é condição necessária, não suficiente.
 - Óbitos infantis: a raça da criança é declarada por terceiros e pode seguir a da mãe ou a do médico [HIPÓTESE].
-- `RACACOR` do recém-nascido no SINASC [a confirmar desde que ano é preenchido].
+- `RACACOR` do recém-nascido no SINASC [preenchido em todos os anos do disco, 2015–2024, conferido em 19/12/2026; antes de 2015 não conferido].
 - Mudança no tempo pode ser de UF específica (ex.: UF 23 acima de 10% no SINASC em 2015–2023, Fase 5).
 
 ## 10. Resultados
@@ -185,6 +185,7 @@ Aprovada pelo Felipe em 20/11/2026 ("as propostas que precisão da minha aprova�
 |---|---|---|
 | 2026-11-20 | Claude Code | criação (pré-registro) |
 | 2026-11-20 | Claude Code | **Leituras fixadas antes de rodar** (nenhuma completude nova por raça calculada; vistos: colunas dos parquets `parquet_f6`, contagem de `CAUSABAS` B34*/U* no SIM 2022 sem raça — covid = `B342`, 65.764; nenhum U*; dicionários da PNS). **Comuns:** ano = `substr(DTOBITO/DTNASC, 5, 4)`; UF = 2 primeiros dígitos de `CODMUNRES` (como na Fase 5); **ignorado** = valor aparado ∉ {1,…,5} (inclui '9' e vazio; a Fase 5 usou ∈ {'', '9'} — se houver outro código, a diferença é relatada); UF fora das 27 válidas conta só no nacional. **SIM, recortes:** todas; < 1 ano (`IDADE` 1º dígito 0–3); materno (`CAUSABAS` O00–O95 ou O98–O99, `SEXO` 2, `IDADE` 410–449); grupos da SA1 pelos 3 primeiros caracteres: circulatórias I00–I99, neoplasias C00–D48, externas V01–Y98, infecciosas A00–B99 (contém covid `B342`), respiratórias J00–J99, endócrinas E00–E90, mal definidas R00–R99. **SINASC:** `RACACORMAE` e `RACACOR` (RN), todos os nascidos vivos. **Regras de UF:** > 10% na UF-ano-recorte; > 1/3 = mais de 9 das 27 UFs. **Tendência espúria:** razão de contagens N ÷ B, N = Preta + Parda (2, 4), B = Branca (1); extremos (N + I) ÷ B e N ÷ (B + I), I = ignorados; "variação" = **inclinação de MQO da razão no ano, 2015–2024** (principal); pontas 2024 − 2015 e MQO sem 2020–21 como sensibilidade; "troca de sinal" = os dois extremos com inclinações de sinais opostos; o mesmo para SINASC (mãe e RN, razão de nascidos). **PNS:** microdado de largura fixa lido pelas posições do `input_PNS_<ano>.sas`; cor/raça = `C009` (1 Branca, 2 Preta, 3 Amarela, 4 Parda, 5 Indígena, 9 Ignorado); morador selecionado = `M001` = 1 (entrevista realizada) com `V00291` não nulo, peso `V00291`; todos os moradores com peso `V00281` (ao lado); ignorado = `C009` ∉ {1,…,5}. **Verificação:** completude nacional 2022 de cada recorte SIM/SINASC (11 números) em DuckDB SQL escrito à parte (1e-9); "todas" e "15–29" do SIM e "todas"/"mãe 15–19" do SINASC reproduzem `r8_f5_qualidade_raca_{sim,sinasc}.csv` (1e-9); PNS 2019 % ignorado ponderado recalculado com leitor independente (pandas `read_fwf` × fatiamento de bytes, 1e-9). |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): `C009` já fixado na §13; `RACACOR` do SINASC conferido no disco (preenchido em 2015–2024) |
 
 ## 14. Decisões do Felipe
 

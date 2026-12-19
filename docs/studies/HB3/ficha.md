@@ -11,7 +11,7 @@
 
 > Seções 1–9 e 12 escritas **antes** de rodar (20/11/2026). Parte da H3.4 (razão Branca ÷ Negra da riqueza imobiliária
 > por pessoa: 2,03 com *cap rate* uniforme; envelope 1,91–2,34) e da R8.3.6 (Fase 3). Variáveis de características do
-> domicílio da POF [a confirmar no dicionário; fixadas na §13 antes de rodar].
+> domicílio da POF [fixadas na §13 pelo dicionário, antes de rodar].
 
 ## 1. Pergunta
 
@@ -58,7 +58,7 @@ Domicílios da POF 2017–18 com moradia própria quitada e aluguel estimado > 0
 
 | Fonte | Variáveis | Período | Extrato / arquivo | Acesso |
 |---|---|---|---|---|
-| POF 2017–18 | `DOMICILIO` (características físicas, saneamento [a confirmar]), aluguel estimado, condição de ocupação, `MORADOR` (cor/raça da pessoa de referência), pesos, estrato, UPA | 2017–18 | `data/raw/externos/pof_2017_18` | público |
+| POF 2017–18 | `DOMICILIO` (características físicas, saneamento [fixado na §13]), aluguel estimado, condição de ocupação, `MORADOR` (cor/raça da pessoa de referência), pesos, estrato, UPA | 2017–18 | `data/raw/externos/pof_2017_18` | público |
 | H3.4 | `h34_riqueza_imobiliaria` | — | `data/processed` | — |
 
 ## 7. Hipóteses concorrentes
@@ -166,6 +166,7 @@ Aprovada pelo Felipe em 20/11/2026 ("aprovado"; ver seção 14). Texto público 
 |---|---|---|
 | 2026-11-20 | Claude Code | criação (pré-registro) |
 | 2026-11-20 | Claude Code | **Leituras e implementação fixadas antes de rodar** (lidos só o `Dicionários de váriaveis.xls` da POF 2017–18, abas Domicílio e Morador, e o código da H3.4 em `bloco_integracao.py`; nenhum valor do microdado). **Layout `DOMICILIO.txt`:** larguras de `DOM_W`/`DOM_N` (H3.4) conferem com o dicionário posição a posição (1–79). **Valor:** Σ `V8000_DEFLA` de `ALUGUEL_ESTIMADO.txt` por domicílio (todas as UCs), como a H3.4; população principal `V0217` = 1 ("próprio – já pago") e valor > 0; sensibilidade `V0217` ∈ {1, 2}. **Raça:** a POF só tem pessoa de referência **da UC** (`V0306` = 01); usa-se a da UC 1 (`NUM_UC` = 1) como pessoa de referência do domicílio; `V0405` 1 Branca, 2 Preta, 4 Parda, 5 Indígena, 3 Amarela (fora); Negra = 2 + 4; domicílio sem `V0306` = 01 na UC 1 fica fora (contado); nº de domicílios com mais de uma UC relatado (só contagem). **Peso/desenho:** `PESO_FINAL`, `ESTRATO_POF`, `COD_UPA` do registro de domicílio. **X (só os listados na §3):** água de rede `V0207` = 1; esgoto adequado `V0212` = 1 ("rede geral, rede pluvial ou fossa ligada à rede") **sobre todos**, branco (sem banheiro, sanitário nem buraco) = 0, como o Desvio 62 (b); banheiro exclusivo `V02111` ≥ 1; parede `V0202` = 1 ("alvenaria com revestimento / taipa com revestimento", não separável, como I5 do HB2); cômodos `V0205` e dormitórios `V0206` lineares; células UF × `TIPO_SITUACAO_REG` em dummies (referência = célula com mais domicílios brancos). Lixo, pavimentação (`V0220`) e material de telhado/piso **não** entram (não estão na §3). Célula sem domicílio branco na população → PARA e vira desvio. **Decomposição (coeficientes dos brancos):** PPML ponderado nos brancos (IRLS próprio, tolerância 1e-13): m_c = média ponderada de exp(xβ_B) nos negros; hiato G_a = ln(m_B/m_N); **R_a = ln(m_c/m_N) ÷ G_a**. log-OLS ponderado nos brancos (equações normais): G_g = ȳ_B − ȳ_N em ln(valor); **R_g = (x̄_N·β_B − ȳ_N) ÷ G_g**. **EP (Taylor):** funções de influência analíticas (escore do PPML/OLS × H⁻¹ + médias de domínio), z com peso, `variancia_linearizada` (estrato/UPA). **Rao–Wu:** 500 réplicas, n_h − 1 UPAs por estrato, semente 20261120, os dois modelos reestimados em cada réplica; relatado ao lado (método diferente; sem tolerância). **Regra:** IC 95% (Taylor) de R abaixo de 0,5 → "a maior parte acompanha as condições e a localização"; acima → "a maior parte fica entre domicílios de condições iguais"; se o IC excluir 0,5 mas p_BH (2 testes de R = 0,5) > 0,05 → "indeterminado". EMD = 2,80 × EP. n_kish ≥ 30 por grupo. Indígena só médias. **Verificação (`r8_f6_hb3_verif.py`):** (1) razão Branca ÷ Negra da H3.4 (principal, 5% a.a.) recalculada com leitura por fatia de posição (sem `read_fwf`) contra `h34_riqueza_imobiliaria.parquet`, 1e-9; (2) G_a e (3) G_g por DuckDB SQL, 1e-9; (4) R_a por statsmodels GLM Poisson (`var_weights`), 1e-9; (5) R_g por `lstsq` em √w·X, 1e-9; (6) EP de R_a e R_g pelo jacobiano numérico das equações empilhadas e agregação estrato/UPA em pandas, 1e-6. |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): variáveis do dicionário da POF já fixadas na §13 |
 
 ## 14. Decisões do Felipe
 

@@ -84,7 +84,7 @@ Janelas: 2025T3–2026T2 (4 trimestres) e 2012T1–2012T4, as mesmas do S0.2.
 ## 9. Armadilhas
 
 - **Criança no domicílio ≠ filho.** O indicador é "há criança de 0–5 anos no domicílio" (pode ser neta, sobrinha);
-  é o mesmo usado no C4. Domicílios multigeracionais (mais comuns entre famílias negras *(a confirmar)*) inflam o
+  é o mesmo usado no C4. Domicílios multigeracionais (mais comuns entre famílias negras [HIPÓTESE]) inflam o
   indicador para avós.
 - **Idade confunde tudo:** fora da força inclui aposentados; a diferença de escolaridade entre grupos fora da força
   é em parte diferença de idade (coortes antigas estudaram menos). O perfil é bruto, de propósito; ler junto com o
@@ -151,3 +151,4 @@ para 2025–26, a diferença em escolaridade baixa caiu (10,4 → 8,4 p.p.), mas
 |---|---|---|
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
+| 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): afirmação sem dado passa a [HIPÓTESE] |
