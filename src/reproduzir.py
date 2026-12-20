@@ -119,6 +119,7 @@ ETAPAS: tuple[Etapa, ...] = (
         P("auditoria.r8_f3_d44", (), ()), P("auditoria.r8_f3_h42", (), ()),
         P("auditoria.r8_f3_i1", (), ()), P("auditoria.r8_f3_pof", ("--correspondencia",), ()),
         P("auditoria.r8_f3_pof", (), ()), P("auditoria.r8_f3_saeb", (), ()),
+        P("auditoria.r8_f3_icc_inse", (), ()),
         P("auditoria.r8_f3_verif", (), ()), P("auditoria.r8_f3_relatorio"),
         P("auditoria.r8_f4_g1"), P("auditoria.r8_f4_cs"), P("auditoria.r8_f4_dose"), P("auditoria.r8_f4_g4"),
         P("auditoria.r8_f4_verif"), P("auditoria.r8_f4_relatorio"),

@@ -22,8 +22,8 @@ limites, sobre a parte associada a nível socioeconômico e a escola?
 
 ## 2. Tipo
 
-`D/C`. O INSE do aluno é medido com erro (autodeclarado; ICC entre escolas 0,46 segundo a Passada B [a confirmar no
-recálculo]) e é em parte **mediador** (renda e escolaridade dos pais são resultado de desigualdade racial anterior;
+`D/C`. O INSE do aluno é medido com erro (autodeclarado; parcela ponderada da variância do INSE entre escolas 0,46 no 9º ano, como dizia a Passada B, e 0,44 no 5º ano e no
+EM; ICC(1) sem peso 0,30 a 0,34; `r8_f3_icc_inse.py`) e é em parte **mediador** (renda e escolaridade dos pais são resultado de desigualdade racial anterior;
 regra 4). Por isso as razões são **limites**, não partição: nenhuma especificação isola "o efeito da escola".
 
 ## 3. Estimando
@@ -171,6 +171,7 @@ Aprovadas como redigidas em 21/11/2026 (Desvio 70 (a); §14).
 | 2026-11-13 | Claude Code | seções 10–11 depois de rodar; Desvio 28 (bootstrap) |
 | 2026-11-14 | Claude Code | reverificação do EP de r_d por Rao–Wu (Desvio 28 b) |
 | 2026-11-14 | Claude Code | §10.1: (c) EM LP 0,247 e (f) EM MT 0,136 (arredondados à mão como 0,248 e 0,137; CSV é a fonte) |
+| 2026-12-19 | Claude Code | Marca "a confirmar no recálculo" retirada (F2c das marcas restantes): ICC do INSE recalculado por `src/auditoria/r8_f3_icc_inse.py` (`docs/auditoria/r8_f3_icc_inse.json`), mesma amostra do R8.3.3; parcela ponderada entre escolas 0,46 no 9º ano confirma o 0,46 da Passada B; ICC(1) da ANOVA sem peso 0,30 a 0,34 (o peso pesa); LP e MT dão o mesmo valor |
 
 ## 14. Decisões do Felipe
 

@@ -1,0 +1,52 @@
+{
+ "linhas": [
+  {
+   "serie": "5EF",
+   "disciplina": "LP",
+   "parcela_entre_ponderada": 0.4433996402366389,
+   "icc1_anova": 0.30255922607664115,
+   "n_alunos": 1745769,
+   "n_escolas": 45629
+  },
+  {
+   "serie": "5EF",
+   "disciplina": "MT",
+   "parcela_entre_ponderada": 0.4433996402366389,
+   "icc1_anova": 0.30255922607664115,
+   "n_alunos": 1745769,
+   "n_escolas": 45629
+  },
+  {
+   "serie": "9EF",
+   "disciplina": "LP",
+   "parcela_entre_ponderada": 0.4631827702446121,
+   "icc1_anova": 0.3341930474967651,
+   "n_alunos": 1858793,
+   "n_escolas": 37565
+  },
+  {
+   "serie": "9EF",
+   "disciplina": "MT",
+   "parcela_entre_ponderada": 0.4631827702446121,
+   "icc1_anova": 0.3341930474967651,
+   "n_alunos": 1858793,
+   "n_escolas": 37565
+  },
+  {
+   "serie": "34EM",
+   "disciplina": "LP",
+   "parcela_entre_ponderada": 0.43646397392738034,
+   "icc1_anova": 0.3414566290316593,
+   "n_alunos": 1370723,
+   "n_escolas": 20174
+  },
+  {
+   "serie": "34EM",
+   "disciplina": "MT",
+   "parcela_entre_ponderada": 0.43646397392738034,
+   "icc1_anova": 0.3414566290316593,
+   "n_alunos": 1370723,
+   "n_escolas": 20174
+  }
+ ]
+}
