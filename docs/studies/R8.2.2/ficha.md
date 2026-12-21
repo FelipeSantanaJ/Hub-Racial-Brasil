@@ -21,7 +21,7 @@ composição ou distribuição de renda maior que a variação sazonal normal?
 `D`. **Limite declarado:** o microdado **não traz modo de coleta por pessoa** [VERIFICADO no dicionário oficial, 08/11/2026:
 nenhuma variável de modo nem de informante]. O calendário é **proxy**: não separa modo, pandemia e composição.
 
-Calendário [VERIFICADO: IBGE, documentos 2021–22; detalhes de operação a confirmar]: só telefone de mar/2020 a jun/2021;
+Calendário [VERIFICADO: IBGE, Nota Técnica 04/2022 (só telefone de mar/2020 a jun/2021) e Nota Técnica 03/2021 (presencial flexibilizado a partir de 01/07/2021)]: só telefone de mar/2020 a jun/2021;
 presencial retomado "paulatinamente" a partir de jul/2021.
 
 ## 3. Estimando
@@ -131,6 +131,7 @@ Rotação: % superior da visita 1 × demais, contraste no telefone = 1,36 (IC 0,
 | 2026-11-08 | Claude Code | criação (seções 1–9) |
 | 2026-11-08 | Claude Code | resultados e proposta da seção 11 (gerados por `r8_f2_relatorio.py`) |
 | 2026-11-13 | Claude Code | decisões do Felipe registradas (seção 14) |
+| 2026-12-21 | Claude Code | Marca "a confirmar" retirada (nova busca): calendário da coleta pelas Notas Técnicas 04/2022 e 03/2021 do IBGE |
 
 ## 14. Decisões do Felipe
 

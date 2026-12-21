@@ -65,7 +65,7 @@ PNAD Contínua trimestral v2 (`V2005`, `V1008`, `V1014`, `V2009`, `V2007`, `V201
 ## 9. Armadilhas
 
 - Causalidade reversa (renda alta → casar; renda baixa → morar com os pais).
-- "Chefe" é declarado pelo informante; em casais, a convenção de quem é o responsável mudou no tempo (a confirmar).
+- "Chefe" é declarado pelo informante; em casais, a convenção de quem é o responsável mudou no tempo [VERIFICADO em parte: IBGE, Textos para discussão nº 7: "pessoa de referência" na PNAD desde o início dos anos 1990, "responsável" no Censo 2000; a regra para casais não é descrita].
 - Pessoas que moram com os pais (filhos adultos) ficam como não chefes e não em casal: o grupo de referência mistura
   solteiros que moram sozinhos e filhos adultos.
 - Mediação: controlar por arranjo familiar não é "explicar" o hiato.
@@ -117,3 +117,4 @@ homens brancos (+0,21) que para negros (+0,16). H2 em parte: mulheres negras che
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
+| 2026-12-21 | Claude Code | Marca "a confirmar" trocada por VERIFICADO em parte (nova busca): IBGE, Textos para discussão nº 7; a regra para casais segue sem fonte |

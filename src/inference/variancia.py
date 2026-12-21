@@ -53,7 +53,7 @@ class DiagnosticoDesenho:
     @property
     def graus_liberdade(self) -> int:
         """Graus de liberdade do desenho: nº de UPAs − nº de estratos (Korn & Graubard,
-        1990 — *a confirmar*)."""
+        1990, *The American Statistician* 44(4), 270–276)."""
         return max(self.n_upas - self.n_estratos, 1)
 
 
