@@ -366,7 +366,7 @@ Usa variáveis que **ainda não estão extraídas** (frequência escolar, atraso
 | H3.1 | Casa própria e condição de ocupação do domicílio por raça | D | PNADC (`S01017`, condição do domicílio, só na Visita 1; ver ficha H3), Censo 2022 (bloqueado) | Proxy fraca de patrimônio |
 | H3.2 | Posse de bens duráveis e ativos | D | POF (microdados IBGE) | A POF amostra menos que a PNADC; limites de desagregação |
 | H3.3 | Renda de capital/aluguel/aposentadoria por raça | D | PNADC (rendimentos de outras fontes) | Subdeclaração conhecida |
-| H3.4 | Riqueza: qual o tamanho da lacuna, com intervalo? | D | POF; estudos externos; RAIS/IR (não acessível) | **Limite assumido:** com dados públicos só dá proxy. Dizer explicitamente que a lacuna de riqueza é maior que o de renda na literatura (a confirmar) e que o Hub não a mede diretamente |
+| H3.4 | Riqueza: qual o tamanho da lacuna, com intervalo? | D | POF; estudos externos; RAIS/IR (não acessível) | **Limite assumido:** com dados públicos só dá proxy. Dizer explicitamente que a lacuna de riqueza é maior que o de renda na literatura [em parte: Wainer (2018), *Revista Brasileira de Sociologia* 6(13), 178–194: com PNAD 2015, famílias negras com a mesma renda têm menos bens; mede posse de bens, não patrimônio; o múltiplo 20× × 1,6× é dos EUA] e que o Hub não a mede diretamente |
 
 ### H4. Mobilidade na vida adulta (dentro de uma coorte)
 

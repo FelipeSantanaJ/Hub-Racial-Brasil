@@ -59,7 +59,7 @@ detalhada, e é maior entre diplomados.
 **D8.2 — outra forma de medir:** sem RAIS identificada (sem vínculo institucional; decisão do Ponto de parada 0), o
 Hub não compara pessoas na mesma firma e função. Evidência externa que mede tratamento diferente diretamente
 (experimentos de currículo e estudos de auditoria no Brasil) — **NÃO VERIFICADA nesta onda**: levantar e citar só
-depois de conferir as referências (a confirmar).
+depois de conferir as referências [conferida: Dias (2020), *Research in Social Stratification and Mobility* 65, 100477: currículos com foto em SP e RJ; efeito forte para mulheres de pele escura, fraco para homens, apagado por sinal de classe alta].
 
 **D8.3 — o que concluímos.** O resíduo é a parte do hiato que as covariáveis incluídas não capturam. Há quatro
 explicações concorrentes, que a PNAD Contínua não separa:
@@ -146,6 +146,12 @@ Redação do adendo 10B, aprovada em 21/11/2026 (§14):
 - "A discriminação responde por 10% (ou 22%) da diferença salarial."
 - "O resíduo prova que não há discriminação" (ou que há).
 - "Se a educação se igualasse, o hiato cairia 21%" (decomposição não é contrafactual causal).
+
+## 13. Revisão
+
+| Data | Quem | O que mudou |
+|---|---|---|
+| 2026-12-21 | Claude Code | Marca de literatura pendente retirada (nova busca): Dias (2020), RSSM 65, 100477, experimento de currículo com foto no Brasil, conferido na página do artigo (eScholarship); Guimarães & Guimarães (2000) só em fonte secundária, não citado |
 
 ## 14. Decisões do Felipe
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10B aprovada como redigida (Fase 8 aplica nos textos públicos).
