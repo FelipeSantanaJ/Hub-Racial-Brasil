@@ -109,6 +109,12 @@ def numeros() -> dict[str, str]:
     L["pv_3000"] = _rs(3000)
     L["pv_branca"], L["pv_negra"] = _pct(v.loc["Branca", "percentil_correspondente"]), \
         _pct(v.loc["Negra", "percentil_correspondente"])
+    # D1 (E8, janela 2025T3–2026T2): parte não associada em % da renda média, nas duas escalas (revisão de 22/12/2026,
+    # achado 13: o "≈16%" e o "10%" do slide eram digitados).
+    esc = pd.read_csv(gf.REPO_ROOT / "docs" / "auditoria" / "r8_f3_d1_escalas.csv")
+    e8 = esc[(esc.amostra == "2025T3-2026T2") & (esc.raca == "Negra") & (esc.especificacao == "E8 + atividade")]
+    L["d1_resid_ppml"] = _pct(float(e8.loc[e8.escala == "PPML", "hiato_pct_renda"].iloc[0]))
+    L["d1_resid_log"] = _pct(float(e8.loc[e8.escala == "log-OLS", "hiato_pct_renda"].iloc[0]))
     return L
 
 

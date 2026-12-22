@@ -1,182 +1,182 @@
-﻿item,recorte,Branca 2012T1,Branca 2026T2,cresc.% Branca,Negra 2012T1,Negra 2026T2,cresc.% Negra,Indígena 2012T1,Indígena 2026T2,cresc.% Indígena,cresceu mais,hiato B-N R$ 2012T1,hiato B-N R$ 2026T2,hiato B-N R$,hiato B-I R$ 2012T1,hiato B-I R$ 2026T2,hiato B-N % 2012T1,hiato B-N % 2026T2,hiato B-I % 2012T1,hiato B-I % 2026T2
-1. Raça,Brasil,3969.2,4683.0,18.0,2277.9,2826.8,24.1,2224.5,2740.2,23.2,Negra,1691.2,1856.2,subiu,1744.7,1942.8,74.2,65.7,78.4,70.9
-2. Raça × Gênero,Combinado,3969.2,4683.0,18.0,2277.9,2826.8,24.1,2224.5,2740.2,23.2,Negra,1691.2,1856.2,subiu,1744.7,1942.8,74.2,65.7,78.4,70.9
-2. Raça × Gênero,Mulheres,3145.3,4013.1,27.6,1896.5,2483.4,30.9,1764.4,2697.4,52.9,Indígena,1248.8,1529.7,subiu,1381.0,1315.7,65.8,61.6,78.3,48.8
-2. Raça × Gênero,Homens,4582.9,5238.3,14.3,2522.4,3070.2,21.7,2504.9,2774.6,10.8,Negra,2060.6,2168.0,subiu,2078.0,2463.7,81.7,70.6,83.0,88.8
-3. Raça × Faixa Etária,Combinado,3969.2,4683.0,18.0,2277.9,2826.8,24.1,2224.5,2740.2,23.2,Negra,1691.2,1856.2,subiu,1744.7,1942.8,74.2,65.7,78.4,70.9
-3. Raça × Faixa Etária,14-17 anos,,,,,,,,,,—,,,—,,,,,,
-3. Raça × Faixa Etária,18-24 anos,2070.5,2301.6,11.2,1589.0,1926.9,21.3,1689.6,1869.2,10.6,Negra,481.4,374.7,caiu,380.9,432.5,30.3,19.4,22.5,23.1
-3. Raça × Faixa Etária,25-39 anos,3774.9,4545.9,20.4,2291.8,2878.7,25.6,2306.0,2687.4,16.5,Negra,1483.1,1667.2,subiu,1468.9,1858.5,64.7,57.9,63.7,69.2
-3. Raça × Faixa Etária,40-59 anos,4759.1,5356.8,12.6,2616.1,3090.2,18.1,2426.5,3174.2,30.8,Indígena,2143.0,2266.6,subiu,2332.6,2182.6,81.9,73.3,96.1,68.8
-3. Raça × Faixa Etária,60+ anos,5093.8,5097.0,0.1,2111.1,2749.7,30.3,1658.5,2099.3,26.6,Negra,2982.7,2347.3,caiu,3435.2,2997.7,141.3,85.4,207.1,142.8
-4. Raça × Geração,Combinado,3969.2,4683.0,18.0,2277.9,2826.8,24.1,2224.5,2740.2,23.2,Negra,1691.2,1856.2,subiu,1744.7,1942.8,74.2,65.7,78.4,70.9
-4. Raça × Geração,Baby Boomer,5052.4,5113.0,1.2,2602.3,2757.2,5.9,1976.4,1639.4,-17.0,Negra,2450.1,2355.9,caiu,3076.0,3473.6,94.1,85.4,155.6,211.9
-4. Raça × Geração,Geração X,4308.6,5269.7,22.3,2488.7,3021.4,21.4,2343.6,2893.3,23.5,Indígena,1819.8,2248.4,subiu,1965.0,2376.4,73.1,74.4,83.8,82.1
-4. Raça × Geração,Millennial,2828.2,5151.2,82.1,1902.5,3094.7,62.7,2223.6,3306.9,48.7,Branca,925.6,2056.5,subiu,604.6,1844.3,48.7,66.5,27.2,55.8
-4. Raça × Geração,Geração Z,,2966.2,,,2224.7,,,1940.2,,—,,741.5,—,,1026.0,,33.3,,52.9
-5. Raça × Escolaridade,Combinado,3969.2,4683.0,18.0,2277.9,2826.8,24.1,2224.5,2740.2,23.2,Negra,1691.2,1856.2,subiu,1744.7,1942.8,74.2,65.7,78.4,70.9
-5. Raça × Escolaridade,Sem instrução,1661.6,2320.5,39.7,1089.0,1475.2,35.5,1146.7,1183.4,3.2,Branca,572.6,845.3,subiu,514.9,1137.1,52.6,57.3,44.9,96.1
-5. Raça × Escolaridade,Fundamental incompl.,2119.9,2395.1,13.0,1617.3,1828.0,13.0,1521.9,1429.9,-6.0,Negra,502.6,567.2,subiu,598.1,965.2,31.1,31.0,39.3,67.5
-5. Raça × Escolaridade,Fundamental compl.,2534.2,2676.0,5.6,1944.0,2133.7,9.8,1727.1,2110.9,22.2,Indígena,590.2,542.3,caiu,807.1,565.1,30.4,25.4,46.7,26.8
-5. Raça × Escolaridade,Médio incompl.,2441.9,2619.8,7.3,1843.1,2108.1,14.4,1801.7,1736.0,-3.6,Negra,598.8,511.7,caiu,640.2,883.8,32.5,24.3,35.5,50.9
-5. Raça × Escolaridade,Médio compl.,3160.5,3073.3,-2.8,2389.5,2441.6,2.2,2173.5,2318.8,6.7,Indígena,771.0,631.7,caiu,987.0,754.5,32.3,25.9,45.4,32.5
-5. Raça × Escolaridade,Superior incompl.,3927.2,3542.4,-9.8,3076.7,2910.7,-5.4,5572.7,2644.2,-52.6,Negra,850.5,631.7,caiu,-1645.6,898.2,27.6,21.7,-29.5,34.0
-5. Raça × Escolaridade,Superior compl.,8362.2,7865.8,-5.9,5891.7,5482.8,-6.9,4864.5,5493.0,12.9,Indígena,2470.5,2383.0,caiu,3497.7,2372.8,41.9,43.5,71.9,43.2
-6. Raça × Gênero × Faixa Etária,Mulheres · 14-17 anos,,,,,,,,,,—,,,—,,,,,,
-6. Raça × Gênero × Faixa Etária,Mulheres · 18-24 anos,1871.0,2153.2,15.1,1436.8,1720.0,19.7,1203.4,1707.8,41.9,Indígena,434.2,433.3,caiu,667.5,445.4,30.2,25.2,55.5,26.1
-6. Raça × Gênero × Faixa Etária,Mulheres · 25-39 anos,3157.0,4038.8,27.9,1938.0,2577.9,33.0,1731.8,2498.3,44.3,Indígena,1219.0,1460.9,subiu,1425.2,1540.5,62.9,56.7,82.3,61.7
-6. Raça × Gênero × Faixa Etária,Mulheres · 40-59 anos,3631.0,4472.9,23.2,2094.8,2652.7,26.6,2150.0,3280.5,52.6,Indígena,1536.3,1820.1,subiu,1481.1,1192.3,73.3,68.6,68.9,36.3
-6. Raça × Gênero × Faixa Etária,Mulheres · 60+ anos,3416.7,4126.4,20.8,1575.4,2385.4,51.4,1151.7,2316.4,101.1,Indígena,1841.3,1741.0,caiu,2265.0,1810.0,116.9,73.0,196.7,78.1
-7. Raça × Gênero × Geração,Mulheres · Baby Boomer,3790.7,4061.0,7.1,2079.4,2394.8,15.2,1955.8,1573.6,-19.5,Negra,1711.4,1666.2,caiu,1834.9,2487.4,82.3,69.6,93.8,158.1
-7. Raça × Gênero × Geração,Mulheres · Geração X,3391.3,4392.4,29.5,2032.8,2609.1,28.4,1805.3,2922.1,61.9,Indígena,1358.5,1783.3,subiu,1586.0,1470.3,66.8,68.3,87.9,50.3
-7. Raça × Gênero × Geração,Mulheres · Millennial,2518.6,4452.3,76.8,1667.9,2700.3,61.9,1636.6,3572.4,118.3,Indígena,850.7,1752.0,subiu,882.0,879.9,51.0,64.9,53.9,24.6
-7. Raça × Gênero × Geração,Mulheres · Geração Z,,2743.9,,,2008.6,,,1659.9,,—,,735.3,—,,1084.0,,36.6,,65.3
-8. Raça × Gênero × Escolaridade,Mulheres · Sem instrução,1215.1,2144.0,76.4,877.3,1300.2,48.2,564.2,850.6,50.8,Branca,337.8,843.8,subiu,650.9,1293.4,38.5,64.9,115.4,152.1
-8. Raça × Gênero × Escolaridade,Mulheres · Fundamental incompl.,1436.7,1717.4,19.5,1173.6,1370.4,16.8,1180.5,1385.2,17.3,Branca,263.2,346.9,subiu,256.2,332.2,22.4,25.3,21.7,24.0
-8. Raça × Gênero × Escolaridade,Mulheres · Fundamental compl.,1774.0,1842.3,3.8,1441.2,1637.7,13.6,1364.2,1303.6,-4.4,Negra,332.8,204.5,caiu,409.8,538.6,23.1,12.5,30.0,41.3
-8. Raça × Gênero × Escolaridade,Mulheres · Médio incompl.,1815.8,1976.3,8.8,1436.5,1637.9,14.0,1550.8,1524.3,-1.7,Negra,379.3,338.5,caiu,265.0,452.0,26.4,20.7,17.1,29.7
-8. Raça × Gênero × Escolaridade,Mulheres · Médio compl.,2276.8,2462.5,8.2,1808.2,1967.7,8.8,1525.1,1781.3,16.8,Indígena,468.6,494.8,subiu,751.7,681.2,25.9,25.1,49.3,38.2
-8. Raça × Gênero × Escolaridade,Mulheres · Superior incompl.,2839.2,2778.1,-2.2,2345.3,2313.1,-1.4,1963.6,1985.0,1.1,Indígena,493.9,465.0,caiu,875.7,793.1,21.1,20.1,44.6,40.0
-8. Raça × Gênero × Escolaridade,Mulheres · Superior compl.,6149.7,6308.1,2.6,4556.2,4575.9,0.4,3957.1,5651.5,42.8,Indígena,1593.5,1732.2,subiu,2192.6,656.6,35.0,37.9,55.4,11.6
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Sem instrução,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Fundamental incompl.,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Fundamental compl.,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Médio incompl.,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Médio compl.,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Superior incompl.,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Superior compl.,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Sem instrução,1410.3,1827.0,29.6,1108.4,1505.9,35.9,,,,Negra,301.8,321.1,subiu,,,27.2,21.3,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Fundamental incompl.,1117.0,1667.2,49.3,971.1,1174.2,20.9,623.1,1275.7,104.7,Indígena,145.9,493.0,subiu,493.9,391.6,15.0,42.0,79.3,30.7
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Fundamental compl.,1448.4,1574.7,8.7,1143.5,1446.6,26.5,1496.4,953.3,-36.3,Negra,305.0,128.1,caiu,-47.9,621.3,26.7,8.9,-3.2,65.2
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Médio incompl.,1445.5,1738.1,20.2,1235.5,1411.3,14.2,892.7,1668.2,86.9,Indígena,209.9,326.9,subiu,552.8,70.0,17.0,23.2,61.9,4.2
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Médio compl.,1681.8,1955.7,16.3,1442.1,1671.1,15.9,941.5,1650.1,75.3,Indígena,239.8,284.6,subiu,740.3,305.6,16.6,17.0,78.6,18.5
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Superior incompl.,1972.5,2087.8,5.8,1799.2,1834.6,2.0,1975.0,1648.7,-16.5,Branca,173.3,253.2,subiu,-2.5,439.2,9.6,13.8,-0.1,26.6
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Superior compl.,3282.1,3289.5,0.2,2718.3,2584.7,-4.9,3076.7,3674.6,19.4,Indígena,563.9,704.9,subiu,205.5,-385.0,20.7,27.3,6.7,-10.5
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Sem instrução,1441.0,2372.5,64.6,985.2,2064.0,109.5,935.9,2000.0,113.7,Indígena,455.7,308.4,caiu,505.1,372.5,46.3,14.9,54.0,18.6
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Fundamental incompl.,1383.2,1592.5,15.1,1130.4,1277.8,13.0,1352.1,1781.6,31.8,Indígena,252.8,314.7,subiu,31.1,-189.0,22.4,24.6,2.3,-10.6
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Fundamental compl.,1712.6,1812.8,5.9,1402.8,1477.8,5.4,1400.8,1369.1,-2.3,Branca,309.8,335.0,subiu,311.7,443.7,22.1,22.7,22.3,32.4
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Médio incompl.,1707.7,1949.6,14.2,1449.5,1636.7,12.9,1864.8,1350.6,-27.6,Branca,258.2,312.8,subiu,-157.0,599.0,17.8,19.1,-8.4,44.3
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Médio compl.,2182.1,2475.5,13.4,1754.8,1947.5,11.0,1802.4,1854.8,2.9,Branca,427.4,528.0,subiu,379.7,620.6,24.4,27.1,21.1,33.5
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Superior incompl.,3033.6,3054.1,0.7,2415.2,2479.7,2.7,1916.1,2219.9,15.9,Indígena,618.3,574.3,caiu,1117.5,834.1,25.6,23.2,58.3,37.6
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Superior compl.,5493.0,5552.3,1.1,4183.8,4220.2,0.9,2601.0,3858.1,48.3,Indígena,1309.2,1332.1,subiu,2892.0,1694.2,31.3,31.6,111.2,43.9
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Sem instrução,1273.7,2201.5,72.8,881.1,1275.8,44.8,518.7,1367.1,163.6,Indígena,392.6,925.7,subiu,755.0,834.4,44.6,72.6,145.5,61.0
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Fundamental incompl.,1496.7,1776.3,18.7,1240.1,1447.9,16.8,1100.1,1283.9,16.7,Branca,256.6,328.4,subiu,396.6,492.3,20.7,22.7,36.0,38.3
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Fundamental compl.,1932.3,1932.2,-0.0,1572.9,1736.2,10.4,991.4,1446.1,45.9,Indígena,359.3,196.0,caiu,940.9,486.1,22.8,11.3,94.9,33.6
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Médio incompl.,2387.8,2136.6,-10.5,1723.9,1731.6,0.4,1356.6,1715.4,26.5,Indígena,663.9,405.1,caiu,1031.2,421.2,38.5,23.4,76.0,24.6
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Médio compl.,2745.4,2552.9,-7.0,2230.7,2096.0,-6.0,1736.3,1769.1,1.9,Indígena,514.6,456.9,caiu,1009.1,783.8,23.1,21.8,58.1,44.3
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Superior incompl.,4481.2,3394.4,-24.3,3326.9,2662.6,-20.0,,1893.2,,Negra,1154.2,731.8,caiu,,1501.2,34.7,27.5,,79.3
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Superior compl.,7312.7,7112.0,-2.7,5359.0,5001.5,-6.7,6068.0,7727.4,27.3,Indígena,1953.7,2110.5,subiu,1244.7,-615.4,36.5,42.2,20.5,-8.0
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Sem instrução,848.1,1875.9,121.2,726.8,914.1,25.8,477.9,301.2,-37.0,Branca,121.3,961.8,subiu,370.2,1574.8,16.7,105.2,77.5,522.9
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Fundamental incompl.,1416.9,1631.1,15.1,1114.6,1217.7,9.3,1582.3,1315.7,-16.9,Branca,302.3,413.4,subiu,-165.4,315.4,27.1,33.9,-10.5,24.0
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Fundamental compl.,1732.0,1694.8,-2.1,1621.9,1755.8,8.3,,848.2,,Negra,110.0,-60.9,caiu,,846.6,6.8,-3.5,,99.8
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Médio incompl.,2836.0,1993.6,-29.7,1598.9,1968.8,23.1,,1025.9,,Negra,1237.1,24.8,caiu,,967.7,77.4,1.3,,94.3
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Médio compl.,3441.8,3186.3,-7.4,2377.6,2299.9,-3.3,763.4,1817.1,138.0,Indígena,1064.2,886.4,caiu,2678.3,1369.2,44.8,38.5,350.8,75.4
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Superior incompl.,4400.0,3712.8,-15.6,2401.9,3246.5,35.2,,,,Negra,1998.1,466.3,caiu,,,83.2,14.4,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Superior compl.,9061.4,7479.5,-17.5,5621.4,5617.3,-0.1,2377.1,7030.8,195.8,Indígena,3440.0,1862.2,caiu,6684.2,448.7,61.2,33.2,281.2,6.4
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Sem instrução,1062.6,1230.8,15.8,851.4,855.5,0.5,452.8,264.4,-41.6,Branca,211.2,375.4,subiu,609.7,966.5,24.8,43.9,134.7,365.6
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Fundamental incompl.,1486.6,1575.6,6.0,1222.0,1200.5,-1.8,1187.4,1313.2,10.6,Indígena,264.6,375.0,subiu,299.2,262.4,21.7,31.2,25.2,20.0
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Fundamental compl.,1998.7,1554.7,-22.2,1609.4,1861.3,15.7,999.6,848.2,-15.1,Negra,389.4,-306.7,caiu,999.2,706.5,24.2,-16.5,100.0,83.3
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Médio incompl.,2829.1,2072.8,-26.7,1737.5,2031.0,16.9,437.6,1025.9,134.5,Indígena,1091.7,41.9,caiu,2391.6,1047.0,62.8,2.1,546.6,102.1
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Médio compl.,2950.9,3318.3,12.4,2443.4,2356.3,-3.6,1136.5,1575.9,38.7,Indígena,507.5,962.0,subiu,1814.4,1742.3,20.8,40.8,159.6,110.6
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Superior incompl.,5136.2,3621.4,-29.5,3521.8,3286.6,-6.7,,,,Negra,1614.4,334.9,caiu,,,45.8,10.2,,
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Superior compl.,8012.1,7402.6,-7.6,5917.6,5603.5,-5.3,6096.6,3579.3,-41.3,Negra,2094.6,1799.2,caiu,1915.5,3823.4,35.4,32.1,31.4,106.8
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Sem instrução,1434.8,2432.4,69.5,919.6,1232.1,34.0,576.2,828.7,43.8,Branca,515.2,1200.3,subiu,858.6,1603.7,56.0,97.4,149.0,193.5
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Fundamental incompl.,1470.6,1814.1,23.4,1201.3,1449.6,20.7,1017.9,1266.5,24.4,Indígena,269.3,364.5,subiu,452.7,547.7,22.4,25.1,44.5,43.2
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Fundamental compl.,1811.9,1985.5,9.6,1503.0,1783.5,18.7,1594.3,1612.4,1.1,Negra,308.9,202.0,caiu,217.6,373.0,20.6,11.3,13.6,23.1
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Médio incompl.,1863.1,2125.9,14.1,1608.7,1786.8,11.1,2185.2,1733.4,-20.7,Branca,254.4,339.1,subiu,-322.0,392.5,15.8,19.0,-14.7,22.6
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Médio compl.,2446.9,2557.9,4.5,1931.1,2124.8,10.0,1927.1,1902.0,-1.3,Negra,515.8,433.2,caiu,519.7,655.9,26.7,20.4,27.0,34.5
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Superior incompl.,3570.7,3291.3,-7.8,2865.9,2808.3,-2.0,,1757.0,,Negra,704.8,483.0,caiu,,1534.3,24.6,17.2,,87.3
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Superior compl.,6392.5,7356.1,15.1,4765.7,5142.0,7.9,3968.3,5615.7,41.5,Indígena,1626.8,2214.1,subiu,2424.1,1740.3,34.1,43.1,61.1,31.0
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Sem instrução,1641.0,2305.2,40.5,1000.9,1705.8,70.4,,1395.4,,Negra,640.1,599.4,caiu,,909.8,64.0,35.1,,65.2
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Fundamental incompl.,1231.7,1618.2,31.4,1034.0,1347.9,30.4,1438.5,1519.0,5.6,Branca,197.7,270.4,subiu,-206.8,99.2,19.1,20.1,-14.4,6.5
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Fundamental compl.,1556.7,1848.4,18.7,1259.1,1529.8,21.5,1349.2,1274.7,-5.5,Negra,297.6,318.6,subiu,207.5,573.7,23.6,20.8,15.4,45.0
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Médio incompl.,1526.1,2044.6,34.0,1302.0,1646.9,26.5,1272.9,1442.7,13.3,Branca,224.1,397.7,subiu,253.1,602.0,17.2,24.1,19.9,41.7
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Médio compl.,1897.8,2561.9,35.0,1559.7,2025.1,29.8,1364.5,1925.2,41.1,Indígena,338.1,536.8,subiu,533.3,636.8,21.7,26.5,39.1,33.1
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Superior incompl.,2298.6,3384.6,47.2,2008.1,2603.3,29.6,1963.6,2048.3,4.3,Branca,290.5,781.3,subiu,335.1,1336.3,14.5,30.0,17.1,65.2
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Superior compl.,4581.2,6305.3,37.6,3457.2,4592.6,32.8,3058.6,10033.7,228.0,Indígena,1124.1,1712.7,subiu,1522.6,-3728.4,32.5,37.3,49.8,-37.2
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Sem instrução,,1979.3,,,1591.1,,,2000.0,,—,,388.2,—,,-20.7,,24.4,,-1.0
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Fundamental incompl.,,1624.7,,,1207.4,,,1803.5,,—,,417.3,—,,-178.7,,34.6,,-9.9
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Fundamental compl.,,1557.5,,,1453.6,,,1068.7,,—,,103.9,—,,488.8,,7.1,,45.7
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Médio incompl.,,1777.4,,,1505.6,,,1623.4,,—,,271.9,—,,154.0,,18.1,,9.5
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Médio compl.,,2104.1,,,1746.8,,,1552.9,,—,,357.3,—,,551.2,,20.5,,35.5
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Superior incompl.,,2271.7,,,1981.1,,,1973.6,,—,,290.6,—,,298.1,,14.7,,15.1
-10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Superior compl.,,4208.6,,,3434.6,,,1774.5,,—,,774.0,—,,2434.1,,22.5,,137.2
-6. Raça × Gênero × Faixa Etária,Homens · 14-17 anos,,,,,,,,,,—,,,—,,,,,,
-6. Raça × Gênero × Faixa Etária,Homens · 18-24 anos,2226.8,2427.5,9.0,1683.3,2067.5,22.8,2047.4,1999.9,-2.3,Negra,543.6,360.0,caiu,179.5,427.6,32.3,17.4,8.8,21.4
-6. Raça × Gênero × Faixa Etária,Homens · 25-39 anos,4270.6,4973.8,16.5,2525.1,3094.1,22.5,2646.5,2846.0,7.5,Negra,1745.5,1879.8,subiu,1624.1,2127.8,69.1,60.8,61.4,74.8
-6. Raça × Gênero × Faixa Etária,Homens · 40-59 anos,5583.1,6134.8,9.9,2958.2,3414.6,15.4,2597.6,3091.7,19.0,Indígena,2624.9,2720.2,subiu,2985.4,3043.1,88.7,79.7,114.9,98.4
-6. Raça × Gênero × Faixa Etária,Homens · 60+ anos,5826.9,5668.2,-2.7,2362.7,2956.0,25.1,1887.0,1934.3,2.5,Negra,3464.2,2712.2,caiu,3939.9,3734.0,146.6,91.8,208.8,193.0
-7. Raça × Gênero × Geração,Homens · Baby Boomer,5857.6,5704.2,-2.6,2920.2,2954.5,1.2,1990.5,1693.1,-14.9,Negra,2937.4,2749.7,caiu,3867.1,4011.1,100.6,93.1,194.3,236.9
-7. Raça × Gênero × Geração,Homens · Geração X,5037.8,6014.6,19.4,2800.9,3319.2,18.5,2623.4,2866.3,9.3,Branca,2236.9,2695.5,subiu,2414.4,3148.4,79.9,81.2,92.0,109.8
-7. Raça × Gênero × Geração,Homens · Millennial,3073.9,5754.5,87.2,2048.9,3389.1,65.4,2628.6,3140.8,19.5,Branca,1025.0,2365.4,subiu,445.3,2613.7,50.0,69.8,16.9,83.2
-7. Raça × Gênero × Geração,Homens · Geração Z,,3155.5,,,2371.1,,,2221.7,,—,,784.4,—,,933.8,,33.1,,42.0
-8. Raça × Gênero × Escolaridade,Homens · Sem instrução,1815.8,2396.3,32.0,1161.4,1532.7,32.0,1311.7,1334.5,1.7,Branca,654.4,863.7,subiu,504.1,1061.8,56.3,56.4,38.4,79.6
-8. Raça × Gênero × Escolaridade,Homens · Fundamental incompl.,2462.8,2703.7,9.8,1821.6,2022.0,11.0,1655.8,1448.8,-12.5,Negra,641.1,681.7,subiu,806.9,1254.9,35.2,33.7,48.7,86.6
-8. Raça × Gênero × Escolaridade,Homens · Fundamental compl.,2974.2,3104.3,4.4,2231.2,2408.9,8.0,1922.7,2711.0,41.0,Indígena,743.0,695.4,caiu,1051.5,393.3,33.3,28.9,54.7,14.5
-8. Raça × Gênero × Escolaridade,Homens · Médio incompl.,2829.1,2952.9,4.4,2092.2,2346.8,12.2,2018.7,1794.7,-11.1,Negra,736.9,606.1,caiu,810.4,1158.2,35.2,25.8,40.1,64.5
-8. Raça × Gênero × Escolaridade,Homens · Médio compl.,3876.0,3543.6,-8.6,2854.2,2789.3,-2.3,2756.9,2850.1,3.4,Indígena,1021.8,754.3,caiu,1119.1,693.5,35.8,27.0,40.6,24.3
-8. Raça × Gênero × Escolaridade,Homens · Superior incompl.,4878.0,4317.5,-11.5,3833.1,3566.6,-7.0,6756.1,3382.6,-49.9,Negra,1044.8,750.9,caiu,-1878.1,934.9,27.3,21.1,-27.8,27.6
-8. Raça × Gênero × Escolaridade,Homens · Superior compl.,10935.7,9697.4,-11.3,7779.8,6616.5,-15.0,5843.0,5289.4,-9.5,Indígena,3156.0,3080.8,caiu,5092.7,4408.0,40.6,46.6,87.2,83.3
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Sem instrução,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Fundamental incompl.,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Fundamental compl.,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Médio incompl.,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Médio compl.,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Superior incompl.,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Superior compl.,,,,,,,,,,—,,,—,,,,,,
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Sem instrução,2372.7,1527.0,-35.6,1214.5,2160.3,77.9,766.8,1200.0,56.5,Negra,1158.2,-633.3,caiu,1605.9,327.0,95.4,-29.3,209.4,27.3
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Fundamental incompl.,1620.3,1931.5,19.2,1338.5,1634.0,22.1,1804.0,1686.8,-6.5,Negra,281.8,297.5,subiu,-183.7,244.7,21.1,18.2,-10.2,14.5
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Fundamental compl.,1854.4,2283.5,23.1,1577.2,1909.9,21.1,1156.1,1465.3,26.7,Indígena,277.2,373.6,subiu,698.3,818.2,17.6,19.6,60.4,55.8
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Médio incompl.,1899.3,1972.6,3.9,1565.6,1832.9,17.1,1304.6,1629.6,24.9,Indígena,333.7,139.7,caiu,594.7,343.0,21.3,7.6,45.6,21.0
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Médio compl.,2164.4,2291.7,5.9,1873.1,2049.0,9.4,2109.0,2183.8,3.6,Negra,291.3,242.7,caiu,55.5,107.9,15.6,11.8,2.6,4.9
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Superior incompl.,2536.9,2693.6,6.2,2151.9,2363.0,9.8,7510.7,1520.6,-79.8,Negra,385.0,330.6,caiu,-4973.8,1173.0,17.9,14.0,-66.2,77.1
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Superior compl.,4672.6,3761.9,-19.5,3419.4,3578.9,4.7,,3812.9,,Negra,1253.2,183.0,caiu,,-50.9,36.6,5.1,,-1.3
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Sem instrução,1805.4,3922.9,117.3,1170.8,1895.5,61.9,1282.9,1268.8,-1.1,Branca,634.6,2027.4,subiu,522.5,2654.1,54.2,107.0,40.7,209.2
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Fundamental incompl.,2292.9,2270.4,-1.0,1738.2,1875.4,7.9,1734.9,1312.8,-24.3,Negra,554.7,394.9,caiu,558.0,957.6,31.9,21.1,32.2,72.9
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Fundamental compl.,2718.8,2725.3,0.2,2182.5,2197.9,0.7,2108.3,3124.3,48.2,Indígena,536.3,527.4,caiu,610.5,-398.9,24.6,24.0,29.0,-12.8
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Médio incompl.,2836.4,2946.0,3.9,2218.2,2421.8,9.2,1887.0,1813.8,-3.9,Negra,618.2,524.2,caiu,949.4,1132.2,27.9,21.6,50.3,62.4
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Médio compl.,3512.2,3397.5,-3.3,2731.9,2691.5,-1.5,2739.8,2842.4,3.7,Indígena,780.3,706.1,caiu,772.4,555.1,28.6,26.2,28.2,19.5
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Superior incompl.,4886.0,4050.7,-17.1,3762.3,3680.4,-2.2,6888.3,2349.5,-65.9,Negra,1123.7,370.3,caiu,-2002.3,1701.1,29.9,10.1,-29.1,72.4
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Superior compl.,8758.6,7992.7,-8.7,6405.5,5778.1,-9.8,4342.6,6129.2,41.1,Indígena,2353.1,2214.6,caiu,4416.0,1863.6,36.7,38.3,101.7,30.4
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Sem instrução,1697.9,2226.4,31.1,1216.5,1532.3,26.0,1338.5,1581.0,18.1,Branca,481.4,694.2,subiu,359.5,645.5,39.6,45.3,26.9,40.8
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Fundamental incompl.,2636.7,2872.6,8.9,2016.4,2117.6,5.0,1728.3,1657.0,-4.1,Branca,620.3,755.1,subiu,908.4,1215.6,30.8,35.7,52.6,73.4
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Fundamental compl.,3572.2,3310.1,-7.3,2650.8,2680.1,1.1,2081.3,2247.8,8.0,Indígena,921.4,630.0,caiu,1490.9,1062.3,34.8,23.5,71.6,47.3
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Médio incompl.,3766.0,3660.5,-2.8,2896.6,2723.8,-6.0,2496.3,2067.8,-17.2,Branca,869.4,936.6,subiu,1269.6,1592.6,30.0,34.4,50.9,77.0
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Médio compl.,5180.9,4109.2,-20.7,3900.0,3226.9,-17.3,3635.1,3162.7,-13.0,Indígena,1280.9,882.3,caiu,1545.8,946.5,32.8,27.3,42.5,29.9
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Superior incompl.,8064.0,6131.2,-24.0,6675.5,4582.8,-31.3,4842.2,5300.0,9.5,Indígena,1388.6,1548.4,subiu,3221.8,831.1,20.8,33.8,66.5,15.7
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Superior compl.,13432.6,11299.7,-15.9,9964.5,7610.9,-23.6,8340.4,4892.1,-41.3,Branca,3468.0,3688.8,subiu,5092.2,6407.6,34.8,48.5,61.1,131.0
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Sem instrução,2012.0,2232.5,11.0,1001.4,1353.3,35.1,1347.2,982.4,-27.1,Negra,1010.6,879.2,caiu,664.8,1250.1,100.9,65.0,49.3,127.3
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Fundamental incompl.,2674.0,2715.0,1.5,1869.3,2012.4,7.7,1005.9,933.9,-7.2,Negra,804.7,702.6,caiu,1668.1,1781.1,43.1,34.9,165.8,190.7
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Fundamental compl.,3912.7,3597.4,-8.1,2629.9,2568.2,-2.3,2628.9,2055.4,-21.8,Negra,1282.7,1029.2,caiu,1283.8,1542.1,48.8,40.1,48.8,75.0
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Médio incompl.,6141.7,3494.3,-43.1,2662.8,2382.6,-10.5,,1500.8,,Negra,3478.9,1111.7,caiu,,1993.5,130.6,46.7,,132.8
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Médio compl.,6788.5,4355.7,-35.8,3883.4,3597.3,-7.4,3847.5,2617.8,-32.0,Negra,2905.1,758.4,caiu,2941.0,1737.9,74.8,21.1,76.4,66.4
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Superior incompl.,15497.1,7153.1,-53.8,4194.9,4742.4,13.1,,2000.0,,Negra,11302.2,2410.7,caiu,,5153.1,269.4,50.8,,257.7
-9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Superior compl.,14748.2,11858.5,-19.6,12322.0,8176.7,-33.6,7240.3,6286.2,-13.2,Indígena,2426.2,3681.8,subiu,7507.8,5572.3,19.7,45.0,103.7,88.6
-10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Sem instrução,1651.6,2408.9,45.9,1159.8,1351.9,16.6,1237.7,1055.7,-14.7,Branca,491.8,1057.0,subiu,413.9,1353.2,42.4,78.2,33.4,128.2
-10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Fundamental incompl.,2669.1,2731.6,2.3,1984.6,1994.2,0.5,1393.9,926.4,-33.5,Branca,684.5,737.4,subiu,1275.2,1805.2,34.5,37.0,91.5,194.9
-10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Fundamental compl.,3672.9,3746.5,2.0,2692.8,2332.8,-13.4,2580.6,1621.0,-37.2,Branca,980.2,1413.8,subiu,1092.4,2125.5,36.4,60.6,42.3,131.1
-10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Médio incompl.,3941.7,3790.0,-3.8,2825.6,2343.2,-17.1,2236.0,1500.8,-32.9,Branca,1116.1,1446.9,subiu,1705.7,2289.2,39.5,61.7,76.3,152.5
-10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Médio compl.,5675.6,4470.6,-21.2,4217.3,3734.6,-11.4,2377.8,3422.3,43.9,Indígena,1458.3,736.0,caiu,3297.8,1048.3,34.6,19.7,138.7,30.6
-10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Superior incompl.,8836.0,7686.0,-13.0,7800.6,4423.2,-43.3,,,,Branca,1035.4,3262.8,subiu,,,13.3,73.8,,
-10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Superior compl.,14533.4,11793.2,-18.9,11454.4,8383.3,-26.8,4849.0,7941.0,63.8,Indígena,3079.0,3409.8,subiu,9684.4,3852.2,26.9,40.7,199.7,48.5
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Sem instrução,1796.1,2045.3,13.9,1239.4,1517.4,22.4,1306.6,1835.1,40.4,Indígena,556.7,527.8,caiu,489.4,210.2,44.9,34.8,37.5,11.5
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Fundamental incompl.,2539.6,2867.7,12.9,1929.6,2140.8,10.9,1771.2,1670.1,-5.7,Branca,609.9,726.9,subiu,768.4,1197.5,31.6,34.0,43.4,71.7
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Fundamental compl.,3247.9,3346.3,3.0,2464.7,2858.0,16.0,1942.0,2367.1,21.9,Indígena,783.2,488.3,caiu,1305.9,979.3,31.8,17.1,67.2,41.4
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Médio incompl.,3573.5,3942.9,10.3,2678.6,2844.5,6.2,2303.0,1929.0,-16.2,Branca,894.8,1098.4,subiu,1270.4,2013.9,33.4,38.6,55.2,104.4
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Médio compl.,4370.8,4161.9,-4.8,3288.5,3342.4,1.6,3554.2,3645.1,2.6,Indígena,1082.3,819.5,caiu,816.6,516.8,32.9,24.5,23.0,14.2
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Superior incompl.,7208.3,6451.5,-10.5,4767.0,4895.6,2.7,3611.2,3862.7,7.0,Indígena,2441.3,1555.9,caiu,3597.0,2588.8,51.2,31.8,99.6,67.0
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Superior compl.,11004.1,11718.6,6.5,7915.7,7717.9,-2.5,6613.7,4870.2,-26.4,Branca,3088.5,4000.8,subiu,4390.4,6848.5,39.0,51.8,66.4,140.6
-10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Sem instrução,1810.3,3349.3,85.0,1142.3,1704.6,49.2,571.2,1155.1,102.2,Indígena,668.0,1644.7,subiu,1239.1,2194.2,58.5,96.5,216.9,190.0
-10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Fundamental incompl.,1874.6,2568.1,37.0,1493.3,1954.9,30.9,1702.4,1328.6,-22.0,Branca,381.3,613.2,subiu,172.2,1239.5,25.5,31.4,10.1,93.3
-10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Fundamental compl.,2149.9,2934.8,36.5,1804.8,2334.8,29.4,1458.8,3671.2,151.7,Indígena,345.1,600.0,subiu,691.1,-736.4,19.1,25.7,47.4,-20.1
-10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Médio incompl.,2115.6,3017.2,42.6,1748.0,2559.2,46.4,1725.8,1953.7,13.2,Negra,367.6,458.1,subiu,389.8,1063.6,21.0,17.9,22.6,54.4
-10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Médio compl.,2668.6,3746.8,40.4,2216.1,2901.7,30.9,2461.7,2800.1,13.7,Branca,452.5,845.1,subiu,206.9,946.7,20.4,29.1,8.4,33.8
-10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Superior incompl.,3172.5,4923.8,55.2,2827.9,4191.1,48.2,8476.1,5396.8,-36.3,Branca,344.6,732.6,subiu,-5303.6,-473.0,12.2,17.5,-62.6,-8.8
-10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Superior compl.,6794.8,9435.9,38.9,5035.0,6765.5,34.4,4770.8,5420.5,13.6,Branca,1759.7,2670.4,subiu,2024.0,4015.4,35.0,39.5,42.4,74.1
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Sem instrução,,1984.4,,,1917.3,,,889.1,,—,,67.2,—,,1095.3,,3.5,,123.2
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Fundamental incompl.,,1962.0,,,1756.0,,,1591.8,,—,,206.1,—,,370.3,,11.7,,23.3
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Fundamental compl.,,2383.0,,,1969.4,,,2125.6,,—,,413.6,—,,257.3,,21.0,,12.1
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Médio incompl.,,2334.2,,,1981.1,,,1656.5,,—,,353.1,—,,677.7,,17.8,,40.9
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Médio compl.,,2602.9,,,2248.8,,,2430.1,,—,,354.1,—,,172.7,,15.7,,7.1
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Superior incompl.,,2965.0,,,2685.8,,,2119.1,,—,,279.2,—,,845.9,,10.4,,39.9
-10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Superior compl.,,5540.1,,,4236.3,,,4617.6,,—,,1303.8,—,,922.5,,30.8,,20.0
+﻿item,recorte,Branca 2012T1,Branca 2026T2,cresc.% Branca,Negra 2012T1,Negra 2026T2,cresc.% Negra,cresceu mais,hiato B-N R$ 2012T1,hiato B-N R$ 2026T2,hiato B-N R$,hiato B-N % 2012T1,hiato B-N % 2026T2
+1. Raça,Brasil,3969.2,4683.0,18.0,2277.9,2826.8,24.1,Negra,1691.2,1856.2,subiu,74.2,65.7
+2. Raça × Gênero,Combinado,3969.2,4683.0,18.0,2277.9,2826.8,24.1,Negra,1691.2,1856.2,subiu,74.2,65.7
+2. Raça × Gênero,Mulheres,3145.3,4013.1,27.6,1896.5,2483.4,30.9,Negra,1248.8,1529.7,subiu,65.8,61.6
+2. Raça × Gênero,Homens,4582.9,5238.3,14.3,2522.4,3070.2,21.7,Negra,2060.6,2168.0,subiu,81.7,70.6
+3. Raça × Faixa Etária,Combinado,3969.2,4683.0,18.0,2277.9,2826.8,24.1,Negra,1691.2,1856.2,subiu,74.2,65.7
+3. Raça × Faixa Etária,14-17 anos,,,,,,,—,,,—,,
+3. Raça × Faixa Etária,18-24 anos,2070.5,2301.6,11.2,1589.0,1926.9,21.3,Negra,481.4,374.7,caiu,30.3,19.4
+3. Raça × Faixa Etária,25-39 anos,3774.9,4545.9,20.4,2291.8,2878.7,25.6,Negra,1483.1,1667.2,subiu,64.7,57.9
+3. Raça × Faixa Etária,40-59 anos,4759.1,5356.8,12.6,2616.1,3090.2,18.1,Negra,2143.0,2266.6,subiu,81.9,73.3
+3. Raça × Faixa Etária,60+ anos,5093.8,5097.0,0.1,2111.1,2749.7,30.3,Negra,2982.7,2347.3,caiu,141.3,85.4
+4. Raça × Geração,Combinado,3969.2,4683.0,18.0,2277.9,2826.8,24.1,Negra,1691.2,1856.2,subiu,74.2,65.7
+4. Raça × Geração,Baby Boomer,5052.4,5113.0,1.2,2602.3,2757.2,5.9,Negra,2450.1,2355.9,caiu,94.1,85.4
+4. Raça × Geração,Geração X,4308.6,5269.7,22.3,2488.7,3021.4,21.4,Branca,1819.8,2248.4,subiu,73.1,74.4
+4. Raça × Geração,Millennial,2828.2,5151.2,82.1,1902.5,3094.7,62.7,Branca,925.6,2056.5,subiu,48.7,66.5
+4. Raça × Geração,Geração Z,,2966.2,,,2224.7,,—,,741.5,—,,33.3
+5. Raça × Escolaridade,Combinado,3969.2,4683.0,18.0,2277.9,2826.8,24.1,Negra,1691.2,1856.2,subiu,74.2,65.7
+5. Raça × Escolaridade,Sem instrução,1661.6,2320.5,39.7,1089.0,1475.2,35.5,Branca,572.6,845.3,subiu,52.6,57.3
+5. Raça × Escolaridade,Fundamental incompl.,2119.9,2395.1,13.0,1617.3,1828.0,13.0,Negra,502.6,567.2,subiu,31.1,31.0
+5. Raça × Escolaridade,Fundamental compl.,2534.2,2676.0,5.6,1944.0,2133.7,9.8,Negra,590.2,542.3,caiu,30.4,25.4
+5. Raça × Escolaridade,Médio incompl.,2441.9,2619.8,7.3,1843.1,2108.1,14.4,Negra,598.8,511.7,caiu,32.5,24.3
+5. Raça × Escolaridade,Médio compl.,3160.5,3073.3,-2.8,2389.5,2441.6,2.2,Negra,771.0,631.7,caiu,32.3,25.9
+5. Raça × Escolaridade,Superior incompl.,3927.2,3542.4,-9.8,3076.7,2910.7,-5.4,Negra,850.5,631.7,caiu,27.6,21.7
+5. Raça × Escolaridade,Superior compl.,8362.2,7865.8,-5.9,5891.7,5482.8,-6.9,Branca,2470.5,2383.0,caiu,41.9,43.5
+6. Raça × Gênero × Faixa Etária,Mulheres · 14-17 anos,,,,,,,—,,,—,,
+6. Raça × Gênero × Faixa Etária,Mulheres · 18-24 anos,1871.0,2153.2,15.1,1436.8,1720.0,19.7,Negra,434.2,433.3,caiu,30.2,25.2
+6. Raça × Gênero × Faixa Etária,Mulheres · 25-39 anos,3157.0,4038.8,27.9,1938.0,2577.9,33.0,Negra,1219.0,1460.9,subiu,62.9,56.7
+6. Raça × Gênero × Faixa Etária,Mulheres · 40-59 anos,3631.0,4472.9,23.2,2094.8,2652.7,26.6,Negra,1536.3,1820.1,subiu,73.3,68.6
+6. Raça × Gênero × Faixa Etária,Mulheres · 60+ anos,3416.7,4126.4,20.8,1575.4,2385.4,51.4,Negra,1841.3,1741.0,caiu,116.9,73.0
+7. Raça × Gênero × Geração,Mulheres · Baby Boomer,3790.7,4061.0,7.1,2079.4,2394.8,15.2,Negra,1711.4,1666.2,caiu,82.3,69.6
+7. Raça × Gênero × Geração,Mulheres · Geração X,3391.3,4392.4,29.5,2032.8,2609.1,28.4,Branca,1358.5,1783.3,subiu,66.8,68.3
+7. Raça × Gênero × Geração,Mulheres · Millennial,2518.6,4452.3,76.8,1667.9,2700.3,61.9,Branca,850.7,1752.0,subiu,51.0,64.9
+7. Raça × Gênero × Geração,Mulheres · Geração Z,,2743.9,,,2008.6,,—,,735.3,—,,36.6
+8. Raça × Gênero × Escolaridade,Mulheres · Sem instrução,1215.1,2144.0,76.4,877.3,1300.2,48.2,Branca,337.8,843.8,subiu,38.5,64.9
+8. Raça × Gênero × Escolaridade,Mulheres · Fundamental incompl.,1436.7,1717.4,19.5,1173.6,1370.4,16.8,Branca,263.2,346.9,subiu,22.4,25.3
+8. Raça × Gênero × Escolaridade,Mulheres · Fundamental compl.,1774.0,1842.3,3.8,1441.2,1637.7,13.6,Negra,332.8,204.5,caiu,23.1,12.5
+8. Raça × Gênero × Escolaridade,Mulheres · Médio incompl.,1815.8,1976.3,8.8,1436.5,1637.9,14.0,Negra,379.3,338.5,caiu,26.4,20.7
+8. Raça × Gênero × Escolaridade,Mulheres · Médio compl.,2276.8,2462.5,8.2,1808.2,1967.7,8.8,Negra,468.6,494.8,subiu,25.9,25.1
+8. Raça × Gênero × Escolaridade,Mulheres · Superior incompl.,2839.2,2778.1,-2.2,2345.3,2313.1,-1.4,Negra,493.9,465.0,caiu,21.1,20.1
+8. Raça × Gênero × Escolaridade,Mulheres · Superior compl.,6149.7,6308.1,2.6,4556.2,4575.9,0.4,Branca,1593.5,1732.2,subiu,35.0,37.9
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Sem instrução,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Fundamental incompl.,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Fundamental compl.,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Médio incompl.,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Médio compl.,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Superior incompl.,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 14-17 · Superior compl.,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Sem instrução,1410.3,1827.0,29.6,1108.4,1505.9,35.9,Negra,301.8,321.1,subiu,27.2,21.3
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Fundamental incompl.,1117.0,1667.2,49.3,971.1,1174.2,20.9,Branca,145.9,493.0,subiu,15.0,42.0
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Fundamental compl.,1448.4,1574.7,8.7,1143.5,1446.6,26.5,Negra,305.0,128.1,caiu,26.7,8.9
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Médio incompl.,1445.5,1738.1,20.2,1235.5,1411.3,14.2,Branca,209.9,326.9,subiu,17.0,23.2
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Médio compl.,1681.8,1955.7,16.3,1442.1,1671.1,15.9,Branca,239.8,284.6,subiu,16.6,17.0
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Superior incompl.,1972.5,2087.8,5.8,1799.2,1834.6,2.0,Branca,173.3,253.2,subiu,9.6,13.8
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 18-24 · Superior compl.,3282.1,3289.5,0.2,2718.3,2584.7,-4.9,Branca,563.9,704.9,subiu,20.7,27.3
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Sem instrução,1441.0,2372.5,64.6,985.2,2064.0,109.5,Negra,455.7,308.4,caiu,46.3,14.9
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Fundamental incompl.,1383.2,1592.5,15.1,1130.4,1277.8,13.0,Branca,252.8,314.7,subiu,22.4,24.6
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Fundamental compl.,1712.6,1812.8,5.9,1402.8,1477.8,5.4,Branca,309.8,335.0,subiu,22.1,22.7
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Médio incompl.,1707.7,1949.6,14.2,1449.5,1636.7,12.9,Branca,258.2,312.8,subiu,17.8,19.1
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Médio compl.,2182.1,2475.5,13.4,1754.8,1947.5,11.0,Branca,427.4,528.0,subiu,24.4,27.1
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Superior incompl.,3033.6,3054.1,0.7,2415.2,2479.7,2.7,Negra,618.3,574.3,caiu,25.6,23.2
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 25-39 · Superior compl.,5493.0,5552.3,1.1,4183.8,4220.2,0.9,Branca,1309.2,1332.1,subiu,31.3,31.6
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Sem instrução,1273.7,2201.5,72.8,881.1,1275.8,44.8,Branca,392.6,925.7,subiu,44.6,72.6
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Fundamental incompl.,1496.7,1776.3,18.7,1240.1,1447.9,16.8,Branca,256.6,328.4,subiu,20.7,22.7
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Fundamental compl.,1932.3,1932.2,-0.0,1572.9,1736.2,10.4,Negra,359.3,196.0,caiu,22.8,11.3
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Médio incompl.,2387.8,2136.6,-10.5,1723.9,1731.6,0.4,Negra,663.9,405.1,caiu,38.5,23.4
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Médio compl.,2745.4,2552.9,-7.0,2230.7,2096.0,-6.0,Negra,514.6,456.9,caiu,23.1,21.8
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Superior incompl.,4481.2,3394.4,-24.3,3326.9,2662.6,-20.0,Negra,1154.2,731.8,caiu,34.7,27.5
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 40-59 · Superior compl.,7312.7,7112.0,-2.7,5359.0,5001.5,-6.7,Branca,1953.7,2110.5,subiu,36.5,42.2
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Sem instrução,848.1,1875.9,121.2,726.8,914.1,25.8,Branca,121.3,961.8,subiu,16.7,105.2
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Fundamental incompl.,1416.9,1631.1,15.1,1114.6,1217.7,9.3,Branca,302.3,413.4,subiu,27.1,33.9
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Fundamental compl.,1732.0,1694.8,-2.1,1621.9,1755.8,8.3,Negra,110.0,-60.9,caiu,6.8,-3.5
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Médio incompl.,2836.0,1993.6,-29.7,1598.9,1968.8,23.1,Negra,1237.1,24.8,caiu,77.4,1.3
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Médio compl.,3441.8,3186.3,-7.4,2377.6,2299.9,-3.3,Negra,1064.2,886.4,caiu,44.8,38.5
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Superior incompl.,4400.0,3712.8,-15.6,2401.9,3246.5,35.2,Negra,1998.1,466.3,caiu,83.2,14.4
+9. Raça × Gênero × Faixa Etária × Escolaridade,Mulheres · 60+ · Superior compl.,9061.4,7479.5,-17.5,5621.4,5617.3,-0.1,Negra,3440.0,1862.2,caiu,61.2,33.2
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Sem instrução,1062.6,1230.8,15.8,851.4,855.5,0.5,Branca,211.2,375.4,subiu,24.8,43.9
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Fundamental incompl.,1486.6,1575.6,6.0,1222.0,1200.5,-1.8,Branca,264.6,375.0,subiu,21.7,31.2
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Fundamental compl.,1998.7,1554.7,-22.2,1609.4,1861.3,15.7,Negra,389.4,-306.7,caiu,24.2,-16.5
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Médio incompl.,2829.1,2072.8,-26.7,1737.5,2031.0,16.9,Negra,1091.7,41.9,caiu,62.8,2.1
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Médio compl.,2950.9,3318.3,12.4,2443.4,2356.3,-3.6,Branca,507.5,962.0,subiu,20.8,40.8
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Superior incompl.,5136.2,3621.4,-29.5,3521.8,3286.6,-6.7,Negra,1614.4,334.9,caiu,45.8,10.2
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Baby Boomer · Superior compl.,8012.1,7402.6,-7.6,5917.6,5603.5,-5.3,Negra,2094.6,1799.2,caiu,35.4,32.1
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Sem instrução,1434.8,2432.4,69.5,919.6,1232.1,34.0,Branca,515.2,1200.3,subiu,56.0,97.4
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Fundamental incompl.,1470.6,1814.1,23.4,1201.3,1449.6,20.7,Branca,269.3,364.5,subiu,22.4,25.1
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Fundamental compl.,1811.9,1985.5,9.6,1503.0,1783.5,18.7,Negra,308.9,202.0,caiu,20.6,11.3
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Médio incompl.,1863.1,2125.9,14.1,1608.7,1786.8,11.1,Branca,254.4,339.1,subiu,15.8,19.0
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Médio compl.,2446.9,2557.9,4.5,1931.1,2124.8,10.0,Negra,515.8,433.2,caiu,26.7,20.4
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Superior incompl.,3570.7,3291.3,-7.8,2865.9,2808.3,-2.0,Negra,704.8,483.0,caiu,24.6,17.2
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração X · Superior compl.,6392.5,7356.1,15.1,4765.7,5142.0,7.9,Branca,1626.8,2214.1,subiu,34.1,43.1
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Sem instrução,1641.0,2305.2,40.5,1000.9,1705.8,70.4,Negra,640.1,599.4,caiu,64.0,35.1
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Fundamental incompl.,1231.7,1618.2,31.4,1034.0,1347.9,30.4,Branca,197.7,270.4,subiu,19.1,20.1
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Fundamental compl.,1556.7,1848.4,18.7,1259.1,1529.8,21.5,Negra,297.6,318.6,subiu,23.6,20.8
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Médio incompl.,1526.1,2044.6,34.0,1302.0,1646.9,26.5,Branca,224.1,397.7,subiu,17.2,24.1
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Médio compl.,1897.8,2561.9,35.0,1559.7,2025.1,29.8,Branca,338.1,536.8,subiu,21.7,26.5
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Superior incompl.,2298.6,3384.6,47.2,2008.1,2603.3,29.6,Branca,290.5,781.3,subiu,14.5,30.0
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Millennial · Superior compl.,4581.2,6305.3,37.6,3457.2,4592.6,32.8,Branca,1124.1,1712.7,subiu,32.5,37.3
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Sem instrução,,1979.3,,,1591.1,,—,,388.2,—,,24.4
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Fundamental incompl.,,1624.7,,,1207.4,,—,,417.3,—,,34.6
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Fundamental compl.,,1557.5,,,1453.6,,—,,103.9,—,,7.1
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Médio incompl.,,1777.4,,,1505.6,,—,,271.9,—,,18.1
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Médio compl.,,2104.1,,,1746.8,,—,,357.3,—,,20.5
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Superior incompl.,,2271.7,,,1981.1,,—,,290.6,—,,14.7
+10. Raça × Gênero × Geração × Escolaridade,Mulheres · Geração Z · Superior compl.,,4208.6,,,3434.6,,—,,774.0,—,,22.5
+6. Raça × Gênero × Faixa Etária,Homens · 14-17 anos,,,,,,,—,,,—,,
+6. Raça × Gênero × Faixa Etária,Homens · 18-24 anos,2226.8,2427.5,9.0,1683.3,2067.5,22.8,Negra,543.6,360.0,caiu,32.3,17.4
+6. Raça × Gênero × Faixa Etária,Homens · 25-39 anos,4270.6,4973.8,16.5,2525.1,3094.1,22.5,Negra,1745.5,1879.8,subiu,69.1,60.8
+6. Raça × Gênero × Faixa Etária,Homens · 40-59 anos,5583.1,6134.8,9.9,2958.2,3414.6,15.4,Negra,2624.9,2720.2,subiu,88.7,79.7
+6. Raça × Gênero × Faixa Etária,Homens · 60+ anos,5826.9,5668.2,-2.7,2362.7,2956.0,25.1,Negra,3464.2,2712.2,caiu,146.6,91.8
+7. Raça × Gênero × Geração,Homens · Baby Boomer,5857.6,5704.2,-2.6,2920.2,2954.5,1.2,Negra,2937.4,2749.7,caiu,100.6,93.1
+7. Raça × Gênero × Geração,Homens · Geração X,5037.8,6014.6,19.4,2800.9,3319.2,18.5,Branca,2236.9,2695.5,subiu,79.9,81.2
+7. Raça × Gênero × Geração,Homens · Millennial,3073.9,5754.5,87.2,2048.9,3389.1,65.4,Branca,1025.0,2365.4,subiu,50.0,69.8
+7. Raça × Gênero × Geração,Homens · Geração Z,,3155.5,,,2371.1,,—,,784.4,—,,33.1
+8. Raça × Gênero × Escolaridade,Homens · Sem instrução,1815.8,2396.3,32.0,1161.4,1532.7,32.0,Branca,654.4,863.7,subiu,56.3,56.4
+8. Raça × Gênero × Escolaridade,Homens · Fundamental incompl.,2462.8,2703.7,9.8,1821.6,2022.0,11.0,Negra,641.1,681.7,subiu,35.2,33.7
+8. Raça × Gênero × Escolaridade,Homens · Fundamental compl.,2974.2,3104.3,4.4,2231.2,2408.9,8.0,Negra,743.0,695.4,caiu,33.3,28.9
+8. Raça × Gênero × Escolaridade,Homens · Médio incompl.,2829.1,2952.9,4.4,2092.2,2346.8,12.2,Negra,736.9,606.1,caiu,35.2,25.8
+8. Raça × Gênero × Escolaridade,Homens · Médio compl.,3876.0,3543.6,-8.6,2854.2,2789.3,-2.3,Negra,1021.8,754.3,caiu,35.8,27.0
+8. Raça × Gênero × Escolaridade,Homens · Superior incompl.,4878.0,4317.5,-11.5,3833.1,3566.6,-7.0,Negra,1044.8,750.9,caiu,27.3,21.1
+8. Raça × Gênero × Escolaridade,Homens · Superior compl.,10935.7,9697.4,-11.3,7779.8,6616.5,-15.0,Branca,3156.0,3080.8,caiu,40.6,46.6
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Sem instrução,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Fundamental incompl.,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Fundamental compl.,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Médio incompl.,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Médio compl.,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Superior incompl.,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 14-17 · Superior compl.,,,,,,,—,,,—,,
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Sem instrução,2372.7,1527.0,-35.6,1214.5,2160.3,77.9,Negra,1158.2,-633.3,caiu,95.4,-29.3
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Fundamental incompl.,1620.3,1931.5,19.2,1338.5,1634.0,22.1,Negra,281.8,297.5,subiu,21.1,18.2
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Fundamental compl.,1854.4,2283.5,23.1,1577.2,1909.9,21.1,Branca,277.2,373.6,subiu,17.6,19.6
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Médio incompl.,1899.3,1972.6,3.9,1565.6,1832.9,17.1,Negra,333.7,139.7,caiu,21.3,7.6
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Médio compl.,2164.4,2291.7,5.9,1873.1,2049.0,9.4,Negra,291.3,242.7,caiu,15.6,11.8
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Superior incompl.,2536.9,2693.6,6.2,2151.9,2363.0,9.8,Negra,385.0,330.6,caiu,17.9,14.0
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 18-24 · Superior compl.,4672.6,3761.9,-19.5,3419.4,3578.9,4.7,Negra,1253.2,183.0,caiu,36.6,5.1
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Sem instrução,1805.4,3922.9,117.3,1170.8,1895.5,61.9,Branca,634.6,2027.4,subiu,54.2,107.0
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Fundamental incompl.,2292.9,2270.4,-1.0,1738.2,1875.4,7.9,Negra,554.7,394.9,caiu,31.9,21.1
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Fundamental compl.,2718.8,2725.3,0.2,2182.5,2197.9,0.7,Negra,536.3,527.4,caiu,24.6,24.0
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Médio incompl.,2836.4,2946.0,3.9,2218.2,2421.8,9.2,Negra,618.2,524.2,caiu,27.9,21.6
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Médio compl.,3512.2,3397.5,-3.3,2731.9,2691.5,-1.5,Negra,780.3,706.1,caiu,28.6,26.2
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Superior incompl.,4886.0,4050.7,-17.1,3762.3,3680.4,-2.2,Negra,1123.7,370.3,caiu,29.9,10.1
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 25-39 · Superior compl.,8758.6,7992.7,-8.7,6405.5,5778.1,-9.8,Branca,2353.1,2214.6,caiu,36.7,38.3
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Sem instrução,1697.9,2226.4,31.1,1216.5,1532.3,26.0,Branca,481.4,694.2,subiu,39.6,45.3
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Fundamental incompl.,2636.7,2872.6,8.9,2016.4,2117.6,5.0,Branca,620.3,755.1,subiu,30.8,35.7
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Fundamental compl.,3572.2,3310.1,-7.3,2650.8,2680.1,1.1,Negra,921.4,630.0,caiu,34.8,23.5
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Médio incompl.,3766.0,3660.5,-2.8,2896.6,2723.8,-6.0,Branca,869.4,936.6,subiu,30.0,34.4
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Médio compl.,5180.9,4109.2,-20.7,3900.0,3226.9,-17.3,Negra,1280.9,882.3,caiu,32.8,27.3
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Superior incompl.,8064.0,6131.2,-24.0,6675.5,4582.8,-31.3,Branca,1388.6,1548.4,subiu,20.8,33.8
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 40-59 · Superior compl.,13432.6,11299.7,-15.9,9964.5,7610.9,-23.6,Branca,3468.0,3688.8,subiu,34.8,48.5
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Sem instrução,2012.0,2232.5,11.0,1001.4,1353.3,35.1,Negra,1010.6,879.2,caiu,100.9,65.0
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Fundamental incompl.,2674.0,2715.0,1.5,1869.3,2012.4,7.7,Negra,804.7,702.6,caiu,43.1,34.9
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Fundamental compl.,3912.7,3597.4,-8.1,2629.9,2568.2,-2.3,Negra,1282.7,1029.2,caiu,48.8,40.1
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Médio incompl.,6141.7,3494.3,-43.1,2662.8,2382.6,-10.5,Negra,3478.9,1111.7,caiu,130.6,46.7
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Médio compl.,6788.5,4355.7,-35.8,3883.4,3597.3,-7.4,Negra,2905.1,758.4,caiu,74.8,21.1
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Superior incompl.,15497.1,7153.1,-53.8,4194.9,4742.4,13.1,Negra,11302.2,2410.7,caiu,269.4,50.8
+9. Raça × Gênero × Faixa Etária × Escolaridade,Homens · 60+ · Superior compl.,14748.2,11858.5,-19.6,12322.0,8176.7,-33.6,Branca,2426.2,3681.8,subiu,19.7,45.0
+10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Sem instrução,1651.6,2408.9,45.9,1159.8,1351.9,16.6,Branca,491.8,1057.0,subiu,42.4,78.2
+10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Fundamental incompl.,2669.1,2731.6,2.3,1984.6,1994.2,0.5,Branca,684.5,737.4,subiu,34.5,37.0
+10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Fundamental compl.,3672.9,3746.5,2.0,2692.8,2332.8,-13.4,Branca,980.2,1413.8,subiu,36.4,60.6
+10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Médio incompl.,3941.7,3790.0,-3.8,2825.6,2343.2,-17.1,Branca,1116.1,1446.9,subiu,39.5,61.7
+10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Médio compl.,5675.6,4470.6,-21.2,4217.3,3734.6,-11.4,Negra,1458.3,736.0,caiu,34.6,19.7
+10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Superior incompl.,8836.0,7686.0,-13.0,7800.6,4423.2,-43.3,Branca,1035.4,3262.8,subiu,13.3,73.8
+10. Raça × Gênero × Geração × Escolaridade,Homens · Baby Boomer · Superior compl.,14533.4,11793.2,-18.9,11454.4,8383.3,-26.8,Branca,3079.0,3409.8,subiu,26.9,40.7
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Sem instrução,1796.1,2045.3,13.9,1239.4,1517.4,22.4,Negra,556.7,527.8,caiu,44.9,34.8
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Fundamental incompl.,2539.6,2867.7,12.9,1929.6,2140.8,10.9,Branca,609.9,726.9,subiu,31.6,34.0
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Fundamental compl.,3247.9,3346.3,3.0,2464.7,2858.0,16.0,Negra,783.2,488.3,caiu,31.8,17.1
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Médio incompl.,3573.5,3942.9,10.3,2678.6,2844.5,6.2,Branca,894.8,1098.4,subiu,33.4,38.6
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Médio compl.,4370.8,4161.9,-4.8,3288.5,3342.4,1.6,Negra,1082.3,819.5,caiu,32.9,24.5
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Superior incompl.,7208.3,6451.5,-10.5,4767.0,4895.6,2.7,Negra,2441.3,1555.9,caiu,51.2,31.8
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração X · Superior compl.,11004.1,11718.6,6.5,7915.7,7717.9,-2.5,Branca,3088.5,4000.8,subiu,39.0,51.8
+10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Sem instrução,1810.3,3349.3,85.0,1142.3,1704.6,49.2,Branca,668.0,1644.7,subiu,58.5,96.5
+10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Fundamental incompl.,1874.6,2568.1,37.0,1493.3,1954.9,30.9,Branca,381.3,613.2,subiu,25.5,31.4
+10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Fundamental compl.,2149.9,2934.8,36.5,1804.8,2334.8,29.4,Branca,345.1,600.0,subiu,19.1,25.7
+10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Médio incompl.,2115.6,3017.2,42.6,1748.0,2559.2,46.4,Negra,367.6,458.1,subiu,21.0,17.9
+10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Médio compl.,2668.6,3746.8,40.4,2216.1,2901.7,30.9,Branca,452.5,845.1,subiu,20.4,29.1
+10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Superior incompl.,3172.5,4923.8,55.2,2827.9,4191.1,48.2,Branca,344.6,732.6,subiu,12.2,17.5
+10. Raça × Gênero × Geração × Escolaridade,Homens · Millennial · Superior compl.,6794.8,9435.9,38.9,5035.0,6765.5,34.4,Branca,1759.7,2670.4,subiu,35.0,39.5
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Sem instrução,,1984.4,,,1917.3,,—,,67.2,—,,3.5
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Fundamental incompl.,,1962.0,,,1756.0,,—,,206.1,—,,11.7
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Fundamental compl.,,2383.0,,,1969.4,,—,,413.6,—,,21.0
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Médio incompl.,,2334.2,,,1981.1,,—,,353.1,—,,17.8
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Médio compl.,,2602.9,,,2248.8,,—,,354.1,—,,15.7
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Superior incompl.,,2965.0,,,2685.8,,—,,279.2,—,,10.4
+10. Raça × Gênero × Geração × Escolaridade,Homens · Geração Z · Superior compl.,,5540.1,,,4236.3,,—,,1303.8,—,,30.8

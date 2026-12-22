@@ -90,11 +90,16 @@ IR3 F1 (12/12/2026, `docs/auditoria/ir3_ir4_f1.md`, `ir3_ir4_resultados.csv`), S
   do IRPF."
 - "Uma alíquota no topo igual à do P99 reduziria o hiato em mais 2 a 5 p.p. se o topo que falta for quase todo
   branco; se metade dele for negra (o 'não informado' do painel), o efeito some." (H2 inconclusiva.)
+- Ressalva obrigatória na mesma tela (Desvio IR3-1 (a), aplicada na revisão independente de 22/12/2026, achado 6):
+  "O imposto reconstruído fica 6% a 12% abaixo do total declarado à Receita; a conferência passou na alíquota
+  efetiva agregada dos declarantes (diferença de −0,24 a −0,31 p.p., tolerância ±0,5 p.p.), não no total."
+  (`docs/auditoria/ir3_ir4_f1.md`, seção "Decisão e validação refeita")
 
 ## 12. Afirmações proibidas
 
 - "O sistema tributário é regressivo/progressivo para negros" (só IRPF, sem impostos indiretos).
-- "Brancos pagam menos imposto" sem dizer que é a alíquota do centil de renda.
+- "Negros pagam menos imposto" (ou "brancos pagam mais") sem dizer que é a alíquota do centil de renda (corrigido em
+  22/12/2026: a frase antiga, "Brancos pagam menos imposto", era o contrário do resultado).
 
 ## 13. Revisão
 

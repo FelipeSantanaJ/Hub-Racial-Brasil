@@ -64,7 +64,7 @@ def test_d82_frases_alinhadas_as_fichas():
         f"ele sobe nas {N['rais_n_espec']} especificações (de {N['rais_sobe_min']} a {N['rais_sobe_max']} p.p.)",
         f"a proporção na etapa adequada é {N['e1_etapa15']} p.p. maior entre as brancas ({N['e1_etapa15_2012']} p.p. em 2012)",
         f"cresceu de {N['e1_freq1824_2012']} para {N['e1_freq1824']} p.p.",
-        f"subiu de {N['topo10_2012_sem']}% (2012 T1) para {N['topo10_sem_rateio'].split(',')[0]}% (2026 T2), contando "
+        f"subiu de {N['topo10_2012_sem']}% (2012 T1) para {round(float(N['topo10_sem_rateio'].replace(',', '.')))}% (2026 T2), contando "
         f"os empatados do mesmo jeito nos dois anos (+{N['topo10_var_comparavel']} p.p.)",
         f"Com o peso empatado repartido, como no resto do Hub, seriam {N['topo10_com_rateio']}%.",
         # T4 (revisão 17/12, achado 13): razão de probabilidades + RC, e IC da mudança desde 2012
@@ -75,7 +75,7 @@ def test_d82_frases_alinhadas_as_fichas():
         f"razão {N['med_cine']}, Medicina pela CINE 0912; pelo nome do curso, que inclui Biomedicina, a razão é {N['med_nome']}",
         f"+{N['b5_coef']} p.p. por ponto de desocupação, IC {N['b5_lo']} a {N['b5_hi']}, descontada a tendência, "
         "com o erro amostral entre trimestres incluído",
-        f"Cerca de {N['b5_frac_emprego']}% dessa associação vem da diferença de ocupação entre os grupos",
+        f"Na decomposição em log, cerca de {N['b5_frac_emprego']}% dessa associação vem da diferença de ocupação entre os grupos",
     ]
     faltam = [f for f in esperadas if f not in rn]
     assert not faltam, faltam

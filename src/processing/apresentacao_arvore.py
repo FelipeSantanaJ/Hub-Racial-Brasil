@@ -133,7 +133,9 @@ def slide_grafico(prs, folha):
 
 
 NOTA_ITEM = {
-    1: "Renda por raça (Branca / Negra=Preta+Parda / Indígena): série 2012–2026. Hiato: série separada por comparação (vs. Negra / vs. Indígena); o snapshot é 1 gráfico com as 2 barras. Série de Indígena suavizada (amostra pequena).",
+    # Sem Indígena desde a Fase 8 (C5, R8.2.9): o texto antigo ainda citava renda e hiato indígenas da PNADC (revisão de
+    # 22/12/2026, achado 7).
+    1: "Renda por raça (Branca / Negra=Preta+Parda): série 2012–2026. Hiato Branca vs. Negra: série e snapshot. A renda indígena não vem da PNAD Contínua (o Censo 2022 é a referência).",
     2: "Renda: série combinada (Homens tracejado, Mulheres sólido) + Mulheres + Homens. Hiato: série (combinada + por gênero) e snapshot, cada comparação em seu slide.",
     3: "Renda: série combinada em 3 slides (um por raça) + uma por faixa. Hiato: série (combinada + por faixa, com a faixa no título) e snapshot, cada comparação em seu slide.",
     4: "Idem por geração (mesma coorte de nascimento).",
@@ -141,7 +143,7 @@ NOTA_ITEM = {
     6: "Quebra CRUZADA gênero×faixa. Por gênero: renda (série combinada + uma por faixa) + hiato por comparação (série combinada, série por faixa, snapshot).",
     7: "Quebra CRUZADA gênero×geração.",
     8: "Quebra CRUZADA gênero×escolaridade.",
-    9: "Quebra CRUZADA gênero×faixa×escolaridade — 70 células (série de renda + série de hiato Branca-vs-Negra por célula). Indígena via 2 heatmaps por gênero (vs. Negra / vs. Indígena).",
+    9: "Quebra CRUZADA gênero×faixa×escolaridade — 70 células (série de renda + série de hiato Branca-vs-Negra por célula) + heatmaps por gênero.",
     10: "Quebra CRUZADA gênero×geração×escolaridade — 56 células.",
     11: "Geração × Escolaridade com AMBOS os gêneros juntos — 28 células (série de renda + série de hiato por célula) + 2 heatmaps. Fecha a combinação que faltava pra um dashboard geração×escolaridade×gênero.",
 }

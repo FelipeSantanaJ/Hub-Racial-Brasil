@@ -1,5 +1,13 @@
 # Análise Etapa 1 — PNAD Contínua (2012-2026)
 
+> **Documento histórico (revisão independente de 22/12/2026).** Esta galeria foi escrita entre 13 e 20/10/2026, antes
+> das Fases 1–8 do Rumo ao 8 e da Fase R. Os números de renda Branca × Negra seguem válidos onde citam a população de
+> referência, mas as **leituras vigentes estão no [README](../README.md) e nas fichas** (`docs/studies`). Em
+> particular: a decomposição de 3 controles foi substituída pela [D1](studies/D1/ficha.md) e as características são
+> "associadas" ao hiato, não o "explicam"; o Hub não afirma quebra nas datas fixadas de 2015, 2017 e 2019
+> ([B1](studies/B1/ficha.md), [R8.1.3](studies/R8.1.3/ficha.md)); a renda indígena da PNAD Contínua saiu na Fase 8
+> ([R8.2.9](studies/R8.2.9/ficha.md)); as imagens foram regeneradas depois desta data.
+
 Galeria completa dos gráficos exploratórios da Etapa 1 — todas as interseções entre raça,
 gênero, faixa etária e escolaridade, para renda habitual real (deflator oficial do IBGE, ver
 [PLANO.md](PLANO.md)), Brasil, salvo indicação contrária.
@@ -90,30 +98,30 @@ pessoas ocupadas, padronização direta — ver [PLANO.md](PLANO.md) para o mét
 | + faixa etária + escolaridade | 30,7% |
 | + faixa etária + escolaridade + ocupação | **24,7%** |
 
-Idade sozinha quase não explica nada. Escolaridade explica mais da metade do hiato. Ocupação
-explica uma fatia adicional — mas **mesmo comparando pessoas da mesma idade, mesma
-escolaridade e mesma categoria ocupacional, sobra um hiato de ~25%** que essas três variáveis
-não explicam. Não é prova direta de discriminação (outros fatores não medidos aqui — horas
+Idade quase não muda o hiato. Com a escolaridade, ele cai para menos da metade; com a ocupação, cai mais um pouco —
+mas **mesmo comparando pessoas da mesma idade, mesma escolaridade e mesma categoria ocupacional, sobra um hiato de
+~25%** que não está associado a essas três variáveis. Escolaridade e ocupação são, em boa parte, resultado de
+processos ligados à raça: estar "associado" a elas não quer dizer que elas "expliquem" o hiato. Não é prova direta de discriminação (outros fatores não medidos aqui — horas
 trabalhadas, formalidade, região, senioridade dentro da ocupação — também podem contribuir),
 mas mostra que "estar na mesma ocupação" está longe de eliminar o hiato racial de renda.
 
-**E quanto ocupação SOZINHA explica, sem controlar idade/escolaridade primeiro?** A barra
-"Só ocupação (isolado)" no mesmo gráfico responde: o hiato cai de 66% pra **34%** — ou seja,
-ocupação por si só (uma única variável) já explica quase tanto quanto idade+escolaridade
-JUNTAS (que levam a 31%). Ocupação é, isoladamente, um dos fatores mais explicativos do hiato
-que temos nesta base.
+**E comparando só pessoas da mesma ocupação, sem igualar idade e escolaridade?** A barra
+"Só ocupação (isolado)" no mesmo gráfico responde: o hiato cai de 66% pra **34%**, quase tanto quanto com
+idade+escolaridade juntas (31%). A ocupação está entre as características mais associadas ao hiato nesta base.
 
 > **Atualização da Onda 3 (20/10/2026).** Esta seção usa a decomposição antiga (3 controles: idade, instrução,
 > ocupação). A referência do Hub passou a ser o [D1](studies/D1/ficha.md): com 8 blocos (inclui território, sexo,
-> horas, vínculo e atividade) a parte não associada às covariáveis é 0,094 log-pontos (≈ 10% de renda) e **não é
-> robusta** a variáveis omitidas ([D8](studies/D8/ficha.md)); por quantil, a ordem entre base e topo depende da banda
-> do kernel, então "piso pegajoso" e "teto de vidro" não são afirmados.
+> horas, vínculo e atividade) a parte não associada às covariáveis é cerca de 10% de renda em médias geométricas
+> (16% na escala da manchete, razão de médias) e não é medida de discriminação nem de sua ausência
+> ([D8](studies/D8/ficha.md)); sobre ela não há teste de robustez a omitidas válido, porque condiciona em
+> mediadoras. Por quantil, a ordem entre base e topo depende da banda do kernel, então "piso pegajoso" e "teto de
+> vidro" não são afirmados.
 
 **Mesma pergunta, com teste de significância formal** — regressão (Oaxaca-Blinder):
 
 ![Decomposição de Oaxaca-Blinder](img/oaxaca_blinder_decomposicao.png)
 
-Com os mesmos controles, o resíduo (parte "não-explicada" — mesma idade, escolaridade e
+Com os mesmos controles, o resíduo (parte não associada aos controles — mesma idade, escolaridade e
 ocupação, retorno diferente) converge pra **+23%**, muito perto dos 25% da padronização
 direta acima — dois métodos diferentes concordando é uma checagem de robustez importante —
 e agora **com teste de significância** (p < 0,001, não é ruído amostral).
@@ -124,9 +132,8 @@ Na especificação antiga, o resíduo é menor na mediana (~15%) que na base (P1
 (Onda 3) a forma em "U" reaparece na janela recente, mas qual extremo é maior muda com a banda do kernel (heaping no
 salário mínimo): o Hub **não** afirma "piso pegajoso" nem "teto de vidro".
 
-A mesma barra "só ocupação" aqui: explica **40% do hiato** de log-renda, com significância
-formal (p < 0,001) — um pouco menos que os 52% que idade+escolaridade+ocupação juntas
-explicam neste método, mas ainda assim substancial pra uma única variável.
+A mesma barra "só ocupação" aqui: **40% do hiato** de log-renda está associado à ocupação, com significância
+formal (p < 0,001) — um pouco menos que os 52% associados a idade+escolaridade+ocupação juntas neste método.
 
 ![Renda por raça e ocupação](img/renda_por_raca_ocupacao.png)
 
@@ -180,12 +187,10 @@ ocupacional em si, à parte do efeito dela na renda (já coberto pela decomposi�
 ![Quebra estrutural](img/hiato_quebra_estrutural.png)
 
 Teste tipo Chow (simplificado) nos 3 eventos já mapeados como possíveis pontos de inflexão,
-com EP robusto a autocorrelação (EWC; Onda 2, [B1](studies/B1/ficha.md)) e correção para os 3 eventos:
-reforma trabalhista (2017) e recessão (2015) mostram mudança significativa de patamar e/ou
-inclinação; a reforma da previdência (2019) **não** (com o EP antigo, i.i.d., as três apareciam) — não é
-prova de causalidade (a série tem só 58 pontos e outros eventos concorrentes, como a
-pandemia perto da reforma da previdência, não são controlados), mas é evidência de
-correlação temporal que vale documentar.
+com EP robusto a autocorrelação (EWC; Onda 2, [B1](studies/B1/ficha.md)) e datas fixadas (2015T1, 2017T3, 2019T4).
+Com o crítico nominal da EWC, o teste rejeita demais ([R8.1.3](studies/R8.1.3/ficha.md)), e o Hub **não afirma
+quebra nesses eventos**. A única mudança de patamar sustentada é a de 2021, com data estimada (mais provável 2021T2,
+IC de 2016T1 a 2021T4); antes e depois de 2021 não há tendência detectada (ver o README e a B1).
 
 ## Aprofundamentos: novas variáveis da PNAD
 
@@ -337,10 +342,10 @@ renda é mais comprimida perto da base (menos gente muito rica para abrir a dist
 
 ![Decomposição de Theil](img/theil_decomposicao.png)
 
-Só ~7% (6,96% em 2026 T2, com Amarela no total desde a Onda 1) da desigualdade TOTAL de renda no Brasil vem de diferença ENTRE raças — os outros 93%
-são desigualdade DENTRO de cada raça. Isso não diminui o hiato racial (que continua grande e
-significativo, ver seções anteriores) — mostra que a desigualdade brasileira tem várias
-fontes, e raça é uma delas identificável, não a maior fatia isolada.
+Cerca de 7% da desigualdade total de renda (Theil T; 6,96% em 2026 T2, com Amarela no total desde a Onda 1) vem da
+diferença entre as médias das raças; o resto é desigualdade dentro de cada raça. Com só 3–4 grupos, a parcela entre
+grupos é baixa por construção: isso não diminui o hiato racial (que continua grande e significativo, ver seções
+anteriores) e não diz que raça pesa pouco na desigualdade.
 
 ![Hiato setor público vs. privado](img/hiato_setor_publico_privado.png)
 

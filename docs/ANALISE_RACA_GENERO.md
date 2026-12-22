@@ -8,6 +8,12 @@ hiato bruto de renda. Ver [PLANO.md](PLANO.md) pra decisões de escopo e
 encontradas. Entregável em tabela: os parquets em `data/processed/` e esta análise
 textual dos achados (sem gráficos/PPTX próprios).
 
+> **Documento histórico em parte (revisão independente de 22/12/2026, achado 5).** A renda indígena da PNAD Contínua
+> saiu do Hub na Fase 8 ([R8.2.9](studies/R8.2.9/ficha.md); a referência para renda indígena é o Censo 2022, por UF):
+> os números de renda Branca × Indígena da seção 1 ficam só como registro, não como resultado. A leitura "% explicado"
+> das decomposições de 3 controles foi substituída pela [D1](studies/D1/ficha.md): as características são
+> **associadas** ao hiato (em boa parte, mediadoras), não o "explicam".
+>
 > **Auditado na Onda 2 (13/10/2026):** as médias por célula raça × sexo deste texto conferem com o estudo
 > [C1](studies/C1/ficha.md) (ex.: homem branco R$ 5.238, mulher negra R$ 2.483 em 2026T2). A "interação" da seção 2 é
 > uma ordem sequencial (cada fator medido a partir do homem branco) e vale −DiD em R$; a repartição que não depende

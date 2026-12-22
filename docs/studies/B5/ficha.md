@@ -109,9 +109,12 @@ renda (L1), sozinha, não é distinguível de zero, e a do emprego (LE) é.
 ## 11. Afirmações permitidas
 
 - "Quando o desemprego sobe 1 ponto, o hiato de renda do trabalho entre todos os adultos brancos e negros sobe cerca
-  de 1,6 ponto (IC 95%: 0,8 a 2,4), descontada a tendência, com o erro amostral entre trimestres incluído. Cerca de
-  60% dessa associação vem da diferença de ocupação entre os grupos, e o resto da renda de quem segue ocupado."
-- Registro: até 17/12/2026 a frase citava o IC só da EWC (1,1 a 2,1); trocada pela T3 (§14).
+  de 1,6 ponto (IC 95%: 0,8 a 2,4), descontada a tendência, com o erro amostral entre trimestres incluído. Na
+  decomposição em log, cerca de 60% dessa associação vem da diferença de ocupação entre os grupos, e o resto da renda
+  de quem segue ocupado."
+- Registro: até 17/12/2026 a frase citava o IC só da EWC (1,1 a 2,1); trocada pela T3 (§14). Em 22/12/2026
+  (revisão independente, achado 8) entrou "na decomposição em log": o 1,6 é do hiato em %, e a fração de 60% vem da
+  decomposição em log (`b5_t3_canais.csv`, LE/L4), regra 5 do MESTRE.
 
 ## 12. Afirmações proibidas
 

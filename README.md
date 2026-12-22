@@ -150,10 +150,10 @@ responde, que segue aberta ([FR3](docs/studies/FR3/ficha.md)). Na
 queda de 2021 (2020T3 a 2021T4), pessoas pretas e pardas caem quase igual (14,1 e 13,9 p.p.). De ponta a ponta
 (2012T1 a 2026T2), a queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2) e não foi detectada entre pessoas
 pretas (−0,2 p.p.; IC −8,0 a 7,5): a diferença se forma fora de 2021, e a composição dos dois grupos mudou no período
-([R8.2.10](docs/studies/R8.2.10/ficha.md)). Por isso não há "data da igualdade" no
+([R8.2.10](docs/studies/R8.2.10/ficha.md)). Sem tendência detectada antes ou depois de 2021, não há "data da igualdade" no
 ritmo recente ([B6](docs/studies/B6/ficha.md)). Entre todos os adultos, o hiato sobe com o desemprego (+1,6 p.p. por
 ponto de desocupação, IC 0,8 a 2,4, descontada a tendência, com o erro amostral entre trimestres incluído;
-[B5](docs/studies/B5/ficha.md)). Cerca de 60% dessa associação vem da diferença de ocupação entre os grupos, e o resto
+[B5](docs/studies/B5/ficha.md)). Na decomposição em log, cerca de 60% dessa associação vem da diferença de ocupação entre os grupos, e o resto
 da renda de quem segue ocupado. A reclassificação racial existiu (mais pessoas se declaram
 pretas dentro das mesmas gerações, [B2](docs/studies/B2/ficha.md)). Com 0 a 3 p.p. de troca de classificação, a queda
 fica entre 8,6 e 9,9 p.p. se quem troca ganha como quem foi observado trocando, e entre 2,1 e 8,6 p.p. se ganha como a
@@ -339,8 +339,9 @@ linhas), Aprofundamentos e "Outras análises" — hiato por região, segregaçã
 ocupacional/setorial (Duncan), quebra estrutural, novas variáveis (informalidade,
 renda/hora, alfabetização, desalento, sobre-qualificação), Gini/Theil, hiato setor
 público×privado, decomposição Oaxaca-Blinder/RIF e a função quantil da renda em R$. A
-galeria narrada em [docs/ANALISE_FASE1.md](docs/ANALISE_FASE1.md) traz a leitura de cada
-gráfico exploratório, incluindo Preta vs. Parda separadas.
+galeria narrada em [docs/ANALISE_FASE1.md](docs/ANALISE_FASE1.md) (histórica, de outubro de 2026; as leituras
+vigentes estão neste README e nas fichas) traz a leitura de cada gráfico exploratório, incluindo Preta vs. Parda
+separadas.
 
 ## Escopo da Etapa 1
 

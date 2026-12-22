@@ -413,9 +413,12 @@ Regras de desenho:
 
 **Tabela de crescimento da renda** (`src/processing/tabela_crescimento.py` →
 [`tabela_crescimento_renda.xlsx`](tabela_crescimento_renda.xlsx) e `.csv`, 181 linhas): uma
-linha por folha de renda da árvore, renda Branca/Negra/Indígena em 2012 T1 e 2026 T2. Negra
-cresceu mais (em %) em 101 das 181 folhas, mas a diferença em R\$ aumentou em 92 — o hiato
-relativo cai enquanto a distância absoluta sobe.
+linha por folha de renda da árvore, renda Branca e Negra em 2012 T1 e 2026 T2 (sem Indígena desde 22/12/2026: a
+PNAD Contínua não é usada para renda indígena, C5/R8.2.9). A renda Negra cresceu mais (em %) que a Branca em 83 das
+181 folhas (64 ao contrário; 34 sem dado em 2012), e a diferença em R\$ aumentou em 81 — o hiato relativo pode cair
+enquanto a distância absoluta sobe. Os números antigos deste parágrafo ("101" e "92") e os do deck ("71", "56", "46",
+"92") não batiam com a tabela gerada (revisão independente de 22/12/2026, achado 4); o deck agora lê
+`tabela_crescimento.resumo()`.
 
 **Galeria narrada**: [ANALISE_FASE1.md](ANALISE_FASE1.md), com a leitura de cada gráfico
 exploratório, incluindo a família Preta vs. Parda.

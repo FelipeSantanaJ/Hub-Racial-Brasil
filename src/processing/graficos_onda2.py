@@ -145,7 +145,7 @@ def grafico_b6_projecao() -> None:
     f1 = lambda v: f"{v:+.1f}".replace(".", ",")  # noqa: E731
     ax.text(2040, h0 + 2, f"ritmo desde 2022: {f1(pb['ritmo_pp_ano'])} p.p./ano (IC {f1(pb['ritmo_ic_inferior'])} a "
             f"{f1(pb['ritmo_ic_superior'])}) — não cai", fontsize=8.5, color=g.TINTA_SECUNDARIA)
-    ax.text(2080, max(h0 + pa["ritmo_pp_ano"] * (2080 - t0), 0) + 2, "se continuar o ritmo de 2012–26 (−0,8 p.p./ano)",
+    ax.text(2080, max(h0 + pa["ritmo_pp_ano"] * (2080 - t0), 0) + 2, f"se continuar o ritmo de 2012–26 ({f1(pa['ritmo_pp_ano']).replace('-', '−')} p.p./ano)",
             fontsize=8.5, color=g.COR_NEGRA)
     ax.set_ylim(0, 110)
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")

@@ -101,8 +101,9 @@ paternidade" de renda para homens brancos (+5,8 lp) e não para negros (+0,9, n.
 - "Entre mulheres de 25 a 44 anos, ter filho de até 5 anos em casa está associado a 16 pontos a menos na chance de estar
   ocupada com renda para as negras e 14 para as brancas, comparando mulheres com a mesma idade, escolaridade e região."
   (associação, não efeito)
-- "Pais brancos com filhos pequenos ganham mais que homens brancos sem filhos pequenos; entre homens negros, não há
-  essa diferença."
+- "Pais brancos com filhos pequenos ganham mais que homens brancos sem filhos pequenos; entre homens negros, essa
+  diferença não foi detectada." (até 22/12/2026: "não há essa diferença"; trocado pela regra 9, já que q_ficha = 0,37
+  é não detecção; revisão independente, achado 10)
 
 ## 12. Afirmações proibidas
 

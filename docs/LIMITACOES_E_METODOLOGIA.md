@@ -409,8 +409,9 @@ tem os dois blocos.
   diferente da cadeia progressiva (que mostra o efeito MARGINAL de ocupação depois de
   idade+escolaridade já estarem no modelo), esta linha isola o efeito de ocupação sozinha.
   Resultado: hiato bruto 67,0% → 33,4% controlando só por ocupação (padronização direta);
-  40,4% de "% explicada" via Oaxaca-Blinder (p<0,001) — em ambos os métodos, ocupação sozinha
-  explica quase tanto quanto idade+escolaridade JUNTAS.
+  40,4% associados à ocupação via Oaxaca-Blinder (p<0,001) — em ambos os métodos, a ocupação sozinha
+  está associada a quase tanto do hiato quanto idade+escolaridade juntas (associação, não explicação: a ocupação é,
+  em boa parte, mediadora; revisão de 22/12/2026, achado 2).
 
 ## Nota técnica: tipos de variável no layout do IBGE
 

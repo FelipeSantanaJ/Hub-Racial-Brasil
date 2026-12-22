@@ -91,7 +91,8 @@ exceto_se = ["14,1[^.]{0,60}13,9"]
 # Desvio 82 (R2.3, achado A5): a ficha A proíbe "só 7% é racial"; a regra antiga não pegava "só ~7%".
 [[regra]]
 id = "theil_so_pct"
-padrao = '\bsó ~? ?\d+(,\d+)? ?% da desigualdade'
+# Revisão 22/12/2026, achado 3: a versão anterior não pegava "Só ~7% (6,96% em 2026 T2, …) da desigualdade".
+padrao = '\bsó ~? ?\d+(,\d+)? ?%( ?\([^)]{0,120}\))? da desigualdade'
 por_que = "Ficha A §12 e PLANO_DE_ANALISE A4: a parcela entre raças do Theil não é 'só' racial; dar T e L e o par de contexto."
 
 # Revisão independente 17/12/2026, achado 3: a soma das trocas no painel (R8.2.4) não mede deslocamento da população,
@@ -117,7 +118,8 @@ exceto_se = []
 
 [[regra]]
 id = "fragil_a_omitidas"
-padrao = "frágil a omitidas|não é robust[ao] a omitidas"
+# Revisão 22/12/2026, achado 3: a versão anterior não pegava "**não é robusta** a variáveis omitidas".
+padrao = "frágil a (variáveis )?omitidas|não é\\W{0,6}robust[ao]\\W{0,4}(a|às) (variáveis )?omitidas"
 por_que = "D1 (tarefa 3.2): a D1.4 foi calculada com mediadoras no modelo e não vale como sensibilidade a omitidas."
 exceto_se = []
 
@@ -151,4 +153,12 @@ exceto_se = ["(não|nada aqui) diz por que a diferença existe"]
 id = "topo10_saltou_61"
 padrao = "saltou de 37"
 por_que = "faseR_passo3 (achado 12): 61% usa rateio só em 2026; a comparação na mesma regra é 37% → 57%."
+exceto_se = []
+
+# Revisão independente 22/12/2026, achado 2/3: a voz ativa ("escolaridade explica mais da metade do hiato") escapava
+# das regras explicado_por_escolaridade e hiato_explicado_por.
+[[regra]]
+id = "mediadora_explica"
+padrao = "\\b(escolaridade|instrução|educação|ocupação)( sozinha| por si só| isolada)? explica(m|va)?\\b"
+por_que = "Regra 4 do MESTRE: instrução e ocupação são, em boa parte, mediadoras; dizer \"associado a\", não \"explica\"."
 exceto_se = []

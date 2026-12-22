@@ -32,6 +32,8 @@ N = _numeros_readme()
 L = _numeros_outras()
 O = _numeros_ondas()  # números das legendas de ONDAS (lidos das tabelas das figuras)
 _TOPO10_RATEIO = N['topo10_com_rateio']
+# arredonda (o split(',')[0] de antes truncava; revisão de 22/12/2026, achado 12)
+_TOPO10_SEM = str(round(float(N['topo10_sem_rateio'].replace(',', '.'))))
 
 REPO_ROOT = A.REPO_ROOT
 MANIFESTO = A.MANIFESTO
@@ -49,7 +51,7 @@ OUTRAS = [
     ("Decomposições antigas do hiato (comparação)",
      "Quanto se associa a idade, escolaridade e ocupação (especificação antiga; referência atual: D1).", [
         ("decomposicao_hiato_ocupacional.png", f"Padronização direta: {L['dec_bruto']}% bruto → {L['dec_escol']}% (+escolaridade) → {L['dec_ocup']}% (+ocupação, residual). Ocupação sozinha: {L['dec_so_ocup']}%."),
-        ("oaxaca_blinder_decomposicao.png", f"Especificação antiga (3 controles): resíduo +{L['ob_residuo']}%. A referência atual é o D1 (Onda 3): a parte não associada é ≈16% da renda média (10% em médias geométricas) e não mede discriminação."),
+        ("oaxaca_blinder_decomposicao.png", f"Especificação antiga (3 controles): resíduo +{L['ob_residuo']}%. A referência atual é o D1 (Onda 3): a parte não associada é ≈{L['d1_resid_ppml']}% da renda média ({L['d1_resid_log']}% em médias geométricas) e não mede discriminação."),
         ("oaxaca_blinder_quantis.png", "Especificação antiga: resíduo em U por quantil. No D1 (Onda 3) a ordem base × topo depende da banda: nem piso pegajoso nem teto de vidro afirmados."),
         ("renda_por_raca_ocupacao.png", "Dentro de CADA categoria ocupacional, Branca ganha mais que Negra."),
      ]),
@@ -77,7 +79,7 @@ OUTRAS = [
     ("Topo 10% — limiar DENTRO de cada raça (série histórica)",
      "Complementa a seção de topo 10% / base 10% / quartis (limiares Brasil / gênero / raça×gênero): aqui o P90 é calculado dentro de cada raça, 2012–2026.", [
         ("topo10_genero.png", "% de mulheres no topo 10% de cada raça."),
-        ("topo10_escolaridade.png", f"% com Superior completo no topo 10% — negros {N['topo10_2012_sem']}%→{N['topo10_sem_rateio'].split(',')[0]}% com a mesma regra de empate nos dois anos ({_TOPO10_RATEIO}% com o peso repartido), brancos {L['topo10_sup_branca_2026']}% (2012→2026)."),
+        ("topo10_escolaridade.png", f"% com Superior completo no topo 10% — negros {N['topo10_2012_sem']}%→{_TOPO10_SEM}% com a mesma regra de empate nos dois anos ({_TOPO10_RATEIO}% com o peso repartido), brancos {L['topo10_sup_branca_2026']}% (2012→2026)."),
         ("topo10_escolaridade_composicao.png", f"Distribuição pelos 7 níveis — o topo negro tem mais Médio completo ({L['topo10_medio_negra']}%) que o branco ({L['topo10_medio_branca']}%)."),
         ("topo10_faixa_etaria.png", "Composição por faixa etária do topo 10%."),
         ("topo10_geracao.png", "Composição por geração — topo negro pende a Millennial/Z; branco a Boomer/X."),
@@ -208,14 +210,18 @@ def slide_tabela_crescimento(prs, n):
     s = A._slide(prs)
     A._txt(s, Inches(0.8), Inches(0.9), Inches(11.7), Inches(1.0),
            "Tabela de crescimento da renda por raça (2012 T1 → 2026 T2)", 26, A.ACENTO, bold=True)
-    txt = ("Uma linha por folha de renda da árvore (181 linhas): renda média real Branca, Negra e Indígena "
-           "no primeiro e no último trimestre, % de crescimento de cada raça, e os hiatos em R$ "
-           "(Branca-Negra e Branca-Indígena) no início vs. no fim.\n\n"
+    # Contagens lidas da tabela gerada (revisão de 22/12/2026, achado 4: as antigas, digitadas, não batiam com ela).
+    from src.processing.tabela_crescimento import resumo
+    r = resumo()
+    txt = (f"Uma linha por folha de renda da árvore ({r['linhas']} linhas): renda média real Branca e Negra "
+           "no primeiro e no último trimestre, % de crescimento de cada raça, e o hiato Branca-Negra em R$ "
+           "no início vs. no fim (sem renda indígena: a PNAD Contínua não é usada para ela).\n\n"
            "Arquivo à parte (não cabe como slide legível):\n"
            "   •  docs/tabela_crescimento_renda.xlsx  (uma aba por item + aba 'Tudo')\n"
            "   •  docs/tabela_crescimento_renda.csv\n\n"
-           "Leitura geral: quem cresceu mais (em %) — Negra em 71 folhas, Indígena em 56, Branca em 46 — "
-           "mas a diferença Branca-Negra em R$ AUMENTOU em 92 das 181. O hiato relativo cai enquanto a "
+           f"Leitura geral: a renda Negra cresceu mais (em %) que a Branca em {r['negra_cresceu_mais']} folhas e "
+           f"menos em {r['branca_cresceu_mais']} (as demais não têm dado em 2012), mas a diferença Branca-Negra "
+           f"em R$ aumentou em {r['hiato_rs_subiu']} das {r['linhas']}. O hiato relativo pode cair enquanto a "
            "distância absoluta sobe.")
     A._txt(s, Inches(0.9), Inches(2.1), Inches(11.5), Inches(4.6), txt, 14, A.TINTA_SECUNDARIA)
     A._txt(s, Inches(0.55), Inches(7.16), Inches(9.0), Inches(0.3), A.FONTE_PADRAO, 8, A.TINTA_MUTED)

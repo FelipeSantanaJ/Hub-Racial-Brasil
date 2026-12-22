@@ -16,7 +16,7 @@ Status de todas as pautas: ⏳ não iniciada (produção a partir de C3, fev/202
 |---|---|---|---|
 | P01 | "Em 14 anos, o hiato de renda caiu. Quanto?" | Hiato Branca vs. Negra de ~76% para ~66% (2012-2026); os 58 trimestres são estatisticamente significativos | `docs/img/hiato_racial_percentual.png`, `renda_por_raca.png` |
 | P02 | "Mesmo diploma, mesmo salário?" | Superior completo: Branca R\$8.104 vs. Negra R\$5.701; diferença maior entre homens (~46%) que entre mulheres (~36%) | `renda_por_raca_escolaridade.png` |
-| P26 | "A renda negra cresceu mais. A distância diminuiu?" | Negra cresceu mais (em %) em 101 de 181 recortes, mas a diferença em R\$ aumentou em 92 | `docs/tabela_crescimento_renda.xlsx` |
+| P26 | "A renda negra cresceu mais. A distância diminuiu?" | Negra cresceu mais (em %) que a Branca em 83 de 181 recortes (64 ao contrário), mas a diferença em R\$ aumentou em 81 (corrigido em 22/12/2026; antes "101" e "92", que não batiam com a tabela) | `docs/tabela_crescimento_renda.xlsx` |
 | P19 | "Preta e Parda: a diferença dentro da população negra" | O hiato Preta vs. Parda mudou de sinal: hoje Preta ganha ~6% menos | `hiato_preta_parda_percentual.png` |
 
 ## Série "É cor ou é outra coisa?"

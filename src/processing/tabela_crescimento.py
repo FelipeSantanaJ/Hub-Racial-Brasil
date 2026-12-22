@@ -10,6 +10,10 @@ Saída: `docs/tabela_crescimento_renda.xlsx` (uma aba por item + aba "Tudo") e
 `docs/tabela_crescimento_renda.csv` (tudo junto). Não é slide — arquivo à parte
 (decisão de escopo, ver docs/PLANO.md).
 
+Sem renda indígena: a PNAD Contínua não é usada para renda indígena desde a Fase 8 (C5, ficha R8.2.9; o Censo 2022
+é a referência). Até 22/12/2026 a tabela trazia colunas de Indígena (revisão independente de 22/12/2026, achado 4).
+`resumo()` devolve as contagens citadas no deck, para que não sejam digitadas.
+
 Uso:
     python -m src.processing.tabela_crescimento
 """
@@ -58,13 +62,10 @@ def _linha(nome_item, recorte, df, filtro, sexo, ini, fim):
     d0, d1 = _corte(df, a0, t0, filtro, sexo), _corte(df, a1, t1, filtro, sexo)
     b0 = _wmean(d0[d0["raca_cor"] == "Branca"]); n0 = _wmean(d0[d0["raca_cor"].isin(["Preta", "Parda"])])
     b1 = _wmean(d1[d1["raca_cor"] == "Branca"]); n1 = _wmean(d1[d1["raca_cor"].isin(["Preta", "Parda"])])
-    i0 = _wmean(d0[d0["raca_cor"] == "Indígena"]); i1 = _wmean(d1[d1["raca_cor"] == "Indígena"])
-    cresc_b, cresc_n, cresc_i = _cresc(b0, b1), _cresc(n0, n1), _cresc(i0, i1)
+    cresc_b, cresc_n = _cresc(b0, b1), _cresc(n0, n1)
     hiato_rs0 = b0 - n0 if pd.notna(b0) and pd.notna(n0) else np.nan
     hiato_rs1 = b1 - n1 if pd.notna(b1) and pd.notna(n1) else np.nan
-    hiato_i_rs0 = b0 - i0 if pd.notna(b0) and pd.notna(i0) else np.nan
-    hiato_i_rs1 = b1 - i1 if pd.notna(b1) and pd.notna(i1) else np.nan
-    cresc_map = {"Branca": cresc_b, "Negra": cresc_n, "Indígena": cresc_i}
+    cresc_map = {"Branca": cresc_b, "Negra": cresc_n}
     validos = {k: v for k, v in cresc_map.items() if pd.notna(v)}
     cresceu_mais = max(validos, key=validos.get) if validos else "—"
     if pd.notna(hiato_rs0) and pd.notna(hiato_rs1):
@@ -75,14 +76,10 @@ def _linha(nome_item, recorte, df, filtro, sexo, ini, fim):
         "item": nome_item, "recorte": recorte,
         f"Branca {a0}T{t0}": b0, f"Branca {a1}T{t1}": b1, "cresc.% Branca": cresc_b,
         f"Negra {a0}T{t0}": n0, f"Negra {a1}T{t1}": n1, "cresc.% Negra": cresc_n,
-        f"Indígena {a0}T{t0}": i0, f"Indígena {a1}T{t1}": i1, "cresc.% Indígena": cresc_i,
         "cresceu mais": cresceu_mais,
         f"hiato B-N R$ {a0}T{t0}": hiato_rs0, f"hiato B-N R$ {a1}T{t1}": hiato_rs1, "hiato B-N R$": dif_rs,
-        f"hiato B-I R$ {a0}T{t0}": hiato_i_rs0, f"hiato B-I R$ {a1}T{t1}": hiato_i_rs1,
         f"hiato B-N % {a0}T{t0}": (100 * hiato_rs0 / n0 if n0 and pd.notna(hiato_rs0) else np.nan),
         f"hiato B-N % {a1}T{t1}": (100 * hiato_rs1 / n1 if n1 and pd.notna(hiato_rs1) else np.nan),
-        f"hiato B-I % {a0}T{t0}": (100 * hiato_i_rs0 / i0 if i0 and pd.notna(hiato_i_rs0) else np.nan),
-        f"hiato B-I % {a1}T{t1}": (100 * hiato_i_rs1 / i1 if i1 and pd.notna(hiato_i_rs1) else np.nan),
     }
 
 
@@ -124,6 +121,15 @@ def _leaves(dados):
                 L.append(("10. Raça × Gênero × Geração × Escolaridade",
                           f"{r} · {rg_rot[ge]} · {nv_rot[ni]}", rcg, {"geracao": ge, "nivel_instrucao": ni}, s))
     return L
+
+
+def resumo(caminho=CSV) -> dict[str, int]:
+    """Contagens da tabela gerada, lidas pelo slide do deck (`apresentacao_final.slide_tabela_crescimento`)."""
+    t = pd.read_csv(caminho, encoding="utf-8-sig")
+    cm = t["cresceu mais"].value_counts()
+    return {"linhas": int(len(t)), "negra_cresceu_mais": int(cm.get("Negra", 0)),
+            "branca_cresceu_mais": int(cm.get("Branca", 0)),
+            "hiato_rs_subiu": int((t["hiato B-N R$"] == "subiu").sum())}
 
 
 def main():

@@ -196,7 +196,7 @@ bruta 2,5; completa −1,1.
   horas (recomposição do mercado depois da pandemia) — leitura descritiva, sem IC ano a ano.
 - **H6 (fragilidade a omitidas):** ~~confirmada~~ **sem leitura válida (mediadoras; adendo 10B)**. Leitura original: confirmada pelo critério fixado: δ de Oster < 1. Uma variável omitida tão
   forte quanto o território eliminaria a parte não associada; uma tão forte quanto a instrução a reduziria de 0,094
-  para 0,058. Ou seja: a parte não associada (~9 lp, ~10% de renda) **não é robusta** a omitidas da mesma ordem das
+  para 0,058. Ou seja: a parte não associada (~9 lp, ~10% de renda) **não é robusta** a omitidas da mesma ordem das <!-- lint-ok: leitura original da H6, riscada e invalidada pelo adendo 10B (registro) -->
   observadas — nem para concluir que existe, nem que é zero.
 - **H5 (teto de vidro × piso pegajoso):** **nenhuma das duas é afirmada** — a ordem entre P90 e P10 da parte não
   associada inverte com a banda do kernel (critério pré-registrado: estável nas três bandas). O que é estável: a parte

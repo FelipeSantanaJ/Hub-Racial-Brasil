@@ -46,6 +46,12 @@ def _ids(tmp_path, cfg, texto):
         ("O hiato bruto caiu em 2022.", "caiu_em_2022"),
         ("A parte não associada é frágil a omitidas.", "fragil_a_omitidas"),
         ("Negra e Indígena desistem de procurar emprego.", "desalento_desistem"),
+        # Revisão independente de 22/12/2026, achado 3: frases reais de docs/ANALISE_FASE1.md que passavam no lint.
+        ("Só ~7% (6,96% em 2026 T2, com Amarela no total desde a Onda 1) da desigualdade TOTAL vem de diferença "
+         "entre raças.", "theil_so_pct"),
+        ("A parte não associada é 0,094 log-pontos e **não é robusta** a variáveis omitidas.", "fragil_a_omitidas"),
+        ("Idade sozinha quase não muda nada. Escolaridade explica mais da metade do hiato.", "mediadora_explica"),
+        ("A ocupação sozinha explica quase tanto quanto idade e escolaridade juntas.", "mediadora_explica"),
     ],
 )
 def test_detecta(tmp_path, cfg, frase, regra):
