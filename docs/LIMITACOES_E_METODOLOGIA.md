@@ -578,12 +578,17 @@ hiato regional, topo10/quartis) pros pares Branca-Indígena e Preta-Parda:
   consistência de sinal primeiro) vale a pena ter em mente em qualquer métrica futura que
   combine nível + tendência.
 
-## Primeira identificação causal: Leis de Cotas como variação exógena
+## Leis de Cotas como variação exógena (desenho exploratório)
+
+> **Atualização (22/12/2026, revisão independente 4, achado 1).** Esta seção e a seguinte são de 12/10/2026. Os
+> números vigentes, sempre com o p ajustado por Benjamini-Hochberg na mesma frase, estão em
+> [ANALISE_CAUSAL_COTAS.md](ANALISE_CAUSAL_COTAS.md): nenhum teste de DiD do Desenho B sobrevive ao FDR. Não afirmar
+> efeito das cotas a partir deste texto.
 
 Ver [ANALISE_CAUSAL_COTAS.md](ANALISE_CAUSAL_COTAS.md) pro desenho completo e os
 resultados. Diferente de todo o resto do projeto (descritivo/correlacional, mesmo quando
-estatisticamente rigoroso), esta é a primeira tentativa de identificação CAUSAL — as
-limitações abaixo são específicas dela.
+estatisticamente rigoroso), esta é a primeira tentativa de um desenho causal, que ficou
+exploratória — as limitações abaixo são específicas dela.
 
 - **RDD não é possível com este dado.** A PNAD Contínua não tem nota de vestibular nem
   identifica instituição de ensino — o desenho de regressão descontínua que a literatura
@@ -628,11 +633,10 @@ limitações abaixo são específicas dela.
   de administração pública, mas também não separa esfera de governo — não existe uma
   variável já extraída que resolva isso; registrado como limitação real, não contornado
   com uma aproximação que os dados não sustentam.
-- **Sem correção de múltiplas comparações**, mesma limitação já documentada acima pro
-  resto do projeto — especialmente relevante aqui porque o Desenho B produziu só UM
-  resultado significativo (o hiato de renda dentro do setor público, p=0,041) entre
-  vários testes (2 outcomes × várias raças/especificações) — um p isolado perto de 0,05
-  entre vários testes pede mais cautela do que um p ordens de grandeza menor teria.
+- **Múltiplas comparações**: a primeira versão não corrigia. Desde a auditoria Rodada 2 (E9) o
+  Desenho B aplica Benjamini-Hochberg, e o único resultado com p nominal baixo (o hiato de
+  renda dentro do setor público) não sobrevive ao ajuste — valores em
+  [ANALISE_CAUSAL_COTAS.md](ANALISE_CAUSAL_COTAS.md), seção 2.
 
 ## Heterogeneidade geográfica na identificação causal
 
@@ -652,16 +656,13 @@ Ver seção 3 de [ANALISE_CAUSAL_COTAS.md](ANALISE_CAUSAL_COTAS.md) pro detalhe 
   — testado como Norte vs. Resto do Brasil (2 categorias, não 5) e só Urbana; Indígena no
   Distrito Federal não roda de jeito nenhum (n mínimo 1 por trimestre) — nem tentado.
 - **Identificação falha em pontos geográficos específicos que o nível nacional não
-  revelava**: tendências paralelas pré-lei REJEITADAS (p<0,05) em Negra-Região Norte e
-  Negra-área Rural (Desenho A); Negra-Nordeste, Parda-Nordeste, Parda-Sul (participação,
-  Desenho B); Negra-Norte (hiato de renda, Desenho B, p=0,049, no limite). Reportado como
-  está — "identificação não se sustenta aqui" nesses pontos específicos, mesmo o
-  agregado nacional passando no mesmo teste.
+  revelava**: tendências paralelas pré-lei rejeitadas (p<0,05) em alguns estratos dos dois
+  desenhos (lista e valores vigentes em [ANALISE_CAUSAL_COTAS.md](ANALISE_CAUSAL_COTAS.md),
+  seção 3). Reportado como está — "identificação não se sustenta aqui" nesses pontos.
 - **A hipótese do Distrito Federal (usá-lo como aproximação de "federal puro" pra
-  contornar parcialmente a limitação de esfera de governo) NÃO se confirmou** — o efeito
-  no DF saiu praticamente zero (hiato de renda p=0,89), enquanto Centro-Oeste como região
-  INTEIRA (que contém o DF) mostrou o efeito mais forte e mais bem-identificado de toda a
-  análise (+5,6%, p=0,030, tendências paralelas sustentadas com folga). Como o efeito
-  regional parece vir dos outros 3 estados do Centro-Oeste, não do DF, esse teste não
-  resolveu a limitação de esfera de governo — documentado como um resultado real e
-  contraintuitivo, não escondido por não confirmar a hipótese que motivou o teste.
+  contornar parcialmente a limitação de esfera de governo) NÃO se confirmou** — o
+  coeficiente no DF saiu praticamente zero, e o do Centro-Oeste inteiro (que contém o DF)
+  teve p nominal baixo que não sobrevive ao ajuste de Benjamini-Hochberg (valores em
+  [ANALISE_CAUSAL_COTAS.md](ANALISE_CAUSAL_COTAS.md), seção 3). Não é efeito regional
+  detectado, e o teste não resolveu a limitação de esfera de governo — documentado, não
+  escondido por não confirmar a hipótese que motivou o teste.

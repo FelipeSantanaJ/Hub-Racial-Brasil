@@ -352,9 +352,18 @@ def _emit_hs_recorte(f, hia, combo, ramo, rot, titulo_base, arq_base, rot_titulo
                         f"Hiato de renda Branca vs. {cmp_} — {rot} — 2012–2026 (Welch)."))
 
 
+# Nome legível (com acento) das dimensões nos títulos; antes saía do nome da coluna
+# (revisão independente 4, achado 4: "nivel instrucao", "faixa etaria", "geracao").
+ROTULO_DIM = {"nivel_instrucao": "nível de instrução", "faixa_etaria": "faixa etária", "geracao": "geração"}
+
+
+def _rotulo_dim(dim: str) -> str:
+    return ROTULO_DIM.get(dim, dim.replace("_", " "))
+
+
 def _emit_hs_comb(f, hia, combo, dim, cats, cores_cat, ramo, titulo_base, arq_base, **cell):
     """2 folhas: série combinada (uma linha por categoria) vs. Negra e vs. Indígena."""
-    dnome = dim.replace("_", " ")
+    dnome = _rotulo_dim(dim)
     for cmp_, sl, _cor in CMP:
         piv = _hiato_serie_cat(hia, combo, dim, cats, cmp_, suavizar=(cmp_ == "Indígena"), **cell)
         nome = f"{arq_base}_{sl}.png"
@@ -367,7 +376,7 @@ def _emit_hs_comb(f, hia, combo, dim, cats, cores_cat, ramo, titulo_base, arq_ba
 
 def _emit_hsnap(f, hia, combo, dim, cats, ramo, titulo_base, arq_base, qq, **cell):
     """2 folhas: snapshot do hiato (barras por categoria) vs. Negra e vs. Indígena."""
-    dnome = dim.replace("_", " ") if dim else ""
+    dnome = _rotulo_dim(dim) if dim else ""
     for cmp_, sl, cor in CMP:
         por_cat = {rot: _hiato_snap_1(hia, combo, cmp_, **({dim: c} if dim else {}), **cell)
                    for c, rot, _ in cats}
@@ -384,7 +393,7 @@ def _emit_valor_comb_split(f, df, dim, cats, cores_cat, ramo, titulo_base, arq_b
     """N folhas (uma por raça): série de renda com uma linha por categoria de `dim`,
     dentro de cada raça. Substitui o gráfico de 3 painéis (Branca|Negra|Indígena) por
     3 slides — um por raça — pra dar espaço a cada painel."""
-    dnome = dim.replace("_", " ")
+    dnome = _rotulo_dim(dim)
     for raca in RACAS_VALOR:
         cols = {rot: g._serie_por_raca(df, [raca], filtro_extra={dim: c}, sexo=sexo,
                                        suavizar={"Indígena"} if raca == "Indígena" else None)[raca]
@@ -466,12 +475,12 @@ def construir(itens: set, dados: dict) -> list[dict]:
             f.append(_folha("valor_serie", "—", rot, f"Renda média real por raça — {rot} — Brasil",
                             NOTA_SERIE, f"arv_{pref}_{slug}_serie.png",
                             f"Renda média real por raça — {rot} — série histórica."))
-        _emit_hs_comb(f, hia, dim, dim, cats, cc, "—", f"Hiato de renda por {dim.replace('_', ' ')}",
+        _emit_hs_comb(f, hia, dim, dim, cats, cc, "—", f"Hiato de renda por {_rotulo_dim(dim)}",
                       f"arv_{pref}_hiato_comb_serie")
         for c, rot, slug in cats:
             _emit_hs_recorte(f, hia, dim, "—", rot, "Hiato de renda",
                              f"arv_{pref}_{slug}_hiato_serie", **{dim: c})
-        _emit_hsnap(f, hia, dim, dim, cats, "—", f"Hiato de renda por {dim.replace('_', ' ')}",
+        _emit_hsnap(f, hia, dim, dim, cats, "—", f"Hiato de renda por {_rotulo_dim(dim)}",
                     f"arv_{pref}_hiato_snapshot", qq)
         secoes.append({"item": item, "titulo": titulo, "folhas": f})
 
@@ -499,12 +508,12 @@ def construir(itens: set, dados: dict) -> list[dict]:
                                 f"Renda média real por raça — {rs}, {rot} — Brasil",
                                 NOTA_SERIE, f"arv_{pref}_{rs.lower()}_{slug}_serie.png",
                                 f"Renda média real por raça — {rs}, {rot} — série histórica."))
-            _emit_hs_comb(f, hia, combo, dim, cats, cc, rs, f"Hiato por {dim.replace('_', ' ')} — {rs}",
+            _emit_hs_comb(f, hia, combo, dim, cats, cc, rs, f"Hiato por {_rotulo_dim(dim)} — {rs}",
                           f"arv_{pref}_{rs.lower()}_hiato_comb_serie", sexo=sexo)
             for c, rot, slug in cats:
                 _emit_hs_recorte(f, hia, combo, rs, f"{rs} · {rot}", "Hiato de renda",
                                  f"arv_{pref}_{rs.lower()}_{slug}_hiato_serie", sexo=sexo, **{dim: c})
-            _emit_hsnap(f, hia, combo, dim, cats, rs, f"Hiato por {dim.replace('_', ' ')} — {rs}",
+            _emit_hsnap(f, hia, combo, dim, cats, rs, f"Hiato por {_rotulo_dim(dim)} — {rs}",
                         f"arv_{pref}_{rs.lower()}_hiato_snapshot", qq, sexo=sexo)
         secoes.append({"item": item, "titulo": titulo, "folhas": f})
 
@@ -548,11 +557,11 @@ def construir(itens: set, dados: dict) -> list[dict]:
                     sub = sub[sub["trimestre"] == sub["trimestre"].max()]
                 _fig_hiato_heatmap(sub, dim2, "nivel_instrucao", f"arv_{pref}_{rs.lower()}_hiato_{slc}.png")
                 f.append(_folha("hiato_snapshot", rs,
-                                f"{rs} · hiato vs. {cmp_} · {dim2.replace('_', ' ')} × escolaridade",
-                                f"Hiato Branca vs. {cmp_} — {rs}: {dim2.replace('_', ' ')} × escolaridade — Brasil",
+                                f"{rs} · hiato vs. {cmp_} · {_rotulo_dim(dim2)} × escolaridade",
+                                f"Hiato Branca vs. {cmp_} — {rs}: {_rotulo_dim(dim2)} × escolaridade — Brasil",
                                 f"{SUB_HSNAP} · {qq} · só {rs.lower()}",
                                 f"arv_{pref}_{rs.lower()}_hiato_{slc}.png",
-                                f"Hiato Branca vs. {cmp_} por {dim2.replace('_', ' ')} e escolaridade, só {rs.lower()} — {qq}."))
+                                f"Hiato Branca vs. {cmp_} por {_rotulo_dim(dim2)} e escolaridade, só {rs.lower()} — {qq}."))
         secoes.append({"item": item, "titulo": titulo, "folhas": f})
 
     # ------- 11. Raça × Geração × Escolaridade (AMBOS os gêneros) ---------

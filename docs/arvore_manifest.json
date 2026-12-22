@@ -358,7 +358,7 @@
           "titulo": "Renda média real — Branca — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_faixa_comb_serie_branca.png",
-          "legenda": "Renda média real por faixa etaria — Branca — série histórica."
+          "legenda": "Renda média real por faixa etária — Branca — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -367,7 +367,7 @@
           "titulo": "Renda média real — Negra — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_faixa_comb_serie_negra.png",
-          "legenda": "Renda média real por faixa etaria — Negra — série histórica."
+          "legenda": "Renda média real por faixa etária — Negra — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -408,11 +408,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "—",
-          "sub": "Combinada · hiato por faixa etaria · vs. Negra",
-          "titulo": "Hiato de renda por faixa etaria — Branca vs. Negra — Brasil",
+          "sub": "Combinada · hiato por faixa etária · vs. Negra",
+          "titulo": "Hiato de renda por faixa etária — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_faixa_hiato_comb_serie_ne.png",
-          "legenda": "Hiato de renda Branca vs. Negra por faixa etaria — 2012–2026 (Welch)."
+          "legenda": "Hiato de renda Branca vs. Negra por faixa etária — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -453,11 +453,11 @@
         {
           "tipo": "hiato_snapshot",
           "ramo": "—",
-          "sub": "Snapshot · hiato por faixa etaria · vs. Negra",
-          "titulo": "Hiato de renda por faixa etaria — Branca vs. Negra — Brasil",
+          "sub": "Snapshot · hiato por faixa etária · vs. Negra",
+          "titulo": "Hiato de renda por faixa etária — Branca vs. Negra — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
           "arquivo": "arv_faixa_hiato_snapshot_ne.png",
-          "legenda": "Hiato Branca vs. Negra por faixa etaria — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por faixa etária — 2º tri. 2026."
         }
       ]
     },
@@ -472,7 +472,7 @@
           "titulo": "Renda média real — Branca — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_geracao_comb_serie_branca.png",
-          "legenda": "Renda média real por geracao — Branca — série histórica."
+          "legenda": "Renda média real por geração — Branca — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -481,7 +481,7 @@
           "titulo": "Renda média real — Negra — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_geracao_comb_serie_negra.png",
-          "legenda": "Renda média real por geracao — Negra — série histórica."
+          "legenda": "Renda média real por geração — Negra — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -522,11 +522,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "—",
-          "sub": "Combinada · hiato por geracao · vs. Negra",
-          "titulo": "Hiato de renda por geracao — Branca vs. Negra — Brasil",
+          "sub": "Combinada · hiato por geração · vs. Negra",
+          "titulo": "Hiato de renda por geração — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_geracao_hiato_comb_serie_ne.png",
-          "legenda": "Hiato de renda Branca vs. Negra por geracao — 2012–2026 (Welch)."
+          "legenda": "Hiato de renda Branca vs. Negra por geração — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -567,11 +567,11 @@
         {
           "tipo": "hiato_snapshot",
           "ramo": "—",
-          "sub": "Snapshot · hiato por geracao · vs. Negra",
-          "titulo": "Hiato de renda por geracao — Branca vs. Negra — Brasil",
+          "sub": "Snapshot · hiato por geração · vs. Negra",
+          "titulo": "Hiato de renda por geração — Branca vs. Negra — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
           "arquivo": "arv_geracao_hiato_snapshot_ne.png",
-          "legenda": "Hiato Branca vs. Negra por geracao — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por geração — 2º tri. 2026."
         }
       ]
     },
@@ -586,7 +586,7 @@
           "titulo": "Renda média real — Branca — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_escol_comb_serie_branca.png",
-          "legenda": "Renda média real por nivel instrucao — Branca — série histórica."
+          "legenda": "Renda média real por nível de instrução — Branca — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -595,7 +595,7 @@
           "titulo": "Renda média real — Negra — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_escol_comb_serie_negra.png",
-          "legenda": "Renda média real por nivel instrucao — Negra — série histórica."
+          "legenda": "Renda média real por nível de instrução — Negra — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -663,11 +663,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "—",
-          "sub": "Combinada · hiato por nivel instrucao · vs. Negra",
-          "titulo": "Hiato de renda por nivel instrucao — Branca vs. Negra — Brasil",
+          "sub": "Combinada · hiato por nível de instrução · vs. Negra",
+          "titulo": "Hiato de renda por nível de instrução — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_escol_hiato_comb_serie_ne.png",
-          "legenda": "Hiato de renda Branca vs. Negra por nivel instrucao — 2012–2026 (Welch)."
+          "legenda": "Hiato de renda Branca vs. Negra por nível de instrução — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -735,11 +735,11 @@
         {
           "tipo": "hiato_snapshot",
           "ramo": "—",
-          "sub": "Snapshot · hiato por nivel instrucao · vs. Negra",
-          "titulo": "Hiato de renda por nivel instrucao — Branca vs. Negra — Brasil",
+          "sub": "Snapshot · hiato por nível de instrução · vs. Negra",
+          "titulo": "Hiato de renda por nível de instrução — Branca vs. Negra — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
           "arquivo": "arv_escol_hiato_snapshot_ne.png",
-          "legenda": "Hiato Branca vs. Negra por nivel instrucao — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por nível de instrução — 2º tri. 2026."
         }
       ]
     },
@@ -754,7 +754,7 @@
           "titulo": "Renda média real — Mulheres — Branca — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_gfx_mulheres_comb_serie_branca.png",
-          "legenda": "Renda média real por faixa etaria — Branca — Mulheres — série histórica."
+          "legenda": "Renda média real por faixa etária — Branca — Mulheres — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -763,7 +763,7 @@
           "titulo": "Renda média real — Mulheres — Negra — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_gfx_mulheres_comb_serie_negra.png",
-          "legenda": "Renda média real por faixa etaria — Negra — Mulheres — série histórica."
+          "legenda": "Renda média real por faixa etária — Negra — Mulheres — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -804,11 +804,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Mulheres",
-          "sub": "Mulheres · hiato por faixa etaria · vs. Negra",
-          "titulo": "Hiato por faixa etaria — Mulheres — Branca vs. Negra — Brasil",
+          "sub": "Mulheres · hiato por faixa etária · vs. Negra",
+          "titulo": "Hiato por faixa etária — Mulheres — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfx_mulheres_hiato_comb_serie_ne.png",
-          "legenda": "Hiato de renda Branca vs. Negra por faixa etaria — 2012–2026 (Welch)."
+          "legenda": "Hiato de renda Branca vs. Negra por faixa etária — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -849,11 +849,11 @@
         {
           "tipo": "hiato_snapshot",
           "ramo": "Mulheres",
-          "sub": "Mulheres · hiato por faixa etaria · vs. Negra",
-          "titulo": "Hiato por faixa etaria — Mulheres — Branca vs. Negra — Brasil",
+          "sub": "Mulheres · hiato por faixa etária · vs. Negra",
+          "titulo": "Hiato por faixa etária — Mulheres — Branca vs. Negra — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_gfx_mulheres_hiato_snapshot_ne.png",
-          "legenda": "Hiato Branca vs. Negra por faixa etaria — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por faixa etária — 2º tri. 2026."
         },
         {
           "tipo": "valor_serie",
@@ -862,7 +862,7 @@
           "titulo": "Renda média real — Homens — Branca — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_gfx_homens_comb_serie_branca.png",
-          "legenda": "Renda média real por faixa etaria — Branca — Homens — série histórica."
+          "legenda": "Renda média real por faixa etária — Branca — Homens — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -871,7 +871,7 @@
           "titulo": "Renda média real — Homens — Negra — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_gfx_homens_comb_serie_negra.png",
-          "legenda": "Renda média real por faixa etaria — Negra — Homens — série histórica."
+          "legenda": "Renda média real por faixa etária — Negra — Homens — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -912,11 +912,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Homens",
-          "sub": "Homens · hiato por faixa etaria · vs. Negra",
-          "titulo": "Hiato por faixa etaria — Homens — Branca vs. Negra — Brasil",
+          "sub": "Homens · hiato por faixa etária · vs. Negra",
+          "titulo": "Hiato por faixa etária — Homens — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gfx_homens_hiato_comb_serie_ne.png",
-          "legenda": "Hiato de renda Branca vs. Negra por faixa etaria — 2012–2026 (Welch)."
+          "legenda": "Hiato de renda Branca vs. Negra por faixa etária — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -957,11 +957,11 @@
         {
           "tipo": "hiato_snapshot",
           "ramo": "Homens",
-          "sub": "Homens · hiato por faixa etaria · vs. Negra",
-          "titulo": "Hiato por faixa etaria — Homens — Branca vs. Negra — Brasil",
+          "sub": "Homens · hiato por faixa etária · vs. Negra",
+          "titulo": "Hiato por faixa etária — Homens — Branca vs. Negra — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_gfx_homens_hiato_snapshot_ne.png",
-          "legenda": "Hiato Branca vs. Negra por faixa etaria — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por faixa etária — 2º tri. 2026."
         }
       ]
     },
@@ -976,7 +976,7 @@
           "titulo": "Renda média real — Mulheres — Branca — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_gge_mulheres_comb_serie_branca.png",
-          "legenda": "Renda média real por geracao — Branca — Mulheres — série histórica."
+          "legenda": "Renda média real por geração — Branca — Mulheres — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -985,7 +985,7 @@
           "titulo": "Renda média real — Mulheres — Negra — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_gge_mulheres_comb_serie_negra.png",
-          "legenda": "Renda média real por geracao — Negra — Mulheres — série histórica."
+          "legenda": "Renda média real por geração — Negra — Mulheres — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -1026,11 +1026,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Mulheres",
-          "sub": "Mulheres · hiato por geracao · vs. Negra",
-          "titulo": "Hiato por geracao — Mulheres — Branca vs. Negra — Brasil",
+          "sub": "Mulheres · hiato por geração · vs. Negra",
+          "titulo": "Hiato por geração — Mulheres — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge_mulheres_hiato_comb_serie_ne.png",
-          "legenda": "Hiato de renda Branca vs. Negra por geracao — 2012–2026 (Welch)."
+          "legenda": "Hiato de renda Branca vs. Negra por geração — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1071,11 +1071,11 @@
         {
           "tipo": "hiato_snapshot",
           "ramo": "Mulheres",
-          "sub": "Mulheres · hiato por geracao · vs. Negra",
-          "titulo": "Hiato por geracao — Mulheres — Branca vs. Negra — Brasil",
+          "sub": "Mulheres · hiato por geração · vs. Negra",
+          "titulo": "Hiato por geração — Mulheres — Branca vs. Negra — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_gge_mulheres_hiato_snapshot_ne.png",
-          "legenda": "Hiato Branca vs. Negra por geracao — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por geração — 2º tri. 2026."
         },
         {
           "tipo": "valor_serie",
@@ -1084,7 +1084,7 @@
           "titulo": "Renda média real — Homens — Branca — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_gge_homens_comb_serie_branca.png",
-          "legenda": "Renda média real por geracao — Branca — Homens — série histórica."
+          "legenda": "Renda média real por geração — Branca — Homens — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -1093,7 +1093,7 @@
           "titulo": "Renda média real — Homens — Negra — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_gge_homens_comb_serie_negra.png",
-          "legenda": "Renda média real por geracao — Negra — Homens — série histórica."
+          "legenda": "Renda média real por geração — Negra — Homens — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -1134,11 +1134,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Homens",
-          "sub": "Homens · hiato por geracao · vs. Negra",
-          "titulo": "Hiato por geracao — Homens — Branca vs. Negra — Brasil",
+          "sub": "Homens · hiato por geração · vs. Negra",
+          "titulo": "Hiato por geração — Homens — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_gge_homens_hiato_comb_serie_ne.png",
-          "legenda": "Hiato de renda Branca vs. Negra por geracao — 2012–2026 (Welch)."
+          "legenda": "Hiato de renda Branca vs. Negra por geração — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1179,11 +1179,11 @@
         {
           "tipo": "hiato_snapshot",
           "ramo": "Homens",
-          "sub": "Homens · hiato por geracao · vs. Negra",
-          "titulo": "Hiato por geracao — Homens — Branca vs. Negra — Brasil",
+          "sub": "Homens · hiato por geração · vs. Negra",
+          "titulo": "Hiato por geração — Homens — Branca vs. Negra — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_gge_homens_hiato_snapshot_ne.png",
-          "legenda": "Hiato Branca vs. Negra por geracao — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por geração — 2º tri. 2026."
         }
       ]
     },
@@ -1198,7 +1198,7 @@
           "titulo": "Renda média real — Mulheres — Branca — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_ges_mulheres_comb_serie_branca.png",
-          "legenda": "Renda média real por nivel instrucao — Branca — Mulheres — série histórica."
+          "legenda": "Renda média real por nível de instrução — Branca — Mulheres — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -1207,7 +1207,7 @@
           "titulo": "Renda média real — Mulheres — Negra — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_ges_mulheres_comb_serie_negra.png",
-          "legenda": "Renda média real por nivel instrucao — Negra — Mulheres — série histórica."
+          "legenda": "Renda média real por nível de instrução — Negra — Mulheres — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -1275,11 +1275,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Mulheres",
-          "sub": "Mulheres · hiato por nivel instrucao · vs. Negra",
-          "titulo": "Hiato por nivel instrucao — Mulheres — Branca vs. Negra — Brasil",
+          "sub": "Mulheres · hiato por nível de instrução · vs. Negra",
+          "titulo": "Hiato por nível de instrução — Mulheres — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_ges_mulheres_hiato_comb_serie_ne.png",
-          "legenda": "Hiato de renda Branca vs. Negra por nivel instrucao — 2012–2026 (Welch)."
+          "legenda": "Hiato de renda Branca vs. Negra por nível de instrução — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1347,11 +1347,11 @@
         {
           "tipo": "hiato_snapshot",
           "ramo": "Mulheres",
-          "sub": "Mulheres · hiato por nivel instrucao · vs. Negra",
-          "titulo": "Hiato por nivel instrucao — Mulheres — Branca vs. Negra — Brasil",
+          "sub": "Mulheres · hiato por nível de instrução · vs. Negra",
+          "titulo": "Hiato por nível de instrução — Mulheres — Branca vs. Negra — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_ges_mulheres_hiato_snapshot_ne.png",
-          "legenda": "Hiato Branca vs. Negra por nivel instrucao — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por nível de instrução — 2º tri. 2026."
         },
         {
           "tipo": "valor_serie",
@@ -1360,7 +1360,7 @@
           "titulo": "Renda média real — Homens — Branca — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_ges_homens_comb_serie_branca.png",
-          "legenda": "Renda média real por nivel instrucao — Branca — Homens — série histórica."
+          "legenda": "Renda média real por nível de instrução — Branca — Homens — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -1369,7 +1369,7 @@
           "titulo": "Renda média real — Homens — Negra — Brasil",
           "subtitulo": "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026",
           "arquivo": "arv_ges_homens_comb_serie_negra.png",
-          "legenda": "Renda média real por nivel instrucao — Negra — Homens — série histórica."
+          "legenda": "Renda média real por nível de instrução — Negra — Homens — série histórica."
         },
         {
           "tipo": "valor_serie",
@@ -1437,11 +1437,11 @@
         {
           "tipo": "hiato_serie",
           "ramo": "Homens",
-          "sub": "Homens · hiato por nivel instrucao · vs. Negra",
-          "titulo": "Hiato por nivel instrucao — Homens — Branca vs. Negra — Brasil",
+          "sub": "Homens · hiato por nível de instrução · vs. Negra",
+          "titulo": "Hiato por nível de instrução — Homens — Branca vs. Negra — Brasil",
           "subtitulo": "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre",
           "arquivo": "arv_ges_homens_hiato_comb_serie_ne.png",
-          "legenda": "Hiato de renda Branca vs. Negra por nivel instrucao — 2012–2026 (Welch)."
+          "legenda": "Hiato de renda Branca vs. Negra por nível de instrução — 2012–2026 (Welch)."
         },
         {
           "tipo": "hiato_serie",
@@ -1509,11 +1509,11 @@
         {
           "tipo": "hiato_snapshot",
           "ramo": "Homens",
-          "sub": "Homens · hiato por nivel instrucao · vs. Negra",
-          "titulo": "Hiato por nivel instrucao — Homens — Branca vs. Negra — Brasil",
+          "sub": "Homens · hiato por nível de instrução · vs. Negra",
+          "titulo": "Hiato por nível de instrução — Homens — Branca vs. Negra — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_ges_homens_hiato_snapshot_ne.png",
-          "legenda": "Hiato Branca vs. Negra por nivel instrucao — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por nível de instrução — 2º tri. 2026."
         }
       ]
     },
@@ -2514,20 +2514,20 @@
         {
           "tipo": "hiato_snapshot",
           "ramo": "Mulheres",
-          "sub": "Mulheres · hiato vs. Negra · faixa etaria × escolaridade",
-          "titulo": "Hiato Branca vs. Negra — Mulheres: faixa etaria × escolaridade — Brasil",
+          "sub": "Mulheres · hiato vs. Negra · faixa etária × escolaridade",
+          "titulo": "Hiato Branca vs. Negra — Mulheres: faixa etária × escolaridade — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_gfe_mulheres_hiato_ne.png",
-          "legenda": "Hiato Branca vs. Negra por faixa etaria e escolaridade, só mulheres — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por faixa etária e escolaridade, só mulheres — 2º tri. 2026."
         },
         {
           "tipo": "hiato_snapshot",
           "ramo": "Homens",
-          "sub": "Homens · hiato vs. Negra · faixa etaria × escolaridade",
-          "titulo": "Hiato Branca vs. Negra — Homens: faixa etaria × escolaridade — Brasil",
+          "sub": "Homens · hiato vs. Negra · faixa etária × escolaridade",
+          "titulo": "Hiato Branca vs. Negra — Homens: faixa etária × escolaridade — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_gfe_homens_hiato_ne.png",
-          "legenda": "Hiato Branca vs. Negra por faixa etaria e escolaridade, só homens — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por faixa etária e escolaridade, só homens — 2º tri. 2026."
         }
       ]
     },
@@ -3528,20 +3528,20 @@
         {
           "tipo": "hiato_snapshot",
           "ramo": "Mulheres",
-          "sub": "Mulheres · hiato vs. Negra · geracao × escolaridade",
-          "titulo": "Hiato Branca vs. Negra — Mulheres: geracao × escolaridade — Brasil",
+          "sub": "Mulheres · hiato vs. Negra · geração × escolaridade",
+          "titulo": "Hiato Branca vs. Negra — Mulheres: geração × escolaridade — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_gge2_mulheres_hiato_ne.png",
-          "legenda": "Hiato Branca vs. Negra por geracao e escolaridade, só mulheres — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por geração e escolaridade, só mulheres — 2º tri. 2026."
         },
         {
           "tipo": "hiato_snapshot",
           "ramo": "Homens",
-          "sub": "Homens · hiato vs. Negra · geracao × escolaridade",
-          "titulo": "Hiato Branca vs. Negra — Homens: geracao × escolaridade — Brasil",
+          "sub": "Homens · hiato vs. Negra · geração × escolaridade",
+          "titulo": "Hiato Branca vs. Negra — Homens: geração × escolaridade — Brasil",
           "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_gge2_homens_hiato_ne.png",
-          "legenda": "Hiato Branca vs. Negra por geracao e escolaridade, só homens — 2º tri. 2026."
+          "legenda": "Hiato Branca vs. Negra por geração e escolaridade, só homens — 2º tri. 2026."
         }
       ]
     },

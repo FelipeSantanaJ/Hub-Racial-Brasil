@@ -2,6 +2,9 @@
 > é gerida **fora deste repositório**. Este arquivo é mantido só como histórico: não é o plano
 > vigente, e datas, pautas e números aqui podem estar desatualizados. Números de análise valem
 > só depois de conferidos contra `data/processed` (ver `docs/auditoria/`).
+>
+> **Pautas superadas (22/12/2026):** P03, P04, P15, P20 e P25 estão riscadas em [PAUTAS.md](PAUTAS.md), com a
+> referência atual ao lado; os títulos de P04 e P15 abaixo não valem mais (revisão independente 4, achado 5).
 
 # Calendário de postagens — 2027
 
@@ -69,7 +72,7 @@ Pautas (IDs P, M e F) em [PAUTAS.md](PAUTAS.md).
 | 17 | 13/07 | 16/07 | P16 — "Dupla desvantagem: raça + gênero" | |
 | 18 | 20/07 | 23/07 | P18 — "Topo e base, por raça e gênero" | **Dom 25/07**: card Mulher Negra Latino-Americana e Caribenha |
 | 19 | 27/07 | 30/07 | P22 — "O caso da mulher indígena" | |
-| 20 | 03/08 | 06/08 | P04 — "Piso pegajoso e teto de vidro" | **Seg 09/08**: card Dia Internacional dos Povos Indígenas |
+| 20 | 03/08 | 06/08 | P04 — ~~"Piso pegajoso e teto de vidro"~~ (superada; ver PAUTAS) | **Seg 09/08**: card Dia Internacional dos Povos Indígenas |
 | 21 | 10/08 | 13/08 | P05 — "R\$3.000 por mês: meio ou topo?" | |
 | 22 | 17/08 | 20/08 | P06 — "Quem está no topo 10%?" | Card de atualização trimestral (F04) |
 | 23 | 24/08 | 27/08 | P25 — "Desigualdade entre raças ou dentro delas?" | |
@@ -77,7 +80,7 @@ Pautas (IDs P, M e F) em [PAUTAS.md](PAUTAS.md).
 | 25 | 07/09 | 10/09 | M05 — "Correlação não é causa" | |
 | 26 | 14/09 | 17/09 | P20 — "As cotas no serviço público mudaram alguma coisa?" | |
 | 27 | 21/09 | 24/09 | P21 — "Não achei efeito. Isso quer dizer que não há?" | |
-| 28 | 28/09 | 01/10 | P15 — "14 anos depois, a parte que não se explica continua lá" | **C5**: 2ª revisão trimestral |
+| 28 | 28/09 | 01/10 | P15 — ~~"14 anos depois, a parte que não se explica continua lá"~~ (superada; ver PAUTAS) | **C5**: 2ª revisão trimestral |
 | 29 | 05/10 | 08/10 | P26 — "A renda negra cresceu mais. A distância diminuiu?" | |
 | 30 | 12/10 | 15/10 | P17 — "No ritmo atual, quando o hiato fecha?" | |
 | 31 | 19/10 | 22/10 | F03 — Saneamento (Etapa 3) · reserva: P01 com o trimestre mais recente | |

@@ -6,7 +6,8 @@ estatisticamente rigoroso. Este documento é um desenho PRELIMINAR: onde a ident
 forte, digo; onde é fraca, digo também, no mesmo nível de destaque. Nenhum número aqui deve
 ser lido como "prova de efeito causal" — ver a seção final, "o que isso NÃO prova".
 
-> **Estado (13/10/2026): Bloqueado até o B4b** (reespecificação do Desenho B no plano de análise).
+> **Estado (atualizado em 22/12/2026): exploratório.** O "B4b" citado na versão de 13/10 não chegou a existir; quem
+> continua o Desenho B é a ficha [G3](studies/G3/ficha.md), bloqueada por dado (depende de acesso).
 > As seções 2 e 3 foram reescritas como **exploratórias** depois da auditoria Rodada 2 (E9). O
 > Desenho B tem **40 testes de DiD**: 5 nacionais e 35 de heterogeneidade. **Nenhum sobrevive ao
 > FDR de Benjamini-Hochberg**; os menores p ajustados são 0,072 (nacional) e 0,191
@@ -51,17 +52,17 @@ faculdade" (sem isso, qualquer comparação entre coortes seria uma comparação
 MATURAÇÃO, não de acesso à cota). Coortes disponíveis nessa janela de idade: nascidos
 entre 1983 e 2001 (19 pontos de coorte, ~9-11 de cada lado do limiar de 1994).
 
-### Resultado: nenhum efeito de nível detectado, tendências paralelas sustentadas
+### Resultado: nenhum efeito de nível detectado; tendências pré-lei não rejeitadas
 
 | Raça tratada | Tendência pré-1994 (coef, p) | DiD nível 2012 (coef, p) | DiD rampa (coef, p) |
 |---|---|---|---|
 | Negra | -0,08 pp/ano, p=0,42 | -0,04 pp, p=0,97 | ver parquet |
 | Indígena | -0,14 pp/ano, p=0,86 | +1,81 pp, p=0,80 | ver parquet |
 
-**Tendências paralelas: sustentadas nos dois pares** (coeficiente de tendência
-raça-específica pré-1994 não significativo, p=0,42 e p=0,86) — pré-requisito do desenho
-não é violado, o que é um sinal de validade metodológica, mesmo sem um efeito
-significativo pra reportar.
+**Tendências pré-lei: não rejeitadas nos dois pares** (coeficiente de tendência
+raça-específica pré-1994 não significativo, p=0,42 e p=0,86). Isso não mostra que as
+tendências são paralelas: com ~19 pontos de coorte o teste tem pouco poder, e um desvio
+moderado passaria despercebido. É uma checagem que o desenho passa, não uma validação dele.
 
 **DiD nível: nenhum efeito estatisticamente significativo** em nenhum dos dois pares
 (p=0,97 e p=0,80) — a rampa (capando em 4 anos) também não muda essa leitura
@@ -71,7 +72,7 @@ significativo pra reportar.
 
 Rodei a mesma especificação fingindo que a lei foi em 2008 e em 2016 (nenhuma mudança de
 política real nessas datas). Nenhum dos quatro placebos (2 datas × 2 pares) deu
-significativo — reforça que a ausência de efeito no corte real não é um artefato de uma
+significativo — reforça que a falta de efeito detectado no corte real não é um artefato de uma
 tendência espúria genérica que apareceria em qualquer data (se aparecesse nos placebos
 também, seria motivo pra desconfiar até do resultado nulo).
 
@@ -132,12 +133,12 @@ UPA — mesmo padrão de `pnadc_core.decomposicao_oaxaca_blinder`.
 
 ### Participação: nenhum efeito significativo, e a identificação FALHA pra Indígena
 
-| Raça | Tendência pré-lei (pp/trim., p) | Tendências paralelas? | DiD (pp, p; p ajustado BH) |
+| Raça | Tendência pré-lei (pp/trim., p) | Tendências pré-lei rejeitadas? | DiD (pp, p; p ajustado BH) |
 |---|---|---|---|
-| Negra | +0,124, p=0,08 | Sustentadas (limítrofe) | +0,075, p=0,82; p_BH=0,82 |
-| Indígena | +0,009, p=0,046 | **NÃO sustentadas** | +0,039, p=0,07; p_BH=0,16 |
-| Preta | +0,043, p=0,22 | Sustentadas | -0,060, p=0,72; p_BH=0,82 |
-| Parda | +0,081, p=0,23 | Sustentadas | +0,135, p=0,66; p_BH=0,82 |
+| Negra | +0,124, p=0,08 | Não (limítrofe) | +0,075, p=0,82; p_BH=0,82 |
+| Indígena | +0,009, p=0,046 | **Sim** | +0,039, p=0,07; p_BH=0,16 |
+| Preta | +0,043, p=0,22 | Não | -0,060, p=0,72; p_BH=0,82 |
+| Parda | +0,081, p=0,23 | Não | +0,135, p=0,66; p_BH=0,82 |
 
 **Para Indígena, a identificação NÃO se sustenta** — a tendência pré-lei já era
 significativamente diferente entre público e privado (p=0,046) antes da lei sequer existir.
@@ -145,8 +146,8 @@ Reportado como está: qualquer leitura do coeficiente de DiD pra Indígena nesse
 é confiável, mesmo ele próprio não sendo significativo (p=0,07). Pra Negra, a tendência
 pré-lei fica BEM perto do limiar de significância (p=0,08) — não reprovo o desenho pelo
 critério formal (p ≥ 0,05), mas é uma tendência pré-existente forte o bastante pra tratar o
-resultado nulo de Negra com o mesmo grau de cautela. Preta e Parda sustentam tendências
-paralelas com folga, e também não têm DiD significativo. **Conclusão honesta: este desenho
+resultado nulo de Negra com o mesmo grau de cautela. Em Preta e Parda as tendências
+pré-lei ficam longe de ser rejeitadas, e também não têm DiD significativo. **Conclusão honesta: este desenho
 não detecta mudança na COMPOSIÇÃO racial do setor público atribuível à lei**, dentro da
 janela de ~3 anos observada.
 
@@ -206,7 +207,7 @@ específicos, mesmo o nacional estando ok:
 - **Negra, área Rural**: tendência pré-2012 coef=-0,36 pp/ano, **p=0,000004** — falha bem
   mais forte que a do Norte.
 
-Indígena (Norte vs. Resto do Brasil, e área Urbana) tem tendências paralelas sustentadas
+Indígena (Norte vs. Resto do Brasil, e área Urbana) não tem tendências pré-lei rejeitadas
 nos três recortes, mas os DiDs são extremamente ruidosos (coeficientes de -5,7 a +5,3 pp,
 todos não significativos) — esperado dado o tamanho de amostra, não uma novidade.
 
@@ -218,10 +219,10 @@ todos não significativos) — esperado dado o tamanho de amostra, não uma novi
 - **Falhas de tendências paralelas na participação**: Negra no Nordeste (p=0,012), Parda
   no Nordeste (p=0,009) e Parda no Sul (p=0,004) — identificação não se sustenta nesses
   três pontos. (Com a população antiga o hiato de renda no Norte também falhava, p=0,049; na
-  população de referência, p=0,096.) Todo o resto sustenta tendências paralelas.
+  população de referência, p=0,096.) No resto, as tendências pré-lei não são rejeitadas.
 - **Centro-Oeste: maiores pontos estimados, nada significativo após o ajuste.** No hiato de
   renda, o ponto estimado é **+6,0% (log-pontos), com p nominal 0,018 e p ajustado (BH) 0,191**;
-  as tendências paralelas se sustentam (p=0,37). Na participação, dois DiDs do Centro-Oeste
+  as tendências pré-lei não são rejeitadas (p=0,37). Na participação, dois DiDs do Centro-Oeste
   também passam do limiar nominal: **Negra, +1,71 pp, p nominal 0,021, p ajustado 0,191**; e
   **Parda, +1,83 pp, p nominal 0,011, p ajustado 0,191** (tendências pré-lei com p=0,13 e
   p=0,21). Na população de referência, 6 dos 35 testes de heterogeneidade têm p nominal < 0,05:

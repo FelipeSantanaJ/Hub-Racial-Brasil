@@ -85,7 +85,12 @@ ao longo de 2021, não é uma tendência; forma revista na R8.1.3), **a premissa
 ## 11. Afirmações permitidas
 
 - "Se o hiato continuasse caindo no ritmo médio de 2012 a 2026 (0,8 ponto por ano), chegaria a zero por volta de 2110
-  — mas desde 2022 ele não cai, e nesse ritmo não chega." (sempre com as duas premissas)
+  (entre 2079 e 2231) — mas desde 2022 ele não cai, e nesse ritmo não chega." (sempre com as duas premissas)
+
+> **Adendo (revisão independente 4, 22/12/2026), aprovado pelo Felipe em 22/12/2026 ("pode aplicar as correções").**
+> A frase acima passou a trazer o intervalo da tabela da §10 (P-a), como exige a §12 ("Usar o ano central sem o
+> intervalo" é proibido). A B6 está fora do pipeline desde a T15 (`aee3abd`); a frase continua valendo só com as duas
+> premissas.
 
 ## 12. Afirmações proibidas
 
