@@ -159,6 +159,7 @@ exceto_se = []
 # das regras explicado_por_escolaridade e hiato_explicado_por.
 [[regra]]
 id = "mediadora_explica"
-padrao = "\\b(escolaridade|instrução|educação|ocupação)( sozinha| por si só| isolada)? explica(m|va)?\\b"
+# Revisão 3 de 22/12/2026, achado 5: até 2 palavras entre o sujeito e o verbo ("ocupação sozinha já explica").
+padrao = "\\b(escolaridade|instrução|educação|ocupação)(\\s+(sozinha|por si só|isolada))?(\\s+[\\wÀ-ÿ]+){0,2}\\s+explica(m|va)?\\b"
 por_que = "Regra 4 do MESTRE: instrução e ocupação são, em boa parte, mediadoras; dizer \"associado a\", não \"explica\"."
 exceto_se = []

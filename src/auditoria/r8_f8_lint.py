@@ -110,7 +110,9 @@ def _sem_blocos_isentos(linhas: list[str]) -> tuple[list[str], list[int]]:
 
 
 def paragrafos_md(texto: str):
-    """Gera (linha_inicial, [linhas], titulo_corrente); pula blocos de código."""
+    """Gera (linha_inicial, [linhas], titulo_corrente); pula blocos de código. Cada título também sai como um
+    parágrafo de uma linha, com ele mesmo como título corrente (revisão 3 de 22/12/2026, achado 5: títulos não eram
+    lidos e "### … ocupação explica, …" passava)."""
     titulo, bloco, inicio, em_cerca = "", [], 0, False
     for i, linha in enumerate(texto.splitlines(), 1):
         if _CERCA.match(linha):
@@ -128,6 +130,7 @@ def paragrafos_md(texto: str):
                 bloco = []
             if m:
                 titulo = m.group(1)
+                yield i, [titulo], titulo
             continue
         if not bloco:
             inicio = i

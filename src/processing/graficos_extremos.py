@@ -66,6 +66,24 @@ def _recente(df):
     return df[(df["ano"] == ano) & (df["trimestre"] == tri)].copy(), f"{tri}º tri. {ano}"
 
 
+def _parcela_negra_ocupados(ano: int, tri: int) -> float:
+    """% Negra entre os ocupados com renda > 0 (Branca, Negra e Amarela; Ignorado fora), Brasil, no trimestre. A tabela
+    `renda` passa pela C5 (`c5.ler`), que tira o Indígena (~0,4% dos ocupados) do denominador."""
+    r = c5.ler("renda")
+    r = r[(r["nivel_geografico"] == "brasil") & (r["ano"] == ano) & (r["trimestre"] == tri)
+          & r["raca_cor"].isin(["Branca", "Preta", "Parda", "Amarela"])]
+    return float(100 * r.loc[r["raca_cor"].isin(["Preta", "Parda"]), "peso_renda"].sum() / r["peso_renda"].sum())
+
+
+def _legenda_dist_brasil(sub_br: pd.DataFrame, ano: int, tri: int) -> str:
+    """Legenda do slide "De quem são os 10% mais ricos…", lida das tabelas (revisão 3 de 22/12/2026, achado 1: o
+    texto digitado dizia ~33% do topo, e o dado dá 30,6%)."""
+    def pct(ex):
+        return float(sub_br[(sub_br["extremo"] == ex) & (sub_br["raca_cor"] == "Negra")]["pct_do_extremo"].iloc[0])
+    return (f"Negra é ~{_parcela_negra_ocupados(ano, tri):.0f}% da população ocupada, mas só ~{pct('topo10'):.0f}% "
+            f"do topo 10% e ~{pct('base10'):.0f}% da base 10%.")
+
+
 # --------------------------------------------------------------------------- #
 def _fig_barras_grupo(cats, rotulos, series_por_grupo, nome_arquivo, *, pct=True, ndigits=0):
     """Barras agrupadas: x = categoria, uma barra por grupo. `series_por_grupo` =
@@ -154,7 +172,7 @@ def construir(dados):
         "De quem são os 10% mais ricos e os 10% mais pobres do Brasil?",
         f"% de cada raça dentro do decil · limiar P90/P10 único, todo o Brasil · {qq}",
         "ext_dist_brasil.png",
-        "Negra é ~56% da população ocupada, mas só ~33% do topo 10% e ~73% da base 10%.")
+        _legenda_dist_brasil(sub_br, *g._trimestre_mais_recente(dist)))
 
     # 2. Distribuição racial — limiar dentro de cada gênero -------------- #
     for ex, rot in EXTREMOS:

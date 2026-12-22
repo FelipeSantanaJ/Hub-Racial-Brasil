@@ -267,6 +267,17 @@ def construir() -> list[dict]:
                         "apr_dupla_desvantagem.png",
                         "Do abismo entre o grupo mais e o menos favorecido, quanto é raça, quanto é gênero, quanto é a soma dos dois."))
 
+    def _legenda_validacao(indic):
+        """Distâncias lidas do gráfico (revisão 3 de 22/12/2026, achado 8: o "~1-3 p.p." era digitado e a
+        informalidade fica até ~4 p.p. abaixo; a frase do hiato Branca × Preta saiu, porque o gráfico não o mostra)."""
+        dif = {r: n - v for r, v, n in indic if pd.notna(n)}
+        des = [abs(d) for r, d in dif.items() if r.startswith("Desoc")]
+        inf = [-d for r, d in dif.items() if r.startswith("Informal")]
+        br = lambda x: f"{x:.1f}".replace(".", ",")  # noqa: E731
+        return (f"Desocupação: o pipeline fica a até {br(max(des))} p.p. do IBGE. Informalidade: {br(min(inf))} a "
+                f"{br(max(inf))} p.p. abaixo — a 'informalidade' do IBGE é um composto mais amplo que a falta de "
+                f"contribuição previdenciária usada aqui.")
+
     # ---- #12 Validação cruzada com o IBGE "Desigualdades" ---------- #
     # Ref.: IBGE, "Desigualdades Sociais por Cor ou Raça no Brasil", 2ª ed. (nov/2022),
     # dados de 2021. Nosso número = média dos 4 trimestres de 2021 do nosso pipeline.
@@ -312,7 +323,7 @@ def construir() -> list[dict]:
     f.append(_folha("grafico", "Validação cruzada — nosso pipeline vs. IBGE 'Desigualdades Sociais por Cor ou Raça' (2021)",
                     "taxa de desocupação e informalidade (% sem contribuição previdenciária), Brasil, 2021 · fontes independentes",
                     "apr_validacao_ibge.png",
-                    "Reproduzimos os números oficiais dentro de ~1-3 p.p. — diferenças cabem em universo/definição (a 'informalidade' do IBGE é um composto mais amplo). O hiato de renda Branca vs. Preta em 2021 dá ~70% no nosso pipeline (Branca vs. Negra combinada) vs. 76% do IBGE (Branca vs. Preta só) — Preta ganha menos que Parda, daí a diferença."))
+                    _legenda_validacao(indic)))
 
     return so_folhas_com_imagem([{"item": "APR", "titulo": "Aprofundamentos", "folhas": f}])
 

@@ -393,9 +393,9 @@ concentram em números redondos (R$ 1.500, R$ 2.000…), então hiatos de percen
 ![Percentil de um valor de renda, por raça](img/percentil_de_valor_racial.png)
 
 A pergunta INVERSA: quem ganha uma quantia fixa está em que posição da distribuição de CADA
-raça? R$3.000 é uma renda "do meio" pra Branca (P58, pouco acima da mediana) — mas a mesma
-quantia já coloca uma pessoa negra no P77, perto do topo dos 25% que mais ganham dentro do
-próprio grupo. A mesma quantia em R$ representa posições relativas bem diferentes conforme a
+raça? R$3.000 é a renda mediana de Branca (58% ganham até esse valor, contando quem ganha
+exatamente R$3.000, valor redondo com muita gente nele) — mas 76% das pessoas negras ganham até
+a mesma quantia (corrigido na revisão 3 de 22/12/2026: o texto dizia "P77" e "pouco acima da mediana"). A mesma quantia em R$ representa posições relativas bem diferentes conforme a
 raça.
 
 ## Raça × Gênero

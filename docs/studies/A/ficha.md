@@ -68,6 +68,8 @@ H2 seria refutada por hiato por quantil plano ou decrescente do P10 ao P99.
 
 ## 10. Resultados
 
+> **Adendo C5 (revisão independente 3, 22/12/2026, achado 3; decisão do Felipe: "siga sua recomendação").** A C5 disparou em 13/11/2026 (R8.2.9): a PNADC não é usada para renda indígena em nenhuma peça (`docs/auditoria/r8_f8_c5_graficos_desenho.md`, Desvio 72 a). Saíram desta seção o hiato Branca × Indígena (A2), a razão de chances indígena no topo (A5) e a dominância contra a Indígena (A6). Os valores antigos ficam no git (`fa43339`). O desenho (§1–§9) fica como foi pré-registrado.
+
 Tabelas: `a2_metricas_hiato`, `a3_hiato_quantis`, `a4_desigualdade_decomposicao`, `a5_representacao_decimos`,
 `a6_dominancia` (`data/processed`).
 
@@ -79,7 +81,7 @@ Tabelas: `a2_metricas_hiato`, `a3_hiato_quantis`, `a4_desigualdade_decomposicao`
 | 2019 | R$ 1.776 | 1,73 | 0,55 | 57,7% | 73,5% (68,0–78,9) |
 | 2026 | R$ 1.856 | 1,66 | 0,51 | **60,4%** | **65,7%** (62,1–69,2) |
 
-Branca × Indígena 2026: 70,9% (47,1–94,7). **A7, por hora**: Branca × Negra 63,3% (59,6–66,9) em 2026, 71,9% em 2012.
+**A7, por hora**: Branca × Negra 63,3% (59,6–66,9) em 2026, 71,9% em 2012.
 
 **A3 — hiato por quantil, Branca × Negra (2026 T2)**: P10 96%, P25 11%, P50 50%, P75 67%, P90 100%, P95 100%,
 P99 94%. Desde 2012 o padrão em U se mantém: alto na base e no topo, mínimo no P25 (onde o salário mínimo iguala os
@@ -88,12 +90,11 @@ grupos). P50/P10 é maior entre negros (2,6–3,1) que entre brancos (1,8–2,5)
 **A4**: Gini 0,491 (2012) → 0,474 (2026). Parcela entre raças: Theil T 7,7% → 7,0%; Theil L 9,0% → 7,9%.
 
 **A5 — 2026 T2**: chance de estar no **topo 10%** nacional: Negra 5,5% vs. Branca 15,6% (razão de chances 0,32; IC
-0,30–0,33); Indígena 3,8% (0,21; 0,13–0,36). Na **base 10%**: Negra 13,2% vs. Branca 6,0% (2,38; 2,27–2,51). Em 2012:
+0,30–0,33). Na **base 10%**: Negra 13,2% vs. Branca 6,0% (2,38; 2,27–2,51). Em 2012:
 0,28 e 2,67. Índice de representação de pessoas negras: 1,32 no D1, 0,55 no D10.
 
 **A6**: a distribuição Branca **domina** a Negra em todos os 15 anos (diferença positiva e significativa em
-todos os pontos; z mínimo 9,8, em 2016). Contra a Indígena: diferença positiva em todos os pontos de todos os anos, mas
-significativa em todos os pontos só em 6 dos 15 anos (amostra pequena).
+todos os pontos; z mínimo 9,8, em 2016).
 
 ## 11. Afirmações permitidas
 

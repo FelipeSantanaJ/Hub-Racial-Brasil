@@ -113,6 +113,8 @@ PNAD Contínua trimestral v2 (`data/raw/pnadc_extraido_v2`): `V2009`, `V2007`, `
 
 ## 10. Resultados
 
+> **Adendo C5 (revisão independente 3, 22/12/2026, achado 3; decisão do Felipe: "siga sua recomendação").** A C5 disparou em 13/11/2026 (R8.2.9): a PNADC não é usada para renda indígena em nenhuma peça (`docs/auditoria/r8_f8_c5_graficos_desenho.md`, Desvio 72 a). Saíram desta seção a decomposição Branca × Indígena (bruto, E8, blocos) e a leitura da H1 para Branca × Indígena. Os valores antigos ficam no git (`fa43339`). O desenho (§1–§9) fica como foi pré-registrado.
+
 Tabelas: `d1_aninhada`, `d1_contribuicao_blocos`, `d1_mudanca_janelas`, `d1_ob_reimers`, `d1_rif_ob`,
 `d1_sensibilidade_omitidas`, `d1_extensiva_p1` (`src/processing/bloco_d.py`). Log-pontos (lp) de ln renda; IC 95%.
 
@@ -133,8 +135,6 @@ em todas as amostras só saiu `atividade:11` — o trabalho doméstico fica no b
 | **E8 completa** | **0,101 (0,096–0,106)** | **0,094 (0,089–0,100)** |
 | Parte associada às covariáveis (E8) | 78,2% | 77,9% |
 
-Branca × Indígena (n = 4.299 indígenas na janela recente): bruto 0,481 (0,403–0,559) → E8 0,125 (0,077–0,174).
-
 **D1.2 — contribuição de cada bloco (Gelbach; Shapley entre colchetes), Branca × Negra, 2025T3–2026T2**
 
 | Bloco | lp (IC 95%) | % do bruto | Shapley | 2012 (Gelbach) |
@@ -149,8 +149,7 @@ Branca × Indígena (n = 4.299 indígenas na janela recente): bruto 0,481 (0,403
 | Atividade | −0,000 | 0,0% | [0,015] | 0,001 |
 | **Parte não associada (E8)** | **0,094** | **22,1%** | | 0,101 |
 
-Gelbach e Shapley dão a mesma ordem; somam exatamente bruto − E8. Indígena, janela recente (Gelbach): território
-0,087, vínculo 0,081, instrução 0,079, ocupação 0,066, horas 0,036 (IC de ±0,02 a 0,03).
+Gelbach e Shapley dão a mesma ordem; somam exatamente bruto − E8.
 
 **Mudança 2012 → 2025T3–2026T2** (EP com a covariância das UPAs comuns às duas janelas): hiato bruto −0,037
 (−0,056 a −0,017); contribuição da instrução **−0,039 (−0,046 a −0,032)**; território −0,016 (−0,022 a −0,009);
@@ -184,8 +183,7 @@ bruta 2,5; completa −1,1.
 
 - **H1 (instrução é o maior bloco):** confirmada para Branca × Negra nas duas janelas, mas na recente por margem
   pequena — instrução − território 0,006 (0,001–0,010); instrução − ocupação 0,008 (0,004–0,011). Na prática,
-  instrução, território e ocupação pesam quase igual (≈ 20% do hiato cada). Para Branca × Indígena: **não
-  distinguível** (instrução − território −0,008; −0,037 a 0,020).
+  instrução, território e ocupação pesam quase igual (≈ 20% do hiato cada).
 - **H2 (alocação no mercado ≥ instrução):** refutada em 2012 (vínculo + ocupação + atividade − instrução = −0,005;
   −0,009 a −0,000) e **confirmada em 2025–26** (+0,051; 0,047 a 0,055): o peso relativo passou da instrução para a
   ocupação.
@@ -203,8 +201,7 @@ bruta 2,5; completa −1,1.
   não associada no P90 é maior que na mediana nas duas janelas; na janela recente também no P10 (forma de "U").
 
 **OB de dois termos (Reimers, E8)** — Branca × Negra: parte não associada 0,096 (0,090–0,102) na janela recente e
-0,106 (0,100–0,111) em 2012, coerente com o coeficiente da E8 (0,094 e 0,101). Branca × Indígena: 0,148
-(0,084–0,212) e 0,098 (0,026–0,169).
+0,106 (0,100–0,111) em 2012, coerente com o coeficiente da E8 (0,094 e 0,101).
 
 **D1.3 — RIF-OB por quantil, Branca × Negra** (lp; banda de Silverman × 0,5 / × 1 / × 2; IC do bootstrap só na
 banda × 1)

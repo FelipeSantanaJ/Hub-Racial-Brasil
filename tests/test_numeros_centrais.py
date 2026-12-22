@@ -4,7 +4,8 @@ Dados sintéticos com resposta conhecida, sem microdado (rodam no CI). Desenho d
 
 - C1 (`r8_f2_c1`, faixa da manchete): `Trimestre.massas` com poucas pessoas e pesos inteiros, comparada aos limites de
   Manski calculados à mão; teto fixo dá [0; teto]; `s` move a parcela imputada de P1 para os quantis da célula;
-  `limites_2026` com troca zero reproduz `limites_2012` (mesmas massas, sem troca).
+  `limites_2026` com troca zero reproduz `limites_2012` (mesmas massas, sem troca); `limites_2026` na grade com
+  t > 0 e duas seleções contra o contrafactual reescrito à mão; `avalia` monta D_L, D_U e o IC (revisão 3 de 22/12).
 - Painel (`r8_f2_painel`): `hiato_cf` conserva a renda total e, com troca zero, devolve o hiato observado; troca com a
   renda média do grupo que cede não muda a média dele; `_soma_liquida` dá a taxa líquida ponderada feita à mão;
   `media_extrema` tira a massa da base ou do topo com corte fracionário.
@@ -74,6 +75,52 @@ def test_c1_limites_sem_troca_igual_2012(tri):
     assert lo12 == pytest.approx(100 * (125 / 136 - 1)) and hi12 == pytest.approx(100 * (350 / 100 - 1))
     lo, hi, _, _ = c1.limites_2026(m, np.array([0.0]), lambda mm, t: [mm["M_Negra"]])
     assert (lo, hi) == pytest.approx((lo12, hi12))
+
+
+def _h_cf(wb, mb, wn, mn, w_p1, t, ms):
+    """Contrafactual N→B escrito de novo aqui, sem `hiato_cf`: τ = t% de P1 sai de Negra (renda ms) e entra em Branca."""
+    tau = t / 100 * w_p1
+    return 100 * ((wb * mb + tau * ms) / (wb + tau) / ((wn * mn - tau * ms) / (wn - tau)) - 1)
+
+
+def test_c1_limites_2026_com_troca_na_grade(tri):
+    """Revisão 3 de 22/12/2026, achado 6: a faixa da manchete vem da grade com t > 0 e duas seleções, nos dois lados
+    (U: Branca no teto e Negra no piso; L: o contrário). Mínimo, máximo e o ponto que os dá, contados à mão."""
+    m = tri.massas()
+    wb, wn = 2 + 2, 4 + 1                          # P1 + não resposta de cada grupo
+    lados = {"U": (350.0, 100.0), "L": (125.0, 136.0)}
+    grade = np.array([0.0, 5.0, 10.0])
+    sel = lambda mm, t: [mm["M_Negra"], 60.0]      # noqa: E731  (j = 0: média de quem cede; j = 1: R$ 60)
+    esperado = [(_h_cf(wb, lados[ld][0], wn, lados[ld][1], wb + wn, t, ms), (t, j), ld)
+                for ld in ("L", "U") for t in grade for j, ms in enumerate([lados[ld][1], 60.0])]
+    tau_max = 10 / 100 * (wb + wn)
+    assert min(wn * mn - tau_max * 60.0 for _, mn in lados.values()) > 0   # médias contrafactuais positivas
+    lo, hi, a_lo, a_hi = c1.limites_2026(m, grade, sel)
+    # empates ficam com o primeiro ponto na ordem da grade (lado L, depois U; t; seleção), como no código
+    e_lo, e_hi = min(esperado, key=lambda e: e[0]), max(esperado, key=lambda e: e[0])
+    assert lo == pytest.approx(e_lo[0]) and a_lo == e_lo[1] and e_lo[2] == "L"
+    assert hi == pytest.approx(e_hi[0]) and a_hi == e_hi[1] and e_hi[2] == "U"
+    # troca máxima com R$ 60: no lado L baixa a média Branca (piso 125) e sobe a Negra → mínimo
+    assert a_lo == (10.0, 1) and lo < c1.limites_2012(m)[0]
+
+
+def test_c1_avalia_monta_d_e_ic(tri, monkeypatch):
+    """`avalia` sem variância nas réplicas: D_L = H12_L − H26_U, D_U = H12_U − H26_L e, com EP zero, o IC de
+    Imbens–Manski colapsa nos limites. Com réplicas que variam, o IC contém [D_L, D_U]."""
+    monkeypatch.setattr(c1, "N_BOOT", 4)
+    tri.u = np.zeros(len(tri.y), int)
+    tri.mult = np.ones((1, 4))
+    r = c1.avalia(tri, tri, np.array([0.0]), lambda mm, t: [mm["M_Negra"]], "teste")
+    l12, u12 = 100 * (125 / 136 - 1), 100 * (350 / 100 - 1)
+    assert r["D_L"] == pytest.approx(l12 - u12) and r["D_U"] == pytest.approx(u12 - l12)
+    assert r["ep_D_L"] == 0 and r["LI"] == pytest.approx(r["D_L"]) and r["LS"] == pytest.approx(r["D_U"])
+    assert r["degrau_com_IC"] == "não afirmável"
+    tri.u = np.arange(len(tri.y))
+    tri.mult = np.random.default_rng(0).uniform(0.5, 1.5, (len(tri.y), 4))
+    r = c1.avalia(tri, tri, np.array([0.0, 10.0]), lambda mm, t: [mm["M_Negra"], 60.0], "teste")
+    assert r["ep_D_L"] > 0 and r["ep_D_U"] > 0
+    assert r["LI"] < r["D_L"] <= r["D_U"] < r["LS"]
+    assert 1.6448 <= r["c_IM"] <= 1.96
 
 
 def test_c1_quantil_ponderado():

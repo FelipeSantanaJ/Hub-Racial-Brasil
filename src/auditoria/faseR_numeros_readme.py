@@ -147,6 +147,16 @@ def numeros() -> dict[str, str]:
         "e1_sup_2012": br(e1[("2012", "superior_completo", "25–29")]), "e1_sup": br(e1[(rec, "superior_completo", "25–29")]),
     } | {f"{k}_{c}": br(sp_.loc[s, c], 0) for k, s in (("pub", "Público"), ("priv", "Privado")) for c in sp_.columns}
 
+    # R$ 3.000 na distribuição de cada raça, 2026T2 (revisão 3 de 22/12/2026, achado 4: o "P77" era digitado; o
+    # percentil conta quem ganha exatamente R$ 3.000, valor redondo, e R$ 3.000 é a própria mediana de Branca)
+    pv = pd.read_parquet(RAIZ / "data" / "processed" / "percentil_de_valor_racial.parquet")
+    pv = pv[(pv.ano == 2026) & (pv.trimestre == 2) & (pv.valor_referencia == 3000)].set_index("raca_cor")
+    fq = pd.read_parquet(RAIZ / "data" / "processed" / "funcao_quantil_racial.parquet")
+    fq = fq[(fq.ano == 2026) & (fq.trimestre == 2) & (fq.percentil == 50)].set_index("raca_cor")
+    assert float(fq.loc["Branca", "renda_no_percentil"]) == 3000, "R$ 3.000 deixou de ser a mediana de Branca"
+    extra |= {"pv3000_branca": br(float(pv.loc["Branca", "percentil_correspondente"]), 0),
+              "pv3000_negra": br(float(pv.loc["Negra", "percentil_correspondente"]), 0)}
+
     return extra | {
         "t_medido": br(float(tm["t_pp"])),
         "adverso_t_medido": br(float(tm["queda_com_class_2012"])),
@@ -163,6 +173,9 @@ def numeros() -> dict[str, str]:
         "d_rep_pct_min": str(round(100 * (min(dq) - 1))), "d_rep_pct_max": str(round(100 * (max(dq) - 1))),
         "quantis_fora": str(sum(not (0.9 <= float(x["razao"]) <= 1.1) for x in qv)), "quantis_com_ep": str(len(qv)),
         "quantis_massa": str(len(massa)), "quantis_total": str(n_q),
+        # revisão 3 de 22/12/2026: valores redondos (múltiplos de R$ 500) ≠ EP zero (a mediana Branca, R$ 3.000, tem EP > 0)
+        "quantis_redondos": str(sum(1 for x in rep if x["trimestre"] == "2026T2"
+                                    and x["estatistica"] in ("P10", "P50", "P90") and float(x["valor"]) % 500 == 0)),
         # manchete (C1): faixa da regra e cenários adversos
         "faixa_L": br(float(regra["D_L"])),
         "faixa_U": br(float(regra["D_U"])),

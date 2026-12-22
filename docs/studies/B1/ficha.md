@@ -72,6 +72,8 @@ Tabelas já publicadas em `data/processed` (derivadas da PNAD Contínua trimestr
 
 ## 10. Resultados
 
+> **Adendo C5 (revisão independente 3, 22/12/2026, achado 3; decisão do Felipe: "siga sua recomendação").** A C5 disparou em 13/11/2026 (R8.2.9): a PNADC não é usada para renda indígena em nenhuma peça (`docs/auditoria/r8_f8_c5_graficos_desenho.md`, Desvio 72 a). Saíram desta seção a série Branca × Indígena (tabela de inclinações e R6) e, da redação vigente da §11, a frase sobre o hiato Branca × Indígena; a hipótese H3 e a proibição da §12 ficam como registro. Os valores antigos ficam no git (`fa43339`). O desenho (§1–§9) fica como foi pré-registrado.
+
 `b1_tendencia_hiato.parquet` e `b1_degraus_hiato.parquet`. Inclinação por ano (IC 95% EWC; "confiável" = EWC,
 Newey-West e GLS AR(1) excluem zero):
 
@@ -79,7 +81,6 @@ Newey-West e GLS AR(1) excluem zero):
 |---|---|---|---|---|
 | P1 · Branca × Negra | 74,2% → 65,7% | **−0,78** (−1,25 a −0,32) | sim | +0,55 (−0,14 a 1,25) |
 | P1 · Branca × Negra (log-pontos/ano) | 0,555 → 0,505 | −0,0046 (−0,0073 a −0,0019) | sim | — |
-| P1 · Branca × Indígena | 78,4% → 70,9% | +0,52 (−0,16 a 1,21) | **não** | +1,5 (−9,2 a 12,1) |
 | P1 · Preta × Parda | 0,3% → −6,0% | −0,31 (−0,51 a −0,12) | sim | −0,87 (−1,66 a −0,09) |
 | P4 · Branca × Negra | 79,0% → 71,8% | −0,91 (−1,88 a 0,05) | não (ρ = 0,89) | −0,05 (−0,25 a 0,15) |
 | P4 · Branca × Negra, mulheres | 78,8% → 76,1% | −0,74 (−1,73 a 0,25) | não | −0,15 |
@@ -100,8 +101,7 @@ Newey-West e GLS AR(1) excluem zero):
 
 **R6 refeito** (`ritmo_convergencia_hiatos`, `quebra_estrutural`; antes × depois em
 `docs/auditoria/antes_depois_pre_b1_onda2.json`): as inclinações pontuais não mudam (mesma reta); o EP agora é EWC.
-Branca × Indígena continua **sem tendência confiável** (p = 0,11): a afirmação "o hiato Branca × Indígena sobe"
-segue retirada. A coluna "anos para zerar" saiu (é o B6). No teste tipo Chow, com EWC e BH entre os 3 eventos, a
+A série Branca × Indígena saiu pela C5 (adendo no topo desta seção). A coluna "anos para zerar" saiu (é o B6). No teste tipo Chow, com EWC e BH entre os 3 eventos, a
 reforma da previdência (2019T4) **deixa de ser significativa** (p ajustado 0,17); reforma trabalhista (2017T3) e
 recessão (2015T1) seguem (p ajustado 0,04). O coeficiente de patamar passou a medir o salto **na data do evento**
 (antes, por parametrização, media a diferença extrapolada até 2012T1 e não tinha leitura).
@@ -158,7 +158,7 @@ na R8.1.3 (queda gradual ao longo de 2021, forma de rampa; ver `docs/auditoria/p
 >   não detectaria mudanças menores que ~1 p.p. por ano de 2012 a 2020 e ~1,7 p.p. por ano depois de 2021."
 > - Janelas: "~12 p.p." é 2020T4 a 2021T4 (`queda_2021_q4q4`); 13,9 p.p. (13,4 com deflator nacional) é 2020T3 a 2021T4
 >   (faseR_f1). Citar sempre a janela junto do número.
-> - "Não há evidência de que o hiato entre pessoas brancas e indígenas esteja aumentando ou diminuindo."
+> - (A frase sobre o hiato Branca × Indígena saiu em 22/12/2026 pela C5: a PNADC não é usada para renda indígena.)
 >
 > Texto-base de 13/11/2026 (registro, não vale mais):
 

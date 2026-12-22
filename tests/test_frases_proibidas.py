@@ -52,6 +52,9 @@ def _ids(tmp_path, cfg, texto):
         ("A parte não associada é 0,094 log-pontos e **não é robusta** a variáveis omitidas.", "fragil_a_omitidas"),
         ("Idade sozinha quase não muda nada. Escolaridade explica mais da metade do hiato.", "mediadora_explica"),
         ("A ocupação sozinha explica quase tanto quanto idade e escolaridade juntas.", "mediadora_explica"),
+        # revisão 3 de 22/12/2026, achado 5: advérbio e quebra de linha indentada entre sujeito e verbo; título
+        ("- item: ocupação sozinha já\n  explica 32,5% do hiato.", "mediadora_explica"),
+        ("# Plano\n\n### 1.4 Decomposição do hiato: ocupação explica, ou é cor da pele?\n\nTexto.", "mediadora_explica"),
     ],
 )
 def test_detecta(tmp_path, cfg, frase, regra):

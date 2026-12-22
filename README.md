@@ -90,7 +90,7 @@ supera a de pessoas negras caiu de 74,2% (2012T1) para 65,7% (2026T2). Considera
 classificação, a queda fica entre 8,1 e 12,5 p.p. (IC95% 3,1 a 17,4); o resultado depende de suposições sobre quem
 muda de classificação e sobre a renda imputada pelo IBGE ([R8.2.0](docs/studies/R8.2.0/ficha.md)). Em cenários mais
 adversos, a queda deixa de ser afirmável: se quem muda de classificação ganha como a média das pessoas brancas (troca
-de 3 p.p.), o limite inferior com IC é −3,6 p.p. (pontual 1,7); sem nenhuma suposição sobre a renda ausente, o limite
+de 3 p.p., com a renda ausente entre P10 e P90, como na faixa principal), o limite inferior com IC é −3,6 p.p. (pontual 1,7); sem nenhuma suposição sobre a renda ausente, o limite
 pontual já é −1,6 p.p. Com a taxa de
 troca medida no painel (6,1 p.p., a mesma usada na faixa principal), o primeiro desses cenários dá −5,9 p.p.; se 5% da
 renda fosse imputada nos extremos, a faixa iria de −16,5 a 35,4 p.p. (pior caso, não estimativa;
@@ -314,13 +314,14 @@ desigualdade brasileira tem várias fontes ao mesmo tempo.
 
 ![Percentil de um valor de renda, por raça](docs/img/percentil_de_valor_racial.png)
 
-A mesma quantia em R$ representa posições bem diferentes conforme a raça: R$3.000 está no
-P58 da distribuição de Branca (pouco acima da mediana), mas no P77 da distribuição de Negra
-(perto do topo dos 25% que mais ganham dentro do próprio grupo). Na direção oposta — quanto
-ganha quem está em cada percentil —, os 10% mais pobres entre os brancos ganham R$1.500,
-contra R$766 entre os 10% mais pobres dos negros (2026 T2). Em 2026 T2, 4 dos 6 percentis P10/P50/P90 de brancos e
-negros caem em valores redondos (R$ 1.500, 2.000, 5.000, 10.000); nesses pontos o erro-padrão do percentil é zero por
-construção, e a incerteza fica na fração de pessoas abaixo do valor.
+A mesma quantia em R$ representa posições bem diferentes conforme a raça: R$3.000 é a renda mediana das pessoas
+brancas, e ganham até esse valor 58% delas e 76% das pessoas negras (2026 T2). A conta inclui quem ganha exatamente
+R$3.000, um valor redondo com muita gente nele; por isso os 58% ficam acima de 50% mesmo com R$3.000 sendo a mediana.
+Na direção oposta — quanto ganha quem está em cada percentil —, os 10% mais pobres entre os brancos ganham R$1.500,
+contra R$766 entre os 10% mais pobres dos negros (2026 T2). Em 2026 T2, 5 dos 6 percentis P10/P50/P90 de brancos e
+negros caem em valores redondos (R$ 1.500, 2.000, 3.000, 5.000, 10.000), e em 4 dos 6 percentis P10/P50/P90 todas as
+réplicas do IBGE dão o mesmo valor: o erro-padrão do percentil é zero por construção, e a incerteza fica na fração de
+pessoas abaixo do valor.
 
 **621 imagens em `docs/img`** (417 da árvore `arv_*`; regeneradas na Fase 8 do Rumo ao 8, com os pontos sem precisão
 suficiente suprimidos e sem renda indígena da PNADC; a galeria narrada em `docs/ANALISE_FASE1.md` usa 85 delas).

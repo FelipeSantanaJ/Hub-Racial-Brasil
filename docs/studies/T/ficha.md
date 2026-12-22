@@ -100,6 +100,8 @@ H2 seria enfraquecida se o hiato domiciliar não caísse nos anos de transferên
 
 ## 10. Resultados
 
+> **Adendo C5 (revisão independente 3, 22/12/2026, achado 3; decisão do Felipe: "siga sua recomendação").** A regra operacional da C5 (`docs/auditoria/r8_f8_c5_graficos_desenho.md`, Desvio 72 a) vale para toda renda medida na PNADC, inclusive a domiciliar per capita, a pobreza e os décimos; os gráficos já saíam sem Indígena (`src/processing/c5_graficos.py`). Por isso esta seção não traz mais renda, pobreza nem fontes de renda de pessoas indígenas da PNADC. Os valores antigos ficam no git (`fa43339`). O desenho (§1–§8) fica como foi pré-registrado.
+
 Tabelas: `t1_renda_domiciliar_per_capita.parquet`, `t2_pobreza.parquet`, `t3_fontes_de_renda.parquet`.
 
 **T1 — hiato % da renda domiciliar per capita (Branca vs. grupo, pessoas de todas as idades)**
@@ -107,11 +109,10 @@ Tabelas: `t1_renda_domiciliar_per_capita.parquet`, `t2_pobreza.parquet`, `t3_fon
 | | 2012 | 2016 | 2019 | 2021* | 2023 | 2024 | 2025 (IC 95%) |
 |---|---|---|---|---|---|---|---|
 | Negra | 98,7% | 102,5% | 98,7% | 96,2% | 87,3% | 78,6% | **81,7%** (77,2–86,2) |
-| Indígena | 92,6% | 86,9% | 107,3% | 101,9% | 112,0% | 91,7% | **105,5%** (86,9–124,2) |
 
 Por responsável do domicílio, 2025 (vs. domicílios de homem branco): mulher branca 32,3%; homem negro 81,7%;
-**mulher negra 145,5%** (137,1–153,9); homem indígena 132,5%; mulher indígena 150,0%. Em 2012: 11,6%; 100,3%;
-117,6%; 83,6%; 139,3% — a desvantagem de domicílios chefiados por mulheres negras **aumentou**.
+**mulher negra 145,5%** (137,1–153,9). Em 2012: 11,6%; 100,3%;
+117,6% — a desvantagem de domicílios chefiados por mulheres negras **aumentou**.
 Gini total 0,540 (2012) → 0,511 (2025); Theil entre raças ~9–11% do total.
 
 **T2 — % de pessoas abaixo da linha**
@@ -120,10 +121,8 @@ Gini total 0,540 (2012) → 0,511 (2025); Theil entre raças ~9–11% do total.
 |---|---|---|---|---|---|
 | ¼ SM | Branca | 5,7 | 6,2 | 8,3 | 4,5 (4,3–4,8) |
 | | Negra | 15,3 | 16,2 | 18,7 | **9,8** (9,5–10,1) |
-| | Indígena | 19,4 | 22,5 | 18,6 | 13,8 (9,6–17,9) |
 | ½ SM | Branca | 18,5 | 17,7 | 21,7 | 14,8 (14,2–15,4) |
 | | Negra | 39,3 | 37,4 | 42,2 | **29,3** (28,8–29,9) |
-| | Indígena | 44,7 | 42,9 | 45,9 | 37,1 (31,7–42,5) |
 | 50% da mediana | Branca | 13,7 | 14,6 | 15,1 | 13,9 |
 | | Negra | 31,4 | 32,2 | 31,5 | 28,3 |
 
@@ -133,13 +132,10 @@ Gini total 0,540 (2012) → 0,511 (2025); Theil entre raças ~9–11% do total.
 |---|---|---|---|---|---|---|
 | US$ 3,00 (R$ 280) | Branca | 4,7 | 4,5 | 6,6 | 3,8 | 2,9 (2,7–3,1) |
 | | Negra | 12,7 | 12,3 | 15,0 | 9,3 | **5,9** (5,7–6,2) |
-| | Indígena | 15,1 | 17,6 | 16,1 | 8,9 | 8,5 (4,7–12,3) |
 | US$ 4,20 (R$ 392) | Branca | 8,0 | 7,6 | 10,2 | 6,4 | 4,9 (4,7–5,2) |
 | | Negra | 20,5 | 19,4 | 22,5 | 15,6 | **10,7** (10,3–11,0) |
-| | Indígena | 25,4 | 27,2 | 21,8 | 17,5 | 14,1 (10,0–18,2) |
 | US$ 8,30 (R$ 775) | Branca | 24,2 | 22,2 | 26,5 | 21,3 | 16,4 (15,9–17,0) |
 | | Negra | 47,7 | 44,2 | 48,8 | 40,4 | **31,9** (31,4–32,5) |
-| | Indígena | 50,0 | 48,4 | 52,9 | 45,7 | 39,0 (33,6–44,3) |
 | | Total | 36,7 | 34,8 | 39,1 | 32,1 | 25,2 (24,8–25,7) |
 
 Em 2025, a proporção de pessoas negras abaixo da linha é **2,0×** a de brancas com US$ 3,00, 2,2× com US$ 4,20 e
@@ -154,14 +150,14 @@ mudou: pessoas negras seguem ~2× mais pobres que brancas. Mulheres negras: 31,0
 
 **T3 — fontes (2025)**
 
-| | Branca | Negra | Indígena |
-|---|---|---|---|
-| Trabalho, % da renda domiciliar | 78,6 | 76,9 | 73,6 |
-| Aposentadoria e pensão, % | 14,1 | 13,4 | 12,7 |
-| Bolsa Família, % da renda | 1,0 | 4,1 | 6,8 |
-| BPC, % da renda | 0,8 | 2,2 | 2,5 |
-| Pessoas em domicílio com Bolsa Família | 12,5% | 29,1% | 38,7% |
-| Pessoas em domicílio com BPC | 4,2% | 6,8% | 6,8% |
+| | Branca | Negra |
+|---|---|---|
+| Trabalho, % da renda domiciliar | 78,6 | 76,9 |
+| Aposentadoria e pensão, % | 14,1 | 13,4 |
+| Bolsa Família, % da renda | 1,0 | 4,1 |
+| BPC, % da renda | 0,8 | 2,2 |
+| Pessoas em domicílio com Bolsa Família | 12,5% | 29,1% |
+| Pessoas em domicílio com BPC | 4,2% | 6,8% |
 
 \\* 2020–2021: Visita 5.
 

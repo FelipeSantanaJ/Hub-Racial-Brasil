@@ -67,6 +67,16 @@ Detalhes em [`conteudo/README.md`](../conteudo/README.md).
 
 ## Etapa 1 — PNAD Contínua ✅
 
+> **Registro histórico (revisão independente 3, 22/12/2026, achado 2).** As seções 1.1 a 1.11 registram a Etapa 1
+> como foi feita entre setembro e outubro de 2026, antes das Ondas 1–6, do Rumo ao 8 e da Fase R. Os números delas são
+> da época (outra população de referência, outro deflator, renda indígena da PNADC) e **não são a leitura vigente**,
+> que está no [README](../README.md) e nas fichas (`docs/studies`). Em particular: o Hub **não afirma quebra** nas
+> datas fixadas de 2015, 2017 e 2019 ([B1](studies/B1/ficha.md), [R8.1.3](studies/R8.1.3/ficha.md)); idade,
+> instrução e ocupação são **associadas** ao hiato, não o "explicam" ([D1](studies/D1/ficha.md)); a parte não
+> associada não está "travada em ~46%" (a referência é a D1); o Hub não afirma nem "piso pegajoso" nem "teto de
+> vidro"; não há "data da igualdade" ([B6](studies/B6/ficha.md)); a PNADC não é usada para renda indígena
+> ([R8.2.9](studies/R8.2.9/ficha.md)).
+
 **Objetivo**: datasets agregados de renda, escolaridade e mercado de trabalho, cruzados por
 **Raça/Cor × Gênero × Faixa etária** (e, nas análises de distribuição, Geração,
 Escolaridade e Ocupação), para Brasil / Regiões / UFs / Município de São Paulo / Região
@@ -194,7 +204,7 @@ estrutura repetida para Preta × Parda.
   ganhar mais que Parda em vários trimestres até ~2015, hoje ganha consistentemente menos
   (-6% no trimestre mais recente).
 
-### 1.4 Decomposição do hiato: ocupação explica, ou é cor da pele?
+### 1.4 Decomposição do hiato: ocupação ou cor da pele? (especificação antiga; referência atual: D1)
 
 Pergunta: controlando por idade e escolaridade, o hiato existe porque negros e brancos
 estão em ocupações diferentes, ou persiste dentro da mesma ocupação?
@@ -222,8 +232,8 @@ resíduo; erro padrão clusterizado por UPA):
 O resíduo final (0,202 log-pontos) equivale a um hiato de **~22,4%** — muito próximo dos
 24,3% da padronização direta. Dois métodos convergindo no mesmo número.
 
-**Ocupação sozinha**: leva o hiato de 67,0% para **33,4%** (padronização direta) e explica
-**40,4%** no Oaxaca-Blinder (p < 0,001) — quase tanto quanto idade + escolaridade juntas.
+**Ocupação sozinha**: leva o hiato de 67,0% para **33,4%** (padronização direta) e fica
+associada a **40,4%** no Oaxaca-Blinder (p < 0,001) — quase tanto quanto idade + escolaridade juntas.
 
 **RIF por quantil** (Firpo-Fortin-Lemieux 2009, controles completos):
 
@@ -233,7 +243,8 @@ O resíduo final (0,202 log-pontos) equivale a um hiato de **~22,4%** — muito 
 | P50 (mediana) | 45,5% | ~14,9% |
 | P90 (topo) | 41,1% | ~36,1% |
 
-Formato em **U**: "piso pegajoso" na base e "teto de vidro" no topo. As duas funções foram
+Formato em **U** nesta especificação antiga; no D1 (Onda 3) a ordem base × topo depende da banda do kernel, e o
+Hub não afirma nem "piso pegajoso" nem "teto de vidro". As duas funções foram
 validadas com dados sintéticos de parâmetros conhecidos antes de rodar nos dados reais.
 
 ### 1.5 Distribuição da renda
@@ -259,7 +270,8 @@ validadas com dados sintéticos de parâmetros conhecidos antes de rodar nos dad
   fica entre as médias das raças e o resto dentro de cada raça (baixa por construção com 3–4 grupos; ver ficha A).
 - **Topo 10% / base 10% / quartis em 3 escopos** (`gerar_extremos_racial`,
   `gerar_quartis_multi_racial`): limiar Brasil, dentro de gênero e dentro de raça×gênero.
-  Negra é ~56% dos ocupados, mas 33% do topo 10% e 73% da base 10%. Renda média do topo
+  Negra é ~56% dos ocupados, mas ~31% do topo 10% e ~73% da base 10% (2026 T2; corrigido na revisão 3 de
+  22/12/2026: dizia 33%). Renda média do topo
   10%: Branca·Homem R\$22.219 vs. Negra·Mulher R\$8.710; da base 10%: R\$943 vs. R\$378.
 
 ### 1.6 Estrutura do mercado de trabalho
@@ -278,13 +290,15 @@ validadas com dados sintéticos de parâmetros conhecidos antes de rodar nos dad
   14-17 anos em vários trimestres, sem confirmação de que a subamostra é aleatória.
 - **Quebra estrutural** (OLS com dummy pós-evento + interação com tendência):
 
-| Evento | Mudança de patamar | Mudança de inclinação | Significativo? |
+| Evento | Mudança de patamar | Mudança de inclinação | p nominal < 0,05? |
 |---|---|---|---|
-| Reforma trabalhista (2017 T3) | +9,45 p.p. (p<0,001) | −0,43 p.p./trim. (p<0,001) | Sim |
-| Reforma da previdência (2019 T4) | +8,87 p.p. (p=0,004) | −0,37 p.p./trim. (p<0,001) | Sim |
-| Recessão (2015 T1) | +5,58 p.p. (p=0,004) | −0,08 p.p./trim. (p=0,74, NS) | Sim (só no patamar) |
+| Reforma trabalhista (2017 T3) | +9,45 p.p. (p<0,001) | −0,43 p.p./trim. (p<0,001) | Sim (superado) |
+| Reforma da previdência (2019 T4) | +8,87 p.p. (p=0,004) | −0,37 p.p./trim. (p<0,001) | Sim (superado) |
+| Recessão (2015 T1) | +5,58 p.p. (p=0,004) | −0,08 p.p./trim. (p=0,74, NS) | Só no patamar (superado) |
 
-Correlação temporal numa série agregada de 58 pontos, não inferência causal.
+Correlação temporal numa série agregada de 58 pontos, não inferência causal. **Superado:** com o crítico nominal da
+EWC esse teste rejeita demais ([R8.1.3](studies/R8.1.3/ficha.md)), e o Hub não afirma quebra nesses eventos
+([B1](studies/B1/ficha.md)).
 
 ### 1.7 Aprofundamentos
 
@@ -296,10 +310,10 @@ Correlação temporal numa série agregada de 58 pontos, não inferência causal
 | 4 | Desocupação por raça × escolaridade | `desocupacao_por_escolaridade.parquet` | — |
 | 5 | Hiato formal × informal | `hiato_formal_informal.parquet` | — |
 | 6 | % ≤ 1 SM / > 3 SM por raça | `faixas_salario_minimo.parquet` | — |
-| 7 | Oaxaca-Blinder + RIF ano a ano | `oaxaca_blinder_temporal.parquet` | **parcela não-explicada travada em ~46% há 14 anos**, apesar da escolaridade de negros subir |
+| 7 | Oaxaca-Blinder + RIF ano a ano | `oaxaca_blinder_temporal.parquet` | ~~parcela não-explicada travada em ~46% há 14 anos~~ (superada: especificação de 3 controles; ver D1) |
 | 8 | Dupla desvantagem Homem Branco ↔ Mulher Negra | `dupla_desvantagem.parquet` | raça ~65% do gap, interação (~20%) > efeito gênero puro (~15%) |
-| 9 | "Quanto tempo até fechar o hiato" | fit em `hiato_racial.parquet` | tendência 2012-26 → ~2104; pós-recessão 2016-26 → ~2073 (ilustrativo) |
-| 10 | Validação cruzada com o IBGE | — | reproduz os números oficiais dentro de ~1-3 p.p. |
+| 9 | "Quanto tempo até fechar o hiato" | fit em `hiato_racial.parquet` | ~~tendência 2012-26 → ~2104; pós-recessão 2016-26 → ~2073~~ (superada: sem tendência detectada, não há "data da igualdade"; B6, B1) |
+| 10 | Validação cruzada com o IBGE | — | desocupação a até ~1 p.p. do IBGE; informalidade ~3–4 p.p. abaixo (conceito mais estreito) |
 
 Validação cruzada com "Desigualdades Sociais por Cor ou Raça no Brasil" (IBGE, 2ª ed.,
 nov/2022, dados de 2021):

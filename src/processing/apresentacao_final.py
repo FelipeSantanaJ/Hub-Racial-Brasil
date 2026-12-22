@@ -39,7 +39,7 @@ REPO_ROOT = A.REPO_ROOT
 MANIFESTO = A.MANIFESTO
 # Cada revisão gera um arquivo versionado — não sobrescreve o
 # Datahub_Racial_Brasil_Fase1.pptx publicado.
-VERSAO = "v9"
+VERSAO = "v10"
 DESTINO = REPO_ROOT / "docs" / f"Datahub_Racial_Brasil_Fase1_{VERSAO}.pptx"
 PUBLICADO = REPO_ROOT / "docs" / "Datahub_Racial_Brasil_Fase1.pptx"   # --publicar grava aqui (Desvio 83, achado C12)
 
@@ -97,12 +97,12 @@ OUTRAS = [
         ("theil_decomposicao.png", f"Decomposição de Theil: {N['theil_t']}% da desigualdade total vem da diferença entre as médias das raças ({N['theil_l']}% pelo Theil L); o resto é desigualdade dentro de cada raça. Com só 3–4 grupos, a parcela entre grupos é baixa por construção."),
         ("hiato_setor_publico_privado.png", f"Hiato menor no Público (mediana {L['setor_pub_mediana']}%) que no Privado (mediana {L['setor_priv_mediana']}%) em todos os trimestres."),
         ("segregacao_setorial.png", f"Segregação por setor ({L['duncan_setor']}%) < por ocupação ({L['duncan_ocup']}%)."),
-        ("sobrequalificacao.png", f"Definição antiga (só ocupações elementares): {L['sobreq_negra']}% dos negros com diploma × {L['sobreq_branca']}% dos brancos. Na definição principal (grupos 04–09): 31,4% × 24,9% (D2)."),
+        ("sobrequalificacao.png", f"Definição antiga (só ocupações elementares): {L['sobreq_negra']}% dos negros com diploma × {L['sobreq_branca']}% dos brancos. Na definição principal (grupos 04–09): {L['d2_sobreq_negra']}% × {L['d2_sobreq_branca']}% (D2)."),
     ]),
     ("A função quantil da renda em R$, e sua inversa", None, [
         ("funcao_quantil_racial.png", f"Em R$: P10 {L['fq_p10_branca']} vs {L['fq_p10_negra']}; P50 {L['fq_p50_branca']} vs {L['fq_p50_negra']}; P90 {L['fq_p90_branca']} vs {L['fq_p90_negra']}."),
         ("hiato_por_percentil.png", f"O hiato bruto por percentil não é uniforme — maior na base ({L['hiato_p10']}% no P10) e no topo ({L['hiato_p90']}% no P90)."),
-        ("percentil_de_valor_racial.png", f"{L['pv_3000']} = P{L['pv_branca']} entre brancos (meio), mas P{L['pv_negra']} entre negros (quase o topo)."),
+        ("percentil_de_valor_racial.png", f"{L['pv_3000']} é a mediana entre brancos ({L['pv_branca']}% ganham até esse valor, contando quem ganha exatamente {L['pv_3000']}); entre negros, {L['pv_negra']}% ganham até ele."),
     ]),
 ]
 

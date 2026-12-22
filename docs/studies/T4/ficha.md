@@ -76,16 +76,18 @@ brancas — 2012 a 2025?
 
 ## 10. Resultados
 
+> **Adendo C5 (revisão independente 3, 22/12/2026, achado 3; decisão do Felipe: "siga sua recomendação").** A regra operacional da C5 (`docs/auditoria/r8_f8_c5_graficos_desenho.md`, Desvio 72 a) vale para toda renda medida na PNADC, inclusive a domiciliar per capita, a pobreza e os décimos; os gráficos já saíam sem Indígena (`src/processing/c5_graficos.py`). Por isso esta seção não traz mais a razão de chances nem o índice de representação de pessoas indígenas. Os valores antigos ficam no git (`fa43339`). O desenho (§1–§8) fica como foi pré-registrado.
+
 `t4_decimos_renda_domiciliar.parquet`. Razão de chances (vs. Branca, IC 95%):
 
-| Ano | Topo 10%, Negra | Topo 10%, Indígena | Base 10%, Negra | Base 10%, Indígena |
-|---|---|---|---|---|
-| 2012 | 0,255 (0,240 a 0,270) | 0,29 (0,18 a 0,45) | 3,00 (2,85 a 3,16) | 3,5 (2,5 a 4,9) |
-| 2016 | 0,231 (0,216 a 0,246) | 0,32 (0,22 a 0,49) | 2,91 (2,76 a 3,07) | 4,1 (2,6 a 6,4) |
-| 2020 (Visita 5) | 0,256 (0,239 a 0,274) | 0,27 (0,15 a 0,50) | 2,48 (2,32 a 2,64) | 4,7 (3,2 a 7,0) |
-| 2025 | **0,274 (0,259 a 0,290)** | 0,21 (0,15 a 0,30) | **2,38 (2,25 a 2,51)** | 3,2 (2,4 a 4,3) |
+| Ano | Topo 10%, Negra | Base 10%, Negra |
+|---|---|---|
+| 2012 | 0,255 (0,240 a 0,270) | 3,00 (2,85 a 3,16) |
+| 2016 | 0,231 (0,216 a 0,246) | 2,91 (2,76 a 3,07) |
+| 2020 (Visita 5) | 0,256 (0,239 a 0,274) | 2,48 (2,32 a 2,64) |
+| 2025 | **0,274 (0,259 a 0,290)** | **2,38 (2,25 a 2,51)** |
 
-Índice de representação em 2025 (1 = proporcional): Negra 1,31 no D1 e 0,51 no D10; Indígena 1,69 e 0,40; Branca
+Índice de representação em 2025 (1 = proporcional): Negra 1,31 no D1 e 0,51 no D10; Branca
 0,59 e 1,63. Em 2025, 5,1% das pessoas negras e 16,3% das brancas estão no topo 10%; 13,1% e 5,9% na base 10%.
 
 **Leitura das hipóteses.** H1 confirmada: na renda domiciliar per capita a chance de uma pessoa negra estar no topo

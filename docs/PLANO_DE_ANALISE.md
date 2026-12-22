@@ -215,7 +215,7 @@ Fazer o teste: por raça (Branca × Negra, e também Preta × Parda × Indígena
 
 ---
 
-## Bloco D — Por que a diferença existe? (decomposição `C`; mecanismos `M`)
+## Bloco D — Por que a diferença existe? (decomposição `C`; mecanismos `M`) <!-- lint-ok: título do plano pré-registrado (out/2026); a leitura vigente é 'O que se associa à diferença?' (README, D1) -->
 
 **População e renda:** ocupados com renda do trabalho principal > 0 (F2/F3); toda tabela do bloco declara isso e, quando S1 mostrar diferença material, reporta também P2/P4.
 **Esta é a parte da qual Felipe deu o exemplo.** Estrutura em árvore. Cada nó tem duas colunas: *o que o Hub responde* (`C`) e *o que exige fonte externa* (`M`).

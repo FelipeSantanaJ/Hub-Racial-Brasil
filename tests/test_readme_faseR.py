@@ -22,6 +22,8 @@ def test_manchete_traz_faixa_e_cenario_adverso():
     assert (f"o limite inferior com IC é {N['adverso_origem_LI']} p.p. (pontual {N['adverso_max']}); sem nenhuma "
             f"suposição sobre a renda ausente, o limite pontual já é {N['adverso_min']} p.p.") in rn
     assert "a queda deixa de ser afirmável" in rn
+    # revisão 3 de 22/12/2026, achado 7: o 1,7 inclui a renda ausente (C1, cenário e); o 2,1 da R8.2.4 é só a troca
+    assert "(troca de 3 p.p., com a renda ausente entre P10 e P90, como na faixa principal), o limite inferior" in rn
     assert "se concentra entre 2020T4 e 2021T4" not in rn   # achado 6
 
 
@@ -169,6 +171,13 @@ def test_passo3_replicados_no_readme():
     assert (f"seriam {N['topo10_sem_rateio']}% (a diferença, {N['topo10_dif_convencao']} p.p., é maior que o erro "
             f"amostral, EP {N['topo10_ep']} p.p.") in README
     assert f"{N['quantis_massa']} dos {N['quantis_total']} percentis P10/P50/P90" in README
+    # revisão 3 de 22/12/2026, achado 4: R$ 3.000 lido do gerador (era "P77"), com a convenção de empate dita
+    rn = " ".join(README.split())
+    assert (f"{N['quantis_redondos']} dos {N['quantis_total']} percentis P10/P50/P90 de brancos e negros caem em "
+            "valores redondos") in rn
+    assert (f"R$3.000 é a renda mediana das pessoas brancas, e ganham até esse valor {N['pv3000_branca']}% delas e "
+            f"{N['pv3000_negra']}% das pessoas negras (2026 T2)") in rn
+    assert "P77" not in README and "pouco acima da mediana" not in README
     assert f"EP {N['d_rep_pct_min']}% a {N['d_rep_pct_max']}% acima do Rao–Wu" in README
     assert f"EP por réplicas de {N['theil_ep_min']} a {N['theil_ep_max']} p.p." in README
     assert f"fora de ±10% em {N['quantis_fora']} de {N['quantis_com_ep']} casos" in README

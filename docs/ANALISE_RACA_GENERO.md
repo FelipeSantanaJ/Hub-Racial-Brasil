@@ -29,13 +29,14 @@ textual dos achados (sem gráficos/PPTX próprios).
 ### Oaxaca-Blinder
 
 - **Branca vs. Indígena** (`decomposicao_oaxaca_blinder_indigena.parquet`): controlando
-  por faixa etária + escolaridade + ocupação, **43,3%** do hiato (em log-renda) é
-  explicado por essas três características observáveis, **56,7%** é resíduo
-  não-explicado — coeficiente residual (log-pontos) equivalente a um hiato residual de
+  por faixa etária + escolaridade + ocupação, **43,3%** do hiato (em log-renda) está
+  associado a essas três características observáveis, **56,7%** é resíduo
+  não associado — coeficiente residual (log-pontos) equivalente a um hiato residual de
   ~31% (`exp(0,269)-1`), com p < 0,001 (EP do WLS com cluster por UPA; não passa pela linearização do B1). Comparando com Branca-Negra
   (residual ~23–29%, ordem de grandeza parecida): **o mecanismo é
   parecido em magnitude**, não um caso completamente diferente — ocupação sozinha já
-  explica 32,5% do hiato Branca-Indígena, próximo do que explica pra Branca-Negra.
+  fica associada a 32,5% do hiato Branca-Indígena, próximo do que se associa a ela pra Branca-Negra
+  (redação trocada na revisão 3 de 22/12/2026, regra 4; números de renda indígena da PNADC só como registro).
 - **Preta vs. Parda** (`decomposicao_oaxaca_blinder_pretaparda.parquet`): decomposto
   pela primeira vez (antes só existia o hiato bruto de média). Achado importante: o
   hiato bruto atual (~−6,0%, Preta ganha menos que Parda) é **pequeno o bastante pra

@@ -72,6 +72,12 @@ def numeros() -> dict[str, str]:
     L["des_vezes_min"], L["des_vezes_max"] = _pct(min(razoes)), _pct(max(razoes))
     sq = gf._serie_por_raca(gf._ler("sobrequalificacao"), racas, "pct_sobrequalificado", suavizar={"Indígena"})
     L["sobreq_negra"], L["sobreq_branca"] = _pct(_ultimo(sq["Negra"]), 1), _pct(_ultimo(sq["Branca"]), 1)
+    # D2.4, definição principal (grupos 04–09), janela recente (revisão 3 de 22/12/2026, achado 9: era digitado)
+    d2 = pq("d2_sobrequalificacao")
+    d2 = d2[(d2.definicao == "principal: grupos 04–09") & (d2.medida == "% sobrequalificado") & (d2.periodo != "2012")]
+    assert d2.periodo.nunique() == 1, d2.periodo.unique()
+    d2 = d2.set_index("raca").estimativa
+    L["d2_sobreq_negra"], L["d2_sobreq_branca"] = _pct(d2["Negra"], 1), _pct(d2["Branca"], 1)
 
     # topo 10% dentro de cada raça: composição por instrução (snapshot dos últimos 8 trimestres)
     t = gf._snapshot_topo10(pq("perfil_topo10_racial"), "nivel_instrucao")
@@ -107,6 +113,8 @@ def numeros() -> dict[str, str]:
     a, tr = gf._trimestre_mais_recente(vr)
     v = vr[(vr.ano == a) & (vr.trimestre == tr) & (vr.valor_referencia == 3000)].set_index("raca_cor")
     L["pv_3000"] = _rs(3000)
+    # a legenda do slide diz que R$ 3.000 é a mediana de Branca (revisão 3 de 22/12/2026, achado 4)
+    assert float(pv.loc[50, "Branca"]) == 3000, "R$ 3.000 deixou de ser a mediana de Branca: rever a legenda"
     L["pv_branca"], L["pv_negra"] = _pct(v.loc["Branca", "percentil_correspondente"]), \
         _pct(v.loc["Negra", "percentil_correspondente"])
     # D1 (E8, janela 2025T3–2026T2): parte não associada em % da renda média, nas duas escalas (revisão de 22/12/2026,
