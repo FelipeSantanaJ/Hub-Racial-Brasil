@@ -76,21 +76,30 @@ PNAD Contínua trimestral v2: `V4010`, `VD4011`, demais variáveis do D1.
 
 ## 10. Resultados
 
+> **Adendo (revisão independente 4, 22/12/2026, achado 6; Desvio 88; decisão do Felipe: "siga sua recomendação na
+> D3").** A `d3_segregacao` foi regenerada em 14/12 (r25, sorteio determinístico) e o valor aleatório da D3.2 (média de
+> 20 permutações) mudou. Os números da D3.2 abaixo são os da tabela atual (antes: aleatório do grupamento 0,003,
+> excesso recente 0,177, mudança −0,007, IC −0,015 a +0,001). A D3.3 e a D3.4 não mudaram. A leitura da H1 passou de
+> "refutada" a "não confirmada; a refutação depende do sorteio", pela regra fixada no Desvio 88 antes de rodar a
+> sensibilidade com 200 permutações (`src/auditoria/d3_permutacoes.py`, `d3_segregacao_200perm.parquet`).
+
 Tabelas: `d3_segregacao`, `d3_hiato_dentro_ocupacao`.
 
 **D3.2 — segregação Branca × Negra (P1)**
 
 | | 2012 | 2025T3–2026T2 | Valor esperado sob alocação aleatória (recente) |
 |---|---|---|---|
-| Duncan D, grupamento (10) | 0,170 (EP 0,003) | 0,172 (0,003) | 0,003 |
+| Duncan D, grupamento (10) | 0,170 (EP 0,003) | 0,172 (0,003) | 0,004 |
 | Duncan D, CBO 4 dígitos (~430) | 0,201 (0,003) | 0,196 (0,003) | 0,019 |
 | Theil H, CBO 4 dígitos | 0,051 (0,001) | 0,049 (0,001) | 0,001 |
-| Excesso de D (CBO-4) sobre o aleatório | 0,184 | 0,177 | |
+| Excesso de D (CBO-4) sobre o aleatório | 0,184 | 0,176 | |
 
-Mudança do excesso de D (CBO-4): −0,007 (EP ≈ 0,004 somando as variâncias das janelas — conservador; IC
-−0,015 a +0,001). Na série anual (2º trimestres), o D da CBO-4 oscila entre 0,19 e 0,21 sem tendência; o excesso cai
+Mudança do excesso de D (CBO-4): −0,008 (EP ≈ 0,004 somando as variâncias das janelas — conservador; IC
+−0,015 a −0,00003: exclui o zero por 0,00003). Com 200 permutações no valor aleatório (sensibilidade, Desvio 88), a
+mudança é −0,007 e o IC, −0,015 a +0,001, inclui o zero. A diferença entre as duas versões vem só do sorteio do valor
+aleatório (que mudou 0,0006 entre a rodada de 20/10 e a de 14/12), e o EP do bootstrap não inclui esse ruído. Na série anual (2º trimestres), o D da CBO-4 oscila entre 0,19 e 0,21 sem tendência; o excesso cai
 um pouco em 2017–2023 e volta em 2025–26. Cerca de 1 em cada 5 trabalhadores negros (ou brancos) teria de mudar de
-ocupação para igualar as distribuições — e isso não mudou desde 2012.
+ocupação para igualar as distribuições — e continua perto disso desde 2012.
 
 **D3.3 — hiato condicional com efeitos fixos de CBO de 4 dígitos (Branca × Negra, lp)**
 
@@ -105,8 +114,11 @@ Indígena (janela recente): 0,100 (0,055–0,145) com CBO-4; razão 0,80 (0,70�
 
 **Leitura das hipóteses**
 
-- **H1 (segregação em queda):** **refutada** — o excesso de segregação não mudou de forma distinguível (−0,007; IC
-  inclui zero), nem na série anual.
+- **H1 (segregação em queda):** **não confirmada; se é refutada depende do sorteio do valor aleatório** (Desvio 88,
+  regra (2)). A confirmação exige D **e** H com IC da mudança excluindo zero, e o IC de H (−0,005 a +0,001) inclui zero.
+  A refutação depende de o IC de D incluir zero: com a tabela principal (20 permutações) não inclui, por 0,00003; com
+  200 permutações inclui. Se houve queda do excesso, ela é pequena (cerca de −0,007 a −0,008) e está no limite do que
+  o desenho distingue; a série anual também não mostra tendência.
 - **H2 × H2':** **vale H2'** — com a ocupação detalhada, o hiato condicional fica em 82% do valor com o grupamento
   (limiar pré-registrado: 70%). Passar de 10 grupos para ~430 ocupações reduz pouco a parte não associada: o hiato
   existe **dentro** da mesma ocupação.
@@ -117,12 +129,12 @@ que se quer entender (contratação, promoção, redes).
 
 ## 11. Afirmações permitidas
 
-- "Pessoas brancas e negras seguem tão separadas entre ocupações em 2025–26 quanto em 2012 (índice de dissimilaridade
-  ≈ 0,20 com ~430 ocupações)."
+- "Pessoas brancas e negras seguem quase tão separadas entre ocupações em 2025–26 quanto em 2012 (índice de
+  dissimilaridade ≈ 0,20 com ~430 ocupações); se a separação caiu, foi pouco, no limite do que a amostra distingue."
 - "Na mesma ocupação detalhada, com mesma instrução, idade, sexo, lugar, horas e vínculo, a renda de pessoas negras
   é cerca de 7,5% menor (0,078 lp); essa parte não está associada às covariáveis incluídas."
 
 ## 12. Afirmações proibidas
 
 - "Na mesma função, na mesma empresa, negros ganham 7,5% menos" — a CBO-Domiciliar não é a função na firma (sem RAIS).
-- "A segregação não importa" — ela responde por ~19% do hiato (D1); o que não mudou foi o seu nível.
+- "A segregação não importa" — ela responde por ~19% do hiato (D1); o seu nível mudou pouco desde 2012.

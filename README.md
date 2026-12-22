@@ -192,7 +192,8 @@ dentro da mesma ocupação detalhada (CBO de 4 dígitos, [D3](docs/studies/D3/fi
 diploma superior ([D2](docs/studies/D2/ficha.md)). Idade, sexo e coorte não reduzem o hiato bruto; para anular esse hiato (não a sobra), uma
 característica omitida teria de explicar cerca de 23% da variância residual da cor e da renda
 ([D1](docs/studies/D1/ficha.md), [R8.3.2](docs/studies/R8.3.2/ficha.md)). Pessoas brancas e negras
-seguem tão separadas entre ocupações quanto em 2012; com a mesma instrução e o mesmo lugar, pessoas negras não têm
+seguem quase tão separadas entre ocupações quanto em 2012 (se a separação caiu, foi pouco, no limite do que a amostra
+distingue; [D3](docs/studies/D3/ficha.md)); com a mesma instrução e o mesmo lugar, pessoas negras não têm
 menos carteira assinada, mas são empregadoras 2,4 p.p. menos ([D5](docs/studies/D5/ficha.md)); para indígenas, a
 diferença condicional na carteira assinada e na previdência persiste com os controles. Dentro da mesma UF, o hiato é maior na capital ([D4](docs/studies/D4/ficha.md))
 e cresce até os 35 anos, ficando estável depois ([D6](docs/studies/D6/ficha.md)).

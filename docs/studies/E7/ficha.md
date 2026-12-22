@@ -115,3 +115,5 @@ A sensibilidade sem escolas com mais de 50% de matrículas sem cor/raça muda po
 
 - "Escolas de alunos negros são piores" sem separar lugar e rede.
 - Tratar os indicadores de infraestrutura como medida de qualidade do ensino.
+
+<!-- conferido-contra-tabelas: 2026-12-22 (revisão independente 4, §10: tabelas citadas idênticas às da data do último texto; só colunas novas ou 8º decimal) -->

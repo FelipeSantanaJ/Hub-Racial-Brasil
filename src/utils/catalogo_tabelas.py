@@ -136,6 +136,7 @@ CATALOGO: list[tuple[str, str, str]] = [
     (r"^(d2_hiato_por_nivel|d2_quantis_nivel|d2_sobrequalificacao)$",
      P1 + "; Branca, Negra e Indígena (quantis: Branca × Negra); sobrequalificação = Superior completo (VD3004 = 7)", T),
     (r"^d3_segregacao$", P1 + "; Branca × Negra; ocupação por grupamento (VD4011) e CBO 4 dígitos (V4010, sem ignorados)", T),
+    (r"^d3_segregacao_200perm$", P1 + "; Branca × Negra; como d3_segregacao, valor aleatório com 200 permutações (Desvio 88)", T),
     (r"^d3_hiato_dentro_ocupacao$", P1 + "; Branca, Negra e Indígena; controles da E8 do D1 e efeitos fixos de CBO 4 dígitos", T),
     (r"^d4_territorio$", P1 + "; Branca × Negra; por UF, tipo de área (V1023) e situação (V1022)", T),
     (r"^d5_posicao_ocupacao$", P1 + "; Branca, Negra e Indígena; posição (VD4009) e previdência (VD4012)", T),

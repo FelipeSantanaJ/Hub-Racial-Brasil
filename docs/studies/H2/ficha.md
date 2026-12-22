@@ -125,3 +125,5 @@ praticamente igual à de todos os jovens (0,047): a seleção por corresidência
 - "A herança familiar explica 40% da discriminação" (o resíduo não é discriminação; a origem é associação).
 - Extrapolar para adultos acima de 29 anos ou para quem não mora com os pais.
 - Ler a elasticidade como mobilidade intergeracional "verdadeira" (renda dos pais contemporânea, só do trabalho).
+
+<!-- conferido-contra-tabelas: 2026-12-22 (revisão independente 4, §10: tabelas citadas idênticas às da data do último texto; só colunas novas ou 8º decimal) -->

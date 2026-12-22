@@ -121,3 +121,5 @@ H3 **refutada**: pessoas brancas declaram **mais** horas (+2,6 log-pontos), não
 |---|---|---|
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
+
+<!-- conferido-contra-tabelas: 2026-12-22 (revisão independente 4, §10: tabelas citadas idênticas às da data do último texto; só colunas novas ou 8º decimal) -->

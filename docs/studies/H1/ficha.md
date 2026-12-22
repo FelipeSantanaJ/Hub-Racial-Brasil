@@ -139,3 +139,5 @@ mais (+4,6 p.p.).
 
 - Generalizar para quem não mora com os pais sem a ressalva (declaração obrigatória do bloco).
 - "A origem familiar causa X% da desigualdade educacional."
+
+<!-- conferido-contra-tabelas: 2026-12-22 (revisão independente 4, §10: tabelas citadas idênticas às da data do último texto; só colunas novas ou 8º decimal) -->

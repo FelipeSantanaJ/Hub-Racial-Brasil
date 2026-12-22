@@ -71,7 +71,8 @@ def _globais() -> list[dict]:
         m = re.match(r"^### Desvio (\d+) — (.+?) \((\d\d/\d\d/2026)", l)
         if m and m.group(1) not in feitos:
             dec = re.search(r'Decisão do Felipe \([^)]*\): ("[^"]+")', "\n".join(L[i:i + 6]))
-            out.append({"id": m.group(1), "data": m.group(3), "fase": "Revisão de 17/12/2026",
+            fase = re.search(r"^Fase: (.+?)\.?$", "\n".join(L[i:i + 6]), re.M)  # desde o Desvio 88; 86–87 sem a linha
+            out.append({"id": m.group(1), "data": m.group(3), "fase": fase.group(1) if fase else "Revisão de 17/12/2026",
                         "resumo": _curto(m.group(2)), "decisao": dec.group(1) if dec else "ver seção",
                         "onde": f"docs/rumo8/ESTADO.md:{i + 1}"})
     return out

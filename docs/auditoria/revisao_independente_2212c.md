@@ -200,3 +200,74 @@ H2, S1.4 e S1.5. Ainda não foram conferidas. As fichas C1, C5 e D3 citam tabela
 bootstrap, r25), então são as primeiras a olhar.
 
 Verificação: suíte 541 passed (4 partes: 196 + 189 + 70 + 86), lint 0, `DESVIOS.md` em dia, `INVENTARIO_DOCS.md` em dia.
+
+## 10. Conferência dos 11 documentos pendentes do inventário (22/12/2026, sem commit)
+
+Pedido do Felipe: "pode conferir os 11 documentos pendentes". Método: para cada documento, cada tabela citada foi lida
+na versão do último commit do texto (`git show <commit>:data/processed/<tabela>.parquet`) e comparada com a atual,
+coluna numérica a coluna numérica. Onde algo mudou, os números citados no texto foram recalculados. Script:
+`pend.py` no scratchpad da sessão (não versionado).
+
+| Documento | Resultado |
+|---|---|
+| Fichas B3, C1, C5, E7, H1, H2, S1.4, S1.5 | **Em dia.** As tabelas citadas estão idênticas. As regenerações de 02/11 a 15/12 só acrescentaram colunas (`cv_razao`, `n_kish`) ou mexeram no 8º decimal (EP da C5, população da B3 e da S1.5). O "pendente" vinha da data de geração, não de valor. |
+| `docs/auditoria/antes_depois.md`, `docs/auditoria/rodada1.md` | **Registros datados**, não textos vigentes: "Gerado em 13/10/2026" e "Commit auditado 63563e3". As tabelas mudaram muito desde então (troca de população da Onda 1), mas esses documentos descrevem de propósito o estado daquela data. |
+| Ficha **D3** | **Desatualizada, com mudança de leitura (achado 6, maior).** Detalhe abaixo. |
+
+**Achado 6 (maior) — `docs/studies/D3/ficha.md:85`, `:88`, `:90-91`, `:108-109`.** A tabela `d3_segregacao` foi
+regenerada em 14/12 (r25, sorteio determinístico, `b5cf5e6`). Isso mudou o valor "aleatório" (média de 20 permutações)
+e, com ele, o excesso de segregação:
+
+| Número na ficha | Ficha (tabela de 20/10) | Tabela atual |
+|---|---|---|
+| D aleatório, grupamento, recente | 0,003 | 0,0038 → 0,004 |
+| Excesso de D (CBO-4), recente | 0,177 | 0,1765 → 0,176 |
+| Mudança do excesso de D (CBO-4) | −0,007 | −0,0077 → −0,008 |
+| IC da mudança (EP somando as variâncias, como na ficha) | −0,015 a +0,001 | −0,0153 a −0,00003 |
+
+A §10 diz "H1 refutada — IC inclui zero". Com a tabela atual, a regra da §8 ("refutada se o IC da mudança do excesso de D
+incluir zero ou for positivo") **não dispara**: o IC exclui o zero por 0,00003. A §7 exige D **e** H com IC excluindo
+zero para confirmar a H1, e o IC de H (−0,0051 a +0,0014) inclui zero, então a H1 **também não é confirmada**. Pela regra
+pré-registrada, a H1 fica **inconclusiva**. A margem é menor que o ruído do próprio sorteio: o D aleatório da CBO-4
+recente mudou 0,0006 entre as duas rodadas, e o EP usado na ficha não inclui esse ruído. O resto da ficha (D3.3 e D3.4,
+`d3_hiato_dentro_ocupacao`) está idêntico, e o README:191 só cita a D3.3. **Como corrigir é decisão do Felipe**, porque
+muda uma leitura de hipótese pré-registrada:
+
+- (a) atualizar os números e trocar a leitura para "inconclusiva pela regra; a margem está dentro do ruído do sorteio";
+- (b) além de (a), registrar um Desvio que aumente o número de permutações (ex.: 200) como sensibilidade, para tirar o
+  ruído do valor aleatório.
+
+**Melhoria do inventário (proposta, não aplicada):** hoje o inventário não tem como registrar que um documento foi
+conferido sem mudar o texto, nem como separar registros datados. As 8 fichas em dia e as 2 notas de auditoria vão
+continuar "pendentes". Opções: uma marca `<!-- conferido-contra-tabelas: AAAA-MM-DD -->` no documento, que o inventário
+usaria como data de revisão; e uma situação "registro datado" para `docs/auditoria/`.
+
+## 11. Achado 6 (D3) e melhoria do inventário aplicados (22/12/2026, sem commit)
+
+Pedido do Felipe: "siga sua recomendação na D3 e aplique a melhoria do inventário".
+
+**D3, opção (a) + (b).** O Desvio 88 foi escrito no `docs/rumo8/ESTADO.md` antes de rodar a sensibilidade, com a regra de
+leitura. `src/auditoria/d3_permutacoes.py` (no roteiro, depois do `bloco_d_estrutura`) refaz o valor aleatório com 200
+permutações. Antes, confere que com 20 permutações reproduz exatamente o da tabela principal; a conferência passou.
+Resultado: com 200 permutações, a mudança do excesso de D (CBO-4) é −0,007, com IC de −0,015 a +0,001, que **inclui** o
+zero. A principal (20 permutações) dá −0,008, com IC de −0,015 a −0,00003, que exclui o zero. As duas versões discordam,
+então vale a regra (2): na ficha D3, a H1 passou a "não confirmada; se é refutada depende do sorteio do valor aleatório".
+O erro de Monte Carlo do valor aleatório com 200 permutações é de cerca de 0,00007 e não muda o IC na 3ª casa.
+
+Mudanças:
+- ficha D3: adendo no topo da §10; tabela e parágrafo da D3.2 com os números atuais e a sensibilidade; leitura da H1;
+  §11 "seguem quase tão separadas…; se a separação caiu, foi pouco, no limite do que a amostra distingue"; §12;
+- README:195: a mesma frase. A conferência da §10 dizia que o README só citava a D3.3; estava errado, porque o README:195
+  também usava a leitura da H1;
+- `tests/test_d3_permutacoes.py` (2 testes): a leitura segue a regra do Desvio 88, e os números da D3.2 saem das tabelas;
+- `src/utils/catalogo_tabelas.py`: entrada da `d3_segregacao_200perm`.
+
+**Inventário.** A marca `<!-- conferido-contra-tabelas: AAAA-MM-DD (motivo) -->` vale como data de revisão quando é mais
+recente que o último commit. O motivo é obrigatório: marca sem motivo não conta, e um teste acusa marca fora do formato.
+Documentos de `docs/auditoria/` ficam como "registro datado". As 8 fichas conferidas na §10 receberam a marca. Resultado:
+55 documentos, 0 pendentes, 5 registros datados.
+
+**Verificação.** Suíte: 0 falhas, exceto `test_proveniencia::test_nenhum_parquet_gerado_de_arvore_suja`, que é
+esperada antes do commit: a `d3_segregacao_200perm` foi gerada com o `src/` ainda sem commit. No commit, como no
+Desvio 87: primeiro o código, depois o parquet regerado a partir da árvore limpa, em commit próprio. Lint 0;
+`DESVIOS.md` (88 incluído) e `INVENTARIO_DOCS.md` em dia.

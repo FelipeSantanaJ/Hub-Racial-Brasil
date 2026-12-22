@@ -31,7 +31,28 @@ def test_cobre_todo_documento_citado_que_cita_tabela(versionado):
 
 def test_situacao_segue_as_datas(versionado):
     for l in I.linhas(revisto=I.ler_revisto(versionado)):
-        assert (l["situacao"] == "pendente") == (l["gerada_em"] > l["revisto_em"]), l["doc"]
+        if l["doc"].startswith(I.REGISTROS):
+            assert l["situacao"] == "registro datado", l["doc"]
+        else:
+            assert (l["situacao"] == "pendente") == (l["gerada_em"] > l["revisto_em"]), l["doc"]
+
+
+def test_marca_de_conferencia_tem_data_e_motivo():
+    """Toda marca `conferido-contra-tabelas` nos documentos do inventário segue o formato (data e motivo)."""
+    for d in I.documentos():
+        t = (I.RAIZ / d).read_text(encoding="utf-8")
+        assert t.count("conferido-contra-tabelas") == len(I._CONFERIDO.findall(t)), d
+
+
+def test_marca_de_conferencia_vale_como_revisao(tmp_path, monkeypatch):
+    monkeypatch.setattr(I, "RAIZ", tmp_path)
+    (tmp_path / "x.md").write_text("texto\n<!-- conferido-contra-tabelas: 2026-12-22 (tabelas idênticas) -->\n"
+                                   "<!-- conferido-contra-tabelas: 2026-11-01 (antes) -->\n", encoding="utf-8")
+    assert I.conferido_em("x.md") == "2026-12-22"
+    (tmp_path / "y.md").write_text("<!-- conferido-contra-tabelas: 2026-12-22 -->\n", encoding="utf-8")
+    assert I.conferido_em("y.md") == ""  # sem motivo não vale
+    assert I.situacao("docs/auditoria/z.md", "2026-12-22", "2026-01-01") == "registro datado"
+    assert I.situacao("docs/x.md", "2026-12-22", "2026-12-21") == "pendente"
 
 
 def _git_com_historico() -> bool:
