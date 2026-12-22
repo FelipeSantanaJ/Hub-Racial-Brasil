@@ -11,7 +11,6 @@ import numpy as np
 from matplotlib.ticker import MultipleLocator
 import pandas as pd
 
-from src.inference import tendencia
 from src.processing import c5_graficos as c5
 from src.processing import graficos_fase1 as g
 from src.processing import precisao_graficos as pg
@@ -127,34 +126,9 @@ def grafico_b4_coortes() -> None:
     g._salvar(fig, "onda2_b4_efeitos_coorte.png")
 
 
-def grafico_b6_projecao() -> None:
-    s = pd.read_parquet(P / "hiato_racial.parquet").sort_values(["ano", "trimestre"])
-    b6 = pd.read_parquet(P / "b6_projecao_condicional.parquet")
-    b6 = b6[b6["serie"] == "P1 · Branca × Negra"].set_index("premissa")
-    fig, ax = g._novo_eixo(figsize=(11, 5.6))
-    t = tendencia.tempo_anos(s["ano"], s["trimestre"])
-    ax.plot(t, s["hiato_percentual"], color=g.COR_BRANCA, lw=2, label="Observado (P1)")
-    t0, h0 = t[-1], s["hiato_percentual"].iloc[-1]
-    fut = np.linspace(t0, 2125, 200)
-    pa = b6.loc["P-a ritmo linear de todo o período"]
-    for rit, ls in ((pa["ritmo_pp_ano"], "-"), (pa["ritmo_ic_inferior"], ":"), (pa["ritmo_ic_superior"], ":")):
-        ax.plot(fut, np.maximum(h0 + rit * (fut - t0), 0), color=g.COR_NEGRA, ls=ls, lw=1.4)
-    pb = b6.loc["P-b ritmo linear desde 2022"]
-    # o ritmo pós-2022 não é distinguível de zero: desenhado plano, com o número no rótulo
-    ax.plot(fut, np.full_like(fut, h0), color="#8f8271", lw=1.4)
-    f1 = lambda v: f"{v:+.1f}".replace(".", ",")  # noqa: E731
-    ax.text(2040, h0 + 2, f"ritmo desde 2022: {f1(pb['ritmo_pp_ano'])} p.p./ano (IC {f1(pb['ritmo_ic_inferior'])} a "
-            f"{f1(pb['ritmo_ic_superior'])}) — não cai", fontsize=8.5, color=g.TINTA_SECUNDARIA)
-    ax.text(2080, max(h0 + pa["ritmo_pp_ano"] * (2080 - t0), 0) + 2, f"se continuar o ritmo de 2012–26 ({f1(pa['ritmo_pp_ano']).replace('-', '−')} p.p./ano)",
-            fontsize=8.5, color=g.COR_NEGRA)
-    ax.set_ylim(0, 110)
-    ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
-    _limpar(ax)
-    g._titulo(ax, "Projeção condicional: se o ritmo for X, o hiato zera quando? (não é previsão)",
-              "Hiato % Branca × Negra, P1 · pontilhado = IC 95% do ritmo (EWC) · sem modelo de choques nem de composição")
-    g._rodape(fig)
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
-    g._salvar(fig, "onda2_b6_projecao_condicional.png")
+# B6 (projeção condicional de paridade): o gráfico saiu do pipeline em 22/12/2026 (tarefa T15 da revisão de
+# 22/12, opção (a)). Desde 17/12 nenhum texto público o usava, porque ele supõe uma tendência 2012–26 que a B1
+# não detecta. A tabela `b6_projecao_condicional.parquet` (bloco_b) e a ficha B6 continuam.
 
 
 def grafico_c1_celulas() -> None:
@@ -271,7 +245,7 @@ def grafico_c5_domestico() -> None:
 
 def main() -> None:
     pg.definir_modo("aplicar")  # só marcas da própria linha (C1, C3, C5); 8.2 i
-    for f in (grafico_b1_rampa, grafico_b3_quantis, grafico_b4_coortes, grafico_b6_projecao, grafico_c1_celulas,
+    for f in (grafico_b1_rampa, grafico_b3_quantis, grafico_b4_coortes, grafico_c1_celulas,
               grafico_c3_shapley, grafico_c4_maternidade, grafico_c5_domestico):
         try:
             f()

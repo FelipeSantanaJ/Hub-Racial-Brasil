@@ -322,7 +322,7 @@ contra R$766 entre os 10% mais pobres dos negros (2026 T2). Em 2026 T2, 4 dos 6 
 negros caem em valores redondos (R$ 1.500, 2.000, 5.000, 10.000); nesses pontos o erro-padrão do percentil é zero por
 construção, e a incerteza fica na fração de pessoas abaixo do valor.
 
-**622 imagens em `docs/img`** (417 da árvore `arv_*`; regeneradas na Fase 8 do Rumo ao 8, com os pontos sem precisão
+**621 imagens em `docs/img`** (417 da árvore `arv_*`; regeneradas na Fase 8 do Rumo ao 8, com os pontos sem precisão
 suficiente suprimidos e sem renda indígena da PNADC; a galeria narrada em `docs/ANALISE_FASE1.md` usa 85 delas).
 Contagens conferidas por `python -m src.auditoria.faseR_numeros_readme`. O deck em PPTX
 ([docs/Datahub_Racial_Brasil_Fase1.pptx](docs/Datahub_Racial_Brasil_Fase1.pptx), 565

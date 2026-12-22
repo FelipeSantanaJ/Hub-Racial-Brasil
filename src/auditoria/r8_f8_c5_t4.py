@@ -110,9 +110,6 @@ def imagens() -> tuple[dict, Path]:
     for m in (o1, o2, o3, o4, o5, o6, cc):
         if hasattr(m, "OUTPUT_DIR"):
             m.OUTPUT_DIR = tmp
-    # pasta temporária: a imagem do B6 tem de existir para o #11 dos aprofundamentos
-    for f in (REPO / "docs" / "img").glob("onda2_b6_*.png"):
-        shutil.copy(f, tmp / f.name)
     g.main(["--modo", "aplicar"])
     arv.main(["--modo", "aplicar"])
     for m in (o1, o2, o3, o4, o5, o6, cc, ext):
