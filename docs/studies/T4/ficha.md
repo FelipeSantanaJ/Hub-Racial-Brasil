@@ -94,6 +94,18 @@ o índice da Negra no D1 é o mesmo nas duas lentes (1,31 no T4 em 2025; 1,32 no
 topo de 2012 (0,240 a 0,270) e a de 2025 (0,259 a 0,290) se sobrepõem — **não há convergência mensurável no topo**.
 Na base há: a RC caiu de 3,00 para 2,38 (ICs disjuntos).
 
+> **Adendo de método (22/12/2026, tarefa T14 da revisão independente de 22/12, achado 17).** A regra da H3 (§3, §8) foi
+> pré-registrada como "ICs que não se sobrepõem". Essa regra é mais exigente que um teste da diferença: dois ICs de 95%
+> podem se sobrepor mesmo quando a diferença entre eles é significativa a 5%. Por isso ela pode deixar de detectar
+> uma mudança que existe, mas não pode inventar uma. O README e a §11 usam o teste da diferença: a razão 2025/2012 das
+> RC do topo, com o EP do log de cada RC tirado do seu IC 95% (o IC é simétrico em log: EP 0,030 em 2012 e 0,029 em
+> 2025) e amostras supostas independentes (as visitas de 2012 e 2025 não têm domicílios em comum). Resultado: razão
+> 1,08 (IC 0,99 a 1,17; z = 1,80; p = 0,07). **As duas regras concordam aqui**: nenhuma detecta mudança no topo. A
+> decisão da H3 (refutada pela regra pré-registrada) e a §11 não mudam. Na base, os ICs são disjuntos, e então as
+> duas regras também concordam. Conferido em 22/12/2026 com DuckDB sobre `t4_decimos_renda_domiciliar.parquet`
+> (`decimo = 'topo10'`, `raca = 'Negra'`), por um caminho separado de `faseR_numeros_readme` (chaves `t4_mud_lo` e
+> `t4_mud_hi`), com o mesmo resultado no arredondamento publicado.
+
 ## 11. Afirmações permitidas
 
 - "Em 2025, a probabilidade de uma pessoa negra estar entre os 10% com maior renda domiciliar per capita era cerca de
