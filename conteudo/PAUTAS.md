@@ -2,6 +2,11 @@
 > é gerida **fora deste repositório**. Este arquivo é mantido só como histórico: não é o plano
 > vigente, e datas, pautas e números aqui podem estar desatualizados. Números de análise valem
 > só depois de conferidos contra `data/processed` (ver `docs/auditoria/`).
+>
+> **Revisão independente de 22/12/2026 (achado 16, tarefa T13):** nenhum número desta tabela deve ser citado sem
+> conferir a ficha vigente; vários são de outubro de 2026 (ex.: P01, P07). As pautas que contradizem leituras
+> vigentes (P03, P04, P15, P20, P25) estão riscadas, com a referência atual ao lado. Os números vigentes estão no
+> `README.md` e nas fichas (`docs/studies`).
 
 # Banco de pautas
 
@@ -23,10 +28,10 @@ Status de todas as pautas: ⏳ não iniciada (produção a partir de C3, fev/202
 
 | ID | Gancho | Achado | Origem |
 |---|---|---|---|
-| P03 | "É a ocupação ou é a cor da pele?" | Controlando idade, escolaridade e ocupação, o hiato cai de 67% para 24% — mas não some; Oaxaca-Blinder confirma ~22% (p < 0,001) | `decomposicao_hiato_ocupacional.png`, `oaxaca_blinder_decomposicao.png` |
-| P04 | "Piso pegajoso e teto de vidro" | Hiato residual ~31% na base (P10), ~15% na mediana, ~36% no topo (P90) | `oaxaca_blinder_quantis.png` |
+| P03 | "É a ocupação ou é a cor da pele?" | ~~Controlando idade, escolaridade e ocupação, o hiato cai de 67% para 24% — mas não some; Oaxaca-Blinder confirma ~22% (p < 0,001)~~ **Superada (22/12/2026):** a decomposição de 3 controles foi substituída pela D1 (`docs/studies/D1/ficha.md`): as características são *associadas* ao hiato; a parte não associada é ~16% da renda média (razão de médias), não medida de discriminação. | `decomposicao_hiato_ocupacional.png`, `oaxaca_blinder_decomposicao.png` |
+| P04 | "Piso pegajoso e teto de vidro" | ~~Hiato residual ~31% na base (P10), ~15% na mediana, ~36% no topo (P90)~~ **Superada (22/12/2026):** na D1 a ordem entre base e topo muda com a banda do kernel; o Hub **não** afirma "piso pegajoso" nem "teto de vidro". | `oaxaca_blinder_quantis.png` |
 | P11 | "Negros trabalham menos horas?" | Jornada parecida (38,8h vs. 37,7h); hiato por hora (~65%) quase igual ao mensal (67%) | `renda_por_hora.png` |
-| P15 | "14 anos depois, a parte que não se explica continua lá" | Parcela não explicada do hiato travada em ~46% desde 2012 | `apr_oaxaca_temporal.png` |
+| P15 | "14 anos depois, a parte que não se explica continua lá" | ~~Parcela não explicada do hiato travada em ~46% desde 2012~~ **Superada (22/12/2026):** "parte que não se explica" e o ~46% são da especificação antiga; a referência é a D1 (parte não associada, sem mudança detectável desde 2012; ver README, Onda 3). | `apr_oaxaca_temporal.png` |
 | P10 | "Diploma na mão, ocupação elementar" | Sobre-qualificação de Negra quase o dobro da de Branca | `sobrequalificacao.png` |
 
 ## Série "Onde cada um está na distribuição"
@@ -38,7 +43,7 @@ Status de todas as pautas: ⏳ não iniciada (produção a partir de C3, fev/202
 | P18 | "Topo e base, por raça e gênero" | Topo 10%: Homem Branco R\$22.219 vs. Mulher Negra R\$8.710; base 10%: R\$943 vs. R\$378 | `ext_renda_raca_sexo_topo10.png`, `ext_renda_raca_sexo_base10.png` |
 | P07 | "O topo negro estudou mais. E aí?" | Superior completo no topo 10% negro: 38% → ~58%; no topo branco, ~83% | `topo10_escolaridade.png` |
 | P08 | "Quanto mais rico, maior a distância na escola" | Diferença de Superior completo: ~6 p.p. no Q1, ~32 p.p. no Q4 | `quartis_escolaridade.png` |
-| P25 <!-- lint-ok: pauta histórica, superseded (conteúdo adiado para 2027 e fora do repositório) --> | "Desigualdade entre raças ou dentro delas?" | Só ~7% da desigualdade total vem de diferença entre raças; Gini de Branca é maior porque a renda negra é comprimida perto da base — não "situação melhor" | `theil_decomposicao.png`, `gini_por_raca.png` |
+| P25 <!-- lint-ok: pauta histórica, superseded (conteúdo adiado para 2027 e fora do repositório) --> | "Desigualdade entre raças ou dentro delas?" | ~~Só ~7% da desigualdade total vem de diferença entre raças; Gini de Branca é maior porque a renda negra é comprimida perto da base — não "situação melhor"~~ **Superada (22/12/2026):** sem "só"; dar Theil T e L e dizer que, com 3–4 grupos, a parcela entre grupos é baixa por construção (ficha A, Desvio 82). | `theil_decomposicao.png`, `gini_por_raca.png` |
 
 ## Série "Trabalho"
 
@@ -67,7 +72,7 @@ Status de todas as pautas: ⏳ não iniciada (produção a partir de C3, fev/202
 
 | ID | Gancho | Achado | Origem |
 |---|---|---|---|
-| P20 | "As cotas no serviço público mudaram alguma coisa?" | Hiato de renda no setor público encolheu ~2% a mais que no privado após a lei (p = 0,041); Centro-Oeste +5,6% (p = 0,030). Desenho preliminar | `causal_eventstudy_hiato_renda.png`, `docs/ANALISE_CAUSAL_COTAS.md` |
+| P20 | "As cotas no serviço público mudaram alguma coisa?" | ~~Hiato de renda no setor público encolheu ~2% a mais que no privado após a lei (p = 0,041); Centro-Oeste +5,6% (p = 0,030). Desenho preliminar~~ **Superada (22/12/2026):** os p citados são nominais; nenhum dos 40 testes do desenho sobrevive ao FDR (menor p ajustado 0,072; `docs/ANALISE_CAUSAL_COTAS.md`). Não afirmar efeito. | `causal_eventstudy_hiato_renda.png`, `docs/ANALISE_CAUSAL_COTAS.md` |
 | P21 | "Não achei efeito. Isso quer dizer que não há?" | Cotas nas federais (G1): não identificado; o conjunto vai de −19 a +25 p.p. O desenho só detectaria ~9 p.p. entre declarados. Não detectar não é prova de ausência | `onda5_g1_limites.png` |
 
 ## Série "Tendência"

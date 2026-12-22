@@ -54,7 +54,7 @@ cita. No README não achei número errado, e todos os resultados que conferi rep
 | 11 | menor | `docs/studies/IR3/ficha.md:97` (§12) | Proíbe "Brancos pagam menos imposto", o contrário do resultado (alíquota dos brancos é maior). A frase a proibir é "Negros pagam menos imposto" sem dizer que é a alíquota do centil | Leitura de §10–§12 | Trocar o sujeito | P |
 | 12 | menor | `src/processing/apresentacao_final.py:80`; `tests/test_readme_faseR.py:67` | `N['topo10_sem_rateio'].split(',')[0]` **trunca** (57,3 → 57 coincide com o arredondamento; 57,6 viraria 57) | Valor da chave = "57,3" | Arredondar | P |
 | 13 | menor | `src/processing/apresentacao_final.py:52` ("≈16%"); `src/processing/graficos_onda2.py:148` ("−0,8 p.p./ano") | Números ainda digitados (resto do achado 19 de 17/12). A imagem `onda2_b6_projecao_condicional.png` segue gerada e versionada, sem uso público | `grep` | Ler da D1 / do parquet da B6; decidir se o gráfico B6 sai do pipeline | P |
-| 14 | menor | `docs/auditoria/r8_f5_ef6_alto_retorno.csv` (coluna `grupo`) | Depois do Desvio 86, a CINE é a definição principal, mas os rótulos ainda dizem "Medicina (CINE 0912, **sensibilidade**)" e "Medicina (E6: nome)" | DuckDB no CSV | Trocar rótulos na próxima regeneração (o gerador do README lê pelos nomes: mudar nos dois) | M (exige INEP local) |
+| 14 | ~~menor~~ não procede | `docs/auditoria/r8_f5_ef6_alto_retorno.csv` (coluna `grupo`) | ~~Os rótulos ainda dizem "Medicina (CINE 0912, **sensibilidade**)"~~ **Corrigido em 22/12 (T11):** o rótulo é o identificador fixado antes de rodar, e a ficha EF6 §10 já explica isso ("O rótulo 'sensibilidade' da CINE no CSV é o fixado antes de rodar"). Renomear quebraria o pré-registro | DuckDB no CSV e leitura da ficha | Nenhuma | — |
 | 15 | menor | `tests/` | Ainda sem teste de unidade para `r8_f2_c1` (faixa da manchete), `r8_f2_painel`, BFM do IR1, `faseR_f3_rais`, `ir5_regioes` (herdado de 17/12) | `grep` nos testes | Testes sintéticos com resposta conhecida (ex.: Manski com massa conhecida; BFM com Pareto exato) | G |
 | 16 | menor | `conteudo/PAUTAS.md:24-29`, `:70` | Arquivo marcado como "SUPERSEDED", mas a tabela diz que cada pauta "parte de um achado já publicado" e mantém números antigos (P03 67%→24%, P15 "~46% não explicado", P20 p = 0,041 sem o p ajustado de 0,072) | Leitura | Riscar as linhas superadas ou apontar a ficha vigente em cada uma | P |
 | 17 | menor | `docs/studies/T4/ficha.md:61`, `:66` | H3 foi pré-registrada como "ICs que não se sobrepõem", teste conservador e não equivalente a testar a diferença. O README usa a razão 2025/2012 com IC (0,99 a 1,17), que é o teste certo, e dá a mesma conclusão | Leitura de §3, §8, §10 e §11 | Nota de método na §10 dizendo que as duas regras concordam aqui | P |
@@ -118,7 +118,7 @@ cita. No README não achei número errado, e todos os resultados que conferi rep
 | 12 | +1,6 p.p., IC 0,8 a 2,4; ~60% | README:154-156 | `b5_t3_desenho.csv` (P4), `b5_t3_canais.csv` | 1,58; IC conservador 0,78–2,39; fração 0,601 ✓ (escala: achado 8) |
 | 13 | RAIS 44,8% → 47,2% (+2,4); 29%–33% sem raça; PNADC 2,9 (IC −2,6 a 8,4) | README:146-147 | `faseR_f3_rais.csv` | 44,79 → 47,16; −δ = 2,37; IC recalculado do EP 2,789: −2,56 a 8,37 ✓ |
 | 14 | 0,4 DP; 0,2 DP na mesma escola | README:226; E3 §11 | `e3_saeb_proficiencia.parquet` | 0,424 e 0,205 ✓ |
-| 15 | Medicina 0,50 (CINE) e 0,68 (nome) | README:230 | `r8_f5_ef6_alto_retorno.csv` | 0,503 e 0,677 ✓ (rótulos: achado 14) |
+| 15 | Medicina 0,50 (CINE) e 0,68 (nome) | README:230 | `r8_f5_ef6_alto_retorno.csv` | 0,503 e 0,677 ✓ (rótulos: pré-registrados; achado 14 não procede) |
 | 16 | Topo 10%: 37% → 57% (61% com rateio) | README:281-283; deck | gerador (`topo10_*`) | 57,3 / 61 ✓ (truncamento: achado 12) |
 | 17 | "Negra ganha ~60% da Branca"; "~66% a mais" | README:99 | `hiato_racial.parquet` | 1/1,6566 = 0,604 ✓ |
 
@@ -174,10 +174,10 @@ Gerado com um script no scratchpad (`cobertura.py`): 39 ocorrências, entre elas
 p.p. (I1, l. 244-246), 30/70% (D4.4, l. 254-255), 25/80/9/22 p.p. (G1, l. 270-274), 57/84% (topo 10%, l. 281-282),
 ~30 p.p. (quartis, l. 297), 0,16 p.p. (l. 437), −9% (l. 446), 4,2 vezes (l. 446, testado por outro teste).
 
-## 7. Correções aplicadas em 22/12/2026 (sem commit)
+## 7. Correções aplicadas em 22/12/2026 (commit 3ea62aa)
 
-Depois do relatório, o Felipe autorizou aplicar "todas as mudanças necessárias" seguindo as recomendações. Tudo está
-na árvore de trabalho, **sem commit nem push**. Os números só mudaram onde estavam errados (achado 4): a tabela de
+Depois do relatório, o Felipe autorizou aplicar "todas as mudanças necessárias" seguindo as recomendações. Tudo foi
+para a main no commit 3ea62aa (CI verde). Os números só mudaram onde estavam errados (achado 4): a tabela de
 crescimento regenerada tem os valores de Branca e Negra **idênticos** aos da versão anterior (diferença máxima 0).
 
 | Achado | O que mudou |
@@ -201,3 +201,15 @@ na T4) e a decisão de tirar o gráfico B6 do pipeline.
 
 **Verificação depois das mudanças:** suíte em 4 partes: 498 passed, 1 falha (`test_indice_desvios`, pelas linhas
 deslocadas na IR3), corrigida regenerando o `DESVIOS.md` (`--checar` em dia, teste 4 passed). Lint saída 0.
+
+## 8. Tarefas T11–T15 (22/12/2026)
+
+Os achados não aplicados no §7 viraram tarefas (ESTADO, commit ed0d2f1):
+
+| Tarefa | Achado | Resultado |
+|---|---|---|
+| T15 | gráfico B6 | Saiu do pipeline: função, imagem e cópia em `r8_f8_c5_t4.py` removidas; contagem de imagens do README 622 → 621 (aee3abd) |
+| T14 | 17 | Adendo de método na ficha T4 §10: razão 1,08 (IC 0,99 a 1,17; z = 1,80; p = 0,07), recalculada com DuckDB; as duas regras concordam (a511787) |
+| T13 | 16 | `conteudo/PAUTAS.md`: P03, P04, P15, P20 e P25 riscadas com nota "Superada" apontando para D1, `ANALISE_CAUSAL_COTAS` e ficha A; aviso do topo manda conferir a ficha antes de citar número |
+| T12 | 15 | `tests/test_numeros_centrais.py`, 17 testes de unidade com resposta conhecida à mão: limites de Manski da C1 (teto fixo, parâmetro s, 2026 em t = 0), reclassificação do painel (conserva renda, soma líquida, média extrema), `DistIR` do IR1 contra uma Pareto exata em colchetes (GPI exato em qualquer ponto; a sensibilidade linear só nos limites, com média alta por desenho), `hiato`/`combinado`/`topo_racial`, conservação da `Mistura` do IR5 e as 4 saídas da regra RAIS |
+| T11 | 14 | Não procede (ver a linha do achado 14 no §2); nada mudou no código |
