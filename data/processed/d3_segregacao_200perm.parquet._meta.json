@@ -1,0 +1,20 @@
+{
+  "esquema": "hub-racial-meta/1",
+  "arquivo": "d3_segregacao_200perm.parquet",
+  "n_linhas": 8,
+  "gerado_em": "2026-12-22T21:21:42.061581+00:00",
+  "codigo": {
+    "commit": "3d5b34d1b647bd6677a910150b5d9723ce7616b2",
+    "modulo": "__main__"
+  },
+  "insumos": {
+    "chave": "trimestral_v2",
+    "descricao": "PNAD Contínua trimestral, extrato v2 + deflator IBGE",
+    "hash": "9b64f579fa63981e9237190166d333a9ac546041a4df260d2c67dabf49f1ceda",
+    "n_arquivos": 228
+  },
+  "se_metodo": "bootstrap Rao–Wu do D/H da tabela principal (100 réplicas); MC das permutações",
+  "populacao": "Ocupados (VD4002=1) de 18+ anos com rendimento habitual do trabalho principal (VD4016) > 0; renda: Rendimento mensal habitual do trabalho principal (VD4016), deflacionado pelo deflator habitual do IBGE; Branca × Negra; como d3_segregacao, valor aleatório com 200 permutações (Desvio 88)",
+  "periodo": null,
+  "nota": "Desvio 88: sensibilidade do valor aleatório da D3.2 com 200 permutações; principal = d3_segregacao"
+}
