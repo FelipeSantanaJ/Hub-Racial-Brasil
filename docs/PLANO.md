@@ -103,7 +103,7 @@ documentadas; deck de apresentação e galeria narrada.
 | 1.6 | Estrutura do mercado de trabalho: região, segregação, setores, informalidade, jornada, desalento, quebras estruturais | ✅ |
 | 1.7 | Aprofundamentos: instabilidade de renda, retorno da escolaridade, Oaxaca-Blinder ano a ano, dupla desvantagem, convergência, validação cruzada com o IBGE | ✅ |
 | 1.8 | Três grupos em pé de igualdade: Branca-Indígena, Preta-Parda, decomposição raça × gênero, painel rotativo | ✅ |
-| 1.9 | Identificação causal: Leis de Cotas como variação exógena, com heterogeneidade geográfica | ✅ |
+| 1.9 | Desenho causal exploratório: Leis de Cotas como variação exógena, com heterogeneidade geográfica | ✅ |
 | 1.10 | Robustez estatística e testes automatizados | ✅ |
 | 1.11 | Entregáveis: deck em árvore, tabela de crescimento da renda, galeria narrada | ✅ |
 
@@ -353,7 +353,12 @@ documentado. A amostra foi medida antes de implementar cada corte.
 
 Achados completos em [ANALISE_RACA_GENERO.md](ANALISE_RACA_GENERO.md).
 
-### 1.9 Identificação causal: Leis de Cotas
+### 1.9 Desenho causal exploratório: Leis de Cotas
+
+> **Atualização (22/12/2026, melhoria 4 da revisão independente 4).** Os números desta seção eram de 12/10 e foram
+> tirados; os vigentes, sempre com o p ajustado por Benjamini-Hochberg, estão em
+> [ANALISE_CAUSAL_COTAS.md](ANALISE_CAUSAL_COTAS.md). Nenhum teste de DiD do Desenho B sobrevive ao FDR: não afirmar
+> efeito das cotas.
 
 Tudo antes deste bloco é descritivo. Aqui as duas Leis de Cotas entram como variação
 exógena, num desenho declaradamente **preliminar**. A PNAD não tem nota de vestibular nem
@@ -362,19 +367,16 @@ Tannuri-Pianto) não é replicável; o desenho possível é diff-in-diff por coo
 
 - **Desenho A — cotas universitárias (Lei 12.711/2012)**: DiD por coorte de nascimento,
   % Superior completo medido sempre aos 25-29 anos, teste de tendências paralelas e
-  placebos em 2008/2016. Resultado **nulo**: tendências paralelas sustentadas (p=0,42 e
-  p=0,86), sem efeito de nível (p=0,97 Negra, p=0,80 Indígena). "Não detectei efeito" não é
-  "não há efeito".
+  placebos em 2008/2016. Resultado **nulo**: tendências pré-lei não rejeitadas (teste de
+  pouco poder) e nenhum efeito de nível detectado. "Não detectei efeito" não é "não há efeito".
 - **Desenho B — cotas no serviço público federal (Lei 12.990/2014)**: event-study, setor
   privado como controle. Participação: nenhum efeito significativo; identificação falha
-  para Indígena (p=0,046 no pré-lei). Hiato de renda: o resultado mais bem identificado —
-  tendências paralelas com folga (p=0,61), DiD +0,020 log (~2%, p=0,041): o hiato dentro do
-  setor público encolheu mais que no privado depois da lei.
+  para Indígena (tendência pré-lei rejeitada). Hiato de renda: p nominal baixo que não
+  sobrevive ao ajuste de Benjamini-Hochberg — sinal exploratório, não efeito detectado.
 - **Heterogeneidade geográfica** (Região, urbano/rural, DF): identificação falha em pontos
   específicos (Negra-Norte e Negra-Rural no Desenho A; Negra-Nordeste, Parda-Nordeste e
-  Parda-Sul na participação do Desenho B). A hipótese do DF não se confirmou (p=0,89); o
-  Centro-Oeste como região teve o efeito mais forte e bem identificado (+5,6% no hiato de
-  renda, p=0,030).
+  Parda-Sul na participação do Desenho B). A hipótese do DF não se confirmou; no
+  Centro-Oeste, os pontos estimados são os maiores, mas nada sobrevive ao ajuste.
 
 Texto completo, com a seção "o que isso NÃO prova", em
 [ANALISE_CAUSAL_COTAS.md](ANALISE_CAUSAL_COTAS.md).

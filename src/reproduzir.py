@@ -164,6 +164,8 @@ ETAPAS: tuple[Etapa, ...] = (
         P("auditoria.indice_desvios", (), (), "T8 da revisão de 17/12: índice de desvios (docs/DESVIOS.md)"),
         P("auditoria.b5_t3_desenho", (), (), "T3 da revisão de 17/12: erro de desenho da B5 (antes dos números do README)"),
         P("auditoria.faseR_numeros_readme", (), (), "imprime os números do README (conferidos por teste)"),
+        P("auditoria.numeros_cotas", (), (), "revisão 4: confere os números do ANALISE_CAUSAL_COTAS nas tabelas de DiD"),
+        P("auditoria.inventario_docs", (), (), "revisão 4: inventário dos docs citados (docs/INVENTARIO_DOCS.md; usa o git)"),
     )),
     Etapa(9, "IR1 — PNADC × IRPF (topo corrigido)", (
         P("ingestion.receita_irpf", (), ("curl",), "planilhas de centis e Grandes Números, AC 2017–2024"),

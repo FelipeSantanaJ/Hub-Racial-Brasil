@@ -169,7 +169,7 @@ estimado, não um efeito estabelecido.
 
 ![Hiato de renda Branca-Negra, setor público vs. privado](img/causal_eventstudy_hiato_renda.png)
 
-**Leitura: exploratória.** O resultado é um candidato a hipótese para o B4b, não um achado. Quatro
+**Leitura: exploratória.** O resultado é um candidato a hipótese para a G3 (depende de acesso), não um achado. Quatro
 ressalvas:
 
 1. **Multiplicidade.** São 40 testes de DiD no Desenho B (5 nacionais + 35 de heterogeneidade),
@@ -185,7 +185,7 @@ ressalvas:
    entre -2,2 e +5,8 pp antes da lei. "Tendência linear não significativa" não é o mesmo que
    "série plana".
 4. **Erro-padrão da curva.** A soma entre células ainda ignora covariâncias (limitação
-   documentada no `CHANGELOG_METODOLOGICO.md`; reespecificação no B4b).
+   documentada no `CHANGELOG_METODOLOGICO.md`; reespecificação prevista na G3).
 
 ## 3. Heterogeneidade geográfica
 
@@ -228,7 +228,7 @@ todos não significativos) — esperado dado o tamanho de amostra, não uma novi
   p=0,21). Na população de referência, 6 dos 35 testes de heterogeneidade têm p nominal < 0,05:
   os três do Centro-Oeste e mais três de hiato de renda — Sul (−5,3%, p=0,035, p_BH=0,234; sinal
   contrário), área urbana (+2,3%, p=0,022, p_BH=0,191) e Brasil sem o DF (+2,0%, p=0,040,
-  p_BH=0,234). Isso pede investigação no B4b, mas não é evidência de efeito, porque nenhum
+  p_BH=0,234). Isso pede investigação na G3 (depende de acesso), mas não é evidência de efeito, porque nenhum
   sobrevive ao FDR. A versão anterior deste texto chamava o hiato do Centro-Oeste de "efeito
   mais forte e mais bem-identificado de toda a análise" e omitia os dois resultados de
   participação.

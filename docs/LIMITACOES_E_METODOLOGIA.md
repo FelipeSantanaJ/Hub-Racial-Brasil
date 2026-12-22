@@ -638,7 +638,7 @@ exploratória — as limitações abaixo são específicas dela.
   renda dentro do setor público) não sobrevive ao ajuste — valores em
   [ANALISE_CAUSAL_COTAS.md](ANALISE_CAUSAL_COTAS.md), seção 2.
 
-## Heterogeneidade geográfica na identificação causal
+## Heterogeneidade geográfica no desenho causal exploratório
 
 Ver seção 3 de [ANALISE_CAUSAL_COTAS.md](ANALISE_CAUSAL_COTAS.md) pro detalhe completo.
 

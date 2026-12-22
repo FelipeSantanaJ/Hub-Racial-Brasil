@@ -55,6 +55,15 @@ def _ids(tmp_path, cfg, texto):
         # revisão 3 de 22/12/2026, achado 5: advérbio e quebra de linha indentada entre sujeito e verbo; título
         ("- item: ocupação sozinha já\n  explica 32,5% do hiato.", "mediadora_explica"),
         ("# Plano\n\n### 1.4 Decomposição do hiato: ocupação explica, ou é cor da pele?\n\nTexto.", "mediadora_explica"),
+        # revisão 4 de 22/12/2026, melhoria 4: frases reais dos achados 1–3 (versões de 12/10 e 13/10)
+        ("## Primeira identificação causal: Leis de Cotas como variação exógena", "identificacao_causal"),
+        ("O Centro-Oeste mostrou o efeito mais forte e mais bem-identificado de toda a análise.", "efeito_superlativo"),
+        ("Centro-Oeste como região INTEIRA (que contém o DF) mostrou efeito de +5,6%, p=0,030, com folga.",
+         "p_nominal_sem_ajuste"),
+        ("**Tendências paralelas: sustentadas nos dois pares** (p=0,42 e p=0,86).", "paralelas_sustentadas"),
+        ("Coeficiente não significativo — pré-requisito do desenho não é violado.", "paralelas_sustentadas"),
+        ('## 11. Afirmações permitidas\n\n- "Se o hiato continuasse caindo no ritmo médio de 2012 a 2026 (0,8 ponto por '
+         'ano), chegaria a zero por volta de 2110 — mas desde 2022 ele não cai."', "data_zero_sem_intervalo"),
     ],
 )
 def test_detecta(tmp_path, cfg, frase, regra):
@@ -72,6 +81,13 @@ def test_detecta(tmp_path, cfg, frase, regra):
         "O I1 foi refutado pelo critério; não foi validado.",
         "Frase histórica: em degrau em 2022. <!-- lint-ok: registro histórico do CHANGELOG -->",
         "## 12. Afirmações proibidas\n\n- O hiato caiu em degrau em 2022.",
+        # revisão 4: as formas corrigidas passam
+        "Hiato de renda no Centro-Oeste: +6,0%, p nominal 0,018 e p ajustado (BH) 0,191.",
+        "Centro-Oeste: DiD de +6,0%, p=0,018, p_BH=0,191.",
+        "Tendências pré-lei não rejeitadas (p=0,42 e p=0,86), com teste de pouco poder.",
+        "Chegaria a zero por volta de 2110 (entre 2079 e 2231), só sob a premissa P-a.",
+        "Esta é a primeira tentativa de identificação causal do projeto, que ficou exploratória.",
+        "O RDD da literatura mede o efeito causal das cotas com nota de vestibular.",
     ],
 )
 def test_nao_acusa_mencao_ou_forma_permitida(tmp_path, cfg, frase):

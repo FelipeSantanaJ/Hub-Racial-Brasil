@@ -173,3 +173,30 @@ Pedido do Felipe: "pode aplicar as correções" (achados 1–5).
 Verificação: suíte 522 passed (4 partes: 189 + 177 + 70 + 86), lint 0, `indice_desvios --checar` "DESVIOS.md em dia".
 As melhorias 4–6 da seção 4 (regras de lint por tipo de erro, inventário e gerador dos documentos secundários) não foram
 pedidas: ficam só registradas.
+
+## 9. Melhorias 4–6 aplicadas em 22/12/2026 (sem commit)
+
+Pedido do Felipe: "pode aplicar as melhorias 4 a 6".
+
+| Melhoria | O que foi feito | Arquivos |
+|---|---|---|
+| 4. Lint por tipo de erro | 5 regras novas: `identificacao_causal`, `efeito_superlativo`, `paralelas_sustentadas`, `data_zero_sem_intervalo` (data só com o intervalo entre parênteses) e `p_nominal_sem_ajuste` (p de DiD, cotas ou efeito sem p ajustado, BH ou "nominal" no parágrafo). Cada uma tem um caso de teste com a frase real dos achados 1–3 e um caso com a forma corrigida, que passa. | `tests/frases_proibidas.toml`, `tests/test_frases_proibidas.py` (12 casos novos) |
+| 5. Inventário dos documentos citados | `src/auditoria/inventario_docs.py` lista os 55 documentos citados pelo README e pelo PAUTAS (links e caminhos entre crases) que citam alguma tabela. Para cada um, registra a tabela gerada por último (`gerado_em` do `_meta.json`), a data da última mudança do texto (git) e a situação. `docs/INVENTARIO_DOCS.md` é gerado; o teste confere sem o git, o que cobre o CI com checkout raso, e confere as datas quando há histórico. | `src/auditoria/inventario_docs.py`, `docs/INVENTARIO_DOCS.md`, `tests/test_inventario_docs.py`, `src/reproduzir.py` |
+| 6. Números das cotas gerados das tabelas | `src/auditoria/numeros_cotas.py` monta das 4 tabelas `did_cotas_*` os 22 trechos que o `ANALISE_CAUSAL_COTAS.md` cita: Estado, tabelas dos Desenhos A e B, hiato nacional, falhas de pré-tendência, Centro-Oeste, DF e os 6 de 35 com p nominal abaixo de 0,05. O teste exige cada trecho literal no documento; os 22 estão presentes. Um segundo teste mostra que trocar o coeficiente do Centro-Oeste pelo valor de 12/10 faz o teste falhar. Um terceiro proíbe p digitado nas seções de cotas do LIMITACOES e na 1.9 do PLANO. | `src/auditoria/numeros_cotas.py`, `tests/test_numeros_cotas.py`, `src/reproduzir.py` |
+
+**O que as regras novas acharam.** O `docs/PLANO.md` §1.9 ainda repetia as frases de 12/10: "o resultado mais bem
+identificado", "tendências paralelas sustentadas" e "Centro-Oeste… efeito mais forte e bem identificado (+5,6%…,
+p=0,030)". Corrigido do mesmo jeito que o LIMITACOES: aviso de atualização, números tirados e remissão ao
+ANALISE_CAUSAL_COTAS. Também foram trocados o título "Heterogeneidade geográfica na identificação causal" do LIMITACOES e
+as 3 menções restantes ao "B4b" no ANALISE_CAUSAL_COTAS (linhas 172, 188 e 231), que agora remetem à G3.
+
+**Limite do inventário.** Ele não teria pegado o achado 1: o LIMITACOES foi editado em outros trechos depois de 13/10,
+e por isso aparece "em dia". "Texto revisto" quer dizer "o arquivo mudou", não "os números foram conferidos". O que fecha
+o achado 1 é a melhoria 6.
+
+**11 documentos pendentes** (alguma tabela citada foi regenerada depois da última mudança do texto; lista em
+`docs/INVENTARIO_DOCS.md`): `auditoria/antes_depois.md`, `auditoria/rodada1.md` e as fichas B3, C1, C5, D3, E7, H1,
+H2, S1.4 e S1.5. Ainda não foram conferidas. As fichas C1, C5 e D3 citam tabelas regeneradas em 15/12 (correção do
+bootstrap, r25), então são as primeiras a olhar.
+
+Verificação: suíte 541 passed (4 partes: 196 + 189 + 70 + 86), lint 0, `DESVIOS.md` em dia, `INVENTARIO_DOCS.md` em dia.

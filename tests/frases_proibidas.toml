@@ -163,3 +163,35 @@ id = "mediadora_explica"
 padrao = "\\b(escolaridade|instrução|educação|ocupação)(\\s+(sozinha|por si só|isolada))?(\\s+[\\wÀ-ÿ]+){0,2}\\s+explica(m|va)?\\b"
 por_que = "Regra 4 do MESTRE: instrução e ocupação são, em boa parte, mediadoras; dizer \"associado a\", não \"explica\"."
 exceto_se = []
+
+# Revisão independente 4 de 22/12/2026, melhoria 4: regras por TIPO de erro, não por frase conhecida. Os achados 1–3
+# (LIMITACOES, ANALISE_CAUSAL_COTAS, B6 §11) passavam no lint porque nenhuma regra cobria a forma do erro.
+[[regra]]
+id = "identificacao_causal"
+padrao = "identificação causal|identificado causalmente|efeito causal (das?|do) (cotas?|lei)"
+por_que = "Revisão 4, achado 1: o desenho das cotas é exploratório (nenhum DiD sobrevive ao FDR); não chamar de identificação causal."
+exceto_se = ["tentativa de identificação causal", "literatura|\\bRDD\\b", "não (é|há|permite|temos|prova)[^.]{0,40}(identificação|efeito) causal", "sem identificação causal"]
+
+[[regra]]
+id = "efeito_superlativo"
+padrao = "(efeito|resultado|sinal) mais (forte|claro|robusto|sólido|bem[- ]identificado)"
+por_que = "Revisão 4, achado 1: superlativo sobre efeito estimado ('o efeito mais forte e mais bem-identificado') a partir de p nominal."
+exceto_se = ["esperand"]
+
+[[regra]]
+id = "paralelas_sustentadas"
+padrao = "tendências paralelas[^.]{0,20}(sustentad|confirmad|validad|se sustentam|garantid)|pré-requisito[^.]{0,40}não é violad"
+por_que = "Revisão 4, achado 2: pré-teste não significativo com pouco poder não mostra tendências paralelas; dizer 'tendências pré-lei não rejeitadas'."
+exceto_se = []
+
+[[regra]]
+id = "data_zero_sem_intervalo"
+padrao = "(chegaria|chega|chegará|zeraria|zera|fecharia|fechará|igualdade)[^.]{0,60}\\b(20[3-9]\\d|2[1-9]\\d\\d)\\b"
+por_que = "Revisão 4, achado 3 (B6 §12): data projetada só com o intervalo entre parênteses na mesma frase."
+exceto_se = ["\\(\\s*(entre )?\\d{4}\\s*(a|e|–|-)\\s*\\d{4}\\s*\\)"]
+
+[[regra]]
+id = "p_nominal_sem_ajuste"
+padrao = "(DiD|cotas?|Centro-Oeste|heterogeneidade|efeito)[^.]{0,80}\\bp\\s*=\\s*0,0[0-4]\\d"
+por_que = "Revisão 4, achado 1: p de DiD/heterogeneidade das cotas só com o p ajustado (BH) ou a marca 'nominal' no mesmo parágrafo."
+exceto_se = ["p_BH|p ajustad|ajustad[oa]s?\\b|Benjamini|\\bFDR\\b|\\bBH\\b|nomina(l|is)"]
