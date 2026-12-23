@@ -38,6 +38,27 @@ def _pp(estatistica: str) -> float:
     raise KeyError(estatistica)
 
 
+ESTADOS_ARQUIVO = ("ok", "inexistente", "dependencia_ausente", "ilegivel")
+
+
+def estado_pptx(caminho: Path) -> tuple[str, int | None, str]:
+    """Abre um PPTX publicado e diz o que aconteceu, sem esconder a causa (revisão 5, achado A4; antes um
+    `except Exception: pass` juntava as três falhas em None). Devolve (estado, nº de slides ou None, motivo):
+    "ok"; "inexistente" (o arquivo não está no repo); "dependencia_ausente" (python-pptx não importa: está no
+    requirements.lock, então é ambiente quebrado, não motivo para pular); "ilegivel" (o arquivo existe e não abre).
+    Quem chama decide; os testes reprovam em qualquer estado diferente de "ok", dizendo qual."""
+    if not caminho.exists():
+        return "inexistente", None, f"{caminho.name} não existe em {caminho.parent}"
+    try:
+        from pptx import Presentation
+    except ImportError as e:
+        return "dependencia_ausente", None, f"python-pptx não importa ({e}); instale o requirements.lock"
+    try:
+        return "ok", len(Presentation(str(caminho)).slides), ""
+    except Exception as e:  # noqa: BLE001 — qualquer falha de leitura vira "ilegivel", com o tipo e a mensagem
+        return "ilegivel", None, f"{caminho.name} não abre: {type(e).__name__}: {e}"
+
+
 def numeros() -> dict[str, str]:
     c1 = {r["cenario"]: r for r in _linhas("r8_f2_c1.csv")}
     regra = next(r for k, r in c1.items() if k.startswith("REGRA"))
@@ -49,12 +70,7 @@ def numeros() -> dict[str, str]:
     img = RAIZ / "docs" / "img"
     pngs = [p.name for p in img.glob("*.png")]
     galeria = set(re.findall(r"img/([\w.-]+\.png)", (RAIZ / "docs" / "ANALISE_FASE1.md").read_text(encoding="utf-8")))
-    n_slides = None
-    try:
-        from pptx import Presentation
-        n_slides = len(Presentation(str(RAIZ / "docs" / "Datahub_Racial_Brasil_Fase1.pptx")).slides)
-    except Exception:  # sem python-pptx ou sem o arquivo: o teste trata como pulado
-        pass
+    estado_deck, n_slides, motivo_deck = estado_pptx(RAIZ / "docs" / "Datahub_Racial_Brasil_Fase1.pptx")
 
     # passo 3 (faseR_replicados): réplicas do IBGE
     rep = list(csv.DictReader(open(AUD / "faseR_replicados.csv", encoding="utf-8", newline="")))
@@ -200,6 +216,7 @@ def numeros() -> dict[str, str]:
         "n_img_arvore": str(sum(n.startswith("arv_") for n in pngs)),
         "n_img_galeria": str(len(galeria)),
         "n_slides_fase1": "" if n_slides is None else str(n_slides),
+        "deck_estado": estado_deck, "deck_motivo": motivo_deck,
     }
 
 

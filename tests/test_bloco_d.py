@@ -151,8 +151,8 @@ def test_parada_de_r2zxj_do_sensemakr_ja_coberta_pela_de_r2dz():
 def test_limite_ch_reproduz_as_linhas_salvas(arq):
     from pathlib import Path
     p = Path(__file__).resolve().parents[1] / arq
-    if not p.exists():
-        pytest.skip(f"{arq} ausente")
+    # revisão 5 (A4): o arquivo é versionado; ausente = checkout quebrado, não teste pulado
+    assert p.exists(), f"{arq} é versionado e não está no checkout"
     d = pd.read_parquet(p) if p.suffix == ".parquet" else pd.read_csv(p)
     chaves = [c for c in d.columns if c in ("periodo", "janela", "amostra")]
     beta = "beta_completo" if "beta_completo" in d.columns else "beta_longo"

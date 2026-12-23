@@ -131,7 +131,7 @@ def test_contagens_de_imagens():
 
 def test_slides_do_deck():
     # python-pptx está no lock e o deck é versionado: ausência é falha, não pulo (Desvio 84)
-    assert N["n_slides_fase1"], "python-pptx ou o deck versionado indisponível"
+    assert N["deck_estado"] == "ok", f"deck publicado não verificado ({N['deck_estado']}): {N['deck_motivo']}"
     assert re.search(rf"Datahub_Racial_Brasil_Fase1\.pptx\), {N['n_slides_fase1']}\s+slides", README)
 
 

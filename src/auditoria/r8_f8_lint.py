@@ -206,8 +206,10 @@ def rodar(raiz: Path = RAIZ, regras: Path = REGRAS) -> list[Ocorrencia]:
         oc += lint_md(p, cfg, raiz)
     for a in cfg["escopo"]["pptx"]:
         p = raiz / a
-        if p.exists():
-            oc += lint_pptx(p, cfg, raiz)
+        # revisão 5 (A4): deck do escopo ausente era pulado em silêncio; agora é erro
+        if not p.exists():
+            raise FileNotFoundError(f"{a} está no escopo do lint e não existe")
+        oc += lint_pptx(p, cfg, raiz)
     return oc
 
 
