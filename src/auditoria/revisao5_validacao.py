@@ -152,7 +152,196 @@ def v1b(B: int = 2000, semente: int = 20261223) -> dict:
     return out
 
 
-ALVOS = {"V1": v1, "V1b": v1b}
+# ---------------------------------------------------------------- V3: I1, Censo 2022 × PNADC 2022T3
+# I1 §3–4: ocupados com rendimento habitual de TODOS os trabalhos > 0 (Censo P1080; PNADC VD4019), domicílios
+# particulares (Censo P0130 01/05), pesos P0110 e V1028, nominal (mesmo mês de referência; a ficha não deflaciona).
+# Escolha registrada: a ficha diz 18+, mas o Censo público só traz a idade em faixas de 5 anos (P0180; 04 = 15 a 19),
+# então uso 20+ (P0180 >= 05) nas DUAS fontes. Ignorado fora.
+CENSO = RAIZ / "data" / "raw" / "externos" / "parquet" / "censo2022_pessoas"
+
+
+def _razao(w, y, b, n):
+    return ((w * y * b).sum() / (w * b).sum()) / ((w * y * n).sum() / (w * n).sum())
+
+
+def v3() -> dict:
+    cen = {}
+    for f in sorted(CENSO.glob("uf=*.parquet")):
+        t = pq.read_table(f, columns=["P0020", "P0110", "P0130", "P0180", "P0210", "P0950", "P1080"])
+        g = {c: np.asarray(t[c].to_pylist(), dtype=object) for c in t.column_names}
+        y = np.array([float(x) if x is not None else np.nan for x in g["P1080"]])
+        idade = np.array([int(x) for x in g["P0180"]])
+        # Correção de 23/12/2026, depois da comparação: P0180 = 99 não é faixa de idade (as faixas vão de 01 a 17);
+        # a primeira versão deixava esses registros entrarem em "20+" (erro meu; diferença de 0,013 p.p. no Brasil).
+        m = (np.isin(g["P0130"], ["01", "05"]) & (idade >= 5) & (idade <= 17)
+             & (g["P0950"] == "1") & (y > 0) & np.isin(g["P0210"], ["1", "2", "4"]))
+        cen[int(f.stem.split("=")[1])] = (g["P0110"][m].astype(float), y[m], g["P0210"][m] == "1",
+                                         np.isin(g["P0210"][m], ["2", "4"]))
+    d = ler_trimestre(2022, 3, ["UF", "V1028", "V2009", "V2010", "VD4002", "VD4019"])
+    m = (d["VD4002"] == 1) & (d["V2009"] >= 20) & (d["VD4019"] > 0) & np.isin(d["V2010"], BRANCA + NEGRA)
+    pn = {k: v[m] for k, v in d.items()}
+    pb, pn_ = np.isin(pn["V2010"], BRANCA), np.isin(pn["V2010"], NEGRA)
+    out = {"uf": {}}
+    for uf, (w, y, b, n) in cen.items():
+        k = pn["UF"] == uf
+        out["uf"][str(uf)] = {"censo": 100 * (_razao(w, y, b, n) - 1),
+                              "pnadc": 100 * (_razao(pn["V1028"][k], pn["VD4019"][k], pb[k], pn_[k]) - 1),
+                              "n_censo": int(len(y)), "n_pnadc": int(k.sum())}
+    W, Y, B, N = (np.concatenate([c[i] for c in cen.values()]) for i in range(4))
+    out["brasil_censo"] = 100 * (_razao(W, Y, B, N) - 1)
+    out["brasil_pnadc"] = 100 * (_razao(pn["V1028"], pn["VD4019"], pb, pn_) - 1)
+    out["diferenca_censo_menos_pnadc"] = out["brasil_censo"] - out["brasil_pnadc"]
+    xs = np.array([v["censo"] for v in out["uf"].values()])
+    ys = np.array([v["pnadc"] for v in out["uf"].values()])
+    out["pearson_ufs"] = float(np.corrcoef(xs, ys)[0, 1])
+    out["n_ufs"] = int(len(xs))
+    out["idade"] = "20+ nas duas fontes (Censo público só tem faixas de 5 anos)"
+    return out
+
+
+# ---------------------------------------------------------------- V4: E3, SAEB 2023, 9º ano, sem controles
+# E3 §3–4: proficiência na escala SAEB por cor declarada (TX_RESP_Q04: A Branca, B Preta, C Parda; Negra = B + C),
+# alunos com IN_PROFICIENCIA_* = 1, pesos PESO_ALUNO_*; diferença Branca − Negra em pontos e em DP ponderado do total
+# (todos os alunos com proficiência válida, qualquer cor ou sem cor declarada).
+SAEB9 = RAIZ / "data" / "raw" / "externos" / "parquet" / "saeb_2023_9EF.parquet"
+
+
+def _num(col) -> np.ndarray:
+    return np.array([float(str(x).replace(",", ".")) if x not in (None, "", " ") else np.nan for x in col.to_pylist()])
+
+
+def v4() -> dict:
+    out = {}
+    for disc in ("LP", "MT"):
+        t = pq.read_table(SAEB9, columns=[f"IN_PROFICIENCIA_{disc}", f"PESO_ALUNO_{disc}", f"PROFICIENCIA_{disc}_SAEB",
+                                          "TX_RESP_Q04", "INSE_ALUNO"])
+        ok = np.asarray(t[f"IN_PROFICIENCIA_{disc}"].to_pylist(), dtype=object) == "1"
+        w, y = _num(t[f"PESO_ALUNO_{disc}"])[ok], _num(t[f"PROFICIENCIA_{disc}_SAEB"])[ok]
+        cor = np.asarray(t["TX_RESP_Q04"].to_pylist(), dtype=object)[ok]
+        inse = _num(t["INSE_ALUNO"])[ok]
+        v = np.isfinite(w) & np.isfinite(y)
+        w, y, cor, inse = w[v], y[v], cor[v], inse[v]
+        mu = (w * y).sum() / w.sum()
+        dp = float(np.sqrt((w * (y - mu) ** 2).sum() / w.sum()))
+        b, n = cor == "A", np.isin(cor, ["B", "C"])
+        mb, mn = (w * y * b).sum() / (w * b).sum(), (w * y * n).sum() / (w * n).sum()
+        med = lambda m: float((w * y * m).sum() / (w * m).sum())
+        # Emenda (depois de ver a tabela do Hub): o número publicado é o bruto na amostra com INSE válido (a mesma das
+        # especificações condicionais do E3 §3); calculo também essa versão.
+        ci = np.isfinite(inse)
+        mbi, mni = med(b & ci), med(n & ci)
+        out[disc] = {"media_branca": mb, "media_negra": mn, "media_preta": med(cor == "B"), "media_parda": med(cor == "C"),
+                     "dif_pontos": mb - mn, "dp_total": dp, "dif_dp": (mb - mn) / dp, "n_validos": int(len(y)),
+                     "n_branca": int(b.sum()), "n_negra": int(n.sum()), "dif_pontos_com_inse": mbi - mni,
+                     "dif_dp_com_inse": (mbi - mni) / dp, "n_bn_com_inse": int(((b | n) & ci).sum())}
+    return out
+
+
+# ---------------------------------------------------------------- V2: D1 / R8.3.1, parte associada (janela 2025T3–2026T2)
+# D1 §3–4 e R8.3.1 §3–5: P1, Branca (referência), Negra e Indígena; renda VD4016 real; amostra sem horas faltantes.
+# E1 idade (faixas de 5 anos) → E2 sexo → E3 instrução VD3004 → E4 UF, V1022, V1023 → E5 ln V4039 → E6 VD4009 e
+# VD4012 → E7 VD4011 → E8 VD4010. Escolhas registradas antes de ver o código do Hub (a ficha não fixa): faixas
+# 18–19, 20–24, …, 60–64, 65+; sem efeito de trimestre na janela agrupada; categoria faltante de VD4009–VD4012 vira
+# categoria própria. PPML por IRLS (|Δβ|∞ < 1e-12); log-OLS por mínimos quadrados ponderados.
+JANELA = ((2025, 3), (2025, 4), (2026, 1), (2026, 2))
+COV = ["V2007", "VD3004", "V1022", "V1023", "V4039", "VD4009", "VD4012", "VD4011", "VD4010"]
+
+
+def _dummies(x: np.ndarray) -> np.ndarray:
+    x = np.where(np.isnan(x), -1, x)
+    cats = np.unique(x)
+    return (x[:, None] == cats[None, 1:]).astype(float)  # primeira categoria = referência
+
+
+FAIXAS_MINHAS = [20, 25, 30, 35, 40, 45, 50, 55, 60, 65]   # 18–19, 20–24, …, 60–64, 65+ (escolha antes de ver o Hub)
+FAIXAS_HUB = [25, 30, 35, 40, 45, 50, 55, 60, 65]           # 18–24, 25–29, …, 60–64, 65+ (lidas no Hub depois; V2h)
+
+
+def _blocos(d: dict, faixas=FAIXAS_MINHAS) -> list[np.ndarray]:
+    idade = np.digitize(d["V2009"], faixas).astype(float)
+    return [_dummies(idade), _dummies(d["V2007"]), _dummies(d["VD3004"]),
+            np.hstack([_dummies(d["UF"]), _dummies(d["V1022"]), _dummies(d["V1023"])]),
+            np.log(d["V4039"])[:, None], np.hstack([_dummies(d["VD4009"]), _dummies(d["VD4012"])]),
+            _dummies(d["VD4011"]), _dummies(d["VD4010"])]
+
+
+_PASSO_FINAL: list[float] = []
+
+
+def _ppml(X, y, w, tol=1e-12, aceite=1e-9, it=100):
+    """IRLS de Poisson ponderado. Para em |Δβ|∞ < tol; se o passo parar de cair (limite de ponto flutuante), aceita
+    abaixo de `aceite` (registro de 23/12/2026: E8 estaciona perto de 1e-11). O último passo fica em _PASSO_FINAL."""
+    beta = np.zeros(X.shape[1])
+    beta[0] = np.log((w * y).sum() / w.sum())
+    melhor = np.inf
+    dev = lambda b: float((w * (np.exp(X @ b) - y * (X @ b))).sum())  # −log-verossimilhança de Poisson (sem constante)
+    for _ in range(it):
+        mu = np.exp(X @ beta)
+        A = (X * (w * mu)[:, None]).T @ X
+        g = X.T @ (w * (y - mu))
+        passo = np.linalg.solve(A, g)
+        d0, t = dev(beta), 1.0
+        while dev(beta + t * passo) > d0 and t > 1e-6:  # meio-passo se a verossimilhança piorar
+            t /= 2
+        passo = t * passo
+        beta = beta + passo
+        p = float(np.abs(passo).max())
+        if p < tol or (p < aceite and p >= melhor):
+            _PASSO_FINAL.append(p)
+            return beta
+        melhor = min(melhor, p)
+    raise RuntimeError(f"PPML não convergiu (último passo {p:.1e})")
+
+
+def _independentes(X: np.ndarray) -> np.ndarray:
+    """Índices das colunas linearmente independentes (QR com pivoteamento de X'X; as 3 primeiras, constante e raça,
+    ficam sempre). Categorias colineares entre blocos (ex.: atividade e posição) são descartadas e registradas."""
+    from scipy.linalg import qr
+    G = X.T @ X
+    _, Rq, piv = qr(G, pivoting=True)
+    d = np.abs(np.diag(Rq))
+    rank = int((d > d[0] * 1e-10).sum())
+    keep = np.sort(piv[:rank])
+    assert {0, 1, 2} <= set(keep.tolist())
+    return keep
+
+
+def _wls(X, y, w):
+    Xw = X * w[:, None]
+    return np.linalg.solve(Xw.T @ X, Xw.T @ y)
+
+
+def v2(faixas=FAIXAS_MINHAS) -> dict:
+    partes = [p1(a, t, extra=tuple(COV)) for a, t in JANELA]
+    d = {k: np.concatenate([p[k] for p in partes]) for k in partes[0]}
+    raca = np.isin(d["V2010"], BRANCA + NEGRA + (5,))
+    sem_horas = np.isfinite(d["V4039"]) & (d["V4039"] > 0)
+    m = raca & sem_horas
+    n_fora_horas = int((raca & ~sem_horas).sum())
+    d = {k: v[m] for k, v in d.items()}
+    y, w = d["y"], d["V1028"]
+    R = np.column_stack([np.ones(len(y)), np.isin(d["V2010"], NEGRA), d["V2010"] == 5]).astype(float)
+    B = _blocos(d, faixas)
+    out = {"faixas_idade": faixas, "n": int(len(y)), "n_fora_por_horas": n_fora_horas, "ppml": {}, "logols": {}}
+    for k in range(0, 9):
+        X = np.hstack([R] + B[:k]) if k else R
+        keep = _independentes(X)
+        descartadas = X.shape[1] - len(keep)
+        X = X[:, keep]
+        bp = _ppml(X, y, w)
+        bo = _wls(X, np.log(y), w)
+        out["ppml"][f"E{k}"] = {"beta_negra": float(bp[1]), "beta_indigena": float(bp[2]),
+                                "ultimo_passo": _PASSO_FINAL[-1], "colunas_descartadas": descartadas}
+        out["logols"][f"E{k}"] = {"beta_negra": float(bo[1]), "beta_indigena": float(bo[2])}
+        print(f"  E{k}: PPML {bp[1]:.6f}  log-OLS {bo[1]:.6f}  ({X.shape[1]} colunas)", flush=True)
+    for esc in ("ppml", "logols"):
+        b0, b8 = out[esc]["E0"]["beta_negra"], out[esc]["E8"]["beta_negra"]
+        out[esc]["pct_associada"] = 100 * (1 - b8 / b0)
+        out[esc]["nao_associada_pct_renda"] = 100 * (np.exp(-b8) - 1)
+    return out
+
+
+ALVOS = {"V1": v1, "V1b": v1b, "V2": v2, "V2h": lambda: v2(FAIXAS_HUB), "V3": v3, "V4": v4}
 
 
 def main() -> int:
