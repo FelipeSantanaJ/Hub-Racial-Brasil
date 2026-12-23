@@ -1,0 +1,429 @@
+{
+ "alfabetizacao_60mais.png": {
+  "titulo": "% alfabetizado, população 60+ anos, por raça — Brasil (2012–2026)",
+  "subtitulo": "Sabe ler e escrever (V3001) · Indígena com amostra pequena nessa faixa etária, suavizado · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "decomposicao_hiato_ocupacional.png": {
+  "titulo": "A que parte do hiato Branca vs. Negra se associam idade, escolaridade e ocupação?",
+  "subtitulo": "Últimos 8 trimestres agrupados, pessoas ocupadas · padronização direta · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "desalento.png": {
+  "titulo": "% de desalento entre quem está fora da força de trabalho, por raça — Brasil (2012–2026)",
+  "subtitulo": "Desistiu de procurar emprego (VD4005), entre quem está fora da força de trabalho · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria.",
+  "nota": "Célula suprimida: n efetivo < 30 ou CV > 30% (regra R8.3.8).",
+  "transborda": false
+ },
+ "funcao_quantil_racial.png": {
+  "titulo": "Quanto ganha quem está em cada percentil de renda, dentro de cada raça",
+  "subtitulo": "R$ reais, a preços do trimestre mais recente · 2º tri 2026 · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "gini_por_raca.png": {
+  "titulo": "Coeficiente de Gini da renda, dentro de cada raça — Brasil (2012–2026)",
+  "subtitulo": "Desigualdade DENTRO de cada grupo racial (0 = igualdade perfeita, 1 = desigualdade máxima) — não é o hiato ENTRE eles · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "hiato_por_percentil.png": {
+  "titulo": "Hiato de renda Branca vs. Negra em cada percentil da distribuição",
+  "subtitulo": "Sem nenhum controle (idade/escolaridade/ocupação) · 2º tri 2026 · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "hiato_quebra_estrutural.png": {
+  "titulo": "Hiato racial e possíveis pontos de inflexão — Brasil (2012–2026)",
+  "subtitulo": "Teste de quebra estrutural simplificado (nível + inclinação, tipo Chow) em cada evento · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "hiato_racial_por_regiao.png": {
+  "titulo": "Hiato de renda Branca vs. Negra, por Região — Brasil (2012–2026)",
+  "subtitulo": "Quanto a mais Branca ganha que Negra, em % · teste de Welch por trimestre e região · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "hiato_setor_publico_privado.png": {
+  "titulo": "Hiato de renda Branca vs. Negra — setor Público vs. Privado — Brasil (2012–2026)",
+  "subtitulo": "Quanto a mais Branca ganha que Negra, em % · teste de Welch por trimestre e setor · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "informalidade_carteira_assinada.png": {
+  "titulo": "% de empregados com carteira assinada, por raça — Brasil (2012–2026)",
+  "subtitulo": "Entre empregados no setor privado, doméstico ou público (VD4009) · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "oaxaca_blinder_decomposicao.png": {
+  "titulo": "Oaxaca-Blinder do hiato Branca vs. Negra (modelo antigo; a referência é o D1)",
+  "subtitulo": "% do hiato de log-renda por composição vs. por retorno às mesmas características · resíduo final de +23% (p < 0,001)",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "oaxaca_blinder_quantis.png": {
+  "titulo": "Hiato residual Branca vs. Negra, por ponto da distribuição de renda",
+  "subtitulo": "Regressão RIF com idade+escolaridade+ocupação controladas · *** p<0,001 · últimos 8 trimestres, ocupados",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": true
+ },
+ "onda1_s14_margens_hiato.png": {
+  "titulo": "De onde vem o hiato de renda do trabalho por adulto: renda por hora, horas ou estar ocupado",
+  "subtitulo": "De onde vem o hiato de renda do trabalho por adulto: renda por hora, horas ou estar ocupado · Renda por adulto = Pr(ocupado com renda) × horas × renda por hora · pessoas de 18+ · soma das áreas = hiato em log-pontos (linha)",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "onda1_s15_selecao_no_tempo.png": {
+  "titulo": "A desvantagem negra em estar ocupado com renda cresceu na crise e voltou ao nível de 2012",
+  "subtitulo": "A desvantagem negra em estar ocupado com renda cresceu na crise e voltou ao nível de 2012 · Pessoas de 18+ · P1 = ocupados com renda do trabalho principal > 0 · hiato P4: todos os adultos, quem está fora de P1 com renda zero",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "onda1_s1_hiato_por_populacao.png": {
+  "titulo": "Hiato de renda Branca × Negra muda com a população — sobretudo entre mulheres",
+  "subtitulo": "Hiato de renda Branca × Negra muda com a população — sobretudo entre mulheres · Hiato % = renda média Branca ÷ Negra − 1 · faixa = IC 95% design-based · pessoas de 18+ · PNAD Contínua Trimestral, 2012–2026",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "onda1_t1_hiato_domiciliar_per_capita.png": {
+  "titulo": "Hiato de renda domiciliar per capita, por raça — Brasil (2012–2025)",
+  "subtitulo": "Hiato % = média Branca ÷ média do grupo − 1 · todas as pessoas, todas as idades · faixa = IC 95%",
+  "rodape": "Fonte: IBGE, PNAD Contínua anual (Visita 1; Visita 5 em 2020–21). Renda domiciliar per capita (VD5008), nominal do ano. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "onda1_t2_pobreza_meio_sm.png": {
+  "titulo": "Pessoas abaixo de ½ salário mínimo per capita, por raça (2012–2025)",
+  "subtitulo": "% das pessoas (todas as idades) · linha de baixa renda do CadÚnico · faixa = IC 95% · 2020–21: Visita 5",
+  "rodape": "Fonte: IBGE, PNAD Contínua anual (Visita 1; Visita 5 em 2020–21). Renda domiciliar per capita (VD5008), nominal do ano. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "onda1_t4_topo_base_domiciliar.png": {
+  "titulo": "Renda domiciliar per capita: razão de chances em relação a pessoas brancas (2012–2025)",
+  "subtitulo": "Renda domiciliar per capita: razão de chances em relação a pessoas brancas (2012–2025) · 1 = mesma chance que pessoas brancas · escala log · faixa = IC 95% · todas as pessoas, todas as idades · décimos nacionais do ano",
+  "rodape": "Fonte: IBGE, PNAD Contínua anual (Visita 1; Visita 5 em 2020–21). Renda domiciliar per capita (VD5008), nominal do ano. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "onda2_b1_rampa_hiato.png": {
+  "titulo": "O hiato caiu cerca de 12 p.p. do fim de 2020 ao fim de 2021 (2020T4 a 2021T4)",
+  "subtitulo": "Hiato % Branca × Negra, 18+ · tracejado = ajuste por segmentos, só ilustração (rampa e patamar não se distinguem)",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "onda2_b3_hiato_quantis_janelas.png": {
+  "titulo": "Hiato Branca × Negra em cada ponto da distribuição: a base se afastou, o topo parou",
+  "subtitulo": "Log-pontos (ln quantil Branca − ln quantil Negra) · número = mudança · P25 ≈ salário mínimo (valores redondos)",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "onda2_b4_efeitos_coorte.png": {
+  "titulo": "Coortes mais novas têm hiato menor na mesma idade (sob restrição declarada)",
+  "subtitulo": "Efeito de coorte em log-pontos vs. nascidos em 1950–54 · Deaton-Paxson: período sem tendência · IC 95%",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "onda2_c1_celulas_pct_homem_branco.png": {
+  "titulo": "Quanto cada grupo ganha, em % da renda média dos homens brancos",
+  "subtitulo": "Quanto cada grupo ganha, em % da renda média dos homens brancos · Renda do trabalho principal · pessoas de 18+ · P4: quem está fora de P1 entra com zero",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "onda2_c3_shapley_raca_genero.png": {
+  "titulo": "Homens brancos × mulheres negras: quanto é raça, quanto é gênero",
+  "subtitulo": "Log-pontos das médias · repartição de Shapley (independe da ordem; a interação é dividida meio a meio)",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral (P1, P4: último trimestre) e anual (renda domiciliar). Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "onda2_c4_penalidade_maternidade.png": {
+  "titulo": "Filho de 0 a 5 anos e ocupação com renda (25–44 anos)",
+  "subtitulo": "Diferença em p.p. de Pr(P1) com mesma idade, instrução e região · responsáveis e cônjuges · IC 95%",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "onda2_c5_trabalho_domestico.png": {
+  "titulo": "Trabalho doméstico remunerado entre as mulheres ocupadas com renda",
+  "subtitulo": "% das ocupadas de 18+ com renda que são trabalhadoras domésticas (VD4009 03/04) · faixa = IC 95%",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "onda3_d1_contribuicoes.png": {
+  "titulo": "Instrução, lugar e ocupação pesam quase igual; a instrução perdeu peso",
+  "subtitulo": "Hiato Branca × Negra em log-pontos de renda, repartido por Gelbach (independe da ordem) · % do hiato",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Ocupados 18+ com renda > 0; ln da renda real do trabalho principal. Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "onda3_d1_serie_aninhada.png": {
+  "titulo": "O hiato bruto caiu entre 2021 e 2022; a parte não associada não mudou de forma detectável",
+  "subtitulo": "Hiato Branca × Negra em log-pontos de renda · só 2º trimestres: a queda se dá ao longo de 2021 (R8.1.3) · IC 95% design-based",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Ocupados 18+ com renda > 0; ln da renda real do trabalho principal. Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "onda4_e1_conclusao_por_idade.png": {
+  "titulo": "A distância no ensino médio caiu desde 2012; no diploma superior, aumentou",
+  "subtitulo": "% com a etapa concluída por idade · linha tracejada = 2012; contínua = janela recente com IC 95%",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral (2012 e 2025T3–2026T2). Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "onda4_e3_saeb_inse_escola.png": {
+  "titulo": "A diferença de aprendizado cresce até o 9º ano e não some com o mesmo INSE",
+  "subtitulo": "Proficiência de estudantes brancos menos a de negros (pretos e pardos), em desvios-padrão da série · IC 95%",
+  "rodape": "Fonte: INEP, microdados do SAEB 2023 (pesos amostrais do aluno). Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "onda4_e7_infraestrutura_municipio.png": {
+  "titulo": "Na rede pública do mesmo município, escolas de alunos brancos e negros têm a mesma estrutura",
+  "subtitulo": "% das matrículas brancas em escolas com o item menos % das matrículas negras (p.p.)",
+  "rodape": "Fonte: INEP, Censo Escolar 2024 (censo: sem erro amostral). Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "onda4_h1_superior_por_origem.png": {
+  "titulo": "Mesmo com pais de igual escolaridade, jovens negros têm menos diploma superior",
+  "subtitulo": "% com superior completo aos 25–29 anos, pela maior escolaridade do pai ou da mãe · 2025T3–2026T2 · IC 95%",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Jovens de 25–29 que moram com pai ou mãe. Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "onda4_h2_residuo_com_origem.png": {
+  "titulo": "Com a origem social, a parte não associada cai ~40% (só jovens que moram com os pais)",
+  "subtitulo": "Hiato Branca × Negra condicional às características do D1 (E8), em log-pontos de renda · IC 95%",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Ocupados de 18–29 com renda > 0; ln da renda do trabalho. Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "onda4_h3_patrimonio_condicional.png": {
+  "titulo": "Com a mesma renda e o mesmo lugar, pessoas negras têm menos patrimônio",
+  "subtitulo": "Diferença Negra − Branca em pontos percentuais · IC 95% design-based",
+  "rodape": "Fonte: IBGE, POF 2017–2018 (bens) e PNAD Contínua anual 2025, Visita 1 (moradia e renda). Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "onda6_d44_segregacao_renda_setor.png": {
+  "titulo": "Nas capitais, negros moram em setores mais separados e mais pobres que brancos",
+  "subtitulo": "Branca × Negra (preta + parda), comparando setores censitários dentro do mesmo município",
+  "rodape": "Fonte: IBGE, Censo 2022, Agregados por setores censitários (universo). Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "onda6_h34_riqueza_imobiliaria.png": {
+  "titulo": "A diferença no valor da moradia própria é maior que a diferença de renda",
+  "subtitulo": "Razão entre médias por pessoa (brancos ÷ grupo) · moradia própria quitada · IC 95%",
+  "rodape": "Fonte: IBGE, POF 2017–2018. Moradia própria quitada pelo aluguel estimado. Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "onda6_h42_transicoes.png": {
+  "titulo": "Com as mesmas características, as diferenças na carteira quase somem",
+  "subtitulo": "Probabilidade de transição de um trimestre ao seguinte: negros menos brancos (p.p.) · 2012–2026 · IC 95%",
+  "rodape": "Fonte: IBGE, PNAD Contínua 2012–2026, pares de trimestres consecutivos (18+). Elaboração própria.",
+  "nota": null,
+  "transborda": false
+ },
+ "onda6_i1_censo_pnadc.png": {
+  "titulo": "Censo × PNADC: sem diferença detectada no Brasil; o hiato indígena é muito maior",
+  "subtitulo": "Quanto a renda média de todos os trabalhos de brancos supera a do grupo (%) · Brasil, 2022 · IC 95%",
+  "rodape": "Fonte: IBGE, Censo 2022 (amostra, acesso público) e PNAD Contínua 2022T3. Ocupados de 20+. Elaboração própria. Branca × Indígena só pelo Censo: a PNADC não é usada para renda indígena (critério C5).",
+  "nota": null,
+  "transborda": false
+ },
+ "percentil_de_valor_racial.png": {
+  "titulo": "Quem ganha essa quantia está em que percentil de renda de cada raça?",
+  "subtitulo": "Percentil correspondente a cada valor de renda, dentro de cada raça · 2º tri 2026 · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "quartis_escolaridade.png": {
+  "titulo": "% com Superior completo, por quartil de renda — Branca vs. Negra",
+  "subtitulo": "% com Superior completo, por quartil de renda — Branca vs. Negra · Quartis calculados DENTRO de cada raça · Q1 = 25% que menos ganham, Q4 = 25% que mais ganham · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "quartis_escolaridade_composicao.png": {
+  "titulo": "Composição por nível de instrução, por quartil de renda — Branca vs. Negra",
+  "subtitulo": "Composição por nível de instrução, por quartil de renda — Branca vs. Negra · Quartis calculados DENTRO de cada raça · média dos últimos 8 trimestres · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "quartis_faixa_etaria.png": {
+  "titulo": "Composição por faixa etária, por quartil de renda — Branca vs. Negra",
+  "subtitulo": "Composição por faixa etária, por quartil de renda — Branca vs. Negra · Quartis calculados DENTRO de cada raça · média dos últimos 8 trimestres · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "quartis_genero.png": {
+  "titulo": "% de mulheres, por quartil de renda — Branca vs. Negra",
+  "subtitulo": "% de mulheres, por quartil de renda — Branca vs. Negra · Quartis calculados DENTRO de cada raça · Q1 = 25% que menos ganham, Q4 = 25% que mais ganham · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "quartis_geracao.png": {
+  "titulo": "Composição por geração, por quartil de renda — Branca vs. Negra",
+  "subtitulo": "Composição por geração, por quartil de renda — Branca vs. Negra · Quartis calculados DENTRO de cada raça · média dos últimos 8 trimestres · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "raca_escolaridade_ocupacao.png": {
+  "titulo": "Renda habitual real por raça, escolaridade e ocupação — Brasil",
+  "subtitulo": "Renda habitual real por raça, escolaridade e ocupação — Brasil · R$ reais (milhares), últimos 8 trimestres, ocupados · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": "Célula suprimida: n efetivo < 30 ou CV > 30% (regra R8.3.8).",
+  "transborda": false
+ },
+ "raca_faixa_etaria_escolaridade.png": {
+  "titulo": "Renda habitual real por raça, faixa etária e escolaridade — Brasil",
+  "subtitulo": "Renda habitual real por raça, faixa etária e escolaridade — Brasil · R$ reais (milhares), últimos 8 trimestres, ocupados · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": true
+ },
+ "raca_faixa_etaria_ocupacao.png": {
+  "titulo": "Renda habitual real por raça, faixa etária e ocupação — Brasil",
+  "subtitulo": "Renda habitual real por raça, faixa etária e ocupação — Brasil · R$ reais (milhares), últimos 8 trimestres, ocupados · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": "Célula suprimida: n efetivo < 30 ou CV > 30% (regra R8.3.8).",
+  "transborda": true
+ },
+ "raca_genero_geracao.png": {
+  "titulo": "Renda habitual real por raça, gênero e geração — Brasil",
+  "subtitulo": "Renda habitual real por raça, gênero e geração — Brasil · R$ reais (milhares), a preços do trimestre mais recente · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": true
+ },
+ "raca_genero_ocupacao.png": {
+  "titulo": "Renda habitual real por raça, gênero e ocupação — Brasil",
+  "subtitulo": "Renda habitual real por raça, gênero e ocupação — Brasil · R$ reais (milhares), últimos 8 trimestres, ocupados · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": "Célula suprimida: n efetivo < 30 ou CV > 30% (regra R8.3.8).",
+  "transborda": true
+ },
+ "raca_geracao_escolaridade.png": {
+  "titulo": "Renda habitual real por raça, geração e escolaridade — Brasil",
+  "subtitulo": "Renda habitual real por raça, geração e escolaridade — Brasil · R$ reais (milhares), últimos 8 trimestres, ocupados · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": "Célula suprimida: n efetivo < 30 ou CV > 30% (regra R8.3.8).",
+  "transborda": true
+ },
+ "raca_geracao_ocupacao.png": {
+  "titulo": "Renda habitual real por raça, geração e ocupação — Brasil",
+  "subtitulo": "Renda habitual real por raça, geração e ocupação — Brasil · R$ reais (milhares), últimos 8 trimestres, ocupados · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": "Célula suprimida: n efetivo < 30 ou CV > 30% (regra R8.3.8).",
+  "transborda": true
+ },
+ "renda_por_hora.png": {
+  "titulo": "Renda real por hora trabalhada, por raça — Brasil (2012–2026)",
+  "subtitulo": "Renda habitual mensal ÷ (horas semanais x 4,345) · a preços do trimestre mais recente · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "renda_por_raca_ocupacao.png": {
+  "titulo": "Renda habitual real por raça e categoria ocupacional — Brasil",
+  "subtitulo": "Últimos 8 trimestres, pessoas ocupadas · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "segregacao_ocupacional.png": {
+  "titulo": "Índice de segregação ocupacional, Branca vs. Negra — Brasil (2012–2026)",
+  "subtitulo": "Índice de dissimilaridade de Duncan · % que precisaria trocar de categoria ocupacional pra igualar a distribuição do outro grupo · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "segregacao_setorial.png": {
+  "titulo": "Índice de segregação SETORIAL, Branca vs. Negra — Brasil (2012–2026)",
+  "subtitulo": "Índice de dissimilaridade de Duncan por setor de atividade econômica (não por cargo — ver segregação ocupacional) · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "sobrequalificacao.png": {
+  "titulo": "% com Superior completo em ocupações elementares, por raça — Brasil (2012–2026)",
+  "subtitulo": "Entre quem tem Superior completo e está ocupado · 'ocupações elementares' = grupamento ocupacional 09 (VD4011) · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria.",
+  "nota": "Célula suprimida: n efetivo < 30 ou CV > 30% (regra R8.3.8).",
+  "transborda": false
+ },
+ "theil_decomposicao.png": {
+  "titulo": "De onde vem a desigualdade de renda no Brasil: entre raças ou dentro delas?",
+  "subtitulo": "Decomposição do índice de Theil T · maior parte vem de DENTRO de cada raça, não entre elas · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "topo10_escolaridade.png": {
+  "titulo": "% com Superior completo no topo 10% de renda, dentro de cada raça — Brasil (2012–2026)",
+  "subtitulo": "Topo 10% com limiar (P90) PRÓPRIO de cada raça · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "topo10_escolaridade_composicao.png": {
+  "titulo": "Composição por nível de instrução do topo 10% de renda — Negra vs. Branca",
+  "subtitulo": "Topo 10% dentro de cada raça · média dos últimos 8 trimestres · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "topo10_faixa_etaria.png": {
+  "titulo": "Composição por faixa etária do topo 10% de renda — Negra vs. Branca",
+  "subtitulo": "Topo 10% dentro de cada raça · média dos últimos 8 trimestres · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "topo10_genero.png": {
+  "titulo": "% de mulheres no topo 10% de renda, dentro de cada raça — Brasil (2012–2026)",
+  "subtitulo": "Topo 10% com limiar (P90) PRÓPRIO de cada raça, não um corte único pro Brasil · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ },
+ "topo10_geracao.png": {
+  "titulo": "Composição por geração do topo 10% de renda — Negra vs. Branca",
+  "subtitulo": "Topo 10% dentro de cada raça · média dos últimos 8 trimestres · PNAD Contínua Trimestral",
+  "rodape": "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria. Sem Indígena: critério C5 (renda indígena só pelo Censo 2022).",
+  "nota": null,
+  "transborda": false
+ }
+}
