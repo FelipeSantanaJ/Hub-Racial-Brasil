@@ -12,12 +12,12 @@ definições exatas estão no início do script. Horas em UTC.
 
 | Indicador | Documentos |
 |---|---|
-| A. atualizado (texto posterior à geração das tabelas) | 48 de 50 (os 5 registros datados de `docs/auditoria/` ficam fora) |
-| B. vinculado (meta descreve o parquet do repositório) | 55 de 55 |
-| C. conferido (teste ou marca de conferência) | 14 de 55 (teste: 6; marca: 8) |
-| D. gerado por código versionado (commit limpo no meta) | 52 de 55 |
-| E. validado por implementação independente, depois da geração | 1 de 55 com todas as tabelas; 12 com parte |
-| F. depende de dados inacessíveis | 0 de 55 |
+| A. atualizado (texto posterior à geração das tabelas) | 49 de 51 (os 5 registros datados de `docs/auditoria/` ficam fora) |
+| B. vinculado (meta descreve o parquet do repositório) | 56 de 56 |
+| C. conferido (teste ou marca de conferência) | 14 de 56 (teste: 6; marca: 8) |
+| D. gerado por código versionado (commit limpo no meta) | 53 de 56 |
+| E. validado por implementação independente, depois da geração | 2 de 56 com todas as tabelas; 12 com parte |
+| F. depende de dados inacessíveis | 0 de 56 |
 
 | Documento | Tabelas | Tabela gerada por último | Gerada em | Texto revisto em | A | B | C | D | E | F |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -28,6 +28,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/LIMITACOES_E_METODOLOGIA.md` | 33 | `quartis_multi_racial` | 2026-11-25 14:08 | 2026-12-22 19:12 | sim | sim | teste | sim | 2 de 33 | não |
 | `docs/PLANO.md` | 18 | `faixas_salario_minimo` | 2026-11-21 23:00 | 2026-12-22 19:12 | sim | sim | teste | não | 1 de 18 | não |
 | `docs/PLANO_DE_ANALISE.md` | 1 | `decomposicao_raca_genero` | 2026-11-02 13:07 | 2026-12-22 16:23 | sim | sim | não | sim | não | não |
+| `docs/PROVENIENCIA_README.md` | 1 | `hiato_racial` | 2026-11-02 12:06 | 2026-12-23 01:08 | sim | sim | não | sim | todas | não |
 | `docs/auditoria/antes_depois.md` | 54 | `habitacao_hiato_regional` | 2026-11-20 16:46 | 2026-10-13 04:32 | n/a (registro datado) | sim | não | sim | 1 de 54 | não |
 | `docs/auditoria/faseR_f1.md` | 1 | `hiato_racial` | 2026-11-02 12:06 | 2026-12-15 00:07 | n/a (registro datado) | sim | não | sim | todas | não |
 | `docs/auditoria/faseR_f2.md` | 1 | `deflator_ibge` | 2026-09-04 20:02 | 2026-11-27 20:29 | n/a (registro datado) | sim | não | não | não | não |
