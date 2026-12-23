@@ -1262,7 +1262,9 @@ docs/auditoria/ir1_s3_f1_composicao.csv,186 auditoria.ir1_f3_bfm,le,9,estatico
 docs/auditoria/ir5_s3_f1_composicao.csv,191 auditoria.ir5_regioes,le,9,estatico
 docs/auditoria/pendencias_textuais.md,089 auditoria.r8_f4_relatorio,le,6,estatico
 docs/auditoria/pendencias_textuais.md,111 auditoria.r8_f5_relatorio,le,6,estatico
+docs/auditoria/r25_reproducao.md,175 auditoria.proveniencia_readme,le,8,estatico
 docs/auditoria/r25_reproducao.md,176 auditoria.grafo_dependencias,le,8,estatico
+docs/auditoria/r25_reproducao/comparacao.csv,175 auditoria.proveniencia_readme,le,8,estatico
 docs/auditoria/r25_reproducao/comparacao.csv,176 auditoria.grafo_dependencias,le,8,estatico
 docs/auditoria/r8_f211_e1_regime.csv,070 auditoria.r8_f211_verif,le,6,estatico
 docs/auditoria/r8_f211_resultados.csv,070 auditoria.r8_f211_verif,le,6,estatico
