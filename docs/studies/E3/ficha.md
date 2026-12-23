@@ -81,6 +81,8 @@ proficiência; 84–90% com INSE. Sem cor/raça declarada: 10,3% (5º), 4,6% (9�
 por falta de peso. Diferenças Branca − grupo em **desvios-padrão da série** (DP ≈ 51–53 pontos); IC 95% com a escola
 como conglomerado.
 
+> **Nota da revisão 5 (23/12/2026):** a coluna "Bruta" abaixo é a diferença bruta **na amostra com INSE válido** (na tabela, `especificacao = "bruto (amostra com INSE)"`), para que as quatro colunas usem os mesmos alunos. O `n` de cada linha é o número de alunos do grupo comparado (não Branca + grupo) nessa amostra. O DP que divide é o da série, com todos os alunos com proficiência e peso válidos. Em todos os alunos, sem exigir INSE, a diferença bruta em DP muda a partir da 3ª casa decimal (revisão 5, item 8 (`docs/auditoria/revisao5_item8.md`)). Nenhum número mudou.
+
 **Médias (escala SAEB)**
 
 | Série | Disciplina | Branca | Parda | Preta | Indígena |
@@ -189,6 +191,7 @@ sem efeito fixo, e (e) (d) + rede, lugar e UF; (f) é o "dentro da escola" desta
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-12-19 | Claude Code | §10, tabela "Diferença Branca − Negra (DP)": 9º ano LP dentro da escola 0,21 → 0,20 ((f) = 0,205 sai do parquet como 0,2050; o 0,21 vinha de arredondar duas vezes). Mesmo número da legenda do deck v9 (`legendas_ondas`) |
+| 2026-12-23 | Claude Code | §10: nota dizendo que a "Bruta" é na amostra com INSE e de onde vêm o `n` e o DP; achado da revisão 5, item 8. Sem mudança de número |
 | 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): afirmação sem dado passa a [HIPÓTESE] |
 
 ## 14. Decisões do Felipe

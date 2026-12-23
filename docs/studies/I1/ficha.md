@@ -37,6 +37,8 @@ Pessoas de 18+ em domicílios particulares (Censo: espécie 01/05; PNADC: domic�
 > 0 para o hiato. Ignorado sempre fora. **Sensibilidade:** renda até o P99,9 de cada fonte (valores extremos do Censo
 sem a crítica da PNADC); Censo só com rendimento não imputado (se houver marca de imputação na P1080).
 
+> **Nota da revisão 5 (23/12/2026):** o registro prévio acima (§3 e §4) diz 18+; a execução usa **20+** nas duas fontes, porque o Censo público só traz a idade em faixas de 5 anos (P0180). O desvio está declarado no §10 desde 20/10/2026; o texto do registro fica como foi escrito. Na revisão 5, item 8 (`docs/auditoria/revisao5_item8.md`), 20+ é P0180 de 05 a 17 (a categoria 99 não é idade e fica fora).
+
 ## 5. Método
 
 - **Censo:** médias ponderadas por P0110 (peso público). EP **aproximado** por linearização com o domicílio (P0100)
@@ -181,6 +183,7 @@ Redação do adendo 10B, aprovada em 21/11/2026 (§14):
 |---|---|---|
 | 2026-10-20 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-20 | Claude Code | resultados; desvio: 18+ → 20+ (idade em faixas no Censo público) |
+| 2026-12-23 | Claude Code | §4: nota apontando o desvio 18+ → 20+ do §10 junto ao registro prévio; achado da revisão 5, item 8. Sem mudança de número |
 | 2026-11-14 | Claude Code | Rumo ao 8, Fase 3: H1 "refutada pelo critério" (§10); adendo 10B (cortes de renda); proposta de §11 |
 
 ## 14. Decisões do Felipe
