@@ -215,6 +215,7 @@ FERRAMENTAS = {
     "processing.apresentacao_fase1": "deck antigo, em outro formato; não sobrescreve o publicado",
     "auditoria.antes_depois": "compara com uma pasta de _legado (argumento)",
     "auditoria.revisao5_versoes": "revisão 5, item 9: compara versões publicadas pelas tags; precisa do histórico completo",
+    "auditoria.revisao5_relatorio_final": "revisão 5, Fase F: relatório final; precisa do histórico completo",
     "auditoria.proveniencia": "consulta a proveniência de um commit (argumento)",
     "auditoria.regenerar_tabela": "regenera uma tabela pelo nome (argumento)",
     "auditoria.validacao_cv": "validação pontual de CV de um trimestre (argumento)",
