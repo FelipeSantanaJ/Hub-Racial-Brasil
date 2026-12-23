@@ -10,8 +10,9 @@ from src.auditoria import grafo_dependencias as G
 
 def test_relatorio_e_arestas_sao_a_saida_do_script():
     ar = G.arestas()
-    assert G.SAIDA_CSV.read_text(encoding="utf-8") == G._csv(ar), "rode python -m src.auditoria.grafo_dependencias"
-    assert G.SAIDA_MD.read_text(encoding="utf-8") == G.relatorio(ar) + "\n"
+    ler = lambda f: f.read_text(encoding="utf-8").replace("\r\n", "\n")  # checkout com CRLF no Windows
+    assert ler(G.SAIDA_CSV) == G._csv(ar), "rode python -m src.auditoria.grafo_dependencias"
+    assert ler(G.SAIDA_MD) == G.relatorio(ar) + "\n"
 
 
 def test_insumos_estao_no_manifest_ou_no_codigo():
