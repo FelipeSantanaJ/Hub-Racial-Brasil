@@ -46,7 +46,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/studies/C1/ficha.md` | 4 | `c1_quantis_celulas` | 2026-12-15 01:46 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
 | `docs/studies/C3/ficha.md` | 3 | `c123_racaxsexo_domiciliar_anual` | 2026-12-15 01:46 | 2026-12-19 15:10 | sim | sim | não | sim | não | não |
 | `docs/studies/C5/ficha.md` | 2 | `c5_tendencia` | 2026-12-15 01:51 | 2026-12-23 00:58 | sim | sim | marca | sim | não | não |
-| `docs/studies/D1/ficha.md` | 8 | `d1_extensiva_p1` | 2026-11-02 16:18 | 2026-12-22 16:23 | sim | sim | não | sim | não | não |
+| `docs/studies/D1/ficha.md` | 8 | `d1_extensiva_p1` | 2026-11-02 16:18 | 2026-12-23 22:56 | sim | sim | não | sim | não | não |
 | `docs/studies/D2/ficha.md` | 4 | `d2_sobrequalificacao` | 2026-12-15 00:05 | 2026-12-19 23:01 | sim | sim | não | sim | não | não |
 | `docs/studies/D3/ficha.md` | 3 | `d3_segregacao_200perm` | 2026-12-22 21:21 | 2026-12-22 21:14 | não | sim | teste | sim | não | não |
 | `docs/studies/D4.4/ficha.md` | 1 | `d44_segregacao_residencial` | 2026-10-20 21:40 | 2026-11-14 22:06 | sim | sim | não | sim | não | não |
@@ -54,7 +54,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/studies/D5/ficha.md` | 1 | `d5_posicao_ocupacao` | 2026-12-15 00:05 | 2026-12-19 12:03 | sim | sim | não | sim | não | não |
 | `docs/studies/D6/ficha.md` | 1 | `d6_hiato_idade` | 2026-12-15 00:05 | 2026-12-19 15:10 | sim | sim | não | sim | não | não |
 | `docs/studies/E1/ficha.md` | 1 | `e1_escolarizacao_idade` | 2026-11-14 21:06 | 2026-12-19 19:26 | sim | sim | não | sim | não | não |
-| `docs/studies/E3/ficha.md` | 1 | `e3_saeb_proficiencia` | 2026-11-02 17:17 | 2026-12-19 19:26 | sim | sim | não | sim | não | não |
+| `docs/studies/E3/ficha.md` | 1 | `e3_saeb_proficiencia` | 2026-11-02 17:17 | 2026-12-23 22:56 | sim | sim | não | sim | não | não |
 | `docs/studies/E6/ficha.md` | 1 | `e6_superior_composicao` | 2026-12-19 16:22 | 2026-12-19 16:21 | não | sim | teste | sim | não | não |
 | `docs/studies/E7/ficha.md` | 1 | `e7_escolas_segregacao` | 2026-11-02 17:11 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
 | `docs/studies/EF6/ficha.md` | 1 | `e6_superior_composicao` | 2026-12-19 16:22 | 2026-12-19 19:26 | sim | sim | não | sim | não | não |
@@ -66,7 +66,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/studies/H3.4/ficha.md` | 1 | `h34_riqueza_imobiliaria` | 2026-10-20 21:41 | 2026-12-19 20:30 | sim | sim | não | sim | não | não |
 | `docs/studies/H3/ficha.md` | 1 | `h3_patrimonio_proxy` | 2026-11-02 17:05 | 2026-12-19 19:26 | sim | sim | não | sim | não | não |
 | `docs/studies/H4.2/ficha.md` | 4 | `transicao_informal_formal` | 2026-11-02 13:35 | 2026-12-19 19:26 | sim | sim | não | sim | não | não |
-| `docs/studies/I1/ficha.md` | 1 | `i1_censo_pnadc` | 2026-11-02 17:19 | 2026-11-21 20:44 | sim | sim | não | sim | não | não |
+| `docs/studies/I1/ficha.md` | 1 | `i1_censo_pnadc` | 2026-11-02 17:19 | 2026-12-23 22:56 | sim | sim | não | sim | não | não |
 | `docs/studies/R8.1.1/ficha.md` | 2 | `a2_metricas_hiato` | 2026-11-02 14:17 | 2026-12-19 19:26 | sim | sim | não | sim | 1 de 2 | não |
 | `docs/studies/R8.1.3/ficha.md` | 3 | `a2_metricas_hiato` | 2026-11-02 14:17 | 2026-12-23 00:47 | sim | sim | não | sim | 2 de 3 | não |
 | `docs/studies/R8.1.6/ficha.md` | 7 | `renda` | 2026-11-14 21:29 | 2026-11-25 18:54 | sim | sim | não | não | 5 de 7 | não |
