@@ -2,7 +2,7 @@
 
 <!-- Gerado por `python -m src.auditoria.revisao5_relatorio_final`; não editar à mão. -->
 
-Hub-Racial-Brasil, branch `auditoria/revisao5` (PR #27, 38 commits sobre a main `dfe2f60` quando este relatório foi
+Hub-Racial-Brasil, branch `auditoria/revisao5` (PR #27, 41 commits sobre a main `dfe2f60` quando este relatório foi
 gerado; o merge é do Felipe). Revisão feita entre 22 e 23/12/2026 por Claude Code, a pedido do Felipe, com o roteiro dele (Fases A–F). Os
 números deste relatório saem de `src/auditoria/revisao5_relatorio_final.py`, que os lê dos artefatos da revisão; a
 avaliação é minha. Detalhes: diagnóstico em [`revisao5_diagnostico_2212.md`](revisao5_diagnostico_2212.md),
@@ -67,7 +67,7 @@ apagado.
 ## 4. Testes
 
 - Antes (Fase A, main): 545 passed, 0 skipped. Depois (última rodada completa, local):
-  631 passed. No CI, os golden com microdado pulam (o CI não tem `data/raw`); isso já era assim.
+  634 passed. No CI, os golden com microdado pulam (o CI não tem `data/raw`); isso já era assim.
 - Mutação do README (Fase A): de 355 ocorrências numéricas, 118 quebravam algum teste.
   Hoje: 121 de 326 números (37%) são pegos por teste.
 - Testes novos desta revisão: grafo e ordem do roteiro, item 8 (relatório = comparação), item 9 (relatório = CSV,
