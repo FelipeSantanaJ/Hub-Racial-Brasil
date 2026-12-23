@@ -428,7 +428,10 @@ reimplementação independente R8.1.6, um venv com `requirements-reimpl.txt` (Po
 **Roteiro completo** (ingestão, tabelas, blocos, gráficos, decks e todas as auditorias, na ordem e com as flags):
 `python -m src.reproduzir` lista o plano; `python -m src.reproduzir --executar [--etapas N ...]` roda e para no
 primeiro erro. A ordem é a das fases em que cada passo foi rodado; em dezembro de 2026 o roteiro rodou inteiro num clone limpo, na
-mesma máquina, com os achados e correções em [r25_reproducao](docs/auditoria/r25_reproducao.md). O extrator
+mesma máquina, com os achados e correções em [r25_reproducao](docs/auditoria/r25_reproducao.md). O grafo de
+dependências (estimado pelo código) e a cobertura daquela rodada por camada estão em
+[docs/REPRODUCAO_GRAFO.md](docs/REPRODUCAO_GRAFO.md); ele mostra quatro passos de gráficos que leem arquivos que o
+roteiro só gera depois (usam a versão versionada). `--rastrear` registra o que cada passo grava. O extrator
 confere o nome de cada zip contra `data/raw/pnadc_zips.csv` e, nos 2 de 58 trimestres com SHA-256 registrado, também o
 hash (zip republicado pelo IBGE → falha, salvo `--aceitar-nova-versao`); nos demais, grava o hash no próximo download, e sai com código ≠ 0 se algum trimestre falhar; `python -m src.ingestion.manifest verificar`
 confere `data/raw` contra o MANIFEST. Os comandos principais:
