@@ -32,6 +32,48 @@ ficou fora do plano está em [docs/PROXIMOS_PASSOS.md](docs/PROXIMOS_PASSOS.md).
 ⏳ **Etapas 2 a 6: não iniciadas** como etapas completas; as Ondas 4 a 6 e a Fase R já usam Censo 2022, INEP, POF
 e RAIS em análises pontuais. Ver [docs/PLANO.md](docs/PLANO.md).
 
+## Como ler estes números
+
+*Sumário metodológico de 22/12/2026. Detalhes nas fichas ligadas e em
+[docs/LIMITACOES_E_METODOLOGIA.md](docs/LIMITACOES_E_METODOLOGIA.md).*
+
+- **O que se mede.** A renda habitual do trabalho principal, deflacionada, de pessoas brancas e negras (pretas e pardas)
+  na PNAD Contínua trimestral ([F](docs/studies/F/ficha.md)).
+- **Quem entra.** Por padrão, pessoas ocupadas de dezoito anos ou mais com renda positiva. Com todos os adultos (quem
+  não trabalha entra com zero) ou com a renda domiciliar per capita, o hiato muda de tamanho; cada número diz a sua
+  população ([S1](docs/studies/S1/ficha.md)).
+- **Como o hiato é calculado.** Renda média das pessoas brancas dividida pela das pessoas negras, menos um: quanto a
+  média branca supera a negra, em porcentagem da média negra. Médias ponderadas pelos pesos do IBGE.
+- **O que o intervalo de confiança quer dizer.** O IC95% vem de um procedimento que, em amostras
+  repetidas do mesmo desenho, cobre o valor verdadeiro na grande maioria delas; não é a probabilidade de o valor
+  estar dentro de um intervalo já calculado. Ele mede o erro de amostragem, com estratos e conglomerados da
+  PNAD ([R8.1.1](docs/studies/R8.1.1/ficha.md)). Não mede erro de declaração, renda não informada nem mudança de cor
+  declarada: isso entra nos cenários da Leitura principal ([R8.2.0](docs/studies/R8.2.0/ficha.md)).
+- **Por que não há causalidade.** Os estudos comparam grupos e descrevem associações. Uma diferença que persiste
+  entre pessoas com as mesmas características observáveis não identifica a causa: pode refletir discriminação,
+  qualidade da educação, variáveis omitidas como a origem social, ou erro de medida ([D8](docs/studies/D8/ficha.md)).
+  O único desenho causal, sobre a Lei de Cotas, mede a presença de estudantes negros nas federais (não a renda) e não
+  permite afirmar que ela aumentou nem que não aumentou ([G1](docs/studies/G1/ficha.md)).
+- **O que as decomposições fazem e não fazem.** Elas dividem o hiato entre a parte associada às diferenças de
+  características (instrução, ocupação, lugar…) e a parte que sobra. Associada não quer dizer justificada: várias
+  dessas características podem ser, elas mesmas, resultado das mesmas desigualdades (mediadoras); a sobra não é
+  medida de discriminação nem de sua ausência ([D1](docs/studies/D1/ficha.md)).
+- **Limites da PNAD.** Pesquisa amostral por domicílio, com renda declarada, coleta por telefone na pandemia, mudança
+  de cor declarada ao longo do tempo e pouca amostra para grupos pequenos; por isso não é usada para renda indígena
+  ([R8.2.9](docs/studies/R8.2.9/ficha.md)). Trimestres seguidos repetem domicílios e não são evidências independentes.
+- **Censo × PNAD.** Os microdados públicos do Censo 2022 vêm da amostra do questionário ampliado, muito maior que a PNAD,
+  com outro questionário de renda e detalhamento só por UF; são instrumentos diferentes, e a comparação não diz qual
+  está certo. No
+  Brasil, os dois não diferem de forma detectável no hiato; pelo critério fixado antes, a comparação por UF falhou
+  ([I1](docs/studies/I1/ficha.md)).
+- **O que foi reproduzido.** As estatísticas centrais da série foram recalculadas por uma implementação independente,
+  em outro motor ([R8.1.6](docs/studies/R8.1.6/ficha.md)). O roteiro inteiro rodou num clone limpo, na mesma máquina,
+  e a comparação arquivo a arquivo, com as diferenças achadas e o que foi corrigido, está em
+  [r25_reproducao](docs/auditoria/r25_reproducao.md); outra máquina não foi testada. A ligação de cada número do
+  README à tabela que o gera está em [docs/PROVENIENCIA_README.md](docs/PROVENIENCIA_README.md), onde a maior parte
+  ainda aparece como pendente. Análises que dependem de dados de acesso restrito não foram feitas
+  ([FASE_P2](docs/rumo8/FASE_P2_pedidos_restritos.md)).
+
 ## Leitura principal
 
 *Revista em 06/12/2026 (R2.4).*
@@ -385,7 +427,8 @@ reimplementação independente R8.1.6, um venv com `requirements-reimpl.txt` (Po
 
 **Roteiro completo** (ingestão, tabelas, blocos, gráficos, decks e todas as auditorias, na ordem e com as flags):
 `python -m src.reproduzir` lista o plano; `python -m src.reproduzir --executar [--etapas N ...]` roda e para no
-primeiro erro. A ordem é a das fases em que cada passo foi rodado e não foi verificada de ponta a ponta. O extrator
+primeiro erro. A ordem é a das fases em que cada passo foi rodado; em dezembro de 2026 o roteiro rodou inteiro num clone limpo, na
+mesma máquina, com os achados e correções em [r25_reproducao](docs/auditoria/r25_reproducao.md). O extrator
 confere o nome de cada zip contra `data/raw/pnadc_zips.csv` e, nos 2 de 58 trimestres com SHA-256 registrado, também o
 hash (zip republicado pelo IBGE → falha, salvo `--aceitar-nova-versao`); nos demais, grava o hash no próximo download, e sai com código ≠ 0 se algum trimestre falhar; `python -m src.ingestion.manifest verificar`
 confere `data/raw` contra o MANIFEST. Os comandos principais:
