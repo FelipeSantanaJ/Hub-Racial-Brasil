@@ -53,6 +53,11 @@ CONFERIDOS = {
         "real", "read_csv em graficos_onda2 (ajuste joinpoint da B1); o CSV é gravado por r8_quebra"),
     ("processing.graficos_onda5", "docs/auditoria/r8_f4_g1_contrastes.csv"): (
         "real", "read_csv em graficos_onda5 (figura do G1); o CSV é gravado por r8_f4_g1"),
+    ("processing.graficos_fase1 --modo registro", "data/processed/precisao_graficos.parquet"): (
+        "falso positivo", "no modo registro só anota os domínios; o parquet é lido no modo 'aplicar', que roda "
+        "depois do precisao_graficos desde a reordenação de 23/12/2026"),
+    ("processing.graficos_arvore --modo registro", "data/processed/precisao_graficos.parquet"): (
+        "falso positivo", "mesmo caso do graficos_fase1 --modo registro"),
     ("auditoria.r8_f4_relatorio", "docs/CHANGELOG_METODOLOGICO.md"): (
         "falso positivo", "nome citado numa tabela de texto do relatório, não lido"),
     ("auditoria.r8_f6_relatorio", "docs/studies/INDICE.md"): (
@@ -60,6 +65,14 @@ CONFERIDOS = {
     ("processing.bloco_t", "data/processed/linhas_pobreza_ppc.parquet"): (
         "falso positivo", "bloco_t lê o parquet e o cita na proveniência; o gerador é ingestion.linhas_pobreza_ppc"),
 }
+
+
+def conferencia(passo: str, arquivo: str) -> tuple[str, str]:
+    """Veredito manual de um caso: pelo rótulo completo do passo (módulo e argumentos) ou, senão, pelo módulo."""
+    return CONFERIDOS.get((passo[4:], arquivo)) or CONFERIDOS.get((passo[4:].split()[0], arquivo)) or (
+        "não conferido", "")
+
+
 _CLASSES_R25 = {"igual_bytes": "igual byte a byte", "igual_1e9": "igual a 1e-9", "so_metadado": "só metadado",
                 "DIFERENTE": "diferente"}
 
@@ -352,14 +365,14 @@ def relatorio(ar: list[dict]) -> str:
           f"- **Passos sem gravação identificada**: {len(s['passos_sem_saida'])} de {s['n_passos']} (conferências, "
           "ingestão para `data/raw`, ou saída com nome montado).",
           f"- **Leitura antes da geração** (passo lê arquivo que, pelo código, só um passo posterior grava): "
-          f"{len(s['ordem'])}, dos quais {sum(CONFERIDOS.get((l[4:].split()[0], a), ('',))[0] == 'real' for l, a, _ in s['ordem'])} "
+          f"{len(s['ordem'])}, dos quais {sum(conferencia(l, a)[0] == 'real' for l, a, _ in s['ordem'])} "
           "confirmados na conferência manual. Num caso real, o passo lê a versão versionada do arquivo, não a que o "
           "roteiro vai regerar: uma rodada do zero só fica consistente se o arquivo não mudar. O r25 não teria visto "
           "isso, porque partiu de um clone com os arquivos versionados.", ""]
     if s["ordem"]:
         L += ["| Passo que lê | Arquivo | Primeiro gerador | Conferência manual |", "|---|---|---|---|"]
         for l, a, g in s["ordem"]:
-            v, mot = CONFERIDOS.get((l[4:].split()[0], a), ("não conferido", ""))
+            v, mot = conferencia(l, a)
             L.append(f"| {l} | `{a}` | {g} | **{v}**{': ' + mot if mot else ''} |")
         L.append("")
     if s["varios_geradores"]:

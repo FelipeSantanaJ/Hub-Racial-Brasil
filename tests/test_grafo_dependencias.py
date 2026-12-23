@@ -42,8 +42,26 @@ def test_leitura_na_linha_vence_variavel_usada_depois_em_escrita():
 
 def test_casos_de_ordem_estao_todos_conferidos():
     s = G.resumo(G.arestas())
-    sem = [(l, a) for l, a, _ in s["ordem"] if (l[4:].split()[0], a) not in G.CONFERIDOS]
+    sem = [(l, a) for l, a, _ in s["ordem"] if G.conferencia(l, a)[0] == "não conferido"]
     assert not sem, f"leitura antes da geração sem conferência manual: {sem}"
+
+
+def test_roteiro_nao_le_arquivo_antes_de_gera_lo():
+    """Reordenação de 23/12/2026: nenhum caso real de leitura antes da geração (só falsos positivos conferidos)."""
+    s = G.resumo(G.arestas())
+    reais = [(l, a) for l, a, _ in s["ordem"] if G.conferencia(l, a)[0] != "falso positivo"]
+    assert not reais, f"passo lê arquivo que o roteiro só gera depois: {reais}"
+
+
+def test_graficos_rodam_depois_do_precisao_graficos_e_dos_seus_insumos():
+    ordem = [f"{p.modulo} {' '.join(p.args)}".strip() for e in R.ETAPAS for p in e.passos]
+    prec = ordem.index("processing.precisao_graficos")
+    for m in ("fase1", "arvore", "aprofundamentos"):
+        assert ordem.index(f"processing.graficos_{m} --modo registro") < prec < ordem.index(f"processing.graficos_{m}")
+    for m in ("extremos", "onda1", "onda2", "onda4"):  # chamam definir_modo("aplicar") no main
+        assert prec < ordem.index(f"processing.graficos_{m}")
+    assert ordem.index("auditoria.r8_quebra") < ordem.index("processing.graficos_onda2")
+    assert ordem.index("auditoria.r8_f4_g1") < ordem.index("processing.graficos_onda5")
 
 
 def test_relatorio_nao_declara_reproducao_integral():

@@ -97,17 +97,25 @@ ETAPAS: tuple[Etapa, ...] = (
         P("processing.bloco_g", (), (), "Onda 5: G (Censo da Educação Superior)"),
         P("processing.bloco_integracao", (), (), "Onda 6: Censo 2022, I, H4"),
     )),
+    # Ordem corrigida em 23/12/2026 (revisão 5, item 7; docs/REPRODUCAO_GRAFO.md): antes, os gráficos rodavam antes
+    # dos arquivos que leem (precisao_graficos.parquet, r8_quebra_formas.csv, r8_f4_g1_contrastes.csv) e usavam a
+    # versão versionada. Agora: insumos das figuras → registro dos domínios → precisao_graficos → gráficos ('aplicar').
     Etapa(5, "Gráficos e decks", (
+        P("auditoria.r8_quebra", (), (), "R8.1.3; antes dos gráficos: graficos_onda2 lê r8_quebra_formas.csv"),
+        P("auditoria.r8_f4_g1", (), (), "R8.4.1; antes dos gráficos: graficos_onda5 lê r8_f4_g1_contrastes.csv"),
+        P("processing.graficos_fase1", ("--modo", "registro"), (), "anota os domínios; imagens em pasta temporária"),
+        P("processing.graficos_arvore", ("--modo", "registro"), ()),
+        P("processing.graficos_aprofundamentos", ("--modo", "registro"), ()),
+        P("processing.precisao_graficos", (), (), "lê o registro; gera precisao_graficos.parquet e verificacoes_fase8.md"),
         P("processing.graficos_fase1"), P("processing.graficos_arvore"), P("processing.graficos_extremos"),
         P("processing.graficos_aprofundamentos"), P("processing.graficos_causal_cotas"),
         P("processing.graficos_onda1"), P("processing.graficos_onda2"), P("processing.graficos_onda3"),
         P("processing.graficos_onda4"), P("processing.graficos_onda5"), P("processing.graficos_onda6"),
-        P("processing.precisao_graficos", (), (), "gera verificacoes_fase8.md (IC/asterisco dos gráficos)"),
         P("processing.apresentacao_arvore", (), (), "docs/Datahub_Racial_Brasil_ARVORE.pptx"),
         P("processing.apresentacao_final", ("--publicar",), (), "deck publicado docs/Datahub_Racial_Brasil_Fase1.pptx"),
     )),
     Etapa(6, "Auditoria do Rumo ao 8 (Fases 1–6)", (
-        P("auditoria.r8_quebra", (), (), "R8.1.3"), P("auditoria.r8_registro", (), (), "R8.1.4"),
+        P("auditoria.r8_registro", (), (), "R8.1.4 (o R8.1.3, r8_quebra, roda na etapa 5)"),
         P("auditoria.r8_replicados", ("extrair", "2012", "1", "2019", "4", "2025", "2", "2026", "2"), (),
           "V1028001–200 → pesos_replicados; 2025T2 é da EF1 e da Fase R (r25 A5)"),
         P("auditoria.r8_replicados", ("comparar", "2012", "1", "2019", "4", "2026", "2"), ()),
@@ -124,7 +132,7 @@ ETAPAS: tuple[Etapa, ...] = (
         P("auditoria.r8_f3_pof", (), ()), P("auditoria.r8_f3_saeb", (), ()),
         P("auditoria.r8_f3_icc_inse", (), ()),
         P("auditoria.r8_f3_verif", (), ()), P("auditoria.r8_f3_relatorio"),
-        P("auditoria.r8_f4_g1"), P("auditoria.r8_f4_cs"), P("auditoria.r8_f4_dose"), P("auditoria.r8_f4_g4"),
+        P("auditoria.r8_f4_cs"), P("auditoria.r8_f4_dose"), P("auditoria.r8_f4_g4"),  # r8_f4_g1 roda na etapa 5
         P("auditoria.r8_f4_verif"), P("auditoria.r8_f4_relatorio"),
         P("auditoria.r8_f5_qualidade_raca", (), ()), P("auditoria.r8_f5_tabnet", (), ()),
         *(P(f"auditoria.r8_f5_{e}", (), ()) for e in ("ef1", "ef1_verif", "ef2", "ef2_verif", "ef3",
