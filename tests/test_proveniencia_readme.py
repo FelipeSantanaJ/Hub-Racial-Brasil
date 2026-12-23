@@ -19,7 +19,8 @@ def test_indicadores_separados_no_relatorio():
     k = P.indicadores()
     assert f"| Proveniência identificada (ficha, tabela, chave, gerador, período) | {k['identificados']} |" in t
     assert f"| Pegos por teste automático (mutação) | {k['testados']} |" in t
-    assert "não se somam" in t and "Nenhum número do README foi reproduzido de ponta a ponta" in t
+    assert "não se somam" in t and "| Reproduzidos de ponta a ponta (microdado → tabela → README) |" in t
+    assert "Não é reprodução em outra máquina nem por outra pessoa" in t
 
 
 def test_identificada_nao_e_inventada():

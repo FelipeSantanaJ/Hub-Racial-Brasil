@@ -10,9 +10,9 @@ Os indicadores são **separados** e não se somam.
 | Números no README (fora anos e marcadores) | 326 em 156 linhas | 100% |
 | Proveniência identificada (ficha, tabela, chave, gerador, período) | 20 | 6% |
 | Pegos por teste automático (mutação) | 121 | 37% |
-| Reproduzidos do microdado em ambiente limpo | ver nota | — |
+| Reproduzidos de ponta a ponta (microdado → tabela → README) | 4 | 1% |
 
-Reprodução limpa: faseR_f2: extrato 2026T1–T2 e 72 tabelas de agregacoes_pnadc (2e-13); nada além disso. Nenhum número do README foi reproduzido de ponta a ponta em ambiente limpo.
+Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `9ed97de`, mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: L011, L012. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
 
 Pendente = origem não reconstruída nesta revisão; não quer dizer número errado, quer dizer que o registro ainda não aponta tabela, chave e gerador.
 

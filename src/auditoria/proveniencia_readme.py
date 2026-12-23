@@ -14,7 +14,7 @@ teste pega, pela mutação), teste (funções de teste), situacao, nota.
 
 Dois indicadores, nunca somados: (1) % dos números com proveniência identificada; (2) % dos números que algum teste
 automático pega (mutação: trocar um dígito do número no README faz algum teste do README reprovar). Um terceiro,
-"reproduzido em ambiente limpo a partir do microdado", é relatado à parte (hoje só o recorte da faseR_f2).
+"reproduzido de ponta a ponta" (identificado, testado e com as tabelas iguais na r25), é relatado à parte.
 
 A mutação é lenta (~4 min) e não roda no pytest: `python -m src.auditoria.proveniencia_readme --mutacao` recalcula
 `testados` e `teste`; `python -m src.auditoria.proveniencia_readme` regrava o relatório `docs/PROVENIENCIA_README.md`.
@@ -39,8 +39,13 @@ UNIDADES = {"", "p.p.", "%", "R$", "razão", "contagem", "log-pontos", "desvio-p
 _NUM = re.compile(r"(?<![\w.,])\d[\d.]*(?:,\d+)?")
 _MASCARAS = [r"```.*?```", r"\]\([^)]*\)", r"<!--.*?-->", r"`[^`\n]*`", r"\b\d{1,2}/\d{1,2}/\d{2,4}\b"]  # + datas
 _ANO = re.compile(r"(19|20)\d\d")
-# Reproduzido do microdado em ambiente limpo (faseR_f2, 27/11/2026): só 2026T1–T2 das tabelas de agregacoes_pnadc.
-REPRODUCAO_LIMPA = "faseR_f2: extrato 2026T1–T2 e 72 tabelas de agregacoes_pnadc (2e-13); nada além disso"
+# Reprodução em clone limpo: a r25 (13–15/12/2026) rodou o roteiro inteiro a partir do microdado num clone da main
+# 9ed97de (mesma máquina) e comparou cada arquivo versionado (docs/auditoria/r25_reproducao/comparacao.csv).
+# Até 23/12 este relatório citava só a faseR_f2 (2026T1–T2) e dizia "nada além disso": estava desatualizado desde a
+# r25; corrigido na revisão 5 (relatório final).
+R25_BASE = "9ed97de"
+R25_COMPARACAO = RAIZ / "docs" / "auditoria" / "r25_reproducao" / "comparacao.csv"
+R25_IGUAL = {"igual_bytes", "igual_1e9", "so_metadado"}
 
 
 def _mascara(texto: str) -> list[bool]:
@@ -136,9 +141,31 @@ def indicadores(reg: list[dict] | None = None) -> dict[str, int]:
             "linhas_identificadas": sum(r["situacao"] == "identificada" for r in reg)}
 
 
+def reproduzidos(reg: list[dict] | None = None) -> tuple[int, list[str]]:
+    """Números reproduzidos de ponta a ponta: linha identificada, número pego por teste (o teste compara o README com a
+    tabela) e todas as tabelas da linha iguais na r25 e sem mudança no git desde a base da r25. Precisa do histórico."""
+    import subprocess
+    reg = ler_registro() if reg is None else reg
+    with R25_COMPARACAO.open(encoding="utf-8") as f:
+        classe = {r["arquivo"]: r["classe"] for r in csv.DictReader(f)}
+    n, ids = 0, []
+    for r in reg:
+        if r["situacao"] != "identificada" or not r["testados"]:
+            continue
+        tabs = [t.strip() for t in r["tabela"].split(";") if t.strip()]
+        iguais = all(classe.get(t) in R25_IGUAL for t in tabs)
+        mudou = subprocess.run(["git", "log", "--format=%h", f"{R25_BASE}..HEAD", "--", *tabs], cwd=RAIZ,
+                               capture_output=True, text=True, check=True).stdout.strip()
+        if tabs and iguais and not mudou:
+            n += len(r["testados"].split(" | "))
+            ids.append(r["id"])
+    return n, ids
+
+
 def relatorio() -> str:
     reg = ler_registro()
     k = indicadores(reg)
+    rep, rep_ids = reproduzidos(reg)
     pct = lambda a: f"{100 * a / k['numeros']:.0f}%".replace(".", ",")   # noqa: E731
     L = ["# Proveniência dos números do README", "",
          "<!-- Gerado por `python -m src.auditoria.proveniencia_readme`; não editar à mão. -->", "",
@@ -150,9 +177,13 @@ def relatorio() -> str:
          f"| Proveniência identificada (ficha, tabela, chave, gerador, período) | {k['identificados']} | "
          f"{pct(k['identificados'])} |",
          f"| Pegos por teste automático (mutação) | {k['testados']} | {pct(k['testados'])} |",
-         f"| Reproduzidos do microdado em ambiente limpo | ver nota | — |", "",
-         f"Reprodução limpa: {REPRODUCAO_LIMPA}. Nenhum número do README foi reproduzido de ponta a ponta em ambiente "
-         "limpo.", "",
+         f"| Reproduzidos de ponta a ponta (microdado → tabela → README) | {rep} | {pct(rep)} |", "",
+         f"Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, "
+         f"e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `{R25_BASE}`, "
+         "mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: "
+         f"{', '.join(rep_ids) or 'nenhuma'}. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o "
+         "registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. "
+         "Não é reprodução em outra máquina nem por outra pessoa.", "",
          "Pendente = origem não reconstruída nesta revisão; não quer dizer número errado, quer dizer que o registro "
          "ainda não aponta tabela, chave e gerador.", "",
          "| id | Situação | Números | Testados | Ficha | Tabela |", "|---|---|---|---|---|---|"]
