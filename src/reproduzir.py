@@ -107,6 +107,8 @@ ETAPAS: tuple[Etapa, ...] = (
         P("processing.graficos_arvore", ("--modo", "registro"), ()),
         P("processing.graficos_aprofundamentos", ("--modo", "registro"), ()),
         P("processing.precisao_graficos", (), (), "lê o registro; gera precisao_graficos.parquet e verificacoes_fase8.md"),
+        P("processing.precisao_graficos", ("--so-t3",), (),
+          "T3 e A3 (a rodada completa só grava T1/T2; sem este passo o JSON de testes perde T3/A3; achado de 23/12)"),
         P("processing.graficos_fase1"), P("processing.graficos_arvore"), P("processing.graficos_extremos"),
         P("processing.graficos_aprofundamentos"), P("processing.graficos_causal_cotas"),
         P("processing.graficos_onda1"), P("processing.graficos_onda2"), P("processing.graficos_onda3"),
