@@ -150,7 +150,7 @@ ONDAS = [
         ("onda2_c1_celulas_pct_homem_branco.png", f"Entre ocupados, mulheres negras ganham {O['c1_p1']}% do que ganham homens brancos; entre todos os adultos, {O['c1_p4']}% (C1)."),
         ("onda2_c3_shapley_raca_genero.png", f"Da distância homem branco − mulher negra entre ocupados, ~{O['c3_raca']} se associam a raça e ~{O['c3_genero']} a gênero (Shapley; C3)."),
         ("onda2_c4_penalidade_maternidade.png", f"Mulheres de 25 a 44 anos com filho de 0–5 anos em casa: {O['c4_negra']} p.p. a menos de chance de estar ocupada com renda (negras) e {O['c4_branca']} (brancas), com a mesma idade, escolaridade e região; associação, não efeito (C4)."),
-        ("onda2_c5_trabalho_domestico.png", f"Trabalho doméstico: {O['c5_negra']}% das ocupadas negras, {O['c5_branca']}% das brancas — razão estável desde 2012 (C5)."),
+        ("onda2_c5_trabalho_domestico.png", f"Trabalho doméstico: {O['c5_negra']}% das ocupadas negras, {O['c5_branca']}% das brancas; a razão foi de {O['c5_razao_ini']} em 2012T1 a {O['c5_razao_fim']} em 2026T2 (médias anuais entre {O['c5_razao_min']} e {O['c5_razao_max']}; tendência não testada; C5)."),
      ]),
 ]
 

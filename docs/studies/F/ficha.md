@@ -53,7 +53,7 @@ variável do IBGE, onde está no código e o que foi medido sobre ele.
 - Tratamento já adotado: nos limiares de quantil, o peso empatado é repartido (R9, `pnadc_core.fracao_na_fatia`).
 - **Por que o % em múltiplos de R$ 1.000 dobrou (resolvido em 13/10/2026; `heaping_renda_faixas.parquet`,
   `sensibilidade_populacao.gerar_heaping_faixas`).** Não é mudança de comportamento: dentro de cada faixa NOMINAL fixa,
-  o % múltiplo de R$ 1.000 é estável de 2012 a 2026 (R$ 2.000–4.999: 56% → 48%; R$ 5.000–9.999: 82% → 83%; R$ 10.000+:
+  o % múltiplo de R$ 1.000 não sobe de 2012 a 2026 (R$ 2.000–4.999: 56% → 48%; R$ 5.000–9.999: 82% → 83%; R$ 10.000+:
   95% → 95%), e o % de rendas arredondadas a até 2 algarismos significativos fica entre 81% e 86% (exceto 2016 e 2021,
   ~95%, anos em que o salário mínimo — R$ 880 e R$ 1.100 — tem 2 algarismos). O que mudou foi **onde as rendas
   nominais estão**: em 2012, 18% das pessoas de P1 ganhavam R$ 2.000 ou mais; em 2026, 62% (inflação + crescimento).
