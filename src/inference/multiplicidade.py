@@ -17,6 +17,11 @@ Regra de uso (aprovada pelo Felipe em 13/10/2026):
 
 Método: Benjamini-Hochberg (controle da taxa de falsas descobertas, FDR), via
 `statsmodels.stats.multitest.multipletests(method="fdr_bh")`.
+
+Suposição (revisão 5, A10): o BH garante o FDR com testes independentes ou com dependência positiva (PRDS;
+Benjamini & Yekutieli, 2001, *Annals of Statistics* 29(4)). Comparações da mesma tabela e período dividem UPAs e
+tendem a ser positivamente correlacionadas, o caso coberto; dependência negativa forte não é garantida (aí o BY,
+`method="fdr_by"`, é o conservador). Testado por simulação com correlação 0,5 em tests/test_inferencia_revisao5.py.
 """
 from __future__ import annotations
 
