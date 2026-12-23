@@ -12,12 +12,12 @@ definições exatas estão no início do script. Horas em UTC.
 
 | Indicador | Documentos |
 |---|---|
-| A. atualizado (texto posterior à geração das tabelas) | 49 de 51 (os 5 registros datados de `docs/auditoria/` ficam fora) |
-| B. vinculado (meta descreve o parquet do repositório) | 56 de 56 |
-| C. conferido (teste ou marca de conferência) | 14 de 56 (teste: 6; marca: 8) |
-| D. gerado por código versionado (commit limpo no meta) | 53 de 56 |
-| E. validado por implementação independente, depois da geração | 2 de 56 com todas as tabelas; 12 com parte |
-| F. depende de dados inacessíveis | 0 de 56 |
+| A. atualizado (texto posterior à geração das tabelas) | 50 de 52 (os 6 registros datados de `docs/auditoria/` ficam fora) |
+| B. vinculado (meta descreve o parquet do repositório) | 58 de 58 |
+| C. conferido (teste ou marca de conferência) | 14 de 58 (teste: 6; marca: 8) |
+| D. gerado por código versionado (commit limpo no meta) | 55 de 58 |
+| E. validado por implementação independente, depois da geração | 2 de 58 com todas as tabelas; 12 com parte |
+| F. depende de dados inacessíveis | 0 de 58 |
 
 | Documento | Tabelas | Tabela gerada por último | Gerada em | Texto revisto em | A | B | C | D | E | F |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -33,6 +33,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/auditoria/faseR_f1.md` | 1 | `hiato_racial` | 2026-11-02 12:06 | 2026-12-15 00:07 | n/a (registro datado) | sim | não | sim | todas | não |
 | `docs/auditoria/faseR_f2.md` | 1 | `deflator_ibge` | 2026-09-04 20:02 | 2026-11-27 20:29 | n/a (registro datado) | sim | não | não | não | não |
 | `docs/auditoria/faseR_passo3.md` | 1 | `a4_desigualdade_decomposicao` | 2026-11-02 14:17 | 2026-11-26 20:32 | n/a (registro datado) | sim | não | sim | não | não |
+| `docs/auditoria/r25_reproducao.md` | 3 | `c4_penalidade_maternidade` | 2026-12-15 01:48 | 2026-12-15 16:37 | n/a (registro datado) | sim | não | sim | não | não |
 | `docs/auditoria/rodada1.md` | 10 | `extremos_distribuicao_racial` | 2026-11-25 13:51 | 2026-10-13 02:26 | n/a (registro datado) | sim | não | sim | 2 de 10 | não |
 | `docs/studies/A/ficha.md` | 6 | `a6_dominancia` | 2026-11-02 14:17 | 2026-12-22 16:23 | sim | sim | não | sim | 1 de 6 | não |
 | `docs/studies/B1/ficha.md` | 10 | `b1_degraus_hiato` | 2026-11-02 14:45 | 2026-12-22 16:23 | sim | sim | não | sim | 2 de 10 | não |
@@ -56,6 +57,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/studies/E6/ficha.md` | 1 | `e6_superior_composicao` | 2026-12-19 16:22 | 2026-12-19 16:21 | não | sim | teste | sim | não | não |
 | `docs/studies/E7/ficha.md` | 1 | `e7_escolas_segregacao` | 2026-11-02 17:11 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
 | `docs/studies/EF6/ficha.md` | 1 | `e6_superior_composicao` | 2026-12-19 16:22 | 2026-12-19 19:26 | sim | sim | não | sim | não | não |
+| `docs/studies/F/ficha.md` | 3 | `heaping_renda_faixas` | 2026-11-02 13:39 | 2026-12-23 00:58 | sim | sim | não | sim | não | não |
 | `docs/studies/G1/ficha.md` | 3 | `g1_series_grupos` | 2026-11-15 00:31 | 2026-12-19 19:26 | sim | sim | não | sim | não | não |
 | `docs/studies/H1/ficha.md` | 2 | `h1_corresidencia` | 2026-11-14 21:08 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
 | `docs/studies/H2/ficha.md` | 2 | `h2_mobilidade_quintis` | 2026-11-02 17:00 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
