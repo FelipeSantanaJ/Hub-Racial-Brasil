@@ -146,6 +146,18 @@ def reproduzidos(reg: list[dict] | None = None) -> tuple[int, list[str]]:
     tabela) e todas as tabelas da linha iguais na r25 e sem mudança no git desde a base da r25. Precisa do histórico."""
     import subprocess
     reg = ler_registro() if reg is None else reg
+    tem_historico = subprocess.run(["git", "cat-file", "-e", f"{R25_BASE}^{{commit}}"], cwd=RAIZ,
+                                   capture_output=True).returncode == 0
+    if not tem_historico:
+        # Clone raso (CI): sem a base da r25 não dá para saber se a tabela mudou depois. Usa o valor do relatório
+        # versionado, calculado com histórico; localmente o indicador é sempre recalculado.
+        t = RELATORIO.read_text(encoding="utf-8")
+        m = re.search(r"\| Reproduzidos de ponta a ponta \(microdado → tabela → README\) \| (\d+) \|", t)
+        ids = re.search(r"sem mudança no git desde então\. Linhas: ([^.]*)\.", t)
+        if not (m and ids):
+            raise RuntimeError("sem histórico do git e sem o indicador no relatório versionado")
+        lista = [] if ids.group(1) == "nenhuma" else ids.group(1).split(", ")
+        return int(m.group(1)), lista
     with R25_COMPARACAO.open(encoding="utf-8") as f:
         classe = {r["arquivo"]: r["classe"] for r in csv.DictReader(f)}
     n, ids = 0, []
