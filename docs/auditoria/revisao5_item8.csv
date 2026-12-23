@@ -1,0 +1,14 @@
+alvo,numero,hub,independente,erro_relativo,tolerancia,veredito,fonte_hub,nota
+V1,média Branca 2012T1,3969.152634,3969.152634,0.00e+00,1e-06,reproduz,a2_metricas_hiato,
+V1,média Negra 2012T1,2277.914261,2277.914261,0.00e+00,1e-06,reproduz,a2_metricas_hiato,
+V1,hiato % 2012T1,74.24504082,74.24504082,0.00e+00,1e-06,reproduz,a2_metricas_hiato,
+V1,EP Taylor do hiato % 2012T1,2.367032692,2.367032692,0.00e+00,0.001,reproduz,a2_metricas_hiato,
+V1,média Branca 2026T2,4682.981647,4682.981647,0.00e+00,1e-06,reproduz,a2_metricas_hiato,
+V1,média Negra 2026T2,2826.804726,2826.804726,0.00e+00,1e-06,reproduz,a2_metricas_hiato,
+V1,hiato % 2026T2,65.66342923,65.66342923,0.00e+00,1e-06,reproduz,a2_metricas_hiato,
+V1,EP Taylor do hiato % 2026T2,1.816270359,1.816270359,3.67e-16,0.001,reproduz,a2_metricas_hiato,
+V1,queda D,8.581611586,8.581611586,8.28e-15,1e-06,reproduz,r8_f2_c1_base.json,
+V1b,ep_D (Rao–Wu),3.02566404,2.985127914,1.34e-02,"0,05 (MC)",consistente (Monte Carlo),r8_f2_c1_base.json,independente com B = 2000; Hub com 500 réplicas
+V1b,LI_sem_limites (Rao–Wu),2.651419038,2.730868386,3.00e-02,"0,05 (MC)",consistente (Monte Carlo),r8_f2_c1_base.json,independente com B = 2000; Hub com 500 réplicas
+V1b,LS_sem_limites (Rao–Wu),14.51180413,14.43235479,5.47e-03,"0,05 (MC)",consistente (Monte Carlo),r8_f2_c1_base.json,independente com B = 2000; Hub com 500 réplicas
+V1,ep_D se fosse Taylor (não é o publicado),3.02566404,2.983568632,1.39e-02,"0,05 (MC)",consistente (Monte Carlo),r8_f2_c1_base.json,o IC publicado usa Rao–Wu (R8.2.0 §5); o desenho supôs Taylor por engano
