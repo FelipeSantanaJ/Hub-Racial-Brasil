@@ -5,9 +5,10 @@
   3. Ponteiro pra tabela de crescimento (arquivo à parte)
   4. "Outras análises" — análises complementares NÃO cobertas pela árvore (sem Preta/Parda)
 
-Nos blocos 1-2 o texto (título/subtítulo/legenda/fonte) é CAIXA DE TEXTO e a imagem é
-crua. No bloco 4 as imagens trazem o título rasterizado (regerar as ~35
-como figura crua fica pra uma passada futura) — o slide só acrescenta legenda + fonte.
+Em todos os blocos o texto (título/subtítulo/legenda/fonte) é CAIXA DE TEXTO e a imagem é crua. Nos blocos 0 e 4
+(61 figuras, `figuras_deck.FIGURAS_DECK_EDITAVEIS`) a imagem crua é docs/img/deck/<arquivo> e título, subtítulo, nota
+e fonte vêm de docs/img/deck/textos.json, ambos gravados por `graficos_fase1._salvar` (revisão 5, 22/12/2026, achado
+A1; antes essas 61 traziam título, subtítulo e fonte rasterizados). Figura ausente ou sem texto registrado = erro.
 
 Uso:
     python -m src.processing.apresentacao_final
@@ -183,8 +184,6 @@ def secao_ondas(prs, n):
         A.slide_subdivisor(prs, titulo)
         n += 1
         for arq, legenda in imgs:
-            if not (A.IMG_DIR / arq).exists():
-                continue
             anual = arq.startswith(("onda1_t", "onda2_c3"))
             fonte = FONTE_ONDA4.get(arq, FONTE_ANUAL if anual else None)
             _slide_outra(prs, {"tipo": "outra", "ramo": "—", "sub": titulo, "titulo": "", "subtitulo": nota or "",
@@ -243,8 +242,7 @@ def secao_aprofundamentos(prs, manifesto, n):
 
 def secao_outras(prs, n):
     A.slide_divisor(prs, "Outras análises",
-                    "Análises complementares, fora da árvore. Nesta seção o título fica na própria "
-                    "imagem.")
+                    "Análises complementares, fora da árvore.")
     n += 1
     for titulo, nota, imgs in OUTRAS:
         A.slide_subdivisor(prs, titulo)
@@ -257,28 +255,45 @@ def secao_outras(prs, n):
     return n
 
 
+DECK_DIR = A.IMG_DIR / "deck"
+_TEXTOS: dict | None = None
+
+
+def textos_figuras() -> dict:
+    """docs/img/deck/textos.json (gravado por graficos_fase1._salvar)."""
+    global _TEXTOS
+    if _TEXTOS is None:
+        _TEXTOS = json.loads((DECK_DIR / "textos.json").read_text(encoding="utf-8"))
+    return _TEXTOS
+
+
 def _slide_outra(prs, folha):
-    """Como A.slide_grafico, mas sem caixa de título (a imagem já tem a sua) —
-    imagem maior + legenda + fonte."""
+    """Slide das seções 0 e 4 (revisão 5, A1): título, subtítulo (com a nota da seção e a de supressão), legenda e
+    fonte em caixas de texto; a imagem é a versão crua de docs/img/deck. A fonte é o rodapé da própria figura, que
+    traz a base certa de cada estudo (antes ficava rasterizada na imagem)."""
     from pptx.util import Emu
     from PIL import Image
+    arq = folha["arquivo"]
+    caminho = DECK_DIR / arq
+    t = textos_figuras().get(arq)
+    if not caminho.exists() or t is None:
+        raise FileNotFoundError(f"{arq}: falta {caminho} ou a entrada em textos.json; rode o gerador da figura")
     s = A._slide(prs)
-    if folha["subtitulo"]:
-        A._txt(s, Inches(0.55), Inches(0.3), Inches(12.2), Inches(0.5),
-               folha["subtitulo"], 11.5, A.TINTA_SECUNDARIA)
-    caminho = A.IMG_DIR / folha["arquivo"]
-    if caminho.exists():
-        with Image.open(caminho) as im:
-            prop = im.size[0] / im.size[1]
-        max_w, max_h = Inches(12.4), Inches(5.7)
-        if max_w / prop <= max_h:
-            w, h = max_w, Emu(int(max_w / prop))
-        else:
-            h, w = max_h, Emu(int(max_h * prop))
-        s.shapes.add_picture(str(caminho), Emu(int((A.LARGURA - w) / 2)), Inches(0.95), width=w, height=h)
-    A._txt(s, Inches(0.7), Inches(6.75), Inches(11.9), Inches(0.5),
+    A._txt(s, Inches(0.55), Inches(0.25), Inches(12.2), Inches(0.62), t["titulo"], 19, A.TINTA_PRIMARIA, bold=True)
+    sub = " · ".join(x for x in (t["subtitulo"], t["nota"], folha["subtitulo"]) if x)
+    A._txt(s, Inches(0.55), Inches(0.88), Inches(12.2), Inches(0.62), sub, 10.5, A.TINTA_SECUNDARIA)
+    with Image.open(caminho) as im:
+        prop = im.size[0] / im.size[1]
+    max_w, max_h = Inches(12.4), Inches(5.0)
+    if max_w / prop <= max_h:
+        w, h = max_w, Emu(int(max_w / prop))
+    else:
+        h, w = max_h, Emu(int(max_h * prop))
+    s.shapes.add_picture(str(caminho), Emu(int((A.LARGURA - w) / 2)), Inches(1.58), width=w, height=h)
+    A._txt(s, Inches(0.7), Inches(6.68), Inches(11.9), Inches(0.5),
            folha["legenda"], 11.5, A.TINTA_SECUNDARIA, align=PP_ALIGN.CENTER, italic=True)
-    A._txt(s, Inches(0.55), Inches(7.16), Inches(9.0), Inches(0.3), folha.get("fonte", A.FONTE_PADRAO), 8, A.TINTA_MUTED)
+    A._txt(s, Inches(0.55), Inches(7.12), Inches(12.2), Inches(0.36), folha.get("fonte") or t["rodape"] or A.FONTE_PADRAO,
+           7, A.TINTA_MUTED)
 
 
 def main():

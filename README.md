@@ -332,8 +332,11 @@ slides) é organizado como uma **árvore cruzada** de renda por raça (Branca /
 Negra=Preta+Parda; a renda indígena da PNADC saiu na Fase 8, ver [R8.2.9](docs/studies/R8.2.9/ficha.md)): 11 itens —
 Raça; ×Gênero; ×Faixa Etária; ×Geração; ×Escolaridade; e os cruzamentos até
 Raça×Gênero×[Faixa|Geração]×Escolaridade. Cada folha de renda traz a série histórica (2012-2026); cada folha de hiato
-compara Branca vs. Negra, com teste de Welch. **Cada imagem aparece em exatamente um slide**, e
-título, subtítulo, legenda e fonte são caixas de texto editáveis — só o gráfico é imagem.
+compara Branca vs. Negra, com teste de Welch. **Cada imagem aparece em exatamente um slide**, e em todos os slides com
+gráfico o título, o subtítulo, a legenda e a fonte são caixas de texto editáveis; na imagem ficam o gráfico, os eixos, os
+rótulos dos dados e a legenda das séries. Nas 61 figuras da leitura principal e de "Outras análises", o deck usa uma
+versão sem título (`docs/img/deck/`, com os textos em `textos.json`); o README mostra a versão com título, gerada pelo
+mesmo código (conferido por `tests/test_deck_editavel.py`; até 22/12/2026 essas 61 traziam título e fonte na imagem).
 Depois da árvore: topo 10% / base 10% / quartis com limiares em 3 escopos (Brasil inteiro /
 dentro de cada gênero / dentro de raça×gênero), um ponteiro para a tabela de crescimento da
 renda ([docs/tabela_crescimento_renda.xlsx](docs/tabela_crescimento_renda.xlsx), 181
