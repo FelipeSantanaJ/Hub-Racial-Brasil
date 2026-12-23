@@ -42,7 +42,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/studies/B6/ficha.md` | 2 | `b6_projecao_condicional` | 2026-11-02 14:45 | 2026-12-22 18:37 | sim | sim | não | sim | não | não |
 | `docs/studies/C1/ficha.md` | 4 | `c1_quantis_celulas` | 2026-12-15 01:46 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
 | `docs/studies/C3/ficha.md` | 3 | `c123_racaxsexo_domiciliar_anual` | 2026-12-15 01:46 | 2026-12-19 15:10 | sim | sim | não | sim | não | não |
-| `docs/studies/C5/ficha.md` | 2 | `c5_tendencia` | 2026-12-15 01:51 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
+| `docs/studies/C5/ficha.md` | 2 | `c5_tendencia` | 2026-12-15 01:51 | 2026-12-23 00:58 | sim | sim | marca | sim | não | não |
 | `docs/studies/D1/ficha.md` | 8 | `d1_extensiva_p1` | 2026-11-02 16:18 | 2026-12-22 16:23 | sim | sim | não | sim | não | não |
 | `docs/studies/D2/ficha.md` | 4 | `d2_sobrequalificacao` | 2026-12-15 00:05 | 2026-12-19 23:01 | sim | sim | não | sim | não | não |
 | `docs/studies/D3/ficha.md` | 3 | `d3_segregacao_200perm` | 2026-12-22 21:21 | 2026-12-22 21:14 | não | sim | teste | sim | não | não |
