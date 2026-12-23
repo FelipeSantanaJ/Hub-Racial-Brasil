@@ -2,7 +2,7 @@
 
 <!-- Gerado por `python -m src.auditoria.revisao5_relatorio_final`; não editar à mão. -->
 
-Hub-Racial-Brasil, branch `auditoria/revisao5` (PR #27, 36 commits sobre a main `dfe2f60` quando este relatório foi
+Hub-Racial-Brasil, branch `auditoria/revisao5` (PR #27, 38 commits sobre a main `dfe2f60` quando este relatório foi
 gerado; o merge é do Felipe). Revisão feita entre 22 e 23/12/2026 por Claude Code, a pedido do Felipe, com o roteiro dele (Fases A–F). Os
 números deste relatório saem de `src/auditoria/revisao5_relatorio_final.py`, que os lê dos artefatos da revisão; a
 avaliação é minha. Detalhes: diagnóstico em [`revisao5_diagnostico_2212.md`](revisao5_diagnostico_2212.md),
@@ -112,7 +112,7 @@ não têm proveniência inventada.
   arquivos iguais (bytes, 1e-9 ou só metadado) e 88 diferentes, 88 deles com motivo
   anotado em `r25_reproducao/comparacao.csv` (sorteio não determinístico, dois parquets desatualizados, relatórios
   regerados); os dois primeiros foram corrigidos em 14–15/12.
-- Grafo estático (191 passos, 1452 arquivos): 1047 arquivos sem gerador
+- Grafo estático (191 passos, 1453 arquivos): 1048 arquivos sem gerador
   identificado no código (nome montado em tempo de execução, documento escrito à mão). É aproximação declarada.
 - Etapa 5 (gráficos e decks) rodada de novo em 23/12 com a ordem corrigida: igual aos versionados dentro de 1e-9.
 - Comparação entre versões (item 9): 0 mudanças de número sem registro; 20
