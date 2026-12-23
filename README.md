@@ -131,7 +131,7 @@ mudança não é detectada (razão 2025/2012 de 0,99 a 1,17; [T4](docs/studies/T
 
 ![Hiato no tempo](docs/img/onda2_b1_rampa_hiato.png)
 
-O hiato caiu cerca de 12 p.p. (de ~75% no fim de 2020 para ~63% no fim de 2021). A mudança de composição observada
+O hiato caiu cerca de 12 p.p. (de ~75% no fim de 2020 para ~63% no fim de 2021; 2020T4 a 2021T4). A mudança de composição observada
 (sexo, idade, instrução e região de quem trabalha) corresponde a ~18% da queda de 2020T3 a 2021T4, com IC de −16% a 36%; acompanhando
 as mesmas pessoas entre visitas, a queda aparece bem menor, mas esse caminho é afetado por quem volta a responder e
 não confirma nem refuta a queda ([R8.2.3](docs/studies/R8.2.3/ficha.md)). A mudança de patamar resiste

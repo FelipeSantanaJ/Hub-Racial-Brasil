@@ -204,6 +204,12 @@ global).
 
 ## 11. Afirmações permitidas
 
+> **Redação vigente (revisão 5, 22/12/2026; só apontador, nenhum texto apagado).** A primeira frase abaixo ("~10 p.p.",
+> "queda gradual", "estável") e os adendos F1, R2.1 e D80 ficam como registro. A redação vigente é a da ficha
+> [B1](../B1/ficha.md) §11 ("Redação vigente", aprovada pelo Felipe em 17/12/2026): "~12 p.p." de 2020T4 a 2021T4
+> (`queda_2021_q4q4`), mudança de patamar com data mais provável em 2021T2, forma não distinguível, sem tendência
+> detectada antes e depois de 2021.
+
 - "O hiato de renda entre pessoas brancas e negras ocupadas caiu cerca de 10 p.p. ao longo de 2021 (de ~75% no fim de 2020
   para ~64% no fim de 2021), numa queda gradual de cerca de um ano, não num salto de um trimestre. De 2012 a 2020 ficou
   estável; depois de 2021 não há tendência detectada (o dado não detectaria mudanças menores que ~1 p.p. por ano)."
