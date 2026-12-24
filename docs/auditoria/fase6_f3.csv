@@ -63,6 +63,39 @@ bloco,alvo,estudo,item,linha,hub,independente,diferenca,tolerancia,veredito,read
 2,A11,VI2,"L2: IC 95% da razão, inferior (bootstrap da população)",,2.031501454494418,2.0314486161597474,2.6e-05,rel ≤ 0.001,reproduz,,,
 2,A11,VI2,"L3: IC 95% da razão, inferior (bootstrap da população)",,1.938093825372816,1.9380574205981183,1.88e-05,rel ≤ 0.001,reproduz,,,
 2,A11,VI2,"regra: IC inferior > 1 em cada nível, no principal e nos dois limites, sem nível suprimido",L202,1.0,1.0,0,igual,reproduz,,,
+4,A5,SA3,A1 % Negra,L181,6.66895506777494,6.668955067774942,2.66e-16,rel ≤ 1e-06,reproduz,7,7,igual
+4,A5,SA3,A1 % Branca,L181,4.66589099509453,4.665890995094531,1.9e-16,rel ≤ 1e-06,reproduz,5,5,igual
+4,A5,SA3,A1 Δ_b (p.p.),,2.00306407268041,2.00306407268041,0,rel ≤ 1e-06,reproduz,,,
+4,A5,SA3,A1 Δ_p idade × sexo × UF (p.p.),,1.91989906882337,1.9198990688233695,2.31e-16,rel ≤ 1e-06,reproduz,,,
+4,A5,SA3,A1 R = Δ_p ÷ Δ_b,,0.9584811065250888,0.9584811065250884,3.47e-16,rel ≤ 1e-06,reproduz,,,
+4,A5,SA3,A1 EP de Δ_b,,0.24628168844711001,0.2462816884471172,2.92e-14,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,A1 EP de Δ_p,,0.2755278471559,0.27552784715590356,1.29e-14,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,A1 EP de R,,0.0702861927105203,0.07028619271052035,5.92e-16,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,A1 EMD (p.p.),,0.6895887276519199,0.6895887276519282,1.21e-14,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,"A1 q (BH, 3)",,4.819558653381177e-12,4.81955865338123e-12,1.09e-14,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,A1 saída da regra,,1.0,1.0,0,igual,reproduz,,,
+4,A5,SA3,A2 % Negra,,73.85025492100135,73.85025492100128,9.62e-16,rel ≤ 1e-06,reproduz,,,
+4,A5,SA3,A2 % Branca,,79.33742747548104,79.337427475481,5.37e-16,rel ≤ 1e-06,reproduz,,,
+4,A5,SA3,A2 Δ_b (p.p.),L184,-5.48717255447969,-5.487172554479713,4.21e-15,rel ≤ 1e-06,reproduz,"5,5","5,5",igual
+4,A5,SA3,A2 Δ_p idade × sexo × UF (p.p.),L184,-1.8900017805837201,-1.8900017805837162,2.11e-15,rel ≤ 1e-06,reproduz,"1,9","1,9",igual
+4,A5,SA3,A2 R = Δ_p ÷ Δ_b,,0.3444400120132438,0.34444001201324054,9.51e-15,rel ≤ 1e-06,reproduz,,,
+4,A5,SA3,A2 EP de Δ_b,,0.34053941425015,0.34053941425015877,2.58e-14,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,A2 EP de Δ_p,,0.33603104824963,0.33603104824963376,1.12e-14,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,A2 EP de R,,0.0442471876820874,0.04424718768208737,6.27e-16,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,A2 EMD (p.p.),,0.95351035990044,0.9535103599004445,4.77e-15,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,"A2 q (BH, 3)",,1.860616100959976e-08,1.8606161009603087e-08,1.79e-13,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,A2 saída da regra,,2.0,2.0,0,igual,reproduz,,,
+4,A5,SA3,A3 % Negra,L182,18.584795795985478,18.584795795985478,0,rel ≤ 1e-06,reproduz,19,19,igual
+4,A5,SA3,A3 % Branca,L182,37.137156620096604,37.13715662009659,3.83e-16,rel ≤ 1e-06,reproduz,37,37,igual
+4,A5,SA3,A3 Δ_b (p.p.),,-18.55236082411112,-18.552360824111112,3.83e-16,rel ≤ 1e-06,reproduz,,,
+4,A5,SA3,A3 Δ_p idade × sexo × UF (p.p.),L183,-13.85320937962419,-13.853209379624188,1.28e-16,rel ≤ 1e-06,reproduz,14,14,igual
+4,A5,SA3,A3 R = Δ_p ÷ Δ_b,,0.7467087079084948,0.7467087079084949,1.49e-16,rel ≤ 1e-06,reproduz,,,
+4,A5,SA3,A3 EP de Δ_b,,0.55589969751798,0.555899697517987,1.26e-14,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,A3 EP de Δ_p,,0.48080016880445,0.4808001688044532,6.7e-15,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,A3 EP de R,,0.0139992721668344,0.013999272166834458,4.09e-15,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,A3 EMD (p.p.),,1.55651915305036,1.5565191530503637,2.43e-15,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,"A3 q (BH, 3)",,4.4457505660910975e-182,4.4457505660910654e-182,7.22e-15,rel ≤ 0.001,reproduz,,,
+4,A5,SA3,A3 saída da regra,,1.0,1.0,0,igual,reproduz,,,
 1,diag,VI1,"peso da indeterminada, universo das taxas (2ª leitura posterior)",,24.89759806009765,24.89759806009765,0,rel ≤ 1e-06,reproduz,,,
 1,diag,SA2,"7+ consultas 2024, bruta, mães com idade conhecida (2ª leitura posterior)",,8.34179959228854,8.341799592288538,2.13e-16,rel ≤ 1e-06,reproduz,,,
 1,diag,SA2,"7+ consultas 2015, bruta, mães com idade conhecida (2ª leitura posterior)",,17.79733000558285,17.797330005582864,7.98e-16,rel ≤ 1e-06,reproduz,,,

@@ -2,13 +2,14 @@
 
 <!-- Gerado por `python -m src.auditoria.fase6_f3_comparar`; não editar à mão. -->
 
-Desenho, regras de independência, tolerâncias e leituras fixadas antes de rodar: [fase6_f3_desenho.md](fase6_f3_desenho.md) (§2, §5 e §10). Blocos feitos até aqui: 1 e 1b (DATASUS e população); 2 (Censo 2022). Os blocos 3 (PNADC Visita 1), 4 (PNS) e 5 (POF) ainda não foram feitos.
+Desenho, regras de independência, tolerâncias e leituras fixadas antes de rodar: [fase6_f3_desenho.md](fase6_f3_desenho.md) (§2, §5 e §10). Blocos feitos até aqui: 1 e 1b (DATASUS e população); 2 (Censo 2022); 4 (PNS 2019). Os blocos 3 (PNADC Visita 1) e 5 (POF) ainda não foram feitos.
 
 ## Resumo
 
 - Bloco 1: **35 de 38** itens dentro da tolerância; o texto do README sai igual em **35 de 35** números. Os 3 de fora têm causa achada: as fichas não fixam o universo (seção Divergências); nas segundas leituras, acrescentadas depois da comparação, 3 de 3 reproduzem.
 - Bloco 2: **26 de 26** itens dentro da tolerância; o texto do README sai igual em **19 de 19** números, sem segunda leitura.
-- Cobertura das 31 linhas do README dos estudos SA0, VI0, SA1, SA2, VI1, VI2, HB0 e HB2: 69 números; 54 conferidos aqui, 14 constantes do texto (15, 29, 1, 2, 7, 95, 100; leitura 11 do bloco 1 e leitura 1 do bloco 2; o 7 entrou depois da 1ª rodada do bloco 1) e 1 do HB0 na PNADC, que fica no bloco 3. Nenhum número sem destino.
+- Bloco 4: **33 de 33** itens dentro da tolerância; o texto do README sai igual em **7 de 7** números, sem segunda leitura.
+- Cobertura das 35 linhas do README dos estudos SA0, VI0, SA1, SA2, VI1, VI2, HB0, HB2 e SA3: 77 números; 61 conferidos aqui, 15 constantes do texto (15, 29, 1, 2, 7, 12, 95, 100; leitura 11 do bloco 1, leitura 1 do bloco 2 e leitura 8 do bloco 4; o 7 entrou depois da 1ª rodada do bloco 1) e 1 do HB0 na PNADC, que fica no bloco 3. Nenhum número sem destino.
 - Nenhum resultado do Hub foi mudado.
 
 ## Entrada
@@ -18,6 +19,7 @@ Desenho, regras de independência, tolerâncias e leituras fixadas antes de roda
 - UFs fora pela regra dos 10% (calculadas aqui, leitura 4), recortes usados: materno 2022: 12.0 14.0 32.0; materno 2024: 11.0; sinasc_mae 2015: 12.0 23.0 52.0 53.0; sinasc_mae 2022: 23.0; sinasc_mae 2023: 23.0; sinasc_mae 2024: 23.0; todas 2022: 32.0; y35 2022: 21.0; y35 2024: 22.0. Conferem com as fichas (ES fora em todas as causas em 2022; MA e PI no Y35).
 - Censo 2022: 27 de 27 zips de microdados e o zip dos agregados por setor (Características do Domicílio, Parte 2) com SHA-256 igual ao `data/raw/MANIFEST.md`: sim; CSV lido por código próprio (`fase6_f3_censo.py`). Setores nos agregados: 458.772; valores não numéricos: X (sigilo, trocado por 1 e por 2, leitura 5).
 - VI2 por escolaridade: óbitos do SIM 15–29 (2022–2024) gravados pelo script do bloco 1 (63.499, igual ao `obitos_validos_cor_conhecida` da VI2) e população do Censo por escolaridade; IC pela variância de Poisson dos óbitos mais um bootstrap de Poisson por domicílio, 200 réplicas, semente própria (leitura 8); por isso o IC é comparado com a tolerância analítica.
+- PNS 2019: zip dos microdados e do dicionário com SHA-256 igual ao MANIFEST: sim; posições do `input_PNS_2019.sas` lidas por código próprio (`fase6_f3_pns.py`); 293.726 linhas; válidas: A1 88.531, A2 e A3 207.845 (iguais às da §10 da SA3); nenhum estrato de UPA única. A saída da regra é comparada como código (1 persiste, 2 acompanha a composição, 3 sem diferença bruta, 4 indeterminado).
 
 ## Itens
 
@@ -87,6 +89,39 @@ Desenho, regras de independência, tolerâncias e leituras fixadas antes de roda
 | 2 | A11 | VI2 | L2: IC 95% da razão, inferior (bootstrap da população) |  | 2,031501 | 2,031449 | 2.6e-05 | rel ≤ 0.001 | reproduz |  |  |
 | 2 | A11 | VI2 | L3: IC 95% da razão, inferior (bootstrap da população) |  | 1,938094 | 1,938057 | 1.88e-05 | rel ≤ 0.001 | reproduz |  |  |
 | 2 | A11 | VI2 | regra: IC inferior > 1 em cada nível, no principal e nos dois limites, sem nível suprimido | L202 | 1,000000 | 1,000000 | 0 | igual | reproduz |  |  |
+| 4 | A5 | SA3 | A1 % Negra | L181 | 6,668955 | 6,668955 | 2.66e-16 | rel ≤ 1e-06 | reproduz | 7 | igual |
+| 4 | A5 | SA3 | A1 % Branca | L181 | 4,665891 | 4,665891 | 1.9e-16 | rel ≤ 1e-06 | reproduz | 5 | igual |
+| 4 | A5 | SA3 | A1 Δ_b (p.p.) |  | 2,003064 | 2,003064 | 0 | rel ≤ 1e-06 | reproduz |  |  |
+| 4 | A5 | SA3 | A1 Δ_p idade × sexo × UF (p.p.) |  | 1,919899 | 1,919899 | 2.31e-16 | rel ≤ 1e-06 | reproduz |  |  |
+| 4 | A5 | SA3 | A1 R = Δ_p ÷ Δ_b |  | 0,958481 | 0,958481 | 3.47e-16 | rel ≤ 1e-06 | reproduz |  |  |
+| 4 | A5 | SA3 | A1 EP de Δ_b |  | 0,246282 | 0,246282 | 2.92e-14 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A1 EP de Δ_p |  | 0,275528 | 0,275528 | 1.29e-14 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A1 EP de R |  | 0,070286 | 0,070286 | 5.92e-16 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A1 EMD (p.p.) |  | 0,689589 | 0,689589 | 1.21e-14 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A1 q (BH, 3) |  | 0,000000 | 0,000000 | 1.09e-14 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A1 saída da regra |  | 1,000000 | 1,000000 | 0 | igual | reproduz |  |  |
+| 4 | A5 | SA3 | A2 % Negra |  | 73,850255 | 73,850255 | 9.62e-16 | rel ≤ 1e-06 | reproduz |  |  |
+| 4 | A5 | SA3 | A2 % Branca |  | 79,337427 | 79,337427 | 5.37e-16 | rel ≤ 1e-06 | reproduz |  |  |
+| 4 | A5 | SA3 | A2 Δ_b (p.p.) | L184 | -5,487173 | -5,487173 | 4.21e-15 | rel ≤ 1e-06 | reproduz | 5,5 | igual |
+| 4 | A5 | SA3 | A2 Δ_p idade × sexo × UF (p.p.) | L184 | -1,890002 | -1,890002 | 2.11e-15 | rel ≤ 1e-06 | reproduz | 1,9 | igual |
+| 4 | A5 | SA3 | A2 R = Δ_p ÷ Δ_b |  | 0,344440 | 0,344440 | 9.51e-15 | rel ≤ 1e-06 | reproduz |  |  |
+| 4 | A5 | SA3 | A2 EP de Δ_b |  | 0,340539 | 0,340539 | 2.58e-14 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A2 EP de Δ_p |  | 0,336031 | 0,336031 | 1.12e-14 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A2 EP de R |  | 0,044247 | 0,044247 | 6.27e-16 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A2 EMD (p.p.) |  | 0,953510 | 0,953510 | 4.77e-15 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A2 q (BH, 3) |  | 0,000000 | 0,000000 | 1.79e-13 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A2 saída da regra |  | 2,000000 | 2,000000 | 0 | igual | reproduz |  |  |
+| 4 | A5 | SA3 | A3 % Negra | L182 | 18,584796 | 18,584796 | 0 | rel ≤ 1e-06 | reproduz | 19 | igual |
+| 4 | A5 | SA3 | A3 % Branca | L182 | 37,137157 | 37,137157 | 3.83e-16 | rel ≤ 1e-06 | reproduz | 37 | igual |
+| 4 | A5 | SA3 | A3 Δ_b (p.p.) |  | -18,552361 | -18,552361 | 3.83e-16 | rel ≤ 1e-06 | reproduz |  |  |
+| 4 | A5 | SA3 | A3 Δ_p idade × sexo × UF (p.p.) | L183 | -13,853209 | -13,853209 | 1.28e-16 | rel ≤ 1e-06 | reproduz | 14 | igual |
+| 4 | A5 | SA3 | A3 R = Δ_p ÷ Δ_b |  | 0,746709 | 0,746709 | 1.49e-16 | rel ≤ 1e-06 | reproduz |  |  |
+| 4 | A5 | SA3 | A3 EP de Δ_b |  | 0,555900 | 0,555900 | 1.26e-14 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A3 EP de Δ_p |  | 0,480800 | 0,480800 | 6.7e-15 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A3 EP de R |  | 0,013999 | 0,013999 | 4.09e-15 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A3 EMD (p.p.) |  | 1,556519 | 1,556519 | 2.43e-15 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A3 q (BH, 3) |  | 0,000000 | 0,000000 | 7.22e-15 | rel ≤ 0.001 | reproduz |  |  |
+| 4 | A5 | SA3 | A3 saída da regra |  | 1,000000 | 1,000000 | 0 | igual | reproduz |  |  |
 | 1 | diag | VI1 | peso da indeterminada, universo das taxas (2ª leitura posterior) |  | 24,897598 | 24,897598 | 0 | rel ≤ 1e-06 | reproduz |  |  |
 | 1 | diag | SA2 | 7+ consultas 2024, bruta, mães com idade conhecida (2ª leitura posterior) |  | 8,341800 | 8,341800 | 2.13e-16 | rel ≤ 1e-06 | reproduz |  |  |
 | 1 | diag | SA2 | 7+ consultas 2015, bruta, mães com idade conhecida (2ª leitura posterior) |  | 17,797330 | 17,797330 | 7.98e-16 | rel ≤ 1e-06 | reproduz |  |  |
@@ -109,4 +144,4 @@ Valores na unidade do cálculo independente (proporções em %, razões como raz
 
 - Os números das fichas que não estão no README (EPs não citados, séries, sensibilidades), como no §7 do desenho.
 - A reprodução é independente de código, não de pessoa: quem escreveu este cálculo também executou a Fase 6.
-- Os blocos 3 a 5. A frase do README sobre reprodução independente só muda com aprovação, depois de todos.
+- Os blocos 3 e 5. A frase do README sobre reprodução independente só muda com aprovação, depois de todos.
