@@ -87,6 +87,8 @@ L081,pais com a mesma escolaridade e renda reduz em cerca de 40% a parte do hiat
 L082,"Com dados do INEP e da POF: no 9º ano, estudantes negros têm proficiência 0,4 desvio-padrão abaixo dos brancos no SAEB,","9 | 0,4",,,,,,,,,,,,pendente,
 L083,"superior com cor declarada, a proporção dos negros que entram em Medicina é cerca da metade da dos brancos (0,8% ×","0,8",,,,,,,,,,,,pendente,
 L084,"1,6% em 2023, razão 0,50, Medicina pela CINE 0912; pelo nome do curso, que inclui Biomedicina, a razão é 0,68;","1,6 | 0,50 | 0912 | 0,68",,,,,,,,,,"0,50 | 0912 | 0,68",tests/test_readme_faseR.py::test_d82_frases_alinhadas_as_fichas,pendente,
+L161,6–14 anos e a frequência aos 15–17 de quem está entre o fundamental e o médio são praticamente iguais entre brancos e,6 | 14 | 15 | 17,docs/studies/EF1/ficha.md,,,,,,,,,,,pendente,faixas etárias das frases aprovadas da EF1 e da EF8 (§11)
+L162,"completo aos 25–29 anos, o ingresso no superior entre quem terminou o médio é o elo de maior peso; no hiato de renda,",25 | 29,docs/studies/EF8/ficha.md,,,,,,,,,,,pendente,faixa etária da frase aprovada da EF8 (§11)
 L085,"### Censo 2022, riqueza e trabalho (Onda 6)",6,,,,,,,,,,,,pendente,
 L086,"No Brasil, o Censo 2022 e a PNAD Contínua ficam a 3,3 p.p. uma da outra no hiato de renda do trabalho entre brancos e","3,3",,,,,,,,,,,,pendente,
 L087,"negros (sem diferença detectada; menor diferença detectável ≈ 6,5 p.p.); entre quem ganha até R$ 50 mil, a distância","6,5 | 50",,,,,,,,,,,,pendente,

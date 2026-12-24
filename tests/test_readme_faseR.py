@@ -440,3 +440,5 @@ def test_revisao5_textos_ressalvas_das_fichas():
     # S1.3: sem sensibilidade ao piso e ao teto; R8.2.9: ordem dos ajustes
     assert "não foi feito teste de sensibilidade a eles" in rn
     assert "na ordem inversa a PNAD passaria no critério" in rn
+    # trilha EF: etapas não se somam (EF8 §12)
+    assert "as etapas **não se somam**" in rn and "o funil explica" not in rn.lower()

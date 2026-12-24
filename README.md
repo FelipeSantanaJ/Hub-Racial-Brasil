@@ -291,6 +291,16 @@ onde moram ([E7](docs/studies/E7/ficha.md)); e, com a mesma renda, pessoas negra
 
 ![Patrimônio com a mesma renda](docs/img/onda4_h3_patrimonio_condicional.png)
 
+**Trilha educacional ([EF1](docs/studies/EF1/ficha.md) a [EF8](docs/studies/EF8/ficha.md)).** O acesso à escola aos
+6–14 anos e a frequência aos 15–17 de quem está entre o fundamental e o médio são praticamente iguais entre brancos e
+negros; a diferença aparece na conclusão e no ingresso, e em cada transição observada, do fundamental à conclusão do
+superior, a proporção de quem passa é maior entre brancos ([EF1](docs/studies/EF1/ficha.md)). Na diferença de superior
+completo aos 25–29 anos, o ingresso no superior entre quem terminou o médio é o elo de maior peso; no hiato de renda,
+a educação básica pesa tanto ou mais, em log ([EF8](docs/studies/EF8/ficha.md), [EF7](docs/studies/EF7/ficha.md)).
+Cada etapa é medida entre quem chegou a ela, em escalas diferentes: as etapas **não se somam** nem formam uma só
+porcentagem. Nenhum elo tem evidência quase-causal, e cada um para num limite do dado, não no fim da explicação; o mapa
+completo, com a classe da evidência, o ponto de parada e o dado que faltaria em cada elo, está na
+[EF8](docs/studies/EF8/ficha.md).
 
 ### Censo 2022, riqueza e trabalho (Onda 6)
 

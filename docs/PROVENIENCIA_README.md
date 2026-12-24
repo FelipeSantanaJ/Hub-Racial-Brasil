@@ -7,7 +7,7 @@ Os indicadores são **separados** e não se somam.
 
 | Indicador | Números | % |
 |---|---|---|
-| Números no README (fora anos e marcadores) | 341 em 163 linhas | 100% |
+| Números no README (fora anos e marcadores) | 347 em 165 linhas | 100% |
 | Proveniência identificada (ficha, tabela, chave, gerador, período) | 30 | 9% |
 | Pegos por teste automático (mutação) | 134 | 39% |
 | Reproduzidos de ponta a ponta (microdado → tabela → README) | 8 | 2% |
@@ -106,6 +106,8 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L082 | pendente | 9 | 0,4 | — | — | — |
 | L083 | pendente | 0,8 | — | — | — |
 | L084 | pendente | 1,6 | 0,50 | 0912 | 0,68 | 0,50 | 0912 | 0,68 | — | — |
+| L161 | pendente | 6 | 14 | 15 | 17 | — | docs/studies/EF1/ficha.md | — |
+| L162 | pendente | 25 | 29 | — | docs/studies/EF8/ficha.md | — |
 | L085 | pendente | 6 | — | — | — |
 | L086 | pendente | 3,3 | — | — | — |
 | L087 | pendente | 6,5 | 50 | — | — | — |
