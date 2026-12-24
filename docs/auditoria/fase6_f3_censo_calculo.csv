@@ -1,0 +1,72 @@
+bloco,chave,valor
+info,censo zips de microdados com SHA-256 igual ao MANIFEST,27 de 27
+info,censo dom_resp_ign,906
+info,censo p0760_fora,0
+info,censo dom_sem_resp,0
+ponto,HB0 censo pct cor ignorada ou imputada BR,0.015605926819862524
+ponto,HB0 censo pct domicilios com morador de outro grupo BR,25.295498126250695
+ponto,HB2 amostra i2 N,58.8498728243737
+ponto,HB2 amostra i2 B,72.7250692462776
+info,HB2 amostra i2 em branco (fora),0
+ponto,HB2 amostra i6 N,13.928021110552846
+ponto,HB2 amostra i6 B,6.997480559334741
+info,HB2 amostra i6 em branco (fora),0
+ponto,HB2 amostra i7 N,69.87999503540594
+ponto,HB2 amostra i7 B,72.92520406243088
+info,HB2 amostra i7 em branco (fora),0
+ponto,HB2 amostra I2 W (dentro / delta),0.28093460176862006
+info,HB2 amostra I2 entre / delta,0.7190653982313807
+info,HB2 amostra I2 identidade entre + dentro - delta,-1.1102230246251565e-16
+info,HB2 amostra celulas / com um so grupo,185 / 2
+info,agregados Parte 2 SHA-256 igual ao MANIFEST,1
+info,agregados Parte 2 setores,458772
+info,agregados Parte 2 valores nao numericos,X
+ponto,HB2 universo I2 X=1 entre municipios / delta,0.7695705300916189
+info,HB2 universo I2 X=1 pN,0.5859903998081546
+info,HB2 universo I2 X=1 pB,0.7266428148428847
+ponto,HB2 universo I2 X=2 entre municipios / delta,0.7578749058318299
+info,HB2 universo I2 X=2 pN,0.580382421725727
+info,HB2 universo I2 X=2 pB,0.7213879643313271
+info,VI2 celulas sem conhecido (repartidas no Brasil),0
+info,VI2 populacao 15-29 N / B,26967440 / 17771284
+ponto,VI2 principal L1 razao,2.632510987303969
+ponto,VI2 principal L1 taxa N,225.22761832875455
+ponto,VI2 principal L1 taxa B,85.55619308522495
+info,VI2 principal L1 IC inferior,2.553821577814684
+info,VI2 principal L1 obitos N / B,32518.1 / 5090.0
+ponto,VI2 principal L2 razao,2.0934353713856395
+ponto,VI2 principal L2 taxa N,35.48935885956146
+ponto,VI2 principal L2 taxa B,16.952689031938515
+info,VI2 principal L2 IC inferior,2.0314486161597474
+info,VI2 principal L2 obitos N / B,19493.6 / 5521.9
+ponto,VI2 principal L3 razao,2.2241289810622304
+ponto,VI2 principal L3 taxa N,4.8129212820055205
+ponto,VI2 principal L3 taxa B,2.163957811343701
+info,VI2 principal L3 IC inferior,1.9380574205981183
+info,VI2 principal L3 obitos N / B,555.2 / 320.1
+info,VI2 limite L1 L1 razao,2.417555914463013
+info,VI2 limite L1 L1 taxa N,243.3663475434129
+info,VI2 limite L1 L1 taxa B,100.6662745988522
+info,VI2 limite L1 L1 IC inferior,2.350182064150022
+info,VI2 limite L1 L2 razao,2.1525168329557864
+info,VI2 limite L1 L2 taxa N,30.854903099407576
+info,VI2 limite L1 L2 taxa B,14.334337658599553
+info,VI2 limite L1 L2 IC inferior,2.083560824313994
+info,VI2 limite L1 L3 razao,2.255616123453694
+info,VI2 limite L1 L3 taxa N,4.1780963692663695
+info,VI2 limite L1 L3 taxa B,1.8523082566323668
+info,VI2 limite L1 L3 IC inferior,1.944513564057083
+info,VI2 limite L3 L1 razao,2.665100621460551
+info,VI2 limite L3 L1 taxa N,194.64043881563566
+info,VI2 limite L3 L1 taxa B,73.03305445516995
+info,VI2 limite L3 L1 IC inferior,2.579375528188285
+info,VI2 limite L3 L2 razao,2.1525168329557864
+info,VI2 limite L3 L2 taxa N,30.854903099407576
+info,VI2 limite L3 L2 taxa B,14.334337658599553
+info,VI2 limite L3 L2 IC inferior,2.083560824313994
+info,VI2 limite L3 L3 razao,5.02533088322508
+info,VI2 limite L3 L3 taxa N,65.15923321115207
+info,VI2 limite L3 L3 taxa B,12.966157796426566
+info,VI2 limite L3 L3 IC inferior,4.7778627689602295
+decisao,VI2 regra acima de 1 em cada nivel (principal e os dois limites),1
+ponto,VI2 bruta 15-29 razao,3.1687841320828287

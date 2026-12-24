@@ -1,0 +1,36 @@
+bloco,chave,valor
+info,Dados_20230713.zip SHA-256 igual ao MANIFEST,1
+info,Documentacao_20230713.zip SHA-256 igual ao MANIFEST,1
+info,Programas_de_Leitura_20230713.zip SHA-256 igual ao MANIFEST,1
+info,programa SAS no zip de leitura,nenhum (posições só do dicionário)
+info,POF domicilios,57920
+info,POF domicilios com mais de uma UC,112
+info,POF domicilios sem referencia na UC 1,0
+info,POF domicilios com referencia Amarela,301
+info,POF propria ja paga com valor > 0,39573
+info,POF populacao B / N,15310 / 23794
+info,POF celula de referencia (UF|situacao) e celulas,35|1 / 54
+info,POF PPML iteracoes,8
+info,"POF estratos de UPA unica (contribuicao zero, leitura 13)",1
+ponto,HB3 m_B,997.8924221375038
+ponto,HB3 m_N,544.6561261462714
+ponto,HB3 m_c,670.7488754791459
+ponto,HB3 razao m_B/m_N,1.832151286350376
+ponto,HB3 G_a,0.6054908427279838
+ponto,HB3 R_a,0.34391961657013026
+ponto,HB3 G_g,0.5369206614720383
+ponto,HB3 R_g,0.22823990362167115
+analitico,HB3 EP G_a,0.026802343456595087
+analitico,HB3 EP R_a,0.02510840478455247
+analitico,HB3 EP G_g,0.01644896944266464
+analitico,HB3 EP R_g,0.01712113682975742
+analitico,HB3 IC R_a inferior,0.29470804748315427
+analitico,HB3 IC R_a superior,0.39313118565710625
+analitico,HB3 EMD R_a,0.07030353339674691
+analitico,HB3 p_BH R_a,5.091427128103716e-10
+decisao,HB3 saida R_a,a maior parte acompanha as condições e a localização
+analitico,HB3 IC R_g inferior,0.19468309206096432
+analitico,HB3 IC R_g superior,0.26179671518237796
+analitico,HB3 EMD R_g,0.047939183123320774
+analitico,HB3 p_BH R_g,1.9561109484449644e-56
+decisao,HB3 saida R_g,a maior parte acompanha as condições e a localização

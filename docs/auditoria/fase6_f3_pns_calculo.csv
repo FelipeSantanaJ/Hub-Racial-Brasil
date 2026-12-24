@@ -1,0 +1,70 @@
+bloco,chave,valor
+info,PNS_2019_20220525.zip SHA-256 igual ao MANIFEST,1
+info,Dicionario_e_input_20220530.zip SHA-256 igual ao MANIFEST,1
+info,PNS 2019 linhas no arquivo,293726
+info,SA3 A1 fora do universo valido (resposta 9 ou vazia),0
+info,SA3 A1 estratos fora (sem N ou sem B),0
+info,SA3 A1 estratos de UPA unica,0
+info,SA3 A1 linhas validas,88531
+info,SA3 A2 fora do universo valido (resposta 9 ou vazia),0
+info,SA3 A2 estratos fora (sem N ou sem B),0
+info,SA3 A2 estratos de UPA unica,0
+info,SA3 A2 linhas validas,207845
+info,SA3 A3 fora do universo valido (resposta 9 ou vazia),0
+info,SA3 A3 estratos fora (sem N ou sem B),0
+info,SA3 A3 estratos de UPA unica,0
+info,SA3 A3 linhas validas,207845
+ponto,SA3 A1 p_N,6.668955067774942
+ponto,SA3 A1 p_B,4.665890995094531
+ponto,SA3 A1 delta_b,2.00306407268041
+ponto,SA3 A1 delta_p,1.9198990688233695
+ponto,SA3 A1 R,0.9584811065250884
+analitico,SA3 A1 ep_delta_b,0.2462816884471172
+analitico,SA3 A1 ep_delta_p,0.27552784715590356
+analitico,SA3 A1 ep_R,0.07028619271052035
+analitico,SA3 A1 delta_b_li,1.5203608332723457
+analitico,SA3 A1 delta_b_ls,2.485767312088474
+analitico,SA3 A1 delta_p_li,1.3798744116599417
+analitico,SA3 A1 delta_p_ls,2.459923725986797
+analitico,SA3 A1 R_li,0.8207227002020269
+analitico,SA3 A1 R_ls,1.09623951284815
+analitico,SA3 A1 emd,0.6895887276519282
+analitico,SA3 A1 p,3.213039102254153e-12
+analitico,SA3 A1 q,4.81955865338123e-12
+decisao,SA3 A1 saida,persiste
+ponto,SA3 A2 p_N,73.85025492100128
+ponto,SA3 A2 p_B,79.337427475481
+ponto,SA3 A2 delta_b,-5.487172554479713
+ponto,SA3 A2 delta_p,-1.8900017805837162
+ponto,SA3 A2 R,0.34444001201324054
+analitico,SA3 A2 ep_delta_b,0.34053941425015877
+analitico,SA3 A2 ep_delta_p,0.33603104824963376
+analitico,SA3 A2 ep_R,0.04424718768208737
+analitico,SA3 A2 delta_b_li,-6.154617541726391
+analitico,SA3 A2 delta_b_ls,-4.819727567233036
+analitico,SA3 A2 delta_p_li,-2.5486105328402395
+analitico,SA3 A2 delta_p_ls,-1.231393028327193
+analitico,SA3 A2 R_li,0.25771711773916495
+analitico,SA3 A2 R_ls,0.43116290628731613
+analitico,SA3 A2 emd,0.9535103599004445
+analitico,SA3 A2 p,1.8606161009603087e-08
+analitico,SA3 A2 q,1.8606161009603087e-08
+decisao,SA3 A2 saida,acompanha a composição
+ponto,SA3 A3 p_N,18.584795795985478
+ponto,SA3 A3 p_B,37.13715662009659
+ponto,SA3 A3 delta_b,-18.552360824111112
+ponto,SA3 A3 delta_p,-13.853209379624188
+ponto,SA3 A3 R,0.7467087079084949
+analitico,SA3 A3 ep_delta_b,0.555899697517987
+analitico,SA3 A3 ep_delta_p,0.4808001688044532
+analitico,SA3 A3 ep_R,0.013999272166834458
+analitico,SA3 A3 delta_b_li,-19.641904210263075
+analitico,SA3 A3 delta_b_ls,-17.462817437959146
+analitico,SA3 A3 delta_p_li,-14.795560394241694
+analitico,SA3 A3 delta_p_ls,-12.91085836500668
+analitico,SA3 A3 R_li,0.7192706386517254
+analitico,SA3 A3 R_ls,0.7741467771652644
+analitico,SA3 A3 emd,1.5565191530503637
+analitico,SA3 A3 p,1.4819168553636886e-182
+analitico,SA3 A3 q,4.4457505660910654e-182
+decisao,SA3 A3 saida,persiste

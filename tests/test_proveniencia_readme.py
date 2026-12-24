@@ -27,14 +27,18 @@ def test_readme_coerente_com_reproduzidos():
     """O README fala dos reproduzidos sem número (um número ali entraria na própria contagem) e aponta para o
     relatório; a frase tem de bater com o indicador calculado. Até 23/12 o README dizia 'nenhum' com 4 reproduzidos."""
     t = P.README.read_text(encoding="utf-8")
-    n, _ = P.reproduzidos()
+    n, ids = P.reproduzidos()
     pct = n / P.indicadores()["numeros"]
     assert "nenhum foi reproduzido" not in t.lower() or n == 0
     if n == 0:
         assert "nenhum foi reproduzido de ponta a ponta" in t
     else:
-        assert pct < 0.10, "o README diz 'pequena parte': rever a frase"
-        assert t.count("pequena parte") >= 2 and "reproduzida de ponta a ponta" in t
+        # 24/12/2026: com a seção da fase 6 passou de 4 para 87 de 409; "pequena parte" virou "minoria"
+        assert pct < 0.5, "o README diz 'minoria': rever a frase"
+        assert t.count("só uma minoria") >= 2 and "reproduzida de ponta a ponta" in t
+        n_f6 = sum(len(r["testados"].split(" | ")) for r in P.ler_registro()
+                   if r["id"] in ids and r["nota"].startswith("seção Saúde, moradia e violência"))
+        assert n_f6 > n / 2, "o README diz que a maior parte é da seção de saúde, moradia e violência"
 
 
 def test_identificada_nao_e_inventada():
@@ -86,6 +90,8 @@ def test_periodo_das_identificadas_no_formato():
     o formato anual entrou na revisão 5, Fase B (24/12/2026)."""
     for r in P.ler_registro():
         if r["situacao"] == "identificada":
+            # trimestre da PNADC; ano ou intervalo de anos para fontes anuais (Censo, SIM, SINASC, PNS, POF;
+            # seção da fase 6, 24/12/2026)
             assert re.fullmatch(r"20\d\d(T[1-4])?(–20\d\d(T[1-4])?)?", r["periodo"]), r["id"]
 
 

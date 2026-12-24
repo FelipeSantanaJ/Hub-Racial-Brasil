@@ -419,6 +419,22 @@ def test_relatorio_d80_regenera_igual():
     assert d80.relatorio() == d80.RELATORIO.read_text(encoding="utf-8")
 
 
+def test_secao_saude_moradia_violencia_igual_as_fichas():
+    """24/12/2026: a seção da Fase 6 é copiada por script da §11 aprovada de cada ficha (SA, HB, VI)."""
+    from src.auditoria import readme_fase6 as f6
+    assert README == f6.aplicar(README), "rode python -m src.auditoria.readme_fase6"
+    rn = " ".join(README.split())
+    # 24/12/2026: ressalva trocada com aprovação do Felipe, depois da F3; contagens lidas de fase6_f3.csv
+    c = f6.contagens_f3()
+    assert f"chega aos mesmos valores em {c['reproduz']} de {c['itens']} itens conferidos" in rn
+    assert f"e os {c['texto_igual']} números do texto que não são constantes saem iguais" in rn
+    assert f"Os {c['fora']} itens de fora são do DATASUS e têm causa achada" in rn
+    assert "A independência é de código, não de pessoa" in rn
+    assert "não substitui o revisor humano nem a reprodução em outra máquina" in rn
+    assert "ainda **não** passaram por reprodução independente" not in rn
+    assert "foram refeitos por um segundo cálculo, sem o código do Hub, mas ainda não por outra pessoa" in rn
+
+
 def test_revisao5_textos_ressalvas_das_fichas():
     """Revisão 5, textos (24/12/2026): ressalvas das fichas no README, com os números das tabelas versionadas."""
     rn = " ".join(README.split())

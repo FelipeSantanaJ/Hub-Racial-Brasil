@@ -151,7 +151,7 @@ ETAPAS: tuple[Etapa, ...] = (
     Etapa(7, "Fase 8 (publicação) e registros", (
         P("auditoria.r8_f8_c5_t4", ("--classificar",)), P("auditoria.r8_f8_c5_t4"),
         P("auditoria.r8_f8_c5_t3", (), (), "", sem_m=True),
-        P("auditoria.r8_f8_status"), P("auditoria.r8_f8_decisoes"), P("auditoria.r8_f8_changelog"),
+        P("auditoria.r8_f8_status"), P("auditoria.readme_fase6"), P("auditoria.r8_f8_decisoes"), P("auditoria.r8_f8_changelog"),
         P("auditoria.checagem_parquets"), P("auditoria.inventario_parquets"),
     )),
     Etapa(8, "Fase R e Roteiro 2", (
@@ -196,6 +196,21 @@ ETAPAS: tuple[Etapa, ...] = (
           "baixar antes os 8 zips, o dicionário e os deflatores para data/raw/faseC_pnadc)", sem_m=True),
         P("auditoria.revisao5_faseC_comparar", (), (), "revisão 5, Fase C: compara com o Hub "
           "(docs/auditoria/revisao5_faseC.md)"),
+        P("auditoria.fase6_f3_dbc", (), ("venv_datasus",), "fase 6, F3, bloco 1: confere SHA-256 e descomprime os "
+          ".dbc (só pyreaddbc)", sem_m=True),
+        P("auditoria.fase6_f3_datasus", (), (), "fase 6, F3, bloco 1: segundo cálculo (DBF próprio, SIDRA 9606 pela "
+          "API; sem src)", sem_m=True),
+        P("auditoria.fase6_f3_censo", (), (), "fase 6, F3, bloco 2: segundo cálculo do Censo 2022 (HB0, HB2, VI2 "
+          "por escolaridade; zips de microdados e agregados Parte 2; sem src)", sem_m=True),
+        P("auditoria.fase6_f3_pns", (), (), "fase 6, F3, bloco 4: segundo cálculo da SA3 (PNS 2019; posições do "
+          "input .sas, linearização própria; sem src)", sem_m=True),
+        P("auditoria.fase6_f3_pof", (), (), "fase 6, F3, bloco 5: segundo cálculo da HB3 (POF 2017-18; posições do "
+          "dicionário do IBGE, PPML e OLS próprios; sem src)", sem_m=True),
+        P("auditoria.fase6_f3_visita1_baixar", (), ("curl",), "fase 6, F3, bloco 3: baixa os 8 zips da PNADC Visita 1 "
+          "(~1,4 GiB) e grava nome, tamanho e SHA-256", sem_m=True),
+        P("auditoria.fase6_f3_visita1", (), (), "fase 6, F3, bloco 3: segundo cálculo da HB0 (PNADC) e da HB1 (esgoto "
+          "2025); sem src", sem_m=True),
+        P("auditoria.fase6_f3_comparar", (), (), "fase 6, F3: compara com o Hub (docs/auditoria/fase6_f3.md)"),
     )),
     Etapa(9, "IR1 — PNADC × IRPF (topo corrigido)", (
         P("ingestion.receita_irpf", (), ("curl",), "planilhas de centis e Grandes Números, AC 2017–2024"),

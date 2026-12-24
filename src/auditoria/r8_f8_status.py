@@ -27,7 +27,7 @@ DECISOES = {
 
 PREFIXOS = ("R8.", "EF", "SA", "HB", "VI")
 FASE = {"R8.1": 1, "R8.2": 2, "R8.3": 3, "R8.4": 4, "EF": 5, "SA": 6, "HB": 6, "VI": 6}
-SEM_CONTEUDO = ("SA", "HB", "VI")  # Fase 6: "nada vira conteúdo" (21/11/2026)
+SEM_CONTEUDO = ("SA", "HB", "VI")  # Fase 6: "nada vira conteúdo" (21/11/2026); no README desde 24/12/2026
 BLOQUEADAS = {
     "R8.4.9": "**Bloqueado (por poder)** — EMD pior caso 1,43 > 1 (§10)",
 }
@@ -39,7 +39,10 @@ CABECALHOS = {
               "em Python)",
 }
 RELACIONA = {"R8.4.6": ["G1"], "R8.4.7": ["G1"]}
-NOTA_F6 = "não vira conteúdo até decisão do Felipe (aprovação da Fase 6, 21/11/2026)"
+NOTA_F6 = ("sem conteúdo de 21/11/2026 (aprovação da Fase 6: \"nada vira conteúdo\") a 24/12/2026, quando entrou no README, "
+           "seção \"Saúde, moradia e violência\" (decisão do Felipe: \"faça todos os estudos. siga suas sugestões\"); "
+           "SA0, HB0 e VI0 só como nota de método; com reprodução independente de código (F3, 24/12/2026); "
+           "sem revisor humano")
 
 
 def _fase(fid: str) -> int:
@@ -83,7 +86,7 @@ def estado(fid: str, texto: str) -> tuple[str, str]:
         idx += " (exploratória)"
     if fid.startswith(SEM_CONTEUDO):
         cab += f"; {NOTA_F6}"
-        idx += " · sem conteúdo"
+        idx += " · no README (24/12/2026)"
     return cab, idx
 
 
@@ -121,7 +124,7 @@ def secao(linhas: list[str]) -> str:
         "Fichas pré-registradas no plano [`docs/rumo8/`](../rumo8/LEIA-ME.md). As `R8.*` refazem ou auditam estudos da "
         "tabela acima (coluna \"Relaciona-se a\"); o estado desses estudos não muda por elas — o que muda é o texto "
         "permitido, na §11 de cada ficha. EF = trilha educacional (Fase 5); SA, HB, VI = saúde, habitação e "
-        f"violência (Fase 6). \"Sem conteúdo\": {NOTA_F6}.",
+        f"violência (Fase 6): {NOTA_F6}.",
         "",
         "Gerado por `src/auditoria/r8_f8_status.py` (não editar à mão).",
         "",

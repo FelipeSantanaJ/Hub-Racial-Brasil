@@ -1,0 +1,305 @@
+bloco,chave,valor
+info,sim 2022 registros,1544266
+info,sim 2022 registros = _downloads,1
+info,sim 2022 ano de DTOBITO diferente,0
+info,sim 2023 registros,1465610
+info,sim 2023 registros = _downloads,1
+info,sim 2023 ano de DTOBITO diferente,0
+info,sim 2024 registros,1532015
+info,sim 2024 registros = _downloads,1
+info,sim 2024 ano de DTOBITO diferente,0
+info,sinasc 2015 registros,3017668
+info,sinasc 2015 registros = _downloads,1
+info,sinasc 2015 ano de DTNASC diferente,0
+info,sinasc 2022 registros,2561922
+info,sinasc 2022 registros = _downloads,1
+info,sinasc 2022 ano de DTNASC diferente,0
+info,sinasc 2023 registros,2537576
+info,sinasc 2023 registros = _downloads,1
+info,sinasc 2023 ano de DTNASC diferente,0
+info,sinasc 2024 registros,2389325
+info,sinasc 2024 registros = _downloads,1
+info,sinasc 2024 ano de DTNASC diferente,0
+info,sidra_consulta,feita
+info,sidra_linhas,7056
+info,sidra_iguais_ao_guardado,1
+info,sidra_valores_diferentes,0
+ponto,SA0 completude sim todas 2022 BR,1.8665825706193104
+ponto,SA0 completude sim menor1 2022 BR,6.079300616920358
+ponto,SA0 completude sim materno 2022 BR,1.6812865497076022
+ponto,SA0 completude sim circulatorias 2022 BR,1.6813526792185007
+ponto,SA0 completude sim neoplasias 2022 BR,1.7794425615448612
+ponto,SA0 completude sim externas 2022 BR,1.4266566412762758
+ponto,SA0 completude sim infecciosas 2022 BR,2.0576631259484066
+ponto,SA0 completude sim respiratorias 2022 BR,1.8265151386072824
+ponto,SA0 completude sim endocrinas 2022 BR,1.8659221449046792
+ponto,SA0 completude sim mal definidas 2022 BR,2.3463321912418125
+ponto,SA0 completude sim hom 2022 BR,1.4415307375724538
+ponto,SA0 completude sim hom15_29 2022 BR,0.9840797760671798
+ponto,SA0 completude sim y35 2022 BR,0.9799118079372856
+ponto,SA0 completude sim ind 2022 BR,1.8090516963883345
+ponto,SA0 completude sinasc mae 2022 BR,2.5959416406900755
+ponto,SA0 completude sinasc rn 2022 BR,2.1972175577554665
+info,UFs fora circulatorias 2022,32.0
+info,UFs fora circulatorias 2023,nenhuma
+info,UFs fora circulatorias 2024,nenhuma
+info,UFs fora endocrinas 2022,32.0
+info,UFs fora endocrinas 2023,nenhuma
+info,UFs fora endocrinas 2024,nenhuma
+info,UFs fora externas 2022,nenhuma
+info,UFs fora externas 2023,nenhuma
+info,UFs fora externas 2024,nenhuma
+info,UFs fora hom 2022,nenhuma
+info,UFs fora hom 2023,nenhuma
+info,UFs fora hom 2024,nenhuma
+info,UFs fora hom15_29 2022,nenhuma
+info,UFs fora hom15_29 2023,nenhuma
+info,UFs fora hom15_29 2024,nenhuma
+info,UFs fora ind 2022,nenhuma
+info,UFs fora ind 2023,32.0 53.0
+info,UFs fora ind 2024,nenhuma
+info,UFs fora infecciosas 2022,32.0
+info,UFs fora infecciosas 2023,nenhuma
+info,UFs fora infecciosas 2024,nenhuma
+info,UFs fora mal definidas 2022,32.0
+info,UFs fora mal definidas 2023,32.0
+info,UFs fora mal definidas 2024,nenhuma
+info,UFs fora materno 2022,12.0 14.0 32.0
+info,UFs fora materno 2023,nenhuma
+info,UFs fora materno 2024,11.0
+info,UFs fora menor1 2022,12.0 14.0 16.0 17.0 21.0 22.0 24.0 25.0 29.0 32.0 52.0 53.0
+info,UFs fora menor1 2023,14.0 21.0 22.0 23.0 24.0 27.0 29.0 32.0 52.0
+info,UFs fora menor1 2024,14.0 16.0 17.0 21.0 22.0 24.0 32.0 52.0
+info,UFs fora neoplasias 2022,32.0
+info,UFs fora neoplasias 2023,32.0
+info,UFs fora neoplasias 2024,nenhuma
+info,UFs fora respiratorias 2022,32.0
+info,UFs fora respiratorias 2023,nenhuma
+info,UFs fora respiratorias 2024,nenhuma
+info,UFs fora sinasc_mae 2015,12.0 23.0 52.0 53.0
+info,UFs fora sinasc_mae 2022,23.0
+info,UFs fora sinasc_mae 2023,23.0
+info,UFs fora sinasc_mae 2024,23.0
+info,UFs fora sinasc_rn 2015,12.0 23.0 52.0 53.0
+info,UFs fora sinasc_rn 2022,23.0
+info,UFs fora sinasc_rn 2023,23.0
+info,UFs fora sinasc_rn 2024,nenhuma
+info,UFs fora todas 2022,32.0
+info,UFs fora todas 2023,32.0
+info,UFs fora todas 2024,nenhuma
+info,UFs fora y35 2022,21.0
+info,UFs fora y35 2023,nenhuma
+info,UFs fora y35 2024,22.0
+ponto,SA0 maximo grupos de causa e nascidos vivos 2022,2.5959416406900755
+ponto,VI1 peso indeterminada 2022 BR,25.076684640470116
+info,VI1 peso indeterminada 2022 BR (2a leitura posterior: universo das taxas),24.89759806009765
+ponto,SA1 externas R_as estratos_fora,0
+ponto,SA1 externas R_as TPa,80.82289786927939
+ponto,SA1 externas R_as TPb,61.94606725316617
+ponto,SA1 externas R_as R,1.3047300894658231
+ponto,SA1 externas R_as ep_lnR,0.005376808774572167
+ponto,SA1 externas R_as li,1.2910525808836772
+ponto,SA1 externas R_as ls,1.3185524986072374
+ponto,SA1 externas R_as Da,91318.0
+ponto,SA1 externas R_as Db,57143.0
+ponto,SA1 externas R_asu estratos_fora,0
+ponto,SA1 externas R_asu TPa,74.62401618010246
+ponto,SA1 externas R_asu TPb,58.857625790506866
+ponto,SA1 externas R_asu R,1.2678733669229747
+ponto,SA1 externas R_asu ep_lnR,0.005806454772187736
+ponto,SA1 externas R_asu li,1.2535262007089791
+ponto,SA1 externas R_asu ls,1.282384742850541
+ponto,SA1 externas R_asu Da,91318.0
+ponto,SA1 externas R_asu Db,57143.0
+ponto,SA1 externas Parda R_as R,1.4371398613468527
+ponto,SA1 externas Preta R_as R,0.7808232335607918
+ponto,SA1 todas R_as estratos_fora,0
+ponto,SA1 todas R_as TPa,723.5203350601033
+ponto,SA1 todas R_as TPb,759.4057546161878
+ponto,SA1 todas R_as R,0.9527453942270673
+ponto,SA1 todas R_as ep_lnR,0.0016611620268544933
+ponto,SA1 todas R_as li,0.9496484731070333
+ponto,SA1 todas R_as ls,0.9558524147898901
+ponto,SA1 todas R_as Da,698842.0
+ponto,SA1 todas R_as Db,775575.0
+ponto,SA1 todas R_asu estratos_fora,0
+ponto,SA1 todas R_asu TPa,693.282396598686
+ponto,SA1 todas R_asu TPb,732.1451376427136
+ponto,SA1 todas R_asu R,0.9469193483014121
+ponto,SA1 todas R_asu ep_lnR,0.0018201475522562867
+ponto,SA1 todas R_asu li,0.9435473041558243
+ponto,SA1 todas R_asu ls,0.9503034434397478
+ponto,SA1 todas R_asu Da,698842.0
+ponto,SA1 todas R_asu Db,775575.0
+ponto,SA1 todas Parda R_as R,0.9793522419631028
+ponto,SA1 todas Preta R_as R,0.8464279453624404
+info,SA1 por UF todas 11 R_as,0.9361099283392492
+info,SA1 por UF todas 11 publica,1
+info,SA1 por UF todas 12 R_as,1.1074384089238716
+info,SA1 por UF todas 12 publica,1
+info,SA1 por UF todas 13 R_as,1.2802588121873757
+info,SA1 por UF todas 13 publica,1
+info,SA1 por UF todas 14 R_as,1.0904847436694998
+info,SA1 por UF todas 14 publica,1
+info,SA1 por UF todas 15 R_as,1.1944196796549367
+info,SA1 por UF todas 15 publica,1
+info,SA1 por UF todas 16 R_as,1.0055897733840529
+info,SA1 por UF todas 16 publica,1
+info,SA1 por UF todas 17 R_as,1.1146949842783762
+info,SA1 por UF todas 17 publica,1
+info,SA1 por UF todas 21 R_as,1.2430779607704248
+info,SA1 por UF todas 21 publica,1
+info,SA1 por UF todas 22 R_as,1.190170391699276
+info,SA1 por UF todas 22 publica,1
+info,SA1 por UF todas 23 R_as,1.3891912612501927
+info,SA1 por UF todas 23 publica,1
+info,SA1 por UF todas 24 R_as,1.0601154659271494
+info,SA1 por UF todas 24 publica,1
+info,SA1 por UF todas 25 R_as,1.6393080363378856
+info,SA1 por UF todas 25 publica,1
+info,SA1 por UF todas 26 R_as,1.2502518260114353
+info,SA1 por UF todas 26 publica,1
+info,SA1 por UF todas 27 R_as,1.656491828122163
+info,SA1 por UF todas 27 publica,1
+info,SA1 por UF todas 28 R_as,1.1396611680421924
+info,SA1 por UF todas 28 publica,1
+info,SA1 por UF todas 29 R_as,1.23635512835703
+info,SA1 por UF todas 29 publica,1
+info,SA1 por UF todas 31 R_as,0.9127766055518889
+info,SA1 por UF todas 31 publica,1
+info,SA1 por UF todas 32 R_as,1.047027166818917
+info,SA1 por UF todas 32 publica,0
+info,SA1 por UF todas 33 R_as,0.9650560038368042
+info,SA1 por UF todas 33 publica,1
+info,SA1 por UF todas 35 R_as,0.7977594901471049
+info,SA1 por UF todas 35 publica,1
+info,SA1 por UF todas 41 R_as,0.6744787603540641
+info,SA1 por UF todas 41 publica,1
+info,SA1 por UF todas 42 R_as,0.5378652590982781
+info,SA1 por UF todas 42 publica,1
+info,SA1 por UF todas 43 R_as,0.7076949107073401
+info,SA1 por UF todas 43 publica,1
+info,SA1 por UF todas 50 R_as,1.003737206668762
+info,SA1 por UF todas 50 publica,1
+info,SA1 por UF todas 51 R_as,0.9790049054835199
+info,SA1 por UF todas 51 publica,1
+info,SA1 por UF todas 52 R_as,0.9688821223861939
+info,SA1 por UF todas 52 publica,1
+info,SA1 por UF todas 53 R_as,0.9872885206670214
+info,SA1 por UF todas 53 publica,1
+ponto,SA1 por UF todas minimo publicavel,0.5378652590982781
+ponto,SA1 por UF todas maximo publicavel,1.656491828122163
+decisao,SA1 regra Sul e Sudeste abaixo de 1 e Nordeste acima,1
+info,SA1 por UF publicaveis Sul+Sudeste / Nordeste,6 / 9
+ponto,SA2 prenatal 7+ 2015 p_N,60.4568249766877
+ponto,SA2 prenatal 7+ 2015 p_B,78.25423247447893
+ponto,SA2 prenatal 7+ 2015 bruta (B-N),17.797407497791227
+info,SA2 prenatal 7+ 2015 p_N (2a leitura posterior: idade da mae conhecida),60.45690246889606
+info,SA2 prenatal 7+ 2015 bruta (B-N) (2a leitura posterior: idade da mae conhecida),17.797330005582864
+info,SA2 prenatal 7+ 2015 denominador N com idade da mae ignorada,2
+info,SA2 prenatal 7+ 2015 denominador B com idade da mae ignorada,0
+info,SA2 prenatal 7+ 2015 denominador N,1560335
+info,SA2 prenatal 7+ 2015 numerador N,943329
+info,SA2 prenatal 7+ 2015 denominador B,1014064
+info,SA2 prenatal 7+ 2015 numerador B,793548
+ponto,SA2 prenatal 1tri 2015 p_N,73.81921372741002
+ponto,SA2 prenatal 1tri 2015 p_B,84.97997161426468
+ponto,SA2 prenatal 1tri 2015 bruta (B-N),11.160757886854668
+info,SA2 prenatal 1tri 2015 p_N (2a leitura posterior: idade da mae conhecida),73.81931173011398
+info,SA2 prenatal 1tri 2015 bruta (B-N) (2a leitura posterior: idade da mae conhecida),11.160659884150704
+info,SA2 prenatal 1tri 2015 denominador N com idade da mae ignorada,2
+info,SA2 prenatal 1tri 2015 denominador B com idade da mae ignorada,0
+info,SA2 prenatal 1tri 2015 denominador N,1506475
+info,SA2 prenatal 1tri 2015 numerador N,1112068
+info,SA2 prenatal 1tri 2015 denominador B,991343
+info,SA2 prenatal 1tri 2015 numerador B,842443
+ponto,SA2 prenatal 7+ 2024 p_N,76.62625006114904
+ponto,SA2 prenatal 7+ 2024 p_B,84.96803331876973
+ponto,SA2 prenatal 7+ 2024 bruta (B-N),8.34178325762069
+info,SA2 prenatal 7+ 2024 p_N (2a leitura posterior: idade da mae conhecida),76.62623372648119
+info,SA2 prenatal 7+ 2024 bruta (B-N) (2a leitura posterior: idade da mae conhecida),8.341799592288538
+info,SA2 prenatal 7+ 2024 denominador N com idade da mae ignorada,1
+info,SA2 prenatal 7+ 2024 denominador B com idade da mae ignorada,0
+info,SA2 prenatal 7+ 2024 denominador N,1430930
+info,SA2 prenatal 7+ 2024 numerador N,1096468
+info,SA2 prenatal 7+ 2024 denominador B,773618
+info,SA2 prenatal 7+ 2024 numerador B,657328
+ponto,SA2 prenatal 7+ 2024 padronizada (B-N),4.285644684326158
+info,SA2 prenatal 7+ 2024 estratos fora,0
+ponto,SA2 prenatal 1tri 2024 p_N,83.4404249972671
+ponto,SA2 prenatal 1tri 2024 p_B,89.47412277846495
+ponto,SA2 prenatal 1tri 2024 bruta (B-N),6.033697781197844
+info,SA2 prenatal 1tri 2024 p_N (2a leitura posterior: idade da mae conhecida),83.44041324255853
+info,SA2 prenatal 1tri 2024 bruta (B-N) (2a leitura posterior: idade da mae conhecida),6.033709535906411
+info,SA2 prenatal 1tri 2024 denominador N com idade da mae ignorada,1
+info,SA2 prenatal 1tri 2024 denominador B com idade da mae ignorada,0
+info,SA2 prenatal 1tri 2024 denominador N,1408762
+info,SA2 prenatal 1tri 2024 numerador N,1175477
+info,SA2 prenatal 1tri 2024 denominador B,768050
+info,SA2 prenatal 1tri 2024 numerador B,687206
+ponto,SA2 prenatal 1tri 2024 padronizada (B-N),4.035634940540862
+info,SA2 prenatal 1tri 2024 estratos fora,0
+ponto,SA2 RMM 2022-24 Negra/Branca,1.1562986262730652
+ponto,SA2 RMM 2022-24 Preta/Branca,1.7831591376419456
+info,SA2 RMM 2022-24 regiao 1 Negra/Branca,0.5361677524673164
+info,SA2 RMM 2022-24 regiao 2 Negra/Branca,0.7008957000282794
+info,SA2 RMM 2022-24 regiao 3 Negra/Branca,1.1755128230228093
+info,SA2 RMM 2022-24 regiao 4 Negra/Branca,1.3154901100807588
+info,SA2 RMM 2022-24 regiao 5 Negra/Branca,0.9889417197414513
+decisao,SA2 regra RMM Norte e Nordeste abaixo de 1,1
+ponto,VI1 hom R_as estratos_fora,0
+ponto,VI1 hom R_as TPa,29.59976855859137
+ponto,VI1 hom R_as TPb,11.820317085666204
+ponto,VI1 hom R_as R,2.5041433613050237
+ponto,VI1 hom R_as ep_lnR,0.011421573522269919
+ponto,VI1 hom R_as li,2.4487087180698253
+ponto,VI1 hom R_as ls,2.5608329515447137
+ponto,VI1 hom R_as Da,35194.0
+ponto,VI1 hom R_as Db,9855.0
+ponto,VI1 hom R_asu estratos_fora,0
+ponto,VI1 hom R_asu TPa,26.37572468510082
+ponto,VI1 hom R_asu TPb,12.099856481979053
+ponto,VI1 hom R_asu R,2.179837812488401
+ponto,VI1 hom R_asu ep_lnR,0.012558233681461958
+ponto,VI1 hom R_asu li,2.126838894676593
+ponto,VI1 hom R_asu ls,2.234157415800297
+ponto,VI1 hom R_asu Da,35194.0
+ponto,VI1 hom R_asu Db,9855.0
+ponto,VI1 hom limite R_asu R,1.8862120168682959
+ponto,VI1 hom pct cor ignorada (universo das taxas),1.09297962389284
+info,VI1 hom pct cor ignorada (todos os registros),1.4415307375724538
+ponto,VI1 hom Parda R_as R,2.7719218698037533
+ponto,VI1 hom Preta R_as R,1.4354990847022542
+ponto,VI1 hom15_29 R_as estratos_fora,28
+ponto,VI1 hom15_29 R_as TPa,68.07963593379151
+ponto,VI1 hom15_29 R_as TPb,22.428736644669737
+ponto,VI1 hom15_29 R_as R,3.0353754209321844
+ponto,VI1 hom15_29 R_as ep_lnR,0.01751806927333803
+ponto,VI1 hom15_29 R_as li,2.9329253243915776
+ponto,VI1 hom15_29 R_as ls,3.141404204660593
+ponto,VI1 hom15_29 R_as Da,18550.0
+ponto,VI1 hom15_29 R_as Db,3954.0
+ponto,VI1 hom15_29 R_asu estratos_fora,756
+ponto,VI1 hom15_29 R_asu TPa,60.652878500376325
+ponto,VI1 hom15_29 R_asu TPb,23.665222626209115
+ponto,VI1 hom15_29 R_asu R,2.5629540637916315
+ponto,VI1 hom15_29 R_asu ep_lnR,0.019233239294659164
+ponto,VI1 hom15_29 R_asu li,2.468138118146112
+ponto,VI1 hom15_29 R_asu ls,2.6614124569495314
+ponto,VI1 hom15_29 R_asu Da,18550.0
+ponto,VI1 hom15_29 R_asu Db,3954.0
+ponto,VI1 hom15_29 limite R_asu R,2.4503045562694883
+ponto,VI1 hom15_29 pct cor ignorada (universo das taxas),0.9754177237337066
+info,VI1 hom15_29 pct cor ignorada (todos os registros),0.9840797760671798
+info,VI1 hom15_29 Parda R_as R,3.32261054401099
+info,VI1 hom15_29 Preta R_as R,1.8258176290147836
+info,VI1 Y35 UFs fora (qualquer ano),21.0 22.0
+info,VI1 Y35 2022-24 obitos N,5496
+info,VI1 Y35 2022-24 obitos 1,1378
+ponto,VI1 Y35 2022-24 taxa Negra,1.7470120562904068
+ponto,VI1 Y35 2022-24 taxa Branca,0.5331789729906623
+ponto,VI1 Y35 2022-24 razao,3.276595936428653
+ponto,VI2 esc ignorada 15-29 2022-24 (universo da VI2),13.667931778453204
+info,VI2 obitos 15-29 gravados para o bloco 2,63499
+info,VI2 esc ignorada 15-29 2022-24 (todos os registros),13.956696269431658
+info,"VI2 UFs fora (hom15_29, qualquer ano)",nenhuma
