@@ -85,6 +85,7 @@ deslocamento de estudantes negros de estaduais/privadas para federais); efeito e
 - **Regra de decisão:** a da ficha G6.
 - **Família de testes (FDR):** {Y1, Y1b, Y2, Y3} × {2013–15, 2016–19, 2020–23} (12 testes), BH.
 - **Regra de amostra:** instituição × ano com < 30 ingressantes declarados sai do Y1 (vira ausente).
+  - *Nota de 24/12/2026 (Desvio 92, posterior ao resultado):* o código (`src/processing/bloco_g.py`, `MIN_ING = 30`) aplica o mesmo limite aos outros desfechos, cada um no seu denominador: o Y2 fica ausente com < 30 ingressantes de procedência informada (escola pública + privada); Y1b, Y1c e Y3, com < 30 no total. Achado na validação independente da revisão 5 (`docs/auditoria/revisao5_faseC.md`). Nenhum número muda.
 
 ## 6. Dados
 
@@ -283,6 +284,7 @@ Redação do adendo 10c, aprovada em 21/11/2026 (§14):
 | 2026-10-20 | Claude Code | 10b: Rambachan–Roth (posterior, não pré-registrada) |
 | 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
 | 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): Rambachan–Roth feito depois (adendos Fase R F4 e R2.2) |
+| 2026-12-24 | Claude Code | §5: nota da regra de 30 no Y2 (e em Y1b, Y1c, Y3), Desvio 92 (`docs/DESVIOS.md`), posterior ao resultado; sem mudança de número nem do registro prévio |
 
 ## 14. Decisões do Felipe
 - 21/11/2026: "Desvio 70: a; 71: b; 72: a" — Desvio 70 (a): proposta do adendo 10c (nova §11) aprovada como redigida (Fase 8 aplica nos textos públicos).

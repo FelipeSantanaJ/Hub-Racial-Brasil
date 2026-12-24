@@ -82,6 +82,22 @@ def test_contagem_ignora_anos_datas_e_marcadores():
 
 
 def test_periodo_das_identificadas_no_formato():
+    """Trimestre (2025T3, 2025T3–2026T2) ou, para fonte anual (INEP, POF, Censo, RAIS), ano (2023, 2016–2019);
+    o formato anual entrou na revisão 5, Fase B (24/12/2026)."""
     for r in P.ler_registro():
         if r["situacao"] == "identificada":
-            assert re.fullmatch(r"20\d\dT[1-4](–20\d\dT[1-4])?", r["periodo"]), r["id"]
+            assert re.fullmatch(r"20\d\d(T[1-4])?(–20\d\d(T[1-4])?)?", r["periodo"]), r["id"]
+
+
+def test_mutacao_alcanca_os_testes_que_leem_readme_n():
+    """Revisão 5, textos (24/12/2026): a mutação trocava só README e os testes com README_N não a viam."""
+    import pytest
+    import tests.test_readme_faseR as T
+    orig = T.README
+    try:
+        P.aplicar_readme(T, orig.replace("cerca de 71% do hiato", "cerca de 72% do hiato", 1))
+        with pytest.raises(AssertionError):
+            T.test_readme_instrucao_27_para_22_e_71_associado()
+    finally:
+        P.aplicar_readme(T, orig)
+    T.test_readme_instrucao_27_para_22_e_71_associado()

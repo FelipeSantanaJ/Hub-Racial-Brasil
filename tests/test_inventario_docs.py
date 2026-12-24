@@ -5,6 +5,7 @@ documentos, tabelas, metas, os seis indicadores) é recalculado. Com o históric
 A revisão 5 separou o indicador único ("em dia"/"pendente") em seis (A–F); estes testes garantem a separação.
 """
 import json
+import os
 import shutil
 import subprocess
 
@@ -112,6 +113,8 @@ def _git_com_historico() -> bool:
     return r.returncode == 0 and r.stdout.strip() == "false"
 
 
-@pytest.mark.skipif(not _git_com_historico(), reason="sem histórico do git (CI com checkout raso)")
+# Revisão 5, item 14: no CI (HUB_EXIGE_HISTORICO=1, checkout completo) este teste roda e não pode pular.
+@pytest.mark.skipif(not _git_com_historico() and os.environ.get("HUB_EXIGE_HISTORICO") != "1",
+                    reason="sem histórico do git (clone raso)")
 def test_horas_de_revisao_batem_com_o_git(versionado):
     assert I.ler_revisto(versionado) == {l["doc"]: l["revisto_em"] for l in I.linhas()}
