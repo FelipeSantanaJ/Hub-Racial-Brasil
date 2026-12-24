@@ -62,7 +62,8 @@ def revisor() -> str:
          "Lidas de [`proveniencia/numeros_readme.csv`](proveniencia/numeros_readme.csv). \"Linha\" é a linha do README "
          "na versão deste arquivo; o registro guarda o texto exato. As demais linhas com número estão como "
          "\"pendente\" no [relatório de proveniência](PROVENIENCIA_README.md): sem origem reconstruída, o que não "
-         "quer dizer número errado.", ""]
+         "quer dizer número errado. Os números aparecem sem sinal (o registro guarda o valor; o sinal está no trecho), "
+         "e rótulos como o \"5\" de \"Onda 5\" contam como número.", ""]
     for ficha in sorted(por_ficha, key=lambda f: min(linha.get(r["trecho"], 0) for r in por_ficha[f])):
         nome = Path(ficha).parent.name
         L += [f"### {nome} ([ficha](studies/{nome}/ficha.md))", "",

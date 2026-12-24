@@ -16,7 +16,7 @@ O que este roteiro **não** cobre: refazer as tabelas a partir do microdado (iss
 
 ## 2. Manchetes com origem identificada (34 linhas do README, 76 de 347 números)
 
-Lidas de [`proveniencia/numeros_readme.csv`](proveniencia/numeros_readme.csv). "Linha" é a linha do README na versão deste arquivo; o registro guarda o texto exato. As demais linhas com número estão como "pendente" no [relatório de proveniência](PROVENIENCIA_README.md): sem origem reconstruída, o que não quer dizer número errado.
+Lidas de [`proveniencia/numeros_readme.csv`](proveniencia/numeros_readme.csv). "Linha" é a linha do README na versão deste arquivo; o registro guarda o texto exato. As demais linhas com número estão como "pendente" no [relatório de proveniência](PROVENIENCIA_README.md): sem origem reconstruída, o que não quer dizer número errado. Os números aparecem sem sinal (o registro guarda o valor; o sinal está no trecho), e rótulos como o "5" de "Onda 5" contam como número.
 
 ### R8.2.0 ([ficha](studies/R8.2.0/ficha.md))
 
