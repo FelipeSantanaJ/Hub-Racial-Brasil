@@ -252,6 +252,11 @@ def calcular(raiz: Path, rede: bool) -> list[tuple[str, str, object]]:
     s22 = sim[2022]
     peso = 100 * s22["ind"].sum() / (s22["hom"].sum() + s22["ind"].sum())
     put("ponto", "VI1 peso indeterminada 2022 BR", peso)
+    # 2ª leitura, acrescentada DEPOIS da comparação (24/12/2026): o universo das taxas da VI1 (UF válida, sexo e idade
+    # conhecidos). A leitura 8 do desenho (todos os registros, como a VI0 define o peso) continua sendo a principal.
+    v = s22[s22["valido"]]
+    put("info", "VI1 peso indeterminada 2022 BR (2a leitura posterior: universo das taxas)",
+        100 * v["ind"].sum() / (v["hom"].sum() + v["ind"].sum()))
 
     def dentro(s, rc, ano):
         return s["valido"] & ~s["uf"].isin(fora[(rc, ano)])
@@ -302,6 +307,9 @@ def calcular(raiz: Path, rede: bool) -> list[tuple[str, str, object]]:
             put("ponto", f"SA2 prenatal {ind} {ano} p_N", pN)
             put("ponto", f"SA2 prenatal {ind} {ano} p_B", pB)
             put("ponto", f"SA2 prenatal {ind} {ano} bruta (B-N)", pB - pN)
+            for g, mk in (("N", n["mae"].isin(["2", "4"])), ("B", n["mae"] == "1")):
+                put("info", f"SA2 prenatal {ind} {ano} denominador {g}", int((den & mk).sum()))
+                put("info", f"SA2 prenatal {ind} {ano} numerador {g}", int((num & den & mk).sum()))
             if ano == 2024:
                 t = n[n["faixa_mae"].notna()].copy()
                 t["num"], t["den"] = (num & den)[t.index], den[t.index]
