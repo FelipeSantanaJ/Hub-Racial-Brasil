@@ -4,7 +4,7 @@
 
 **Como foi feito.** Leitura estática do código de cada passo de `src/reproduzir.py`: citações literais de arquivos versionados, classificadas em gravação ou leitura pela linha onde aparecem. É uma aproximação: nomes montados em tempo de execução não são vistos, e uma citação pode ser classificada errado. As gravações exatas saem de uma rodada com `python -m src.reproduzir --executar --rastrear` (compara data e tamanho dos arquivos antes e depois de cada passo; grava `docs/proveniencia/rastro_gravacoes.csv`, que este script usa no lugar das gravações estimadas). Essa rodada ainda não foi feita. As leituras continuam estimadas: leituras de parquet em C++ (pyarrow, DuckDB) não passam pelo Python e não seriam vistas por um rastreador simples. A cobertura é a da rodada r25 (13–15/12/2026, clone limpo, mesma máquina; [r25_reproducao](auditoria/r25_reproducao.md)); arquivos posteriores a ela aparecem como não comparados.
 
-Passos no roteiro: 191. Arquivos versionados em `data/processed` e `docs/` (sem `_meta.json`): 1453. Arestas: 1626 (arquivo de arestas: [proveniencia/grafo_dependencias.csv](proveniencia/grafo_dependencias.csv)).
+Passos no roteiro: 192. Arquivos versionados em `data/processed` e `docs/` (sem `_meta.json`): 1453. Arestas: 1626 (arquivo de arestas: [proveniencia/grafo_dependencias.csv](proveniencia/grafo_dependencias.csv)).
 
 ## Camadas
 
@@ -51,14 +51,14 @@ Insumos (`data/raw`) não são versionados: o r25 conferiu-os pelo SHA-256 do MA
 
 - **Arquivos sem gerador identificado no código** (nome montado em tempo de execução, documento escrito à mão ou gerador fora do roteiro): 1048 de 1453; por camada: auditoria 153, deck 1, documento 193, grafico 653, tabela 48.
 - **Arquivos com mais de um módulo gerador** (o último a rodar vence): 0.
-- **Passos sem gravação identificada**: 60 de 191 (conferências, ingestão para `data/raw`, ou saída com nome montado).
+- **Passos sem gravação identificada**: 61 de 192 (conferências, ingestão para `data/raw`, ou saída com nome montado).
 - **Leitura antes da geração** (passo lê arquivo que, pelo código, só um passo posterior grava): 4, dos quais 0 confirmados na conferência manual. Num caso real, o passo lê a versão versionada do arquivo, não a que o roteiro vai regerar: uma rodada do zero só fica consistente se o arquivo não mudar. O r25 não teria visto isso, porque partiu de um clone com os arquivos versionados.
 
 | Passo que lê | Arquivo | Primeiro gerador | Conferência manual |
 |---|---|---|---|
 | 041 processing.graficos_fase1 --modo registro | `data/processed/precisao_graficos.parquet` | 044 processing.precisao_graficos | **falso positivo**: no modo registro só anota os domínios; o parquet é lido no modo 'aplicar', que roda depois do precisao_graficos desde a reordenação de 23/12/2026 |
 | 042 processing.graficos_arvore --modo registro | `data/processed/precisao_graficos.parquet` | 044 processing.precisao_graficos | **falso positivo**: mesmo caso do graficos_fase1 --modo registro |
-| 089 auditoria.r8_f4_relatorio | `docs/CHANGELOG_METODOLOGICO.md` | 139 auditoria.r8_f8_changelog | **falso positivo**: nome citado numa tabela de texto do relatório, não lido |
+| 089 auditoria.r8_f4_relatorio | `docs/CHANGELOG_METODOLOGICO.md` | 140 auditoria.r8_f8_changelog | **falso positivo**: nome citado numa tabela de texto do relatório, não lido |
 | 133 auditoria.r8_f6_relatorio | `docs/studies/INDICE.md` | 137 auditoria.r8_f8_status | **falso positivo**: nome usado para conferir arquivos de um commit via git, não lido do disco |
 
 
