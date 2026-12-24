@@ -183,6 +183,8 @@ ETAPAS: tuple[Etapa, ...] = (
           "(docs/PROVENIENCIA_README.md); --mutacao recalcula os testados (~4 min)"),
         P("auditoria.grafo_dependencias", (), (), "revisão 5: grafo de dependências e cobertura da reprodução "
           "(docs/REPRODUCAO_GRAFO.md)"),
+        P("auditoria.roteiros_revisao", (), (), "revisão 5, item 15: roteiros do revisor independente e de outra "
+          "máquina (docs/ROTEIRO_REVISOR.md, docs/ROTEIRO_OUTRA_MAQUINA.md)"),
         P("auditoria.revisao5_validacao", (), (), "revisão 5, item 8: cálculo independente (sem src, sem DuckDB)",
           sem_m=True),
         P("auditoria.revisao5_comparar", (), (), "revisão 5, item 8: compara com o Hub (docs/auditoria/revisao5_item8.md)"),
