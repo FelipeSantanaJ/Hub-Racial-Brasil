@@ -7,9 +7,9 @@ Os indicadores são **separados** e não se somam.
 
 | Indicador | Números | % |
 |---|---|---|
-| Números no README (fora anos e marcadores) | 326 em 156 linhas | 100% |
-| Proveniência identificada (ficha, tabela, chave, gerador, período) | 20 | 6% |
-| Pegos por teste automático (mutação) | 121 | 37% |
+| Números no README (fora anos e marcadores) | 409 em 195 linhas | 100% |
+| Proveniência identificada (ficha, tabela, chave, gerador, período) | 20 | 5% |
+| Pegos por teste automático (mutação) | 121 | 30% |
 | Reproduzidos de ponta a ponta (microdado → tabela → README) | 4 | 1% |
 
 Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `9ed97de`, mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: L011, L012. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
@@ -174,3 +174,42 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L154 | pendente | 4 | — | — | — |
 | L155 | pendente | 5 | — | — | — |
 | L156 | pendente | 6 | — | — | — |
+| L157 | pendente | 2,6 | — | — | — |
+| L158 | pendente | 1 | 6,1 | — | — | — |
+| L159 | pendente | 15 | 29 | — | — | — |
+| L160 | pendente | 0,02 | — | — | — |
+| L161 | pendente | 0,05 | — | — | — |
+| L162 | pendente | 1,4 | — | — | — |
+| L163 | pendente | 30 | 27 | — | — | — |
+| L164 | pendente | 44 | — | — | — |
+| L165 | pendente | 0,54 | 1,66 | 1 | — | — | — |
+| L166 | pendente | 77 | 85 | 7 | — | — | — |
+| L167 | pendente | 8,3 | 4,3 | 18 | — | — | — |
+| L168 | pendente | 1 | 83 | 89 | — | — | — |
+| L169 | pendente | 4,0 | — | — | — |
+| L170 | pendente | 16 | — | — | — |
+| L171 | pendente | 78 | — | — | — |
+| L172 | pendente | 7 | 5 | — | — | — |
+| L173 | pendente | 19 | 37 | — | — | — |
+| L174 | pendente | 14 | — | — | — |
+| L175 | pendente | 12 | 5,5 | 1,9 | — | — | — |
+| L176 | pendente | 63 | 77 | — | — | — |
+| L177 | pendente | 1 | — | — | — |
+| L178 | pendente | 59 | 73 | — | — | — |
+| L179 | pendente | 72 | — | — | — |
+| L180 | pendente | 28 | 76 | 77 | — | — | — |
+| L181 | pendente | 70 | 73 | 14 | 7 | 2 | — | — | — |
+| L182 | pendente | 18 | 1,8 | — | — | — |
+| L183 | pendente | 66 | — | — | — |
+| L184 | pendente | 2,5 | — | — | — |
+| L185 | pendente | 2,18 | 95 | 2,13 | 2,23 | — | — | — |
+| L186 | pendente | 1,9 | 1,1 | — | — | — |
+| L187 | pendente | 25 | — | — | — |
+| L188 | pendente | 15 | 29 | 3,0 | 2,6 | — | — | — |
+| L189 | pendente | 2,5 | 1,0 | 2,8 | 1,4 | — | — | — |
+| L190 | pendente | 1,75 | 100 | 0,53 | — | — | — |
+| L191 | pendente | 3,3 | — | — | — |
+| L192 | pendente | 15 | 29 | — | — | — |
+| L193 | pendente | 2,6 | 2,1 | — | — | — |
+| L194 | pendente | 2,2 | 3,2 | 14 | — | — | — |
+| L195 | pendente | 225 | 4,8 | 100 | 86 | 2,2 | — | — | — |
