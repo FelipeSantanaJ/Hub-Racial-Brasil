@@ -440,6 +440,12 @@ origem,destino,tipo,etapa,metodo
 177 auditoria.roteiros_revisao,docs/ROTEIRO_OUTRA_MAQUINA.md,grava,8,estatico
 177 auditoria.roteiros_revisao,docs/ROTEIRO_REVISOR.md,grava,8,estatico
 178 auditoria.revisao5_validacao,docs/auditoria/revisao5_item8_indep.json,grava,8,estatico
+180 auditoria.revisao5_faseC_g1,docs/auditoria/revisao5_faseC_g1_calculo.csv,grava,8,estatico
+180 auditoria.revisao5_faseC_g1,docs/auditoria/revisao5_faseC_g1_diag_y2.csv,grava,8,estatico
+180 auditoria.revisao5_faseC_g1,docs/auditoria/revisao5_faseC_g1_painel.csv,grava,8,estatico
+181 auditoria.revisao5_faseC_g1 --diag-y2,docs/auditoria/revisao5_faseC_g1_calculo.csv,grava,8,estatico
+181 auditoria.revisao5_faseC_g1 --diag-y2,docs/auditoria/revisao5_faseC_g1_diag_y2.csv,grava,8,estatico
+181 auditoria.revisao5_faseC_g1 --diag-y2,docs/auditoria/revisao5_faseC_g1_painel.csv,grava,8,estatico
 187 auditoria.ir1_f1_validacao,docs/auditoria/ir1_f1_validacao.csv,grava,9,estatico
 188 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_consistencia.csv,grava,9,estatico
 188 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_emd.json,grava,9,estatico
@@ -1605,6 +1611,8 @@ docs/auditoria/relatorio_fase4.md,139 auditoria.r8_f8_changelog,le,7,estatico
 docs/auditoria/relatorio_fase5.md,139 auditoria.r8_f8_changelog,le,7,estatico
 docs/auditoria/relatorio_fase6.md,139 auditoria.r8_f8_changelog,le,7,estatico
 docs/auditoria/revisao5_faseC_desenho.md,182 auditoria.revisao5_faseC_comparar,le,8,estatico
+docs/auditoria/revisao5_faseC_g1_calculo.csv,182 auditoria.revisao5_faseC_comparar,le,8,estatico
+docs/auditoria/revisao5_faseC_g1_diag_y2.csv,182 auditoria.revisao5_faseC_comparar,le,8,estatico
 docs/auditoria/revisao5_item8_desenho.md,179 auditoria.revisao5_comparar,le,8,estatico
 docs/auditoria/revisao5_item8_indep.json,179 auditoria.revisao5_comparar,le,8,estatico
 docs/img/apr_capital_interior.png,043 processing.graficos_aprofundamentos --modo registro,le,5,estatico
