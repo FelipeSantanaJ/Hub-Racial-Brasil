@@ -4,7 +4,7 @@
 
 **Como foi feito.** Leitura estática do código de cada passo de `src/reproduzir.py`: citações literais de arquivos versionados, classificadas em gravação ou leitura pela linha onde aparecem. É uma aproximação: nomes montados em tempo de execução não são vistos, e uma citação pode ser classificada errado. As gravações exatas saem de uma rodada com `python -m src.reproduzir --executar --rastrear` (compara data e tamanho dos arquivos antes e depois de cada passo; grava `docs/proveniencia/rastro_gravacoes.csv`, que este script usa no lugar das gravações estimadas). Essa rodada ainda não foi feita. As leituras continuam estimadas: leituras de parquet em C++ (pyarrow, DuckDB) não passam pelo Python e não seriam vistas por um rastreador simples. A cobertura é a da rodada r25 (13–15/12/2026, clone limpo, mesma máquina; [r25_reproducao](auditoria/r25_reproducao.md)); arquivos posteriores a ela aparecem como não comparados.
 
-Passos no roteiro: 196. Arquivos versionados em `data/processed` e `docs/` (sem `_meta.json`): 1461. Arestas: 1688 (arquivo de arestas: [proveniencia/grafo_dependencias.csv](proveniencia/grafo_dependencias.csv)).
+Passos no roteiro: 196. Arquivos versionados em `data/processed` e `docs/` (sem `_meta.json`): 1462. Arestas: 1690 (arquivo de arestas: [proveniencia/grafo_dependencias.csv](proveniencia/grafo_dependencias.csv)).
 
 ## Camadas
 
@@ -13,7 +13,7 @@ Fluxo entre camadas: número de leituras de arquivos de uma camada por passos cu
 ```mermaid
 flowchart LR
   insumo -->|91| tabela
-  insumo -->|290| auditoria
+  insumo -->|291| auditoria
   insumo -->|14| documento
   tabela -->|16| tabela
   tabela -->|58| auditoria
@@ -37,11 +37,11 @@ flowchart LR
 | Camada | igual byte a byte | igual a 1e-9 | só metadado | diferente | não comparado | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | tabela | 20 | 161 | 0 | 5 | 1 | 187 |
-| auditoria | 202 | 89 | 0 | 45 | 30 | 366 |
+| auditoria | 202 | 89 | 0 | 45 | 31 | 367 |
 | grafico | 620 | 0 | 0 | 1 | 62 | 683 |
 | deck | 0 | 0 | 0 | 2 | 0 | 2 |
 | documento | 163 | 0 | 0 | 35 | 25 | 223 |
-| **total** | 1005 | 250 | 0 | 88 | 118 | 1461 |
+| **total** | 1005 | 250 | 0 | 88 | 119 | 1462 |
 
 Insumos (`data/raw`) não são versionados: o r25 conferiu-os pelo SHA-256 do MANIFEST, não por esta tabela. "Só metadado" quer dizer que o conteúdo é igual e só mudou o `_meta.json` (data, commit, hash). "Diferente" está explicado arquivo a arquivo no r25 (achados A1 e A2, corrigidos depois na main); esta tabela não diz que as diferenças continuam.
 
@@ -49,9 +49,9 @@ Insumos (`data/raw`) não são versionados: o r25 conferiu-os pelo SHA-256 do MA
 
 ## Pendências que o grafo mostra
 
-- **Arquivos sem gerador identificado no código** (nome montado em tempo de execução, documento escrito à mão ou gerador fora do roteiro): 1051 de 1461; por camada: auditoria 154, deck 1, documento 195, grafico 653, tabela 48.
+- **Arquivos sem gerador identificado no código** (nome montado em tempo de execução, documento escrito à mão ou gerador fora do roteiro): 1051 de 1462; por camada: auditoria 154, deck 1, documento 195, grafico 653, tabela 48.
 - **Arquivos com mais de um módulo gerador** (o último a rodar vence): 0.
-- **Passos sem gravação identificada**: 62 de 196 (conferências, ingestão para `data/raw`, ou saída com nome montado).
+- **Passos sem gravação identificada**: 61 de 196 (conferências, ingestão para `data/raw`, ou saída com nome montado).
 - **Leitura antes da geração** (passo lê arquivo que, pelo código, só um passo posterior grava): 4, dos quais 0 confirmados na conferência manual. Num caso real, o passo lê a versão versionada do arquivo, não a que o roteiro vai regerar: uma rodada do zero só fica consistente se o arquivo não mudar. O r25 não teria visto isso, porque partiu de um clone com os arquivos versionados.
 
 | Passo que lê | Arquivo | Primeiro gerador | Conferência manual |

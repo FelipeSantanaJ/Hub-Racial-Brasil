@@ -446,6 +446,7 @@ origem,destino,tipo,etapa,metodo
 181 auditoria.revisao5_faseC_g1 --diag-y2,docs/auditoria/revisao5_faseC_g1_calculo.csv,grava,8,estatico
 181 auditoria.revisao5_faseC_g1 --diag-y2,docs/auditoria/revisao5_faseC_g1_diag_y2.csv,grava,8,estatico
 181 auditoria.revisao5_faseC_g1 --diag-y2,docs/auditoria/revisao5_faseC_g1_painel.csv,grava,8,estatico
+182 auditoria.revisao5_faseC_ef7,docs/auditoria/revisao5_faseC_ef7_calculo.csv,grava,8,estatico
 188 auditoria.ir1_f1_validacao,docs/auditoria/ir1_f1_validacao.csv,grava,9,estatico
 189 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_consistencia.csv,grava,9,estatico
 189 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_emd.json,grava,9,estatico
@@ -1618,6 +1619,7 @@ docs/auditoria/relatorio_fase4.md,139 auditoria.r8_f8_changelog,le,7,estatico
 docs/auditoria/relatorio_fase5.md,139 auditoria.r8_f8_changelog,le,7,estatico
 docs/auditoria/relatorio_fase6.md,139 auditoria.r8_f8_changelog,le,7,estatico
 docs/auditoria/revisao5_faseC_desenho.md,183 auditoria.revisao5_faseC_comparar,le,8,estatico
+docs/auditoria/revisao5_faseC_ef7_calculo.csv,183 auditoria.revisao5_faseC_comparar,le,8,estatico
 docs/auditoria/revisao5_faseC_g1_calculo.csv,183 auditoria.revisao5_faseC_comparar,le,8,estatico
 docs/auditoria/revisao5_faseC_g1_diag_y2.csv,183 auditoria.revisao5_faseC_comparar,le,8,estatico
 docs/auditoria/revisao5_item8_desenho.md,179 auditoria.revisao5_comparar,le,8,estatico
