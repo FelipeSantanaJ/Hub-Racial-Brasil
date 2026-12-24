@@ -7,12 +7,12 @@ Os indicadores são **separados** e não se somam.
 
 | Indicador | Números | % |
 |---|---|---|
-| Números no README (fora anos e marcadores) | 326 em 156 linhas | 100% |
-| Proveniência identificada (ficha, tabela, chave, gerador, período) | 20 | 6% |
-| Pegos por teste automático (mutação) | 121 | 37% |
-| Reproduzidos de ponta a ponta (microdado → tabela → README) | 4 | 1% |
+| Números no README (fora anos e marcadores) | 341 em 163 linhas | 100% |
+| Proveniência identificada (ficha, tabela, chave, gerador, período) | 30 | 9% |
+| Pegos por teste automático (mutação) | 134 | 39% |
+| Reproduzidos de ponta a ponta (microdado → tabela → README) | 8 | 2% |
 
-Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `9ed97de`, mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: L011, L012. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
+Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `9ed97de`, mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: L157, L158, L011, L012, L165. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
 
 Pendente = origem não reconstruída nesta revisão; não quer dizer número errado, quer dizer que o registro ainda não aponta tabela, chave e gerador.
 
@@ -26,6 +26,8 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L006 | pendente | 6 | — | — | — |
 | L007 | pendente | 2 | 6 | 4 | 6 | — | — | — |
 | L008 | identificada | 74,2 | 65,7 | 8,6 | 2,7 | 14,5 | 74,2 | 65,7 | 8,6 | 2,7 | 14,5 | docs/studies/R8.2.0/ficha.md | data/processed/hiato_racial.parquet;docs/auditoria/r8_f2_c1_base.json |
+| L157 | identificada | 6,1 | 10,7 | 6,1 | 10,7 | docs/studies/R8.2.4/ficha.md | docs/auditoria/r8_f2_limites_troca_selecao.csv |
+| L158 | identificada | 5,9 | 5,9 | docs/studies/R8.2.4/ficha.md | docs/auditoria/r8_f2_limites_troca_selecao.csv |
 | L009 | identificada | 8,6 | 2,7 | 14,5 | 8,6 | 2,7 | 14,5 | docs/studies/R8.2.0/ficha.md | docs/auditoria/r8_f2_c1_base.json |
 | L010 | identificada | 8,1 | 12,5 | 3,1 | 17,4 | 8,1 | 12,5 | 3,1 | 17,4 | docs/studies/R8.2.0/ficha.md | docs/auditoria/r8_f2_c1.csv |
 | L011 | identificada | 6,1 | 10,7 | 6,1 | 10,7 | docs/studies/R8.2.4/ficha.md | docs/auditoria/r8_f2_limites_troca_selecao.csv |
@@ -87,10 +89,12 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L067 | pendente | 78 | 7 | — | — | — |
 | L068 | pendente | 27 | 22 | — | — | — |
 | L069 | pendente | 16 | 10 | — | — | — |
-| L070 | pendente | 27 | 27 | — | — |
+| L070 | pendente | 27 | — | — | — |
 | L071 | pendente | 4 | — | — | — |
 | L072 | pendente | 23 | — | — | — |
 | L073 | pendente | 2,4 | — | — | — |
+| L159 | identificada | 0,072 | 0,054 | 0,090 | 0,072 | 0,054 | 0,090 | docs/studies/D4/ficha.md | data/processed/d4_territorio.parquet |
+| L160 | identificada | 0,008 | 0,027 | 0,011 | 0,008 | 0,027 | 0,011 | docs/studies/D4/ficha.md | data/processed/d4_territorio.parquet |
 | L074 | pendente | 35 | — | — | — |
 | L075 | pendente | 4 | — | — | — |
 | L076 | pendente | 14 | 15 | 10 | 18 | 10 | 18 | — | — |
@@ -110,6 +114,9 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L090 | pendente | 0,78 | — | — | — |
 | L091 | pendente | 30 | — | — | — |
 | L092 | pendente | 70 | — | — | — |
+| L163 | pendente | 1,63 | 1,59 | 1,66 | 1,35 | 1,63 | 1,59 | 1,66 | 1,35 | docs/studies/R8.3.6/ficha.md | docs/auditoria/r8_f3_pof_razoes.csv |
+| L164 | pendente | 2 | — | docs/studies/R8.3.6/ficha.md | — |
+| L165 | identificada | 17 | 17 | docs/studies/R8.3.5/ficha.md | docs/auditoria/r8_f3_h42_manski.csv |
 | L093 | pendente | 5 | — | — | — |
 | L094 | pendente | 3 | 15 | — | — | — |
 | L095 | pendente | 19 | 25 | — | — | — |

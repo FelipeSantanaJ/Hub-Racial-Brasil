@@ -62,7 +62,9 @@ e RAIS em análises pontuais. Ver [docs/PLANO.md](docs/PLANO.md).
   medida de discriminação nem de sua ausência ([D1](docs/studies/D1/ficha.md)).
 - **Limites da PNAD.** Pesquisa amostral por domicílio, com renda declarada, coleta por telefone na pandemia, mudança
   de cor declarada ao longo do tempo e pouca amostra para grupos pequenos; por isso não é usada para renda indígena
-  ([R8.2.9](docs/studies/R8.2.9/ficha.md)). Trimestres seguidos repetem domicílios e não são evidências independentes.
+  ([R8.2.9](docs/studies/R8.2.9/ficha.md)). Na renda indígena, a PNAD e o Censo 2022 dão resultados muito
+  diferentes; a decisão de deixar a PNAD de fora seguiu a ordem de ajustes fixada antes, e na ordem inversa a PNAD
+  passaria no critério. Trimestres seguidos repetem domicílios e não são evidências independentes.
 - **Censo × PNAD.** Os microdados públicos do Censo 2022 vêm da amostra do questionário ampliado, muito maior que a PNAD,
   com outro questionário de renda e detalhamento só por UF; são instrumentos diferentes, e a comparação não diz qual
   está certo. No
@@ -84,7 +86,9 @@ e RAIS em análises pontuais. Ver [docs/PLANO.md](docs/PLANO.md).
 1. Entre quem trabalha e tem renda, o quanto a renda média de pessoas brancas supera a de pessoas negras, medido na PNAD
    Contínua, caiu de 74,2% (2012T1) para 65,7% (2026T2): 8,6 p.p. a menos (IC95% 2,7 a 14,5).
 2. Não dá para afirmar quanto dessa queda é mudança real de renda. Parte das pessoas mudou de cor declarada e parte da
-   renda não é observada; conforme a suposição sobre elas, a queda é maior, menor ou vira aumento.
+   renda não é observada; conforme a suposição sobre elas, a queda é maior, menor ou vira aumento. Num cenário de
+   troca de 6,1 p.p. de branca para negra, a queda vai a 10,7 p.p. se quem troca ganha como quem foi observado
+   trocando, ou a −5,9 p.p. (o hiato aumenta) se ganha como a média das pessoas brancas (tabela abaixo).
 3. A série tem uma mudança de patamar, com data mais provável em 2021T2 (IC de 2016T1 a 2021T4); uma queda gradual
    desde cerca de 2016 não é excluída, e a causa não está identificada.
 
@@ -166,6 +170,7 @@ vêm de estar menos ocupadas com renda ([S1.4](docs/studies/S1.4/ficha.md)). Ess
 recessão de 2015–16, foi máxima em 2017–19 e voltou ao nível de 2012–14 depois de 2022 ([S1.5](docs/studies/S1.5/ficha.md)).
 Sem nenhuma suposição sobre quem não trabalha, nem o sinal do hiato "potencial" é identificado; supondo que essas
 pessoas ganhariam entre o P10 e a média do próprio grupo, ele fica entre 24% e 136% ([S1.3](docs/studies/S1.3/ficha.md)).
+A faixa depende desses dois limites, o piso (P10) e o teto (a média), e não foi feito teste de sensibilidade a eles.
 Na renda domiciliar per capita, a probabilidade de uma pessoa negra estar entre os 10% mais ricos é cerca de 31% da
 de uma pessoa branca (5,1% contra 16,3% em 2025; razão de chances 0,27). A razão de chances era 0,25 em 2012, e a
 mudança não é detectada (razão 2025/2012 de 0,99 a 1,17; [T4](docs/studies/T4/ficha.md)).
@@ -240,8 +245,11 @@ característica omitida teria de explicar cerca de 23% da variância residual da
 seguem quase tão separadas entre ocupações quanto em 2012 (se a separação caiu, foi pouco, no limite do que a amostra
 distingue; [D3](docs/studies/D3/ficha.md)); com a mesma instrução e o mesmo lugar, pessoas negras não têm
 menos carteira assinada, mas são empregadoras 2,4 p.p. menos ([D5](docs/studies/D5/ficha.md)); para indígenas, a
-diferença condicional na carteira assinada e na previdência persiste com os controles. Dentro da mesma UF, o hiato é maior na capital ([D4](docs/studies/D4/ficha.md))
-e cresce até os 35 anos, ficando estável depois ([D6](docs/studies/D6/ficha.md)).
+diferença condicional na carteira assinada e na previdência persiste com os controles. Numa análise exploratória,
+acrescentada depois do registro prévio e controlando também UF, área urbana e tipo de área, o hiato é maior na capital
+que no resto da UF (+0,072 log-pontos; IC 0,054 a 0,090); na especificação pré-registrada (idade, sexo e instrução),
+a diferença é −0,008 (IC −0,027 a 0,011) e não se distingue de zero ([D4](docs/studies/D4/ficha.md)). O hiato cresce
+até os 35 anos e fica estável depois ([D6](docs/studies/D6/ficha.md)).
 
 As tabelas antigas (`decomposicao_oaxaca_blinder*`, `decomposicao_hiato_ocupacional` e o gráfico de RIF por quantil)
 continuam publicadas para comparação, mas a referência do Hub passa a ser o D1. A forma em "U" do resíduo por quantil
@@ -283,6 +291,7 @@ onde moram ([E7](docs/studies/E7/ficha.md)); e, com a mesma renda, pessoas negra
 
 ![Patrimônio com a mesma renda](docs/img/onda4_h3_patrimonio_condicional.png)
 
+
 ### Censo 2022, riqueza e trabalho (Onda 6)
 
 ![Censo × PNADC](docs/img/onda6_i1_censo_pnadc.png)
@@ -303,13 +312,18 @@ que nos setores onde moram pessoas negras; nas capitais, 70% maior ([D4.4](docs/
 ![Riqueza imobiliária](docs/img/onda6_h34_riqueza_imobiliaria.png)
 
 Pessoas brancas e negras moram em casa própria quitada na mesma proporção, mas o valor estimado da moradia por pessoa é
-cerca de duas vezes maior entre brancos — diferença maior que a de renda ([H3.4](docs/studies/H3.4/ficha.md); só a
-moradia, não a riqueza total).
+cerca de duas vezes maior entre brancos — diferença maior que a de renda ([H3.4](docs/studies/H3.4/ficha.md)). A
+segunda medida, o valor dos bens duráveis do domicílio na POF 2017–2018 (a preço de novo), dá uma razão menor: o de
+pessoas brancas é 1,63 vez o de pessoas negras (IC 1,59 a 1,66); sem veículos, 1,35. Pelo critério fixado antes da
+conta, os bens duráveis não confirmam a razão de cerca de 2 da moradia ([R8.3.6](docs/studies/R8.3.6/ficha.md)).
+Nenhuma das duas medidas é a riqueza total.
 
 ![Transições na carteira](docs/img/onda6_h42_transicoes.png)
 
 De um trimestre para o outro, trabalhadores negros sem carteira conseguem carteira assinada menos vezes e perdem a
 carteira um pouco mais; com as mesmas características, essas diferenças quase somem ([H4.2](docs/studies/H4.2/ficha.md)).
+Cerca de 17% das pessoas não são reencontradas na visita seguinte; sem supor que essa perda é aleatória, os dados não
+identificam nem o sinal da diferença ([R8.3.5](docs/studies/R8.3.5/ficha.md)).
 
 Lei de Cotas (Onda 5, [G1](docs/studies/G1/ficha.md)): contra a média de 2009–2011, a parcela de negros entre os
 ingressantes das federais tratadas mudou entre −3 e +15 p.p. em 2016–2019, conforme se contem os ingressantes sem cor

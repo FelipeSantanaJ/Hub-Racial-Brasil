@@ -417,3 +417,26 @@ def test_d80_regra_readme_e_adendos():
 def test_relatorio_d80_regenera_igual():
     from src.auditoria import faseR2_d80_data as d80
     assert d80.relatorio() == d80.RELATORIO.read_text(encoding="utf-8")
+
+
+def test_revisao5_textos_ressalvas_das_fichas():
+    """Revisão 5, textos (24/12/2026): ressalvas das fichas no README, com os números das tabelas versionadas."""
+    rn = " ".join(README.split())
+    # manchete: os dois cenários da troca de 6,1 p.p. junto do item 2 (R8.2.4)
+    assert (f"Num cenário de troca de {N['t_medido']} p.p. de branca para negra, a queda vai a {N['troca_rho']} p.p. "
+            f"se quem troca ganha como quem foi observado trocando, ou a {N['adverso_t_medido']} p.p. (o hiato "
+            "aumenta)") in rn
+    # D4: capital × resto da UF só como exploratória; a pré-registrada ao lado (decisão de 13/11/2026, D4 §14)
+    assert f"(+{N['d4_explor']} log-pontos; IC {N['d4_explor_LI']} a {N['d4_explor_LS']})" in rn
+    assert f"a diferença é {N['d4_prereg']} (IC {N['d4_prereg_LI']} a {N['d4_prereg_LS']}) e não se distingue" in rn
+    assert "Numa análise exploratória, acrescentada depois do registro prévio" in rn
+    assert "Dentro da mesma UF, o hiato é maior na capital" not in rn
+    # R8.3.6: as duas medidas de patrimônio
+    assert (f"é {N['pof_razao']} vez o de pessoas negras (IC {N['pof_LI']} a {N['pof_LS']}); sem veículos, "
+            f"{N['pof_sem_veiculos']}") in rn
+    # R8.3.5: atrito da carteira
+    assert f"Cerca de {N['h42_nao_reencontrados']}% das pessoas não são reencontradas" in rn
+    assert "os dados não identificam nem o sinal da diferença" in rn
+    # S1.3: sem sensibilidade ao piso e ao teto; R8.2.9: ordem dos ajustes
+    assert "não foi feito teste de sensibilidade a eles" in rn
+    assert "na ordem inversa a PNAD passaria no critério" in rn

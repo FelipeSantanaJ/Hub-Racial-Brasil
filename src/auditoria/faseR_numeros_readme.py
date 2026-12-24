@@ -173,6 +173,25 @@ def numeros() -> dict[str, str]:
     extra |= {"pv3000_branca": br(float(pv.loc["Branca", "percentil_correspondente"]), 0),
               "pv3000_negra": br(float(pv.loc["Negra", "percentil_correspondente"]), 0)}
 
+    # revisão 5, textos (24/12/2026): ressalvas das fichas levadas ao README
+    d4 = pd.read_parquet(RAIZ / "data" / "processed" / "d4_territorio.parquet")
+    d4 = d4[(d4.periodo == "2025T3-2026T2") & (d4.grupo == "Capital − Resto da UF")].set_index("especificacao")
+    for k, esp in (("d4_prereg", "condicional (idade, sexo, instrução)"),
+                   ("d4_explor", "condicional (idade, sexo, instrução, território)")):
+        extra |= {k: br(float(d4.loc[esp, "estimativa"]), 3), f"{k}_LI": br(float(d4.loc[esp, "ic_inferior"]), 3),
+                  f"{k}_LS": br(float(d4.loc[esp, "ic_superior"]), 3)}
+    pof = {(r["especificacao"], r["grupo"]): r for r in _linhas("r8_f3_pof_razoes.csv")}
+    bn, sv = pof[("principal: preço de novo", "Branca ÷ Negra")], pof[("sensibilidade (Desvio 30): sem veículos",
+                                                                        "Branca ÷ Negra")]
+    extra |= {"pof_razao": br(float(bn["estimativa"]), 2), "pof_LI": br(float(bn["ic_inferior"]), 2),
+              "pof_LS": br(float(bn["ic_superior"]), 2), "pof_sem_veiculos": br(float(sv["estimativa"]), 2)}
+    # não reencontrados na visita seguinte, Branca + Negra, D1, sem carteira → carteira (T2), 2012–2026
+    mk = [r for r in _linhas("r8_f3_h42_manski.csv") if r["definicao"] == "D1" and r["transicao"] == "T2"
+          and r["periodo"] == "2012–2026" and r["raca"] in ("Branca", "Negra")]
+    n_el = sum(float(r["n_elegiveis"]) for r in mk)
+    extra["h42_nao_reencontrados"] = br(100 * sum((1 - float(r["f_encontrados"])) * float(r["n_elegiveis"])
+                                                  for r in mk) / n_el, 0)
+
     return extra | {
         "t_medido": br(float(tm["t_pp"])),
         "adverso_t_medido": br(float(tm["queda_com_class_2012"])),
