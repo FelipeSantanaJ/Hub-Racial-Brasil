@@ -4,8 +4,10 @@
 
 Datahub aberto que compara historicamente as populações **negra** (preta + parda) e **branca** no
 Brasil, e a **indígena** onde a fonte permite (a renda indígena vem só do Censo 2022, por UF) — renda,
-escolaridade, mercado de trabalho, saúde e moradia, de forma agregada e segmentada por
-gênero — a partir de dados públicos (IBGE, DataSUS e outras fontes, ver roadmap). Amarela e cor
+escolaridade e mercado de trabalho, de forma agregada e segmentada por gênero — a partir de dados
+públicos (IBGE, INEP e outras fontes). Saúde, moradia e violência foram analisadas (fase aprovada em
+21/11/2026; resultados nas fichas SA, HB e VI), mas, por decisão do autor, **não entram neste texto** até a
+decisão editorial (ver o [índice dos estudos](docs/studies/INDICE.md)). Amarela e cor
 ignorada ficam fora das comparações principais e entram nas medidas de desigualdade total (Theil e Gini).
 
 Projeto pessoal. Plano de projeto e status em [docs/PLANO.md](docs/PLANO.md).
