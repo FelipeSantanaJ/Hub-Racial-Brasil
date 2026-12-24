@@ -402,6 +402,17 @@ def calcular(raiz: Path, rede: bool) -> list[tuple[str, str, object]]:
         num, den = num + ign.sum(), den + len(u)
         num_t, den_t = num_t + (~h["esc"].isin(["1", "2", "3", "4", "5"])).sum(), den_t + len(h)
     put("ponto", "VI2 esc ignorada 15-29 2022-24 (universo da VI2)", 100 * num / den)
+    # numerador da VI2 por escolaridade para o bloco 2 (leitura 7 do §10.2): fora do git, em data/raw/fase6_f3/
+    partes = []
+    for s in sim.values():
+        h = s[s["hom15_29"] & s["valido"] & ~s["uf"].isin(excl) & s["raca"].isin(["1", "2", "4"])]
+        nivel = h["esc"].map({"1": "L1", "2": "L1", "3": "L1", "4": "L2", "5": "L3"}).fillna("ign")
+        partes.append(pd.DataFrame({"raca": np.where(h["raca"] == "1", "B", "N"), "uf": h["uf"].astype(int),
+                                    "g17": h["g17"], "nivel": nivel}))
+    vi2 = pd.concat(partes).groupby(["raca", "uf", "g17", "nivel"]).size().rename("obitos").reset_index()
+    (raiz / "data/raw/fase6_f3").mkdir(parents=True, exist_ok=True)
+    vi2.to_csv(raiz / "data/raw/fase6_f3/vi2_obitos_15_29.csv", index=False)
+    put("info", "VI2 obitos 15-29 gravados para o bloco 2", int(vi2["obitos"].sum()))
     put("info", "VI2 esc ignorada 15-29 2022-24 (todos os registros)", 100 * num_t / den_t)
     put("info", "VI2 UFs fora (hom15_29, qualquer ano)", " ".join(str(x) for x in sorted(excl)) or "nenhuma")
     return out
