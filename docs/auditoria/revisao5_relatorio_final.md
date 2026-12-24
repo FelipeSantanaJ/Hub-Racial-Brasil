@@ -2,7 +2,7 @@
 
 <!-- Gerado por `python -m src.auditoria.revisao5_relatorio_final`; não editar à mão. -->
 
-Hub-Racial-Brasil, branch `auditoria/revisao5` (PR #27, 46 commits sobre a main `dfe2f60` quando este relatório foi
+Hub-Racial-Brasil, branch `auditoria/revisao5` (PR #27, 49 commits sobre a main `dfe2f60` quando este relatório foi
 gerado; o merge é do Felipe). Revisão feita entre 22 e 23/12/2026 por Claude Code, a pedido do Felipe, com o roteiro dele (Fases A–F). Os
 números deste relatório saem de `src/auditoria/revisao5_relatorio_final.py`, que os lê dos artefatos da revisão; a
 avaliação é minha. Detalhes: diagnóstico em [`revisao5_diagnostico_2212.md`](revisao5_diagnostico_2212.md),
