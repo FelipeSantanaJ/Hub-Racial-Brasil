@@ -188,3 +188,62 @@ defeito do Hub ou defeito meu.
 
    Paro ao fim do bloco 1 para você ver a primeira comparação e paro de novo no fim. Se preferir, as leituras de todos
    os blocos podem ser fixadas de uma vez, antes de qualquer código.
+
+## 10. Aprovação e leituras do bloco 1 fixadas antes de rodar (24/12/2026)
+
+Felipe: "aprovado com as recomendações, pode começar pelo bloco do DATASUS". Decisões: 1 (A) `pyreaddbc` só para
+descomprimir, leitor de DBF meu; 2 (A) 8 zips da Visita 1, quando chegar o bloco 3; 3 consulta nova ao SIDRA 9606; 4
+os 11 estudos; 5 leituras por bloco antes do código, parada ao fim do bloco 1.
+
+O bloco 1 roda junto com o 1b (população), porque as taxas da SA1 e da VI1 precisam do denominador. A VI2 entra aqui só
+com o número que depende apenas do SIM (14%); as taxas por escolaridade ficam no bloco 2 (Censo).
+
+Leituras (lidas nas §3–§5 e §13 de SA0, VI0, SA1, SA2, VI1 e VI2 e nas chaves do registro; sem abrir as tabelas-alvo):
+
+1. **Convenções comuns.** Adoto as da §13 da SA0, SA1 e VI1 como estão: ano = caracteres 5–8 de `DTOBITO`/`DTNASC`;
+   UF = 2 primeiros dígitos de `CODMUNRES` (fora das 27: só no nacional da completude, excluído das taxas e contado);
+   raça = `RACACOR` aparado, 1 Branca, 2 Preta, 4 Parda, 5 Indígena, Negra = {2, 4}, 3 fora, ignorada ∉ {1,…,5};
+   sexo ∈ {1, 2}; idade em anos pelo código `IDADE` (0 se 1º dígito 0–3; −400 se 400–499; 100 + (−500) se 500–599);
+   causa pelos 3 primeiros caracteres de `CAUSABAS`.
+2. **Leitura dos arquivos.** SHA-256 de cada `.dbc` contra `datasus/_downloads.csv`; descompressão por
+   `pyreaddbc.dbc2dbf` no venv `~/.venvs/r8_datasus` (só isso); DBF lido por código meu (cabeçalho, descritores de
+   campo, registros de largura fixa, registro apagado `*` fora); número de registros conferido com a coluna `linhas`
+   do `_downloads.csv`.
+3. **Completude (SA0, VI0).** % ignorada = ignorados ÷ todos os registros do recorte, sem filtro de sexo, idade ou UF.
+   Recortes do SIM: todas; < 1 ano; materno (O00–O95, O98–O99, `SEXO` 2, `IDADE` 410–449); os 7 grupos da SA1
+   (circulatórias, neoplasias, externas, infecciosas, respiratórias, endócrinas, mal definidas); homicídio (X85–Y09,
+   Y35–Y36); homicídio 15–29 (`IDADE` 415–429); Y35; Y10–Y34. SINASC: `RACACORMAE` e `RACACOR`. **L166, 2,6** = máximo,
+   no Brasil em 2022, da % ignorada nos 7 grupos de causa e nos dois campos do SINASC (todas e materno ficam ao lado,
+   como informação). **6,1** = < 1 ano, 2022. **VI0 1,4** = homicídio, 2022, Brasil.
+4. **Exclusão de UF.** Calculada por mim: UF-ano-recorte com mais de 10% ignorado sai do recorte (regra da SA0/VI0).
+   Uso a minha lista, não a tabela do Hub; a lista entra no relatório.
+5. **População.** Consulta nova à URL do MANIFEST (`t/9606 … c287/93070,…,6653`). Comparo cada valor com o JSON
+   guardado; se forem iguais, sigo com a minha; se não, sigo com a minha e relato. 17 grupos de idade, 80+ = soma de
+   80–84 a 100+; pesos como na §13 da SA1 (população Total do Brasil por idade × sexo; na R_asu, Total da UF × idade ×
+   sexo ÷ Brasil; estrato com população zero numa das raças comparadas sai, pesos renormalizados).
+6. **SA1.** Causas externas, 2022: R_as e R_asu Negra ÷ Branca (**30%** e **27%**); R_as Parda ÷ Branca (**44%**). Por UF,
+   todas as causas: R_as da UF com os pesos do Brasil; publicável se a UF não sai pela regra do item 4 no recorte
+   "todas" e tem pelo menos 20 óbitos em cada raça comparada; **0,54** e **1,66** = mínimo e máximo das publicáveis.
+   *Regra:* R_as < 1 em todas as publicáveis do Sul (4) e do Sudeste (3), e > 1 em todas as do Nordeste (2).
+7. **SA2.** Como a §13 da SA2. Pré-natal pela raça da mãe, UF-ano fora pelo SINASC "mãe". 2024: % 7+ consultas
+   (`CONSULTAS` 4 ÷ 1–4) Negra e Branca (**77**, **85**), bruta (**8,3**) e padronizada por UF × idade da mãe (**4,3**;
+   pesos = nascidos vivos de 2024 do estrato, todas as raças); 2015: bruta (**18**). 1º trimestre 2024 (`MESPRENAT`
+   01–03 ÷ (`MESPRENAT` 01–09 ou `CONSULTAS` 1)): Negra e Branca (**83**, **89**), padronizada (**4,0**). RMM 2022–24,
+   Brasil: Negra ÷ Branca (**16%**) e Preta ÷ Branca (**78%**), UF-ano fora pelo SIM "materno" ou pelo SINASC "mãe".
+   *Regra:* RMM Negra ÷ Branca abaixo de 1 (estimativa pontual) no Norte (1) e no Nordeste (2). As diferenças em p.p.
+   são p_B − p_N.
+8. **VI1.** Como a §13 da VI1, 2022. Homicídio, todas as idades: R_as (**2,5**), R_asu (**2,18**) com IC 95% (Var(TP) =
+   Σ w² D ÷ P²; delta do log; Wald) (**2,13**; **2,23**); limite R_asu com os Y10–Y34 somados (**1,9**). 15–29 (grupos
+   3–5, pesos restritos a esses grupos): R_as (**3,0**), R_asu (**2,6**), limite (**2,5**). Parda e Preta ÷ Branca, R_as
+   (**2,8**; **1,4**): leio pela chave do registro (recorte "homicídio", todas as idades); a frase do README está no
+   item de 15–29, então calculo também em 15–29 e relato as duas. Peso da indeterminada no Brasil (**25%**) = Y10–Y34 ÷
+   (homicídio + Y10–Y34), todos os registros. Y35 2022–2024: taxa bruta anual média por 100 mil, Negra e Branca
+   (**1,75**; **0,53**), razão (**3,3**); UF fora em qualquer dos três anos no recorte Y35 sai.
+9. **"Sem cor registrada" na VI1 (1,1% e 1,0%) × VI0 (1,4%).** A VI0 conta todos os registros. Leitura principal da
+   VI1: % ignorada no universo das taxas (UF válida, sexo e idade conhecidos, UFs fora excluídas), com Amarela no
+   denominador. Calculo também sem o filtro e relato as duas.
+10. **VI2, 14%.** % de `ESC` ignorada (∉ {1,…,5}) nos homicídios 15–29 de 2022–2024 somados, Negra e Branca, sexo
+    conhecido, UFs fora excluídas (o universo da VI2). Ao lado: todos os registros.
+11. **Constantes do texto.** 15, 29, 1 (menores de 1 ano; abaixo de 1; 1º trimestre), 95 (IC 95%) e 100 (por 100 mil) não
+    são calculados: o comparador só confere que estão no texto.
+12. **Arredondamento.** O meu número, arredondado com as casas que o README usa, tem de dar o mesmo texto.
