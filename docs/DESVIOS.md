@@ -2,7 +2,7 @@
 
 Gerado por `src/auditoria/indice_desvios.py` a partir do `docs/rumo8/ESTADO.md`, de `docs/auditoria/faseR2_r23.md` e da §14 das fichas IR (revisão de 17/12/2026, achado 16). Não editar à mão: o teste `tests/test_indice_desvios.py` confere que este arquivo é a saída do script.
 
-Desvios numerados (1–86) valem para o projeto; os locais (IRk-n) valem só para a ficha do estudo. O resumo e a decisão estão cortados; o texto inteiro está em "onde".
+Desvios numerados (1–91) valem para o projeto; os locais (IRk-n) valem só para a ficha do estudo. O resumo e a decisão estão cortados; o texto inteiro está em "onde".
 
 | Id | Data | Fase / estudo | Resumo | Decisão do Felipe | Fichas que citam | Onde |
 |---|---|---|---|---|---|---|
@@ -94,6 +94,9 @@ Desvios numerados (1–86) valem para o projeto; os locais (IRk-n) valem só par
 | 86 | 19/12/2026 | Revisão de 17/12/2026 | Medicina pela CINE 0912 como definição principal no EF6 | "aprovado o Desvio 86, faz o (b) e registra o (a)" | E6, EF6 | `docs/rumo8/ESTADO.md:615` |
 | 87 | 19/12/2026 | Revisão de 17/12/2026 | Medicina pela CINE 0912 como definição principal no E6 | "Desvio 87: a, aprovado, pode aplicar a F2" | E6 | `docs/rumo8/ESTADO.md:636` |
 | 88 | 22/12/2026 | Revisão independente 4 (achado 6) | D3: 200 permutações no valor aleatório da segregação, como sensibilidade | "siga sua recomendação na D3 e aplique a melhoria do inventário" | D3 | `docs/rumo8/ESTADO.md:690` |
+| 89 | 23/12/2026 | Revisão 5 (item 8, notas nas fichas D1, I1 e E3) | Posterior ao resultado · D1: faixas de idade do código (18–24, 25–29, …, 60–64, 65+), que o registro não fixava | "registrar as notas da revisão 5 como desvios numerados em DESVIOS.md, marcados como posteriores ao resultado, sem mudar número" | D1 | `docs/rumo8/ESTADO.md:715` |
+| 90 | 23/12/2026 | Revisão 5 (item 8, notas nas fichas D1, I1 e E3) | Posterior ao resultado · I1: 20+ na execução no lugar do 18+ do registro prévio | "registrar as notas da revisão 5 como desvios numerados em DESVIOS.md, marcados como posteriores ao resultado, sem mudar número" | I1 | `docs/rumo8/ESTADO.md:724` |
+| 91 | 23/12/2026 | Revisão 5 (item 8, notas nas fichas D1, I1 e E3) | Posterior ao resultado · E3: diferença "Bruta" calculada na amostra com INSE válido | "registrar as notas da revisão 5 como desvios numerados em DESVIOS.md, marcados como posteriores ao resultado, sem mudar número" | E3 | `docs/rumo8/ESTADO.md:733` |
 | IR1-1 | 11/12/2026 | IR1 | tabelas de centis usadas em todos os anos; validação (i) só para AC 2021–2024 (antes, centis extraídos em set/2023 e Grandes Números de outra data). Desvio … | "aprovado as duas recomendações, pode seguir com a F2" | IR1 | `docs/studies/IR1/ficha.md:243` |
 | IR1-2 | 11/12/2026 | IR1 | AC 2018 fora do estudo (último 0,001% corrompido na fonte). | "aprovado as duas recomendações, pode seguir com a F2" | IR1 | `docs/studies/IR1/ficha.md:243` |
 | IR1-3 | 11/12/2026 | IR1 | "a correção não mexe" só se o IC95% do Δ ficar inteiro dentro de ±2 p.p. (nível) ou ±1 p.p. (variação); se o Δ não passar no critério de "mexe" e o IC sair … | "aprovado a recomendação, pode seguir com a F3" | IR1, IR2, IR3, IR5 | `docs/studies/IR1/ficha.md:230` |

@@ -333,6 +333,7 @@ Redação do adendo 10B, aprovada em 21/11/2026 (§14):
 |---|---|---|
 | 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18); RIF-OB passa a citar também FFL (2018), onde está a decomposição (2009 é a regressão RIF) |
 | 2026-12-23 | Claude Code | §3: nota com as faixas de idade usadas pelo código (18–24, …, 65+), que o registro não fixava; achado da revisão 5, item 8. Sem mudança de número |
+| 2026-12-24 | Claude Code | a nota de 23/12 vira o Desvio 89 (`docs/DESVIOS.md`), posterior ao resultado; sem mudança de número nem do registro prévio |
 | 2026-12-19 | Claude Code | Marca "a confirmar" retirada (F2b das marcas restantes): nota técnica do IBGE sobre a reformulação do questionário no 4T2015 (quesito 9) e histórico de atualizações dos microdados no FTP (`VD3004` em 16/05/2019); efeito na `VD3004` segue [INFERIDO] |
 
 ## 14. Decisões do Felipe

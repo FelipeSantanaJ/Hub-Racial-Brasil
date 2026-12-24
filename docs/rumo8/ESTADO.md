@@ -711,3 +711,30 @@ Decisão do Felipe (22/12/2026): "siga sua recomendação na D3 e aplique a melh
 - 23/12/2026 · Fase F, ajuste de CI: 59f40df. O teste que regera o `PROVENIENCIA_README.md` falhou no CI (clone raso, sem a base da r25 para o `git log`); sem histórico o indicador "reproduzido" passa a vir do relatório versionado (declarado no código), e localmente segue recalculado. CI verde.
 - 23/12/2026 · README coerente com o indicador de reproduzidos (pedido: "pode aplicar a correção do item 1 e fazer o push"; achado de uma leitura do README em outra sessão): 4a67bb2. A tabela "Como ler" do README ainda dizia que nenhum número fora reproduzido de ponta a ponta, frase que eu tinha corrigido só no `PROVENIENCIA_README.md` na Fase F (4 de 326). README sem número (um número ali entraria na própria contagem): "só uma pequena parte", com ponteiro para a contagem, também no parágrafo "O que foi reproduzido" (rodar o roteiro inteiro ≠ reproduzir cada número citado). Teste novo `test_readme_coerente_com_reproduzidos` amarra a frase ao indicador. Suíte: 635 passed.
 - 23/12/2026 · Abertura do README (pedido: "pode ajustar a frase de abertura do README e fazer o push"): f955955. A abertura dizia que o Hub compara saúde e moradia; a Fase 6 (SA, HB, VI) foi rodada e aprovada em 21/11/2026 com "nada vira conteúdo", então a frase passa a dizer que esses temas foram analisados, com resultado nas fichas, e não entram no texto até a decisão editorial; fontes do texto: IBGE, INEP e outras (DataSUS só na Fase 6). Na conversa eu tinha dito, por engano, que a Fase 6 não fora rodada; corrigido antes do commit. Suíte: 635 passed.
+
+### Desvio 89 — Posterior ao resultado · D1: faixas de idade do código (18–24, 25–29, …, 60–64, 65+), que o registro não fixava (23/12/2026, registrado em 24/12/2026)
+
+Fase: Revisão 5 (item 8, notas nas fichas D1, I1 e E3).
+Decisão do Felipe (24/12/2026): "registrar as notas da revisão 5 como desvios numerados em DESVIOS.md, marcados como posteriores ao resultado, sem mudar número"
+
+**O quê.** O registro prévio da D1 (§3) diz "faixas de 5 anos" sem fixar os limites. O código (`src/processing/bloco_d.py`, `pd.cut` com cortes 17, 24, 29, …, 64) usa 18–24, 25–29, …, 60–64 e 65+: a primeira faixa tem 7 anos e a última é aberta. Com outra partição (18–19, 20–24, …), a parte associada fica a menos de 0,1 p.p. da publicada, nas duas escalas (valores no relatório do item 8). Nota em `docs/studies/D1/ficha.md` (§3).
+
+**Posterior ao resultado.** Achado na validação independente da revisão 5, item 8 (`docs/auditoria/revisao5_item8.md`, 23/12/2026), depois de o resultado estar publicado; a nota na ficha é de 23/12/2026 (f3b7550). O registro prévio fica como foi escrito. **Nenhum número muda.**
+
+### Desvio 90 — Posterior ao resultado · I1: 20+ na execução no lugar do 18+ do registro prévio (23/12/2026, registrado em 24/12/2026)
+
+Fase: Revisão 5 (item 8, notas nas fichas D1, I1 e E3).
+Decisão do Felipe (24/12/2026): "registrar as notas da revisão 5 como desvios numerados em DESVIOS.md, marcados como posteriores ao resultado, sem mudar número"
+
+**O quê.** O registro prévio da I1 (§3 e §4) diz 18+; a execução usa 20+ nas duas fontes, porque o Censo público só traz a idade em faixas de 5 anos (P0180; 20+ = P0180 de 05 a 17, a categoria 99 fica fora). O desvio foi declarado no §10 junto com o resultado (20/10/2026), mas não tinha número; a nota de 23/12 o aponta ao lado do registro. Nota em `docs/studies/I1/ficha.md` (§4).
+
+**Posterior ao resultado.** Achado na validação independente da revisão 5, item 8 (`docs/auditoria/revisao5_item8.md`, 23/12/2026), depois de o resultado estar publicado; a nota na ficha é de 23/12/2026 (f3b7550). O registro prévio fica como foi escrito. **Nenhum número muda.**
+
+### Desvio 91 — Posterior ao resultado · E3: diferença "Bruta" calculada na amostra com INSE válido (23/12/2026, registrado em 24/12/2026)
+
+Fase: Revisão 5 (item 8, notas nas fichas D1, I1 e E3).
+Decisão do Felipe (24/12/2026): "registrar as notas da revisão 5 como desvios numerados em DESVIOS.md, marcados como posteriores ao resultado, sem mudar número"
+
+**O quê.** O registro prévio da E3 não diz em que amostra a diferença bruta é calculada. A coluna "Bruta" da §10 (e o 0,4 DP do README) é a diferença na amostra com INSE válido (`especificacao = "bruto (amostra com INSE)"`), para que as quatro colunas usem os mesmos alunos; o `n` é o do grupo comparado e o DP que divide é o da série, com todos os alunos com proficiência e peso válidos. Em todos os alunos, sem exigir INSE, a diferença bruta em DP muda a partir da 3ª casa decimal. Nota em `docs/studies/E3/ficha.md` (§10).
+
+**Posterior ao resultado.** Achado na validação independente da revisão 5, item 8 (`docs/auditoria/revisao5_item8.md`, 23/12/2026), depois de o resultado estar publicado; a nota na ficha é de 23/12/2026 (f3b7550). O registro prévio fica como foi escrito. **Nenhum número muda.**

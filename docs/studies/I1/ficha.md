@@ -184,6 +184,7 @@ Redação do adendo 10B, aprovada em 21/11/2026 (§14):
 | 2026-10-20 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-20 | Claude Code | resultados; desvio: 18+ → 20+ (idade em faixas no Censo público) |
 | 2026-12-23 | Claude Code | §4: nota apontando o desvio 18+ → 20+ do §10 junto ao registro prévio; achado da revisão 5, item 8. Sem mudança de número |
+| 2026-12-24 | Claude Code | a nota de 23/12 vira o Desvio 90 (`docs/DESVIOS.md`), posterior ao resultado; sem mudança de número nem do registro prévio |
 | 2026-11-14 | Claude Code | Rumo ao 8, Fase 3: H1 "refutada pelo critério" (§10); adendo 10B (cortes de renda); proposta de §11 |
 
 ## 14. Decisões do Felipe
