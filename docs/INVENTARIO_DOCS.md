@@ -29,7 +29,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/PLANO.md` | 18 | `faixas_salario_minimo` | 2026-11-21 23:00 | 2026-12-22 19:12 | sim | sim | teste | não | 1 de 18 | não |
 | `docs/PLANO_DE_ANALISE.md` | 1 | `decomposicao_raca_genero` | 2026-11-02 13:07 | 2026-12-22 16:23 | sim | sim | não | sim | não | não |
 | `docs/PROVENIENCIA_README.md` | 2 | `d4_territorio` | 2026-12-15 00:05 | 2026-12-24 04:24 | sim | sim | não | sim | 1 de 2 | não |
-| `docs/REPRODUCAO_GRAFO.md` | 2 | `precisao_graficos` | 2026-11-25 14:26 | 2026-12-24 05:39 | sim | sim | não | sim | não | não |
+| `docs/REPRODUCAO_GRAFO.md` | 2 | `precisao_graficos` | 2026-11-25 14:26 | 2026-12-24 05:50 | sim | sim | não | sim | não | não |
 | `docs/auditoria/antes_depois.md` | 54 | `habitacao_hiato_regional` | 2026-11-20 16:46 | 2026-10-13 04:32 | n/a (registro datado) | sim | não | sim | 1 de 54 | não |
 | `docs/auditoria/faseR_f1.md` | 1 | `hiato_racial` | 2026-11-02 12:06 | 2026-12-15 00:07 | n/a (registro datado) | sim | não | sim | todas | não |
 | `docs/auditoria/faseR_f2.md` | 1 | `deflator_ibge` | 2026-09-04 20:02 | 2026-11-27 20:29 | n/a (registro datado) | sim | não | não | não | não |
