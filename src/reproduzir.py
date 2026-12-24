@@ -151,7 +151,7 @@ ETAPAS: tuple[Etapa, ...] = (
     Etapa(7, "Fase 8 (publicação) e registros", (
         P("auditoria.r8_f8_c5_t4", ("--classificar",)), P("auditoria.r8_f8_c5_t4"),
         P("auditoria.r8_f8_c5_t3", (), (), "", sem_m=True),
-        P("auditoria.r8_f8_status"), P("auditoria.r8_f8_decisoes"), P("auditoria.r8_f8_changelog"),
+        P("auditoria.r8_f8_status"), P("auditoria.readme_fase6"), P("auditoria.r8_f8_decisoes"), P("auditoria.r8_f8_changelog"),
         P("auditoria.checagem_parquets"), P("auditoria.inventario_parquets"),
     )),
     Etapa(8, "Fase R e Roteiro 2", (

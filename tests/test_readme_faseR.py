@@ -417,3 +417,10 @@ def test_d80_regra_readme_e_adendos():
 def test_relatorio_d80_regenera_igual():
     from src.auditoria import faseR2_d80_data as d80
     assert d80.relatorio() == d80.RELATORIO.read_text(encoding="utf-8")
+
+
+def test_secao_saude_moradia_violencia_igual_as_fichas():
+    """24/12/2026: a seção da Fase 6 é copiada por script da §11 aprovada de cada ficha (SA, HB, VI)."""
+    from src.auditoria import readme_fase6 as f6
+    assert README == f6.aplicar(README), "rode python -m src.auditoria.readme_fase6"
+    assert "ainda **não** passaram por reprodução independente" in README
