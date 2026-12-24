@@ -247,3 +247,57 @@ Leituras (lidas nas §3–§5 e §13 de SA0, VI0, SA1, SA2, VI1 e VI2 e nas chav
 11. **Constantes do texto.** 15, 29, 1 (menores de 1 ano; abaixo de 1; 1º trimestre), 95 (IC 95%) e 100 (por 100 mil) não
     são calculados: o comparador só confere que estão no texto.
 12. **Arredondamento.** O meu número, arredondado com as casas que o README usa, tem de dar o mesmo texto.
+
+### 10.1 Bloco 1: resultado (24/12/2026)
+
+35 de 38 itens reproduzem; o texto do README sai igual nos 35 números. Os 3 de fora têm causa achada, todos de universo
+que a ficha não escreve: o peso da indeterminada (a VI0 define em todos os registros, e o Hub publica no universo das
+taxas da VI1) e a diferença bruta de 7+ consultas em 2015 e 2024 (o Hub tira as mães com `IDADEMAE` 99, como na
+padronização). Os dois diagnósticos foram feitos depois da comparação, o segundo com o ok do Felipe para ler o
+`parquet_f6`. Relatório: `fase6_f3.md`.
+
+### 10.2 Bloco 2 (Censo 2022): leituras fixadas antes de rodar (24/12/2026)
+
+Felipe: "pode ler o parquet_f6 e depois fixar as leituras do bloco 2". Lidas as §3–§5 e §13 de HB0, HB2 e VI2, as
+chaves do registro e os Desvios 57, 58, 62, 65, 66 e 69 no ESTADO, sem abrir tabelas-alvo. Uma espiada no formato dos
+zips (cabeçalho e 5 linhas do AC) foi barrada pelo modo automático (regra que nega a leitura de `.zip`); as leituras
+abaixo seguem o formato que as fichas registram, e o código confere o formato com `assert`.
+
+1. **Entrada.** 27 zips de microdados e o zip "Características do Domicílio – Parte 2" dos agregados por setor, com
+   SHA-256 contra o MANIFEST. CSV com `;`, lido em fluxo do zip (codificação latin-1 se UTF-8 falhar), só as colunas
+   usadas. Ligação pessoa–domicílio por `P0100` = `D0100` dentro da UF.
+2. **Universo da amostra.** Domicílios particulares permanentes ocupados (`D0130` = 01), peso `D0110`; pessoas com peso
+   `P0110`; responsável `P0170` = 01; raça `P0210` (1 Branca, 2 Preta, 3 Amarela, 4 Parda, 5 Indígena, 9 ignorado;
+   Negra = 2 + 4); domicílio com responsável de cor ignorada fica fora (contado).
+3. **HB2, amostra, Brasil, pela raça do responsável.** I2 = `D0250` ∈ {1, 2} ÷ domicílios com `D0250` preenchido (9 =
+   "sem banheiro nem sanitário" conta como não adequado; branco fora). I6 = `D0240` > 2 (número com 2 casas, vírgula ou
+   ponto); branco fora. I7 = `D0190` ∈ {1, 2} (próprio); branco fora. Alvos: **59** e **73** (I2), **14** e **7** (I6),
+   **70** e **73** (I7), em %.
+4. **HB2, entre × dentro (I2).** Células = UF × `D0140` × `D0120`. s_g,c = parcela dos domicílios (pesados) do grupo g
+   no denominador de I2 que estão na célula c; p_g,c = I2 na célula; barras = média simples de N e B. Célula com um só
+   grupo: p do ausente = p do presente. Δ = p_N − p_B; W = Σ_c s̄_c (p_N,c − p_B,c) ÷ Δ. Alvos: **28** = 100 · W e **72** =
+   100 · (1 − W).
+5. **HB2, universo (agregados por setor).** Esgoto pela cor do responsável: 8 categorias × 5 raças, `V00341`–`V00380`
+   (bloco k em 341 + 5k; dentro do bloco, branca, preta, amarela, parda e indígena). Numerador de I2 = blocos 1 e 2 (rede
+   geral ou pluvial; fossa ligada à rede); denominador = soma dos 8 blocos. "X" (sigilo) = 1 numa rodada e 2 na outra
+   (Desvio 66 (a)); outro valor não numérico interrompe a conta. Município = 7 primeiros dígitos do código do setor.
+   Entre municípios = Σ_m (s_N,m − s_B,m) · p̄_m, com a mesma regra da célula de um só grupo. Alvos: **76** e **77** =
+   100 · (entre municípios ÷ Δ), menor e maior das duas rodadas.
+6. **HB0, Censo.** % ponderada por `P0110`, entre moradores de domicílios particulares permanentes ocupados, com
+   `P0210` = 9 ou `MP0210` = 1. *Regra:* abaixo de **0,02**. Concordância: % dos domicílios (peso `D0110`, responsável com
+   cor declarada) em que todos os moradores com cor declarada estão no grupo do responsável (Branca, Negra, Amarela,
+   Indígena); a frase "cerca de um em cada quatro" é conferida com 100 − concordância (sem número no README).
+7. **VI2, taxas por escolaridade, 15–29, 2022–2024.** Numerador: os homicídios 15–29 do bloco 1 (mesmas convenções e
+   UFs), por raça (Negra, Branca) × UF × grupo de 5 anos × `ESC` (L1 = 1–3, L2 = 4, L3 = 5; ignorado = fora de 1–5),
+   gravados pelo script do bloco 1 num arquivo intermediário em `data/raw/fase6_f3/` (fora do git). Ignorados repartidos
+   na proporção dos conhecidos dentro de raça × UF × grupo de 5 anos, ou de raça × grupo no Brasil se a célula não tiver
+   conhecidos; limites com todos em L1 e todos em L3. Denominador: pessoas da amostra (`Pessoas`, todas), `P0180` ∈ {04,
+   05, 06}, `P0210` 1 ou 2/4, peso `P0110`, níveis `P0760` 1–2 / 3–5 / 6–7 (fora de 1–7: excluído e contado). Taxa = 10⁵
+   · (óbitos ÷ 3) ÷ população. Alvos: razões **2,6**, **2,1**, **2,2**; bruta (todos os óbitos com cor Negra ou Branca ÷
+   população 15–29) **3,2**; taxas de L1 e L3, Negra **225** e **4,8**, Branca **86** e **2,2**.
+8. **VI2, regra.** Var(ln R) = 1/D_N + 1/D_B + Var(ln P_N − ln P_B), com a variância da população por bootstrap
+   **Poisson** (peso de cada domicílio, `P0100`, multiplicado por Poisson(1); 200 réplicas; semente 20261224). É outro
+   método que o do Hub (500 reamostragens dentro de UF × situação): o alvo é a classe da regra, não o EP. *Regra:* IC
+   inferior > 1 nos três níveis, no principal e nos dois limites; célula com menos de 20 óbitos no principal → "não
+   avaliável".
+9. **Bloqueio.** Se o modo automático barrar a leitura dos zips pelo script de validação, paro e peço o ok.
