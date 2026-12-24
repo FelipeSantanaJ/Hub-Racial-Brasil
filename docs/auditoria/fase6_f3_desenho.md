@@ -391,3 +391,41 @@ bootstrap Rao–Wu, as médias descritivas e Indígena não têm número no READ
     1 dos 575 estratos da população principal tem uma só UPA (9 de 39.104 domicílios). Felipe: "pode usar contribuição
     zero e rodar o bloco 5". O estrato entra com contribuição zero na variância; o número de estratos assim é registrado.
     Se o EP ficar fora da tolerância analítica (1e-3), volto a pedir antes de qualquer segunda leitura.
+
+**Resultado do bloco 5 (24/12/2026).** 22 de 22 itens reproduzem, texto do README igual nos 2 números e as 2 saídas da
+regra iguais (`fase6_f3.md`), com o estrato de UPA única com contribuição zero (leitura 13); nenhuma segunda leitura.
+
+### 10.5 Bloco 3 (PNADC Visita 1): leituras fixadas antes de rodar (24/12/2026)
+
+Felipe: "pode fixar as leituras do bloco 3". Lidas as §3–§5 e §13 da HB0 e da HB1, o §14 da HB1 (Desvio 62 (b)), as
+linhas L170 e L185–L186 do registro e, no MANIFEST, os `input_*.txt` e dicionários da Visita 1 e o `_resumo_extracao.csv`
+(linhas por ano) da extração do Hub, sem abrir as tabelas-alvo (`r8_f6_hb0_pnadc.csv`, `r8_f6_hb1_antes_depois.csv`)
+nem o código do Hub (`agregacoes_habitacao.py`, `pnadc_core`, `r8_f6_hb0*.py`, `r8_f6_hb1*.py`, extração da Visita 1).
+Decisão 2 (A) da §10: baixar de novo os 8 zips.
+
+1. **Download.** Script próprio lista a pasta `.../Anual/Microdados/Visita/Visita_1/Dados/` do FTP do IBGE (HTTPS),
+   escolhe o único `PNADC_<ano>_visita1_<versão>.zip` de cada ano (2016–2019, 2022–2025), informa nome e tamanho antes
+   de baixar e grava em `data/raw/fase6_f3/visita1/` (fora do git). Nome, tamanho e SHA-256 de cada zip vão para
+   `docs/auditoria/fase6_f3_visita1_downloads.csv` (versionado), que passa a ser o registro de integridade desses
+   arquivos (o MANIFEST não tem SHA dos dados da Visita 1).
+2. **Versão.** Se a versão no nome do zip de 2019 não for `20250822` (a que a §13 da HB1 registra) ou a do layout que
+   casa com ela não estiver no MANIFEST, o ano é comparado à parte, como mudança da fonte (§5). Em 2025 a extração do
+   Hub usou o input `20260508` (§13 da HB1); se o FTP tiver outra versão, a comparação de 2025 também sai à parte.
+   **Contagem de linhas** de cada ano conferida com o `_resumo_extracao.csv` do Hub (igual).
+3. **Leitura.** Largura fixa pelas posições do `input_PNADC_<ano>_visita1_<versão>.txt` do IBGE da mesma versão do zip
+   (do disco, com SHA-256 do MANIFEST; se não houver, baixado da pasta `Documentacao` e o SHA vai para o mesmo CSV), lido
+   por código próprio (linhas `@posição VARIÁVEL [$]largura[.decimais]`).
+4. **HB0, PNADC (L170).** Por ano: % ponderada por `V1032`, entre todas as pessoas da Visita 1, com `V2010` ∉ {1, …, 5}
+   ou vazio, no Brasil. **Alvo:** o máximo dos 8 anos, abaixo de **0,05** (o README dá um limite, como o 0,02 do Censo).
+   Por UF × ano, o máximo vai como informação. Se o Hub publicar o máximo por UF e não o nacional, isso vira 2ª leitura
+   posterior.
+5. **HB1, 2025 (L185).** Pessoas da Visita 1 de 2025, cada uma pela própria cor (`V2010` 1 Branca; 2 e 4 Negra), peso
+   `V1032`. Esgoto adequado (Desvio 62 (b), universo = todos): `S01012A` ∈ {1, 2} = 1; `S01012A` ∈ {3, …, 7} = 0;
+   `S01012A` vazio (não aplicável) com `S01011A` = 0, `S01011B` = 0 ou vazio e `S01011C` ≠ 1 = 0; vazio com banheiro
+   ou sanitário declarado = fora (contado). **Alvos:** **63** e **77** (%, sem casa decimal). O "1" de "Visita 1" é
+   constante do texto.
+6. **HB1, incerteza (fora do README).** EP de p_N, p_B e do hiato por linearização própria (estrato `Estrato`, UPA
+   `UPA`; mesma fórmula do bloco 4; estrato de UPA única com contribuição zero e contado, como a leitura 13 do bloco 5),
+   comparados com a tolerância analítica se a tabela do Hub os tiver.
+7. **Bloqueio.** Se o download falhar (rede, proxy) ou o modo automático barrar o download ou a leitura dos zips pelo
+   script, paro e peço o ok.
