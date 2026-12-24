@@ -23,6 +23,20 @@ def test_indicadores_separados_no_relatorio():
     assert "Não é reprodução em outra máquina nem por outra pessoa" in t
 
 
+def test_readme_coerente_com_reproduzidos():
+    """O README fala dos reproduzidos sem número (um número ali entraria na própria contagem) e aponta para o
+    relatório; a frase tem de bater com o indicador calculado. Até 23/12 o README dizia 'nenhum' com 4 reproduzidos."""
+    t = P.README.read_text(encoding="utf-8")
+    n, _ = P.reproduzidos()
+    pct = n / P.indicadores()["numeros"]
+    assert "nenhum foi reproduzido" not in t.lower() or n == 0
+    if n == 0:
+        assert "nenhum foi reproduzido de ponta a ponta" in t
+    else:
+        assert pct < 0.10, "o README diz 'pequena parte': rever a frase"
+        assert t.count("pequena parte") >= 2 and "reproduzida de ponta a ponta" in t
+
+
 def test_identificada_nao_e_inventada():
     """Só 'identificada' com todos os campos; o resto fica 'pendente' (e não vazio)."""
     for r in P.ler_registro():
