@@ -4,7 +4,7 @@
 
 **Como foi feito.** Leitura estática do código de cada passo de `src/reproduzir.py`: citações literais de arquivos versionados, classificadas em gravação ou leitura pela linha onde aparecem. É uma aproximação: nomes montados em tempo de execução não são vistos, e uma citação pode ser classificada errado. As gravações exatas saem de uma rodada com `python -m src.reproduzir --executar --rastrear` (compara data e tamanho dos arquivos antes e depois de cada passo; grava `docs/proveniencia/rastro_gravacoes.csv`, que este script usa no lugar das gravações estimadas). Essa rodada ainda não foi feita. As leituras continuam estimadas: leituras de parquet em C++ (pyarrow, DuckDB) não passam pelo Python e não seriam vistas por um rastreador simples. A cobertura é a da rodada r25 (13–15/12/2026, clone limpo, mesma máquina; [r25_reproducao](auditoria/r25_reproducao.md)); arquivos posteriores a ela aparecem como não comparados.
 
-Passos no roteiro: 191. Arquivos versionados em `data/processed` e `docs/` (sem `_meta.json`): 1453. Arestas: 1626 (arquivo de arestas: [proveniencia/grafo_dependencias.csv](proveniencia/grafo_dependencias.csv)).
+Passos no roteiro: 191. Arquivos versionados em `data/processed` e `docs/` (sem `_meta.json`): 1453. Arestas: 1632 (arquivo de arestas: [proveniencia/grafo_dependencias.csv](proveniencia/grafo_dependencias.csv)).
 
 ## Camadas
 
@@ -45,7 +45,7 @@ flowchart LR
 
 Insumos (`data/raw`) não são versionados: o r25 conferiu-os pelo SHA-256 do MANIFEST, não por esta tabela. "Só metadado" quer dizer que o conteúdo é igual e só mudou o `_meta.json` (data, commit, hash). "Diferente" está explicado arquivo a arquivo no r25 (achados A1 e A2, corrigidos depois na main); esta tabela não diz que as diferenças continuam.
 
-**Arquivos citados no README** (registro de proveniência e caminhos no texto): 30; no r25: igual byte a byte 22; igual a 1e-9 2; só metadado 0; diferente 6; não comparado 0.
+**Arquivos citados no README** (registro de proveniência e caminhos no texto): 33; no r25: igual byte a byte 23; igual a 1e-9 4; só metadado 0; diferente 6; não comparado 0.
 
 ## Pendências que o grafo mostra
 

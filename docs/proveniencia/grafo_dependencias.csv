@@ -501,6 +501,8 @@ data/processed/d44_segregacao_residencial.parquet,056 processing.graficos_onda6,
 data/processed/d44_segregacao_residencial.parquet,083 auditoria.r8_f3_verif,le,6,estatico
 data/processed/d44_segregacao_residencial.parquet,101 auditoria.r8_f5_ef43_verif,le,6,estatico
 data/processed/d4_territorio.parquet,059 auditoria.r8_registro,le,6,estatico
+data/processed/d4_territorio.parquet,172 auditoria.faseR_numeros_readme,le,8,estatico
+data/processed/d4_territorio.parquet,README.md,citada,,registro/texto
 data/processed/decomposicao_oaxaca_blinder.parquet,041 processing.graficos_fase1 --modo registro,le,5,estatico
 data/processed/decomposicao_oaxaca_blinder.parquet,046 processing.graficos_fase1,le,5,estatico
 data/processed/deflator_ibge.parquet,020 processing.agregacoes_pnadc,le,3,estatico
@@ -1308,6 +1310,8 @@ docs/auditoria/r8_f3_d1_shapley.csv,144 auditoria.faseR_d1_shapley,le,8,estatico
 docs/auditoria/r8_f3_d1_shapley.csv,145 auditoria.faseR_d1_shapley --domestico-dividido,le,8,estatico
 docs/auditoria/r8_f3_d44_escalas.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_h42_manski.csv,083 auditoria.r8_f3_verif,le,6,estatico
+docs/auditoria/r8_f3_h42_manski.csv,172 auditoria.faseR_numeros_readme,le,8,estatico
+docs/auditoria/r8_f3_h42_manski.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f3_h42_transicoes.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_i1_cortes.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_i1_decisao.json,083 auditoria.r8_f3_verif,le,6,estatico
@@ -1315,6 +1319,8 @@ docs/auditoria/r8_f3_i1_decisao.json,178 auditoria.revisao5_comparar,le,8,estati
 docs/auditoria/r8_f3_i1_ufs.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_pof_correspondencia.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_pof_razoes.csv,083 auditoria.r8_f3_verif,le,6,estatico
+docs/auditoria/r8_f3_pof_razoes.csv,172 auditoria.faseR_numeros_readme,le,8,estatico
+docs/auditoria/r8_f3_pof_razoes.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f3_pt_coeficientes.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_pt_sensibilidade.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_saeb.csv,083 auditoria.r8_f3_verif,le,6,estatico
