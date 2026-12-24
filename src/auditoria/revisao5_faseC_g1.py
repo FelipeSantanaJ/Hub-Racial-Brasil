@@ -5,7 +5,7 @@ DuckDB; lê o CSV de cursos de cada zip (SHA-256 conferido contra o MANIFEST ant
 com o publicado fica em revisao5_faseC_comparar.py.
 
 Uso (rodar como arquivo, isolado):
-    python -I -X utf8 src/auditoria/revisao5_faseC_g1.py --inep <pasta dos zips> [--reps 999]
+    python -I -X utf8 src/auditoria/revisao5_faseC_g1.py [raiz] [--inep <pasta dos zips>] [--reps 999] [--diag-y2]
 Grava docs/auditoria/revisao5_faseC_g1_calculo.csv e docs/auditoria/revisao5_faseC_g1_painel.csv.
 """
 from __future__ import annotations
@@ -231,11 +231,43 @@ def calcular(inep: pathlib.Path, reps: int) -> tuple[pd.DataFrame, pd.DataFrame]
     return pd.DataFrame(linhas), painel
 
 
+def diag_y2(inep: pathlib.Path) -> pd.DataFrame:
+    """Diagnóstico posterior à comparação (o Y2 não bateu em 2010–2012): outras regras de amostra para o Y2.
+
+    Não muda a leitura fixada (item 7 da §10 do desenho); só mostra se alguma regra simples explica a diferença.
+    """
+    p, _ = montar(inep)
+    proc = p.QT_ING_PROCESCPUBLICA + p.QT_ING_PROCESCPRIVADA
+    rz = 100 * p.QT_ING_PROCESCPUBLICA / proc.where(proc > 0)
+    regras = {"leitura fixada (informados > 0)": rz,
+              "informados >= 10": rz.where(proc >= 10), "informados >= 30": rz.where(proc >= 30),
+              "informados >= 50% do QT_ING": rz.where(proc >= 0.5 * p.QT_ING),
+              "não informados < 30": rz.where(p.QT_ING - proc < 30),
+              "QT_ING no denominador": (100 * p.QT_ING_PROCESCPUBLICA / p.QT_ING).where(proc > 0)}
+    c = contraste(BASES["media_2009_2011"], JANELAS["2016-2019"])
+    out = []
+    for nome, y in regras.items():
+        d, V, meta = event_study(y.to_numpy(float), p.CO_IES.to_numpy(), p.ano.to_numpy(), p.tratada.to_numpy(),
+                                 p.peso.to_numpy(float))
+        out.append({"regra": nome, "n": meta["n"], "theta_media_2009_2011_2016_2019": float(c @ d),
+                    "ep_cr1": float(np.sqrt(c @ V @ c))})
+    return pd.DataFrame(out)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--inep", type=pathlib.Path, default=RAIZ / "data" / "raw" / "externos" / "inep")
+    ap.add_argument("raiz", nargs="?", type=pathlib.Path, default=RAIZ, help="raiz do projeto (src/reproduzir.py)")
+    ap.add_argument("--inep", type=pathlib.Path, default=None, help="pasta dos zips (padrão: <raiz>/data/raw/externos/inep)")
     ap.add_argument("--reps", type=int, default=999)
+    ap.add_argument("--diag-y2", action="store_true", help="só o diagnóstico do Y2 (grava ..._diag_y2.csv)")
     a = ap.parse_args()
+    a.inep = a.inep or a.raiz / "data" / "raw" / "externos" / "inep"
+    if a.diag_y2:
+        dg = diag_y2(a.inep)
+        (RAIZ / "docs" / "auditoria" / "revisao5_faseC_g1_diag_y2.csv").write_text(
+            dg.to_csv(index=False, lineterminator="\n"), encoding="utf-8")
+        print(dg.to_string(index=False))
+        return
     out, painel = calcular(a.inep, a.reps)
     out.to_csv(SAIDA, index=False, encoding="utf-8", lineterminator="\n")
     painel.to_csv(SAIDA_PAINEL, index=False, encoding="utf-8", lineterminator="\n")
