@@ -231,7 +231,7 @@ def calcular(raiz: Path) -> list[tuple[str, str, object]]:
     sem = tot == 0
     put("info", "VI2 celulas sem conhecido (repartidas no Brasil)", int((sem & (ig > 0)).sum()))
     fb = br_share.reindex(pd.MultiIndex.from_arrays([k.index.get_level_values(0), k.index.get_level_values(2)])).to_numpy()
-    share = share.to_numpy()
+    share = share.to_numpy().copy()
     share[sem.to_numpy()] = fb[sem.to_numpy()]
     cen = {"principal": k + share * ig.to_numpy()[:, None],
            "limite L1": k.assign(L1=k["L1"] + ig), "limite L3": k.assign(L3=k["L3"] + ig)}
