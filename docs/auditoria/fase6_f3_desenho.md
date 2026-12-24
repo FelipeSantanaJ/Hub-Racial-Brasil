@@ -301,3 +301,43 @@ abaixo seguem o formato que as fichas registram, e o código confere o formato c
    inferior > 1 nos três níveis, no principal e nos dois limites; célula com menos de 20 óbitos no principal → "não
    avaliável".
 9. **Bloqueio.** Se o modo automático barrar a leitura dos zips pelo script de validação, paro e peço o ok.
+
+**Resultado do bloco 2 (24/12/2026).** 26 de 26 itens reproduzem e o texto do README sai igual nos 19 números
+(`fase6_f3.md`); nenhuma segunda leitura. O IC da VI2, com bootstrap de semente própria, ficou a 2e-4 do Hub.
+
+### 10.3 Bloco 4 (PNS 2019): leituras fixadas antes de rodar (24/12/2026)
+
+Felipe: "pode fixar as leituras do bloco 4". Lidas as §3–§5, §9 e §13 da SA3 e as linhas L181–L184 do registro, sem
+abrir a tabela-alvo (`r8_f6_sa3_resultados.csv`) nem o código do Hub (`r8_f6_sa3.py`, `r8_f6_sa3_verif.py`,
+`variancia`). Só 2019: 2013, as versões com escolaridade e renda e as âncoras do SIDRA não têm número no README (§7).
+
+1. **Entrada.** `PNS_2019_20220525.zip` (microdados, um `.txt` de largura fixa) e `Dicionario_e_input_20220530.zip`
+   (um `input_PNS_2019.sas`), com SHA-256 contra o MANIFEST. Posições, larguras e informats lidos do `.sas` por código
+   próprio (linhas `@posição VARIÁVEL [$]largura[.decimais]`); informat `w.d` sem ponto no campo → divide por 10^d, como
+   o SAS. O código confere com `assert` que cada variável usada está no `.sas` e que o `.txt` é o único membro de dados.
+2. **Comuns (§13).** UF `V0001`; estrato `V0024`; UPA `UPA_PNS`; sexo `C006` (1, 2); idade `C008` ≥ 18, faixas 18–29,
+   30–39, 40–49, 50–59, 60–69, 70+; raça `C009`: 1 Branca, 2 Preta, 4 Parda, 5 Indígena, Negra = {2, 4}; 3 e 9 ficam no
+   universo e no padrão, fora dos domínios.
+3. **A1 (autoavaliação ruim ou muito ruim).** `N001` ∈ {4, 5} ÷ `N001` ∈ {1, …, 5}; universo = morador selecionado
+   (`M001` = 1, `V00291` não nulo), 18+; peso `V00291`; `N001` 9 ou vazio fora (contado). Contagem de linhas válidas
+   conferida com a §10 da ficha (88.531).
+4. **A2 (consultou médico em 12 meses).** `J01101` = 1 ÷ `J01101` ∈ {1, …, 5}; universo = moradores 18+ com `V00281`
+   não nulo; peso `V00281`. **A3 (plano de saúde médico).** `I00102` = 1 ÷ `I00102` ∈ {1, 2}; mesmo universo e peso.
+   Linhas válidas conferidas com a §10 (207.845).
+5. **Proporções e diferenças.** p_g = Σ W y ÷ Σ W no domínio g. Δ_b = p_N − p_B. Δ_p = Σ_s w_s (p_N,s − p_B,s), estratos
+   s = faixa × sexo × UF; w_s = soma dos pesos do universo da A (todas as cores, resposta válida) no estrato ÷ total;
+   estrato sem N ou sem B sai e os w_s são renormalizados (contado). R = Δ_p ÷ Δ_b.
+6. **Incerteza (minha implementação da §13).** z_i = W_i (y_i − p_g,s) ÷ X_g,s (X = soma dos pesos na célula); z de Δ_p
+   = Σ_s w_s (z_N,s − z_B,s) com w_s fixos; z de Δ_b com uma célula por raça; z_R = (z_p − R z_b) ÷ Δ_b. Variância do
+   total de z pela fórmula de conglomerado com reposição: Σ_h n_h ÷ (n_h − 1) Σ_i (t_hi − t̄_h)², com t_hi = soma de z na
+   UPA i do estrato h (todas as linhas do universo entram, z = 0 fora do domínio). Estrato com uma só UPA: contado e,
+   se houver algum, paro e registro (a §10 diz que não há; a política do Hub para esse caso não está na ficha). IC 95% =
+   ± 1,96 EP; p bilateral de Δ_p ÷ EP; BH nos 3 p (A1–A3); EMD = 2,80 · EP(Δ_b).
+7. **Regra (§13).** "sem diferença bruta detectada" se o IC de Δ_b incluir 0; "persiste" se o IC de Δ_p excluir 0,
+   q < 0,05 e R ≥ 0,5; "acompanha a composição" se R < 0,5 e o IC de R ficar abaixo de 0,5; senão "indeterminado".
+   Comparada a saída de cada A com a do Hub (igual).
+8. **Alvos do README.** L181: **7** e **5** (A1, p_N e p_B, %); L182: **19** e **37** (A3, p_N e p_B); L183: **14** (−Δ_p
+   de A3, p.p.); L184: **5,5** (−Δ_b de A2) e **1,9** (−Δ_p de A2); o **12** de "12 meses" é constante do texto. Fora do
+   README, comparados com a tabela do Hub: p_N, p_B, Δ_b, Δ_p e R das três A (pontual, 1e-6); EP, IC, q e EMD
+   (analítico, 1e-3).
+9. **Bloqueio.** Como no bloco 2: se o modo automático barrar a leitura dos zips pelo script, paro e peço o ok.
