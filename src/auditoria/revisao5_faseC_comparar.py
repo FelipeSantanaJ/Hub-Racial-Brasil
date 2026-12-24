@@ -333,9 +333,9 @@ def relatorio(df: pd.DataFrame) -> str:
         L += [f"| **Hub (publicado)** | {int(pp.n)} | {br(pp.estimativa)} | {br(pp.ep_cr1)} | "
               f"{br(pp.estimativa - 1.96 * pp.ep_cr1)} a {br(pp.estimativa + 1.96 * pp.ep_cr1)} |", "",
               "O Y2 não entra na regra C3 nem na manchete do G1. Mas a regra pesa: o IC do Y2 em 2016–2019 inclui "
-              "zero com a regra do Hub e deixa de incluir com a leitura fixada aqui. Proposta (não executada; "
-              "decisão do Felipe): nota datada na §4 da ficha G1 registrando a regra de 30 informados para o Y2, "
-              "como Desvio novo. Nenhum número do Hub foi mudado.", ""]
+              "zero com a regra do Hub e deixa de incluir com a leitura fixada aqui. Registrado como "
+              "Desvio 92 (decisão do Felipe, 24/12/2026): nota datada na §5 da ficha G1, ao lado da regra de "
+              "amostra, com a regra de 30 informados para o Y2. Nenhum número do Hub foi mudado.", ""]
     if not len(inv):
         L += ["Nenhum item fora da tolerância."]
     L += relatorio_ef7(df)

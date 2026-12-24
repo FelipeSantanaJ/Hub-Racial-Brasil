@@ -54,7 +54,7 @@ Com a regra do Hub, o diagnóstico reproduz o publicado: 12 de 12 itens (θ e EP
 | QT_ING no denominador | 1505 | 27,37 | 11,07 | 5,67 a 49,06 |
 | **Hub (publicado)** | 1476 | 21,79 | 11,24 | -0,24 a 43,81 |
 
-O Y2 não entra na regra C3 nem na manchete do G1. Mas a regra pesa: o IC do Y2 em 2016–2019 inclui zero com a regra do Hub e deixa de incluir com a leitura fixada aqui. Proposta (não executada; decisão do Felipe): nota datada na §4 da ficha G1 registrando a regra de 30 informados para o Y2, como Desvio novo. Nenhum número do Hub foi mudado.
+O Y2 não entra na regra C3 nem na manchete do G1. Mas a regra pesa: o IC do Y2 em 2016–2019 inclui zero com a regra do Hub e deixa de incluir com a leitura fixada aqui. Registrado como Desvio 92 (decisão do Felipe, 24/12/2026): nota datada na §5 da ficha G1, ao lado da regra de amostra, com a regra de 30 informados para o Y2. Nenhum número do Hub foi mudado.
 
 
 ## EF7
