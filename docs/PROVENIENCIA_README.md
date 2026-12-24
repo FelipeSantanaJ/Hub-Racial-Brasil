@@ -7,9 +7,9 @@ Os indicadores são **separados** e não se somam.
 
 | Indicador | Números | % |
 |---|---|---|
-| Números no README (fora anos e marcadores) | 430 em 204 linhas | 100% |
-| Proveniência identificada (ficha, tabela, chave, gerador, período) | 159 | 37% |
-| Pegos por teste automático (mutação) | 260 | 60% |
+| Números no README (fora anos e marcadores) | 434 em 206 linhas | 100% |
+| Proveniência identificada (ficha, tabela, chave, gerador, período) | 163 | 38% |
+| Pegos por teste automático (mutação) | 264 | 61% |
 | Reproduzidos de ponta a ponta (microdado → tabela → README) | 113 | 26% |
 
 Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `9ed97de`, mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: L157, L158, L011, L012, L049, L050, L051, L088, L163, L165, L095, L096, L097, L166, L167, L168, L169, L170, L171, L172, L173, L174, L175, L176, L177, L178, L179, L180, L181, L182, L183, L184, L185, L186, L187, L188, L189, L190, L191, L192, L193, L194, L195, L196, L197, L198, L199, L200, L201, L202, L203, L204. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
@@ -222,3 +222,5 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L202 | identificada | 2,6 | 2,1 | 2,6 | 2,1 | docs/studies/VI2/ficha.md | docs/auditoria/r8_f6_vi2_taxas.csv;docs/auditoria/r8_f6_vi2_decisao.json |
 | L203 | identificada | 2,2 | 3,2 | 14 | 2,2 | 3,2 | 14 | docs/studies/VI2/ficha.md | docs/auditoria/r8_f6_vi2_taxas.csv;docs/auditoria/r8_f6_vi2_decisao.json |
 | L204 | identificada | 225 | 4,8 | 100 | 86 | 2,2 | 225 | 4,8 | 100 | 86 | 2,2 | docs/studies/VI2/ficha.md | docs/auditoria/r8_f6_vi2_taxas.csv;docs/auditoria/r8_f6_vi2_decisao.json |
+| L205 | identificada | 129 | 132 | 66 | 129 | 132 | 66 | docs/auditoria/fase6_f3_desenho.md | docs/auditoria/fase6_f3.csv |
+| L206 | identificada | 3 | 3 | docs/auditoria/fase6_f3_desenho.md | docs/auditoria/fase6_f3.csv |

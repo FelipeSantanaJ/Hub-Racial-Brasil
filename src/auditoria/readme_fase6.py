@@ -7,7 +7,8 @@ HB2, HB3, VI1 e VI2 com as frases aprovadas.
 
 Nenhum número é digitado aqui: cada frase é copiada da §11 da ficha (bloco `r8f6:<id>:s11`, gerado por
 `r8_f6_fichas.py` a partir das tabelas `docs/auditoria/r8_f6_*.csv` e aprovado pelo Felipe em 20–21/11/2026). O texto
-de ligação é meu e não tem número. O README guarda a seção entre `<!-- fase6:inicio -->` e `<!-- fase6:fim -->`.
+de ligação é meu e não tem número, salvo as contagens da validação independente (F3), lidas de
+`docs/auditoria/fase6_f3.csv` (frase aprovada pelo Felipe em 24/12/2026). O README guarda a seção entre `<!-- fase6:inicio -->` e `<!-- fase6:fim -->`.
 
 Uso: python -m src.auditoria.readme_fase6 [--checar]
 """
@@ -67,16 +68,42 @@ def _par(texto: str) -> str:
     return textwrap.fill(texto, LARGURA, break_long_words=False, break_on_hyphens=False)
 
 
+F3 = RAIZ / "docs" / "auditoria" / "fase6_f3.csv"
+
+
+def contagens_f3() -> dict[str, int]:
+    """Contagens da validação independente (F3), lidas de `fase6_f3.csv` (gerado por `fase6_f3_comparar`).
+
+    Itens = linhas da comparação sem as segundas leituras (alvo `di*`, acrescentadas depois da comparação)."""
+    import csv
+    with F3.open(encoding="utf-8") as fh:
+        r = [x for x in csv.DictReader(fh) if not x["alvo"].startswith("di")]
+    fora = [x for x in r if x["veredito"] != "reproduz"]
+    if {x["bloco"] for x in fora} - {"1"}:
+        raise ValueError("F3: item fora da tolerância fora do bloco 1; revise o texto da seção")
+    return {"itens": len(r), "reproduz": len(r) - len(fora), "fora": len(fora),
+            "texto_igual": sum(x["texto"] == "igual" for x in r),
+            "texto_diferente": sum(x["texto"] not in ("", "igual") for x in r)}
+
+
 def secao() -> str:
+    c = contagens_f3()
+    if c["texto_diferente"]:
+        raise ValueError("F3: texto do README diferente em algum número; revise o texto da seção")
     b = []
     b.append(_par(
         "Resultados da fase de saúde, habitação e violência (fichas SA, HB e VI), aprovada em 21/11/2026 e incluída "
         "neste texto em 24/12/2026 por decisão do autor. As frases são as aprovadas em cada ficha, copiadas por script "
-        "(`src/auditoria/readme_fase6.py`); são descritivas ou de associação, nenhuma é causal. Estes números ainda "
-        "**não** passaram por reprodução independente: só pela verificação feita na própria "
-        "fase, com os números recalculados por outro caminho e, em parte, conferidos com o TabNet e o SIDRA. As tabelas "
-        "de onde saem foram refeitas a partir do microdado, iguais, na reprodução em clone limpo de dezembro (mesma "
-        "máquina, mesmo código)."))
+        "(`src/auditoria/readme_fase6.py`); são descritivas ou de associação, nenhuma é causal. Estes números passaram, "
+        "em 24/12/2026, por uma reprodução independente do código: um segundo cálculo, escrito só a partir das fichas "
+        "e dos arquivos públicos originais, sem o código do Hub, chega aos mesmos valores em "
+        f"{c['reproduz']} de {c['itens']} itens conferidos, e os {c['texto_igual']} números do texto que não são "
+        "constantes saem iguais ([docs/auditoria/fase6_f3.md](docs/auditoria/fase6_f3.md)). "
+        f"Os {c['fora']} itens de fora são do DATASUS e têm causa achada: a ficha não diz sobre qual universo a conta "
+        "é feita. Nenhum deles muda o texto. A independência é de código, não de pessoa: o segundo cálculo foi feito na "
+        "mesma máquina, pelo mesmo autor da fase, já conhecendo os números. Por isso ele não substitui o revisor humano "
+        "nem a reprodução em outra máquina. Antes disso, os números já tinham sido recalculados por outro caminho na "
+        "própria fase e, em parte, conferidos com o TabNet e o SIDRA."))
     b.append("")
     b.append("**Qualidade do campo raça (lida antes de qualquer resultado).**")
     b.append("")

@@ -6,8 +6,9 @@ Datahub aberto que compara historicamente as populações **negra** (preta + par
 Brasil, e a **indígena** onde a fonte permite (a renda indígena vem só do Censo 2022, por UF) — renda,
 escolaridade, mercado de trabalho, saúde, moradia e violência, de forma agregada e segmentada por
 gênero — a partir de dados públicos (IBGE, INEP, DataSUS e outras fontes). Saúde, moradia e violência têm
-seção própria, com uma ressalva: esses números ainda não passaram por reprodução independente. Amarela e cor
-ignorada ficam fora das comparações principais e entram nas medidas de desigualdade total (Theil e Gini).
+seção própria, com uma ressalva: esses números foram refeitos por um segundo cálculo, sem o código do Hub, mas
+ainda não por outra pessoa. Amarela e cor ignorada ficam fora das comparações principais e entram nas medidas de
+desigualdade total (Theil e Gini).
 
 Projeto pessoal. Plano de projeto e status em [docs/PLANO.md](docs/PLANO.md).
 
@@ -422,10 +423,15 @@ separadas.
 <!-- fase6:inicio -->
 Resultados da fase de saúde, habitação e violência (fichas SA, HB e VI), aprovada em 21/11/2026 e incluída neste texto
 em 24/12/2026 por decisão do autor. As frases são as aprovadas em cada ficha, copiadas por script
-(`src/auditoria/readme_fase6.py`); são descritivas ou de associação, nenhuma é causal. Estes números ainda **não**
-passaram por reprodução independente: só pela verificação feita na própria fase, com os números recalculados por outro
-caminho e, em parte, conferidos com o TabNet e o SIDRA. As tabelas de onde saem foram refeitas a partir do microdado,
-iguais, na reprodução em clone limpo de dezembro (mesma máquina, mesmo código).
+(`src/auditoria/readme_fase6.py`); são descritivas ou de associação, nenhuma é causal. Estes números passaram, em
+24/12/2026, por uma reprodução independente do código: um segundo cálculo, escrito só a partir das fichas e dos
+arquivos públicos originais, sem o código do Hub, chega aos mesmos valores em 129 de 132 itens conferidos, e os 66
+números do texto que não são constantes saem iguais ([docs/auditoria/fase6_f3.md](docs/auditoria/fase6_f3.md)). Os 3
+itens de fora são do DATASUS e têm causa achada: a ficha não diz sobre qual universo a conta é feita. Nenhum deles
+muda o texto. A independência é de código, não de pessoa: o segundo cálculo foi feito na mesma máquina, pelo mesmo
+autor da fase, já conhecendo os números. Por isso ele não substitui o revisor humano nem a reprodução em outra
+máquina. Antes disso, os números já tinham sido recalculados por outro caminho na própria fase e, em parte, conferidos
+com o TabNet e o SIDRA.
 
 **Qualidade do campo raça (lida antes de qualquer resultado).**
 
