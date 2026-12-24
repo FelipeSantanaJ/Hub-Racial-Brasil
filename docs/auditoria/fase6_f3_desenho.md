@@ -387,3 +387,7 @@ bootstrap Rao–Wu, as médias descritivas e Indígena não têm número no READ
     do README: m_B, m_N, m_c, G_a, R_a, G_g e R_g (pontual, 1e-6); EP de G_a, R_a, G_g e R_g, EMD e p_BH (analítico,
     1e-3); saída da regra nas duas escalas (igual).
 12. **Bloqueio.** Como nos blocos 2 e 4: se o modo automático barrar a leitura dos zips pelo script, paro e peço o ok.
+13. **Estrato de UPA única (decidido depois da parada, antes de abrir os alvos; 24/12/2026).** A leitura 9 parou a conta:
+    1 dos 575 estratos da população principal tem uma só UPA (9 de 39.104 domicílios). Felipe: "pode usar contribuição
+    zero e rodar o bloco 5". O estrato entra com contribuição zero na variância; o número de estratos assim é registrado.
+    Se o EP ficar fora da tolerância analítica (1e-3), volto a pedir antes de qualquer segunda leitura.

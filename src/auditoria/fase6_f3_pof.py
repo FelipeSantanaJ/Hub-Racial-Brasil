@@ -252,11 +252,10 @@ def calcular(raiz: Path) -> list[tuple[str, str, object]]:
     ep = {}
     for k, z in (("G_a", zG), ("R_a", zRa), ("G_g", zGg), ("R_g", zRg)):
         var, un = variancia(z, h, u)
-        n_h = pd.Series(u).groupby(h).nunique()
-        assert un == 0, (f"{k}: {un} estrato(s) de UPA única de {len(n_h)} (leitura 9: parar e registrar); "
-                         f"domicílios neles: {int(pd.Series(h).isin(n_h.index[n_h == 1]).sum())} de {len(h)}")
+        # leitura 13 (decidida depois da parada da leitura 9): estrato de UPA única entra com contribuição zero
+        unicas = un
         ep[k] = math.sqrt(var)
-    put("info", "POF estratos de UPA unica", 0)
+    put("info", "POF estratos de UPA unica (contribuicao zero, leitura 13)", unicas)
     for k, val in (("m_B", mB), ("m_N", mN), ("m_c", mc), ("razao m_B/m_N", mB / mN), ("G_a", Ga), ("R_a", Ra),
                    ("G_g", Gg), ("R_g", Rg)):
         put("ponto", f"HB3 {k}", val)
