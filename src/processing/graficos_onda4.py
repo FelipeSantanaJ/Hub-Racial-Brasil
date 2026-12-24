@@ -141,7 +141,8 @@ def grafico_h2_residuo_origem() -> None:
     ax.xaxis.set_major_formatter(lambda v, _: f"{v:.2f}".replace(".", ","))
     ax.grid(axis="x", color=g.GRADE, lw=0.8)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3, frameon=False, fontsize=9)
-    g._titulo(ax, "Entre jovens, a origem social responde por ~40% da parte não associada",
+    # Revisão 5 (22/12/2026, A2): "responde por" lia-se como causa e omitia a restrição de corresidência (H2).
+    g._titulo(ax, "Com a origem social, a parte não associada cai ~40% (só jovens que moram com os pais)",
               "Hiato Branca × Negra condicional às características do D1 (E8), em log-pontos de renda · IC 95%")
     g._rodape(fig, FONTES["h2"])
     fig.tight_layout(rect=(0, 0.04, 1, 1))

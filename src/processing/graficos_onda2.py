@@ -58,13 +58,20 @@ def _joinpoint_r813(serie: str) -> tuple[pd.DataFrame, list[str]]:
 
 
 def grafico_b1_rampa() -> None:
-    """B1 (leitura da R8.1.3, Fase 8 8.2 iii): hiato P1 e P4 (Branca × Negra) com o ajuste joinpoint — a queda
-    é uma rampa ao longo de 2021, não um degrau em 2022."""
+    """B1 (R8.1.3, Fase 8 8.2 iii): hiato P1 e P4 (Branca × Negra) com o ajuste joinpoint, como ilustração.
+
+    Revisão 5 (22/12/2026, achado A2): o título dizia "cerca de 10 p.p. … numa queda gradual" e o subtítulo "P1:
+    estável em 2012–2020", leituras revogadas pelo adendo F1 da Fase R (27/11/2026: "estável" → "sem tendência
+    detectada") e pela faseR2_r21 (queda gradual e mudança de patamar não se distinguem). O número do título agora é
+    o do README (P1, 2020T4 menos 2021T4, arredondado), lido da série plotada; tests/test_deck_editavel.py confere."""
     fig, ax = g._novo_eixo(figsize=(11, 5.6))
     g.marcar_quebras(ax)
     for serie, cor, rot in (("P1 · Branca × Negra · hiato_pct", g.COR_BRANCA, "Ocupados com renda (P1)"),
                             ("P4 · Branca × Negra · hiato_pct", COR_P4, "Todos os adultos (P4)")):
         s, nos = _joinpoint_r813(serie)
+        if serie.startswith("P1"):
+            v = {f"{a}T{b}": x for a, b, x in zip(s["ano"], s["trimestre"], s["valor"])}
+            queda = round(v["2020T4"] - v["2021T4"])
         d = _data(s)
         ax.plot(d, s["valor"], color=cor, lw=1.4, alpha=0.75, label=rot)
         ax.plot(d, s["ajuste"], color=cor, lw=2.4, ls="--")
@@ -73,9 +80,9 @@ def grafico_b1_rampa() -> None:
             ax.plot(d.iloc[i], s["ajuste"].iloc[i], "o", color=cor, ms=5, zorder=4)
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
     ax.legend(loc="lower left", frameon=False, fontsize=9.5)
-    g._titulo(ax, "O hiato caiu cerca de 10 p.p. ao longo de 2021, numa queda gradual de cerca de um ano",
-              "Hiato % Branca × Negra, 18+ · tracejado = ajuste por segmentos, nós (●) estimados · "
-              "P1: estável em 2012–2020; depois de 2021, sem tendência detectada")
+    g._titulo(ax, f"O hiato caiu cerca de {queda} p.p. do fim de 2020 ao fim de 2021 (2020T4 a 2021T4)",
+              "Hiato % Branca × Negra, 18+ · tracejado = ajuste por segmentos, só ilustração (rampa e patamar não "
+              "se distinguem)")
     g._rodape(fig)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     g._salvar(fig, "onda2_b1_rampa_hiato.png")

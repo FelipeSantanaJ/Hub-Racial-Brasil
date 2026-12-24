@@ -138,6 +138,13 @@ def numeros() -> dict[str, str]:
     c5d = c5d[c5d["indicador"] == "pct_domesticas_entre_ocupadas_p1"].sort_values(["ano", "trimestre"])
     for r, k in (("Negra", "c5_negra"), ("Branca", "c5_branca")):
         L[k] = _n(c5d[c5d["raca"] == r]["estimativa"].iloc[-1])
+    # Revisão 5 (A11, regra estavel_por_nao_deteccao): a legenda dizia "razão estável desde 2012", sem teste de
+    # tendência; agora dá a razão das pontas e a faixa das médias anuais.
+    rz = pq("c5_trabalho_domestico")
+    rz = rz[rz["indicador"] == "razao_pct_domesticas_negra_sobre_branca"].sort_values(["ano", "trimestre"])
+    anual = rz.groupby("ano")["estimativa"].mean()
+    L["c5_razao_ini"], L["c5_razao_fim"] = _n(rz["estimativa"].iloc[0], 2), _n(rz["estimativa"].iloc[-1], 2)
+    L["c5_razao_min"], L["c5_razao_max"] = _n(anual.min(), 2), _n(anual.max(), 2)
     # Onda 5, divisor do deck: decisão principal da regra C3 do G1 (mesmo JSON que escreve a ficha, r8_f4_relatorio).
     g1 = json.loads((AUD / "r8_f4_g1_decisao.json").read_text(encoding="utf-8"))["principal"]
     if g1["saida"] != "C":  # o texto do divisor ("não é possível afirmar…") só vale para a saída C (não identificado)

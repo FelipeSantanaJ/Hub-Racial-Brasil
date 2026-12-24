@@ -7,6 +7,7 @@ faixa etária — salvos em docs/img/ para uso no README.
 Uso:
     python -m src.processing.graficos_fase1
 """
+import json
 import unicodedata
 from pathlib import Path
 
@@ -19,9 +20,12 @@ from matplotlib.patches import Patch
 
 from src.processing import c5_graficos as c5
 from src.processing import precisao_graficos as pg
+from src.processing.figuras_deck import FIGURAS_DECK_EDITAVEIS
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_DIR = REPO_ROOT / "docs" / "img"
+DECK_DIR = OUTPUT_DIR / "deck"          # versões sem texto rasterizado (revisão 5, A1)
+DECK_TEXTOS = DECK_DIR / "textos.json"
 
 # Identidade visual em tons terrosos — paleta validada (todos os pares, modo claro):
 # banda de luminosidade,
@@ -72,7 +76,9 @@ def _novo_eixo(figsize=(10, 5.5)):
 
 def _titulo(ax, titulo: str, subtitulo: str) -> None:
     ax.set_title(titulo, fontsize=14, fontweight="bold", color=TINTA_PRIMARIA, loc="left", pad=32)
-    ax.text(0, 1.03, subtitulo, transform=ax.transAxes, fontsize=9.5, color=TINTA_SECUNDARIA, ha="left")
+    sub = ax.text(0, 1.03, subtitulo, transform=ax.transAxes, fontsize=9.5, color=TINTA_SECUNDARIA, ha="left")
+    # guardado para a versão do deck sem texto rasterizado (revisão 5, achado A1)
+    ax.figure._hub_titulo = (ax._left_title, sub)
 
 
 NOTA_RENDA = "Fonte: IBGE, PNAD Contínua Trimestral. Renda: trabalho principal, ocupados 18+ com renda > 0, R$ do último trimestre. Elaboração própria."
@@ -84,7 +90,8 @@ def _rodape(fig, nota: str | None = None) -> None:
         nota = f"{NOTA_RENDA} {NOTA_C5}"
     # cabe numa linha: fonte 8, reduzida pela largura da figura (≈0,56 da fonte por caractere), mínimo 6
     largura_pt = fig.get_figwidth() * 72 * 0.97
-    fig.text(0.01, 0.01, nota, fontsize=max(6.0, min(8.0, largura_pt / (0.56 * len(nota)))), color=TINTA_MUTED)
+    fig._hub_rodape = fig.text(0.01, 0.01, nota, fontsize=max(6.0, min(8.0, largura_pt / (0.56 * len(nota)))),
+                               color=TINTA_MUTED)
 
 
 QUEBRAS_SERIE = {  # F6 (Bloco F): o que cada marca significa — ficha docs/studies/F
@@ -140,11 +147,67 @@ def _nota_supressao(fig) -> None:
     _suprimidos_ate_o_ultimo = pg.suprimidos()
 
 
+def textos_da_figura(fig) -> dict:
+    """Separa o texto que não é gráfico — título, subtítulo, rodapé (fonte) e a nota de supressão — e devolve
+    {"titulo", "subtitulo", "rodape", "nota", "_artistas"}. Reconhece o padrão `_titulo`/`_rodape` e o padrão
+    `fig.suptitle` + `fig.text` acima dos eixos / no pé da figura. Títulos de painel (ax.set_title no centro) e
+    anotações dentro dos eixos ficam na imagem."""
+    artistas, subs = [], []
+    titulo = rodape = nota = None
+    eixos = [ax for ax in fig.get_axes() if ax.get_visible()]
+    topo = max((ax.get_position().y1 for ax in eixos), default=1.0)
+    hub = getattr(fig, "_hub_titulo", None)
+    if hub is not None:
+        titulo = hub[0].get_text(); subs.append(hub[1].get_text()); artistas += list(hub)
+    sup = getattr(fig, "_suptitle", None)
+    if sup is not None and sup.get_text().strip():
+        titulo = sup.get_text() if titulo is None else f"{sup.get_text()} — {titulo}"
+        artistas.append(sup)
+    for t in fig.texts:
+        txt = t.get_text().strip()
+        if not txt or not t.get_visible():
+            continue
+        y = t.get_position()[1]
+        if t is getattr(fig, "_hub_rodape", None) or y < 0.04:
+            rodape = txt; artistas.append(t)
+        elif txt == pg.NOTA_SUPRESSAO:
+            nota = txt; artistas.append(t)
+        elif y >= topo and titulo is None and t.get_fontweight() in ("bold", 700):
+            titulo = txt; artistas.append(t)   # padrão fig.text em negrito (ex.: _titulo_fig das ondas 4 e 5)
+        elif y >= topo:
+            subs.append(txt); artistas.append(t)
+    return {"titulo": titulo, "subtitulo": " · ".join(s for s in subs if s.strip()) or None,
+            "rodape": rodape, "nota": nota, "_artistas": artistas}
+
+
+def _salvar_cru_para_deck(fig, nome_arquivo: str) -> None:
+    """Revisão 5, achado A1: as figuras das seções "Leitura principal" e "Outras análises" do deck saem também sem
+    título, subtítulo, rodapé e nota (em docs/img/deck/), e esses textos vão para docs/img/deck/textos.json, de onde
+    o deck monta caixas de texto editáveis. A versão com título (docs/img) continua sendo a do README."""
+    # texto que passa da largura da figura sai cortado na versão do README (era o caso do subtítulo do B1)
+    caixa = fig.get_tightbbox(fig.canvas.get_renderer())
+    transborda = bool(caixa.x1 > fig.get_figwidth() + 0.05 or caixa.x0 < -0.05)
+    t = textos_da_figura(fig)
+    t["transborda"] = transborda
+    if not t["titulo"]:
+        raise ValueError(f"{nome_arquivo}: figura do deck sem título identificável (use _titulo ou fig.suptitle)")
+    for a in t.pop("_artistas"):
+        a.set_visible(False)
+    DECK_DIR.mkdir(parents=True, exist_ok=True)
+    fig.savefig(DECK_DIR / nome_arquivo, facecolor=SUPERFICIE, bbox_inches="tight", pad_inches=0.15)
+    reg = json.loads(DECK_TEXTOS.read_text(encoding="utf-8")) if DECK_TEXTOS.exists() else {}
+    reg[nome_arquivo] = t
+    DECK_TEXTOS.write_text(json.dumps(dict(sorted(reg.items())), ensure_ascii=False, indent=1) + "\n",
+                           encoding="utf-8")
+
+
 def _salvar(fig, nome_arquivo: str) -> Path:
     _nota_supressao(fig)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     destino = OUTPUT_DIR / nome_arquivo
     fig.savefig(destino, facecolor=SUPERFICIE)
+    if nome_arquivo in FIGURAS_DECK_EDITAVEIS:
+        _salvar_cru_para_deck(fig, nome_arquivo)
     plt.close(fig)
     return destino
 
@@ -1627,7 +1690,7 @@ def grafico_decomposicao_hiato(decomp: pd.DataFrame) -> Path:
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
 
     _titulo(
-        ax, "Quanto do hiato Branca vs. Negra idade/escolaridade/ocupação explicam?",
+        ax, "A que parte do hiato Branca vs. Negra se associam idade, escolaridade e ocupação?",
         "Últimos 8 trimestres agrupados, pessoas ocupadas · padronização direta · PNAD Contínua Trimestral",
     )
     hiato_bruto = cadeia.loc[cadeia["controles"] == "nenhum (hiato bruto)", "hiato_percentual"].iloc[0]
@@ -1761,8 +1824,8 @@ def grafico_oaxaca_blinder_decomposicao(ob: pd.DataFrame) -> Path:
     for i, row in cadeia.iterrows():
         _desenhar_barra(
             x_cadeia[i], row["pct_explicada"], row["pct_nao_explicada"],
-            label_exp="Explicada (composição)" if i == 0 else None,
-            label_nexp="Não-explicada (retorno)" if i == 0 else None,
+            label_exp="Associada (composição)" if i == 0 else None,
+            label_nexp="Não associada (retorno)" if i == 0 else None,
         )
     # barra isolada ("só ocupação", sem idade/escolaridade já controladas) — separada
     # visualmente (espaço + linha pontilhada), não é mais um passo acumulado da cadeia.
@@ -1780,14 +1843,14 @@ def grafico_oaxaca_blinder_decomposicao(ob: pd.DataFrame) -> Path:
     hiato_residual_pct = (np.exp(coef_final) - 1) * 100
     p_txt = "p < 0,001" if p_valor_final < 0.001 else f"p = {p_valor_final:.3f}"
     _titulo(
-        ax, "Decomposição de Oaxaca-Blinder do hiato Branca vs. Negra",
+        ax, "Oaxaca-Blinder do hiato Branca vs. Negra (modelo antigo; a referência é o D1)",
         "% do hiato de log-renda por composição vs. por retorno às mesmas características · "
         f"resíduo final de +{hiato_residual_pct:.0f}% ({p_txt})",
     )
     p_isolado_txt = "p < 0,001" if isolado["residuo_restrito_p_valor"] < 0.001 else f"p = {isolado['residuo_restrito_p_valor']:.3f}"
     ax.text(
         0.5, -0.34,
-        f"Ocupação sozinha explica {isolado['pct_explicada']:.0f}% do hiato ({p_isolado_txt}) — "
+        f"Ocupação sozinha se associa a {isolado['pct_explicada']:.0f}% do hiato ({p_isolado_txt}) — "
         "menos que idade+escolaridade+ocupação juntas.",
         transform=ax.transAxes, ha="center", fontsize=9.5, color=TINTA_SECUNDARIA, style="italic",
     )

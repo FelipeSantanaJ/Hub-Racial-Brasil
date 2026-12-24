@@ -4,8 +4,10 @@
 
 Datahub aberto que compara historicamente as populações **negra** (preta + parda) e **branca** no
 Brasil, e a **indígena** onde a fonte permite (a renda indígena vem só do Censo 2022, por UF) — renda,
-escolaridade, mercado de trabalho, saúde e moradia, de forma agregada e segmentada por
-gênero — a partir de dados públicos (IBGE, DataSUS e outras fontes, ver roadmap). Amarela e cor
+escolaridade e mercado de trabalho, de forma agregada e segmentada por gênero — a partir de dados
+públicos (IBGE, INEP e outras fontes). Saúde, moradia e violência foram analisadas (fase aprovada em
+21/11/2026; resultados nas fichas SA, HB e VI), mas, por decisão do autor, **não entram neste texto** até a
+decisão editorial (ver o [índice dos estudos](docs/studies/INDICE.md)). Amarela e cor
 ignorada ficam fora das comparações principais e entram nas medidas de desigualdade total (Theil e Gini).
 
 Projeto pessoal. Plano de projeto e status em [docs/PLANO.md](docs/PLANO.md).
@@ -31,6 +33,49 @@ concluída; Onda 6 (integração com o Censo 2022, riqueza imobiliária e transi
 ficou fora do plano está em [docs/PROXIMOS_PASSOS.md](docs/PROXIMOS_PASSOS.md).
 ⏳ **Etapas 2 a 6: não iniciadas** como etapas completas; as Ondas 4 a 6 e a Fase R já usam Censo 2022, INEP, POF
 e RAIS em análises pontuais. Ver [docs/PLANO.md](docs/PLANO.md).
+
+## Como ler estes números
+
+*Sumário metodológico de 22/12/2026. Detalhes nas fichas ligadas e em
+[docs/LIMITACOES_E_METODOLOGIA.md](docs/LIMITACOES_E_METODOLOGIA.md).*
+
+- **O que se mede.** A renda habitual do trabalho principal, deflacionada, de pessoas brancas e negras (pretas e pardas)
+  na PNAD Contínua trimestral ([F](docs/studies/F/ficha.md)).
+- **Quem entra.** Por padrão, pessoas ocupadas de dezoito anos ou mais com renda positiva. Com todos os adultos (quem
+  não trabalha entra com zero) ou com a renda domiciliar per capita, o hiato muda de tamanho; cada número diz a sua
+  população ([S1](docs/studies/S1/ficha.md)).
+- **Como o hiato é calculado.** Renda média das pessoas brancas dividida pela das pessoas negras, menos um: quanto a
+  média branca supera a negra, em porcentagem da média negra. Médias ponderadas pelos pesos do IBGE.
+- **O que o intervalo de confiança quer dizer.** O IC95% vem de um procedimento que, em amostras
+  repetidas do mesmo desenho, cobre o valor verdadeiro na grande maioria delas; não é a probabilidade de o valor
+  estar dentro de um intervalo já calculado. Ele mede o erro de amostragem, com estratos e conglomerados da
+  PNAD ([R8.1.1](docs/studies/R8.1.1/ficha.md)). Não mede erro de declaração, renda não informada nem mudança de cor
+  declarada: isso entra nos cenários da Leitura principal ([R8.2.0](docs/studies/R8.2.0/ficha.md)).
+- **Por que não há causalidade.** Os estudos comparam grupos e descrevem associações. Uma diferença que persiste
+  entre pessoas com as mesmas características observáveis não identifica a causa: pode refletir discriminação,
+  qualidade da educação, variáveis omitidas como a origem social, ou erro de medida ([D8](docs/studies/D8/ficha.md)).
+  O único desenho causal, sobre a Lei de Cotas, mede a presença de estudantes negros nas federais (não a renda) e não
+  permite afirmar que ela aumentou nem que não aumentou ([G1](docs/studies/G1/ficha.md)).
+- **O que as decomposições fazem e não fazem.** Elas dividem o hiato entre a parte associada às diferenças de
+  características (instrução, ocupação, lugar…) e a parte que sobra. Associada não quer dizer justificada: várias
+  dessas características podem ser, elas mesmas, resultado das mesmas desigualdades (mediadoras); a sobra não é
+  medida de discriminação nem de sua ausência ([D1](docs/studies/D1/ficha.md)).
+- **Limites da PNAD.** Pesquisa amostral por domicílio, com renda declarada, coleta por telefone na pandemia, mudança
+  de cor declarada ao longo do tempo e pouca amostra para grupos pequenos; por isso não é usada para renda indígena
+  ([R8.2.9](docs/studies/R8.2.9/ficha.md)). Trimestres seguidos repetem domicílios e não são evidências independentes.
+- **Censo × PNAD.** Os microdados públicos do Censo 2022 vêm da amostra do questionário ampliado, muito maior que a PNAD,
+  com outro questionário de renda e detalhamento só por UF; são instrumentos diferentes, e a comparação não diz qual
+  está certo. No
+  Brasil, os dois não diferem de forma detectável no hiato; pelo critério fixado antes, a comparação por UF falhou
+  ([I1](docs/studies/I1/ficha.md)).
+- **O que foi reproduzido.** As estatísticas centrais da série foram recalculadas por uma implementação independente,
+  em outro motor ([R8.1.6](docs/studies/R8.1.6/ficha.md)). O roteiro inteiro rodou num clone limpo, na mesma máquina,
+  e a comparação arquivo a arquivo, com as diferenças achadas e o que foi corrigido, está em
+  [r25_reproducao](docs/auditoria/r25_reproducao.md); outra máquina não foi testada. A ligação de cada número do
+  README à tabela que o gera está em [docs/PROVENIENCIA_README.md](docs/PROVENIENCIA_README.md), onde a maior parte
+  ainda aparece como pendente e só uma pequena parte dos números citados está reproduzida de ponta a ponta (a contagem
+  está lá): rodar o roteiro inteiro não equivale a reproduzir cada número do texto. Análises que dependem de dados de acesso restrito não foram feitas
+  ([FASE_P2](docs/rumo8/FASE_P2_pedidos_restritos.md)).
 
 ## Leitura principal
 
@@ -131,7 +176,7 @@ mudança não é detectada (razão 2025/2012 de 0,99 a 1,17; [T4](docs/studies/T
 
 ![Hiato no tempo](docs/img/onda2_b1_rampa_hiato.png)
 
-O hiato caiu cerca de 12 p.p. (de ~75% no fim de 2020 para ~63% no fim de 2021). A mudança de composição observada
+O hiato caiu cerca de 12 p.p. (de ~75% no fim de 2020 para ~63% no fim de 2021; 2020T4 a 2021T4). A mudança de composição observada
 (sexo, idade, instrução e região de quem trabalha) corresponde a ~18% da queda de 2020T3 a 2021T4, com IC de −16% a 36%; acompanhando
 as mesmas pessoas entre visitas, a queda aparece bem menor, mas esse caminho é afetado por quem volta a responder e
 não confirma nem refuta a queda ([R8.2.3](docs/studies/R8.2.3/ficha.md)). A mudança de patamar resiste
@@ -332,8 +377,11 @@ slides) é organizado como uma **árvore cruzada** de renda por raça (Branca /
 Negra=Preta+Parda; a renda indígena da PNADC saiu na Fase 8, ver [R8.2.9](docs/studies/R8.2.9/ficha.md)): 11 itens —
 Raça; ×Gênero; ×Faixa Etária; ×Geração; ×Escolaridade; e os cruzamentos até
 Raça×Gênero×[Faixa|Geração]×Escolaridade. Cada folha de renda traz a série histórica (2012-2026); cada folha de hiato
-compara Branca vs. Negra, com teste de Welch. **Cada imagem aparece em exatamente um slide**, e
-título, subtítulo, legenda e fonte são caixas de texto editáveis — só o gráfico é imagem.
+compara Branca vs. Negra, com teste de Welch. **Cada imagem aparece em exatamente um slide**, e em todos os slides com
+gráfico o título, o subtítulo, a legenda e a fonte são caixas de texto editáveis; na imagem ficam o gráfico, os eixos, os
+rótulos dos dados e a legenda das séries. Nas 61 figuras da leitura principal e de "Outras análises", o deck usa uma
+versão sem título (`docs/img/deck/`, com os textos em `textos.json`); o README mostra a versão com título, gerada pelo
+mesmo código (conferido por `tests/test_deck_editavel.py`; até 22/12/2026 essas 61 traziam título e fonte na imagem).
 Depois da árvore: topo 10% / base 10% / quartis com limiares em 3 escopos (Brasil inteiro /
 dentro de cada gênero / dentro de raça×gênero), um ponteiro para a tabela de crescimento da
 renda ([docs/tabela_crescimento_renda.xlsx](docs/tabela_crescimento_renda.xlsx), 181
@@ -382,7 +430,12 @@ reimplementação independente R8.1.6, um venv com `requirements-reimpl.txt` (Po
 
 **Roteiro completo** (ingestão, tabelas, blocos, gráficos, decks e todas as auditorias, na ordem e com as flags):
 `python -m src.reproduzir` lista o plano; `python -m src.reproduzir --executar [--etapas N ...]` roda e para no
-primeiro erro. A ordem é a das fases em que cada passo foi rodado e não foi verificada de ponta a ponta. O extrator
+primeiro erro. A ordem é a das fases em que cada passo foi rodado; em dezembro de 2026 o roteiro rodou inteiro num clone limpo, na
+mesma máquina, com os achados e correções em [r25_reproducao](docs/auditoria/r25_reproducao.md). O grafo de
+dependências (estimado pelo código) e a cobertura daquela rodada por camada estão em
+[docs/REPRODUCAO_GRAFO.md](docs/REPRODUCAO_GRAFO.md). Ele mostrou passos de gráficos que liam arquivos que o roteiro
+só gerava depois (usavam a versão versionada); a ordem foi corrigida em 23/12/2026 e um teste a confere.
+`--rastrear` registra o que cada passo grava. O extrator
 confere o nome de cada zip contra `data/raw/pnadc_zips.csv` e, nos 2 de 58 trimestres com SHA-256 registrado, também o
 hash (zip republicado pelo IBGE → falha, salvo `--aceitar-nova-versao`); nos demais, grava o hash no próximo download, e sai com código ≠ 0 se algum trimestre falhar; `python -m src.ingestion.manifest verificar`
 confere `data/raw` contra o MANIFEST. Os comandos principais:
@@ -449,7 +502,7 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 | Erro-padrão, IC e p-valores das tabelas de hiato | **Corrigidos em 12/10/2026** (linearização com Estrato/UPA). Conferidos contra os 200 pesos replicados do IBGE em 2012T1, 2019T4 e 2026T2: nas médias e razões de médias por raça (P1 e P4) a diferença ficou entre −9% e +5%. Na Fase R, a queda 2012T1→2026T2 (Negra, Preta, Parda) também foi conferida por réplicas: EP 5% a 6% acima do Rao–Wu publicado. Theil (% entre raças): EP por réplicas de 0,25 a 0,38 p.p., antes sem inferência. Quantis: EP de bootstrap × réplicas fora de ±10% em 3 de 8 casos, e EP zero quando o quantil cai num valor redondo. Não vale para regressões. Tendências (Fase R, F1): as réplicas do IBGE são sorteadas de forma independente a cada trimestre e não medem a covariância entre trimestres; o erro amostral da inclinação foi medido por dois métodos de desenho (Taylor e Rao–Wu conjuntos, razão 0,99 a 1,03) e é 4,2 vezes (2012–2020) e 3,4 vezes (depois de 2021) o EP da série sozinha. IC da queda (3,1 a 17,4): refeito por réplicas do IBGE (EP 2% a 6% abaixo do Rao–Wu); o README cita o mais conservador | `docs/LIMITACOES_E_METODOLOGIA.md`, [R8.1.1](docs/studies/R8.1.1/ficha.md), [faseR_passo3](docs/auditoria/faseR_passo3.md), [faseR_f1](docs/auditoria/faseR_f1.md) |
 | Multiplicidade | `significativo_fdr` (Benjamini-Hochberg por família) em toda tabela com p-valor | `src/inference/multiplicidade.py` |
 | Funções estatísticas | Testes automatizados, inclusive golden-file da pipeline e guarda contra a fórmula antiga | `tests/`, CI |
-| Números citados no texto | Testes conferem que o README e as fichas trazem exatamente os números das tabelas e CSVs versionados; **não recalculam** essas tabelas a partir do microdado (o CI não tem o microdado). O que é recalculado no CI: funções estatísticas com dados sintéticos e o benchmark do HonestDiD | `tests/test_readme_faseR.py`, `tests/test_honestdid.py` |
+| Números citados no texto | Testes conferem que o README e as fichas trazem exatamente os números das tabelas e CSVs versionados; **não recalculam** essas tabelas a partir do microdado (o CI não tem o microdado). O que é recalculado no CI: funções estatísticas com dados sintéticos e o benchmark do HonestDiD. Por número: [docs/PROVENIENCIA_README.md](docs/PROVENIENCIA_README.md) diz, separadamente, quais têm proveniência identificada (ficha, tabela, chave, gerador) e quais algum teste pega; a maioria ainda está pendente, e só uma pequena parte está reproduzida de ponta a ponta (microdado → tabela → README, num clone limpo na mesma máquina; a contagem está no mesmo arquivo) | `tests/test_readme_faseR.py`, `tests/test_proveniencia_readme.py`, `tests/test_honestdid.py` |
 | Critério fixado antes do resultado | **Verificável no git** nas fichas R8, EF, G1, G2, G3, G5 e I1: entraram com a seção de resultados vazia (G2, G3 e G5 não foram rodadas). **Sem essa prova** em F1, F2, F3 (RAIS), R2.1, R2.2, Desvio 80, A, S0, T, IR2, IR3 e IR4: o desenho foi escrito antes, segundo o registro do projeto, mas entrou no mesmo commit do resultado. D8 (síntese) e F (definições) não têm seções 1–9. Cada ficha traz a declaração no cabeçalho | [faseR2_r24](docs/auditoria/faseR2_r24.md), `git log` |
 | Desvios do plano | Índice gerado por script, com teste: id, data, decisão do Felipe, fichas que citam e onde está registrado | [docs/DESVIOS.md](docs/DESVIOS.md) |
 | Desenhos causais (cotas) | **Não validados**: resultados exploratórios; nenhum teste do Desenho B sobrevive à correção de multiplicidade | `docs/auditoria/rodada1.md` (R2, R3) |

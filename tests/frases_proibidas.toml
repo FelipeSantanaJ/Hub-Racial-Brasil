@@ -195,3 +195,78 @@ id = "p_nominal_sem_ajuste"
 padrao = "(DiD|cotas?|Centro-Oeste|heterogeneidade|efeito)[^.]{0,80}\\bp\\s*=\\s*0,0[0-4]\\d"
 por_que = "Revisão 4, achado 1: p de DiD/heterogeneidade das cotas só com o p ajustado (BH) ou a marca 'nominal' no mesmo parágrafo."
 exceto_se = ["p_BH|p ajustad|ajustad[oa]s?\\b|Benjamini|\\bFDR\\b|\\bBH\\b|nomina(l|is)"]
+
+# ---- Revisão 5 (22/12/2026), achado A11: regras genéricas, não presas a uma frase de um erro passado ----
+
+[[regra]]
+id = "efeito_sem_desenho"
+padrao = "\\befeito (da|do|das|dos) (escolaridade|instrução|educação|origem|cor|raça|território|ocupação|desemprego|lugar|região)\\b|por causa d[ao] (raça|cor|discriminação)"
+por_que = "Revisão 5: os estudos do Hub são associações (decomposições, regressões condicionais); 'efeito de X' só com desenho causal identificado."
+exceto_se = ["não (é|mede) (um |o )?efeito", "sem desenho causal", "efeito causal não", "(nunca|não|nenhum[a]?)[^.]{0,40}efeito d"]
+
+[[regra]]
+id = "parte_explicada"
+padrao = "\\b(parte|porção|fração|componente|parcela) (não[- ])?explicad[ao]|\\b(não[- ])?explicad[ao] \\((composição|retorno)\\)"
+por_que = "Revisão 5 (D1, D8): na decomposição, 'explicada' é jargão que se lê como 'justificada'; usar 'associada às características observáveis' / 'não associada'."
+exceto_se = ["associad[ao]", "jargão", "no sentido de justificad", "~~", "superad"]
+
+[[regra]]
+id = "renda_sem_populacao"
+padrao = "(pessoas negras|negr[oa]s|população negra)[^.]{0,30}\\bganha(m)? (\\d|um terço|metade|cerca)"
+por_que = "Revisão 5: todo número de renda diz a população (ocupados com renda, todos os adultos, renda domiciliar per capita); o hiato muda muito entre elas (S1)."
+exceto_se = ["ocupad", "trabalh", "com renda", "adult", "entre quem", "\\bP[1-5]\\b", "domicili", "per capita", "por hora"]
+
+[[regra]]
+id = "populacao_mudou_de_cor"
+padrao = "(população|brasileiros|país)[^.]{0,20}(ficou|ficaram|está|estão|tornou-se|se tornou) mais (negr|pret|pard|branc)|(embranquecimento|enegrecimento|escurecimento) da população"
+por_que = "Revisão 5 (B2, R8.2.4): o que muda é a cor DECLARADA; a PNADC não mede deslocamento da população entre grupos."
+exceto_se = ["declar"]
+
+[[regra]]
+id = "residuo_prova_ausencia"
+padrao = "(resíduo|parte não associada|sobra)[^.]{0,60}\\b(prova|mostra|demonstra|comprova)\\b[^.]{0,20}(que não há|a ausência|que não existe)"
+por_que = "D8: o resíduo não é medida de discriminação nem de sua ausência."
+exceto_se = []
+
+[[regra]]
+id = "cotas_causal"
+padrao = "(lei de cotas|\\bcotas)[^.]{0,40}\\b(aumentou|elevou|ampliou|causou|provocou|levou a|reduziu)\\b"
+por_que = "G1: o desenho não separa a lei da mudança do registro de cor; não é possível afirmar que a lei aumentou nem que não aumentou."
+exceto_se = ["não é possível afirmar", "nem que não", "não separa", "\\b(aumentou|elevou|ampliou|reduziu)\\b[^.]{0,120}\\?"]
+
+[[regra]]
+id = "data_quebra_sem_ic"
+padrao = "(mudança de patamar|quebra( estrutural)?)[^.]{0,30}\\b(em|no|desde) 20\\d\\dT[1-4]"
+por_que = "R2.1/D80: a data da quebra vem com IC (2016T1 a 2021T4); data pontual sozinha sugere precisão que não há."
+exceto_se = ["\\bIC\\b", "intervalo", "mais provável"]
+
+[[regra]]
+id = "censo_pnad_validacao"
+padrao = "censo[^.]{0,80}pnad[^.]{0,60}(confirm|valid|comprov|são iguais|batem|coincid)|pnad[^.]{0,80}censo[^.]{0,60}(confirm|valid|comprov|são iguais|batem|coincid)"
+por_que = "I1/R8.3.4: pelo critério fixado antes, a validação Censo × PNADC falhou nas UFs; no Brasil, só 'sem diferença detectada'."
+exceto_se = ["não (confirm|valid|comprov)", "falhou", "refutad", "critério", "sem diferença detectada", "Censo Escolar", "batem\\?"]
+
+[[regra]]
+id = "ic_como_probabilidade"
+padrao = "95 ?% de (probabilidade|chance) de|probabilidade de 95 ?%"
+por_que = "Revisão 5: o IC de 95% é um procedimento que cobre o valor verdadeiro em 95% das amostras; não dá a probabilidade do valor estar no intervalo."
+exceto_se = []
+
+[[regra]]
+id = "ausencia_de_evidencia"
+padrao = "(não (é |foi )?significativ[oa]s?|IC inclui (o )?zero|não (foi )?detectad[oa])[^.]{0,40}\\b(portanto|logo|então|ou seja|o que mostra|o que prova)\\b[^.]{0,25}(não há|não existe|nenhum|sem) (efeito|diferença|mudança|tendência)"
+por_que = "Revisão 5: não detectar não é mostrar ausência; dizer o tamanho que o dado detectaria (EMD) em vez disso."
+exceto_se = []
+
+[[regra]]
+id = "estavel_por_nao_deteccao"
+padrao = "(hiato|resíduo|parte não associada|segregação)[^.]{0,60}\\b(ficou|permaneceu|manteve-se|seguiu|esteve) estável|\\bestável (de|desde|entre) 20\\d\\d"
+por_que = "Fase R, F1: 'estável' foi revogado; sem tendência DETECTADA, com o tamanho mínimo detectável."
+exceto_se = ["não detectad", "sem tendência detectada", "detectaria", "não distinguível", "estável[^.]{0,80}\\?"]
+
+[[regra]]
+id = "condicional_como_total"
+padrao = "\\b(hiato|diferença) (verdadeir[oa]|pur[oa])\\b|\\bdiscriminação pura\\b"
+# "hiato líquido" fica de fora: no IR2 é o hiato da renda líquida de impostos, não o condicional.
+por_que = "Revisão 5 (D1, D8): o hiato condicional às características não é o hiato 'verdadeiro'; é outra pergunta, com outras suposições."
+exceto_se = []

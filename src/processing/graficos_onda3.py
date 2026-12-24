@@ -75,8 +75,11 @@ def grafico_d1_serie() -> None:
     ax.set_ylim(0, 0.52)
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:.1f}".replace(".", ","))
     ax.legend(loc="center", bbox_to_anchor=(0.5, 0.64), ncol=3, frameon=False, fontsize=9.5)
-    g._titulo(ax, "O hiato bruto caiu em 2022; a parte não associada às covariáveis ficou parada",
-              "Hiato Branca × Negra em log-pontos de renda (2º trimestres) · IC 95% design-based")
+    # Revisão 5 (22/12/2026, A2): o título dizia "caiu em 2022" (R8.1.3: a queda é ao longo de 2021; o gráfico só
+    # mostra 2º trimestres) e "ficou parada" (D8: não mudou de forma detectável).
+    g._titulo(ax, "O hiato bruto caiu entre 2021 e 2022; a parte não associada não mudou de forma detectável",
+              "Hiato Branca × Negra em log-pontos de renda · só 2º trimestres: a queda se dá ao longo de 2021 (R8.1.3) "
+              "· IC 95% design-based")
     g._rodape(fig, RODAPE)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     g._salvar(fig, "onda3_d1_serie_aninhada.png")

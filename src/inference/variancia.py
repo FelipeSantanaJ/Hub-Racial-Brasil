@@ -242,10 +242,12 @@ def erro_padrao_media_replicados(y, w, pesos_replicados, fator_escala: float) ->
     """EP da média ponderada a partir de pesos replicados (n × R):
     Var = fator_escala · Σ_r (θ_r − θ)².
 
-    `fator_escala` NÃO tem padrão de propósito: depende de como o IBGE gerou as réplicas
-    da PNADC (bootstrap? com que reescala?) — **NÃO VERIFICADO** na documentação. Para um
-    bootstrap simples, fator = 1/R; para BRR, 1/R; para jackknife JK1, (R−1)/R. Sem uso em
-    produção (decisão de 12/10/2026: réplicas não extraídas)."""
+    `fator_escala` não tem padrão de propósito. Para os 200 pesos V1028001–V1028200 da PNADC a convenção é
+    1/(R−1) (bootstrap do `survey::svrepdesign`, usado pelo `PNADcIBGE::pnadc_design`; conferido no código e
+    registrado na ficha R8.1.1 §5, com 1/R como sensibilidade). Esta função NÃO é a usada na Fase R: as réplicas são
+    calculadas em `src/auditoria/r8_replicados.py` e `faseR_replicados.py` (numpy e, por outro caminho, SQL), com
+    centragem na estimativa principal. Mantida para testes de propriedade (revisão 5, A8: a docstring antiga dizia
+    "NÃO VERIFICADO" e "sem uso em produção", superados desde a R8.1.1)."""
     y = np.asarray(y, dtype=float)
     w = np.asarray(w, dtype=float)
     W = np.asarray(pesos_replicados, dtype=float)
@@ -272,7 +274,13 @@ def n_efetivo_desenho(y, w, ep: float) -> float:
 def graus_liberdade_welch(ep1: float, ep2: float, n1: float, n2: float) -> float:
     """Welch-Satterthwaite com o EP da média já calculado (corrige o E2):
     df = (ep1² + ep2²)² / (ep1⁴/(n1−1) + ep2⁴/(n2−1)).
-    A versão antiga dividia ep² por n de novo, como se ep² fosse a variância de y."""
+    A versão antiga dividia ep² por n de novo, como se ep² fosse a variância de y.
+
+    Escolha registrada (revisão 5, A9): as tabelas de hiato usam este gl com n EFETIVO, não os gl do desenho
+    (nº de UPAs − nº de estratos, `DiagnosticoDesenho.graus_liberdade`, Korn & Graubard 1990). Com milhares de UPAs
+    (Brasil, trimestre) a diferença no t crítico é < 0,2%; em domínios com poucas UPAs o Welch pode passar muito
+    dos gl do desenho e estreitar o IC (tests/test_inferencia_revisao5.py mostra um caso com IC 15% mais estreito).
+    Não alterado sem decisão: mudar muda IC e p-valores publicados."""
     if n1 <= 1 or n2 <= 1:
         return np.nan
     num = (ep1**2 + ep2**2) ** 2

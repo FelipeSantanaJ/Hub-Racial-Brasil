@@ -95,7 +95,7 @@ def test_d81_manchete_t_medido_imputacao_e_queda_2021():
              f"de {N['g5_L']} a {N['g5_U']} p.p. (pior caso, não estimativa;")
     assert rn.count(frase) == 1                # seção do hiato; na leitura principal, o quadro (test_r24_...)
     assert (f"O hiato caiu cerca de {N['queda_2021_q4q4']} p.p. (de ~{N['h_fim_2020']}% no fim de 2020 para "
-            f"~{N['h_fim_2021']}% no fim de 2021)") in rn
+            f"~{N['h_fim_2021']}% no fim de 2021; 2020T4 a 2021T4)") in rn   # revisão 5, A12: janela rotulada
     assert (f"corresponde a ~{N['comp_pct']}% da queda de 2020T3 a 2021T4, com IC de {N['comp_ic_lo']}% a "
             f"{N['comp_ic_hi']}%") in rn
 
@@ -131,7 +131,7 @@ def test_contagens_de_imagens():
 
 def test_slides_do_deck():
     # python-pptx está no lock e o deck é versionado: ausência é falha, não pulo (Desvio 84)
-    assert N["n_slides_fase1"], "python-pptx ou o deck versionado indisponível"
+    assert N["deck_estado"] == "ok", f"deck publicado não verificado ({N['deck_estado']}): {N['deck_motivo']}"
     assert re.search(rf"Datahub_Racial_Brasil_Fase1\.pptx\), {N['n_slides_fase1']}\s+slides", README)
 
 

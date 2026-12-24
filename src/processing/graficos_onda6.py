@@ -80,7 +80,9 @@ def grafico_i1() -> None:
     ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
     ax.grid(axis="x", color=g.GRADE, lw=0.8)
     ax.legend(loc="lower right", frameon=False, fontsize=9)
-    g._titulo(ax, "O Censo confirma o hiato da PNADC e mostra um hiato indígena muito maior",
+    # Revisão 5 (22/12/2026, A2): dizia "O Censo confirma o hiato da PNADC" (regra i1_confirma do lint; I1 §11: a
+    # validação falhou nas UFs). No Brasil a diferença não é detectada; o título agora diz só isso.
+    g._titulo(ax, "Censo × PNADC: sem diferença detectada no Brasil; o hiato indígena é muito maior",
               "Quanto a renda média de todos os trabalhos de brancos supera a do grupo (%) · Brasil, 2022 · IC 95%")
     g._rodape(fig, FONTES["i1"] + " Branca × Indígena só pelo Censo: a PNADC não é usada para renda indígena (critério C5).")
     fig.tight_layout(rect=(0, 0.03, 1, 1))

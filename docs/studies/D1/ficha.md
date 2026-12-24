@@ -48,6 +48,8 @@ incluídas** — nunca "discriminação" (regra R5; D8.3).
 - **Períodos:** janelas 2012 (4 trimestres) e 2025T3–2026T2 (4 trimestres); série anual com os 2º trimestres de 2012
   a 2026 para E0–E8 e Gelbach.
 
+> **Nota da revisão 5 (23/12/2026), sem mudar o registro acima nem os números:** "faixas de 5 anos" não fixa os limites. O código (`src/processing/bloco_d.py`, `pd.cut` com cortes 17, 24, 29, …, 64) usa **18–24, 25–29, …, 60–64 e 65+**: a primeira faixa tem 7 anos e a última é aberta. Com outra partição (18–19, 20–24, …), a validação independente da revisão 5, item 8 (`docs/auditoria/revisao5_item8.md`) acha a parte associada menos de 0,1 p.p. distante da publicada, nas duas escalas; os valores estão no relatório.
+
 ## 4. População
 
 - **Universo:** P1 = ocupados 18+ com renda habitual do trabalho principal > 0 (`populacao.REFERENCIA`); Branca, Negra
@@ -330,6 +332,7 @@ Redação do adendo 10B, aprovada em 21/11/2026 (§14):
 | Data | Quem | O que mudou |
 |---|---|---|
 | 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18); RIF-OB passa a citar também FFL (2018), onde está a decomposição (2009 é a regressão RIF) |
+| 2026-12-23 | Claude Code | §3: nota com as faixas de idade usadas pelo código (18–24, …, 65+), que o registro não fixava; achado da revisão 5, item 8. Sem mudança de número |
 | 2026-12-19 | Claude Code | Marca "a confirmar" retirada (F2b das marcas restantes): nota técnica do IBGE sobre a reformulação do questionário no 4T2015 (quesito 9) e histórico de atualizações dos microdados no FTP (`VD3004` em 16/05/2019); efeito na `VD3004` segue [INFERIDO] |
 
 ## 14. Decisões do Felipe

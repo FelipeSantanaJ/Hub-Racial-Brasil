@@ -84,7 +84,8 @@ R$ 2.569 (2.529 a 2.609), contra R$ 2.483 observados. Indígena: % de doméstica
 renda das domésticas indígenas não publicáveis na maior parte dos trimestres (regra n ≥ 30 e CV ≤ 30%).
 
 **Leitura das hipóteses.** H1 confirmada: a proporção de domésticas entre as ocupadas negras é 1,82 vez a das brancas
-(IC exclui 1,5), razão estável desde 2012. H2 parcialmente: o trabalho doméstico encolheu (−6 p.p. entre as negras) e a
+(IC exclui 1,5); a razão foi de 1,80 em 2012T1 a 1,82 em 2026T2, com médias anuais entre 1,78 e 1,88 (tendência não
+testada; antes dizia "razão estável desde 2012", revisão 5 de 22/12/2026). H2 parcialmente: o trabalho doméstico encolheu (−6 p.p. entre as negras) e a
 parte do hiato entre mulheres associada a ele caiu de 11% para 8%, mas o hiato total em R$ aumentou. H3 confirmada:
 92% da diferença está **dentro** das posições. A formalização das domésticas caiu nos dois grupos (carteira de 29–36%
 para 22–24%).

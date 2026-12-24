@@ -15,8 +15,8 @@ def _f(x: float, casas: int = 1) -> str:
 
 @pytest.fixture(scope="module")
 def dados():
-    if not PQ.exists():
-        pytest.skip("e6_superior_composicao.parquet ausente")
+    # revisão 5 (A4): o parquet é versionado; ausente = checkout quebrado, não teste pulado
+    assert PQ.exists(), "e6_superior_composicao.parquet é versionado e não está no checkout"
     return pd.read_parquet(PQ), FICHA.read_text(encoding="utf-8")
 
 
