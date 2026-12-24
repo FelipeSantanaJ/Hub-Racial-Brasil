@@ -208,7 +208,7 @@ def calcular(raiz: Path) -> list[tuple[str, str, object]]:
                          d["V0205"], d["V0206"]] + [(d["cel"] == c) for c in cels]).astype(float)
     w, v = d["PESO_FINAL"].to_numpy(), d["v"].to_numpy()
     B, N = (d["g"] == "B").to_numpy(), (d["g"] == "N").to_numpy()
-    h, u = d["ESTRATO_POF"].to_numpy(), d["COD_UPA"].to_numpy()
+    h, u = d["ESTRATO_POF"].to_numpy(), d.index.get_level_values("COD_UPA").to_numpy()
     WB, WN = w[B].sum(), w[N].sum()
 
     # --- PPML (média aritmética)
