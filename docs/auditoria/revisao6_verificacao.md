@@ -115,3 +115,65 @@ A leitura sai só da ficha ou, quando não há ficha, do texto citado.
 - **Diverge com causa achada:** a diferença tem explicação verificada (leitura diferente da ficha, insumo diferente
   ou erro de um dos lados).
 - **Diverge sem causa:** a diferença não foi explicada.
+
+## 4. Resultados
+
+Rodado em 24/12/2026 com os scripts abaixo (commit `aad4669`). Os valores não arredondados estão nos JSON de cada
+script, em `docs/auditoria/revisao6_*.json`.
+
+| Script | Números | Fonte lida |
+|---|---|---|
+| `src/auditoria/revisao6_pnadc.py` | N1, N2, N3, N5, N9, N10, N12–N15 | extrato v2 (58 trimestres), pesos replicados, planilha do deflator do IBGE |
+| `src/auditoria/revisao6_d1.py` | N4, N11 | extrato v2, janela 2025T3–2026T2 (875.899 pessoas; nenhuma sai por covariável faltante) |
+| `src/auditoria/revisao6_pof.py` | N6 | `.txt` da POF dentro do zip oficial, com as larguras do programa de leitura do IBGE |
+| `src/auditoria/revisao6_rais.py` | N7 | `.7z` oficiais do PDET, descompactados em fluxo (os parquet derivados pelo Hub não foram usados) |
+| `src/auditoria/revisao6_sim.py` | N8 | `DOBR2022.dbc` oficial, no venv com pyreaddbc (o parquet derivado pelo Hub não foi usado) |
+
+| N | Publicado | Recalculado | Nível da fonte | Resultado |
+|---|---|---|---|---|
+| N1 | 2,9 | 2,904 (48,196 − 45,293; a ficha publica 48,2 e 45,3) | microdado | **reproduz** |
+| N2 | 0,25 | 0,248 (2026T2; 2012T1: 0,251; 2019T4: 0,378; 2025T2: 0,258, os 4 iguais aos de `faseR_passo3.md`) | microdado + réplicas do IBGE | **reproduz** |
+| N3 | 48 | 48,12 (mínimo 41,7 e máximo 58,5; o README diz "de 42% a 59%") | microdado | **reproduz** (com a minha definição de setor público, que o texto não fixa) |
+| N4 | 7 | 7,31 (77,91 − 70,61; com efeito fixo de trimestre, 7,31) | microdado | **reproduz** |
+| N5 | 17,5 | 17,545 (mínimo 11,39 e máximo 28,72; a ficha dá 11,4 a 28,7) | microdado | **reproduz** |
+| N6 | 1,35 | 1,348 (R$ 5.860 × R$ 4.346, iguais à ficha; os 29 preços e as contagens de aquisições idênticos aos da correspondência) | microdado + tabela de correspondência da ficha | **reproduz** |
+| N7 | 2,4 | 2,366 (47,160 − 44,794; % sem raça 29,1 e 33,4, contra "29% a 33%") | microdado | **reproduz** |
+| N8 | 25 | 25,08 (todas as mortes); 24,89 só com idade e sexo conhecidos, que é o 24,9 da VI1 | microdado | **reproduz** |
+| N9 | 75 | 75,23 | microdado | **reproduz** |
+| N10 | 8 | 7,89 (negras: 14,32, contra os 14,3 da ficha) | microdado | **reproduz** |
+| N11 | 16 | 16,22 (com efeito fixo de trimestre, 16,23) | microdado | **reproduz** |
+| N12 | 15,4 | 15,44 (23,08 − 7,64) | microdado | **reproduz** |
+| N13 | 18,5 | 18,50 (34,80 − 16,31) | microdado | **reproduz** |
+| N14 | 74,2 | 74,2450 (a ficha dá 74,245) | microdado | **reproduz** |
+| N15 | 2,4 | 2,388 (c = 1,584; EP de desenho 0,411, contra 0,41 publicado; 54.172 UPAs, nenhum estrato com UPA única) | microdado | **reproduz** com a minha leitura da dummy (2020T1–2021T4); com 2020T2–2021T4, o limite seria 2,50 e não reproduziria |
+
+**Resumo: 15 de 15 reproduzem dentro da tolerância fixada antes; 0 divergem.** Em 14 dos 15 o recálculo partiu do
+microdado público. No N6, a tabela de correspondência entre códigos é da ficha; os preços e as médias foram refeitos
+dos `.txt`.
+
+### O que a verificação acrescenta ao diagnóstico
+
+1. **Os números saem do microdado com a leitura das fichas.** Isso vale também para os 7 que o registro de
+   proveniência marca como "pendentes" (N3, N5, N9, N10, N12, N13, N15). Para estes, o problema do M4 é de registro,
+   não de valor.
+2. **Duas leituras dependeram de escolhas que a ficha não fixa:**
+   - **N3:** não há ficha nem definição escrita de "setor público"; acertei com `VD4009` 05–07, mas um terceiro teria
+     de adivinhar (reforça o M2).
+   - **N15:** a ficha B5 não diz quais trimestres a dummy de pandemia cobre. A leitura natural (2020–2021 inteiros)
+     reproduz; começar em 2020T2 muda o limite publicado de 2,4 para 2,5. Novo achado menor para a Fase C.
+3. **Uma colinearidade exata na especificação E8 da D1** (domésticas em `VD4009` = atividade "serviços domésticos" em
+   `VD4010`) exige tirar uma coluna. Não muda o coeficiente de raça, mas a ficha não a menciona. Quem refizer com um
+   Poisson sem esse cuidado pode não ter convergência (foi o que aconteceu aqui na primeira tentativa).
+4. **O achado m4 da Fase A tem causa.** O 1,4% (VI0) e o 1,1% (VI1) de homicídios sem cor diferem pelo universo:
+   1,44% entre todos os homicídios de 2022 e 1,09% entre os que têm idade e sexo conhecidos. Os dois estão certos.
+   O problema é o README não dizer a diferença.
+
+### Limites desta verificação
+
+- **Não foram conferidos:** IC e EP, exceto em N2 e N15; números de saúde de outras fichas; números de texto
+  derivados por arredondamento duplo.
+- **Amostra:** 15 números de 434 dão uma estimativa grosseira. Com 15 de 15 iguais, a proporção de números certos entre
+  os elegíveis fica acima de cerca de 80% (IC 95% unilateral de Clopper–Pearson: 0,82).
+- **Independência:** a verificação é independente de código (nenhum import de `src/`, outras rotas de leitura para RAIS
+  e SIM), mas não de pessoa nem de ferramenta. Foi feita pelo mesmo tipo de agente que escreveu o Hub, lendo as mesmas
+  fichas. Um erro de leitura que esteja na própria ficha passaria pelos dois.
