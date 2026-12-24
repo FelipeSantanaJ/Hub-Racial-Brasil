@@ -341,3 +341,49 @@ abrir a tabela-alvo (`r8_f6_sa3_resultados.csv`) nem o código do Hub (`r8_f6_sa
    README, comparados com a tabela do Hub: p_N, p_B, Δ_b, Δ_p e R das três A (pontual, 1e-6); EP, IC, q e EMD
    (analítico, 1e-3).
 9. **Bloqueio.** Como no bloco 2: se o modo automático barrar a leitura dos zips pelo script, paro e peço o ok.
+
+**Resultado do bloco 4 (24/12/2026).** 33 de 33 itens reproduzem, texto do README igual nos 7 números e as 3 saídas
+da regra iguais (`fase6_f3.md`); nenhuma segunda leitura.
+
+### 10.4 Bloco 5 (POF 2017–18): leituras fixadas antes de rodar (24/12/2026)
+
+Felipe: "pode fixar as leituras do bloco 5". Lidas as §3–§5, §10 (só as contagens da base) e §13 da HB3 e as linhas
+L191–L192 do registro, sem abrir a tabela-alvo (`r8_f6_hb3_resultados.csv`) nem o código do Hub (`r8_f6_hb3.py`,
+`r8_f6_hb3_verif.py`, `bloco_integracao.py`). Só a especificação principal (própria já paga): a sensibilidade, o
+bootstrap Rao–Wu, as médias descritivas e Indígena não têm número no README (§7).
+
+1. **Entrada.** `Dados_20230713.zip` (`DOMICILIO.txt`, `MORADOR.txt`, `ALUGUEL_ESTIMADO.txt`) e
+   `Documentacao_20230713.zip` (dicionário `.xls`), com SHA-256 contra o MANIFEST; se o `Programas_de_Leitura` tiver um
+   programa SAS, também conferido. **Diferença da §13:** a §13 tira as larguras do `DOMICILIO.txt` do código da H3.4
+   (Hub). Aqui posições e tamanhos saem do dicionário do IBGE (abas de domicílio, morador e aluguel estimado; colunas de
+   posição inicial, tamanho, código e decimais, lidas pelo xlrd), e, se houver programa SAS no zip de leitura, as posições
+   têm de bater com ele (`assert`). Campo numérico sem ponto e com decimais no dicionário → divide por 10^d.
+2. **Chaves.** Domicílio = `COD_UPA` + `NUM_DOM`; unidade de consumo = + `NUM_UC`.
+3. **Valor.** Σ `V8000_DEFLA` de `ALUGUEL_ESTIMADO.txt` por domicílio (todas as UCs). População principal: `V0217` = 1
+   no registro de domicílio e valor > 0.
+4. **Raça.** Pessoa de referência da UC 1 (`MORADOR`, `NUM_UC` = 1 e `V0306` = 1) como a do domicílio; `V0405` 1
+   Branca, 2 Preta, 4 Parda (Negra = 2 + 4); 3 Amarela, 5 Indígena e outros códigos fora da decomposição. Contagens
+   conferidas com a §10: 57.920 domicílios, 112 com mais de uma UC, 301 com referência Amarela, nenhum sem referência na
+   UC 1.
+5. **Peso e desenho.** `PESO_FINAL`, `ESTRATO_POF`, `COD_UPA` do registro de domicílio.
+6. **X (§13).** Intercepto; água de rede `V0207` = 1; esgoto adequado `V0212` = 1 sobre todos (branco = 0); banheiro
+   exclusivo `V02111` ≥ 1; parede `V0202` = 1; cômodos `V0205` e dormitórios `V0206` lineares; dummies de UF ×
+   `TIPO_SITUACAO_REG`, com referência = célula com mais domicílios brancos na população (contagem sem peso; empate → a
+   menor no código). Célula sem domicílio branco → paro e registro. X faltante → paro.
+7. **PPML (média aritmética).** Poisson ponderado nos brancos, Newton–Raphson próprio até variação relativa < 1e-13.
+   m_B e m_N = médias ponderadas do valor; m_c = média ponderada de exp(xβ_B) nos negros; G_a = ln(m_B ÷ m_N); **R_a =
+   ln(m_c ÷ m_N) ÷ G_a**.
+8. **log-OLS (média geométrica).** OLS ponderado de ln(valor) nos brancos (equações normais); G_g = ȳ_B − ȳ_N; **R_g =
+   (x̄_N · β_B − ȳ_N) ÷ G_g**.
+9. **EP (Taylor, derivação própria).** Função de influência de β: H⁻¹ · w_i x_i (v_i − exp(x_iβ)) no PPML, com H =
+   Σ w exp(xβ) x x'; (X'WX)⁻¹ · w_i x_i (y_i − x_iβ) no OLS (só brancos). Médias de domínio: w_i (v_i − m) ÷ W. m_c e
+   x̄_N β: termo próprio nos negros mais o gradiente em β vezes a influência de β. Método delta para R e G. Variância
+   pela mesma fórmula do bloco 4 (conglomerado com reposição por estrato e UPA, n_h ÷ (n_h − 1)); estrato de UPA
+   única → paro e registro. IC = ± 1,96 EP.
+10. **Regra (§13).** IC de R abaixo de 0,5 → "a maior parte acompanha as condições e a localização"; acima → "a maior
+    parte fica entre domicílios de condições iguais"; se o IC excluir 0,5 mas p_BH (BH nos 2 testes de R = 0,5, PPML e
+    log) > 0,05 → "indeterminado". EMD = 2,80 · EP(R).
+11. **Alvos do README.** L191: **1,8** = m_B ÷ m_N (o "18" de "2017–18" é constante); L192: **66** = 100 · (1 − R_a). Fora
+    do README: m_B, m_N, m_c, G_a, R_a, G_g e R_g (pontual, 1e-6); EP de G_a, R_a, G_g e R_g, EMD e p_BH (analítico,
+    1e-3); saída da regra nas duas escalas (igual).
+12. **Bloqueio.** Como nos blocos 2 e 4: se o modo automático barrar a leitura dos zips pelo script, paro e peço o ok.
