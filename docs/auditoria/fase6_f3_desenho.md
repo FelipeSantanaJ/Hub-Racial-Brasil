@@ -434,3 +434,7 @@ Decisão 2 (A) da §10: baixar de novo os 8 zips.
    2025) e mantém um único `input_PNADC_<ano>_visita1_<data>.txt` por ano na pasta `Documentacao`. Uso esse input do ano
    (do disco, se o nome for o mesmo; senão, baixado e registrado no CSV). A leitura 2 segue: 2019 é `20250822`, como na
    §13 da HB1; 2025 é `20260923`, diferente do input `20260508` da extração do Hub, e vai à parte.
+
+**Resultado do bloco 3 (24/12/2026).** 13 de 13 itens reproduzem e o texto do README sai igual nos 3 números (0,05; 63;
+77); linhas dos 8 anos iguais às da extração do Hub; 2025 é outra versão da fonte (`20260923` × input `20260508`) e os
+números saem iguais; nenhuma segunda leitura. Com isso, todos os blocos do desenho estão feitos (`fase6_f3.md`).
