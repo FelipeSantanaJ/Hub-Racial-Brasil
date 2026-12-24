@@ -1,4 +1,4 @@
-"""Revisão 5, Fase C: compara o segundo cálculo (revisao5_faseC_g1.py) com o publicado e escreve o relatório.
+"""Revisão 5, Fase C: compara o segundo cálculo (revisao5_faseC_g1.py e _ef7.py) com o publicado e escreve o relatório.
 
 Lê só arquivos versionados: o cálculo independente (docs/auditoria/revisao5_faseC_g1_calculo.csv) e as saídas
 publicadas do Hub (r8_f4_g1_contrastes.csv, r8_f4_g1_decisao.json, r8_f4_g1_pretendencia.csv,
@@ -139,6 +139,125 @@ def alvos_g1() -> list[dict]:
     return linhas
 
 
+def alvos_ef7() -> list[dict]:
+    calc = pd.read_csv(AUD / "revisao5_faseC_ef7_calculo.csv", dtype={"valor": str})
+    v = {(j, b, k): x for j, b, k, x in calc[["janela", "bloco", "chave", "valor"]].itertuples(index=False)}
+    linhas: list[dict] = []
+
+    def add(alvo, item, tipo, pub, ind, fonte, nota=""):
+        if tipo != "classe":
+            ind = float(ind)
+        d, ok = veredito(tipo, pub, ind)
+        linhas.append({"estudo": "EF7", "alvo": alvo, "item": item, "tipo": tipo, "publicado": pub,
+                       "independente": ind, "diferenca": d, "tolerancia": TOL_TXT[tipo],
+                       "veredito": "reproduz" if ok else "investigar", "fonte": fonte, "nota": nota})
+
+    dec = json.loads((AUD / "r8_f5_ef7_decisao.json").read_text(encoding="utf-8"))
+    fd = "docs/auditoria/r8_f5_ef7_decisao.json"
+    for jan in ("2025T3-2026T2", "2016"):
+        a6 = jan == "2016"
+        for chave in ("n_linhas", "sem_vd3004", "n_upa"):
+            add("EF7-6" if a6 else "EF7-1", f"{jan}: {chave}", "contagem", dec[jan][chave],
+                v[(jan, "info", chave)], fd)
+        for esc in ("PPML", "log"):
+            d = dec[jan]["decisao"]["Negra"][esc]
+
+            def pt(k, esc=esc, jan=jan):
+                return v[(jan, "ponto", f"{esc}|{k}")]
+
+            def dc(k, esc=esc, jan=jan):
+                return v[(jan, "decisao", f"{esc}|{k}")]
+
+            def al(x, a6=a6):
+                return "EF7-6" if a6 else x
+
+            add(al("EF7-1"), f"{jan} {esc}: h(C0)", "ponto", d["h0"], pt("h0"), fd)
+            add(al("EF7-2"), f"{jan} {esc}: h(C4)", "ponto", d["h4"], pt("h4"), fd)
+            add(al("EF7-3"), f"{jan} {esc}: R", "ponto", d["R"], pt("R"), fd)
+            add(al("EF7-3"), f"{jan} {esc}: EP de R (Rao–Wu)", "ep_reamostragem", d["ep_R"], dc("ep_R"), fd,
+                "outra semente (20261224)")
+            add(al("EF7-3"), f"{jan} {esc}: classe da regra", "classe", d["classe"], dc("classe"), fd)
+            for e in ("τ1", "τ2", "τ3", "τ4"):
+                add(al("EF7-4"), f"{jan} {esc}: Shapley {e}", "ponto", d["shapley"][e], pt(f"shapley|{e}"), fd)
+            add(al("EF7-4"), f"{jan} {esc}: elo de maior parcela", "classe", d["maior"], dc("maior"), fd)
+            add(al("EF7-4"), f"{jan} {esc}: segundo elo", "classe", d["segundo"], dc("segundo"), fd)
+            add(al("EF7-4"), f"{jan} {esc}: maior − segundo", "ponto", d["dif_maior_segundo"],
+                dc("dif_maior_segundo"), fd)
+            add(al("EF7-4"), f"{jan} {esc}: EP de maior − segundo", "ep_reamostragem", d["ep_dif"], dc("ep_dif"),
+                fd, "outra semente (20261224)")
+            add(al("EF7-4"), f"{jan} {esc}: elo identificado", "classe", d["elo_identificado"] or "nenhum",
+                dc("elo_identificado"), fd)
+    cam = pd.read_csv(AUD / "r8_f5_ef7_caminhos.csv")
+    cam = cam[(cam.grupo == "Negra") & (cam.tipo == "seq")]
+    for r in cam.itertuples(index=False):
+        add("EF7-6" if r.janela == "2016" else "EF7-4", f"{r.janela} {r.escala}: contribuição sequencial {r.elo}",
+            "ponto", r.estimativa, v[(r.janela, "ponto", f"{r.escala}|seq|{r.elo}")],
+            "docs/auditoria/r8_f5_ef7_caminhos.csv", "C1–C3 = C0 menos as contribuições acumuladas")
+    niv = pd.read_csv(AUD / "r8_f5_ef7_niveis.csv")
+    niv = niv[(niv.grupo == "Negra") & (niv.codigo > 0)]
+    for r in niv.itertuples(index=False):
+        k = (r.janela, "ponto", f"nivel|{r.codigo}|{r.escala}")
+        if k in v:
+            add("EF7-5", f"{r.janela} {r.escala}: hiato no nível {r.nivel}", "ponto", r.estimativa, v[k],
+                "docs/auditoria/r8_f5_ef7_niveis.csv")
+    qt = pd.read_csv(AUD / "r8_f5_ef7_quantis.csv")
+    cod = {"Superior completo": 7, "Médio completo": 5}
+    for r in qt.itertuples(index=False):
+        for col in ("Q_branca", "Q_negra", "razao_pct"):
+            add("EF7-5", f"{r.janela} {r.nivel} {r.quantil}: {col}", "ponto", getattr(r, col),
+                v[(r.janela, "ponto", f"quantil|{cod[r.nivel]}|{r.quantil}|{col}")],
+                "docs/auditoria/r8_f5_ef7_quantis.csv")
+    sq = pd.read_csv(AUD / "r8_f5_ef7_sobrequalificacao.csv")
+    sq = sq[sq.definicao.str.startswith("principal") & sq.medida.isin(["% Branca", "% Negra"])]
+    for r in sq.itertuples(index=False):
+        nm = "branca" if "Branca" in r.medida else "negra"
+        add("EF7-5", f"{r.janela} sobrequalificação {r.medida}", "ponto", r.estimativa,
+            v[(r.janela, "ponto", f"sobrequalificacao|{nm}")], "docs/auditoria/r8_f5_ef7_sobrequalificacao.csv")
+    return linhas
+
+
+def relatorio_ef7(df: pd.DataFrame) -> list[str]:
+    e = df[df.estudo == "EF7"]
+    if not len(e):
+        return ["", "## EF7", "", "Pendente.", ""]
+    calc = pd.read_csv(AUD / "revisao5_faseC_ef7_calculo.csv", dtype={"valor": str})
+    info = {(j, k): x for j, b, k, x in calc[["janela", "bloco", "chave", "valor"]].itertuples(index=False)
+            if b == "info"}
+    res = e.groupby("alvo").veredito.agg(total="size", reproduz=lambda s: int((s == "reproduz").sum()))
+    conf = [k[4:] for (j, k) in sorted(info) if k.startswith("sha_") and info[(j, k)] == "confere"]
+    L = ["", "## EF7", "",
+         "Entrada (opção A): 8 zips trimestrais da PNAD Contínua (2016T1–T4; 2025T3–2026T2), dicionário/input e "
+         "deflatores baixados de novo do FTP do IBGE em 24/12/2026, lidos por código próprio (largura fixa). Nomes "
+         f"iguais aos do `pnadc_zips.csv`; SHA-256 conferido onde o registro tem um ({', '.join(conf) or 'nenhum'}). "
+         f"Rao–Wu com {info[('geral', 'reps')]} réplicas e semente {info[('geral', 'semente')]}.", "",
+         "| Alvo | Itens | Reproduzem |", "|---|---|---|"]
+    for a, r in res.iterrows():
+        L.append(f"| {a} | {r.total} | {r.reproduz} |")
+    inv = e[e.veredito != "reproduz"]
+    L += ["", f"Total: {int((e.veredito == 'reproduz').sum())} de {len(e)} itens dentro da tolerância.", ""]
+    if len(inv):
+        L += ["**Itens fora da tolerância:**", "", "| Alvo | Item | Publicado | Independente | Tolerância |",
+              "|---|---|---|---|---|"]
+        for r in inv.itertuples(index=False):
+            L.append(f"| {r.alvo} | {r.item} | {r.publicado} | {r.independente} | {r.tolerancia} |")
+        L.append("")
+    so_ep = inv.tipo.eq("ep_reamostragem").all()
+    classes = e[e.tipo == "classe"]
+    if len(inv) and so_ep:
+        reps = int(info[("geral", "reps")])
+        mc = 1 / np.sqrt(2 * (reps - 1))
+        excesso = (inv.independente.astype(float) / inv.publicado.astype(float) - 1).abs().max()
+        L += [f"**Leitura.** Só EP de reamostragem fica fora, e nenhuma decisão muda: as {len(classes)} classes e "
+              f"elos comparados ({int((classes.veredito == 'reproduz').sum())} reproduzem) saem iguais. Com "
+              f"{reps} réplicas, o erro de Monte Carlo do EP é de cerca de {br(100 * mc, 1)}%; a maior diferença "
+              f"({br(100 * excesso, 1)}%) é {br(excesso / mc, 1)} vezes isso. Causa não estabelecida: pode ser "
+              "acaso da semente ou a leitura do Rao–Wu (UPA como unidade nos 4 trimestres; item 15 da §10.2 do "
+              "desenho), que não conferi no código do Hub. Não troquei a semente para bater.", ""]
+    elif not len(inv):
+        L += ["**Leitura.** Tudo dentro da tolerância, inclusive as classes da regra e o elo identificado.", ""]
+    return L
+
+
 def relatorio(df: pd.DataFrame) -> str:
     calc = pd.read_csv(AUD / "revisao5_faseC_g1_calculo.csv")
     pv = {k: x for b, k, x in calc[["bloco", "chave", "valor"]].itertuples(index=False) if b in ("painel", "meta")}
@@ -149,8 +268,9 @@ def relatorio(df: pd.DataFrame) -> str:
     inv = g[g.veredito != "reproduz"]
     fora_y2 = inv[~inv.item.str.contains("Y2")]
     L = ["# Revisão 5, Fase C: validação independente do G1 e da EF7", "",
-         "Gerado por `src/auditoria/revisao5_faseC_comparar.py` a partir de `revisao5_faseC_g1_calculo.csv` "
-         "(segundo cálculo, `src/auditoria/revisao5_faseC_g1.py`) e das saídas publicadas do Hub. Desenho, regras de "
+         "Gerado por `src/auditoria/revisao5_faseC_comparar.py` a partir de `revisao5_faseC_g1_calculo.csv` e "
+         "`revisao5_faseC_ef7_calculo.csv` (segundo cálculo, `src/auditoria/revisao5_faseC_g1.py` e `_ef7.py`) e das "
+         "saídas publicadas do Hub. Desenho, regras de "
          "independência, leituras e tolerâncias: [revisao5_faseC_desenho.md](revisao5_faseC_desenho.md), aprovadas "
          "antes de rodar. Nenhum resultado do Hub foi alterado.", "",
          "**Declaração de contaminação.** O segundo cálculo foi escrito a partir das fichas G1 e R8.4.1 e dos "
@@ -218,12 +338,12 @@ def relatorio(df: pd.DataFrame) -> str:
               "como Desvio novo. Nenhum número do Hub foi mudado.", ""]
     if not len(inv):
         L += ["Nenhum item fora da tolerância."]
-    L += ["", "## EF7", "", "Pendente: roda depois do G1, pela opção A do desenho (zips da PNAD baixados de novo).", ""]
+    L += relatorio_ef7(df)
     return "\n".join(L)
 
 
 def gerar() -> tuple[pd.DataFrame, str]:
-    df = pd.DataFrame(alvos_g1())
+    df = pd.DataFrame(alvos_g1() + alvos_ef7())
     return df, relatorio(df)
 
 

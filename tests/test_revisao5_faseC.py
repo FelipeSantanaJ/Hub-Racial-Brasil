@@ -42,3 +42,18 @@ def test_y2_com_a_regra_do_hub_reproduz():
     d = df[df.alvo.str.contains("diagnóstico")]
     assert len(d) == 12
     assert (d.veredito == "reproduz").all(), d[d.veredito != "reproduz"].item.tolist()
+
+
+def test_ef7_decisoes_reproduzem_e_so_ep_de_reamostragem_pode_divergir():
+    df = pd.read_csv(AUD / "revisao5_faseC.csv")
+    e = df[df.estudo == "EF7"]
+    assert len(e) > 100
+    assert (e[e.tipo.isin(["classe", "ponto", "contagem"])].veredito == "reproduz").all()
+    assert set(e[e.veredito != "reproduz"].tipo) <= {"ep_reamostragem"}
+
+
+def test_ef7_nao_importa_src_nem_duckdb():
+    arv = ast.parse((RAIZ / "src" / "auditoria" / "revisao5_faseC_ef7.py").read_text(encoding="utf-8"))
+    mods = {a.name.split(".")[0] for n in ast.walk(arv) if isinstance(n, ast.Import) for a in n.names}
+    mods |= {n.module.split(".")[0] for n in ast.walk(arv) if isinstance(n, ast.ImportFrom) and n.module}
+    assert not mods & {"src", "duckdb", "statsmodels"}, mods

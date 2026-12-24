@@ -7,7 +7,7 @@ Até 24/12/2026 o roteiro inteiro rodou só na máquina do autor (clone limpo r2
 ## 0. Antes de começar
 
 - Python 3.12, git, ~15 GB de download e ~2 GB livres depois da extração (README, "Como reproduzir").
-- Fora do `requirements.lock`: 7-Zip (1 passo(s)), `curl` (4) e um venv separado com `pyreaddbc` para o DATASUS (3; Desvio 39).
+- Fora do `requirements.lock`: 7-Zip (1 passo(s)), `curl` (5) e um venv separado com `pyreaddbc` para o DATASUS (3; Desvio 39).
 - **Obstáculo conhecido fora do Windows:** `src/reproduzir.py` chama o venv do DATASUS em `~/.venvs/r8_datasus/Scripts/python.exe`, caminho do Windows. Em Linux ou Mac esses passos falham; rode-os à mão com `~/.venvs/r8_datasus/bin/python -m src.ingestion.<módulo>` e anote.
 - Anote: sistema operacional, CPU, memória, `python --version`, `git rev-parse HEAD` e a saída de `pip freeze` (compare com o `requirements.lock`).
 
@@ -23,7 +23,7 @@ python -m pytest -q                       # tem de passar antes de baixar qualqu
 
 ## 2. Plano e dados
 
-O plano tem 9 etapas e 195 passos (`python -m src.reproduzir` lista tudo, sem rodar):
+O plano tem 9 etapas e 196 passos (`python -m src.reproduzir` lista tudo, sem rodar):
 
 | Etapa | O quê | Passos |
 |---|---|---|
@@ -34,7 +34,7 @@ O plano tem 9 etapas e 195 passos (`python -m src.reproduzir` lista tudo, sem ro
 | 5 | Gráficos e decks | 20 |
 | 6 | Auditoria do Rumo ao 8 (Fases 1–6) | 75 |
 | 7 | Fase 8 (publicação) e registros | 8 |
-| 8 | Fase R e Roteiro 2 | 41 |
+| 8 | Fase R e Roteiro 2 | 42 |
 | 9 | IR1 — PNADC × IRPF (topo corrigido) | 13 |
 
 - Microdados da PNAD Contínua: 58 trimestres em `data/raw/pnadc_zips.csv`. O extrator confere o nome de cada zip e, quando registrado, o SHA-256. Se o IBGE republicou um zip, o extrator falha: **não use** `--aceitar-nova-versao` sem anotar; um zip novo é uma fonte diferente da que gerou os números.

@@ -1,6 +1,6 @@
 # Revisão 5, Fase C: validação independente do G1 e da EF7
 
-Gerado por `src/auditoria/revisao5_faseC_comparar.py` a partir de `revisao5_faseC_g1_calculo.csv` (segundo cálculo, `src/auditoria/revisao5_faseC_g1.py`) e das saídas publicadas do Hub. Desenho, regras de independência, leituras e tolerâncias: [revisao5_faseC_desenho.md](revisao5_faseC_desenho.md), aprovadas antes de rodar. Nenhum resultado do Hub foi alterado.
+Gerado por `src/auditoria/revisao5_faseC_comparar.py` a partir de `revisao5_faseC_g1_calculo.csv` e `revisao5_faseC_ef7_calculo.csv` (segundo cálculo, `src/auditoria/revisao5_faseC_g1.py` e `_ef7.py`) e das saídas publicadas do Hub. Desenho, regras de independência, leituras e tolerâncias: [revisao5_faseC_desenho.md](revisao5_faseC_desenho.md), aprovadas antes de rodar. Nenhum resultado do Hub foi alterado.
 
 **Declaração de contaminação.** O segundo cálculo foi escrito a partir das fichas G1 e R8.4.1 e dos dicionários do INEP, sem ler o código do Hub que monta o painel ou estima o G1. Quem escreveu conhecia os números publicados: não é cego. Independência de código, não de pessoa.
 
@@ -59,5 +59,24 @@ O Y2 não entra na regra C3 nem na manchete do G1. Mas a regra pesa: o IC do Y2 
 
 ## EF7
 
-Pendente: roda depois do G1, pela opção A do desenho (zips da PNAD baixados de novo).
+Entrada (opção A): 8 zips trimestrais da PNAD Contínua (2016T1–T4; 2025T3–2026T2), dicionário/input e deflatores baixados de novo do FTP do IBGE em 24/12/2026, lidos por código próprio (largura fixa). Nomes iguais aos do `pnadc_zips.csv`; SHA-256 conferido onde o registro tem um (2026T2). Rao–Wu com 200 réplicas e semente 20261224.
+
+| Alvo | Itens | Reproduzem |
+|---|---|---|
+| EF7-1 | 5 | 5 |
+| EF7-2 | 2 | 2 |
+| EF7-3 | 6 | 5 |
+| EF7-4 | 26 | 26 |
+| EF7-5 | 68 | 68 |
+| EF7-6 | 39 | 39 |
+
+Total: 145 de 146 itens dentro da tolerância.
+
+**Itens fora da tolerância:**
+
+| Alvo | Item | Publicado | Independente | Tolerância |
+|---|---|---|---|---|
+| EF7-3 | 2025T3-2026T2 log: EP de R (Rao–Wu) | 0.004939642623219824 | 0.005626027304426309 | ±10% do publicado |
+
+**Leitura.** Só EP de reamostragem fica fora, e nenhuma decisão muda: as 16 classes e elos comparados (16 reproduzem) saem iguais. Com 200 réplicas, o erro de Monte Carlo do EP é de cerca de 5,0%; a maior diferença (13,9%) é 2,8 vezes isso. Causa não estabelecida: pode ser acaso da semente ou a leitura do Rao–Wu (UPA como unidade nos 4 trimestres; item 15 da §10.2 do desenho), que não conferi no código do Hub. Não troquei a semente para bater.
 

@@ -192,6 +192,8 @@ ETAPAS: tuple[Etapa, ...] = (
           sem_m=True),
         P("auditoria.revisao5_faseC_g1", ("--diag-y2",), (), "revisão 5, Fase C: diagnóstico da divergência do Y2",
           sem_m=True),
+        P("auditoria.revisao5_faseC_ef7", (), ("curl",), "revisão 5, Fase C: EF7 refeita dos zips da PNAD (opção A; "
+          "baixar antes os 8 zips, o dicionário e os deflatores para data/raw/faseC_pnadc)", sem_m=True),
         P("auditoria.revisao5_faseC_comparar", (), (), "revisão 5, Fase C: compara com o Hub "
           "(docs/auditoria/revisao5_faseC.md)"),
     )),
