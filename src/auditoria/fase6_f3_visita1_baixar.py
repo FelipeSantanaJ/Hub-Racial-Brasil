@@ -84,8 +84,8 @@ def main(argv: list[str]) -> int:
         if local is None:
             baixar(BASE + "Documentacao/" + nome_in, dest / nome_in)
             local = dest / nome_in
-            linhas.append({"ano": ano, "arquivo": nome_in, "bytes": local.stat().st_size, "sha256": sha256(local),
-                           "url": BASE + "Documentacao/" + nome_in})
+        linhas.append({"ano": ano, "arquivo": nome_in, "bytes": local.stat().st_size, "sha256": sha256(local),
+                       "url": BASE + "Documentacao/" + nome_in})
         print(f"{ano}: ok")
     with open(raiz / "docs/auditoria/fase6_f3_visita1_downloads.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["ano", "arquivo", "bytes", "sha256", "url"], lineterminator="\n")
