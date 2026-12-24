@@ -74,13 +74,13 @@ def em(cod: pd.Series, faixas) -> np.ndarray:
 
 def preparar_sim(df: pd.DataFrame) -> pd.DataFrame:
     o = pd.DataFrame(index=df.index)
-    o["ano"] = pd.to_numeric(df["DTOBITO"].str.slice(4, 8), errors="coerce")
-    o["uf"] = pd.to_numeric(df["CODMUNRES"].str.slice(0, 2), errors="coerce")
+    o["ano"] = pd.to_numeric(df["DTOBITO"].str.slice(4, 8), errors="coerce").astype(float)
+    o["uf"] = pd.to_numeric(df["CODMUNRES"].str.slice(0, 2), errors="coerce").astype(float)
     o["uf_ok"] = o["uf"].isin(UFS)
     o["raca"] = df["RACACOR"].fillna("")
     o["ign"] = ~o["raca"].isin(["1", "2", "3", "4", "5"])
     o["sexo"] = df["SEXO"].fillna("")
-    idade = pd.to_numeric(df["IDADE"], errors="coerce")
+    idade = pd.to_numeric(df["IDADE"], errors="coerce").astype(float)
     d1 = idade // 100
     anos = np.where(d1.isin([0, 1, 2, 3]), 0, np.where(d1 == 4, idade - 400, np.where(d1 == 5, idade - 400, np.nan)))
     o["idade_cod"] = idade
@@ -104,16 +104,16 @@ def preparar_sim(df: pd.DataFrame) -> pd.DataFrame:
 
 def preparar_sinasc(df: pd.DataFrame) -> pd.DataFrame:
     o = pd.DataFrame(index=df.index)
-    o["ano"] = pd.to_numeric(df["DTNASC"].str.slice(4, 8), errors="coerce")
-    o["uf"] = pd.to_numeric(df["CODMUNRES"].str.slice(0, 2), errors="coerce")
+    o["ano"] = pd.to_numeric(df["DTNASC"].str.slice(4, 8), errors="coerce").astype(float)
+    o["uf"] = pd.to_numeric(df["CODMUNRES"].str.slice(0, 2), errors="coerce").astype(float)
     o["uf_ok"] = o["uf"].isin(UFS)
     o["mae"] = df["RACACORMAE"].fillna("")
     o["rn"] = df["RACACOR"].fillna("")
     o["ign_mae"] = ~o["mae"].isin(["1", "2", "3", "4", "5"])
     o["ign_rn"] = ~o["rn"].isin(["1", "2", "3", "4", "5"])
     o["consultas"] = df["CONSULTAS"].fillna("")
-    o["mes"] = pd.to_numeric(df["MESPRENAT"], errors="coerce")
-    idm = pd.to_numeric(df["IDADEMAE"], errors="coerce")
+    o["mes"] = pd.to_numeric(df["MESPRENAT"], errors="coerce").astype(float)
+    idm = pd.to_numeric(df["IDADEMAE"], errors="coerce").astype(float)
     o["faixa_mae"] = np.where(idm.isna() | (idm == 99), np.nan, np.where(idm < 20, 0, np.where(idm <= 34, 1, 2)))
     return o
 
