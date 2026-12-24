@@ -205,6 +205,14 @@ def relatorio() -> str:
     return "\n".join(L) + "\n"
 
 
+def aplicar_readme(T, texto: str) -> None:
+    """Troca o README visto pelo módulo de teste, com as formas derivadas. README_N (sem quebras de linha) é calculado na
+    importação do módulo; até 24/12/2026 a mutação trocava só README, e os testes que leem README_N (D1, G1, FR3 e
+    outros) nunca viam a mutação: esses números contavam como não testados."""
+    T.README = texto
+    T.README_N = " ".join(texto.split())
+
+
 def mutacao() -> dict[int, dict[str, list[str]]]:
     """Linha → {número: [testes que reprovam quando um dígito dele muda no README]}. Lento (~4 min)."""
     sys.path.insert(0, str(RAIZ))
@@ -227,7 +235,7 @@ def mutacao() -> dict[int, dict[str, list[str]]]:
             if s not in nums or m[inicio[i - 1] + x.start()]:
                 continue
             pos = inicio[i - 1] + x.start() + len(s) - 1
-            T.README = orig[:pos] + str((int(orig[pos]) + 1) % 10) + orig[pos + 1:]
+            aplicar_readme(T, orig[:pos] + str((int(orig[pos]) + 1) % 10) + orig[pos + 1:])
             falhas = []
             for n, f in fns:
                 try:
@@ -237,7 +245,7 @@ def mutacao() -> dict[int, dict[str, list[str]]]:
             if falhas:
                 res.setdefault(s, sorted(set(res.get(s, []) + falhas)))
         out[i] = res
-    T.README = orig
+    aplicar_readme(T, orig)
     return out
 
 
