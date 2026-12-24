@@ -9,7 +9,14 @@ jobs:
   testes:
     runs-on: ubuntu-latest
     steps:
+      # Histórico completo e tags (revisão 5, item 14): a comparação de versões (revisao5_versoes), o indicador
+      # "reproduzido" da proveniência e as horas do inventário de documentos leem o git. Em PR, o commit do próprio PR
+      # (não o merge com a main), para o "git log" de cada arquivo ser o do branch.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -18,4 +25,6 @@ jobs:
       - name: Instalar dependências (versões travadas)
         run: pip install -r requirements.lock
       - name: "Testes (sem microdados; só dados sintéticos)"
+        env:
+          HUB_EXIGE_HISTORICO: "1"   # sem histórico, os testes do git reprovam em vez de pular
         run: python -m pytest -q
