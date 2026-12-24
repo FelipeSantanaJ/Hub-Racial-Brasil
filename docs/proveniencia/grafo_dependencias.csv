@@ -1435,11 +1435,14 @@ docs/auditoria/r8_f6_hb0_censo_marcas.csv,115 auditoria.r8_f6_hb0_verif,le,6,est
 docs/auditoria/r8_f6_hb0_censo_marcas.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_hb0_censo_uf.csv,115 auditoria.r8_f6_hb0_verif,le,6,estatico
 docs/auditoria/r8_f6_hb0_censo_uf.csv,132 auditoria.r8_f6_fichas,le,6,estatico
+docs/auditoria/r8_f6_hb0_censo_uf.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_hb0_pnadc.csv,115 auditoria.r8_f6_hb0_verif,le,6,estatico
 docs/auditoria/r8_f6_hb0_pnadc.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_hb0_pnadc.csv,133 auditoria.r8_f6_relatorio,le,6,estatico
+docs/auditoria/r8_f6_hb0_pnadc.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_hb1_antes_depois.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_hb1_antes_depois.csv,133 auditoria.r8_f6_relatorio,le,6,estatico
+docs/auditoria/r8_f6_hb1_antes_depois.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_hb1_checklist.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_hb1_checklist.csv,133 auditoria.r8_f6_relatorio,le,6,estatico
 docs/auditoria/r8_f6_hb1_contagens.csv,132 auditoria.r8_f6_fichas,le,6,estatico
@@ -1449,8 +1452,10 @@ docs/auditoria/r8_f6_hb1_replicados.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_hb1_vintage2025.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_hb2_amostra.csv,119 auditoria.r8_f6_hb2_verif,le,6,estatico
 docs/auditoria/r8_f6_hb2_amostra.csv,132 auditoria.r8_f6_fichas,le,6,estatico
+docs/auditoria/r8_f6_hb2_amostra.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_hb2_decisao.json,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_hb2_decisao.json,133 auditoria.r8_f6_relatorio,le,6,estatico
+docs/auditoria/r8_f6_hb2_decisao.json,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_hb2_fdr.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_hb2_pessoas.csv,119 auditoria.r8_f6_hb2_verif,le,6,estatico
 docs/auditoria/r8_f6_hb2_pessoas.csv,132 auditoria.r8_f6_fichas,le,6,estatico
@@ -1458,11 +1463,13 @@ docs/auditoria/r8_f6_hb2_universo.csv,119 auditoria.r8_f6_hb2_verif,le,6,estatic
 docs/auditoria/r8_f6_hb2_universo.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_hb2_universo_decomp.csv,119 auditoria.r8_f6_hb2_verif,le,6,estatico
 docs/auditoria/r8_f6_hb2_universo_decomp.csv,132 auditoria.r8_f6_fichas,le,6,estatico
+docs/auditoria/r8_f6_hb2_universo_decomp.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_hb3_decisao.json,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_hb3_decisao.json,133 auditoria.r8_f6_relatorio,le,6,estatico
 docs/auditoria/r8_f6_hb3_descritivo.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_hb3_resultados.csv,121 auditoria.r8_f6_hb3_verif,le,6,estatico
 docs/auditoria/r8_f6_hb3_resultados.csv,132 auditoria.r8_f6_fichas,le,6,estatico
+docs/auditoria/r8_f6_hb3_resultados.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_q_completude.csv,113 auditoria.r8_f6_qualidade_verif,le,6,estatico
 docs/auditoria/r8_f6_q_completude.csv,122 auditoria.r8_f6_sa1,le,6,estatico
 docs/auditoria/r8_f6_q_completude.csv,124 auditoria.r8_f6_sa2,le,6,estatico
@@ -1470,11 +1477,13 @@ docs/auditoria/r8_f6_q_completude.csv,125 auditoria.r8_f6_sa2_verif,le,6,estatic
 docs/auditoria/r8_f6_q_completude.csv,129 auditoria.r8_f6_vi1_verif,le,6,estatico
 docs/auditoria/r8_f6_q_completude.csv,131 auditoria.r8_f6_vi2_verif,le,6,estatico
 docs/auditoria/r8_f6_q_completude.csv,132 auditoria.r8_f6_fichas,le,6,estatico
+docs/auditoria/r8_f6_q_completude.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_q_pns.csv,113 auditoria.r8_f6_qualidade_verif,le,6,estatico
 docs/auditoria/r8_f6_q_pns.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_q_pns.csv,133 auditoria.r8_f6_relatorio,le,6,estatico
 docs/auditoria/r8_f6_q_regras.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_q_regras.csv,133 auditoria.r8_f6_relatorio,le,6,estatico
+docs/auditoria/r8_f6_q_regras.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_q_tendencia.csv,113 auditoria.r8_f6_qualidade_verif,le,6,estatico
 docs/auditoria/r8_f6_q_tendencia.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_q_vi0_esc.csv,113 auditoria.r8_f6_qualidade_verif,le,6,estatico
@@ -1488,10 +1497,13 @@ docs/auditoria/r8_f6_q_vi0_y35_trienio.csv,132 auditoria.r8_f6_fichas,le,6,estat
 docs/auditoria/r8_f6_sa1_descartes.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_sa1_mal_definidas.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_sa1_por_raca.csv,132 auditoria.r8_f6_fichas,le,6,estatico
+docs/auditoria/r8_f6_sa1_por_raca.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_sa1_por_uf.csv,132 auditoria.r8_f6_fichas,le,6,estatico
+docs/auditoria/r8_f6_sa1_por_uf.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_sa1_principal.csv,123 auditoria.r8_f6_sa1_verif,le,6,estatico
 docs/auditoria/r8_f6_sa1_principal.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_sa1_principal.csv,133 auditoria.r8_f6_relatorio,le,6,estatico
+docs/auditoria/r8_f6_sa1_principal.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_sa1_sensibilidades.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_sa1_serie_pnadc.csv,123 auditoria.r8_f6_sa1_verif,le,6,estatico
 docs/auditoria/r8_f6_sa1_serie_pnadc.csv,132 auditoria.r8_f6_fichas,le,6,estatico
@@ -1499,11 +1511,14 @@ docs/auditoria/r8_f6_sa2_descartes.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_sa2_exploratoria_ignorados.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_sa2_prenatal.csv,125 auditoria.r8_f6_sa2_verif,le,6,estatico
 docs/auditoria/r8_f6_sa2_prenatal.csv,132 auditoria.r8_f6_fichas,le,6,estatico
+docs/auditoria/r8_f6_sa2_prenatal.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_sa2_prenatal_serie.csv,132 auditoria.r8_f6_fichas,le,6,estatico
+docs/auditoria/r8_f6_sa2_prenatal_serie.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_sa2_regras.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_sa2_regras.csv,133 auditoria.r8_f6_relatorio,le,6,estatico
 docs/auditoria/r8_f6_sa2_rmm.csv,125 auditoria.r8_f6_sa2_verif,le,6,estatico
 docs/auditoria/r8_f6_sa2_rmm.csv,132 auditoria.r8_f6_fichas,le,6,estatico
+docs/auditoria/r8_f6_sa2_rmm.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_sa2_tmi.csv,125 auditoria.r8_f6_sa2_verif,le,6,estatico
 docs/auditoria/r8_f6_sa2_tmi.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_sa2_tmi_exclusoes.csv,132 auditoria.r8_f6_fichas,le,6,estatico
@@ -1514,6 +1529,7 @@ docs/auditoria/r8_f6_sa3_descartes.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_sa3_resultados.csv,127 auditoria.r8_f6_sa3_verif,le,6,estatico
 docs/auditoria/r8_f6_sa3_resultados.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_sa3_resultados.csv,133 auditoria.r8_f6_relatorio,le,6,estatico
+docs/auditoria/r8_f6_sa3_resultados.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_verif_hb2.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_verif_sa2.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_vi1_ancora_ef5.json,129 auditoria.r8_f6_vi1_verif,le,6,estatico
@@ -1523,11 +1539,13 @@ docs/auditoria/r8_f6_vi1_ancora_ef5.json,133 auditoria.r8_f6_relatorio,le,6,esta
 docs/auditoria/r8_f6_vi1_descartes.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_vi1_faixas.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_vi1_por_raca.csv,132 auditoria.r8_f6_fichas,le,6,estatico
+docs/auditoria/r8_f6_vi1_por_raca.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_vi1_por_uf.csv,130 auditoria.r8_f6_vi2,le,6,estatico
 docs/auditoria/r8_f6_vi1_por_uf.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_vi1_principal.csv,129 auditoria.r8_f6_vi1_verif,le,6,estatico
 docs/auditoria/r8_f6_vi1_principal.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_vi1_principal.csv,133 auditoria.r8_f6_relatorio,le,6,estatico
+docs/auditoria/r8_f6_vi1_principal.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_vi1_sens_trienio.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_vi1_serie_pnadc.csv,129 auditoria.r8_f6_vi1_verif,le,6,estatico
 docs/auditoria/r8_f6_vi1_serie_pnadc.csv,132 auditoria.r8_f6_fichas,le,6,estatico
@@ -1535,14 +1553,17 @@ docs/auditoria/r8_f6_vi1_y35_serie.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_vi1_y35_taxas.csv,129 auditoria.r8_f6_vi1_verif,le,6,estatico
 docs/auditoria/r8_f6_vi1_y35_taxas.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_vi1_y35_taxas.csv,133 auditoria.r8_f6_relatorio,le,6,estatico
+docs/auditoria/r8_f6_vi1_y35_taxas.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_vi2_decisao.json,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_vi2_decisao.json,133 auditoria.r8_f6_relatorio,le,6,estatico
+docs/auditoria/r8_f6_vi2_decisao.json,README.md,citada,,registro/texto
 docs/auditoria/r8_f6_vi2_padronizada.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_vi2_por_uf.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_vi2_replicas_lnpop.csv,131 auditoria.r8_f6_vi2_verif,le,6,estatico
 docs/auditoria/r8_f6_vi2_taxas.csv,131 auditoria.r8_f6_vi2_verif,le,6,estatico
 docs/auditoria/r8_f6_vi2_taxas.csv,132 auditoria.r8_f6_fichas,le,6,estatico
 docs/auditoria/r8_f6_vi2_taxas.csv,133 auditoria.r8_f6_relatorio,le,6,estatico
+docs/auditoria/r8_f6_vi2_taxas.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f8_c5_t3.json,140 auditoria.r8_f8_changelog,le,7,estatico
 docs/auditoria/r8_f8_c5_t4.json,140 auditoria.r8_f8_changelog,le,7,estatico
 docs/auditoria/r8_f8_precisao_graficos_testes.json,140 auditoria.r8_f8_changelog,le,7,estatico
