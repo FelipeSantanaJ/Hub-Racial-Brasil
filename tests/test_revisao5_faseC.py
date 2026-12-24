@@ -32,6 +32,13 @@ def test_g1_painel_e_regra_c3_reproduzem():
 
 def test_divergencias_do_g1_estao_so_no_y2_e_no_relatorio():
     df = pd.read_csv(AUD / "revisao5_faseC.csv")
-    g = df[(df.estudo == "G1") & ~df.alvo.str.contains("2ª leitura") & (df.veredito != "reproduz")]
+    g = df[(df.estudo == "G1") & ~df.alvo.str.contains("2ª leitura|diagnóstico") & (df.veredito != "reproduz")]
     assert g.item.str.contains("Y2").all(), g.item.tolist()
     assert "### Divergência: Y2" in (AUD / "revisao5_faseC.md").read_text(encoding="utf-8")
+
+
+def test_y2_com_a_regra_do_hub_reproduz():
+    df = pd.read_csv(AUD / "revisao5_faseC.csv")
+    d = df[df.alvo.str.contains("diagnóstico")]
+    assert len(d) == 12
+    assert (d.veredito == "reproduz").all(), d[d.veredito != "reproduz"].item.tolist()

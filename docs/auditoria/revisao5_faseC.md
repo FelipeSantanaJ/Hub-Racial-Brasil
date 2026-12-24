@@ -17,10 +17,11 @@ Entrada: os 15 zips do Censo da Educação Superior (2009–2023), com SHA-256 c
 | G1-4 | 1 | 1 |
 | G1-5 | 33 | 27 |
 | G1-6 | 3 | 3 |
-| G1-7 | 60 | 54 |
+| G1-7 | 60 | 53 |
 | G1-8 | 24 | 18 |
+| G1-Y2 regra do Hub (diagnóstico) | 12 | 12 |
 
-Total (sem a 2ª leitura das séries): 415 de 446 itens dentro da tolerância. Fora dela: 31, 31 deles no Y2.
+Total (sem a 2ª leitura das séries): 414 de 446 itens dentro da tolerância. Fora dela: 32, 32 deles no Y2.
 
 A 2ª leitura das séries (razão de somas) reproduz 6 de 148: o Hub usa a média ponderada pelo peso fixo de 2012, a leitura principal fixada antes.
 
@@ -34,21 +35,26 @@ A 2ª leitura das séries (razão de somas) reproduz 6 de 148: o Hub usa a médi
 
 ### Divergência: Y2 (primeiro estágio)
 
-31 itens. Nas séries, só os anos 2010, 2011, 2012 diferem: o Hub tem menos instituições com Y2 nesses anos. Na regressão, o Hub usa 1476 células e o segundo cálculo 1505, e θ (base média 2009–2011, 2016–2019) fica em 21,79 no Hub e 23,46 aqui.
+32 itens. Nas séries, só os anos 2010, 2011, 2012 diferem: o Hub tem menos instituições com Y2 nesses anos. Na regressão, o Hub usa 1476 células e o segundo cálculo 1505.
 
-**Causa provável: ficha ambígua.** A ficha define o Y2 como a % de escola pública entre os de procedência informada e não traz regra de amostra para ele; a regra de < 30 é escrita só para o Y1. O Hub usa alguma regra de amostra a mais, que a ficha não registra. Diagnóstico feito depois da comparação, sem trocar a leitura fixada (`revisao5_faseC_g1.py --diag-y2`):
+**Causa (confirmada no código do Hub, lido depois deste registro, com ok do Felipe em 24/12/2026).** Duas, uma de cada lado:
 
-| Regra para o Y2 | Células | θ | EP CR1 |
-|---|---|---|---|
-| leitura fixada (informados > 0) | 1505 | 23,46 | 11,10 |
-| informados >= 10 | 1482 | 21,58 | 10,63 |
-| informados >= 30 | 1476 | 20,22 | 10,71 |
-| informados >= 50% do QT_ING | 1424 | 23,40 | 8,87 |
-| não informados < 30 | 1332 | 18,27 | 12,66 |
-| QT_ING no denominador | 1505 | 21,36 | 8,37 |
-| **Hub (publicado)** | 1476 | 21,79 | 11,24 |
+1. **Regra de amostra que a ficha não escreve.** O Hub (`src/processing/bloco_g.py`, `MIN_ING = 30`) deixa o Y2 ausente quando há menos de 30 ingressantes com procedência informada. A ficha G1 escreve a regra de 30 só para o Y1. A leitura fixada aqui (item 7 da §10 do desenho) foi "ausente se a soma for 0". É lacuna da ficha, não defeito de conta.
+2. **Defeito do segundo cálculo.** O Y2 não existe em 2009, e o δ_2009 do Y2 entrava como 0 na média da base 2009–2011. O Hub usa só os anos estimados (2010–2011). Corrigido no segundo cálculo; os números acima já são os corrigidos.
 
-Nenhuma regra simples reproduz o Hub: "informados ≥ 30" acerta a contagem de células, mas não o θ. O Y2 não entra na regra C3 nem na manchete do G1. Mas a regra pesa: com o IC de 95% (θ ± 1,96 × EP CR1), leitura fixada (informados > 0): 1,71 a 45,21; informados >= 10: 0,75 a 42,40; informados >= 30: -0,78 a 41,22; informados >= 50% do QT_ING: 6,02 a 40,77; não informados < 30: -6,55 a 43,09; QT_ING no denominador: 4,96 a 37,77; Hub: -0,24 a 43,81. Em parte das regras o intervalo do Y2 deixa de incluir zero, então a regra de amostra do Y2 precisa ficar escrita. Fechar a causa exige ler o código do Hub que monta o Y2, o que só faço com o seu ok, depois deste registro. Nenhum número do Hub foi mudado.
+Com a regra do Hub, o diagnóstico reproduz o publicado: 12 de 12 itens (θ e EP CR1 nas 6 combinações de base e janela) dentro da tolerância.
+
+| Regra para o Y2 (base média, 2016–2019) | Células | θ | EP CR1 | IC 95% |
+|---|---|---|---|---|
+| leitura fixada (informados > 0) | 1505 | 24,79 | 12,03 | 1,21 a 48,37 |
+| informados >= 10 | 1482 | 23,34 | 11,20 | 1,38 a 45,29 |
+| informados >= 30 | 1476 | 21,79 | 11,24 | -0,24 a 43,81 |
+| informados >= 50% do QT_ING | 1424 | 28,40 | 10,26 | 8,28 a 48,51 |
+| não informados < 30 | 1332 | 16,60 | 17,70 | -18,08 a 51,29 |
+| QT_ING no denominador | 1505 | 27,37 | 11,07 | 5,67 a 49,06 |
+| **Hub (publicado)** | 1476 | 21,79 | 11,24 | -0,24 a 43,81 |
+
+O Y2 não entra na regra C3 nem na manchete do G1. Mas a regra pesa: o IC do Y2 em 2016–2019 inclui zero com a regra do Hub e deixa de incluir com a leitura fixada aqui. Proposta (não executada; decisão do Felipe): nota datada na §4 da ficha G1 registrando a regra de 30 informados para o Y2, como Desvio novo. Nenhum número do Hub foi mudado.
 
 
 ## EF7

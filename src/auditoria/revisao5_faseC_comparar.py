@@ -125,6 +125,17 @@ def alvos_g1() -> list[dict]:
     add("G1-5", "saída da regra C3", "classe", dec["principal"]["saida"], v[("c3", "saida")], fonte)
     for y in ("Y1", "Y1c", "Y1b"):
         add("G1-6", f"EMD {y}, 2016–2019", ep_tipo(y), dec["emd"][y], num("emd", y), fonte)
+    # Diagnóstico do Y2 com a regra do Hub (posterior à comparação): θ e EP CR1 nas 6 combinações
+    dg = pd.read_csv(AUD / "revisao5_faseC_g1_diag_y2.csv")
+    dg = dg[dg.regra == "informados >= 30"]
+    pub = ct[ct.desfecho == "Y2"]
+    for r in dg.itertuples(index=False):
+        q = pub[(pub.base == BASE_TXT[r.base]) & (pub.janela == r.janela.replace("-", "–"))].iloc[0]
+        item = f"Y2, base {q.base}, {q.janela}"
+        add("G1-Y2 regra do Hub (diagnóstico)", f"θ {item}", "ponto", q.estimativa, r.theta,
+            "docs/auditoria/r8_f4_g1_contrastes.csv", "informados >= 30; base só com anos estimados")
+        add("G1-Y2 regra do Hub (diagnóstico)", f"EP CR1 {item}", "ep_linear", q.ep_cr1, r.ep_cr1,
+            "docs/auditoria/r8_f4_g1_contrastes.csv", "informados >= 30; base só com anos estimados")
     return linhas
 
 
@@ -134,7 +145,7 @@ def relatorio(df: pd.DataFrame) -> str:
     g = df[df.estudo == "G1"]
     res = g.groupby("alvo").veredito.agg(total="size", reproduz=lambda s: int((s == "reproduz").sum()))
     seg = g[g.alvo.str.contains("2ª leitura")]
-    g = g[~g.alvo.str.contains("2ª leitura")]
+    g = g[~g.alvo.str.contains("2ª leitura|diagnóstico")]
     inv = g[g.veredito != "reproduz"]
     fora_y2 = inv[~inv.item.str.contains("Y2")]
     L = ["# Revisão 5, Fase C: validação independente do G1 e da EF7", "",
@@ -171,34 +182,40 @@ def relatorio(df: pd.DataFrame) -> str:
         for r in fora_y2.itertuples(index=False):
             L.append(f"| {r.alvo} | {r.item} | {r.publicado} | {r.independente} | {r.tolerancia} |")
         L.append("")
-    y2 = inv[inv.item.str.contains("Y2")]
+    y2 = inv[inv.item.str.contains("Y2") & ~inv.alvo.str.contains("diagnóstico")]
     if len(y2):
         dg = pd.read_csv(AUD / "revisao5_faseC_g1_diag_y2.csv")
         pub = pd.read_csv(AUD / "r8_f4_g1_contrastes.csv")
-        pub = pub[(pub.desfecho == "Y2") & (pub.base == "média 2009–2011") & (pub.janela == "2016–2019")].iloc[0]
+        pp = pub[(pub.desfecho == "Y2") & (pub.base == "média 2009–2011") & (pub.janela == "2016–2019")].iloc[0]
+        d0 = dg[(dg.base == "media_2009_2011") & (dg.janela == "2016-2019")]
+        fx = d0.iloc[0]
         anos = sorted({int(x) for x in y2[y2.alvo == "G1-2"].item.str.extract(r"(20\d\d)$")[0].dropna()})
+        diag = df[df.alvo.str.contains("diagnóstico")]
         L += ["### Divergência: Y2 (primeiro estágio)", "",
               f"{len(y2)} itens. Nas séries, só os anos {', '.join(map(str, anos))} diferem: o Hub tem menos "
-              f"instituições com Y2 nesses anos. Na regressão, o Hub usa {int(pub.n)} células e o segundo cálculo "
-              f"{int(dg.n.iloc[0])}, e θ (base média 2009–2011, 2016–2019) fica em {br(pub.estimativa)} no Hub e "
-              f"{br(dg.theta_media_2009_2011_2016_2019.iloc[0])} aqui.", "",
-              "**Causa provável: ficha ambígua.** A ficha define o Y2 como a % de escola pública entre os de "
-              "procedência informada e não traz regra de amostra para ele; a regra de < 30 é escrita só para o Y1. "
-              "O Hub usa alguma regra de amostra a mais, que a ficha não registra. Diagnóstico feito depois da "
-              "comparação, sem trocar a leitura fixada (`revisao5_faseC_g1.py --diag-y2`):", "",
-              "| Regra para o Y2 | Células | θ | EP CR1 |", "|---|---|---|---|"]
-        for r in dg.itertuples(index=False):
-            L.append(f"| {r.regra} | {r.n} | {br(r.theta_media_2009_2011_2016_2019)} | {br(r.ep_cr1)} |")
-        L += [f"| **Hub (publicado)** | {int(pub.n)} | {br(pub.estimativa)} | {br(pub.ep_cr1)} |", "",
-              "Nenhuma regra simples reproduz o Hub: \"informados ≥ 30\" acerta a contagem de células, mas não o θ. "
-              "O Y2 não entra na regra C3 nem na manchete do G1. Mas a regra pesa: com o IC de 95% (θ ± 1,96 × EP "
-              "CR1), " + "; ".join(f"{r.regra}: {br(r.theta_media_2009_2011_2016_2019 - 1.96 * r.ep_cr1)} a "
-                                   f"{br(r.theta_media_2009_2011_2016_2019 + 1.96 * r.ep_cr1)}"
-                                   for r in dg.itertuples(index=False))
-              + f"; Hub: {br(pub.estimativa - 1.96 * pub.ep_cr1)} a {br(pub.estimativa + 1.96 * pub.ep_cr1)}. "
-              "Em parte das regras o intervalo do Y2 deixa de incluir zero, então a regra de amostra do Y2 precisa "
-              "ficar escrita. Fechar a causa exige ler o código do Hub que monta o Y2, o que só faço com o seu ok, "
-              "depois deste registro. Nenhum número do Hub foi mudado.", ""]
+              f"instituições com Y2 nesses anos. Na regressão, o Hub usa {int(pp.n)} células e o segundo cálculo "
+              f"{int(fx.n)}.", "",
+              "**Causa (confirmada no código do Hub, lido depois deste registro, com ok do Felipe em 24/12/2026).** "
+              "Duas, uma de cada lado:", "",
+              "1. **Regra de amostra que a ficha não escreve.** O Hub (`src/processing/bloco_g.py`, `MIN_ING = 30`) "
+              "deixa o Y2 ausente quando há menos de 30 ingressantes com procedência informada. A ficha G1 escreve a "
+              "regra de 30 só para o Y1. A leitura fixada aqui (item 7 da §10 do desenho) foi \"ausente se a soma "
+              "for 0\". É lacuna da ficha, não defeito de conta.",
+              "2. **Defeito do segundo cálculo.** O Y2 não existe em 2009, e o δ_2009 do Y2 entrava como 0 na média "
+              "da base 2009–2011. O Hub usa só os anos estimados (2010–2011). Corrigido no segundo cálculo; os "
+              "números acima já são os corrigidos.", "",
+              f"Com a regra do Hub, o diagnóstico reproduz o publicado: {int((diag.veredito == 'reproduz').sum())} de "
+              f"{len(diag)} itens (θ e EP CR1 nas 6 combinações de base e janela) dentro da tolerância.", "",
+              "| Regra para o Y2 (base média, 2016–2019) | Células | θ | EP CR1 | IC 95% |", "|---|---|---|---|---|"]
+        for r in d0.itertuples(index=False):
+            L.append(f"| {r.regra} | {r.n} | {br(r.theta)} | {br(r.ep_cr1)} | {br(r.theta - 1.96 * r.ep_cr1)} a "
+                     f"{br(r.theta + 1.96 * r.ep_cr1)} |")
+        L += [f"| **Hub (publicado)** | {int(pp.n)} | {br(pp.estimativa)} | {br(pp.ep_cr1)} | "
+              f"{br(pp.estimativa - 1.96 * pp.ep_cr1)} a {br(pp.estimativa + 1.96 * pp.ep_cr1)} |", "",
+              "O Y2 não entra na regra C3 nem na manchete do G1. Mas a regra pesa: o IC do Y2 em 2016–2019 inclui "
+              "zero com a regra do Hub e deixa de incluir com a leitura fixada aqui. Proposta (não executada; "
+              "decisão do Felipe): nota datada na §4 da ficha G1 registrando a regra de 30 informados para o Y2, "
+              "como Desvio novo. Nenhum número do Hub foi mudado.", ""]
     if not len(inv):
         L += ["Nenhum item fora da tolerância."]
     L += ["", "## EF7", "", "Pendente: roda depois do G1, pela opção A do desenho (zips da PNAD baixados de novo).", ""]
