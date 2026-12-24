@@ -434,6 +434,9 @@ origem,destino,tipo,etapa,metodo
 171 auditoria.indice_desvios,docs/DESVIOS.md,grava,8,estatico
 172 auditoria.b5_t3_desenho,docs/auditoria/b5_t3_canais.csv,grava,8,estatico
 172 auditoria.b5_t3_desenho,docs/auditoria/b5_t3_desenho.csv,grava,8,estatico
+175 auditoria.inventario_docs,docs/INVENTARIO_DOCS.md,grava,8,estatico
+176 auditoria.proveniencia_readme,docs/PROVENIENCIA_README.md,grava,8,estatico
+176 auditoria.proveniencia_readme,docs/proveniencia/numeros_readme.csv,grava,8,estatico
 178 auditoria.roteiros_revisao,docs/ROTEIRO_OUTRA_MAQUINA.md,grava,8,estatico
 178 auditoria.roteiros_revisao,docs/ROTEIRO_REVISOR.md,grava,8,estatico
 179 auditoria.revisao5_validacao,docs/auditoria/revisao5_item8_indep.json,grava,8,estatico
@@ -1256,6 +1259,7 @@ docs/Datahub_Racial_Brasil_Fase1.pptx,058 processing.apresentacao_final --public
 docs/Datahub_Racial_Brasil_Fase1.pptx,089 auditoria.r8_f4_relatorio,le,6,estatico
 docs/Datahub_Racial_Brasil_Fase1.pptx,173 auditoria.faseR_numeros_readme,le,8,estatico
 docs/Datahub_Racial_Brasil_Fase1.pptx,README.md,citada,,registro/texto
+docs/PROVENIENCIA_README.md,178 auditoria.roteiros_revisao,le,8,estatico
 docs/PROXIMOS_PASSOS.md,089 auditoria.r8_f4_relatorio,le,6,estatico
 docs/arvore_manifest.json,057 processing.apresentacao_arvore,le,5,estatico
 docs/arvore_manifest.json,134 auditoria.r8_f8_c5_t4 --classificar,le,7,estatico
@@ -1698,6 +1702,9 @@ docs/img/renda_por_raca_escolaridade.png,README.md,citada,,registro/texto
 docs/img/renda_preta_parda.png,041 processing.graficos_fase1 --modo registro,le,5,estatico
 docs/img/renda_preta_parda.png,046 processing.graficos_fase1,le,5,estatico
 docs/img/topo10_escolaridade.png,README.md,citada,,registro/texto
+docs/proveniencia/numeros_readme.csv,177 auditoria.grafo_dependencias,le,8,estatico
+docs/proveniencia/numeros_readme.csv,178 auditoria.roteiros_revisao,le,8,estatico
+docs/rumo8/ESTADO.md,171 auditoria.indice_desvios,le,8,estatico
 docs/rumo8/LEIA-ME.md,137 auditoria.r8_f8_status,le,7,estatico
 docs/studies/INDICE.md,133 auditoria.r8_f6_relatorio,le,6,estatico
 docs/studies/INDICE.md,140 auditoria.r8_f8_changelog,le,7,estatico
