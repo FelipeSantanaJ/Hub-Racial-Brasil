@@ -4,7 +4,7 @@
 
 **Como foi feito.** Leitura estática do código de cada passo de `src/reproduzir.py`: citações literais de arquivos versionados, classificadas em gravação ou leitura pela linha onde aparecem. É uma aproximação: nomes montados em tempo de execução não são vistos, e uma citação pode ser classificada errado. As gravações exatas saem de uma rodada com `python -m src.reproduzir --executar --rastrear` (compara data e tamanho dos arquivos antes e depois de cada passo; grava `docs/proveniencia/rastro_gravacoes.csv`, que este script usa no lugar das gravações estimadas). Essa rodada ainda não foi feita. As leituras continuam estimadas: leituras de parquet em C++ (pyarrow, DuckDB) não passam pelo Python e não seriam vistas por um rastreador simples. A cobertura é a da rodada r25 (13–15/12/2026, clone limpo, mesma máquina; [r25_reproducao](auditoria/r25_reproducao.md)); arquivos posteriores a ela aparecem como não comparados.
 
-Passos no roteiro: 191. Arquivos versionados em `data/processed` e `docs/` (sem `_meta.json`): 1453. Arestas: 1632 (arquivo de arestas: [proveniencia/grafo_dependencias.csv](proveniencia/grafo_dependencias.csv)).
+Passos no roteiro: 192. Arquivos versionados em `data/processed` e `docs/` (sem `_meta.json`): 1455. Arestas: 1664 (arquivo de arestas: [proveniencia/grafo_dependencias.csv](proveniencia/grafo_dependencias.csv)).
 
 ## Camadas
 
@@ -40,18 +40,18 @@ flowchart LR
 | auditoria | 202 | 89 | 0 | 45 | 26 | 362 |
 | grafico | 620 | 0 | 0 | 1 | 62 | 683 |
 | deck | 0 | 0 | 0 | 2 | 0 | 2 |
-| documento | 163 | 0 | 0 | 35 | 21 | 219 |
-| **total** | 1005 | 250 | 0 | 88 | 110 | 1453 |
+| documento | 163 | 0 | 0 | 35 | 23 | 221 |
+| **total** | 1005 | 250 | 0 | 88 | 112 | 1455 |
 
 Insumos (`data/raw`) não são versionados: o r25 conferiu-os pelo SHA-256 do MANIFEST, não por esta tabela. "Só metadado" quer dizer que o conteúdo é igual e só mudou o `_meta.json` (data, commit, hash). "Diferente" está explicado arquivo a arquivo no r25 (achados A1 e A2, corrigidos depois na main); esta tabela não diz que as diferenças continuam.
 
-**Arquivos citados no README** (registro de proveniência e caminhos no texto): 33; no r25: igual byte a byte 23; igual a 1e-9 4; só metadado 0; diferente 6; não comparado 0.
+**Arquivos citados no README** (registro de proveniência e caminhos no texto): 40; no r25: igual byte a byte 26; igual a 1e-9 5; só metadado 0; diferente 9; não comparado 0.
 
 ## Pendências que o grafo mostra
 
-- **Arquivos sem gerador identificado no código** (nome montado em tempo de execução, documento escrito à mão ou gerador fora do roteiro): 1048 de 1453; por camada: auditoria 153, deck 1, documento 193, grafico 653, tabela 48.
+- **Arquivos sem gerador identificado no código** (nome montado em tempo de execução, documento escrito à mão ou gerador fora do roteiro): 1050 de 1455; por camada: auditoria 153, deck 1, documento 195, grafico 653, tabela 48.
 - **Arquivos com mais de um módulo gerador** (o último a rodar vence): 0.
-- **Passos sem gravação identificada**: 60 de 191 (conferências, ingestão para `data/raw`, ou saída com nome montado).
+- **Passos sem gravação identificada**: 61 de 192 (conferências, ingestão para `data/raw`, ou saída com nome montado).
 - **Leitura antes da geração** (passo lê arquivo que, pelo código, só um passo posterior grava): 4, dos quais 0 confirmados na conferência manual. Num caso real, o passo lê a versão versionada do arquivo, não a que o roteiro vai regerar: uma rodada do zero só fica consistente se o arquivo não mudar. O r25 não teria visto isso, porque partiu de um clone com os arquivos versionados.
 
 | Passo que lê | Arquivo | Primeiro gerador | Conferência manual |
