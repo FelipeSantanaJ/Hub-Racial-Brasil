@@ -437,6 +437,8 @@ origem,destino,tipo,etapa,metodo
 174 auditoria.inventario_docs,docs/INVENTARIO_DOCS.md,grava,8,estatico
 175 auditoria.proveniencia_readme,docs/PROVENIENCIA_README.md,grava,8,estatico
 175 auditoria.proveniencia_readme,docs/proveniencia/numeros_readme.csv,grava,8,estatico
+177 auditoria.roteiros_revisao,docs/ROTEIRO_OUTRA_MAQUINA.md,grava,8,estatico
+177 auditoria.roteiros_revisao,docs/ROTEIRO_REVISOR.md,grava,8,estatico
 178 auditoria.revisao5_validacao,docs/auditoria/revisao5_item8_indep.json,grava,8,estatico
 184 auditoria.ir1_f1_validacao,docs/auditoria/ir1_f1_validacao.csv,grava,9,estatico
 185 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_consistencia.csv,grava,9,estatico
@@ -1245,8 +1247,6 @@ docs/Datahub_Racial_Brasil_Fase1.pptx,172 auditoria.faseR_numeros_readme,le,8,es
 docs/Datahub_Racial_Brasil_Fase1.pptx,README.md,citada,,registro/texto
 docs/PROVENIENCIA_README.md,177 auditoria.roteiros_revisao,le,8,estatico
 docs/PROXIMOS_PASSOS.md,089 auditoria.r8_f4_relatorio,le,6,estatico
-docs/ROTEIRO_OUTRA_MAQUINA.md,177 auditoria.roteiros_revisao,le,8,estatico
-docs/ROTEIRO_REVISOR.md,177 auditoria.roteiros_revisao,le,8,estatico
 docs/arvore_manifest.json,057 processing.apresentacao_arvore,le,5,estatico
 docs/arvore_manifest.json,134 auditoria.r8_f8_c5_t4 --classificar,le,7,estatico
 docs/arvore_manifest.json,135 auditoria.r8_f8_c5_t4,le,7,estatico

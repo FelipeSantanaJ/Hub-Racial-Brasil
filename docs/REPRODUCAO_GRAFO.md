@@ -14,7 +14,7 @@ Fluxo entre camadas: número de leituras de arquivos de uma camada por passos cu
 flowchart LR
   insumo -->|91| tabela
   insumo -->|286| auditoria
-  insumo -->|12| documento
+  insumo -->|14| documento
   tabela -->|16| tabela
   tabela -->|58| auditoria
   tabela -->|62| grafico
@@ -22,13 +22,13 @@ flowchart LR
   auditoria -->|129| auditoria
   auditoria -->|1| grafico
   auditoria -->|1| deck
-  auditoria -->|48| documento
+  auditoria -->|51| documento
   grafico -->|12| auditoria
   grafico -->|16| grafico
   grafico -->|1| documento
   deck -->|1| documento
   documento -->|1| auditoria
-  documento -->|18| documento
+  documento -->|21| documento
   tabela -.->|citadas| README
 ```
 
@@ -49,9 +49,9 @@ Insumos (`data/raw`) não são versionados: o r25 conferiu-os pelo SHA-256 do MA
 
 ## Pendências que o grafo mostra
 
-- **Arquivos sem gerador identificado no código** (nome montado em tempo de execução, documento escrito à mão ou gerador fora do roteiro): 1050 de 1455; por camada: auditoria 153, deck 1, documento 195, grafico 653, tabela 48.
+- **Arquivos sem gerador identificado no código** (nome montado em tempo de execução, documento escrito à mão ou gerador fora do roteiro): 1048 de 1455; por camada: auditoria 153, deck 1, documento 193, grafico 653, tabela 48.
 - **Arquivos com mais de um módulo gerador** (o último a rodar vence): 0.
-- **Passos sem gravação identificada**: 61 de 192 (conferências, ingestão para `data/raw`, ou saída com nome montado).
+- **Passos sem gravação identificada**: 60 de 192 (conferências, ingestão para `data/raw`, ou saída com nome montado).
 - **Leitura antes da geração** (passo lê arquivo que, pelo código, só um passo posterior grava): 4, dos quais 0 confirmados na conferência manual. Num caso real, o passo lê a versão versionada do arquivo, não a que o roteiro vai regerar: uma rodada do zero só fica consistente se o arquivo não mudar. O r25 não teria visto isso, porque partiu de um clone com os arquivos versionados.
 
 | Passo que lê | Arquivo | Primeiro gerador | Conferência manual |

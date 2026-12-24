@@ -172,9 +172,10 @@ def main(argv: list[str]) -> int:
         ruins = [p.name for p, t in saidas.items() if not p.exists() or p.read_text(encoding="utf-8") != t]
         print("roteiros em dia" if not ruins else f"desatualizados: {', '.join(ruins)}")
         return 1 if ruins else 0
-    for p, t in saidas.items():
-        p.write_text(t, encoding="utf-8")
-        print(p.relative_to(RAIZ))
+    # uma escrita por arquivo, com o caminho na mesma linha: é o que o grafo de dependências reconhece como gravação
+    REVISOR.write_text(saidas[REVISOR], encoding="utf-8")
+    OUTRA.write_text(saidas[OUTRA], encoding="utf-8")
+    print(REVISOR.relative_to(RAIZ), OUTRA.relative_to(RAIZ))
     return 0
 
 
