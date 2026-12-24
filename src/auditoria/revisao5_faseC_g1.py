@@ -119,7 +119,8 @@ def event_study(y: np.ndarray, ies: np.ndarray, ano: np.ndarray, tr: np.ndarray,
     if so_coef:
         b = np.linalg.lstsq(Xw, yw, rcond=None)[0]
         ne = len(anos_k)
-        return np.insert(b[:ne], ANOS.index(BASE), 0.0), None, None
+        d = np.insert(np.where(E.sum(axis=0) > 0, b[:ne], np.nan), ANOS.index(BASE), 0.0)
+        return d, None, None
     XtX_inv = np.linalg.pinv(Xw.T @ Xw)
     b = XtX_inv @ (Xw.T @ yw)
     e = yw - Xw @ b
@@ -131,7 +132,9 @@ def event_study(y: np.ndarray, ies: np.ndarray, ano: np.ndarray, tr: np.ndarray,
     rank = np.linalg.matrix_rank(Xw)
     V = XtX_inv @ S @ XtX_inv * (G / (G - 1)) * ((n - 1) / (n - rank))
     ne = len(anos_k)
-    delta = dict(zip(anos_k, b[:ne]))
+    # δ de um ano sem nenhuma célula tratada não é estimável: fica ausente, não zero (Y2 não tem 2009).
+    # Defeito do segundo cálculo achado na comparação de 24/12/2026: antes entrava como 0 na base.
+    delta = dict(zip(anos_k, np.where(E.sum(axis=0) > 0, b[:ne], np.nan)))
     delta[BASE] = 0.0
     Vd = np.zeros((len(ANOS), len(ANOS)))
     idx = [ANOS.index(a) for a in anos_k]
@@ -152,7 +155,11 @@ def calcular(inep: pathlib.Path, reps: int) -> tuple[pd.DataFrame, pd.DataFrame]
     p, info = montar(inep)
     linhas = [{"bloco": "painel", "chave": k, "valor": v} for k, v in info.items()]
     ies, ano, tr, w = p.CO_IES.to_numpy(), p.ano.to_numpy(), p.tratada.to_numpy(), p.peso.to_numpy(float)
-    contr = {(b, j): contraste(BASES[b], JANELAS[j]) for b in BASES for j in JANELAS}
+    estimados = {}
+
+    def cy(y: str, b: str, j: str) -> np.ndarray:
+        """Contraste com a base restrita aos anos com δ estimado."""
+        return contraste([a for a in BASES[b] if a in estimados[y]], JANELAS[j])
 
     # séries por grupo e ano (G1-2): peso fixo de 2012 e razão de somas
     for y in DESFECHOS:
@@ -178,6 +185,8 @@ def calcular(inep: pathlib.Path, reps: int) -> tuple[pd.DataFrame, pd.DataFrame]
     deltas, Vs = {}, {}
     for y in DESFECHOS:
         d, V, meta = event_study(p[y].to_numpy(float), ies, ano, tr, w)
+        estimados[y] = {a for a, v in zip(ANOS, d) if np.isfinite(v)}
+        d, V = np.nan_to_num(d), np.nan_to_num(V)
         deltas[y], Vs[y] = d, V
         for k_, v in meta.items():
             linhas.append({"bloco": "regressao", "chave": f"{y}|{k_}", "valor": v})
@@ -200,7 +209,9 @@ def calcular(inep: pathlib.Path, reps: int) -> tuple[pd.DataFrame, pd.DataFrame]
                                      q.tratada.to_numpy(), q.peso.to_numpy(float), so_coef=True)[0]
 
     for y in DESFECHOS:
-        for (b, j), c in contr.items():
+        boot[y] = np.nan_to_num(boot[y])
+        for b, j in [(b, j) for b in BASES for j in JANELAS]:
+            c = cy(y, b, j)
             th = float(c @ deltas[y])
             ep_cr1 = float(np.sqrt(c @ Vs[y] @ c))
             tb = boot[y] @ c
@@ -216,7 +227,7 @@ def calcular(inep: pathlib.Path, reps: int) -> tuple[pd.DataFrame, pd.DataFrame]
     # identidade e regra C3
     for b in BASES:
         for j in JANELAS:
-            c = contr[(b, j)]
+            c = cy("Y3", b, j)
             linhas.append({"bloco": "identidade", "chave": f"{b}|{j}",
                            "valor": float(abs(c @ (deltas["Y1b"] - deltas["Y1c"]) - c @ deltas["Y3"]))})
     get = {(r["chave"]): r["valor"] for r in linhas if r["bloco"] == "contraste"}
@@ -244,13 +255,17 @@ def diag_y2(inep: pathlib.Path) -> pd.DataFrame:
               "informados >= 50% do QT_ING": rz.where(proc >= 0.5 * p.QT_ING),
               "não informados < 30": rz.where(p.QT_ING - proc < 30),
               "QT_ING no denominador": (100 * p.QT_ING_PROCESCPUBLICA / p.QT_ING).where(proc > 0)}
-    c = contraste(BASES["media_2009_2011"], JANELAS["2016-2019"])
     out = []
     for nome, y in regras.items():
         d, V, meta = event_study(y.to_numpy(float), p.CO_IES.to_numpy(), p.ano.to_numpy(), p.tratada.to_numpy(),
                                  p.peso.to_numpy(float))
-        out.append({"regra": nome, "n": meta["n"], "theta_media_2009_2011_2016_2019": float(c @ d),
-                    "ep_cr1": float(np.sqrt(c @ V @ c))})
+        est = [a for a, v in zip(ANOS, d) if np.isfinite(v)]
+        d, V = np.nan_to_num(d), np.nan_to_num(V)
+        for b in BASES:
+            for j in JANELAS:
+                c = contraste([a for a in BASES[b] if a in est], JANELAS[j])
+                out.append({"regra": nome, "base": b, "janela": j, "n": meta["n"], "theta": float(c @ d),
+                            "ep_cr1": float(np.sqrt(c @ V @ c))})
     return pd.DataFrame(out)
 
 
