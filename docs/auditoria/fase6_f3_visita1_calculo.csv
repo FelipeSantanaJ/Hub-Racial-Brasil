@@ -1,0 +1,53 @@
+bloco,chave,valor
+info,visita1 2016 zip / input,PNADC_2016_visita1_20250822.zip / input_PNADC_2016_visita1_20220224.txt
+info,visita1 2016 linhas,459718
+info,visita1 2016 linhas = _resumo_extracao do Hub,1
+ponto,HB0 pnadc 2016 pct cor ignorada BR,0.006224347204899271
+info,HB0 pnadc 2016 maximo por UF (uf),np.float64(0.019537368389500296) (14)
+info,visita1 2017 zip / input,PNADC_2017_visita1_20250822.zip / input_PNADC_2017_visita1_20220224.txt
+info,visita1 2017 linhas,457992
+info,visita1 2017 linhas = _resumo_extracao do Hub,1
+ponto,HB0 pnadc 2017 pct cor ignorada BR,0.0096478046643378
+info,HB0 pnadc 2017 maximo por UF (uf),np.float64(0.05260019048777581) (53)
+info,visita1 2018 zip / input,PNADC_2018_visita1_20250822.zip / input_PNADC_2018_visita1_20220224.txt
+info,visita1 2018 linhas,452654
+info,visita1 2018 linhas = _resumo_extracao do Hub,1
+ponto,HB0 pnadc 2018 pct cor ignorada BR,0.015836579136984184
+info,HB0 pnadc 2018 maximo por UF (uf),np.float64(0.07150140702083467) (53)
+info,visita1 2019 zip / input,PNADC_2019_visita1_20250822.zip / input_PNADC_2019_visita1_20230811.txt
+info,visita1 2019 linhas,443790
+info,visita1 2019 linhas = _resumo_extracao do Hub,1
+ponto,HB0 pnadc 2019 pct cor ignorada BR,0.011883460039072395
+info,HB0 pnadc 2019 maximo por UF (uf),np.float64(0.053877479950395615) (29)
+info,visita1 2022 zip / input,PNADC_2022_visita1_20250822.zip / input_PNADC_2022_visita1_20231129.txt
+info,visita1 2022 linhas,376821
+info,visita1 2022 linhas = _resumo_extracao do Hub,1
+ponto,HB0 pnadc 2022 pct cor ignorada BR,0.038896359075644746
+info,HB0 pnadc 2022 maximo por UF (uf),np.float64(0.1019538948449346) (35)
+info,visita1 2023 zip / input,PNADC_2023_visita1_20250822.zip / input_PNADC_2023_visita1_20241220.txt
+info,visita1 2023 linhas,383049
+info,visita1 2023 linhas = _resumo_extracao do Hub,1
+ponto,HB0 pnadc 2023 pct cor ignorada BR,0.031938661414340645
+info,HB0 pnadc 2023 maximo por UF (uf),np.float64(0.14889348525989946) (21)
+info,visita1 2024 zip / input,PNADC_2024_visita1_20251119.zip / input_PNADC_2024_visita1_20251119.txt
+info,visita1 2024 linhas,381815
+info,visita1 2024 linhas = _resumo_extracao do Hub,1
+ponto,HB0 pnadc 2024 pct cor ignorada BR,0.020666799379091928
+info,HB0 pnadc 2024 maximo por UF (uf),np.float64(0.16698328645903082) (53)
+info,visita1 2025 zip / input,PNADC_2025_visita1_20260923.zip / input_PNADC_2025_visita1_20260923.txt
+info,visita1 2025 linhas,408364
+info,visita1 2025 linhas = _resumo_extracao do Hub,1
+ponto,HB0 pnadc 2025 pct cor ignorada BR,0.014755136268002888
+info,HB0 pnadc 2025 maximo por UF (uf),np.float64(0.08833771123692495) (25)
+info,HB1 2025 esgoto fora (vazio com banheiro ou sanitario),0
+info,HB1 2025 esgoto codigo fora de 1-7,0
+info,HB1 2025 estratos de UPA unica (contribuicao zero),6
+info,HB1 2025 pessoas N / B no universo,243453 / 160410
+ponto,HB1 2025 esgoto adequado p_N,63.391907466094835
+ponto,HB1 2025 esgoto adequado p_B,77.3992534862303
+ponto,HB1 2025 esgoto adequado hiato N-B,-14.007346020135458
+analitico,HB1 2025 EP p_N,0.3964907870281452
+analitico,HB1 2025 EP p_B,0.32283364046322865
+analitico,HB1 2025 EP hiato,0.3919705030529155
+ponto,HB0 pnadc maximo nacional 8 anos,0.038896359075644746
+info,HB0 pnadc ano do maximo nacional,2022
