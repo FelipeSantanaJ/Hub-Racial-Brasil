@@ -429,3 +429,8 @@ Decisão 2 (A) da §10: baixar de novo os 8 zips.
    comparados com a tolerância analítica se a tabela do Hub os tiver.
 7. **Bloqueio.** Se o download falhar (rede, proxy) ou o modo automático barrar o download ou a leitura dos zips pelo
    script, paro e peço o ok.
+8. **Correção da leitura 3 (24/12/2026, depois de listar o FTP e antes de ler qualquer dado).** A data no nome do zip
+   não é a do layout: o IBGE regravou os zips (`20250822` em 2016–2019 e 2022–2023; `20251119` em 2024; `20260923` em
+   2025) e mantém um único `input_PNADC_<ano>_visita1_<data>.txt` por ano na pasta `Documentacao`. Uso esse input do ano
+   (do disco, se o nome for o mesmo; senão, baixado e registrado no CSV). A leitura 2 segue: 2019 é `20250822`, como na
+   §13 da HB1; 2025 é `20260923`, diferente do input `20260508` da extração do Hub, e vai à parte.
