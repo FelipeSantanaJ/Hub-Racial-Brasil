@@ -1288,6 +1288,7 @@ docs/auditoria/antes_depois_fase3_supressao.json,084 auditoria.r8_f3_relatorio,l
 docs/auditoria/b5_t3_canais.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
 docs/auditoria/b5_t3_desenho.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
 docs/auditoria/baseline.json,142 auditoria.inventario_parquets,le,7,estatico
+docs/auditoria/fase6_f3.csv,README.md,citada,,registro/texto
 docs/auditoria/fase6_f3_desenho.md,192 auditoria.fase6_f3_comparar,le,8,estatico
 docs/auditoria/fase6_f3_visita1_downloads.csv,191 auditoria.fase6_f3_visita1,le,8,estatico
 docs/auditoria/fase6_f3_visita1_downloads.csv,192 auditoria.fase6_f3_comparar,le,8,estatico
