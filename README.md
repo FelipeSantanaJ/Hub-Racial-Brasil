@@ -4,10 +4,9 @@
 
 Datahub aberto que compara historicamente as populações **negra** (preta + parda) e **branca** no
 Brasil, e a **indígena** onde a fonte permite (a renda indígena vem só do Censo 2022, por UF) — renda,
-escolaridade e mercado de trabalho, de forma agregada e segmentada por gênero — a partir de dados
-públicos (IBGE, INEP e outras fontes). Saúde, moradia e violência foram analisadas (fase aprovada em
-21/11/2026; resultados nas fichas SA, HB e VI), mas, por decisão do autor, **não entram neste texto** até a
-decisão editorial (ver o [índice dos estudos](docs/studies/INDICE.md)). Amarela e cor
+escolaridade, mercado de trabalho, saúde, moradia e violência, de forma agregada e segmentada por
+gênero — a partir de dados públicos (IBGE, INEP, DataSUS e outras fontes). Saúde, moradia e violência têm
+seção própria, com uma ressalva: esses números ainda não passaram por reprodução independente. Amarela e cor
 ignorada ficam fora das comparações principais e entram nas medidas de desigualdade total (Theil e Gini).
 
 Projeto pessoal. Plano de projeto e status em [docs/PLANO.md](docs/PLANO.md).
@@ -392,6 +391,88 @@ público×privado, decomposição Oaxaca-Blinder/RIF e a função quantil da ren
 galeria narrada em [docs/ANALISE_FASE1.md](docs/ANALISE_FASE1.md) (histórica, de outubro de 2026; as leituras
 vigentes estão neste README e nas fichas) traz a leitura de cada gráfico exploratório, incluindo Preta vs. Parda
 separadas.
+
+### Saúde, moradia e violência
+
+<!-- fase6:inicio -->
+Resultados da fase de saúde, habitação e violência (fichas SA, HB e VI), aprovada em 21/11/2026 e incluída neste texto
+em 24/12/2026 por decisão do autor. As frases são as aprovadas em cada ficha, copiadas por script
+(`src/auditoria/readme_fase6.py`); são descritivas ou de associação, nenhuma é causal. Diferente das seções acima,
+estes números ainda **não** passaram por reprodução independente: só pela verificação feita na própria fase, com os
+números recalculados por outro caminho e, em parte, conferidos com o TabNet e o SIDRA.
+
+**Qualidade do campo raça (lida antes de qualquer resultado).**
+
+- Em 2022, o SIM e o SINASC tinham no máximo 2,6% de registros sem cor nos grupos de causa e nos nascidos vivos; nos
+  óbitos de menores de 1 ano, 6,1%. [SA0](docs/studies/SA0/ficha.md)
+- A tendência da razão de óbitos entre negros e brancos por causas externas, mal definidas, endócrinas e entre 15 e 29
+  anos pode ser efeito da melhora do preenchimento; não se afirma tendência nessas séries.
+  [SA0](docs/studies/SA0/ficha.md)
+- No Censo 2022, a cor ficou sem resposta ou foi imputada pelo IBGE em menos de 0,02% dos moradores; na PNADC, em
+  menos de 0,05%. Em cerca de um em cada quatro domicílios há moradores de grupo de cor diferente do responsável; por
+  isso os indicadores por domicílio vêm acompanhados da versão por pessoa. [HB0](docs/studies/HB0/ficha.md)
+- Em 2022, 1,4% dos homicídios no SIM não tinham cor registrada. [VI0](docs/studies/VI0/ficha.md)
+
+**Saúde.**
+
+- Por causas externas, a taxa padronizada de pessoas negras foi 30% maior que a de brancas em 2022 (27% padronizando
+  também por UF); entre pardos, 44% maior. Sem leitura de causa. [SA1](docs/studies/SA1/ficha.md)
+- A razão padronizada Negra ÷ Branca varia entre UFs, de 0,54 a 1,66: abaixo de 1 em todas as UFs do Sul e do Sudeste
+  e acima em todas as do Nordeste. É descrição, não efeito da região. A cor no óbito é informada por terceiros e a do
+  Censo pelo morador; essa diferença pode puxar a razão para baixo. Por isso a razão de todas as causas no país fica
+  só na ficha. [SA1](docs/studies/SA1/ficha.md)
+- Em 2024, 77% das mães negras e 85% das brancas fizeram 7 ou mais consultas de pré-natal. Comparando mães da mesma UF
+  e da mesma faixa de idade, a diferença cai de 8,3 para 4,3 pontos; em 2015, era de 18 pontos. É registro de
+  consultas, não qualidade do pré-natal. Começar o pré-natal no 1º trimestre: 83% das mães negras e 89% das brancas em
+  2024; entre mães da mesma UF e idade, a diferença é de 4,0 pontos. [SA2](docs/studies/SA2/ficha.md)
+- Em 2022–2024, a mortalidade materna registrada de mulheres negras foi 16% maior que a de brancas; a de mulheres
+  pretas, 78% maior. No Norte e no Nordeste, a registrada de negras ficou abaixo da de brancas. A mortalidade infantil
+  por raça não entra: a cor no óbito e no nascimento é informada por pessoas diferentes, sem ligação pública entre os
+  registros. [SA2](docs/studies/SA2/ficha.md)
+- Na PNS 2019, 7% dos adultos negros e 5% dos brancos avaliavam a própria saúde como ruim ou muito ruim; a diferença
+  se mantém entre pessoas de mesma idade, sexo e UF. 19% dos adultos negros e 37% dos brancos tinham plano de saúde
+  médico em 2019; entre pessoas de mesma idade, sexo e UF, a diferença ainda é de 14 pontos. A diferença na consulta
+  ao médico nos últimos 12 meses (5,5 pontos) cai para 1,9 entre pessoas de mesma idade, sexo e UF. Escolaridade e
+  renda aparecem só como associadas, nunca como explicação. [SA3](docs/studies/SA3/ficha.md)
+
+**Moradia.**
+
+- Em 2025, 63% das pessoas negras e 77% das brancas viviam em domicílio com esgoto ligado à rede geral ou a fossa
+  ligada à rede (PNAD Contínua, Visita 1; cada morador pela própria cor). [HB1](docs/studies/HB1/ficha.md)
+- No Censo 2022, 59% dos domicílios com responsável negro e 73% dos com responsável branco tinham esgoto ligado à rede
+  geral ou a fossa ligada à rede (domicílio sem banheiro conta como não adequado; amostra do Censo; cor do
+  responsável). Cerca de 72% dessa diferença acompanha onde os domicílios estão (UF, urbano/rural e tipo de setor) e
+  cerca de 28% aparece dentro dessas áreas; com os dados de todos os setores, entre 76% e 77% fica entre municípios.
+  Onde se mora também está ligado à raça; isso não separa o que é racial do que é regional. Domicílios com responsável
+  negro são menos próprios (70% × 73%) e mais adensados (14% × 7% com mais de 2 moradores por dormitório).
+  [HB2](docs/studies/HB2/ficha.md)
+- Na POF 2017–18, entre moradias próprias já pagas, o aluguel que os moradores estimam para a casa é em média 1,8
+  vezes maior quando a pessoa de referência é branca (média aritmética). Valor declarado pelo morador. Na média
+  aritmética, cerca de 66% dessa diferença acompanha tamanho, saneamento, paredes e UF/urbano-rural; o restante
+  aparece entre casas com essas características iguais. Lidas juntas, a precariedade e o valor falam do mesmo ativo: a
+  moradia menor e com pior saneamento é também a que vale menos; não são duas desvantagens independentes.
+  [HB3](docs/studies/HB3/ficha.md)
+
+**Violência.**
+
+- Em 2022, a taxa de homicídio de pessoas negras foi 2,5 vezes a de pessoas brancas, comparando pessoas de mesma idade
+  e sexo; comparando também dentro da mesma UF, 2,18 vezes (IC 95% [2,13; 2,23]). Mesmo se todas as mortes de intenção
+  indeterminada fossem homicídios, a razão seria 1,9. 1,1% dos homicídios não têm cor registrada e as mortes de
+  intenção indeterminada são 25% de homicídios + indeterminadas no Brasil. [VI1](docs/studies/VI1/ficha.md)
+- Entre 15 e 29 anos, a razão foi 3,0 (idade e sexo) e 2,6 (também por UF); com todas as mortes de intenção
+  indeterminada, 2,5. Sem cor registrada: 1,0%. A diferença é maior entre pardos (razão 2,8) que entre pretos (1,4). É
+  descrição, não efeito da cor. [VI1](docs/studies/VI1/ficha.md)
+- Óbitos registrados no SIM como intervenção legal: 1,75 por 100 mil pessoas negras por ano em 2022–2024, contra 0,53
+  entre brancas (razão bruta 3,3). O registro pode ser incompleto (subnotificação) e não equivale a letalidade
+  policial. [VI1](docs/studies/VI1/ficha.md)
+- Entre jovens de 15 a 29 anos com a mesma escolaridade, a taxa de homicídio de negros foi maior que a de brancos em
+  todos os níveis, em 2022–2024: 2,6 vezes até o fundamental incompleto, 2,1 vezes do fundamental completo ao médio
+  completo e 2,2 vezes no superior. Sem separar por escolaridade, 3,2 vezes. Ressalva: 14% dos óbitos sem escolaridade
+  informada; o resultado vale também nos dois casos extremos de repartição. A taxa cai muito com a escolaridade nas
+  duas raças: de 225 para 4,8 por 100 mil por ano entre jovens negros e de 86 para 2,2 entre brancos. Parte da
+  diferença entre negros e brancos está associada à escolaridade; a diferença dentro de cada nível continua. A parte
+  que fica dentro de cada nível não é discriminação medida. [VI2](docs/studies/VI2/ficha.md)
+<!-- fase6:fim -->
 
 ## Escopo da Etapa 1
 

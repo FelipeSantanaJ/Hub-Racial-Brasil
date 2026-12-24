@@ -61,7 +61,7 @@ de publicação. Estudos entram aqui quando a ficha é criada, não quando o res
 <!-- r8f8:indice:inicio -->
 ## Rumo ao 8 (auditoria e estudos novos, 01–21/11/2026)
 
-Fichas pré-registradas no plano [`docs/rumo8/`](../rumo8/LEIA-ME.md). As `R8.*` refazem ou auditam estudos da tabela acima (coluna "Relaciona-se a"); o estado desses estudos não muda por elas — o que muda é o texto permitido, na §11 de cada ficha. EF = trilha educacional (Fase 5); SA, HB, VI = saúde, habitação e violência (Fase 6). "Sem conteúdo": não vira conteúdo até decisão do Felipe (aprovação da Fase 6, 21/11/2026).
+Fichas pré-registradas no plano [`docs/rumo8/`](../rumo8/LEIA-ME.md). As `R8.*` refazem ou auditam estudos da tabela acima (coluna "Relaciona-se a"); o estado desses estudos não muda por elas — o que muda é o texto permitido, na §11 de cada ficha. EF = trilha educacional (Fase 5); SA, HB, VI = saúde, habitação e violência (Fase 6): sem conteúdo de 21/11/2026 (aprovação da Fase 6: "nada vira conteúdo") a 24/12/2026, quando entrou no README, seção "Saúde, moradia e violência" (decisão do Felipe: "faça todos os estudos. siga suas sugestões"); SA0, HB0 e VI0 só como nota de método; ainda sem reprodução independente.
 
 Gerado por `src/auditoria/r8_f8_status.py` (não editar à mão).
 
@@ -104,17 +104,17 @@ Gerado por `src/auditoria/r8_f8_status.py` (não editar à mão).
 | EF6 | Superior: a diferença é de acesso, de tipo de curso/IES ou de evasão? | 5 | Aprovado com ressalvas | [EF6/ficha.md](EF6/ficha.md) | — |
 | EF7 | Da escola ao salário: quanto da trilha chega ao hiato de renda | 5 | Aprovado com ressalvas | [EF7/ficha.md](EF7/ficha.md) | — |
 | EF8 | Síntese: mapa do funil educacional e pontos de parada | 5 | Aprovado com ressalvas | [EF8/ficha.md](EF8/ficha.md) | — |
-| SA0 | Qualidade do campo raça nas fontes de saúde (SIM, SINASC, PNS) | 6 | Aprovado com ressalvas · sem conteúdo | [SA0/ficha.md](SA0/ficha.md) | — |
-| SA1 | Mortalidade por raça, padronizada por idade e sexo (SIM × Censo 2022) | 6 | Aprovado com ressalvas · sem conteúdo | [SA1/ficha.md](SA1/ficha.md) | — |
-| SA2 | Mortalidade infantil, materna e pré-natal por raça (SIM e SINASC) | 6 | Aprovado com ressalvas · sem conteúdo | [SA2/ficha.md](SA2/ficha.md) | — |
-| SA3 | Acesso à saúde e autoavaliação por raça (PNS 2013 e 2019) | 6 | Aprovado com ressalvas · sem conteúdo | [SA3/ficha.md](SA3/ficha.md) | — |
-| HB0 | Qualidade do campo raça nas fontes de habitação (PNADC Visita 1, Censo 2022) | 6 | Aprovado com ressalvas · sem conteúdo | [HB0/ficha.md](HB0/ficha.md) | — |
-| HB1 | Revisão de `agregacoes_habitacao.py` (PNADC Visita 1) pelas regras 5 e 6 | 6 | Aprovado com ressalvas · sem conteúdo | [HB1/ficha.md](HB1/ficha.md) | — |
-| HB2 | Condições do domicílio por raça do responsável (Censo 2022) | 6 | Aprovado com ressalvas · sem conteúdo | [HB2/ficha.md](HB2/ficha.md) | — |
-| HB3 | Condição física do domicílio e riqueza imobiliária (POF 2017–18), sem dupla contagem | 6 | Aprovado com ressalvas · sem conteúdo | [HB3/ficha.md](HB3/ficha.md) | — |
-| VI0 | Qualidade do campo raça nos óbitos por violência (SIM) | 6 | Aprovado com ressalvas · sem conteúdo | [VI0/ficha.md](VI0/ficha.md) | — |
-| VI1 | Homicídio por raça, idade e UF (SIM × Censo 2022); óbitos por intervenção legal | 6 | Aprovado com ressalvas · sem conteúdo | [VI1/ficha.md](VI1/ficha.md) | — |
-| VI2 | Homicídio de jovens 15–29 e a trilha educacional (ligação descritiva com EF5 R2) | 6 | Aprovado com ressalvas · sem conteúdo | [VI2/ficha.md](VI2/ficha.md) | — |
+| SA0 | Qualidade do campo raça nas fontes de saúde (SIM, SINASC, PNS) | 6 | Aprovado com ressalvas · no README (24/12/2026) | [SA0/ficha.md](SA0/ficha.md) | — |
+| SA1 | Mortalidade por raça, padronizada por idade e sexo (SIM × Censo 2022) | 6 | Aprovado com ressalvas · no README (24/12/2026) | [SA1/ficha.md](SA1/ficha.md) | — |
+| SA2 | Mortalidade infantil, materna e pré-natal por raça (SIM e SINASC) | 6 | Aprovado com ressalvas · no README (24/12/2026) | [SA2/ficha.md](SA2/ficha.md) | — |
+| SA3 | Acesso à saúde e autoavaliação por raça (PNS 2013 e 2019) | 6 | Aprovado com ressalvas · no README (24/12/2026) | [SA3/ficha.md](SA3/ficha.md) | — |
+| HB0 | Qualidade do campo raça nas fontes de habitação (PNADC Visita 1, Censo 2022) | 6 | Aprovado com ressalvas · no README (24/12/2026) | [HB0/ficha.md](HB0/ficha.md) | — |
+| HB1 | Revisão de `agregacoes_habitacao.py` (PNADC Visita 1) pelas regras 5 e 6 | 6 | Aprovado com ressalvas · no README (24/12/2026) | [HB1/ficha.md](HB1/ficha.md) | — |
+| HB2 | Condições do domicílio por raça do responsável (Censo 2022) | 6 | Aprovado com ressalvas · no README (24/12/2026) | [HB2/ficha.md](HB2/ficha.md) | — |
+| HB3 | Condição física do domicílio e riqueza imobiliária (POF 2017–18), sem dupla contagem | 6 | Aprovado com ressalvas · no README (24/12/2026) | [HB3/ficha.md](HB3/ficha.md) | — |
+| VI0 | Qualidade do campo raça nos óbitos por violência (SIM) | 6 | Aprovado com ressalvas · no README (24/12/2026) | [VI0/ficha.md](VI0/ficha.md) | — |
+| VI1 | Homicídio por raça, idade e UF (SIM × Censo 2022); óbitos por intervenção legal | 6 | Aprovado com ressalvas · no README (24/12/2026) | [VI1/ficha.md](VI1/ficha.md) | — |
+| VI2 | Homicídio de jovens 15–29 e a trilha educacional (ligação descritiva com EF5 R2) | 6 | Aprovado com ressalvas · no README (24/12/2026) | [VI2/ficha.md](VI2/ficha.md) | — |
 
 <!-- r8f8:indice:fim -->
 
