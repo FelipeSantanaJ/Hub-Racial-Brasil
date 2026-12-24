@@ -6,7 +6,7 @@ Desenho, regras de independência, tolerâncias e leituras fixadas antes de roda
 
 ## Resumo
 
-- Bloco 1: **35 de 38** itens dentro da tolerância; o texto do README sai igual em **35 de 35** números.
+- Bloco 1: **35 de 38** itens dentro da tolerância; o texto do README sai igual em **35 de 35** números. Os 3 de fora têm causa achada: as fichas não fixam o universo (seção Divergências); nas segundas leituras, acrescentadas depois da comparação, 3 de 3 reproduzem.
 - Cobertura das 25 linhas do README dos estudos SA0, VI0, SA1, SA2, VI1 e VI2: 56 números; 35 conferidos aqui, 12 constantes do texto (15, 29, 1, 7, 95, 100; leitura 11; o 7 entrou depois da 1ª rodada) e 9 da VI2 por escolaridade, que dependem da população do Censo (bloco 2). Nenhum número sem destino.
 - Nenhum resultado do Hub foi mudado.
 
@@ -58,6 +58,9 @@ Desenho, regras de independência, tolerâncias e leituras fixadas antes de roda
 | A10 | VI1 | Y35 2022–24: taxa anual por 100 mil, Branca | L199 | 0,533179 | 0,533179 | 0 | rel ≤ 1e-06 | reproduz | 0,53 | igual |
 | A10 | VI1 | Y35 2022–24: razão bruta | L200 | 3,276596 | 3,276596 | 1.36e-16 | rel ≤ 1e-06 | reproduz | 3,3 | igual |
 | A11 | VI2 | % sem escolaridade, homicídios 15–29, 2022–24 | L203 | 13,667932 | 13,667932 | 0 | rel ≤ 1e-06 | reproduz | 14 | igual |
+| diag | VI1 | peso da indeterminada, universo das taxas (2ª leitura posterior) |  | 24,897598 | 24,897598 | 0 | rel ≤ 1e-06 | reproduz |  |  |
+| diag | SA2 | 7+ consultas 2024, bruta, mães com idade conhecida (2ª leitura posterior) |  | 8,341800 | 8,341800 | 2.13e-16 | rel ≤ 1e-06 | reproduz |  |  |
+| diag | SA2 | 7+ consultas 2015, bruta, mães com idade conhecida (2ª leitura posterior) |  | 17,797330 | 17,797330 | 7.98e-16 | rel ≤ 1e-06 | reproduz |  |  |
 
 Valores na unidade do cálculo independente (proporções em %, razões como razão). A coluna Texto compara o número independente, arredondado com as casas do README, com o número do README no registro de proveniência.
 
@@ -69,9 +72,9 @@ Valores na unidade do cálculo independente (proporções em %, razões como raz
 
 **Peso da intenção indeterminada (VI1, 25%).** A leitura 8 do desenho seguiu a VI0, que define o peso sem filtro (todos os registros). O Hub publica o peso no universo das taxas da VI1 (UF válida, sexo e idade conhecidos). Recalculado nesse universo, como 2ª leitura **acrescentada depois** da comparação, o valor é 24,897598 (Hub 24,897598; diferença relativa 0). Causa: as duas fichas definem o peso em universos diferentes; não é defeito de conta. O README diz 25% nas duas leituras.
 
-**Pré-natal, 7+ consultas, 2015, mães negras.** O denominador independente tem 1.560.335 nascidos vivos e o do Hub, 1.560.333 (+2); o de mães brancas é igual. A proporção fica dentro da tolerância, mas a diferença bruta, que é menor, passa de 1e-6. Sem registro atípico no lado independente (código de município, data e raça com formato normal). Causa não estabelecida: achar o registro exige comparar com o extrato do Hub (`parquet.f6`), o que pelo §6 do desenho depende de ok. O texto do README é o mesmo.
+**Pré-natal, 7+ consultas, 2015, mães negras.** O denominador independente tem 1.560.335 nascidos vivos e o do Hub, 1.560.333 (+2); o de mães brancas é igual. Os extratos são iguais linha a linha (o `parquet_f6` do Hub, lido com ok do Felipe, e o DBF lido aqui, nos campos de data, município, raça, consultas, mês de início e idade da mãe). A diferença está no universo: 2 mãe(s) negra(s) com idade ignorada (`IDADEMAE` 99), que o Hub tira da bruta e das proporções, como na padronização, e a leitura 7 deixou dentro. A §13 da SA2 tira o 99 da padronização, mas não diz o universo da bruta. Só com mães de idade conhecida, como 2ª leitura acrescentada depois da comparação: 17,797330 (Hub 17,797330). O texto do README é o mesmo.
 
-**Pré-natal, 7+ consultas, 2024, mães negras.** O denominador independente tem 1.430.930 nascidos vivos e o do Hub, 1.430.929 (+1); o de mães brancas é igual. A proporção fica dentro da tolerância, mas a diferença bruta, que é menor, passa de 1e-6. Sem registro atípico no lado independente (código de município, data e raça com formato normal). Causa não estabelecida: achar o registro exige comparar com o extrato do Hub (`parquet.f6`), o que pelo §6 do desenho depende de ok. O texto do README é o mesmo.
+**Pré-natal, 7+ consultas, 2024, mães negras.** O denominador independente tem 1.430.930 nascidos vivos e o do Hub, 1.430.929 (+1); o de mães brancas é igual. Os extratos são iguais linha a linha (o `parquet_f6` do Hub, lido com ok do Felipe, e o DBF lido aqui, nos campos de data, município, raça, consultas, mês de início e idade da mãe). A diferença está no universo: 1 mãe(s) negra(s) com idade ignorada (`IDADEMAE` 99), que o Hub tira da bruta e das proporções, como na padronização, e a leitura 7 deixou dentro. A §13 da SA2 tira o 99 da padronização, mas não diz o universo da bruta. Só com mães de idade conhecida, como 2ª leitura acrescentada depois da comparação: 8,341800 (Hub 8,341800). O texto do README é o mesmo.
 
 ## O que isto não confere
 

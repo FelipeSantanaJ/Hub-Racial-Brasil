@@ -119,6 +119,10 @@ ALVOS = [
     ("A10", "VI1", "Y35 2022–24: taxa anual por 100 mil, Branca", "VI1 Y35 2022-24 taxa Branca", "y35_b", ID, "ponto", "L199", "0,53", 2, ID),
     ("A10", "VI1", "Y35 2022–24: razão bruta", "VI1 Y35 2022-24 razao", "y35_r", ID, "ponto", "L200", "3,3", 1, ID),
     ("A11", "VI2", "% sem escolaridade, homicídios 15–29, 2022–24", "VI2 esc ignorada 15-29 2022-24 (universo da VI2)", "esc", ID, "ponto", "L203", "14", 0, ID),
+    # diagnóstico: 2ª leituras acrescentadas DEPOIS da comparação (24/12/2026), fora da contagem principal
+    ("diag", "VI1", "peso da indeterminada, universo das taxas (2ª leitura posterior)", "VI1 peso indeterminada 2022 BR (2a leitura posterior: universo das taxas)", "h_peso", ID, "ponto", None, None, None, None),
+    ("diag", "SA2", "7+ consultas 2024, bruta, mães com idade conhecida (2ª leitura posterior)", "SA2 prenatal 7+ 2024 bruta (B-N) (2a leitura posterior: idade da mae conhecida)", "br7", PCT, "ponto", None, None, None, None),
+    ("diag", "SA2", "7+ consultas 2015, bruta, mães com idade conhecida (2ª leitura posterior)", "SA2 prenatal 7+ 2015 bruta (B-N) (2a leitura posterior: idade da mae conhecida)", "br7_2015", PCT, "ponto", None, None, None, None),
 ]
 # números das linhas do bloco 1 que são constantes do texto (leitura 11): não calculados
 # "7" de "7 ou mais consultas" (L175) entrou depois da 1ª rodada: a leitura 11 não o listava
@@ -135,6 +139,10 @@ def t_pre() -> dict[int, float]:
     x = a[(a["indicador"] == "7+ consultas") & (a["padronizacao"] == "UF x idade")]["n_N"].iloc[0]
     y = s[(s["ano"] == 2015) & (s["indicador"] == "7+ consultas")]["n_N"].iloc[0]
     return {2015: float(y), 2024: float(x)}
+
+
+def milhar(v) -> str:
+    return f"{int(float(v)):,}".replace(",", ".")
 
 
 def texto(v: float, casas: int) -> str:
@@ -194,10 +202,12 @@ def cobertura(linhas: list[dict]) -> dict:
 def relatorio(linhas: list[dict]) -> str:
     calc = _calc("datasus")
     cob = cobertura(linhas)
-    rep = sum(x["veredito"] == "reproduz" for x in linhas)
+    prin = [x for x in linhas if x["alvo"] != "diag"]
+    diag = [x for x in linhas if x["alvo"] == "diag"]
+    rep = sum(x["veredito"] == "reproduz" for x in prin)
     txt_ok = sum(x["texto"] == "igual" for x in linhas)
     txt_n = sum(x["texto"] != "" for x in linhas)
-    div = [x for x in linhas if x["veredito"] != "reproduz" or x["texto"] == "DIFERENTE"]
+    div = [x for x in prin if x["veredito"] != "reproduz" or x["texto"] == "DIFERENTE"]
     fora = {k: v for k, v in calc.items() if k.startswith("UFs fora") and v != "nenhuma"}
     reg_ok = all(calc.get(f"{f} {a} registros = _downloads") == "1"
                  for f, anos in (("sim", (2022, 2023, 2024)), ("sinasc", (2015, 2022, 2023, 2024))) for a in anos)
@@ -208,8 +218,10 @@ def relatorio(linhas: list[dict]) -> str:
          + "; ".join(BLOCOS.values()) + ". Os blocos 2 (Censo), 3 (PNADC Visita 1), 4 (PNS) e 5 (POF) ainda não "
          "foram feitos.", "",
          "## Resumo", "",
-         f"- Bloco 1: **{rep} de {len(linhas)}** itens dentro da tolerância; o texto do README sai igual em "
-         f"**{txt_ok} de {txt_n}** números.",
+         f"- Bloco 1: **{rep} de {len(prin)}** itens dentro da tolerância; o texto do README sai igual em "
+         f"**{txt_ok} de {txt_n}** números. Os {len(prin) - rep} de fora têm causa achada: as fichas não fixam o "
+         f"universo (seção Divergências); nas segundas leituras, acrescentadas depois da comparação, "
+         f"{sum(x['veredito'] == 'reproduz' for x in diag)} de {len(diag)} reproduzem.",
          f"- Cobertura das {cob['linhas']} linhas do README dos estudos SA0, VI0, SA1, SA2, VI1 e VI2: {cob['numeros']} números; "
          f"{cob['conferidos']} conferidos aqui, {cob['constantes']} constantes do texto (15, 29, 1, 7, 95, 100; leitura 11; o 7 entrou depois da 1ª rodada) e "
          f"{cob['outro_bloco']} da VI2 por escolaridade, que dependem da população do Censo (bloco 2)."
@@ -254,12 +266,18 @@ def relatorio(linhas: list[dict]) -> str:
     for ano, nh in pre.items():
         mi = calc.get(f"SA2 prenatal 7+ {ano} denominador N")
         if mi is not None:
-            L += ["", f"**Pré-natal, 7+ consultas, {ano}, mães negras.** O denominador independente tem {int(mi):_} "
-                  f"nascidos vivos e o do Hub, {int(nh):_} ({int(mi) - int(nh):+d}); o de mães brancas é igual. A "
-                  "proporção fica dentro da tolerância, mas a diferença bruta, que é menor, passa de 1e-6. Sem registro "
-                  "atípico no lado independente (código de município, data e raça com formato normal). Causa não "
-                  "estabelecida: achar o registro exige comparar com o extrato do Hub (`parquet_f6`), o que pelo §6 do "
-                  "desenho depende de ok. O texto do README é o mesmo.".replace("_", ".")]
+            ign = calc.get(f"SA2 prenatal 7+ {ano} denominador N com idade da mae ignorada")
+            b2 = calc.get(f"SA2 prenatal 7+ {ano} bruta (B-N) (2a leitura posterior: idade da mae conhecida)")
+            hb = next(float(x["hub"]) for x in linhas if x["item"] == f"7+ consultas {ano}, diferença bruta (p.p.)")
+            L += ["", f"**Pré-natal, 7+ consultas, {ano}, mães negras.** O denominador independente tem {milhar(mi)} "
+                  f"nascidos vivos e o do Hub, {milhar(nh)} ({int(mi) - int(nh):+d}); o de mães brancas é igual. Os "
+                  "extratos são iguais linha a linha (o `parquet_f6` do Hub, lido com ok do Felipe, e o DBF lido aqui, "
+                  "nos campos de data, município, raça, consultas, mês de início e idade da mãe). A diferença está no "
+                  f"universo: {int(ign)} mãe(s) negra(s) com idade ignorada (`IDADEMAE` 99), que o Hub tira da bruta "
+                  "e das proporções, como na padronização, e a leitura 7 deixou dentro. A §13 da SA2 tira o 99 da "
+                  "padronização, mas não diz o universo da bruta. Só com mães de idade conhecida, como 2ª leitura "
+                  f"acrescentada depois da comparação: {texto(float(b2), 6)} (Hub {texto(hb, 6)}). O texto do README "
+                  "é o mesmo."]
     L += ["", "## O que isto não confere", "",
           "- Os números das fichas que não estão no README (EPs não citados, séries, sensibilidades), como no §7 do desenho.",
           "- A reprodução é independente de código, não de pessoa: quem escreveu este cálculo também executou a Fase 6.",

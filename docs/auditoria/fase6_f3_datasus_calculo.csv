@@ -194,6 +194,10 @@ info,SA1 por UF publicaveis Sul+Sudeste / Nordeste,6 / 9
 ponto,SA2 prenatal 7+ 2015 p_N,60.4568249766877
 ponto,SA2 prenatal 7+ 2015 p_B,78.25423247447893
 ponto,SA2 prenatal 7+ 2015 bruta (B-N),17.797407497791227
+info,SA2 prenatal 7+ 2015 p_N (2a leitura posterior: idade da mae conhecida),60.45690246889606
+info,SA2 prenatal 7+ 2015 bruta (B-N) (2a leitura posterior: idade da mae conhecida),17.797330005582864
+info,SA2 prenatal 7+ 2015 denominador N com idade da mae ignorada,2
+info,SA2 prenatal 7+ 2015 denominador B com idade da mae ignorada,0
 info,SA2 prenatal 7+ 2015 denominador N,1560335
 info,SA2 prenatal 7+ 2015 numerador N,943329
 info,SA2 prenatal 7+ 2015 denominador B,1014064
@@ -201,6 +205,10 @@ info,SA2 prenatal 7+ 2015 numerador B,793548
 ponto,SA2 prenatal 1tri 2015 p_N,73.81921372741002
 ponto,SA2 prenatal 1tri 2015 p_B,84.97997161426468
 ponto,SA2 prenatal 1tri 2015 bruta (B-N),11.160757886854668
+info,SA2 prenatal 1tri 2015 p_N (2a leitura posterior: idade da mae conhecida),73.81931173011398
+info,SA2 prenatal 1tri 2015 bruta (B-N) (2a leitura posterior: idade da mae conhecida),11.160659884150704
+info,SA2 prenatal 1tri 2015 denominador N com idade da mae ignorada,2
+info,SA2 prenatal 1tri 2015 denominador B com idade da mae ignorada,0
 info,SA2 prenatal 1tri 2015 denominador N,1506475
 info,SA2 prenatal 1tri 2015 numerador N,1112068
 info,SA2 prenatal 1tri 2015 denominador B,991343
@@ -208,6 +216,10 @@ info,SA2 prenatal 1tri 2015 numerador B,842443
 ponto,SA2 prenatal 7+ 2024 p_N,76.62625006114904
 ponto,SA2 prenatal 7+ 2024 p_B,84.96803331876973
 ponto,SA2 prenatal 7+ 2024 bruta (B-N),8.34178325762069
+info,SA2 prenatal 7+ 2024 p_N (2a leitura posterior: idade da mae conhecida),76.62623372648119
+info,SA2 prenatal 7+ 2024 bruta (B-N) (2a leitura posterior: idade da mae conhecida),8.341799592288538
+info,SA2 prenatal 7+ 2024 denominador N com idade da mae ignorada,1
+info,SA2 prenatal 7+ 2024 denominador B com idade da mae ignorada,0
 info,SA2 prenatal 7+ 2024 denominador N,1430930
 info,SA2 prenatal 7+ 2024 numerador N,1096468
 info,SA2 prenatal 7+ 2024 denominador B,773618
@@ -217,6 +229,10 @@ info,SA2 prenatal 7+ 2024 estratos fora,0
 ponto,SA2 prenatal 1tri 2024 p_N,83.4404249972671
 ponto,SA2 prenatal 1tri 2024 p_B,89.47412277846495
 ponto,SA2 prenatal 1tri 2024 bruta (B-N),6.033697781197844
+info,SA2 prenatal 1tri 2024 p_N (2a leitura posterior: idade da mae conhecida),83.44041324255853
+info,SA2 prenatal 1tri 2024 bruta (B-N) (2a leitura posterior: idade da mae conhecida),6.033709535906411
+info,SA2 prenatal 1tri 2024 denominador N com idade da mae ignorada,1
+info,SA2 prenatal 1tri 2024 denominador B com idade da mae ignorada,0
 info,SA2 prenatal 1tri 2024 denominador N,1408762
 info,SA2 prenatal 1tri 2024 numerador N,1175477
 info,SA2 prenatal 1tri 2024 denominador B,768050

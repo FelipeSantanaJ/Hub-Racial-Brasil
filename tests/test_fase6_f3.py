@@ -34,6 +34,7 @@ def test_bloco1_texto_do_readme_igual_e_divergencias_conhecidas():
     assert fora <= {"peso da intenção indeterminada 2022 (%)", "7+ consultas 2024, diferença bruta (p.p.)",
                     "7+ consultas 2015, diferença bruta (p.p.)"}, fora
     assert all(x["veredito"] == "reproduz" for x in linhas if x["tolerancia"] == "igual")   # regras
+    assert all(x["veredito"] == "reproduz" for x in linhas if x["alvo"] == "diag")   # 2ªs leituras: causa achada
 
 
 def test_bloco1_cobre_todos_os_numeros_das_linhas():

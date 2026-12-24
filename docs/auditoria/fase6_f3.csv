@@ -37,3 +37,6 @@ A10,VI1,"Y35 2022–24: taxa anual por 100 mil, Negra",L199,1.7470120562904068,1
 A10,VI1,"Y35 2022–24: taxa anual por 100 mil, Branca",L199,0.5331789729906623,0.5331789729906623,0,rel ≤ 1e-06,reproduz,"0,53","0,53",igual
 A10,VI1,Y35 2022–24: razão bruta,L200,3.2765959364286537,3.276595936428653,1.36e-16,rel ≤ 1e-06,reproduz,"3,3","3,3",igual
 A11,VI2,"% sem escolaridade, homicídios 15–29, 2022–24",L203,13.667931778453204,13.667931778453204,0,rel ≤ 1e-06,reproduz,14,14,igual
+diag,VI1,"peso da indeterminada, universo das taxas (2ª leitura posterior)",,24.89759806009765,24.89759806009765,0,rel ≤ 1e-06,reproduz,,,
+diag,SA2,"7+ consultas 2024, bruta, mães com idade conhecida (2ª leitura posterior)",,8.34179959228854,8.341799592288538,2.13e-16,rel ≤ 1e-06,reproduz,,,
+diag,SA2,"7+ consultas 2015, bruta, mães com idade conhecida (2ª leitura posterior)",,17.79733000558285,17.797330005582864,7.98e-16,rel ≤ 1e-06,reproduz,,,

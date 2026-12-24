@@ -307,6 +307,17 @@ def calcular(raiz: Path, rede: bool) -> list[tuple[str, str, object]]:
             put("ponto", f"SA2 prenatal {ind} {ano} p_N", pN)
             put("ponto", f"SA2 prenatal {ind} {ano} p_B", pB)
             put("ponto", f"SA2 prenatal {ind} {ano} bruta (B-N)", pB - pN)
+            # 2ª leitura, acrescentada DEPOIS da comparação (24/12/2026): só mães com idade conhecida (o universo da
+            # padronização; IDADEMAE 99 ou nulo fora). A leitura 7 (todas as mães) continua sendo a principal.
+            k = n["faixa_mae"].notna()
+            q2 = lambda mk: 100 * (num & den & mk & k).sum() / (den & mk & k).sum()
+            p2N, p2B = q2(n["mae"].isin(["2", "4"])), q2(n["mae"] == "1")
+            put("info", f"SA2 prenatal {ind} {ano} p_N (2a leitura posterior: idade da mae conhecida)", p2N)
+            put("info", f"SA2 prenatal {ind} {ano} bruta (B-N) (2a leitura posterior: idade da mae conhecida)", p2B - p2N)
+            put("info", f"SA2 prenatal {ind} {ano} denominador N com idade da mae ignorada",
+                int((den & n["mae"].isin(["2", "4"]) & ~k).sum()))
+            put("info", f"SA2 prenatal {ind} {ano} denominador B com idade da mae ignorada",
+                int((den & (n["mae"] == "1") & ~k).sum()))
             for g, mk in (("N", n["mae"].isin(["2", "4"])), ("B", n["mae"] == "1")):
                 put("info", f"SA2 prenatal {ind} {ano} denominador {g}", int((den & mk).sum()))
                 put("info", f"SA2 prenatal {ind} {ano} numerador {g}", int((num & den & mk).sum()))
