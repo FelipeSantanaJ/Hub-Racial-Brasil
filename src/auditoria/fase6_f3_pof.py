@@ -54,6 +54,14 @@ def manifesto(raiz: Path) -> dict[str, str]:
     return {a: s for a, s in re.findall(r"\| externos/pof_2017_18/(\S+?\.zip) \|.*?`([0-9a-f]{64})`", m)}
 
 
+def inteiro(c) -> int | None:
+    """Célula numérica do dicionário, gravada como número ou como texto ("12", "12.0")."""
+    try:
+        return int(float(str(c).strip().replace(",", ".")))
+    except ValueError:
+        return None
+
+
 def dicionario(xls: bytes) -> dict[str, dict[str, tuple[int, int, int]]]:
     """{arquivo: {variável: (início 0-based, tamanho, decimais)}} das abas do dicionário do IBGE."""
     wb = xlrd.open_workbook(file_contents=xls)
@@ -78,10 +86,11 @@ def dicionario(xls: bytes) -> dict[str, dict[str, tuple[int, int, int]]]:
         for r in range(r0 + 1, sh.nrows):
             v = sh.row_values(r)
             cod = str(v[ic]).strip().upper()
-            if not cod or not isinstance(v[ip], float) or not isinstance(v[it], float):
+            pi, ta = inteiro(v[ip]), inteiro(v[it])
+            if not cod or pi is None or ta is None:
                 continue
-            dec = int(v[idd]) if idd is not None and isinstance(v[idd], float) else 0
-            lay[cod] = (int(v[ip]) - 1, int(v[it]), dec)
+            dec = (inteiro(v[idd]) or 0) if idd is not None else 0
+            lay[cod] = (pi - 1, ta, dec)
         out[arq] = lay
     return out
 
