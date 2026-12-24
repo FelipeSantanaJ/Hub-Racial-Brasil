@@ -196,6 +196,11 @@ ETAPAS: tuple[Etapa, ...] = (
           "baixar antes os 8 zips, o dicionário e os deflatores para data/raw/faseC_pnadc)", sem_m=True),
         P("auditoria.revisao5_faseC_comparar", (), (), "revisão 5, Fase C: compara com o Hub "
           "(docs/auditoria/revisao5_faseC.md)"),
+        P("auditoria.fase6_f3_dbc", (), ("venv_datasus",), "fase 6, F3, bloco 1: confere SHA-256 e descomprime os "
+          ".dbc (só pyreaddbc)", sem_m=True),
+        P("auditoria.fase6_f3_datasus", (), (), "fase 6, F3, bloco 1: segundo cálculo (DBF próprio, SIDRA 9606 pela "
+          "API; sem src)", sem_m=True),
+        P("auditoria.fase6_f3_comparar", (), (), "fase 6, F3: compara com o Hub (docs/auditoria/fase6_f3.md)"),
     )),
     Etapa(9, "IR1 — PNADC × IRPF (topo corrigido)", (
         P("ingestion.receita_irpf", (), ("curl",), "planilhas de centis e Grandes Números, AC 2017–2024"),
