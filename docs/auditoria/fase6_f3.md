@@ -2,15 +2,16 @@
 
 <!-- Gerado por `python -m src.auditoria.fase6_f3_comparar`; não editar à mão. -->
 
-Desenho, regras de independência, tolerâncias e leituras fixadas antes de rodar: [fase6_f3_desenho.md](fase6_f3_desenho.md) (§2, §5 e §10). Blocos feitos até aqui: 1 e 1b (DATASUS e população); 2 (Censo 2022); 4 (PNS 2019); 5 (POF 2017–18). O bloco 3 (PNADC Visita 1) ainda não foi feito.
+Desenho, regras de independência, tolerâncias e leituras fixadas antes de rodar: [fase6_f3_desenho.md](fase6_f3_desenho.md) (§2, §5 e §10). Blocos feitos até aqui: 1 e 1b (DATASUS e população); 2 (Censo 2022); 3 (PNADC Visita 1); 4 (PNS 2019); 5 (POF 2017–18). Todos os blocos do desenho foram feitos.
 
 ## Resumo
 
 - Bloco 1: **35 de 38** itens dentro da tolerância; o texto do README sai igual em **35 de 35** números. Os 3 de fora têm causa achada: as fichas não fixam o universo (seção Divergências); nas segundas leituras, acrescentadas depois da comparação, 3 de 3 reproduzem.
 - Bloco 2: **26 de 26** itens dentro da tolerância; o texto do README sai igual em **19 de 19** números, sem segunda leitura.
+- Bloco 3: **13 de 13** itens dentro da tolerância; o texto do README sai igual em **3 de 3** números, sem segunda leitura.
 - Bloco 4: **33 de 33** itens dentro da tolerância; o texto do README sai igual em **7 de 7** números, sem segunda leitura.
 - Bloco 5: **22 de 22** itens dentro da tolerância; o texto do README sai igual em **2 de 2** números, sem segunda leitura.
-- Cobertura das 37 linhas do README dos estudos SA0, VI0, SA1, SA2, VI1, VI2, HB0, HB2, SA3 e HB3: 80 números; 63 conferidos aqui, 16 constantes do texto (15, 29, 1, 2, 7, 12, 18, 95, 100; leitura 11 do bloco 1, leitura 1 do bloco 2, leitura 8 do bloco 4 e leitura 11 do bloco 5; o 7 entrou depois da 1ª rodada do bloco 1) e 1 do HB0 na PNADC, que fica no bloco 3. Nenhum número sem destino.
+- Cobertura das 39 linhas do README dos estudos SA0, VI0, SA1, SA2, VI1, VI2, HB0, HB1, HB2, SA3 e HB3: 83 números; 66 conferidos aqui, 17 constantes do texto (15, 29, 1, 2, 7, 12, 18, 95, 100; leitura 11 do bloco 1, leitura 1 do bloco 2, leitura 5 do bloco 3, leitura 8 do bloco 4 e leitura 11 do bloco 5; o 7 entrou depois da 1ª rodada do bloco 1). Nenhum número sem destino.
 - Nenhum resultado do Hub foi mudado.
 
 ## Entrada
@@ -22,6 +23,7 @@ Desenho, regras de independência, tolerâncias e leituras fixadas antes de roda
 - VI2 por escolaridade: óbitos do SIM 15–29 (2022–2024) gravados pelo script do bloco 1 (63.499, igual ao `obitos_validos_cor_conhecida` da VI2) e população do Censo por escolaridade; IC pela variância de Poisson dos óbitos mais um bootstrap de Poisson por domicílio, 200 réplicas, semente própria (leitura 8); por isso o IC é comparado com a tolerância analítica.
 - PNS 2019: zip dos microdados e do dicionário com SHA-256 igual ao MANIFEST: sim; posições do `input_PNS_2019.sas` lidas por código próprio (`fase6_f3_pns.py`); 293.726 linhas; válidas: A1 88.531, A2 e A3 207.845 (iguais às da §10 da SA3); nenhum estrato de UPA única. A saída da regra é comparada como código (1 persiste, 2 acompanha a composição, 3 sem diferença bruta, 4 indeterminado).
 - POF 2017–18: zips de dados, documentação e programas de leitura com SHA-256 igual ao MANIFEST: sim; posições dos `.txt` lidas do dicionário do IBGE (não do código da H3.4, como faz a §13 da HB3; programa SAS no zip de leitura: nenhum (posições só do dicionário)); 57.920 domicílios, 112 com mais de uma UC, 301 com referência Amarela, brancos / negros na população principal 15310 / 23794 (iguais aos da §10 da HB3). 1 estrato de UPA única entra com contribuição zero na variância (leitura 13, decidida pelo Felipe depois da parada da leitura 9 e antes de abrir os alvos). A saída da regra é comparada como código (1 a maior parte acompanha as condições e a localização, 2 fica entre domicílios de condições iguais, 3 indeterminado).
+- PNADC Visita 1: os 8 zips baixados de novo do FTP do IBGE em 24/12/2026, com nome, tamanho e SHA-256 em `fase6_f3_visita1_downloads.csv` (o MANIFEST não tem SHA desses dados); layout pelo `input_*.txt` do IBGE do ano (item 8 da §10.5); linhas iguais às da extração do Hub nos 8 anos: sim. Versões: 2016–2019 e 2022–2023 `20250822`, 2024 `20251119`, 2025 `20260923`; a extração do Hub de 2025 usou o input `20260508` (§13 da HB1), então 2025 é outra versão da fonte (§5) e fica marcada aqui: os números de 2025 saem iguais mesmo assim. Esgoto 2025: pessoas fora do universo (vazio com banheiro ou sanitário) 0; estratos de UPA única 6, com contribuição zero (leitura 6).
 
 ## Itens
 
@@ -124,6 +126,19 @@ Desenho, regras de independência, tolerâncias e leituras fixadas antes de roda
 | 4 | A5 | SA3 | A3 EMD (p.p.) |  | 1,556519 | 1,556519 | 2.43e-15 | rel ≤ 0.001 | reproduz |  |  |
 | 4 | A5 | SA3 | A3 q (BH, 3) |  | 0,000000 | 0,000000 | 7.22e-15 | rel ≤ 0.001 | reproduz |  |  |
 | 4 | A5 | SA3 | A3 saída da regra |  | 1,000000 | 1,000000 | 0 | igual | reproduz |  |  |
+| 3 | A6 | HB0 | PNADC 2016: % de pessoas com cor ignorada, Brasil |  | 0,006224 | 0,006224 | 1.14e-14 | rel ≤ 1e-06 | reproduz |  |  |
+| 3 | A6 | HB0 | PNADC 2017: % de pessoas com cor ignorada, Brasil |  | 0,009648 | 0,009648 | 0 | rel ≤ 1e-06 | reproduz |  |  |
+| 3 | A6 | HB0 | PNADC 2018: % de pessoas com cor ignorada, Brasil |  | 0,015837 | 0,015837 | 5.26e-15 | rel ≤ 1e-06 | reproduz |  |  |
+| 3 | A6 | HB0 | PNADC 2019: % de pessoas com cor ignorada, Brasil |  | 0,011883 | 0,011883 | 8.03e-15 | rel ≤ 1e-06 | reproduz |  |  |
+| 3 | A6 | HB0 | PNADC 2022: % de pessoas com cor ignorada, Brasil |  | 0,038896 | 0,038896 | 1.25e-15 | rel ≤ 1e-06 | reproduz |  |  |
+| 3 | A6 | HB0 | PNADC 2023: % de pessoas com cor ignorada, Brasil |  | 0,031939 | 0,031939 | 1.52e-15 | rel ≤ 1e-06 | reproduz |  |  |
+| 3 | A6 | HB0 | PNADC 2024: % de pessoas com cor ignorada, Brasil |  | 0,020667 | 0,020667 | 1.34e-15 | rel ≤ 1e-06 | reproduz |  |  |
+| 3 | A6 | HB0 | PNADC 2025: % de pessoas com cor ignorada, Brasil |  | 0,014755 | 0,014755 | 5.88e-15 | rel ≤ 1e-06 | reproduz |  |  |
+| 3 | A6 | HB0 | PNADC: máximo nacional dos 8 anos (%) | L170 | 0,038896 | 0,038896 | 1.25e-15 | rel ≤ 1e-06 | reproduz | 0,05 | igual |
+| 3 | A7 | HB1 | esgoto adequado 2025, pessoas negras (%) | L185 | 63,391907 | 63,391907 | 0 | rel ≤ 1e-06 | reproduz | 63 | igual |
+| 3 | A7 | HB1 | esgoto adequado 2025, pessoas brancas (%) | L185 | 77,399253 | 77,399253 | 0 | rel ≤ 1e-06 | reproduz | 77 | igual |
+| 3 | A7 | HB1 | esgoto adequado 2025, hiato Negra − Branca (p.p.) |  | -14,007346 | -14,007346 | 1.39e-15 | rel ≤ 1e-06 | reproduz |  |  |
+| 3 | A7 | HB1 | EP do hiato (p.p.) |  | 0,391996 | 0,391971 | 6.51e-05 | rel ≤ 0.001 | reproduz |  |  |
 | 5 | A9 | HB3 | aluguel estimado médio, branca (R$ jan/2018) |  | 997,892422 | 997,892422 | 0 | rel ≤ 1e-06 | reproduz |  |  |
 | 5 | A9 | HB3 | aluguel estimado médio, negra (R$ jan/2018) |  | 544,656126 | 544,656126 | 0 | rel ≤ 1e-06 | reproduz |  |  |
 | 5 | A9 | HB3 | PPML: média prevista dos negros com β dos brancos (m_c) |  | 670,748875 | 670,748875 | 5.08e-16 | rel ≤ 1e-06 | reproduz |  |  |
@@ -168,4 +183,4 @@ Valores na unidade do cálculo independente (proporções em %, razões como raz
 
 - Os números das fichas que não estão no README (EPs não citados, séries, sensibilidades), como no §7 do desenho.
 - A reprodução é independente de código, não de pessoa: quem escreveu este cálculo também executou a Fase 6.
-- O bloco 3. A frase do README sobre reprodução independente só muda com aprovação, depois de todos.
+- A frase do README sobre reprodução independente só muda com aprovação.

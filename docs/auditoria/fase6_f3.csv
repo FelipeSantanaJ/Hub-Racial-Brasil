@@ -96,6 +96,19 @@ bloco,alvo,estudo,item,linha,hub,independente,diferenca,tolerancia,veredito,read
 4,A5,SA3,A3 EMD (p.p.),,1.55651915305036,1.5565191530503637,2.43e-15,rel ≤ 0.001,reproduz,,,
 4,A5,SA3,"A3 q (BH, 3)",,4.4457505660910975e-182,4.4457505660910654e-182,7.22e-15,rel ≤ 0.001,reproduz,,,
 4,A5,SA3,A3 saída da regra,,1.0,1.0,0,igual,reproduz,,,
+3,A6,HB0,"PNADC 2016: % de pessoas com cor ignorada, Brasil",,0.0062243472048992,0.006224347204899271,1.14e-14,rel ≤ 1e-06,reproduz,,,
+3,A6,HB0,"PNADC 2017: % de pessoas com cor ignorada, Brasil",,0.0096478046643378,0.0096478046643378,0,rel ≤ 1e-06,reproduz,,,
+3,A6,HB0,"PNADC 2018: % de pessoas com cor ignorada, Brasil",,0.0158365791369841,0.015836579136984184,5.26e-15,rel ≤ 1e-06,reproduz,,,
+3,A6,HB0,"PNADC 2019: % de pessoas com cor ignorada, Brasil",,0.0118834600390723,0.011883460039072395,8.03e-15,rel ≤ 1e-06,reproduz,,,
+3,A6,HB0,"PNADC 2022: % de pessoas com cor ignorada, Brasil",,0.0388963590756447,0.038896359075644746,1.25e-15,rel ≤ 1e-06,reproduz,,,
+3,A6,HB0,"PNADC 2023: % de pessoas com cor ignorada, Brasil",,0.0319386614143406,0.031938661414340645,1.52e-15,rel ≤ 1e-06,reproduz,,,
+3,A6,HB0,"PNADC 2024: % de pessoas com cor ignorada, Brasil",,0.0206667993790919,0.020666799379091928,1.34e-15,rel ≤ 1e-06,reproduz,,,
+3,A6,HB0,"PNADC 2025: % de pessoas com cor ignorada, Brasil",,0.0147551362680028,0.014755136268002888,5.88e-15,rel ≤ 1e-06,reproduz,,,
+3,A6,HB0,PNADC: máximo nacional dos 8 anos (%),L170,0.0388963590756447,0.038896359075644746,1.25e-15,rel ≤ 1e-06,reproduz,"0,05","0,05",igual
+3,A7,HB1,"esgoto adequado 2025, pessoas negras (%)",L185,63.391907466094835,63.391907466094835,0,rel ≤ 1e-06,reproduz,63,63,igual
+3,A7,HB1,"esgoto adequado 2025, pessoas brancas (%)",L185,77.3992534862303,77.3992534862303,0,rel ≤ 1e-06,reproduz,77,77,igual
+3,A7,HB1,"esgoto adequado 2025, hiato Negra − Branca (p.p.)",,-14.007346020135438,-14.007346020135458,1.39e-15,rel ≤ 1e-06,reproduz,,,
+3,A7,HB1,EP do hiato (p.p.),,0.39199600254215,0.3919705030529155,6.51e-05,rel ≤ 0.001,reproduz,,,
 5,A9,HB3,"aluguel estimado médio, branca (R$ jan/2018)",,997.8924221375038,997.8924221375038,0,rel ≤ 1e-06,reproduz,,,
 5,A9,HB3,"aluguel estimado médio, negra (R$ jan/2018)",,544.6561261462714,544.6561261462714,0,rel ≤ 1e-06,reproduz,,,
 5,A9,HB3,PPML: média prevista dos negros com β dos brancos (m_c),,670.7488754791456,670.7488754791459,5.08e-16,rel ≤ 1e-06,reproduz,,,

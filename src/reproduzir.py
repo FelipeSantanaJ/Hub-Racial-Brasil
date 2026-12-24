@@ -206,6 +206,10 @@ ETAPAS: tuple[Etapa, ...] = (
           "input .sas, linearização própria; sem src)", sem_m=True),
         P("auditoria.fase6_f3_pof", (), (), "fase 6, F3, bloco 5: segundo cálculo da HB3 (POF 2017-18; posições do "
           "dicionário do IBGE, PPML e OLS próprios; sem src)", sem_m=True),
+        P("auditoria.fase6_f3_visita1_baixar", (), ("curl",), "fase 6, F3, bloco 3: baixa os 8 zips da PNADC Visita 1 "
+          "(~1,4 GiB) e grava nome, tamanho e SHA-256", sem_m=True),
+        P("auditoria.fase6_f3_visita1", (), (), "fase 6, F3, bloco 3: segundo cálculo da HB0 (PNADC) e da HB1 (esgoto "
+          "2025); sem src", sem_m=True),
         P("auditoria.fase6_f3_comparar", (), (), "fase 6, F3: compara com o Hub (docs/auditoria/fase6_f3.md)"),
     )),
     Etapa(9, "IR1 — PNADC × IRPF (topo corrigido)", (

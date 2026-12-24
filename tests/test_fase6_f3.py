@@ -1,6 +1,6 @@
 """Fase 6, F3 (validação independente da seção Saúde, moradia e violência): relatório em dia e regras do desenho.
 
-O cálculo precisa dos `.dbc` do DATASUS, da API do SIDRA e dos zips do Censo 2022, da PNS 2019 e da POF 2017-18 (fora do CI); o teste confere o comparador e o relatório
+O cálculo precisa dos `.dbc` do DATASUS, da API do SIDRA e dos zips do Censo 2022, da PNS 2019, da POF 2017-18 e da Visita 1 da PNADC (fora do CI); o teste confere o comparador e o relatório
 versionados contra o CSV do cálculo, sem rodá-lo.
 """
 import ast
@@ -11,7 +11,8 @@ from src.auditoria import fase6_f3_comparar as C
 
 RAIZ = Path(__file__).resolve().parents[1]
 SCRIPTS = ["src/auditoria/fase6_f3_dbc.py", "src/auditoria/fase6_f3_datasus.py", "src/auditoria/fase6_f3_censo.py",
-           "src/auditoria/fase6_f3_pns.py", "src/auditoria/fase6_f3_pof.py"]
+           "src/auditoria/fase6_f3_pns.py", "src/auditoria/fase6_f3_pof.py",
+           "src/auditoria/fase6_f3_visita1.py", "src/auditoria/fase6_f3_visita1_baixar.py"]
 
 
 def test_relatorio_em_dia():
@@ -91,3 +92,21 @@ def test_bloco5_reproduz_e_entrada_conferida():
     assert calc["POF populacao B / N"] == "15310 / 23794"
     # leitura 13 (decisão do Felipe depois da parada): 1 estrato de UPA única com contribuição zero
     assert calc["POF estratos de UPA unica (contribuicao zero, leitura 13)"] == "1"
+
+
+def test_bloco3_reproduz_e_entrada_conferida():
+    linhas = list(csv.DictReader(open(C.SAIDA_CSV, encoding="utf-8")))
+    b3 = [x for x in linhas if x["bloco"] == "3"]
+    assert {x["estudo"] for x in b3} == {"HB0", "HB1"}
+    assert all(x["veredito"] == "reproduz" for x in b3)
+    assert sum(x["texto"] == "igual" for x in b3) == 3
+    calc = C._calc("visita1")
+    assert all(calc[f"visita1 {a} linhas = _resumo_extracao do Hub"] == "1" for a in C.ANOS_V1)
+    reg = list(csv.DictReader(open(RAIZ / "docs/auditoria/fase6_f3_visita1_downloads.csv", encoding="utf-8")))
+    assert sorted(int(r["ano"]) for r in reg if r["arquivo"].endswith(".zip")) == list(C.ANOS_V1)
+    assert all(len(r["sha256"]) == 64 for r in reg)
+
+
+def test_cobertura_completa_sem_outro_bloco():
+    cob = C.cobertura(C.comparar())
+    assert cob["outro_bloco"] == 0 and cob["faltam"] == []
