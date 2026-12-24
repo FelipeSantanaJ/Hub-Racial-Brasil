@@ -188,6 +188,12 @@ ETAPAS: tuple[Etapa, ...] = (
         P("auditoria.revisao5_validacao", (), (), "revisão 5, item 8: cálculo independente (sem src, sem DuckDB)",
           sem_m=True),
         P("auditoria.revisao5_comparar", (), (), "revisão 5, item 8: compara com o Hub (docs/auditoria/revisao5_item8.md)"),
+        P("auditoria.revisao5_faseC_g1", (), (), "revisão 5, Fase C: G1 refeito dos zips do INEP (sem src; ~10 min)",
+          sem_m=True),
+        P("auditoria.revisao5_faseC_g1", ("--diag-y2",), (), "revisão 5, Fase C: diagnóstico da divergência do Y2",
+          sem_m=True),
+        P("auditoria.revisao5_faseC_comparar", (), (), "revisão 5, Fase C: compara com o Hub "
+          "(docs/auditoria/revisao5_faseC.md)"),
     )),
     Etapa(9, "IR1 — PNADC × IRPF (topo corrigido)", (
         P("ingestion.receita_irpf", (), ("curl",), "planilhas de centis e Grandes Números, AC 2017–2024"),
