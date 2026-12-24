@@ -191,3 +191,35 @@ Leituras do G1 que a ficha não fixa, decididas aqui, antes de ver qualquer resu
 11. EMD = (z₀,₉₇₅ + z₀,₈₀) × EP usado de θ_pre na janela 2016–2019.
 12. Séries por grupo e ano (G1-2): média ponderada pelo peso fixo de 2012 (leitura principal) e razão de somas
     (segunda leitura, fixada agora). As duas são comparadas.
+
+### 10.1 G1: resultado e causa do Y2 (24/12/2026)
+
+Com ok do Felipe ("confirmo ambos", 24/12/2026), li o trecho do Hub que monta o Y2 depois de registrar a divergência.
+Causas: regra de ≥ 30 informados que a ficha não escreve, e δ_2009 do Y2 (não estimável) tratado como 0 no segundo
+cálculo (defeito meu, corrigido). Detalhe em [revisao5_faseC.md](revisao5_faseC.md).
+
+### 10.2 EF7: leituras fixadas antes de rodar (24/12/2026)
+
+Entrada pela opção A: os 8 zips (2016T1–T4; 2025T3–2026T2), `Dicionario_e_input_20221031.zip` e `Deflatores.zip`
+baixados do FTP do IBGE em 24/12/2026 para `data/raw/faseC_pnadc/` (fora do git). Os nomes batem com
+`data/raw/pnadc_zips.csv`; o SHA-256 é conferido pelo script onde o CSV tem um. O layout de largura fixa vem do
+`input_PNADC_trimestral.txt` desse zip; o script confere ano, trimestre e tamanho da linha.
+
+13. **Correção da seção 4.3, item 3 (vale a ficha).** O elo k troca a probabilidade de passar do nó k **e** a
+    distribuição dentro do trecho que para no nó k: τ1 junto com a divisão 1 × 2 de `VD3004` entre quem não tem o
+    fundamental completo; τ2 junto com 3 × 4; τ3 e τ4 não têm divisão. Assim o C4 é a distribuição completa dos
+    brancos, como a §3 da ficha define. A frase anterior ("os níveis abaixo do fundamental completo ficam com a
+    distribuição dos negros até o C4") contradiz a ficha e não é usada.
+14. **Deflator:** coluna `Habitual` do `deflator_PNADC_2026_trimestral_070809.xls`; trimestre 1 = "01-02-03", …,
+    4 = "10-11-12"; renda real = `VD4016` × Hab(ano, trimestre, UF) ÷ Hab(2026, 2, UF). Vale para as duas janelas.
+15. **Rao–Wu:** a UPA é a unidade nos 4 trimestres da janela (mesmo código, mesma UPA); estrato = `Estrato`;
+    m_h = n_h − 1; peso da réplica = `V1028` × n_h ÷ (n_h − 1) × vezes sorteada; 200 réplicas, semente 20261224;
+    EP = desvio-padrão das réplicas; IC = ponto ± 1,96 × EP (percentil ao lado). Os pesos DFL são reestimados em cada
+    réplica. Elo identificado: IC da diferença entre o maior e o segundo exclui 0.
+16. **Hiato por nível:** PPML = 100 × (M_B ÷ M_N − 1); log = média de ln(renda) dos brancos − dos negros; mesmos
+    pesos; renda real.
+17. **Quantis:** quantil ponderado pela inversa da distribuição acumulada (menor renda com peso acumulado ≥ p);
+    razão = 100 × (Q_B ÷ Q_N − 1).
+18. **Sobrequalificação (D2.4):** entre os de superior completo em P1, % com `VD4011` de 04 a 09, por raça.
+19. **Faixa × nível sem negros e com brancos:** não dá para reponderar; a massa dos brancos ali fica fora do suporte,
+    é registrada e a faixa é renormalizada nos níveis com negros.
