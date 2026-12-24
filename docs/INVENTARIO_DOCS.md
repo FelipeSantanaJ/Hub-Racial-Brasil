@@ -24,7 +24,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/ANALISE_CAUSAL_COTAS.md` | 3 | `did_cotas_servico_publico_heterogeneidade` | 2026-10-13 14:15 | 2026-12-22 19:12 | sim | sim | teste | sim | não | não |
 | `docs/ANALISE_FASE1.md` | 6 | `desalento_subutilizacao` | 2026-11-21 22:18 | 2026-12-22 16:23 | sim | sim | teste | sim | não | não |
 | `docs/ANALISE_RACA_GENERO.md` | 16 | `hiato_regional_pretaparda` | 2026-11-14 20:24 | 2026-12-22 16:23 | sim | sim | não | sim | não | não |
-| `docs/DESVIOS.md` | 5 | `extremos_composicao_racial` | 2026-11-25 13:51 | 2026-12-24 03:50 | sim | sim | não | sim | não | não |
+| `docs/DESVIOS.md` | 5 | `extremos_composicao_racial` | 2026-11-25 13:51 | 2026-12-24 08:24 | sim | sim | não | sim | não | não |
 | `docs/LIMITACOES_E_METODOLOGIA.md` | 33 | `quartis_multi_racial` | 2026-11-25 14:08 | 2026-12-22 19:12 | sim | sim | teste | sim | 2 de 33 | não |
 | `docs/PLANO.md` | 18 | `faixas_salario_minimo` | 2026-11-21 23:00 | 2026-12-22 19:12 | sim | sim | teste | não | 1 de 18 | não |
 | `docs/PLANO_DE_ANALISE.md` | 1 | `decomposicao_raca_genero` | 2026-11-02 13:07 | 2026-12-22 16:23 | sim | sim | não | sim | não | não |
@@ -59,7 +59,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/studies/E7/ficha.md` | 1 | `e7_escolas_segregacao` | 2026-11-02 17:11 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
 | `docs/studies/EF6/ficha.md` | 1 | `e6_superior_composicao` | 2026-12-19 16:22 | 2026-12-19 19:26 | sim | sim | não | sim | não | não |
 | `docs/studies/F/ficha.md` | 3 | `heaping_renda_faixas` | 2026-11-02 13:39 | 2026-12-23 00:58 | sim | sim | não | sim | não | não |
-| `docs/studies/G1/ficha.md` | 3 | `g1_series_grupos` | 2026-11-15 00:31 | 2026-12-19 19:26 | sim | sim | não | sim | não | não |
+| `docs/studies/G1/ficha.md` | 3 | `g1_series_grupos` | 2026-11-15 00:31 | 2026-12-24 08:24 | sim | sim | não | sim | não | não |
 | `docs/studies/H1/ficha.md` | 2 | `h1_corresidencia` | 2026-11-14 21:08 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
 | `docs/studies/H2/ficha.md` | 2 | `h2_mobilidade_quintis` | 2026-11-02 17:00 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
 | `docs/studies/H3.2/ficha.md` | 1 | `h32_pof_bens` | 2026-11-02 17:11 | 2026-12-19 23:01 | sim | sim | não | sim | não | não |
