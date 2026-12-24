@@ -168,3 +168,26 @@ aprovação. Não ajusto o código para "bater".
 4. **Leituras propostas** nas seções 3.3 e 4.3: aprovar como estão ou corrigir antes de eu rodar.
 5. **Ordem:** G1 primeiro (entrada menor, 15 zips com ~220 MB, todos com SHA-256 no MANIFEST; uma diferença no painel aparece cedo),
    depois EF7.
+
+## 10. Aprovação e leituras fixadas antes de rodar (24/12/2026)
+
+Felipe, 24/12/2026: "aprovado, pode seguir com as recomendações, começando pelo G1". Valem, portanto: EF7 pela opção A
+(baixar de novo), com reamostragem, sem as sensibilidades (a)–(d) do G1, com as leituras das seções 3.3 e 4.3 e com o
+G1 primeiro.
+
+Conferido antes de qualquer conta: os 15 zips do INEP batem com o SHA-256 do MANIFEST, e o arquivo
+`MICRODADOS_CADASTRO_CURSOS_<ano>.CSV` tem as mesmas colunas da §6 do G1 em todos os anos (latin-1, separador `;`).
+
+Leituras do G1 que a ficha não fixa, decididas aqui, antes de ver qualquer resultado:
+
+6. Denominador de Y1b, Y1c e Y3: `QT_ING`. A diferença entre `QT_ING` e a soma das 6 categorias de cor é registrada
+   na saída, sem trocar o denominador.
+7. Y1: denominador = Branca + Preta + Parda + Amarela + Indígena. Y2: `QT_ING_PROCESCPUBLICA` ÷ (pública + privada),
+   ausente se a soma for 0.
+8. Categoria da instituição: a do ano de 2012. Instituição com categoria diferente em outro ano fica e é listada.
+9. CR1 "completo": fator G/(G−1)·(n−1)/(n−k), com k contando os efeitos fixos (como a regressão com dummies).
+10. EP do bootstrap: desvio-padrão das 999 réplicas, estratificado por grupo (tratada × controle), com semente
+    20261224. O IC percentil sai ao lado. EP usado = maior entre CR1 e bootstrap. IC = θ ± 1,96 × EP.
+11. EMD = (z₀,₉₇₅ + z₀,₈₀) × EP usado de θ_pre na janela 2016–2019.
+12. Séries por grupo e ano (G1-2): média ponderada pelo peso fixo de 2012 (leitura principal) e razão de somas
+    (segunda leitura, fixada agora). As duas são comparadas.
