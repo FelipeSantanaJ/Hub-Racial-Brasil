@@ -72,9 +72,11 @@ def secao() -> str:
     b.append(_par(
         "Resultados da fase de saúde, habitação e violência (fichas SA, HB e VI), aprovada em 21/11/2026 e incluída "
         "neste texto em 24/12/2026 por decisão do autor. As frases são as aprovadas em cada ficha, copiadas por script "
-        "(`src/auditoria/readme_fase6.py`); são descritivas ou de associação, nenhuma é causal. Diferente das seções "
-        "acima, estes números ainda **não** passaram por reprodução independente: só pela verificação feita na própria "
-        "fase, com os números recalculados por outro caminho e, em parte, conferidos com o TabNet e o SIDRA."))
+        "(`src/auditoria/readme_fase6.py`); são descritivas ou de associação, nenhuma é causal. Estes números ainda "
+        "**não** passaram por reprodução independente: só pela verificação feita na própria "
+        "fase, com os números recalculados por outro caminho e, em parte, conferidos com o TabNet e o SIDRA. As tabelas "
+        "de onde saem foram refeitas a partir do microdado, iguais, na reprodução em clone limpo de dezembro (mesma "
+        "máquina, mesmo código)."))
     b.append("")
     b.append("**Qualidade do campo raça (lida antes de qualquer resultado).**")
     b.append("")

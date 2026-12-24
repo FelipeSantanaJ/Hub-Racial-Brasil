@@ -423,4 +423,4 @@ def test_secao_saude_moradia_violencia_igual_as_fichas():
     """24/12/2026: a seção da Fase 6 é copiada por script da §11 aprovada de cada ficha (SA, HB, VI)."""
     from src.auditoria import readme_fase6 as f6
     assert README == f6.aplicar(README), "rode python -m src.auditoria.readme_fase6"
-    assert "ainda **não** passaram por reprodução independente" in README
+    assert "ainda **não** passaram por reprodução independente" in " ".join(README.split())
