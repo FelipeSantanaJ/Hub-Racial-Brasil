@@ -183,4 +183,4 @@ Valores na unidade do cálculo independente (proporções em %, razões como raz
 
 - Os números das fichas que não estão no README (EPs não citados, séries, sensibilidades), como no §7 do desenho.
 - A reprodução é independente de código, não de pessoa: quem escreveu este cálculo também executou a Fase 6.
-- A frase do README sobre reprodução independente só muda com aprovação.
+- A frase do README sobre reprodução independente foi trocada com aprovação do Felipe (24/12/2026); as contagens dela saem deste CSV, por `src/auditoria/readme_fase6.py`.
