@@ -41,7 +41,8 @@ CABECALHOS = {
 RELACIONA = {"R8.4.6": ["G1"], "R8.4.7": ["G1"]}
 NOTA_F6 = ("sem conteúdo de 21/11/2026 (aprovação da Fase 6: \"nada vira conteúdo\") a 24/12/2026, quando entrou no README, "
            "seção \"Saúde, moradia e violência\" (decisão do Felipe: \"faça todos os estudos. siga suas sugestões\"); "
-           "SA0, HB0 e VI0 só como nota de método; ainda sem reprodução independente")
+           "SA0, HB0 e VI0 só como nota de método; com reprodução independente de código (F3, 24/12/2026); "
+           "sem revisor humano")
 
 
 def _fase(fid: str) -> int:

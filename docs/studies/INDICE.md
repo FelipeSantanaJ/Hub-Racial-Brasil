@@ -61,7 +61,7 @@ de publicação. Estudos entram aqui quando a ficha é criada, não quando o res
 <!-- r8f8:indice:inicio -->
 ## Rumo ao 8 (auditoria e estudos novos, 01–21/11/2026)
 
-Fichas pré-registradas no plano [`docs/rumo8/`](../rumo8/LEIA-ME.md). As `R8.*` refazem ou auditam estudos da tabela acima (coluna "Relaciona-se a"); o estado desses estudos não muda por elas — o que muda é o texto permitido, na §11 de cada ficha. EF = trilha educacional (Fase 5); SA, HB, VI = saúde, habitação e violência (Fase 6): sem conteúdo de 21/11/2026 (aprovação da Fase 6: "nada vira conteúdo") a 24/12/2026, quando entrou no README, seção "Saúde, moradia e violência" (decisão do Felipe: "faça todos os estudos. siga suas sugestões"); SA0, HB0 e VI0 só como nota de método; ainda sem reprodução independente.
+Fichas pré-registradas no plano [`docs/rumo8/`](../rumo8/LEIA-ME.md). As `R8.*` refazem ou auditam estudos da tabela acima (coluna "Relaciona-se a"); o estado desses estudos não muda por elas — o que muda é o texto permitido, na §11 de cada ficha. EF = trilha educacional (Fase 5); SA, HB, VI = saúde, habitação e violência (Fase 6): sem conteúdo de 21/11/2026 (aprovação da Fase 6: "nada vira conteúdo") a 24/12/2026, quando entrou no README, seção "Saúde, moradia e violência" (decisão do Felipe: "faça todos os estudos. siga suas sugestões"); SA0, HB0 e VI0 só como nota de método; com reprodução independente de código (F3, 24/12/2026); sem revisor humano.
 
 Gerado por `src/auditoria/r8_f8_status.py` (não editar à mão).
 
