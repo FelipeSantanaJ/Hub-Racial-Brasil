@@ -200,6 +200,8 @@ ETAPAS: tuple[Etapa, ...] = (
           ".dbc (só pyreaddbc)", sem_m=True),
         P("auditoria.fase6_f3_datasus", (), (), "fase 6, F3, bloco 1: segundo cálculo (DBF próprio, SIDRA 9606 pela "
           "API; sem src)", sem_m=True),
+        P("auditoria.fase6_f3_censo", (), (), "fase 6, F3, bloco 2: segundo cálculo do Censo 2022 (HB0, HB2, VI2 "
+          "por escolaridade; zips de microdados e agregados Parte 2; sem src)", sem_m=True),
         P("auditoria.fase6_f3_comparar", (), (), "fase 6, F3: compara com o Hub (docs/auditoria/fase6_f3.md)"),
     )),
     Etapa(9, "IR1 — PNADC × IRPF (topo corrigido)", (

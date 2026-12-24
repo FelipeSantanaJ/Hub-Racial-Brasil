@@ -1,6 +1,6 @@
 """Fase 6, F3 (validação independente da seção Saúde, moradia e violência): relatório em dia e regras do desenho.
 
-O cálculo precisa dos `.dbc` do DATASUS e da API do SIDRA (fora do CI); o teste confere o comparador e o relatório
+O cálculo precisa dos `.dbc` do DATASUS, da API do SIDRA e dos zips do Censo 2022 (fora do CI); o teste confere o comparador e o relatório
 versionados contra o CSV do cálculo, sem rodá-lo.
 """
 import ast
@@ -10,7 +10,7 @@ from pathlib import Path
 from src.auditoria import fase6_f3_comparar as C
 
 RAIZ = Path(__file__).resolve().parents[1]
-SCRIPTS = ["src/auditoria/fase6_f3_dbc.py", "src/auditoria/fase6_f3_datasus.py"]
+SCRIPTS = ["src/auditoria/fase6_f3_dbc.py", "src/auditoria/fase6_f3_datasus.py", "src/auditoria/fase6_f3_censo.py"]
 
 
 def test_relatorio_em_dia():
@@ -47,3 +47,16 @@ def test_entrada_conferida():
     for f, anos in (("sim", (2022, 2023, 2024)), ("sinasc", (2015, 2022, 2023, 2024))):
         for a in anos:
             assert calc[f"{f} {a} registros = _downloads"] == "1"
+
+
+def test_bloco2_reproduz_e_entrada_conferida():
+    linhas = list(csv.DictReader(open(C.SAIDA_CSV, encoding="utf-8")))
+    b2 = [x for x in linhas if x["bloco"] == "2"]
+    assert {x["estudo"] for x in b2} == {"HB0", "HB2", "VI2"}
+    assert all(x["veredito"] == "reproduz" for x in b2)
+    assert sum(x["texto"] == "igual" for x in b2) == 19
+    calc = C._calc("censo")
+    assert calc["censo zips de microdados com SHA-256 igual ao MANIFEST"] == "27 de 27"
+    assert calc["agregados Parte 2 SHA-256 igual ao MANIFEST"] == "1"
+    # numerador da VI2 vem do bloco 1 e tem de ser o total de óbitos válidos da VI2
+    assert C._calc("datasus")["VI2 obitos 15-29 gravados para o bloco 2"] == "63499"
