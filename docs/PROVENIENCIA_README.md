@@ -8,11 +8,11 @@ Os indicadores são **separados** e não se somam.
 | Indicador | Números | % |
 |---|---|---|
 | Números no README (fora anos e marcadores) | 409 em 195 linhas | 100% |
-| Proveniência identificada (ficha, tabela, chave, gerador, período) | 20 | 5% |
-| Pegos por teste automático (mutação) | 121 | 30% |
-| Reproduzidos de ponta a ponta (microdado → tabela → README) | 4 | 1% |
+| Proveniência identificada (ficha, tabela, chave, gerador, período) | 103 | 25% |
+| Pegos por teste automático (mutação) | 203 | 50% |
+| Reproduzidos de ponta a ponta (microdado → tabela → README) | 87 | 21% |
 
-Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `9ed97de`, mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: L011, L012. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
+Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `9ed97de`, mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: L011, L012, L157, L158, L159, L160, L161, L162, L163, L164, L165, L166, L167, L168, L169, L170, L171, L172, L173, L174, L175, L176, L177, L178, L179, L180, L181, L182, L183, L184, L185, L186, L187, L188, L189, L190, L191, L192, L193, L194, L195. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
 
 Pendente = origem não reconstruída nesta revisão; não quer dizer número errado, quer dizer que o registro ainda não aponta tabela, chave e gerador.
 
@@ -87,7 +87,7 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L067 | pendente | 78 | 7 | — | — | — |
 | L068 | pendente | 27 | 22 | — | — | — |
 | L069 | pendente | 16 | 10 | — | — | — |
-| L070 | pendente | 27 | 27 | — | — |
+| L070 | pendente | 27 | — | — | — |
 | L071 | pendente | 4 | — | — | — |
 | L072 | pendente | 23 | — | — | — |
 | L073 | pendente | 2,4 | — | — | — |
@@ -174,42 +174,42 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L154 | pendente | 4 | — | — | — |
 | L155 | pendente | 5 | — | — | — |
 | L156 | pendente | 6 | — | — | — |
-| L157 | pendente | 2,6 | — | — | — |
-| L158 | pendente | 1 | 6,1 | — | — | — |
-| L159 | pendente | 15 | 29 | — | — | — |
-| L160 | pendente | 0,02 | — | — | — |
-| L161 | pendente | 0,05 | — | — | — |
-| L162 | pendente | 1,4 | — | — | — |
-| L163 | pendente | 30 | 27 | — | — | — |
-| L164 | pendente | 44 | — | — | — |
-| L165 | pendente | 0,54 | 1,66 | 1 | — | — | — |
-| L166 | pendente | 77 | 85 | 7 | — | — | — |
-| L167 | pendente | 8,3 | 4,3 | 18 | — | — | — |
-| L168 | pendente | 1 | 83 | 89 | — | — | — |
-| L169 | pendente | 4,0 | — | — | — |
-| L170 | pendente | 16 | — | — | — |
-| L171 | pendente | 78 | — | — | — |
-| L172 | pendente | 7 | 5 | — | — | — |
-| L173 | pendente | 19 | 37 | — | — | — |
-| L174 | pendente | 14 | — | — | — |
-| L175 | pendente | 12 | 5,5 | 1,9 | — | — | — |
-| L176 | pendente | 63 | 77 | — | — | — |
-| L177 | pendente | 1 | — | — | — |
-| L178 | pendente | 59 | 73 | — | — | — |
-| L179 | pendente | 72 | — | — | — |
-| L180 | pendente | 28 | 76 | 77 | — | — | — |
-| L181 | pendente | 70 | 73 | 14 | 7 | 2 | — | — | — |
-| L182 | pendente | 18 | 1,8 | — | — | — |
-| L183 | pendente | 66 | — | — | — |
-| L184 | pendente | 2,5 | — | — | — |
-| L185 | pendente | 2,18 | 95 | 2,13 | 2,23 | — | — | — |
-| L186 | pendente | 1,9 | 1,1 | — | — | — |
-| L187 | pendente | 25 | — | — | — |
-| L188 | pendente | 15 | 29 | 3,0 | 2,6 | — | — | — |
-| L189 | pendente | 2,5 | 1,0 | 2,8 | 1,4 | — | — | — |
-| L190 | pendente | 1,75 | 100 | 0,53 | — | — | — |
-| L191 | pendente | 3,3 | — | — | — |
-| L192 | pendente | 15 | 29 | — | — | — |
-| L193 | pendente | 2,6 | 2,1 | — | — | — |
-| L194 | pendente | 2,2 | 3,2 | 14 | — | — | — |
-| L195 | pendente | 225 | 4,8 | 100 | 86 | 2,2 | — | — | — |
+| L157 | identificada | 2,6 | 2,6 | docs/studies/SA0/ficha.md | docs/auditoria/r8_f6_q_regras.csv |
+| L158 | identificada | 1 | 6,1 | 1 | 6,1 | docs/studies/SA0/ficha.md | docs/auditoria/r8_f6_q_regras.csv |
+| L159 | identificada | 15 | 29 | 15 | 29 | docs/studies/SA0/ficha.md | docs/auditoria/r8_f6_q_regras.csv |
+| L160 | identificada | 0,02 | 0,02 | docs/studies/HB0/ficha.md | docs/auditoria/r8_f6_hb0_censo_uf.csv;docs/auditoria/r8_f6_hb0_pnadc.csv |
+| L161 | identificada | 0,05 | 0,05 | docs/studies/HB0/ficha.md | docs/auditoria/r8_f6_hb0_censo_uf.csv;docs/auditoria/r8_f6_hb0_pnadc.csv |
+| L162 | identificada | 1,4 | 1,4 | docs/studies/VI0/ficha.md | docs/auditoria/r8_f6_q_completude.csv |
+| L163 | identificada | 30 | 27 | 30 | 27 | docs/studies/SA1/ficha.md | docs/auditoria/r8_f6_sa1_principal.csv;docs/auditoria/r8_f6_sa1_por_raca.csv;docs/auditoria/r8_f6_sa1_por_uf.csv |
+| L164 | identificada | 44 | 44 | docs/studies/SA1/ficha.md | docs/auditoria/r8_f6_sa1_principal.csv;docs/auditoria/r8_f6_sa1_por_raca.csv;docs/auditoria/r8_f6_sa1_por_uf.csv |
+| L165 | identificada | 0,54 | 1,66 | 1 | 0,54 | 1,66 | 1 | docs/studies/SA1/ficha.md | docs/auditoria/r8_f6_sa1_principal.csv;docs/auditoria/r8_f6_sa1_por_raca.csv;docs/auditoria/r8_f6_sa1_por_uf.csv |
+| L166 | identificada | 77 | 85 | 7 | 77 | 85 | 7 | docs/studies/SA2/ficha.md | docs/auditoria/r8_f6_sa2_prenatal.csv;docs/auditoria/r8_f6_sa2_prenatal_serie.csv;docs/auditoria/r8_f6_sa2_rmm.csv |
+| L167 | identificada | 8,3 | 4,3 | 18 | 8,3 | 4,3 | 18 | docs/studies/SA2/ficha.md | docs/auditoria/r8_f6_sa2_prenatal.csv;docs/auditoria/r8_f6_sa2_prenatal_serie.csv;docs/auditoria/r8_f6_sa2_rmm.csv |
+| L168 | identificada | 1 | 83 | 89 | 1 | 83 | 89 | docs/studies/SA2/ficha.md | docs/auditoria/r8_f6_sa2_prenatal.csv;docs/auditoria/r8_f6_sa2_prenatal_serie.csv;docs/auditoria/r8_f6_sa2_rmm.csv |
+| L169 | identificada | 4,0 | 4,0 | docs/studies/SA2/ficha.md | docs/auditoria/r8_f6_sa2_prenatal.csv;docs/auditoria/r8_f6_sa2_prenatal_serie.csv;docs/auditoria/r8_f6_sa2_rmm.csv |
+| L170 | identificada | 16 | 16 | docs/studies/SA2/ficha.md | docs/auditoria/r8_f6_sa2_prenatal.csv;docs/auditoria/r8_f6_sa2_prenatal_serie.csv;docs/auditoria/r8_f6_sa2_rmm.csv |
+| L171 | identificada | 78 | 78 | docs/studies/SA2/ficha.md | docs/auditoria/r8_f6_sa2_prenatal.csv;docs/auditoria/r8_f6_sa2_prenatal_serie.csv;docs/auditoria/r8_f6_sa2_rmm.csv |
+| L172 | identificada | 7 | 5 | 7 | 5 | docs/studies/SA3/ficha.md | docs/auditoria/r8_f6_sa3_resultados.csv |
+| L173 | identificada | 19 | 37 | 19 | 37 | docs/studies/SA3/ficha.md | docs/auditoria/r8_f6_sa3_resultados.csv |
+| L174 | identificada | 14 | 14 | docs/studies/SA3/ficha.md | docs/auditoria/r8_f6_sa3_resultados.csv |
+| L175 | identificada | 12 | 5,5 | 1,9 | 12 | 5,5 | 1,9 | docs/studies/SA3/ficha.md | docs/auditoria/r8_f6_sa3_resultados.csv |
+| L176 | identificada | 63 | 77 | 63 | 77 | docs/studies/HB1/ficha.md | docs/auditoria/r8_f6_hb1_antes_depois.csv |
+| L177 | identificada | 1 | 1 | docs/studies/HB1/ficha.md | docs/auditoria/r8_f6_hb1_antes_depois.csv |
+| L178 | identificada | 59 | 73 | 59 | 73 | docs/studies/HB2/ficha.md | docs/auditoria/r8_f6_hb2_amostra.csv;docs/auditoria/r8_f6_hb2_decisao.json;docs/auditoria/r8_f6_hb2_universo_decomp.csv |
+| L179 | identificada | 72 | 72 | docs/studies/HB2/ficha.md | docs/auditoria/r8_f6_hb2_amostra.csv;docs/auditoria/r8_f6_hb2_decisao.json;docs/auditoria/r8_f6_hb2_universo_decomp.csv |
+| L180 | identificada | 28 | 76 | 77 | 28 | 76 | 77 | docs/studies/HB2/ficha.md | docs/auditoria/r8_f6_hb2_amostra.csv;docs/auditoria/r8_f6_hb2_decisao.json;docs/auditoria/r8_f6_hb2_universo_decomp.csv |
+| L181 | identificada | 70 | 73 | 14 | 7 | 2 | 70 | 73 | 14 | 7 | 2 | docs/studies/HB2/ficha.md | docs/auditoria/r8_f6_hb2_amostra.csv;docs/auditoria/r8_f6_hb2_decisao.json;docs/auditoria/r8_f6_hb2_universo_decomp.csv |
+| L182 | identificada | 18 | 1,8 | 18 | 1,8 | docs/studies/HB3/ficha.md | docs/auditoria/r8_f6_hb3_resultados.csv |
+| L183 | identificada | 66 | 66 | docs/studies/HB3/ficha.md | docs/auditoria/r8_f6_hb3_resultados.csv |
+| L184 | identificada | 2,5 | 2,5 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
+| L185 | identificada | 2,18 | 95 | 2,13 | 2,23 | 2,18 | 95 | 2,13 | 2,23 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
+| L186 | identificada | 1,9 | 1,1 | 1,9 | 1,1 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
+| L187 | identificada | 25 | 25 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
+| L188 | identificada | 15 | 29 | 3,0 | 2,6 | 15 | 29 | 3,0 | 2,6 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
+| L189 | identificada | 2,5 | 1,0 | 2,8 | 1,4 | 2,5 | 1,0 | 2,8 | 1,4 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
+| L190 | identificada | 1,75 | 100 | 0,53 | 1,75 | 100 | 0,53 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
+| L191 | identificada | 3,3 | 3,3 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
+| L192 | identificada | 15 | 29 | 15 | 29 | docs/studies/VI2/ficha.md | docs/auditoria/r8_f6_vi2_taxas.csv;docs/auditoria/r8_f6_vi2_decisao.json |
+| L193 | identificada | 2,6 | 2,1 | 2,6 | 2,1 | docs/studies/VI2/ficha.md | docs/auditoria/r8_f6_vi2_taxas.csv;docs/auditoria/r8_f6_vi2_decisao.json |
+| L194 | identificada | 2,2 | 3,2 | 14 | 2,2 | 3,2 | 14 | docs/studies/VI2/ficha.md | docs/auditoria/r8_f6_vi2_taxas.csv;docs/auditoria/r8_f6_vi2_decisao.json |
+| L195 | identificada | 225 | 4,8 | 100 | 86 | 2,2 | 225 | 4,8 | 100 | 86 | 2,2 | docs/studies/VI2/ficha.md | docs/auditoria/r8_f6_vi2_taxas.csv;docs/auditoria/r8_f6_vi2_decisao.json |
