@@ -92,7 +92,7 @@ Gerado por `src/auditoria/r8_f8_status.py` (não editar à mão).
 | R8.3.8 | Supressão por n efetivo de Kish e CV do estimando publicado | 3 | Aprovado com ressalvas | [R8.3.8/ficha.md](R8.3.8/ficha.md) | — |
 | R8.4.1 | G1 por identificação parcial: média pré-lei, limites [Y1b, Y1c], curva de poder da regra e retrodesign | 4 | Aprovado com ressalvas | [R8.4.1/ficha.md](R8.4.1/ficha.md) | [G1](G1/ficha.md) |
 | R8.4.4 | G1 escalonado: Callaway–Sant'Anna como co-principal | 4 | Aprovado com ressalvas | [R8.4.4/ficha.md](R8.4.4/ficha.md) | [G1](G1/ficha.md) |
-| R8.4.5 | G1: HonestDiD (suavidade e magnitudes relativas) no lugar do M̄ conservador | 4 | Bloqueado (por ambiente) | [R8.4.5/ficha.md](R8.4.5/ficha.md) | [G1](G1/ficha.md) |
+| R8.4.5 | G1: HonestDiD (suavidade e magnitudes relativas) no lugar do M̄ conservador | 4 | Aprovado com ressalvas | [R8.4.5/ficha.md](R8.4.5/ficha.md) | [G1](G1/ficha.md) |
 | R8.4.6 | G1 dose-resposta: o ΔY1 das tratadas acompanha a queda de não declarados ou a reserva étnica? | 4 | Aprovado com ressalvas | [R8.4.6/ficha.md](R8.4.6/ficha.md) | [G1](G1/ficha.md) |
 | R8.4.7 | G1: sensibilidade (leave-one-out, limiar, pesos) | 4 | Aprovado com ressalvas | [R8.4.7/ficha.md](R8.4.7/ficha.md) | [G1](G1/ficha.md) |
 | R8.4.9 | G4: a PNAD anual 2002–2015 dá poder ao desenho do salário mínimo? | 4 | Bloqueado (por poder) | [R8.4.9/ficha.md](R8.4.9/ficha.md) | [G4](G4/ficha.md), [G6](G6/ficha.md) |

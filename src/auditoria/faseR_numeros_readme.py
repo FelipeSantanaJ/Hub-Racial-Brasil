@@ -173,6 +173,48 @@ def numeros() -> dict[str, str]:
     extra |= {"pv3000_branca": br(float(pv.loc["Branca", "percentil_correspondente"]), 0),
               "pv3000_negra": br(float(pv.loc["Negra", "percentil_correspondente"]), 0)}
 
+    # revisão 5, textos (24/12/2026): ressalvas das fichas levadas ao README
+    d4 = pd.read_parquet(RAIZ / "data" / "processed" / "d4_territorio.parquet")
+    d4 = d4[(d4.periodo == "2025T3-2026T2") & (d4.grupo == "Capital − Resto da UF")].set_index("especificacao")
+    for k, esp in (("d4_prereg", "condicional (idade, sexo, instrução)"),
+                   ("d4_explor", "condicional (idade, sexo, instrução, território)")):
+        extra |= {k: br(float(d4.loc[esp, "estimativa"]), 3), f"{k}_LI": br(float(d4.loc[esp, "ic_inferior"]), 3),
+                  f"{k}_LS": br(float(d4.loc[esp, "ic_superior"]), 3)}
+    pof = {(r["especificacao"], r["grupo"]): r for r in _linhas("r8_f3_pof_razoes.csv")}
+    bn, sv = pof[("principal: preço de novo", "Branca ÷ Negra")], pof[("sensibilidade (Desvio 30): sem veículos",
+                                                                        "Branca ÷ Negra")]
+    extra |= {"pof_razao": br(float(bn["estimativa"]), 2), "pof_LI": br(float(bn["ic_inferior"]), 2),
+              "pof_LS": br(float(bn["ic_superior"]), 2), "pof_sem_veiculos": br(float(sv["estimativa"]), 2)}
+    # não reencontrados na visita seguinte, Branca + Negra, D1, sem carteira → carteira (T2), 2012–2026
+    mk = [r for r in _linhas("r8_f3_h42_manski.csv") if r["definicao"] == "D1" and r["transicao"] == "T2"
+          and r["periodo"] == "2012–2026" and r["raca"] in ("Branca", "Negra")]
+    n_el = sum(float(r["n_elegiveis"]) for r in mk)
+    extra["h42_nao_reencontrados"] = br(100 * sum((1 - float(r["f_encontrados"])) * float(r["n_elegiveis"])
+                                                  for r in mk) / n_el, 0)
+
+    # revisão 5, Fase B, item 13 (24/12/2026): manchetes D1, I1, cotas e EF6 ligadas à tabela
+    import math
+    d1 = {(r["escala"], r["bloco"]): float(r["valor_lp"]) for r in _linhas("faseR_d1_shapley.csv")
+          if r["raca"] == "Negra" and r["amostra"] == "2025T3-2026T2" and r["bloco"].startswith(("E0", "E8"))}
+    assoc = {e: 100 * (1 - d1[(e, "E8 (completo)")] / d1[(e, "E0 (bruto)")]) for e in ("PPML", "log-OLS")}
+    extra |= {"d1_assoc": br(assoc["PPML"], 0), "d1_sobra": br(100 - assoc["PPML"], 0),
+              "d1_sobra_renda": br(100 * (math.exp(-d1[("PPML", "E8 (completo)")]) - 1), 0),
+              "d1_assoc_log": br(assoc["log-OLS"], 0), "d1_escala": br(assoc["log-OLS"] - assoc["PPML"], 0),
+              "d1_sobra_renda_log": br(100 * (math.exp(-d1[("log-OLS", "E8 (completo)")]) - 1), 0)}
+    i1 = json.loads((AUD / "r8_f3_i1_decisao.json").read_text(encoding="utf-8"))
+    cortes = [r for r in _linhas("r8_f3_i1_cortes.csv") if r["corte"].startswith("R$")]
+    from src.auditoria.r8_f3_i1 import LIMIAR_R
+    extra |= {"i1_dif": br(i1["dif_brasil"]), "i1_emd": br(i1["emd_dif_brasil"]),
+              "i1_corte_max": max(cortes, key=lambda r: int(re.sub(r"\D", "", r["corte"])))["corte"],
+              "i1_dif_cortes_max": br(max(abs(float(r["dif"])) for r in cortes)),
+              "i1_pearson": br(i1["pearson"], 3), "i1_limiar": br(LIMIAR_R), "i1_disatenuada": br(i1["disatenuada"], 2)}
+    from scipy import stats
+    from src.auditoria.faseR_g1_boot import Z_EMD
+    extra["g1_poder"] = br(100 * stats.norm.cdf(Z_EMD - stats.norm.ppf(0.975)), 0)
+    med = {r["ano"]: r for r in _linhas("r8_f5_ef6_alto_retorno.csv") if r["grupo"].startswith("Medicina (CINE 0912")}
+    extra |= {"med_pct_negros": br(float(med["2023"]["pct_dos_ing_negros"])),
+              "med_pct_brancos": br(float(med["2023"]["pct_dos_ing_brancos"]))}
+
     return extra | {
         "t_medido": br(float(tm["t_pp"])),
         "adverso_t_medido": br(float(tm["queda_com_class_2012"])),

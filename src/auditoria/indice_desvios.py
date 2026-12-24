@@ -132,14 +132,16 @@ def desvios() -> list[dict]:
 
 
 def gerar() -> str:
+    ds = desvios()
     linhas = ["# Índice de desvios do plano", "",
               "Gerado por `src/auditoria/indice_desvios.py` a partir do `docs/rumo8/ESTADO.md`, de "
               "`docs/auditoria/faseR2_r23.md` e da §14 das fichas IR (revisão de 17/12/2026, achado 16). Não editar à "
               "mão: o teste `tests/test_indice_desvios.py` confere que este arquivo é a saída do script.", "",
-              "Desvios numerados (1–86) valem para o projeto; os locais (IRk-n) valem só para a ficha do estudo. O resumo "
-              "e a decisão estão cortados; o texto inteiro está em \"onde\".", "",
+              f"Desvios numerados (1–{max(int(d['id']) for d in ds if d['id'].isdigit())}) valem para o projeto; os "
+              "locais (IRk-n) valem só para a ficha do estudo. O resumo e a decisão estão cortados; o texto inteiro está "
+              "em \"onde\".", "",
               "| Id | Data | Fase / estudo | Resumo | Decisão do Felipe | Fichas que citam | Onde |", "|---|---|---|---|---|---|---|"]
-    for d in desvios():
+    for d in ds:
         linhas.append(f"| {d['id']} | {d['data']} | {d['fase']} | {d['resumo']} | {d['decisao']} | {d['fichas']} | "
                       f"`{d['onde']}` |")
     return "\n".join(linhas) + "\n"

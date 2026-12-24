@@ -183,9 +183,19 @@ ETAPAS: tuple[Etapa, ...] = (
           "(docs/PROVENIENCIA_README.md); --mutacao recalcula os testados (~4 min)"),
         P("auditoria.grafo_dependencias", (), (), "revisão 5: grafo de dependências e cobertura da reprodução "
           "(docs/REPRODUCAO_GRAFO.md)"),
+        P("auditoria.roteiros_revisao", (), (), "revisão 5, item 15: roteiros do revisor independente e de outra "
+          "máquina (docs/ROTEIRO_REVISOR.md, docs/ROTEIRO_OUTRA_MAQUINA.md)"),
         P("auditoria.revisao5_validacao", (), (), "revisão 5, item 8: cálculo independente (sem src, sem DuckDB)",
           sem_m=True),
         P("auditoria.revisao5_comparar", (), (), "revisão 5, item 8: compara com o Hub (docs/auditoria/revisao5_item8.md)"),
+        P("auditoria.revisao5_faseC_g1", (), (), "revisão 5, Fase C: G1 refeito dos zips do INEP (sem src; ~10 min)",
+          sem_m=True),
+        P("auditoria.revisao5_faseC_g1", ("--diag-y2",), (), "revisão 5, Fase C: diagnóstico da divergência do Y2",
+          sem_m=True),
+        P("auditoria.revisao5_faseC_ef7", (), ("curl",), "revisão 5, Fase C: EF7 refeita dos zips da PNAD (opção A; "
+          "baixar antes os 8 zips, o dicionário e os deflatores para data/raw/faseC_pnadc)", sem_m=True),
+        P("auditoria.revisao5_faseC_comparar", (), (), "revisão 5, Fase C: compara com o Hub "
+          "(docs/auditoria/revisao5_faseC.md)"),
     )),
     Etapa(9, "IR1 — PNADC × IRPF (topo corrigido)", (
         P("ingestion.receita_irpf", (), ("curl",), "planilhas de centis e Grandes Números, AC 2017–2024"),

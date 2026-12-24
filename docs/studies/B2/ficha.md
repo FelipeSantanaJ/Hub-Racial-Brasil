@@ -119,6 +119,12 @@ metade da convergência. H4 confirmada: a parte não associada às covariáveis 
 - "Mais pessoas passaram a se declarar pretas (a % sobe dentro das mesmas gerações), mas isso não explica a queda do
   hiato." (com a ressalva de que a decomposição trata Preta e Parda como grupos fixos)
 
+> **Nota da revisão 5 (24/12/2026), sem mudar o texto aprovado acima:** o "isso não explica a queda do hiato" vem da
+> decomposição desta ficha, que olha só a composição entre Preta e Parda, com os dois grupos fixos. Ela não mede a
+> troca entre Branca e Negra. A [R8.2.4](../R8.2.4/ficha.md) mostra que essa troca pode mudar a conclusão sobre a
+> queda (§11 de lá), e a §12 de lá proíbe dizer que "a reclassificação não importa". Por isso a segunda frase acima
+> vale só para a mudança entre Preta e Parda, não para a reclassificação racial como um todo.
+
 ## 12. Afirmações proibidas
 
 - "A convergência é falsa" (o que se mede é quanto dela vem de composição).
@@ -131,3 +137,4 @@ metade da convergência. H4 confirmada: a parte não associada às covariáveis 
 | 2026-10-13 | Claude Code | criação (seções 1–9 antes de rodar) |
 | 2026-10-13 | Felipe Santana | aprovada com ressalvas |
 | 2026-12-19 | Claude Code | Referências conferidas na web e marcas "a confirmar" retiradas (revisão de 17/12/2026, T9, achado 18) |
+| 2026-12-24 | Claude Code | §11: nota limitando "não explica a queda do hiato" à composição Preta/Parda, com remissão à R8.2.4; texto aprovado sem mudança e nenhum número mudou |

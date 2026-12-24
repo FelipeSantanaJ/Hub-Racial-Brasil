@@ -434,32 +434,38 @@ origem,destino,tipo,etapa,metodo
 171 auditoria.indice_desvios,docs/DESVIOS.md,grava,8,estatico
 172 auditoria.b5_t3_desenho,docs/auditoria/b5_t3_canais.csv,grava,8,estatico
 172 auditoria.b5_t3_desenho,docs/auditoria/b5_t3_desenho.csv,grava,8,estatico
-175 auditoria.inventario_docs,docs/INVENTARIO_DOCS.md,grava,8,estatico
-176 auditoria.proveniencia_readme,docs/PROVENIENCIA_README.md,grava,8,estatico
-176 auditoria.proveniencia_readme,docs/proveniencia/numeros_readme.csv,grava,8,estatico
-178 auditoria.revisao5_validacao,docs/auditoria/revisao5_item8_indep.json,grava,8,estatico
-184 auditoria.ir1_f1_validacao,docs/auditoria/ir1_f1_validacao.csv,grava,9,estatico
-185 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_consistencia.csv,grava,9,estatico
-185 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_emd.json,grava,9,estatico
-185 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_hiato_sem_correcao.csv,grava,9,estatico
-185 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_validacao_iii.csv,grava,9,estatico
-186 auditoria.ir1_s3_f1,docs/auditoria/ir1_s3_f1_composicao.csv,grava,9,estatico
-186 auditoria.ir1_s3_f1,docs/auditoria/ir1_s3_f1_conferencia.csv,grava,9,estatico
-187 auditoria.ir1_f3_bfm,docs/auditoria/ir1_f3_hiato.csv,grava,9,estatico
-187 auditoria.ir1_f3_bfm,docs/auditoria/ir1_f3_juncao.csv,grava,9,estatico
-187 auditoria.ir1_f3_bfm,docs/auditoria/ir1_f3_sensibilidades.csv,grava,9,estatico
-187 auditoria.ir1_f3_bfm,docs/auditoria/ir1_f3_theta.csv,grava,9,estatico
-187 auditoria.ir1_f3_bfm,docs/auditoria/ir1_f3_validacao_ii.csv,grava,9,estatico
-189 auditoria.ir3_ir4_topo,docs/auditoria/ir3_ir4_resultados.csv,grava,9,estatico
-189 auditoria.ir3_ir4_topo,docs/auditoria/ir3_ir4_sensibilidades.csv,grava,9,estatico
-189 auditoria.ir3_ir4_topo,docs/auditoria/ir3_ir4_validacao.csv,grava,9,estatico
-190 auditoria.ir2_reforma,docs/auditoria/ir2_resultados.csv,grava,9,estatico
-190 auditoria.ir2_reforma,docs/auditoria/ir2_sensibilidades.csv,grava,9,estatico
-190 auditoria.ir2_reforma,docs/auditoria/ir2_validacao.csv,grava,9,estatico
-191 auditoria.ir5_s3_f1,docs/auditoria/ir5_s3_f1_composicao.csv,grava,9,estatico
-191 auditoria.ir5_s3_f1,docs/auditoria/ir5_s3_f1_conferencia.csv,grava,9,estatico
-192 auditoria.ir5_regioes,docs/auditoria/ir5_resultados.csv,grava,9,estatico
-192 auditoria.ir5_regioes,docs/auditoria/ir5_validacao.csv,grava,9,estatico
+178 auditoria.roteiros_revisao,docs/ROTEIRO_OUTRA_MAQUINA.md,grava,8,estatico
+178 auditoria.roteiros_revisao,docs/ROTEIRO_REVISOR.md,grava,8,estatico
+179 auditoria.revisao5_validacao,docs/auditoria/revisao5_item8_indep.json,grava,8,estatico
+181 auditoria.revisao5_faseC_g1,docs/auditoria/revisao5_faseC_g1_calculo.csv,grava,8,estatico
+181 auditoria.revisao5_faseC_g1,docs/auditoria/revisao5_faseC_g1_diag_y2.csv,grava,8,estatico
+181 auditoria.revisao5_faseC_g1,docs/auditoria/revisao5_faseC_g1_painel.csv,grava,8,estatico
+182 auditoria.revisao5_faseC_g1 --diag-y2,docs/auditoria/revisao5_faseC_g1_calculo.csv,grava,8,estatico
+182 auditoria.revisao5_faseC_g1 --diag-y2,docs/auditoria/revisao5_faseC_g1_diag_y2.csv,grava,8,estatico
+182 auditoria.revisao5_faseC_g1 --diag-y2,docs/auditoria/revisao5_faseC_g1_painel.csv,grava,8,estatico
+183 auditoria.revisao5_faseC_ef7,docs/auditoria/revisao5_faseC_ef7_calculo.csv,grava,8,estatico
+189 auditoria.ir1_f1_validacao,docs/auditoria/ir1_f1_validacao.csv,grava,9,estatico
+190 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_consistencia.csv,grava,9,estatico
+190 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_emd.json,grava,9,estatico
+190 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_hiato_sem_correcao.csv,grava,9,estatico
+190 auditoria.ir1_f2_pnadc,docs/auditoria/ir1_f2_validacao_iii.csv,grava,9,estatico
+191 auditoria.ir1_s3_f1,docs/auditoria/ir1_s3_f1_composicao.csv,grava,9,estatico
+191 auditoria.ir1_s3_f1,docs/auditoria/ir1_s3_f1_conferencia.csv,grava,9,estatico
+192 auditoria.ir1_f3_bfm,docs/auditoria/ir1_f3_hiato.csv,grava,9,estatico
+192 auditoria.ir1_f3_bfm,docs/auditoria/ir1_f3_juncao.csv,grava,9,estatico
+192 auditoria.ir1_f3_bfm,docs/auditoria/ir1_f3_sensibilidades.csv,grava,9,estatico
+192 auditoria.ir1_f3_bfm,docs/auditoria/ir1_f3_theta.csv,grava,9,estatico
+192 auditoria.ir1_f3_bfm,docs/auditoria/ir1_f3_validacao_ii.csv,grava,9,estatico
+194 auditoria.ir3_ir4_topo,docs/auditoria/ir3_ir4_resultados.csv,grava,9,estatico
+194 auditoria.ir3_ir4_topo,docs/auditoria/ir3_ir4_sensibilidades.csv,grava,9,estatico
+194 auditoria.ir3_ir4_topo,docs/auditoria/ir3_ir4_validacao.csv,grava,9,estatico
+195 auditoria.ir2_reforma,docs/auditoria/ir2_resultados.csv,grava,9,estatico
+195 auditoria.ir2_reforma,docs/auditoria/ir2_sensibilidades.csv,grava,9,estatico
+195 auditoria.ir2_reforma,docs/auditoria/ir2_validacao.csv,grava,9,estatico
+196 auditoria.ir5_s3_f1,docs/auditoria/ir5_s3_f1_composicao.csv,grava,9,estatico
+196 auditoria.ir5_s3_f1,docs/auditoria/ir5_s3_f1_conferencia.csv,grava,9,estatico
+197 auditoria.ir5_regioes,docs/auditoria/ir5_resultados.csv,grava,9,estatico
+197 auditoria.ir5_regioes,docs/auditoria/ir5_validacao.csv,grava,9,estatico
 data/processed/a2_metricas_hiato.parquet,027 processing.bloco_a,le,4,estatico
 data/processed/a2_metricas_hiato.parquet,029 processing.bloco_b,le,4,estatico
 data/processed/a2_metricas_hiato.parquet,039 auditoria.r8_quebra,le,5,estatico
@@ -467,7 +473,7 @@ data/processed/a2_metricas_hiato.parquet,041 processing.graficos_fase1 --modo re
 data/processed/a2_metricas_hiato.parquet,046 processing.graficos_fase1,le,5,estatico
 data/processed/a2_metricas_hiato.parquet,143 auditoria.faseR_replicados,le,8,estatico
 data/processed/a2_metricas_hiato.parquet,144 auditoria.faseR_replicados --relatorio,le,8,estatico
-data/processed/a2_metricas_hiato.parquet,179 auditoria.revisao5_comparar,le,8,estatico
+data/processed/a2_metricas_hiato.parquet,180 auditoria.revisao5_comparar,le,8,estatico
 data/processed/a2_metricas_hiato_preta_parda.parquet,027 processing.bloco_a,le,4,estatico
 data/processed/a2_metricas_hiato_preta_parda.parquet,029 processing.bloco_b,le,4,estatico
 data/processed/a2_metricas_hiato_preta_parda.parquet,041 processing.graficos_fase1 --modo registro,le,5,estatico
@@ -501,6 +507,8 @@ data/processed/d44_segregacao_residencial.parquet,056 processing.graficos_onda6,
 data/processed/d44_segregacao_residencial.parquet,083 auditoria.r8_f3_verif,le,6,estatico
 data/processed/d44_segregacao_residencial.parquet,101 auditoria.r8_f5_ef43_verif,le,6,estatico
 data/processed/d4_territorio.parquet,059 auditoria.r8_registro,le,6,estatico
+data/processed/d4_territorio.parquet,173 auditoria.faseR_numeros_readme,le,8,estatico
+data/processed/d4_territorio.parquet,README.md,citada,,registro/texto
 data/processed/decomposicao_oaxaca_blinder.parquet,041 processing.graficos_fase1 --modo registro,le,5,estatico
 data/processed/decomposicao_oaxaca_blinder.parquet,046 processing.graficos_fase1,le,5,estatico
 data/processed/deflator_ibge.parquet,020 processing.agregacoes_pnadc,le,3,estatico
@@ -515,7 +523,7 @@ data/processed/deflator_ibge.parquet,149 auditoria.faseR_f1_tendencia,le,8,estat
 data/processed/deflator_ibge.parquet,150 auditoria.faseR_f1_c1,le,8,estatico
 data/processed/deflator_ibge.parquet,154 auditoria.faseR_f2_reproducao --relatorio,le,8,estatico
 data/processed/deflator_ibge.parquet,169 auditoria.faseR2_r24_recalculo,le,8,estatico
-data/processed/deflator_ibge.parquet,185 auditoria.ir1_f2_pnadc,le,9,estatico
+data/processed/deflator_ibge.parquet,190 auditoria.ir1_f2_pnadc,le,9,estatico
 data/processed/desalento_subutilizacao.parquet,041 processing.graficos_fase1 --modo registro,le,5,estatico
 data/processed/desalento_subutilizacao.parquet,044 processing.precisao_graficos,le,5,estatico
 data/processed/desalento_subutilizacao.parquet,045 processing.precisao_graficos --so-t3,le,5,estatico
@@ -529,7 +537,7 @@ data/processed/e1_escolarizacao_idade.parquet,054 processing.graficos_onda4,le,5
 data/processed/e1_escolarizacao_idade.parquet,092 auditoria.r8_f5_ef1,le,6,estatico
 data/processed/e1_escolarizacao_idade.parquet,173 auditoria.faseR_numeros_readme,le,8,estatico
 data/processed/e3_saeb_proficiencia.parquet,054 processing.graficos_onda4,le,5,estatico
-data/processed/e3_saeb_proficiencia.parquet,179 auditoria.revisao5_comparar,le,8,estatico
+data/processed/e3_saeb_proficiencia.parquet,180 auditoria.revisao5_comparar,le,8,estatico
 data/processed/e6_superior_composicao.parquet,036 auditoria.e6_cine_verif,le,4,estatico
 data/processed/e6_superior_composicao.parquet,105 auditoria.r8_f5_ef6_verif,le,6,estatico
 data/processed/e7_escolas_segregacao.parquet,054 processing.graficos_onda4,le,5,estatico
@@ -545,6 +553,7 @@ data/processed/faixas_salario_minimo.parquet,049 processing.graficos_aprofundame
 data/processed/g1_cotas_federais.parquet,088 auditoria.r8_f4_verif,le,6,estatico
 data/processed/g1_cotas_federais.parquet,089 auditoria.r8_f4_relatorio,le,6,estatico
 data/processed/g1_sensibilidade_rr.parquet,089 auditoria.r8_f4_relatorio,le,6,estatico
+data/processed/g1_series_grupos.parquet,184 auditoria.revisao5_faseC_comparar,le,8,estatico
 data/processed/g6_emd.parquet,087 auditoria.r8_f4_g4,le,6,estatico
 data/processed/g6_emd.parquet,089 auditoria.r8_f4_relatorio,le,6,estatico
 data/processed/h1_transmissao_educacional.parquet,054 processing.graficos_onda4,le,5,estatico
@@ -594,7 +603,7 @@ data/processed/horas_trabalhadas.parquet,045 processing.precisao_graficos --so-t
 data/processed/horas_trabalhadas.parquet,046 processing.graficos_fase1,le,5,estatico
 data/processed/i1_censo_pnadc.parquet,056 processing.graficos_onda6,le,5,estatico
 data/processed/i1_censo_pnadc.parquet,078 auditoria.r8_f3_i1,le,6,estatico
-data/processed/i1_censo_pnadc.parquet,179 auditoria.revisao5_comparar,le,8,estatico
+data/processed/i1_censo_pnadc.parquet,180 auditoria.revisao5_comparar,le,8,estatico
 data/processed/linhas_pobreza_ppc.parquet,177 auditoria.grafo_dependencias,le,8,estatico
 data/processed/oaxaca_blinder_temporal.parquet,043 processing.graficos_aprofundamentos --modo registro,le,5,estatico
 data/processed/oaxaca_blinder_temporal.parquet,049 processing.graficos_aprofundamentos,le,5,estatico
@@ -678,7 +687,9 @@ data/raw/MANIFEST.md,012 ingestion.manifest verificar,le,1,estatico
 data/raw/MANIFEST.md,154 auditoria.faseR_f2_reproducao --relatorio,le,8,estatico
 data/raw/MANIFEST.md,156 ingestion.manifest rais,le,8,estatico
 data/raw/MANIFEST.md,177 auditoria.grafo_dependencias,le,8,estatico
-data/raw/MANIFEST.md,183 ingestion.manifest receita,le,9,estatico
+data/raw/MANIFEST.md,181 auditoria.revisao5_faseC_g1,le,8,estatico
+data/raw/MANIFEST.md,182 auditoria.revisao5_faseC_g1 --diag-y2,le,8,estatico
+data/raw/MANIFEST.md,188 ingestion.manifest receita,le,9,estatico
 data/raw/externos,010 ingestion.baixar_deflator,le (via inference.saida),1,estatico
 data/raw/externos,011 ingestion.linhas_pobreza_ppc,le (via inference.saida),1,estatico
 data/raw/externos,012 ingestion.manifest verificar,le,1,estatico
@@ -712,6 +723,7 @@ data/raw/externos,040 auditoria.r8_f4_g1,le (via inference.saida),5,estatico
 data/raw/externos,044 processing.precisao_graficos,le (via inference.saida),5,estatico
 data/raw/externos,045 processing.precisao_graficos --so-t3,le (via inference.saida),5,estatico
 data/raw/externos,050 processing.graficos_causal_cotas,le (via inference.saida),5,estatico
+data/raw/externos,058 processing.apresentacao_final --publicar,le (via inference.saida),5,estatico
 data/raw/externos,062 auditoria.r8_f2_series tudo,le (via inference.saida),6,estatico
 data/raw/externos,063 auditoria.r8_f2_renda tudo,le (via inference.saida),6,estatico
 data/raw/externos,064 auditoria.r8_f2_painel tudo,le (via inference.saida),6,estatico
@@ -780,23 +792,27 @@ data/raw/externos,165 auditoria.faseR2_r22_flci,le (via auditoria.faseR_f4_bench
 data/raw/externos,166 auditoria.faseR2_r22_flci --relatorio,le (via auditoria.faseR_f4_benchmark),8,estatico
 data/raw/externos,169 auditoria.faseR2_r24_recalculo,le,8,estatico
 data/raw/externos,172 auditoria.b5_t3_desenho,le (via inference.saida),8,estatico
+data/raw/externos,173 auditoria.faseR_numeros_readme,le (via inference.saida),8,estatico
 data/raw/externos,177 auditoria.grafo_dependencias,le,8,estatico
-data/raw/externos,178 auditoria.revisao5_validacao,le,8,estatico
-data/raw/externos,180 ingestion.receita_irpf,le,9,estatico
-data/raw/externos,181 ingestion.receita_irpf --parquet,le,9,estatico
-data/raw/externos,182 ingestion.receita_painel_irpf,le,9,estatico
-data/raw/externos,183 ingestion.manifest receita,le,9,estatico
-data/raw/externos,184 auditoria.ir1_f1_validacao,le,9,estatico
-data/raw/externos,185 auditoria.ir1_f2_pnadc,le (via inference.saida),9,estatico
-data/raw/externos,186 auditoria.ir1_s3_f1,le,9,estatico
-data/raw/externos,187 auditoria.ir1_f3_bfm,le,9,estatico
-data/raw/externos,188 auditoria.ir1_t6_spe,le (via inference.saida),9,estatico
-data/raw/externos,189 auditoria.ir3_ir4_topo,le (via inference.saida),9,estatico
-data/raw/externos,190 auditoria.ir2_reforma,le,9,estatico
-data/raw/externos,191 auditoria.ir5_s3_f1,le (via auditoria.ir1_s3_f1),9,estatico
-data/raw/externos,192 auditoria.ir5_regioes,le,9,estatico
+data/raw/externos,179 auditoria.revisao5_validacao,le,8,estatico
+data/raw/externos,181 auditoria.revisao5_faseC_g1,le,8,estatico
+data/raw/externos,182 auditoria.revisao5_faseC_g1 --diag-y2,le,8,estatico
+data/raw/externos,185 ingestion.receita_irpf,le,9,estatico
+data/raw/externos,186 ingestion.receita_irpf --parquet,le,9,estatico
+data/raw/externos,187 ingestion.receita_painel_irpf,le,9,estatico
+data/raw/externos,188 ingestion.manifest receita,le,9,estatico
+data/raw/externos,189 auditoria.ir1_f1_validacao,le,9,estatico
+data/raw/externos,190 auditoria.ir1_f2_pnadc,le (via inference.saida),9,estatico
+data/raw/externos,191 auditoria.ir1_s3_f1,le,9,estatico
+data/raw/externos,192 auditoria.ir1_f3_bfm,le,9,estatico
+data/raw/externos,193 auditoria.ir1_t6_spe,le (via inference.saida),9,estatico
+data/raw/externos,194 auditoria.ir3_ir4_topo,le (via inference.saida),9,estatico
+data/raw/externos,195 auditoria.ir2_reforma,le,9,estatico
+data/raw/externos,196 auditoria.ir5_s3_f1,le (via auditoria.ir1_s3_f1),9,estatico
+data/raw/externos,197 auditoria.ir5_regioes,le,9,estatico
 data/raw/insumos_externos.csv,013 ingestion.insumos_externos baixar,le,2,estatico
 data/raw/insumos_externos.csv,177 auditoria.grafo_dependencias,le,8,estatico
+data/raw/insumos_externos.csv,178 auditoria.roteiros_revisao,le,8,estatico
 data/raw/pnad_anual,008 ingestion.pnad_anual,le,1,estatico
 data/raw/pnad_anual,009 ingestion.pnad2014_mobilidade,le,1,estatico
 data/raw/pnad_anual,087 auditoria.r8_f4_g4,le,6,estatico
@@ -837,6 +853,7 @@ data/raw/pnadc_anual_v2,040 auditoria.r8_f4_g1,le (via inference.saida),5,estati
 data/raw/pnadc_anual_v2,044 processing.precisao_graficos,le (via inference.saida),5,estatico
 data/raw/pnadc_anual_v2,045 processing.precisao_graficos --so-t3,le (via inference.saida),5,estatico
 data/raw/pnadc_anual_v2,050 processing.graficos_causal_cotas,le (via inference.saida),5,estatico
+data/raw/pnadc_anual_v2,058 processing.apresentacao_final --publicar,le (via inference.saida),5,estatico
 data/raw/pnadc_anual_v2,062 auditoria.r8_f2_series tudo,le (via inference.saida),6,estatico
 data/raw/pnadc_anual_v2,063 auditoria.r8_f2_renda tudo,le (via inference.saida),6,estatico
 data/raw/pnadc_anual_v2,064 auditoria.r8_f2_painel tudo,le (via inference.saida),6,estatico
@@ -879,13 +896,14 @@ data/raw/pnadc_anual_v2,116 auditoria.r8_f6_hb1,le,6,estatico
 data/raw/pnadc_anual_v2,120 auditoria.r8_f6_hb3,le (via inference.saida),6,estatico
 data/raw/pnadc_anual_v2,169 auditoria.faseR2_r24_recalculo,le,8,estatico
 data/raw/pnadc_anual_v2,172 auditoria.b5_t3_desenho,le (via inference.saida),8,estatico
+data/raw/pnadc_anual_v2,173 auditoria.faseR_numeros_readme,le (via inference.saida),8,estatico
 data/raw/pnadc_anual_v2,177 auditoria.grafo_dependencias,le,8,estatico
-data/raw/pnadc_anual_v2,185 auditoria.ir1_f2_pnadc,le,9,estatico
-data/raw/pnadc_anual_v2,187 auditoria.ir1_f3_bfm,le (via auditoria.ir1_f2_pnadc),9,estatico
-data/raw/pnadc_anual_v2,188 auditoria.ir1_t6_spe,le (via auditoria.ir1_f2_pnadc),9,estatico
-data/raw/pnadc_anual_v2,189 auditoria.ir3_ir4_topo,le (via auditoria.ir1_f2_pnadc),9,estatico
-data/raw/pnadc_anual_v2,190 auditoria.ir2_reforma,le (via auditoria.ir1_f2_pnadc),9,estatico
-data/raw/pnadc_anual_v2,192 auditoria.ir5_regioes,le (via auditoria.ir1_f2_pnadc),9,estatico
+data/raw/pnadc_anual_v2,190 auditoria.ir1_f2_pnadc,le,9,estatico
+data/raw/pnadc_anual_v2,192 auditoria.ir1_f3_bfm,le (via auditoria.ir1_f2_pnadc),9,estatico
+data/raw/pnadc_anual_v2,193 auditoria.ir1_t6_spe,le (via auditoria.ir1_f2_pnadc),9,estatico
+data/raw/pnadc_anual_v2,194 auditoria.ir3_ir4_topo,le (via auditoria.ir1_f2_pnadc),9,estatico
+data/raw/pnadc_anual_v2,195 auditoria.ir2_reforma,le (via auditoria.ir1_f2_pnadc),9,estatico
+data/raw/pnadc_anual_v2,197 auditoria.ir5_regioes,le (via auditoria.ir1_f2_pnadc),9,estatico
 data/raw/pnadc_anual_visita1,002 ingestion.extrator_pnadc_visita_anual,le,1,estatico
 data/raw/pnadc_anual_visita1,003 ingestion.pnadc_visita1_v1,le,1,estatico
 data/raw/pnadc_anual_visita1,004 ingestion.extrator_pnadc_visita_anual --visita 5 --anos 2020 2021,le,1,estatico
@@ -918,6 +936,7 @@ data/raw/pnadc_anual_visita1,040 auditoria.r8_f4_g1,le (via inference.saida),5,e
 data/raw/pnadc_anual_visita1,044 processing.precisao_graficos,le (via inference.saida),5,estatico
 data/raw/pnadc_anual_visita1,045 processing.precisao_graficos --so-t3,le (via inference.saida),5,estatico
 data/raw/pnadc_anual_visita1,050 processing.graficos_causal_cotas,le (via inference.saida),5,estatico
+data/raw/pnadc_anual_visita1,058 processing.apresentacao_final --publicar,le (via inference.saida),5,estatico
 data/raw/pnadc_anual_visita1,062 auditoria.r8_f2_series tudo,le (via inference.saida),6,estatico
 data/raw/pnadc_anual_visita1,063 auditoria.r8_f2_renda tudo,le (via inference.saida),6,estatico
 data/raw/pnadc_anual_visita1,064 auditoria.r8_f2_painel tudo,le (via inference.saida),6,estatico
@@ -961,13 +980,14 @@ data/raw/pnadc_anual_visita1,115 auditoria.r8_f6_hb0_verif,le,6,estatico
 data/raw/pnadc_anual_visita1,117 auditoria.r8_f6_hb1_verif,le,6,estatico
 data/raw/pnadc_anual_visita1,120 auditoria.r8_f6_hb3,le (via inference.saida),6,estatico
 data/raw/pnadc_anual_visita1,172 auditoria.b5_t3_desenho,le (via inference.saida),8,estatico
+data/raw/pnadc_anual_visita1,173 auditoria.faseR_numeros_readme,le (via inference.saida),8,estatico
 data/raw/pnadc_anual_visita1,177 auditoria.grafo_dependencias,le,8,estatico
-data/raw/pnadc_anual_visita1,185 auditoria.ir1_f2_pnadc,le (via inference.saida),9,estatico
-data/raw/pnadc_anual_visita1,187 auditoria.ir1_f3_bfm,le (via inference.saida),9,estatico
-data/raw/pnadc_anual_visita1,188 auditoria.ir1_t6_spe,le (via inference.saida),9,estatico
-data/raw/pnadc_anual_visita1,189 auditoria.ir3_ir4_topo,le (via inference.saida),9,estatico
-data/raw/pnadc_anual_visita1,190 auditoria.ir2_reforma,le (via inference.saida),9,estatico
-data/raw/pnadc_anual_visita1,192 auditoria.ir5_regioes,le (via inference.saida),9,estatico
+data/raw/pnadc_anual_visita1,190 auditoria.ir1_f2_pnadc,le (via inference.saida),9,estatico
+data/raw/pnadc_anual_visita1,192 auditoria.ir1_f3_bfm,le (via inference.saida),9,estatico
+data/raw/pnadc_anual_visita1,193 auditoria.ir1_t6_spe,le (via inference.saida),9,estatico
+data/raw/pnadc_anual_visita1,194 auditoria.ir3_ir4_topo,le (via inference.saida),9,estatico
+data/raw/pnadc_anual_visita1,195 auditoria.ir2_reforma,le (via inference.saida),9,estatico
+data/raw/pnadc_anual_visita1,197 auditoria.ir5_regioes,le (via inference.saida),9,estatico
 data/raw/pnadc_anual_visita1_rep,005 ingestion.pnadc_visita1_replicados --anos 2019 2024,le,1,estatico
 data/raw/pnadc_anual_visita1_rep,116 auditoria.r8_f6_hb1,le,6,estatico
 data/raw/pnadc_anual_visita1_rep,177 auditoria.grafo_dependencias,le,8,estatico
@@ -1002,6 +1022,7 @@ data/raw/pnadc_extraido,040 auditoria.r8_f4_g1,le (via inference.saida),5,estati
 data/raw/pnadc_extraido,044 processing.precisao_graficos,le (via inference.saida),5,estatico
 data/raw/pnadc_extraido,045 processing.precisao_graficos --so-t3,le (via inference.saida),5,estatico
 data/raw/pnadc_extraido,050 processing.graficos_causal_cotas,le (via inference.saida),5,estatico
+data/raw/pnadc_extraido,058 processing.apresentacao_final --publicar,le (via inference.saida),5,estatico
 data/raw/pnadc_extraido,062 auditoria.r8_f2_series tudo,le (via inference.saida),6,estatico
 data/raw/pnadc_extraido,063 auditoria.r8_f2_renda tudo,le (via inference.saida),6,estatico
 data/raw/pnadc_extraido,064 auditoria.r8_f2_painel tudo,le (via inference.saida),6,estatico
@@ -1042,14 +1063,15 @@ data/raw/pnadc_extraido,106 auditoria.r8_f5_ef7,le (via inference.saida),6,estat
 data/raw/pnadc_extraido,107 auditoria.r8_f5_ef7_verif,le (via inference.saida),6,estatico
 data/raw/pnadc_extraido,120 auditoria.r8_f6_hb3,le (via inference.saida),6,estatico
 data/raw/pnadc_extraido,172 auditoria.b5_t3_desenho,le (via inference.saida),8,estatico
+data/raw/pnadc_extraido,173 auditoria.faseR_numeros_readme,le (via inference.saida),8,estatico
 data/raw/pnadc_extraido,177 auditoria.grafo_dependencias,le,8,estatico
-data/raw/pnadc_extraido,178 auditoria.revisao5_validacao,le,8,estatico
-data/raw/pnadc_extraido,185 auditoria.ir1_f2_pnadc,le (via inference.saida),9,estatico
-data/raw/pnadc_extraido,187 auditoria.ir1_f3_bfm,le (via inference.saida),9,estatico
-data/raw/pnadc_extraido,188 auditoria.ir1_t6_spe,le (via inference.saida),9,estatico
-data/raw/pnadc_extraido,189 auditoria.ir3_ir4_topo,le (via inference.saida),9,estatico
-data/raw/pnadc_extraido,190 auditoria.ir2_reforma,le (via inference.saida),9,estatico
-data/raw/pnadc_extraido,192 auditoria.ir5_regioes,le (via inference.saida),9,estatico
+data/raw/pnadc_extraido,179 auditoria.revisao5_validacao,le,8,estatico
+data/raw/pnadc_extraido,190 auditoria.ir1_f2_pnadc,le (via inference.saida),9,estatico
+data/raw/pnadc_extraido,192 auditoria.ir1_f3_bfm,le (via inference.saida),9,estatico
+data/raw/pnadc_extraido,193 auditoria.ir1_t6_spe,le (via inference.saida),9,estatico
+data/raw/pnadc_extraido,194 auditoria.ir3_ir4_topo,le (via inference.saida),9,estatico
+data/raw/pnadc_extraido,195 auditoria.ir2_reforma,le (via inference.saida),9,estatico
+data/raw/pnadc_extraido,197 auditoria.ir5_regioes,le (via inference.saida),9,estatico
 data/raw/pnadc_extraido_v2,001 ingestion.extrator_pnadc,le,1,estatico
 data/raw/pnadc_extraido_v2,002 ingestion.extrator_pnadc_visita_anual,le (via ingestion.extrator_pnadc),1,estatico
 data/raw/pnadc_extraido_v2,004 ingestion.extrator_pnadc_visita_anual --visita 5 --anos 2020 2021,le (via ingestion.extrator_pnadc),1,estatico
@@ -1081,6 +1103,7 @@ data/raw/pnadc_extraido_v2,040 auditoria.r8_f4_g1,le (via inference.saida),5,est
 data/raw/pnadc_extraido_v2,044 processing.precisao_graficos,le (via inference.saida),5,estatico
 data/raw/pnadc_extraido_v2,045 processing.precisao_graficos --so-t3,le (via inference.saida),5,estatico
 data/raw/pnadc_extraido_v2,050 processing.graficos_causal_cotas,le (via inference.saida),5,estatico
+data/raw/pnadc_extraido_v2,058 processing.apresentacao_final --publicar,le (via inference.saida),5,estatico
 data/raw/pnadc_extraido_v2,060 auditoria.r8_replicados extrair 2012 1 2019 4 2025 2 2026 2,le,6,estatico
 data/raw/pnadc_extraido_v2,061 auditoria.r8_replicados comparar 2012 1 2019 4 2026 2,le,6,estatico
 data/raw/pnadc_extraido_v2,062 auditoria.r8_f2_series tudo,le (via inference.saida),6,estatico
@@ -1145,14 +1168,15 @@ data/raw/pnadc_extraido_v2,168 auditoria.faseR2_d80_data --relatorio,le (via aud
 data/raw/pnadc_extraido_v2,169 auditoria.faseR2_r24_recalculo,le,8,estatico
 data/raw/pnadc_extraido_v2,170 auditoria.t10_estratos_upa_unica,le (via auditoria.faseR_f1_tendencia),8,estatico
 data/raw/pnadc_extraido_v2,172 auditoria.b5_t3_desenho,le (via inference.saida),8,estatico
+data/raw/pnadc_extraido_v2,173 auditoria.faseR_numeros_readme,le (via inference.saida),8,estatico
 data/raw/pnadc_extraido_v2,177 auditoria.grafo_dependencias,le,8,estatico
-data/raw/pnadc_extraido_v2,178 auditoria.revisao5_validacao,le,8,estatico
-data/raw/pnadc_extraido_v2,185 auditoria.ir1_f2_pnadc,le (via inference.saida),9,estatico
-data/raw/pnadc_extraido_v2,187 auditoria.ir1_f3_bfm,le (via inference.saida),9,estatico
-data/raw/pnadc_extraido_v2,188 auditoria.ir1_t6_spe,le (via inference.saida),9,estatico
-data/raw/pnadc_extraido_v2,189 auditoria.ir3_ir4_topo,le (via inference.saida),9,estatico
-data/raw/pnadc_extraido_v2,190 auditoria.ir2_reforma,le (via inference.saida),9,estatico
-data/raw/pnadc_extraido_v2,192 auditoria.ir5_regioes,le (via inference.saida),9,estatico
+data/raw/pnadc_extraido_v2,179 auditoria.revisao5_validacao,le,8,estatico
+data/raw/pnadc_extraido_v2,190 auditoria.ir1_f2_pnadc,le (via inference.saida),9,estatico
+data/raw/pnadc_extraido_v2,192 auditoria.ir1_f3_bfm,le (via inference.saida),9,estatico
+data/raw/pnadc_extraido_v2,193 auditoria.ir1_t6_spe,le (via inference.saida),9,estatico
+data/raw/pnadc_extraido_v2,194 auditoria.ir3_ir4_topo,le (via inference.saida),9,estatico
+data/raw/pnadc_extraido_v2,195 auditoria.ir2_reforma,le (via inference.saida),9,estatico
+data/raw/pnadc_extraido_v2,197 auditoria.ir5_regioes,le (via inference.saida),9,estatico
 data/raw/pnadc_f5,006 ingestion.extrator_pnadc_f5 --modulo trimestre2,le,1,estatico
 data/raw/pnadc_f5,007 ingestion.extrator_pnadc_f5 --modulo visita5,le,1,estatico
 data/raw/pnadc_f5,090 auditoria.r8_f5_qualidade_raca,le,6,estatico
@@ -1165,12 +1189,12 @@ data/raw/pnadc_f5,101 auditoria.r8_f5_ef43_verif,le (via auditoria.r8_f5_ef2),6,
 data/raw/pnadc_f5,103 auditoria.r8_f5_ef5_verif,le,6,estatico
 data/raw/pnadc_f5,151 auditoria.faseR_f1_ef42,le,8,estatico
 data/raw/pnadc_f5,177 auditoria.grafo_dependencias,le,8,estatico
-data/raw/pnadc_f5,185 auditoria.ir1_f2_pnadc,le,9,estatico
-data/raw/pnadc_f5,187 auditoria.ir1_f3_bfm,le (via auditoria.ir1_f2_pnadc),9,estatico
-data/raw/pnadc_f5,188 auditoria.ir1_t6_spe,le (via auditoria.ir1_f2_pnadc),9,estatico
-data/raw/pnadc_f5,189 auditoria.ir3_ir4_topo,le (via auditoria.ir1_f2_pnadc),9,estatico
-data/raw/pnadc_f5,190 auditoria.ir2_reforma,le (via auditoria.ir1_f2_pnadc),9,estatico
-data/raw/pnadc_f5,192 auditoria.ir5_regioes,le (via auditoria.ir1_f2_pnadc),9,estatico
+data/raw/pnadc_f5,190 auditoria.ir1_f2_pnadc,le,9,estatico
+data/raw/pnadc_f5,192 auditoria.ir1_f3_bfm,le (via auditoria.ir1_f2_pnadc),9,estatico
+data/raw/pnadc_f5,193 auditoria.ir1_t6_spe,le (via auditoria.ir1_f2_pnadc),9,estatico
+data/raw/pnadc_f5,194 auditoria.ir3_ir4_topo,le (via auditoria.ir1_f2_pnadc),9,estatico
+data/raw/pnadc_f5,195 auditoria.ir2_reforma,le (via auditoria.ir1_f2_pnadc),9,estatico
+data/raw/pnadc_f5,197 auditoria.ir5_regioes,le (via auditoria.ir1_f2_pnadc),9,estatico
 data/raw/pnadc_pares_ef2,094 auditoria.r8_f5_ef2,le,6,estatico
 data/raw/pnadc_pares_ef2,098 auditoria.r8_f5_ef4,le (via auditoria.r8_f5_ef2),6,estatico
 data/raw/pnadc_pares_ef2,099 auditoria.r8_f5_ef4_verif,le (via auditoria.r8_f5_ef2),6,estatico
@@ -1178,6 +1202,7 @@ data/raw/pnadc_pares_ef2,100 auditoria.r8_f5_ef43,le (via auditoria.r8_f5_ef2),6
 data/raw/pnadc_pares_ef2,101 auditoria.r8_f5_ef43_verif,le (via auditoria.r8_f5_ef2),6,estatico
 data/raw/pnadc_pares_ef2,177 auditoria.grafo_dependencias,le,8,estatico
 data/raw/pnadc_pares_h42,038 processing.bloco_integracao,le,4,estatico
+data/raw/pnadc_pares_h42,058 processing.apresentacao_final --publicar,le (via processing.bloco_integracao),5,estatico
 data/raw/pnadc_pares_h42,066 auditoria.r8_f2_comp,le (via processing.bloco_integracao),6,estatico
 data/raw/pnadc_pares_h42,076 auditoria.r8_f3_d44,le (via processing.bloco_integracao),6,estatico
 data/raw/pnadc_pares_h42,077 auditoria.r8_f3_h42,le (via processing.bloco_integracao),6,estatico
@@ -1188,13 +1213,14 @@ data/raw/pnadc_pares_h42,083 auditoria.r8_f3_verif,le (via processing.bloco_inte
 data/raw/pnadc_pares_h42,100 auditoria.r8_f5_ef43,le (via processing.bloco_integracao),6,estatico
 data/raw/pnadc_pares_h42,101 auditoria.r8_f5_ef43_verif,le (via processing.bloco_integracao),6,estatico
 data/raw/pnadc_pares_h42,120 auditoria.r8_f6_hb3,le (via processing.bloco_integracao),6,estatico
+data/raw/pnadc_pares_h42,173 auditoria.faseR_numeros_readme,le (via processing.bloco_integracao),8,estatico
 data/raw/pnadc_pares_h42,177 auditoria.grafo_dependencias,le,8,estatico
-data/raw/pnadc_pares_h42,185 auditoria.ir1_f2_pnadc,le (via processing.bloco_integracao),9,estatico
-data/raw/pnadc_pares_h42,187 auditoria.ir1_f3_bfm,le (via processing.bloco_integracao),9,estatico
-data/raw/pnadc_pares_h42,188 auditoria.ir1_t6_spe,le (via processing.bloco_integracao),9,estatico
-data/raw/pnadc_pares_h42,189 auditoria.ir3_ir4_topo,le (via processing.bloco_integracao),9,estatico
-data/raw/pnadc_pares_h42,190 auditoria.ir2_reforma,le (via processing.bloco_integracao),9,estatico
-data/raw/pnadc_pares_h42,192 auditoria.ir5_regioes,le (via processing.bloco_integracao),9,estatico
+data/raw/pnadc_pares_h42,190 auditoria.ir1_f2_pnadc,le (via processing.bloco_integracao),9,estatico
+data/raw/pnadc_pares_h42,192 auditoria.ir1_f3_bfm,le (via processing.bloco_integracao),9,estatico
+data/raw/pnadc_pares_h42,193 auditoria.ir1_t6_spe,le (via processing.bloco_integracao),9,estatico
+data/raw/pnadc_pares_h42,194 auditoria.ir3_ir4_topo,le (via processing.bloco_integracao),9,estatico
+data/raw/pnadc_pares_h42,195 auditoria.ir2_reforma,le (via processing.bloco_integracao),9,estatico
+data/raw/pnadc_pares_h42,197 auditoria.ir5_regioes,le (via processing.bloco_integracao),9,estatico
 data/raw/pnadc_pares_r8211,069 auditoria.r8_f211_regime tudo,le,6,estatico
 data/raw/pnadc_pares_r8211,177 auditoria.grafo_dependencias,le,8,estatico
 data/raw/pnadc_pares_r824,064 auditoria.r8_f2_painel tudo,le,6,estatico
@@ -1215,12 +1241,16 @@ data/raw/pnadc_zips.csv,017 ingestion.inep_f5,le (via ingestion.extrator_pnadc),
 data/raw/pnadc_zips.csv,058 processing.apresentacao_final --publicar,le (via auditoria.faseR_numeros_readme),5,estatico
 data/raw/pnadc_zips.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
 data/raw/pnadc_zips.csv,177 auditoria.grafo_dependencias,le,8,estatico
+data/raw/pnadc_zips.csv,178 auditoria.roteiros_revisao,le,8,estatico
+data/raw/pnadc_zips.csv,183 auditoria.revisao5_faseC_ef7,le,8,estatico
+data/raw/pnadc_zips.csv,184 auditoria.revisao5_faseC_comparar,le,8,estatico
 data/raw/r8211_somas.npz,069 auditoria.r8_f211_regime tudo,le,6,estatico
 data/raw/r8211_somas.npz,177 auditoria.grafo_dependencias,le,8,estatico
 docs/ANALISE_CAUSAL_COTAS.md,174 auditoria.numeros_cotas,le,8,estatico
 docs/ANALISE_FASE1.md,173 auditoria.faseR_numeros_readme,le,8,estatico
 docs/CHANGELOG_METODOLOGICO.md,089 auditoria.r8_f4_relatorio,le,6,estatico
 docs/CHANGELOG_METODOLOGICO.md,177 auditoria.grafo_dependencias,le,8,estatico
+docs/DESVIOS.md,178 auditoria.roteiros_revisao,le,8,estatico
 docs/Datahub_Racial_Brasil_ARVORE.pptx,README.md,citada,,registro/texto
 docs/Datahub_Racial_Brasil_Fase1.pptx,058 processing.apresentacao_final --publicar,le,5,estatico
 docs/Datahub_Racial_Brasil_Fase1.pptx,089 auditoria.r8_f4_relatorio,le,6,estatico
@@ -1246,26 +1276,33 @@ docs/auditoria/faseR2_r22_desenho.md,165 auditoria.faseR2_r22_flci,le,8,estatico
 docs/auditoria/faseR2_r22_desenho.md,166 auditoria.faseR2_r22_flci --relatorio,le,8,estatico
 docs/auditoria/faseR2_r23.md,171 auditoria.indice_desvios,le,8,estatico
 docs/auditoria/faseR_d1_shapley.csv,148 auditoria.faseR_passo3b,le,8,estatico
+docs/auditoria/faseR_d1_shapley.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
+docs/auditoria/faseR_d1_shapley.csv,README.md,citada,,registro/texto
 docs/auditoria/faseR_d1_shapley_domestico_dividido.csv,148 auditoria.faseR_passo3b,le,8,estatico
 docs/auditoria/faseR_f1_desenho.md,153 auditoria.faseR_f1_relatorio,le,8,estatico
 docs/auditoria/faseR_f2_desenho.md,154 auditoria.faseR_f2_reproducao --relatorio,le,8,estatico
 docs/auditoria/faseR_f3_rais.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
+docs/auditoria/faseR_f3_rais.csv,README.md,citada,,registro/texto
 docs/auditoria/faseR_f4_benchmark.csv,161 auditoria.faseR_f4_honestdid,le,8,estatico
 docs/auditoria/faseR_f4_benchmark.csv,162 auditoria.faseR_f4_honestdid --relatorio,le,8,estatico
 docs/auditoria/faseR_f4_benchmark_entrada.csv,161 auditoria.faseR_f4_honestdid,le,8,estatico
 docs/auditoria/faseR_f4_benchmark_entrada.csv,162 auditoria.faseR_f4_honestdid --relatorio,le,8,estatico
 docs/auditoria/faseR_g1_boot.csv,148 auditoria.faseR_passo3b,le,8,estatico
+docs/auditoria/faseR_g1_boot.csv,README.md,citada,,registro/texto
 docs/auditoria/faseR_replicados.csv,149 auditoria.faseR_f1_tendencia,le,8,estatico
 docs/auditoria/faseR_replicados.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
 docs/auditoria/faseR_replicados_comparacao.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
-docs/auditoria/ir1_s3_f1_composicao.csv,187 auditoria.ir1_f3_bfm,le,9,estatico
-docs/auditoria/ir5_s3_f1_composicao.csv,192 auditoria.ir5_regioes,le,9,estatico
+docs/auditoria/ir1_s3_f1_composicao.csv,192 auditoria.ir1_f3_bfm,le,9,estatico
+docs/auditoria/ir5_s3_f1_composicao.csv,197 auditoria.ir5_regioes,le,9,estatico
 docs/auditoria/pendencias_textuais.md,089 auditoria.r8_f4_relatorio,le,6,estatico
 docs/auditoria/pendencias_textuais.md,111 auditoria.r8_f5_relatorio,le,6,estatico
 docs/auditoria/r25_reproducao.md,176 auditoria.proveniencia_readme,le,8,estatico
 docs/auditoria/r25_reproducao.md,177 auditoria.grafo_dependencias,le,8,estatico
+docs/auditoria/r25_reproducao.md,178 auditoria.roteiros_revisao,le,8,estatico
 docs/auditoria/r25_reproducao/comparacao.csv,176 auditoria.proveniencia_readme,le,8,estatico
 docs/auditoria/r25_reproducao/comparacao.csv,177 auditoria.grafo_dependencias,le,8,estatico
+docs/auditoria/r25_reproducao/comparacao.csv,178 auditoria.roteiros_revisao,le,8,estatico
+docs/auditoria/r25_reproducao/repro_tempos.csv,178 auditoria.roteiros_revisao,le,8,estatico
 docs/auditoria/r8_f211_e1_regime.csv,070 auditoria.r8_f211_verif,le,6,estatico
 docs/auditoria/r8_f211_resultados.csv,070 auditoria.r8_f211_verif,le,6,estatico
 docs/auditoria/r8_f211_serie.csv,070 auditoria.r8_f211_verif,le,6,estatico
@@ -1276,7 +1313,7 @@ docs/auditoria/r8_f2_c1.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f2_c1_base.json,071 auditoria.r8_f2_verif,le,6,estatico
 docs/auditoria/r8_f2_c1_base.json,072 auditoria.r8_f2_relatorio,le,6,estatico
 docs/auditoria/r8_f2_c1_base.json,173 auditoria.faseR_numeros_readme,le,8,estatico
-docs/auditoria/r8_f2_c1_base.json,179 auditoria.revisao5_comparar,le,8,estatico
+docs/auditoria/r8_f2_c1_base.json,180 auditoria.revisao5_comparar,le,8,estatico
 docs/auditoria/r8_f2_c1_base.json,README.md,citada,,registro/texto
 docs/auditoria/r8_f2_composicao.csv,071 auditoria.r8_f2_verif,le,6,estatico
 docs/auditoria/r8_f2_composicao.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
@@ -1301,20 +1338,28 @@ docs/auditoria/r8_f2_troca_rho.csv,150 auditoria.faseR_f1_c1,le,8,estatico
 docs/auditoria/r8_f2_vintage_v1027.csv,071 auditoria.r8_f2_verif,le,6,estatico
 docs/auditoria/r8_f3_d1_escalas.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_d1_escalas.csv,148 auditoria.faseR_passo3b,le,8,estatico
-docs/auditoria/r8_f3_d1_escalas.csv,179 auditoria.revisao5_comparar,le,8,estatico
+docs/auditoria/r8_f3_d1_escalas.csv,180 auditoria.revisao5_comparar,le,8,estatico
 docs/auditoria/r8_f3_d1_fechamento.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_d1_fechamento.csv,107 auditoria.r8_f5_ef7_verif,le,6,estatico
 docs/auditoria/r8_f3_d1_shapley.csv,145 auditoria.faseR_d1_shapley,le,8,estatico
 docs/auditoria/r8_f3_d1_shapley.csv,146 auditoria.faseR_d1_shapley --domestico-dividido,le,8,estatico
 docs/auditoria/r8_f3_d44_escalas.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_h42_manski.csv,083 auditoria.r8_f3_verif,le,6,estatico
+docs/auditoria/r8_f3_h42_manski.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
+docs/auditoria/r8_f3_h42_manski.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f3_h42_transicoes.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_i1_cortes.csv,083 auditoria.r8_f3_verif,le,6,estatico
+docs/auditoria/r8_f3_i1_cortes.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
+docs/auditoria/r8_f3_i1_cortes.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f3_i1_decisao.json,083 auditoria.r8_f3_verif,le,6,estatico
-docs/auditoria/r8_f3_i1_decisao.json,179 auditoria.revisao5_comparar,le,8,estatico
+docs/auditoria/r8_f3_i1_decisao.json,173 auditoria.faseR_numeros_readme,le,8,estatico
+docs/auditoria/r8_f3_i1_decisao.json,180 auditoria.revisao5_comparar,le,8,estatico
+docs/auditoria/r8_f3_i1_decisao.json,README.md,citada,,registro/texto
 docs/auditoria/r8_f3_i1_ufs.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_pof_correspondencia.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_pof_razoes.csv,083 auditoria.r8_f3_verif,le,6,estatico
+docs/auditoria/r8_f3_pof_razoes.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
+docs/auditoria/r8_f3_pof_razoes.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f3_pt_coeficientes.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_pt_sensibilidade.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_saeb.csv,083 auditoria.r8_f3_verif,le,6,estatico
@@ -1327,10 +1372,14 @@ docs/auditoria/r8_f4_g1_contrastes.csv,055 processing.graficos_onda5,le,5,estati
 docs/auditoria/r8_f4_g1_contrastes.csv,088 auditoria.r8_f4_verif,le,6,estatico
 docs/auditoria/r8_f4_g1_contrastes.csv,147 auditoria.faseR_g1_boot,le,8,estatico
 docs/auditoria/r8_f4_g1_contrastes.csv,177 auditoria.grafo_dependencias,le,8,estatico
+docs/auditoria/r8_f4_g1_contrastes.csv,184 auditoria.revisao5_faseC_comparar,le,8,estatico
 docs/auditoria/r8_f4_g1_decisao.json,085 auditoria.r8_f4_cs,le,6,estatico
+docs/auditoria/r8_f4_g1_decisao.json,184 auditoria.revisao5_faseC_comparar,le,8,estatico
+docs/auditoria/r8_f4_g1_decisao.json,README.md,citada,,registro/texto
 docs/auditoria/r8_f4_g1_manski.csv,088 auditoria.r8_f4_verif,le,6,estatico
 docs/auditoria/r8_f4_g1_poder.csv,088 auditoria.r8_f4_verif,le,6,estatico
 docs/auditoria/r8_f4_g1_poder.csv,147 auditoria.faseR_g1_boot,le,8,estatico
+docs/auditoria/r8_f4_g1_pretendencia.csv,184 auditoria.revisao5_faseC_comparar,le,8,estatico
 docs/auditoria/r8_f4_g1_retrodesign.csv,088 auditoria.r8_f4_verif,le,6,estatico
 docs/auditoria/r8_f4_g1_sensibilidade.csv,088 auditoria.r8_f4_verif,le,6,estatico
 docs/auditoria/r8_f4_g4_emd.csv,088 auditoria.r8_f4_verif,le,6,estatico
@@ -1388,6 +1437,7 @@ docs/auditoria/r8_f5_ef6_alto_retorno.csv,105 auditoria.r8_f5_ef6_verif,le,6,est
 docs/auditoria/r8_f5_ef6_alto_retorno.csv,110 auditoria.r8_f5_fichas,le,6,estatico
 docs/auditoria/r8_f5_ef6_alto_retorno.csv,111 auditoria.r8_f5_relatorio,le,6,estatico
 docs/auditoria/r8_f5_ef6_alto_retorno.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
+docs/auditoria/r8_f5_ef6_alto_retorno.csv,README.md,citada,,registro/texto
 docs/auditoria/r8_f5_ef6_decisao.json,108 auditoria.r8_f5_ef8,le,6,estatico
 docs/auditoria/r8_f5_ef6_decisao.json,110 auditoria.r8_f5_fichas,le,6,estatico
 docs/auditoria/r8_f5_ef6_declaracao.csv,110 auditoria.r8_f5_fichas,le,6,estatico
@@ -1403,15 +1453,20 @@ docs/auditoria/r8_f5_ef6_verif.csv,111 auditoria.r8_f5_relatorio,le,6,estatico
 docs/auditoria/r8_f5_ef7_caminhos.csv,107 auditoria.r8_f5_ef7_verif,le,6,estatico
 docs/auditoria/r8_f5_ef7_caminhos.csv,108 auditoria.r8_f5_ef8,le,6,estatico
 docs/auditoria/r8_f5_ef7_caminhos.csv,110 auditoria.r8_f5_fichas,le,6,estatico
+docs/auditoria/r8_f5_ef7_caminhos.csv,184 auditoria.revisao5_faseC_comparar,le,8,estatico
 docs/auditoria/r8_f5_ef7_decisao.json,108 auditoria.r8_f5_ef8,le,6,estatico
 docs/auditoria/r8_f5_ef7_decisao.json,110 auditoria.r8_f5_fichas,le,6,estatico
+docs/auditoria/r8_f5_ef7_decisao.json,184 auditoria.revisao5_faseC_comparar,le,8,estatico
 docs/auditoria/r8_f5_ef7_fdr.csv,110 auditoria.r8_f5_fichas,le,6,estatico
 docs/auditoria/r8_f5_ef7_niveis.csv,107 auditoria.r8_f5_ef7_verif,le,6,estatico
 docs/auditoria/r8_f5_ef7_niveis.csv,110 auditoria.r8_f5_fichas,le,6,estatico
+docs/auditoria/r8_f5_ef7_niveis.csv,184 auditoria.revisao5_faseC_comparar,le,8,estatico
 docs/auditoria/r8_f5_ef7_niveis_reponderado.csv,110 auditoria.r8_f5_fichas,le,6,estatico
 docs/auditoria/r8_f5_ef7_quantis.csv,110 auditoria.r8_f5_fichas,le,6,estatico
+docs/auditoria/r8_f5_ef7_quantis.csv,184 auditoria.revisao5_faseC_comparar,le,8,estatico
 docs/auditoria/r8_f5_ef7_sobrequalificacao.csv,107 auditoria.r8_f5_ef7_verif,le,6,estatico
 docs/auditoria/r8_f5_ef7_sobrequalificacao.csv,110 auditoria.r8_f5_fichas,le,6,estatico
+docs/auditoria/r8_f5_ef7_sobrequalificacao.csv,184 auditoria.revisao5_faseC_comparar,le,8,estatico
 docs/auditoria/r8_f5_ef7_verif.csv,110 auditoria.r8_f5_fichas,le,6,estatico
 docs/auditoria/r8_f5_ef7_verif.csv,111 auditoria.r8_f5_relatorio,le,6,estatico
 docs/auditoria/r8_f5_ef8_cadeia.csv,110 auditoria.r8_f5_fichas,le,6,estatico
@@ -1580,8 +1635,12 @@ docs/auditoria/relatorio_fase3.md,140 auditoria.r8_f8_changelog,le,7,estatico
 docs/auditoria/relatorio_fase4.md,140 auditoria.r8_f8_changelog,le,7,estatico
 docs/auditoria/relatorio_fase5.md,140 auditoria.r8_f8_changelog,le,7,estatico
 docs/auditoria/relatorio_fase6.md,140 auditoria.r8_f8_changelog,le,7,estatico
-docs/auditoria/revisao5_item8_desenho.md,179 auditoria.revisao5_comparar,le,8,estatico
-docs/auditoria/revisao5_item8_indep.json,179 auditoria.revisao5_comparar,le,8,estatico
+docs/auditoria/revisao5_faseC_desenho.md,184 auditoria.revisao5_faseC_comparar,le,8,estatico
+docs/auditoria/revisao5_faseC_ef7_calculo.csv,184 auditoria.revisao5_faseC_comparar,le,8,estatico
+docs/auditoria/revisao5_faseC_g1_calculo.csv,184 auditoria.revisao5_faseC_comparar,le,8,estatico
+docs/auditoria/revisao5_faseC_g1_diag_y2.csv,184 auditoria.revisao5_faseC_comparar,le,8,estatico
+docs/auditoria/revisao5_item8_desenho.md,180 auditoria.revisao5_comparar,le,8,estatico
+docs/auditoria/revisao5_item8_indep.json,180 auditoria.revisao5_comparar,le,8,estatico
 docs/img/apr_capital_interior.png,043 processing.graficos_aprofundamentos --modo registro,le,5,estatico
 docs/img/apr_capital_interior.png,049 processing.graficos_aprofundamentos,le,5,estatico
 docs/img/apr_desocupacao_escolaridade.png,134 auditoria.r8_f8_c5_t4 --classificar,le,7,estatico
@@ -1639,8 +1698,6 @@ docs/img/renda_por_raca_escolaridade.png,README.md,citada,,registro/texto
 docs/img/renda_preta_parda.png,041 processing.graficos_fase1 --modo registro,le,5,estatico
 docs/img/renda_preta_parda.png,046 processing.graficos_fase1,le,5,estatico
 docs/img/topo10_escolaridade.png,README.md,citada,,registro/texto
-docs/proveniencia/numeros_readme.csv,177 auditoria.grafo_dependencias,le,8,estatico
-docs/rumo8/ESTADO.md,171 auditoria.indice_desvios,le,8,estatico
 docs/rumo8/LEIA-ME.md,137 auditoria.r8_f8_status,le,7,estatico
 docs/studies/INDICE.md,133 auditoria.r8_f6_relatorio,le,6,estatico
 docs/studies/INDICE.md,140 auditoria.r8_f8_changelog,le,7,estatico

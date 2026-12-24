@@ -29,8 +29,14 @@ PREFIXOS = ("R8.", "EF", "SA", "HB", "VI")
 FASE = {"R8.1": 1, "R8.2": 2, "R8.3": 3, "R8.4": 4, "EF": 5, "SA": 6, "HB": 6, "VI": 6}
 SEM_CONTEUDO = ("SA", "HB", "VI")  # Fase 6: "nada vira conteúdo" (21/11/2026); no README desde 24/12/2026
 BLOQUEADAS = {
-    "R8.4.5": "**Bloqueado (por ambiente)** — R não instalado (Desvios 3 e 32)",
     "R8.4.9": "**Bloqueado (por poder)** — EMD pior caso 1,43 > 1 (§10)",
+}
+# R8.4.5 saiu de BLOQUEADAS na revisão 5 (24/12/2026): bloqueada em 14/11 (R não instalado, Desvio 32 (a)), foi
+# implementada em Python na Fase R (F4) e a §10 e a §11 foram aprovadas em 28/11/2026 (§14 da ficha). O cabeçalho da
+# ficha já dizia "Aprovado com ressalvas" desde então; o índice ficou com o estado antigo porque vinha daqui.
+CABECALHOS = {
+    "R8.4.5": "**Aprovado com ressalvas** (Fase R, F4; §10 e §11 aprovadas pelo Felipe em 28/11/2026; implementação "
+              "em Python)",
 }
 RELACIONA = {"R8.4.6": ["G1"], "R8.4.7": ["G1"]}
 NOTA_F6 = ("sem conteúdo de 21/11/2026 (aprovação da Fase 6: \"nada vira conteúdo\") a 24/12/2026, quando entrou no README, "
@@ -69,7 +75,7 @@ def estado(fid: str, texto: str) -> tuple[str, str]:
         return cab, cab.split(" — ")[0].replace("**", "")
     if not _aprovada(texto):
         raise SystemExit(f"{fid}: §14 sem aprovação do Felipe; não posso marcar 'Aprovado com ressalvas'")
-    cab = "**Aprovado com ressalvas** (§11 aprovada pelo Felipe; ver §14)"
+    cab = CABECALHOS.get(fid, "**Aprovado com ressalvas** (§11 aprovada pelo Felipe; ver §14)")
     idx = "Aprovado com ressalvas"
     if fid == "EF3":
         cab += "; fluxo individual por raça **Bloqueado (por dado)** (Desvio 38)"

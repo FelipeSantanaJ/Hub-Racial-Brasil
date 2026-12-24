@@ -192,6 +192,7 @@ sem efeito fixo, e (e) (d) + rede, lugar e UF; (f) é o "dentro da escola" desta
 |---|---|---|
 | 2026-12-19 | Claude Code | §10, tabela "Diferença Branca − Negra (DP)": 9º ano LP dentro da escola 0,21 → 0,20 ((f) = 0,205 sai do parquet como 0,2050; o 0,21 vinha de arredondar duas vezes). Mesmo número da legenda do deck v9 (`legendas_ondas`) |
 | 2026-12-23 | Claude Code | §10: nota dizendo que a "Bruta" é na amostra com INSE e de onde vêm o `n` e o DP; achado da revisão 5, item 8. Sem mudança de número |
+| 2026-12-24 | Claude Code | a nota de 23/12 vira o Desvio 91 (`docs/DESVIOS.md`), posterior ao resultado; sem mudança de número nem do registro prévio |
 | 2026-12-19 | Claude Code | Marcas "a confirmar" de dado retiradas (F2a): afirmação sem dado passa a [HIPÓTESE] |
 
 ## 14. Decisões do Felipe

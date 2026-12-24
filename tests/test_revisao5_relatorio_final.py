@@ -23,7 +23,7 @@ def test_estrutura_da_missao():
     assert len(re.findall(r"^\d+\. ", prioridades, flags=re.M)) == 10
 
 
-REVISAO5_FIM = "9828e05"  # último commit da revisão 5 (branch auditoria/revisao5, PR #27)
+REVISAO5_FIM = "f092f82"  # fim da revisão 5 na main: merge das PRs #27 e #28 (24/12/2026), com a Fase B dos textos
 
 
 def _registro_na_revisao5():
