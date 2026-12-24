@@ -192,6 +192,29 @@ def numeros() -> dict[str, str]:
     extra["h42_nao_reencontrados"] = br(100 * sum((1 - float(r["f_encontrados"])) * float(r["n_elegiveis"])
                                                   for r in mk) / n_el, 0)
 
+    # revisão 5, Fase B, item 13 (24/12/2026): manchetes D1, I1, cotas e EF6 ligadas à tabela
+    import math
+    d1 = {(r["escala"], r["bloco"]): float(r["valor_lp"]) for r in _linhas("faseR_d1_shapley.csv")
+          if r["raca"] == "Negra" and r["amostra"] == "2025T3-2026T2" and r["bloco"].startswith(("E0", "E8"))}
+    assoc = {e: 100 * (1 - d1[(e, "E8 (completo)")] / d1[(e, "E0 (bruto)")]) for e in ("PPML", "log-OLS")}
+    extra |= {"d1_assoc": br(assoc["PPML"], 0), "d1_sobra": br(100 - assoc["PPML"], 0),
+              "d1_sobra_renda": br(100 * (math.exp(-d1[("PPML", "E8 (completo)")]) - 1), 0),
+              "d1_assoc_log": br(assoc["log-OLS"], 0), "d1_escala": br(assoc["log-OLS"] - assoc["PPML"], 0),
+              "d1_sobra_renda_log": br(100 * (math.exp(-d1[("log-OLS", "E8 (completo)")]) - 1), 0)}
+    i1 = json.loads((AUD / "r8_f3_i1_decisao.json").read_text(encoding="utf-8"))
+    cortes = [r for r in _linhas("r8_f3_i1_cortes.csv") if r["corte"].startswith("R$")]
+    from src.auditoria.r8_f3_i1 import LIMIAR_R
+    extra |= {"i1_dif": br(i1["dif_brasil"]), "i1_emd": br(i1["emd_dif_brasil"]),
+              "i1_corte_max": max(cortes, key=lambda r: int(re.sub(r"\D", "", r["corte"])))["corte"],
+              "i1_dif_cortes_max": br(max(abs(float(r["dif"])) for r in cortes)),
+              "i1_pearson": br(i1["pearson"], 3), "i1_limiar": br(LIMIAR_R), "i1_disatenuada": br(i1["disatenuada"], 2)}
+    from scipy import stats
+    from src.auditoria.faseR_g1_boot import Z_EMD
+    extra["g1_poder"] = br(100 * stats.norm.cdf(Z_EMD - stats.norm.ppf(0.975)), 0)
+    med = {r["ano"]: r for r in _linhas("r8_f5_ef6_alto_retorno.csv") if r["grupo"].startswith("Medicina (CINE 0912")}
+    extra |= {"med_pct_negros": br(float(med["2023"]["pct_dos_ing_negros"])),
+              "med_pct_brancos": br(float(med["2023"]["pct_dos_ing_brancos"]))}
+
     return extra | {
         "t_medido": br(float(tm["t_pp"])),
         "adverso_t_medido": br(float(tm["queda_com_class_2012"])),

@@ -82,9 +82,11 @@ def test_contagem_ignora_anos_datas_e_marcadores():
 
 
 def test_periodo_das_identificadas_no_formato():
+    """Trimestre (2025T3, 2025T3–2026T2) ou, para fonte anual (INEP, POF, Censo, RAIS), ano (2023, 2016–2019);
+    o formato anual entrou na revisão 5, Fase B (24/12/2026)."""
     for r in P.ler_registro():
         if r["situacao"] == "identificada":
-            assert re.fullmatch(r"20\d\dT[1-4](–20\d\dT[1-4])?", r["periodo"]), r["id"]
+            assert re.fullmatch(r"20\d\d(T[1-4])?(–20\d\d(T[1-4])?)?", r["periodo"]), r["id"]
 
 
 def test_mutacao_alcanca_os_testes_que_leem_readme_n():

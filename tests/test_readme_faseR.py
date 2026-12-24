@@ -442,3 +442,24 @@ def test_revisao5_textos_ressalvas_das_fichas():
     assert "na ordem inversa a PNAD passaria no critério" in rn
     # trilha EF: etapas não se somam (EF8 §12)
     assert "as etapas **não se somam**" in rn and "o funil explica" not in rn.lower()
+
+
+def test_revisao5_manchetes_d1_i1_cotas_ef6():
+    """Revisão 5, Fase B, item 13 (24/12/2026): números das manchetes D1, I1, cotas e EF6 que nenhum teste pegava."""
+    rn = " ".join(README.split())
+    # D1 (faseR_d1_shapley.csv, Negra, 2025T3–2026T2): parte associada, sobra e as duas escalas
+    assert f"cerca de {N['d1_assoc']}% do hiato de renda entre brancos e negros ocupados" in rn
+    assert f"Os {N['d1_sobra']}% restantes equivalem a cerca de {N['d1_sobra_renda']}% de renda média" in rn
+    assert f"a parte associada é {N['d1_assoc_log']}%; a escala muda a leitura em cerca de {N['d1_escala']} p.p." in rn
+    assert (f"sobra uma diferença de cerca de {N['d1_sobra_renda']}% na renda média ({N['d1_sobra_renda_log']}% em "
+            "médias geométricas)") in rn
+    # I1 (r8_f3_i1_decisao.json e r8_f3_i1_cortes.csv)
+    assert (f"ficam a {N['i1_dif']} p.p. uma da outra no hiato de renda do trabalho entre brancos e negros (sem "
+            f"diferença detectada; menor diferença detectável ≈ {N['i1_emd']} p.p.); entre quem ganha até "
+            f"{N['i1_corte_max']}, a distância cai para no máximo {N['i1_dif_cortes_max']} p.p.") in rn
+    assert (f"a correlação entre os estados foi {N['i1_pearson']}, abaixo do limiar de {N['i1_limiar']}. Corrigida "
+            f"pelo ruído amostral da PNADC por UF, seria {N['i1_disatenuada']}") in rn
+    # cotas: o poder do EMD é o do código (faseR_g1_boot.Z_EMD)
+    assert f"o desenho só detectaria com {N['g1_poder']}% de chance um efeito de cerca de" in rn
+    # EF6 (r8_f5_ef6_alto_retorno.csv, Medicina pela CINE 0912, 2023)
+    assert f"({N['med_pct_negros']}% × {N['med_pct_brancos']}% em 2023, razão {N['med_cine']}" in rn
