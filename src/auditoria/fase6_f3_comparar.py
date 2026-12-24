@@ -20,7 +20,7 @@ AUD = RAIZ / "docs/auditoria"
 SAIDA_CSV = AUD / "fase6_f3.csv"
 SAIDA_MD = AUD / "fase6_f3.md"
 REGISTRO = RAIZ / "docs/proveniencia/numeros_readme.csv"
-BLOCOS = {"datasus": "1 e 1b (DATASUS e população)", "censo": "2 (Censo 2022)", "pns": "4 (PNS 2019)"}
+BLOCOS = {"datasus": "1 e 1b (DATASUS e população)", "censo": "2 (Censo 2022)", "pns": "4 (PNS 2019)", "pof": "5 (POF 2017–18)"}
 TOL = {"ponto": 1e-6, "analitico": 1e-3}
 
 
@@ -65,6 +65,12 @@ def _hub() -> dict:
     sa3 = sa3[(sa3["ano"] == 2019) & (sa3["padronizacao"] == "idade x sexo x UF") & (sa3["raca"] == "Negra")].set_index("A")
     col3 = {"p_N": "p_a", "p_B": "p_b", "delta_b": "delta_b", "delta_p": "delta_p", "R": "R", "ep_delta_b": "ep_b",
             "ep_delta_p": "ep_p", "ep_R": "ep_R", "emd": "emd_pp", "q": "q_bh"}
+    hb3 = t("r8_f6_hb3_resultados.csv")
+    hb3 = hb3[hb3["especificacao"] == "principal: própria já paga"]
+    pp = hb3[hb3["escala"] == "PPML"].set_index("medida")
+    lo = hb3[hb3["escala"] == "log-OLS"].set_index("medida")
+    HIA, RR = "hiato bruto (ln m_B/m_N)", "R = parte entre domicílios de X igual ÷ hiato"
+    HIG = "hiato bruto (ȳ_B − ȳ_N, log-pontos)"
     tx = t("r8_f6_vi2_taxas.csv")
     tx = tx[tx["cenario"] == "principal"].set_index("nivel")
     b2 = {f"am_{i}{g}": am[f"BR|{i}|{g}"] for i in ("I2", "I6", "I7") for g in ("N", "B")}
@@ -104,6 +110,16 @@ def _hub() -> dict:
         **b2,
         **{f"sa3_{a}_{k}": sa3.loc[a, c] for a in ("A1", "A2", "A3") for k, c in col3.items()},
         **{f"sa3_{a}_saida": SAIDAS[sa3.loc[a, "saida"]] for a in ("A1", "A2", "A3")},
+        "hb3_mB": pp.loc[RR, "m_B"], "hb3_mN": pp.loc[RR, "m_N"], "hb3_mc": pp.loc[RR, "m_c"],
+        "hb3_razao": pp.loc[RR, "m_B"] / pp.loc[RR, "m_N"],
+        "hb3_Ga": pp.loc[HIA, "estimativa"], "hb3_Ra": pp.loc[RR, "estimativa"],
+        "hb3_Gg": lo.loc[HIG, "estimativa"], "hb3_Rg": lo.loc[RR, "estimativa"],
+        "hb3_ep_Ga": pp.loc[HIA, "ep"], "hb3_ep_Ra": pp.loc[RR, "ep"], "hb3_ep_Gg": lo.loc[HIG, "ep"], "hb3_ep_Rg": lo.loc[RR, "ep"],
+        "hb3_li_Ra": pp.loc[RR, "ic_inferior"], "hb3_ls_Ra": pp.loc[RR, "ic_superior"],
+        "hb3_li_Rg": lo.loc[RR, "ic_inferior"], "hb3_ls_Rg": lo.loc[RR, "ic_superior"],
+        "hb3_emd_Ra": pp.loc[RR, "emd"], "hb3_emd_Rg": lo.loc[RR, "emd"],
+        "hb3_q_Ra": pp.loc[RR, "p_bh"], "hb3_q_Rg": lo.loc[RR, "p_bh"],
+        "hb3_saida_Ra": CLASSES_HB3[pp.loc[RR, "classe"]], "hb3_saida_Rg": CLASSES_HB3[lo.loc[RR, "classe"]],
     }
 
 
@@ -114,6 +130,8 @@ RAZ_PCT = lambda x: 100 * (x - 1)
 ID = lambda x: x
 SAIDAS = {"persiste": 1, "acompanha a composição": 2, "sem diferença bruta detectada": 3, "indeterminado": 4}
 NEG = lambda x: -x
+CLASSES_HB3 = {"a maior parte acompanha as condições e a localização": 1,
+               "a maior parte fica entre domicílios de condições iguais": 2, "indeterminado": 3}
 # (A, chave) → (linha, texto do README, casas, transformação)
 README_SA3 = {("A1", "p_N"): ("L181", "7", 0, ID), ("A1", "p_B"): ("L181", "5", 0, ID),
               ("A3", "p_N"): ("L182", "19", 0, ID), ("A3", "p_B"): ("L182", "37", 0, ID),
@@ -194,6 +212,24 @@ ALVOS = [
                                 ("ep_delta_p", "EP de Δ_p", PCT, "analitico"), ("ep_R", "EP de R", ID, "analitico"),
                                 ("emd", "EMD (p.p.)", PCT, "analitico"), ("q", "q (BH, 3)", ID, "analitico"),
                                 ("saida", "saída da regra", ID, "decisao"))],
+    # bloco 5 (POF 2017–18): leituras do §10.4 (texto do README nas linhas L191–L192)
+    ("A9", "HB3", "aluguel estimado médio, branca (R$ jan/2018)", "HB3 m_B", "hb3_mB", ID, "ponto", None, None, None, None),
+    ("A9", "HB3", "aluguel estimado médio, negra (R$ jan/2018)", "HB3 m_N", "hb3_mN", ID, "ponto", None, None, None, None),
+    ("A9", "HB3", "PPML: média prevista dos negros com β dos brancos (m_c)", "HB3 m_c", "hb3_mc", ID, "ponto", None, None, None, None),
+    ("A9", "HB3", "razão das médias m_B ÷ m_N", "HB3 razao m_B/m_N", "hb3_razao", ID, "ponto", "L191", "1,8", 1, ID),
+    ("A9", "HB3", "PPML: hiato G_a = ln(m_B ÷ m_N)", "HB3 G_a", "hb3_Ga", ID, "ponto", None, None, None, None),
+    ("A9", "HB3", "PPML: R_a (README: 1 − R_a, em %)", "HB3 R_a", "hb3_Ra", ID, "ponto", "L192", "66", 0, lambda x: 100 * (1 - x)),
+    ("A9", "HB3", "log-OLS: hiato G_g (log-pontos)", "HB3 G_g", "hb3_Gg", ID, "ponto", None, None, None, None),
+    ("A9", "HB3", "log-OLS: R_g", "HB3 R_g", "hb3_Rg", ID, "ponto", None, None, None, None),
+    *[("A9", "HB3", rot, ck, hk, ID, "analitico", None, None, None, None) for rot, ck, hk in (
+        ("EP de G_a", "HB3 EP G_a", "hb3_ep_Ga"), ("EP de R_a", "HB3 EP R_a", "hb3_ep_Ra"),
+        ("EP de G_g", "HB3 EP G_g", "hb3_ep_Gg"), ("EP de R_g", "HB3 EP R_g", "hb3_ep_Rg"),
+        ("IC 95% de R_a, inferior", "HB3 IC R_a inferior", "hb3_li_Ra"), ("IC 95% de R_a, superior", "HB3 IC R_a superior", "hb3_ls_Ra"),
+        ("IC 95% de R_g, inferior", "HB3 IC R_g inferior", "hb3_li_Rg"), ("IC 95% de R_g, superior", "HB3 IC R_g superior", "hb3_ls_Rg"),
+        ("EMD de R_a", "HB3 EMD R_a", "hb3_emd_Ra"), ("EMD de R_g", "HB3 EMD R_g", "hb3_emd_Rg"),
+        ("p_BH de R_a = 0,5", "HB3 p_BH R_a", "hb3_q_Ra"), ("p_BH de R_g = 0,5", "HB3 p_BH R_g", "hb3_q_Rg"))],
+    ("A9", "HB3", "regra, PPML", "HB3 saida R_a", "hb3_saida_Ra", ID, "decisao", "L192", None, None, None),
+    ("A9", "HB3", "regra, log-OLS", "HB3 saida R_g", "hb3_saida_Rg", ID, "decisao", None, None, None, None),
     # diagnóstico: 2ª leituras acrescentadas DEPOIS da comparação (24/12/2026), fora da contagem principal
     ("diag", "VI1", "peso da indeterminada, universo das taxas (2ª leitura posterior)", "VI1 peso indeterminada 2022 BR (2a leitura posterior: universo das taxas)", "h_peso", ID, "ponto", None, None, None, None),
     ("diag", "SA2", "7+ consultas 2024, bruta, mães com idade conhecida (2ª leitura posterior)", "SA2 prenatal 7+ 2024 bruta (B-N) (2a leitura posterior: idade da mae conhecida)", "br7", PCT, "ponto", None, None, None, None),
@@ -202,10 +238,10 @@ ALVOS = [
 # números das linhas do bloco 1 que são constantes do texto (leitura 11): não calculados
 # "7" de "7 ou mais consultas" (L175) entrou depois da 1ª rodada: a leitura 11 não o listava
 CONSTANTES = {"L167": ["1"], "L175": ["7"], "L168": ["15", "29"], "L174": ["1"], "L177": ["1"], "L194": ["95"], "L197": ["15", "29"],
-              "L199": ["100"], "L201": ["15", "29"], "L190": ["2"], "L204": ["100"], "L184": ["12"]}
+              "L199": ["100"], "L201": ["15", "29"], "L190": ["2"], "L204": ["100"], "L184": ["12"], "L191": ["18"]}
 # números das linhas cobertas que dependem de um bloco ainda não feito (HB0 na PNADC: bloco 3)
 OUTRO_BLOCO = {"L170": ["0,05"]}
-ESTUDOS_FEITOS = {"SA0", "VI0", "SA1", "SA2", "VI1", "VI2", "HB0", "HB2", "SA3"}
+ESTUDOS_FEITOS = {"SA0", "VI0", "SA1", "SA2", "VI1", "VI2", "HB0", "HB2", "SA3", "HB3"}
 
 
 def t_pre() -> dict[int, float]:
@@ -226,13 +262,13 @@ def texto(v: float, casas: int) -> str:
 
 def comparar() -> list[dict]:
     calc = _calc_todos()
-    de_bloco = {k: n for b, n in (("censo", "2"), ("pns", "4")) for k in _calc(b)}
+    de_bloco = {k: n for b, n in (("censo", "2"), ("pns", "4"), ("pof", "5")) for k in _calc(b)}
     hub = _hub()
     reg = {r["id"]: r for r in csv.DictReader(open(REGISTRO, encoding="utf-8"))}
     out = []
     for alvo, est, desc, ck, hk, esc, tipo, linha, txt, casas, tr in ALVOS:
         h = float(esc(hub[hk]))
-        i = float(SAIDAS.get(calc[ck], calc[ck])) if ck in calc else float("nan")
+        i = float({**SAIDAS, **CLASSES_HB3}.get(calc[ck], calc[ck])) if ck in calc else float("nan")
         if tipo == "decisao":
             dif, tol, ok = abs(i - h), "igual", i == h
         else:
@@ -286,7 +322,7 @@ def relatorio(linhas: list[dict]) -> str:
     rep = sum(x["veredito"] == "reproduz" for x in prin)
     b1 = [x for x in prin if x["bloco"] == "1"]
     rep1 = sum(x["veredito"] == "reproduz" for x in b1)
-    feitos = [b for b in ("2", "4") if any(x["bloco"] == b for x in prin)]
+    feitos = [b for b in ("2", "4", "5") if any(x["bloco"] == b for x in prin)]
     t_ok = lambda xs: sum(x["texto"] == "igual" for x in xs)
     t_n = lambda xs: sum(x["texto"] != "" for x in xs)
     div = [x for x in prin if x["veredito"] != "reproduz" or x["texto"] == "DIFERENTE"]
@@ -297,8 +333,7 @@ def relatorio(linhas: list[dict]) -> str:
          "<!-- Gerado por `python -m src.auditoria.fase6_f3_comparar`; não editar à mão. -->", "",
          "Desenho, regras de independência, tolerâncias e leituras fixadas antes de rodar: "
          "[fase6_f3_desenho.md](fase6_f3_desenho.md) (§2, §5 e §10). Blocos feitos até aqui: "
-         + "; ".join(BLOCOS.values()) + ". Os blocos 3 (PNADC Visita 1) e 5 (POF) ainda não "
-         "foram feitos.", "",
+         + "; ".join(BLOCOS.values()) + ". O bloco 3 (PNADC Visita 1) ainda não foi feito.", "",
          "## Resumo", "",
          f"- Bloco 1: **{rep1} de {len(b1)}** itens dentro da tolerância; o texto do README sai igual em "
          f"**{t_ok(b1)} de {t_n(b1)}** números. Os {len(b1) - rep1} de fora têm causa achada: as fichas não fixam o "
@@ -309,9 +344,9 @@ def relatorio(linhas: list[dict]) -> str:
             + (", sem segunda leitura." if r == len(xs) and t_ok(xs) == t_n(xs) else "; ver Divergências."))(
              [x for x in prin if x["bloco"] == b], sum(x["veredito"] == "reproduz" for x in prin if x["bloco"] == b))
            for b in feitos],
-         f"- Cobertura das {cob['linhas']} linhas do README dos estudos SA0, VI0, SA1, SA2, VI1, VI2, HB0, HB2 e SA3: {cob['numeros']} números; "
-         f"{cob['conferidos']} conferidos aqui, {cob['constantes']} constantes do texto (15, 29, 1, 2, 7, 12, 95, 100; leitura 11 do "
-         "bloco 1, leitura 1 do bloco 2 e leitura 8 do bloco 4; o 7 entrou depois da 1ª rodada do bloco 1) e "
+         f"- Cobertura das {cob['linhas']} linhas do README dos estudos SA0, VI0, SA1, SA2, VI1, VI2, HB0, HB2, SA3 e HB3: {cob['numeros']} números; "
+         f"{cob['conferidos']} conferidos aqui, {cob['constantes']} constantes do texto (15, 29, 1, 2, 7, 12, 18, 95, 100; leitura 11 do "
+         "bloco 1, leitura 1 do bloco 2, leitura 8 do bloco 4 e leitura 11 do bloco 5; o 7 entrou depois da 1ª rodada do bloco 1) e "
          f"{cob['outro_bloco']} do HB0 na PNADC, que fica no bloco 3."
          + (f" Sem destino: {', '.join(cob['faltam'])}." if cob["faltam"] else " Nenhum número sem destino."),
          "- Nenhum resultado do Hub foi mudado.", "",
@@ -340,7 +375,17 @@ def relatorio(linhas: list[dict]) -> str:
          f"posições do `input_PNS_2019.sas` lidas por código próprio (`fase6_f3_pns.py`); {milhar(calc.get('PNS 2019 linhas no arquivo', 0))} "
          f"linhas; válidas: A1 {milhar(calc.get('SA3 A1 linhas validas', 0))}, A2 e A3 {milhar(calc.get('SA3 A2 linhas validas', 0))} "
          "(iguais às da §10 da SA3); nenhum estrato de UPA única. A saída da regra é comparada como código "
-         "(1 persiste, 2 acompanha a composição, 3 sem diferença bruta, 4 indeterminado).", "",
+         "(1 persiste, 2 acompanha a composição, 3 sem diferença bruta, 4 indeterminado).",
+         "- POF 2017–18: zips de dados, documentação e programas de leitura com SHA-256 igual ao MANIFEST: "
+         f"{'sim' if all(calc.get(f'{n} SHA-256 igual ao MANIFEST') == '1' for n in ('Dados_20230713.zip', 'Documentacao_20230713.zip', 'Programas_de_Leitura_20230713.zip')) else 'NÃO'}; "
+         "posições dos `.txt` lidas do dicionário do IBGE (não do código da H3.4, como faz a §13 da HB3; programa SAS no zip "
+         f"de leitura: {calc.get('programa SAS no zip de leitura', 'conferido')}); {milhar(calc.get('POF domicilios', 0))} domicílios, "
+         f"{calc.get('POF domicilios com mais de uma UC', '?')} com mais de uma UC, {calc.get('POF domicilios com referencia Amarela', '?')} "
+         f"com referência Amarela, brancos / negros na população principal {calc.get('POF populacao B / N', '?')} (iguais aos da §10 "
+         f"da HB3). {calc.get('POF estratos de UPA unica (contribuicao zero, leitura 13)', '?')} estrato de UPA única entra com "
+         "contribuição zero na variância (leitura 13, decidida pelo Felipe depois da parada da leitura 9 e antes de abrir os "
+         "alvos). A saída da regra é comparada como código (1 a maior parte acompanha as condições e a localização, 2 fica "
+         "entre domicílios de condições iguais, 3 indeterminado).", "",
          "## Itens", "",
          "| Bloco | Alvo | Estudo | Item | Linha | Hub | Independente | Dif. | Tolerância | Veredito | README | Texto |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -385,7 +430,7 @@ def relatorio(linhas: list[dict]) -> str:
     L += ["", "## O que isto não confere", "",
           "- Os números das fichas que não estão no README (EPs não citados, séries, sensibilidades), como no §7 do desenho.",
           "- A reprodução é independente de código, não de pessoa: quem escreveu este cálculo também executou a Fase 6.",
-          "- Os blocos 3 e 5. A frase do README sobre reprodução independente só muda com aprovação, depois de todos."]
+          "- O bloco 3. A frase do README sobre reprodução independente só muda com aprovação, depois de todos."]
     return "\n".join(L) + "\n"
 
 

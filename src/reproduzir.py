@@ -204,6 +204,8 @@ ETAPAS: tuple[Etapa, ...] = (
           "por escolaridade; zips de microdados e agregados Parte 2; sem src)", sem_m=True),
         P("auditoria.fase6_f3_pns", (), (), "fase 6, F3, bloco 4: segundo cálculo da SA3 (PNS 2019; posições do "
           "input .sas, linearização própria; sem src)", sem_m=True),
+        P("auditoria.fase6_f3_pof", (), (), "fase 6, F3, bloco 5: segundo cálculo da HB3 (POF 2017-18; posições do "
+          "dicionário do IBGE, PPML e OLS próprios; sem src)", sem_m=True),
         P("auditoria.fase6_f3_comparar", (), (), "fase 6, F3: compara com o Hub (docs/auditoria/fase6_f3.md)"),
     )),
     Etapa(9, "IR1 — PNADC × IRPF (topo corrigido)", (

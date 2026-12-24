@@ -23,7 +23,7 @@ python -m pytest -q                       # tem de passar antes de baixar qualqu
 
 ## 2. Plano e dados
 
-O plano tem 9 etapas e 202 passos (`python -m src.reproduzir` lista tudo, sem rodar):
+O plano tem 9 etapas e 203 passos (`python -m src.reproduzir` lista tudo, sem rodar):
 
 | Etapa | O quê | Passos |
 |---|---|---|
@@ -34,7 +34,7 @@ O plano tem 9 etapas e 202 passos (`python -m src.reproduzir` lista tudo, sem ro
 | 5 | Gráficos e decks | 20 |
 | 6 | Auditoria do Rumo ao 8 (Fases 1–6) | 75 |
 | 7 | Fase 8 (publicação) e registros | 9 |
-| 8 | Fase R e Roteiro 2 | 47 |
+| 8 | Fase R e Roteiro 2 | 48 |
 | 9 | IR1 — PNADC × IRPF (topo corrigido) | 13 |
 
 - Microdados da PNAD Contínua: 58 trimestres em `data/raw/pnadc_zips.csv`. O extrator confere o nome de cada zip e, quando registrado, o SHA-256. Se o IBGE republicou um zip, o extrator falha: **não use** `--aceitar-nova-versao` sem anotar; um zip novo é uma fonte diferente da que gerou os números.

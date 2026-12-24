@@ -2,14 +2,15 @@
 
 <!-- Gerado por `python -m src.auditoria.fase6_f3_comparar`; não editar à mão. -->
 
-Desenho, regras de independência, tolerâncias e leituras fixadas antes de rodar: [fase6_f3_desenho.md](fase6_f3_desenho.md) (§2, §5 e §10). Blocos feitos até aqui: 1 e 1b (DATASUS e população); 2 (Censo 2022); 4 (PNS 2019). Os blocos 3 (PNADC Visita 1) e 5 (POF) ainda não foram feitos.
+Desenho, regras de independência, tolerâncias e leituras fixadas antes de rodar: [fase6_f3_desenho.md](fase6_f3_desenho.md) (§2, §5 e §10). Blocos feitos até aqui: 1 e 1b (DATASUS e população); 2 (Censo 2022); 4 (PNS 2019); 5 (POF 2017–18). O bloco 3 (PNADC Visita 1) ainda não foi feito.
 
 ## Resumo
 
 - Bloco 1: **35 de 38** itens dentro da tolerância; o texto do README sai igual em **35 de 35** números. Os 3 de fora têm causa achada: as fichas não fixam o universo (seção Divergências); nas segundas leituras, acrescentadas depois da comparação, 3 de 3 reproduzem.
 - Bloco 2: **26 de 26** itens dentro da tolerância; o texto do README sai igual em **19 de 19** números, sem segunda leitura.
 - Bloco 4: **33 de 33** itens dentro da tolerância; o texto do README sai igual em **7 de 7** números, sem segunda leitura.
-- Cobertura das 35 linhas do README dos estudos SA0, VI0, SA1, SA2, VI1, VI2, HB0, HB2 e SA3: 77 números; 61 conferidos aqui, 15 constantes do texto (15, 29, 1, 2, 7, 12, 95, 100; leitura 11 do bloco 1, leitura 1 do bloco 2 e leitura 8 do bloco 4; o 7 entrou depois da 1ª rodada do bloco 1) e 1 do HB0 na PNADC, que fica no bloco 3. Nenhum número sem destino.
+- Bloco 5: **22 de 22** itens dentro da tolerância; o texto do README sai igual em **2 de 2** números, sem segunda leitura.
+- Cobertura das 37 linhas do README dos estudos SA0, VI0, SA1, SA2, VI1, VI2, HB0, HB2, SA3 e HB3: 80 números; 63 conferidos aqui, 16 constantes do texto (15, 29, 1, 2, 7, 12, 18, 95, 100; leitura 11 do bloco 1, leitura 1 do bloco 2, leitura 8 do bloco 4 e leitura 11 do bloco 5; o 7 entrou depois da 1ª rodada do bloco 1) e 1 do HB0 na PNADC, que fica no bloco 3. Nenhum número sem destino.
 - Nenhum resultado do Hub foi mudado.
 
 ## Entrada
@@ -20,6 +21,7 @@ Desenho, regras de independência, tolerâncias e leituras fixadas antes de roda
 - Censo 2022: 27 de 27 zips de microdados e o zip dos agregados por setor (Características do Domicílio, Parte 2) com SHA-256 igual ao `data/raw/MANIFEST.md`: sim; CSV lido por código próprio (`fase6_f3_censo.py`). Setores nos agregados: 458.772; valores não numéricos: X (sigilo, trocado por 1 e por 2, leitura 5).
 - VI2 por escolaridade: óbitos do SIM 15–29 (2022–2024) gravados pelo script do bloco 1 (63.499, igual ao `obitos_validos_cor_conhecida` da VI2) e população do Censo por escolaridade; IC pela variância de Poisson dos óbitos mais um bootstrap de Poisson por domicílio, 200 réplicas, semente própria (leitura 8); por isso o IC é comparado com a tolerância analítica.
 - PNS 2019: zip dos microdados e do dicionário com SHA-256 igual ao MANIFEST: sim; posições do `input_PNS_2019.sas` lidas por código próprio (`fase6_f3_pns.py`); 293.726 linhas; válidas: A1 88.531, A2 e A3 207.845 (iguais às da §10 da SA3); nenhum estrato de UPA única. A saída da regra é comparada como código (1 persiste, 2 acompanha a composição, 3 sem diferença bruta, 4 indeterminado).
+- POF 2017–18: zips de dados, documentação e programas de leitura com SHA-256 igual ao MANIFEST: sim; posições dos `.txt` lidas do dicionário do IBGE (não do código da H3.4, como faz a §13 da HB3; programa SAS no zip de leitura: nenhum (posições só do dicionário)); 57.920 domicílios, 112 com mais de uma UC, 301 com referência Amarela, brancos / negros na população principal 15310 / 23794 (iguais aos da §10 da HB3). 1 estrato de UPA única entra com contribuição zero na variância (leitura 13, decidida pelo Felipe depois da parada da leitura 9 e antes de abrir os alvos). A saída da regra é comparada como código (1 a maior parte acompanha as condições e a localização, 2 fica entre domicílios de condições iguais, 3 indeterminado).
 
 ## Itens
 
@@ -122,6 +124,28 @@ Desenho, regras de independência, tolerâncias e leituras fixadas antes de roda
 | 4 | A5 | SA3 | A3 EMD (p.p.) |  | 1,556519 | 1,556519 | 2.43e-15 | rel ≤ 0.001 | reproduz |  |  |
 | 4 | A5 | SA3 | A3 q (BH, 3) |  | 0,000000 | 0,000000 | 7.22e-15 | rel ≤ 0.001 | reproduz |  |  |
 | 4 | A5 | SA3 | A3 saída da regra |  | 1,000000 | 1,000000 | 0 | igual | reproduz |  |  |
+| 5 | A9 | HB3 | aluguel estimado médio, branca (R$ jan/2018) |  | 997,892422 | 997,892422 | 0 | rel ≤ 1e-06 | reproduz |  |  |
+| 5 | A9 | HB3 | aluguel estimado médio, negra (R$ jan/2018) |  | 544,656126 | 544,656126 | 0 | rel ≤ 1e-06 | reproduz |  |  |
+| 5 | A9 | HB3 | PPML: média prevista dos negros com β dos brancos (m_c) |  | 670,748875 | 670,748875 | 5.08e-16 | rel ≤ 1e-06 | reproduz |  |  |
+| 5 | A9 | HB3 | razão das médias m_B ÷ m_N | L191 | 1,832151 | 1,832151 | 0 | rel ≤ 1e-06 | reproduz | 1,8 | igual |
+| 5 | A9 | HB3 | PPML: hiato G_a = ln(m_B ÷ m_N) |  | 0,605491 | 0,605491 | 0 | rel ≤ 1e-06 | reproduz |  |  |
+| 5 | A9 | HB3 | PPML: R_a (README: 1 − R_a, em %) | L192 | 0,343920 | 0,343920 | 2.74e-15 | rel ≤ 1e-06 | reproduz | 66 | igual |
+| 5 | A9 | HB3 | log-OLS: hiato G_g (log-pontos) |  | 0,536921 | 0,536921 | 0 | rel ≤ 1e-06 | reproduz |  |  |
+| 5 | A9 | HB3 | log-OLS: R_g |  | 0,228240 | 0,228240 | 4.49e-13 | rel ≤ 1e-06 | reproduz |  |  |
+| 5 | A9 | HB3 | EP de G_a |  | 0,026802 | 0,026802 | 4.18e-08 | rel ≤ 0.001 | reproduz |  |  |
+| 5 | A9 | HB3 | EP de R_a |  | 0,025108 | 0,025108 | 1.32e-09 | rel ≤ 0.001 | reproduz |  |  |
+| 5 | A9 | HB3 | EP de G_g |  | 0,016449 | 0,016449 | 1.96e-08 | rel ≤ 0.001 | reproduz |  |  |
+| 5 | A9 | HB3 | EP de R_g |  | 0,017121 | 0,017121 | 1.3e-06 | rel ≤ 0.001 | reproduz |  |  |
+| 5 | A9 | HB3 | IC 95% de R_a, inferior |  | 0,294708 | 0,294708 | 2.21e-10 | rel ≤ 0.001 | reproduz |  |  |
+| 5 | A9 | HB3 | IC 95% de R_a, superior |  | 0,393131 | 0,393131 | 1.66e-10 | rel ≤ 0.001 | reproduz |  |  |
+| 5 | A9 | HB3 | IC 95% de R_g, inferior |  | 0,194683 | 0,194683 | 2.24e-07 | rel ≤ 0.001 | reproduz |  |  |
+| 5 | A9 | HB3 | IC 95% de R_g, superior |  | 0,261797 | 0,261797 | 1.66e-07 | rel ≤ 0.001 | reproduz |  |  |
+| 5 | A9 | HB3 | EMD de R_a |  | 0,070304 | 0,070304 | 1.32e-09 | rel ≤ 0.001 | reproduz |  |  |
+| 5 | A9 | HB3 | EMD de R_g |  | 0,047939 | 0,047939 | 1.3e-06 | rel ≤ 0.001 | reproduz |  |  |
+| 5 | A9 | HB3 | p_BH de R_a = 0,5 |  | 0,000000 | 0,000000 | 5.25e-08 | rel ≤ 0.001 | reproduz |  |  |
+| 5 | A9 | HB3 | p_BH de R_g = 0,5 |  | 0,000000 | 0,000000 | 0.000328 | rel ≤ 0.001 | reproduz |  |  |
+| 5 | A9 | HB3 | regra, PPML | L192 | 1,000000 | 1,000000 | 0 | igual | reproduz |  |  |
+| 5 | A9 | HB3 | regra, log-OLS |  | 1,000000 | 1,000000 | 0 | igual | reproduz |  |  |
 | 1 | diag | VI1 | peso da indeterminada, universo das taxas (2ª leitura posterior) |  | 24,897598 | 24,897598 | 0 | rel ≤ 1e-06 | reproduz |  |  |
 | 1 | diag | SA2 | 7+ consultas 2024, bruta, mães com idade conhecida (2ª leitura posterior) |  | 8,341800 | 8,341800 | 2.13e-16 | rel ≤ 1e-06 | reproduz |  |  |
 | 1 | diag | SA2 | 7+ consultas 2015, bruta, mães com idade conhecida (2ª leitura posterior) |  | 17,797330 | 17,797330 | 7.98e-16 | rel ≤ 1e-06 | reproduz |  |  |
@@ -144,4 +168,4 @@ Valores na unidade do cálculo independente (proporções em %, razões como raz
 
 - Os números das fichas que não estão no README (EPs não citados, séries, sensibilidades), como no §7 do desenho.
 - A reprodução é independente de código, não de pessoa: quem escreveu este cálculo também executou a Fase 6.
-- Os blocos 3 e 5. A frase do README sobre reprodução independente só muda com aprovação, depois de todos.
+- O bloco 3. A frase do README sobre reprodução independente só muda com aprovação, depois de todos.

@@ -1,6 +1,6 @@
 """Fase 6, F3 (validação independente da seção Saúde, moradia e violência): relatório em dia e regras do desenho.
 
-O cálculo precisa dos `.dbc` do DATASUS, da API do SIDRA e dos zips do Censo 2022 e da PNS 2019 (fora do CI); o teste confere o comparador e o relatório
+O cálculo precisa dos `.dbc` do DATASUS, da API do SIDRA e dos zips do Censo 2022, da PNS 2019 e da POF 2017-18 (fora do CI); o teste confere o comparador e o relatório
 versionados contra o CSV do cálculo, sem rodá-lo.
 """
 import ast
@@ -11,7 +11,7 @@ from src.auditoria import fase6_f3_comparar as C
 
 RAIZ = Path(__file__).resolve().parents[1]
 SCRIPTS = ["src/auditoria/fase6_f3_dbc.py", "src/auditoria/fase6_f3_datasus.py", "src/auditoria/fase6_f3_censo.py",
-           "src/auditoria/fase6_f3_pns.py"]
+           "src/auditoria/fase6_f3_pns.py", "src/auditoria/fase6_f3_pof.py"]
 
 
 def test_relatorio_em_dia():
@@ -74,3 +74,20 @@ def test_bloco4_reproduz_e_entrada_conferida():
     assert calc["Dicionario_e_input_20220530.zip SHA-256 igual ao MANIFEST"] == "1"
     assert (calc["SA3 A1 linhas validas"], calc["SA3 A2 linhas validas"]) == ("88531", "207845")   # §10 da SA3
     assert all(calc[f"SA3 {a} estratos de UPA unica"] == "0" for a in ("A1", "A2", "A3"))
+
+
+def test_bloco5_reproduz_e_entrada_conferida():
+    linhas = list(csv.DictReader(open(C.SAIDA_CSV, encoding="utf-8")))
+    b5 = [x for x in linhas if x["bloco"] == "5"]
+    assert {x["estudo"] for x in b5} == {"HB3"}
+    assert all(x["veredito"] == "reproduz" for x in b5)
+    assert sum(x["texto"] == "igual" for x in b5) == 2
+    calc = C._calc("pof")
+    assert all(calc[f"{n} SHA-256 igual ao MANIFEST"] == "1"
+               for n in ("Dados_20230713.zip", "Documentacao_20230713.zip", "Programas_de_Leitura_20230713.zip"))
+    # contagens da §10 da HB3
+    assert (calc["POF domicilios"], calc["POF domicilios com mais de uma UC"]) == ("57920", "112")
+    assert calc["POF domicilios com referencia Amarela"] == "301"
+    assert calc["POF populacao B / N"] == "15310 / 23794"
+    # leitura 13 (decisão do Felipe depois da parada): 1 estrato de UPA única com contribuição zero
+    assert calc["POF estratos de UPA unica (contribuicao zero, leitura 13)"] == "1"
