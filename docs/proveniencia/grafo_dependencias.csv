@@ -434,6 +434,10 @@ origem,destino,tipo,etapa,metodo
 171 auditoria.indice_desvios,docs/DESVIOS.md,grava,8,estatico
 172 auditoria.b5_t3_desenho,docs/auditoria/b5_t3_canais.csv,grava,8,estatico
 172 auditoria.b5_t3_desenho,docs/auditoria/b5_t3_desenho.csv,grava,8,estatico
+173 auditoria.revisao6_f2_mudancas,docs/auditoria/revisao6_f2_mudancas.csv,grava,8,estatico
+174 auditoria.revisao6_f2_m10_replicados,docs/auditoria/revisao6_f2_m10_replicados.csv,grava,8,estatico
+175 auditoria.revisao6_f2_m11_m12,docs/auditoria/revisao6_f2_m11_m12.csv,grava,8,estatico
+176 auditoria.revisao6_f2_asteriscos,docs/auditoria/revisao6_f2_asteriscos.json,grava,8,estatico
 179 auditoria.inventario_docs,docs/INVENTARIO_DOCS.md,grava,8,estatico
 180 auditoria.proveniencia_readme,docs/PROVENIENCIA_README.md,grava,8,estatico
 180 auditoria.proveniencia_readme,docs/proveniencia/numeros_readme.csv,grava,8,estatico
@@ -1701,6 +1705,11 @@ docs/auditoria/revisao5_faseC_g1_calculo.csv,188 auditoria.revisao5_faseC_compar
 docs/auditoria/revisao5_faseC_g1_diag_y2.csv,188 auditoria.revisao5_faseC_comparar,le,8,estatico
 docs/auditoria/revisao5_item8_desenho.md,184 auditoria.revisao5_comparar,le,8,estatico
 docs/auditoria/revisao5_item8_indep.json,184 auditoria.revisao5_comparar,le,8,estatico
+docs/auditoria/revisao6_f2_m10_replicados.csv,177 auditoria.faseR_numeros_readme,le,8,estatico
+docs/auditoria/revisao6_f2_m10_replicados.csv,README.md,citada,,registro/texto
+docs/auditoria/revisao6_f2_m11_m12.csv,177 auditoria.faseR_numeros_readme,le,8,estatico
+docs/auditoria/revisao6_f2_mudancas.csv,177 auditoria.faseR_numeros_readme,le,8,estatico
+docs/auditoria/revisao6_f2_mudancas.csv,README.md,citada,,registro/texto
 docs/img/apr_capital_interior.png,043 processing.graficos_aprofundamentos --modo registro,le,5,estatico
 docs/img/apr_capital_interior.png,049 processing.graficos_aprofundamentos,le,5,estatico
 docs/img/apr_desocupacao_escolaridade.png,134 auditoria.r8_f8_c5_t4 --classificar,le,7,estatico
