@@ -14,7 +14,7 @@ definições exatas estão no início do script. Horas em UTC.
 |---|---|
 | A. atualizado (texto posterior à geração das tabelas) | 55 de 57 (os 6 registros datados de `docs/auditoria/` ficam fora) |
 | B. vinculado (meta descreve o parquet do repositório) | 63 de 63 |
-| C. conferido (teste ou marca de conferência) | 14 de 63 (teste: 6; marca: 8) |
+| C. conferido (teste ou marca de conferência) | 15 de 63 (teste: 7; marca: 8) |
 | D. gerado por código versionado (commit limpo no meta) | 60 de 63 |
 | E. validado por implementação independente, depois da geração | 1 de 63 com todas as tabelas; 13 com parte |
 | F. depende de dados inacessíveis | 0 de 63 |
@@ -25,11 +25,11 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/ANALISE_FASE1.md` | 6 | `desalento_subutilizacao` | 2026-11-21 22:18 | 2026-12-22 16:23 | sim | sim | teste | sim | não | não |
 | `docs/ANALISE_RACA_GENERO.md` | 16 | `hiato_regional_pretaparda` | 2026-11-14 20:24 | 2026-12-22 16:23 | sim | sim | não | sim | não | não |
 | `docs/DESVIOS.md` | 5 | `extremos_composicao_racial` | 2026-11-25 13:51 | 2026-12-24 08:24 | sim | sim | não | sim | não | não |
-| `docs/LIMITACOES_E_METODOLOGIA.md` | 33 | `quartis_multi_racial` | 2026-11-25 14:08 | 2026-12-29 18:14 | sim | sim | teste | sim | 2 de 33 | não |
+| `docs/LIMITACOES_E_METODOLOGIA.md` | 33 | `quartis_multi_racial` | 2026-11-25 14:08 | 2026-12-29 20:25 | sim | sim | teste | sim | 2 de 33 | não |
 | `docs/PLANO.md` | 18 | `faixas_salario_minimo` | 2026-11-21 23:00 | 2026-12-22 19:12 | sim | sim | teste | não | 1 de 18 | não |
 | `docs/PLANO_DE_ANALISE.md` | 1 | `decomposicao_raca_genero` | 2026-11-02 13:07 | 2026-12-22 16:23 | sim | sim | não | sim | não | não |
-| `docs/PROVENIENCIA_README.md` | 2 | `d4_territorio` | 2026-12-15 00:05 | 2026-12-29 18:51 | sim | sim | não | sim | 1 de 2 | não |
-| `docs/REPRODUCAO_GRAFO.md` | 2 | `precisao_graficos` | 2026-11-25 14:26 | 2026-12-29 18:51 | sim | sim | não | sim | não | não |
+| `docs/PROVENIENCIA_README.md` | 2 | `d4_territorio` | 2026-12-15 00:05 | 2026-12-29 20:25 | sim | sim | não | sim | 1 de 2 | não |
+| `docs/REPRODUCAO_GRAFO.md` | 2 | `precisao_graficos` | 2026-11-25 14:26 | 2026-12-29 20:25 | sim | sim | não | sim | não | não |
 | `docs/auditoria/antes_depois.md` | 54 | `habitacao_hiato_regional` | 2026-11-20 16:46 | 2026-10-13 04:32 | n/a (registro datado) | sim | não | sim | 1 de 54 | não |
 | `docs/auditoria/faseR_f1.md` | 1 | `hiato_racial` | 2026-11-02 12:06 | 2026-12-15 00:07 | n/a (registro datado) | sim | não | sim | todas | não |
 | `docs/auditoria/faseR_f2.md` | 1 | `deflator_ibge` | 2026-09-04 20:02 | 2026-11-27 20:29 | n/a (registro datado) | sim | não | não | não | não |
@@ -38,7 +38,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/auditoria/rodada1.md` | 10 | `extremos_distribuicao_racial` | 2026-11-25 13:51 | 2026-10-13 02:26 | n/a (registro datado) | sim | não | sim | 2 de 10 | não |
 | `docs/studies/A/ficha.md` | 6 | `a6_dominancia` | 2026-11-02 14:17 | 2026-12-22 16:23 | sim | sim | não | sim | 1 de 6 | não |
 | `docs/studies/B1/ficha.md` | 10 | `b1_degraus_hiato` | 2026-11-02 14:45 | 2026-12-22 16:23 | sim | sim | não | sim | 2 de 10 | não |
-| `docs/studies/B2/ficha.md` | 2 | `b2_composicao_racial_coortes` | 2026-11-02 14:57 | 2026-12-24 03:48 | sim | sim | não | sim | não | não |
+| `docs/studies/B2/ficha.md` | 2 | `b2_composicao_racial_coortes` | 2026-11-02 14:57 | 2026-12-24 03:48 | sim | sim | teste | sim | não | não |
 | `docs/studies/B3/ficha.md` | 4 | `b3_quantis_janelas` | 2026-11-02 14:46 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
 | `docs/studies/B4/ficha.md` | 3 | `b4_apc` | 2026-11-02 15:00 | 2026-12-19 15:10 | sim | sim | não | sim | não | não |
 | `docs/studies/B5/ficha.md` | 3 | `b5_taxa_desocupacao` | 2026-11-02 14:45 | 2026-12-22 13:51 | sim | sim | não | sim | 1 de 3 | não |
@@ -46,7 +46,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/studies/C1/ficha.md` | 4 | `c1_quantis_celulas` | 2026-12-15 01:46 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
 | `docs/studies/C3/ficha.md` | 3 | `c123_racaxsexo_domiciliar_anual` | 2026-12-15 01:46 | 2026-12-19 15:10 | sim | sim | não | sim | não | não |
 | `docs/studies/C5/ficha.md` | 2 | `c5_tendencia` | 2026-12-15 01:51 | 2026-12-23 00:58 | sim | sim | marca | sim | não | não |
-| `docs/studies/D1/ficha.md` | 8 | `d1_extensiva_p1` | 2026-11-02 16:18 | 2026-12-24 03:50 | sim | sim | não | sim | não | não |
+| `docs/studies/D1/ficha.md` | 8 | `d1_extensiva_p1` | 2026-11-02 16:18 | 2026-12-29 20:25 | sim | sim | não | sim | não | não |
 | `docs/studies/D2/ficha.md` | 4 | `d2_sobrequalificacao` | 2026-12-15 00:05 | 2026-12-19 23:01 | sim | sim | não | sim | não | não |
 | `docs/studies/D3/ficha.md` | 3 | `d3_segregacao_200perm` | 2026-12-22 21:21 | 2026-12-22 21:14 | não | sim | teste | sim | não | não |
 | `docs/studies/D4.4/ficha.md` | 1 | `d44_segregacao_residencial` | 2026-10-20 21:40 | 2026-11-14 22:06 | sim | sim | não | sim | não | não |
