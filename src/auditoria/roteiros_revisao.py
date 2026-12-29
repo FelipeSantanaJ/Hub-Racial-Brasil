@@ -119,9 +119,10 @@ def outra_maquina() -> str:
          "- Python 3.12, git, ~15 GB de download e ~2 GB livres depois da extração (README, \"Como reproduzir\").",
          f"- Fora do `requirements.lock`: 7-Zip ({req.get('7z', 0)} passo(s)), `curl` ({req.get('curl', 0)}) e um venv "
          f"separado com `pyreaddbc` para o DATASUS ({req.get('venv_datasus', 0)}; Desvio 39).",
-         "- **Obstáculo conhecido fora do Windows:** `src/reproduzir.py` chama o venv do DATASUS em "
-         "`~/.venvs/r8_datasus/Scripts/python.exe`, caminho do Windows. Em Linux ou Mac esses passos falham; rode-os à "
-         "mão com `~/.venvs/r8_datasus/bin/python -m src.ingestion.<módulo>` e anote.",
+         "- **Caminhos fora do lock (revisão 6, M6):** o venv do DATASUS vem de `HUB_VENV_DATASUS` ou, sem ela, de "
+         "`~/.venvs/r8_datasus`, com `Scripts/python.exe` no Windows e `bin/python` nos outros sistemas; o `--executar` "
+         "pula esses passos e mostra o comando para rodar à mão. O 7-Zip vem de `HUB_7Z`, do PATH (`7z`/`7za`) ou da "
+         "pasta de programas do Windows. Esses caminhos ainda não rodaram fora do Windows: anote se falharem.",
          "- Anote: sistema operacional, CPU, memória, `python --version`, `git rev-parse HEAD` e a saída de "
          "`pip freeze` (compare com o `requirements.lock`).", "",
          "## 1. Clone e ambiente", "",

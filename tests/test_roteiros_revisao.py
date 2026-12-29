@@ -22,5 +22,5 @@ def test_revisor_lista_toda_linha_identificada_com_tabela_e_chave():
 def test_outra_maquina_avisa_o_que_nao_foi_feito_e_o_obstaculo_conhecido():
     t = RR.outra_maquina()
     assert "rodou só na máquina do autor" in t
-    assert "Scripts/python.exe" in t and "Linux ou Mac" in t      # venv do DATASUS com caminho do Windows
+    assert "HUB_VENV_DATASUS" in t and "bin/python" in t and "não rodaram fora do Windows" in t   # revisão 6, M6
     assert "--aceitar-nova-versao" in t and "Não atualize" in t

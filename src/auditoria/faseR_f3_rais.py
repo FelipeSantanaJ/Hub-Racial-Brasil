@@ -16,6 +16,7 @@ from __future__ import annotations
 import ftplib
 import hashlib
 import json
+import os
 import re
 import shutil
 import socket
@@ -34,9 +35,11 @@ RAIZ = Path(__file__).resolve().parents[2]
 DIR = RAIZ / "data" / "raw" / "externos" / "rais"
 AUD = RAIZ / "docs" / "auditoria"
 FTP, BASE = "ftp.mtps.gov.br", "/pdet/microdados/RAIS"
-# 7-Zip: no PATH (`7z`/`7za`) ou no caminho padrão do Windows (Desvio 83, achado C4 da R2.3)
-SETE_ZIP = (shutil.which("7z") or shutil.which("7za")
-            or next((c for c in (r"C:\Program Files\7-Zip\7z.exe",) if Path(c).exists()), None))
+# 7-Zip: `HUB_7Z`, no PATH (`7z`/`7za`) ou na pasta de programas do Windows (Desvio 83, achado C4 da R2.3; revisão 6,
+# M6: a pasta vem de %ProgramFiles%, sem caminho fixo)
+SETE_ZIP = (os.environ.get("HUB_7Z") or shutil.which("7z") or shutil.which("7za")
+            or next((str(c) for c in [Path(os.environ.get("ProgramFiles", "")) / "7-Zip" / "7z.exe"]
+                     if os.environ.get("ProgramFiles") and c.exists()), None))
 ANOS = (2019, 2020, 2021, 2022)
 ANOS_RAIS = (2019, 2022)   # escopo reduzido (ficha FR3, decisão do Felipe de 27/11/2026)
 RACA = {"2": "Branca", "4": "Preta", "8": "Parda", "1": "Indígena", "6": "Amarela", "9": "Não identificado", "-1": "Ignorado"}

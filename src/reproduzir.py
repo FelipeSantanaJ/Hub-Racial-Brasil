@@ -14,8 +14,9 @@ garante que todo script de `src/ingestion`, `src/processing` e `src/auditoria` e
 biblioteca ou ferramenta manual (com o motivo).
 
 Requisitos fora do `requirements.lock` (marcados em cada passo):
-  - 7-Zip (`7z` no PATH, ou em C:\\Program Files\\7-Zip): RAIS (`faseR_f3_rais agregar`).
-  - venv separado `~/.venvs/r8_datasus` com pyreaddbc (Desvio 39): `datasus_f5`, `datasus_f6`.
+  - 7-Zip (`7z`/`7za` no PATH, `HUB_7Z`, ou a pasta padrão do Windows): RAIS (`faseR_f3_rais agregar`).
+  - venv separado com pyreaddbc (Desvio 39): `datasus_f5`, `datasus_f6`. Caminho em `HUB_VENV_DATASUS` ou, sem ela,
+    `~/.venvs/r8_datasus`; o interpretador é `Scripts/python.exe` no Windows e `bin/python` nos outros sistemas.
   - `curl` do sistema: `inep_f5`.
   - `requirements-reimpl.txt` (Polars) num venv separado: reimplementação independente R8.1.6 (ferramenta manual).
 """
@@ -255,6 +256,8 @@ FERRAMENTAS = {
     "auditoria.revisao6_pof": "revisão 6, Fase B: recálculo independente na POF (zips do IBGE; sem importar src)",
     "auditoria.revisao6_rais": "revisão 6, Fase B: recálculo independente na RAIS (precisa do 7-Zip; sem importar src)",
     "auditoria.revisao6_sim": "revisão 6, Fase B: recálculo independente no SIM (venv do DATASUS; sem importar src)",
+    "auditoria.revisao6_f3_zips": "revisão 6, M5: baixa de novo os 58 zips da PNADC (~13 GB), grava o SHA-256 e compara "
+                                  "com o extrato; não gera tabela",
     "auditoria.proveniencia": "consulta a proveniência de um commit (argumento)",
     "auditoria.regenerar_tabela": "regenera uma tabela pelo nome (argumento)",
     "auditoria.validacao_cv": "validação pontual de CV de um trimestre (argumento)",
@@ -280,10 +283,17 @@ def todos_os_scripts() -> set[str]:
             for p in (RAIZ / "src" / d).glob("*.py")}
 
 
+def python_venv_datasus() -> Path:
+    """Interpretador do venv do DATASUS (revisão 6, M6): `HUB_VENV_DATASUS` ou `~/.venvs/r8_datasus`, com a pasta
+    de executáveis do sistema (`Scripts` no Windows, `bin` nos outros)."""
+    base = Path(os.environ.get("HUB_VENV_DATASUS", Path.home() / ".venvs" / "r8_datasus")).expanduser()
+    return base / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+
+
 def comando(p: Passo) -> list[str]:
     if p.sem_m:
         alvo = str(Path("src") / (p.modulo.replace(".", "/") + ".py"))
-        exe = "~/.venvs/r8_datasus/Scripts/python.exe" if "venv_datasus" in p.requer else sys.executable
+        exe = str(python_venv_datasus()) if "venv_datasus" in p.requer else sys.executable
         return [exe, "-I", "-X", "utf8", alvo, str(RAIZ), *p.args]
     return [sys.executable, "-m", f"src.{p.modulo}", *p.args]
 

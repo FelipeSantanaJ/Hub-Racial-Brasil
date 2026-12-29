@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import os
 import re
 from pathlib import Path
 
@@ -166,3 +167,16 @@ def test_manifest_cabecalho_honesto_e_secao_rais():
 def test_rais_7zip_por_shutil():
     from src.auditoria import faseR_f3_rais as F
     assert F.SETE_ZIP is None or Path(F.SETE_ZIP).name.lower().startswith("7z")
+
+
+def test_r6_m6_caminhos_portaveis(monkeypatch, tmp_path):
+    """Revisão 6, M6: venv do DATASUS por variável ou ~/.venvs, com a pasta de executáveis do sistema; sem caminho fixo
+    do Windows no roteiro nem no 7-Zip."""
+    monkeypatch.setenv("HUB_VENV_DATASUS", str(tmp_path / "v"))
+    esperado = tmp_path / "v" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    assert R.python_venv_datasus() == esperado
+    monkeypatch.delenv("HUB_VENV_DATASUS")
+    assert R.python_venv_datasus().parent.parent == Path.home() / ".venvs" / "r8_datasus"
+    for arq in ("src/reproduzir.py", "src/auditoria/faseR_f3_rais.py"):
+        texto = (R.RAIZ / arq).read_text(encoding="utf-8")
+        assert "r8_datasus/Scripts" not in texto and r"C:\Program Files" not in texto, arq
