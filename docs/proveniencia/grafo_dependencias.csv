@@ -1372,6 +1372,7 @@ docs/auditoria/r8_f3_d1_fechamento.csv,107 auditoria.r8_f5_ef7_verif,le,6,estati
 docs/auditoria/r8_f3_d1_shapley.csv,145 auditoria.faseR_d1_shapley,le,8,estatico
 docs/auditoria/r8_f3_d1_shapley.csv,146 auditoria.faseR_d1_shapley --domestico-dividido,le,8,estatico
 docs/auditoria/r8_f3_d44_escalas.csv,083 auditoria.r8_f3_verif,le,6,estatico
+docs/auditoria/r8_f3_d44_escalas.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
 docs/auditoria/r8_f3_h42_manski.csv,083 auditoria.r8_f3_verif,le,6,estatico
 docs/auditoria/r8_f3_h42_manski.csv,173 auditoria.faseR_numeros_readme,le,8,estatico
 docs/auditoria/r8_f3_h42_manski.csv,README.md,citada,,registro/texto

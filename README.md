@@ -467,10 +467,10 @@ com o TabNet e o SIDRA.
 - Em 2022, a taxa de homicídio de pessoas negras foi 2,5 vezes a de pessoas brancas, comparando pessoas de mesma idade
   e sexo; comparando também dentro da mesma UF, 2,18 vezes (IC 95% [2,13; 2,23]). Mesmo se todas as mortes de intenção
   indeterminada fossem homicídios, a razão seria 1,9. 1,1% dos homicídios não têm cor registrada e as mortes de
-  intenção indeterminada são 25% de homicídios + indeterminadas no Brasil. Esse 1,1% conta só os homicídios com idade
-  e sexo conhecidos, que entram na razão; o 1,4% da VI0 conta todos. A cor no óbito é informada por terceiros
-  (família, médico ou quem preenche a declaração) e a do Censo, usada no denominador, pelo morador; essa diferença
-  pode mudar a razão, para mais ou para menos. [VI1](docs/studies/VI1/ficha.md)
+  intenção indeterminada são 25% de homicídios + indeterminadas no Brasil. Esse percentual sem cor conta só os
+  homicídios com idade e sexo conhecidos, que entram na razão; o da VI0, acima, conta todos. A cor no óbito é
+  informada por terceiros (família, médico ou quem preenche a declaração) e a do Censo, usada no denominador, pelo
+  morador; essa diferença pode mudar a razão, para mais ou para menos. [VI1](docs/studies/VI1/ficha.md)
 - Entre 15 e 29 anos, a razão foi 3,0 (idade e sexo) e 2,6 (também por UF); com todas as mortes de intenção
   indeterminada, 2,5. Sem cor registrada: 1,0%. A diferença é maior entre pardos (razão 2,8) que entre pretos (1,4). É
   descrição, não efeito da cor. [VI1](docs/studies/VI1/ficha.md)

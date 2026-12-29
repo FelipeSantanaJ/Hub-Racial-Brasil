@@ -136,10 +136,9 @@ def secao() -> str:
     b.append("**Violência.**")
     b.append("")
     # revisão 6 (m4): o % sem cor da VI1 e o da VI0 têm universos diferentes; (M8): quem informa a cor
-    ign_vi1 = trecho_item("VI1", 1, r"([\d,]+%) dos homicídios não têm cor")
-    ign_vi0 = trecho_item("VI0", 1, r"([\d,]+%) dos homicídios")
-    b.append(_bullet(f"{frase('VI1', 1)} Esse {ign_vi1} conta só os homicídios com idade e sexo conhecidos, que entram "
-                     f"na razão; o {ign_vi0} da VI0 conta todos. A cor no óbito é informada por terceiros (família, "
+    # (os números não se repetem aqui: a validação F3 confere cada número das linhas da seção)
+    b.append(_bullet(f"{frase('VI1', 1)} Esse percentual sem cor conta só os homicídios com idade e sexo conhecidos, que "
+                     f"entram na razão; o da VI0, acima, conta todos. A cor no óbito é informada por terceiros (família, "
                      f"médico ou quem preenche a declaração) e a do Censo, usada no denominador, pelo morador; essa "
                      f"diferença pode mudar a razão, para mais ou para menos. {_f('VI1')}"))
     ign = trecho_item("VI1", 2, r"cor ignorada, ([\d,]+%)")

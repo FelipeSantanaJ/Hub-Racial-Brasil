@@ -4,7 +4,7 @@
 
 **Como foi feito.** Leitura estática do código de cada passo de `src/reproduzir.py`: citações literais de arquivos versionados, classificadas em gravação ou leitura pela linha onde aparecem. É uma aproximação: nomes montados em tempo de execução não são vistos, e uma citação pode ser classificada errado. As gravações exatas saem de uma rodada com `python -m src.reproduzir --executar --rastrear` (compara data e tamanho dos arquivos antes e depois de cada passo; grava `docs/proveniencia/rastro_gravacoes.csv`, que este script usa no lugar das gravações estimadas). Essa rodada ainda não foi feita. As leituras continuam estimadas: leituras de parquet em C++ (pyarrow, DuckDB) não passam pelo Python e não seriam vistas por um rastreador simples. A cobertura é a da rodada r25 (13–15/12/2026, clone limpo, mesma máquina; [r25_reproducao](auditoria/r25_reproducao.md)); arquivos posteriores a ela aparecem como não comparados.
 
-Passos no roteiro: 205. Arquivos versionados em `data/processed` e `docs/` (sem `_meta.json`): 1479. Arestas: 1756 (arquivo de arestas: [proveniencia/grafo_dependencias.csv](proveniencia/grafo_dependencias.csv)).
+Passos no roteiro: 205. Arquivos versionados em `data/processed` e `docs/` (sem `_meta.json`): 1479. Arestas: 1757 (arquivo de arestas: [proveniencia/grafo_dependencias.csv](proveniencia/grafo_dependencias.csv)).
 
 ## Camadas
 

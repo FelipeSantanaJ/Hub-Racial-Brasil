@@ -7,10 +7,10 @@ Os indicadores são **separados** e não se somam.
 
 | Indicador | Números | % |
 |---|---|---|
-| Números no README (fora anos e marcadores) | 449 em 213 linhas | 100% |
-| Proveniência identificada (ficha, tabela, chave, gerador, período) | 164 | 37% |
-| Pegos por teste automático (mutação) | 273 | 61% |
-| Reproduzidos de ponta a ponta (microdado → tabela → README) | 114 | 25% |
+| Números no README (fora anos e marcadores) | 447 em 212 linhas | 100% |
+| Proveniência identificada (ficha, tabela, chave, gerador, período) | 163 | 36% |
+| Pegos por teste automático (mutação) | 271 | 61% |
+| Reproduzidos de ponta a ponta (microdado → tabela → README) | 113 | 25% |
 
 Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `9ed97de`, mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: L157, L158, L011, L012, L049, L050, L051, L088, L163, L165, L095, L096, L097, L166, L167, L168, L169, L170, L171, L172, L173, L174, L175, L176, L177, L178, L179, L180, L181, L182, L183, L184, L185, L186, L187, L188, L189, L190, L191, L192, L193, L194, L195, L196, L197, L198, L199, L200, L201, L202, L203, L204. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
 
@@ -210,7 +210,7 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L193 | identificada | 2,5 | 2,5 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
 | L194 | identificada | 2,18 | 95 | 2,13 | 2,23 | 2,18 | 95 | 2,13 | 2,23 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
 | L195 | identificada | 1,9 | 1,1 | 1,9 | 1,1 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
-| L196 | identificada | 25 | 1,1 | 25 | 1,1 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
+| L196 | identificada | 25 | 25 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
 | L197 | identificada | 15 | 29 | 3,0 | 2,6 | 15 | 29 | 3,0 | 2,6 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
 | L198 | identificada | 2,5 | 1,0 | 2,8 | 1,4 | 2,5 | 1,0 | 2,8 | 1,4 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
 | L199 | identificada | 1,75 | 100 | 0,53 | 1,75 | 100 | 0,53 | docs/studies/VI1/ficha.md | docs/auditoria/r8_f6_vi1_principal.csv;docs/auditoria/r8_f6_vi1_por_raca.csv;docs/auditoria/r8_f6_vi1_y35_taxas.csv |
@@ -228,6 +228,5 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L211 | pendente | 87 | 45 | 54 | — | — | — |
 | L212 | pendente | 80 | — | — | — |
 | L213 | pendente | 28 | 6 | 28 | 6 | — | — |
-| L214 | pendente | 1,4 | 1,4 | — | — |
 | L215 | pendente | 10 | 10 | — | — |
 | L216 | pendente | 3.000 | 3.000 | — | — |
