@@ -51,7 +51,7 @@ CMP = [("Negra", "ne", g.COR_NEGRA)]
 NOTA_SERIE = "R$ reais, a preços do trimestre mais recente (deflator IBGE) · série 2012–2026"
 SUB_HS = "hiato = renda média Branca − renda média do grupo, % relativo ao grupo · Welch trimestre a trimestre"
 SUB_HS_IND = SUB_HS + " · série de Indígena suavizada (média móvel centrada de 4 trimestres, amostra pequena)"
-SUB_HSNAP = "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif."
+SUB_HSNAP = "% de diferença de renda · " + g.LEGENDA_P
 
 
 # ======================================================================= #
@@ -176,7 +176,7 @@ def _fig_serie_categorias(serie: pd.DataFrame, cores: dict, nome, pct=True) -> P
 
 
 def _fig_hiato_bar(cats, rotulos, por_cat: dict, cor, nome) -> Path:
-    """por_cat[cat] = (hiato_pct, p_valor). Uma barra por categoria, asterisco de Welch."""
+    """por_cat[cat] = (hiato_pct, p ajustado). Uma barra por categoria, asterisco de Welch pelo p ajustado (FDR)."""
     vals = [por_cat.get(c, (np.nan, np.nan)) for c in cats]
     validos = [v for v, _ in vals if pd.notna(v)]
     if not validos:
@@ -235,9 +235,9 @@ def _fig_hiato_bar_2cmp(por_cmp: dict, nome) -> Path:
 def _fig_hiato_heatmap(dados, dim_l, dim_c, nome) -> Path:
     ml, mc = g.METADADOS_DIM_HIATO[dim_l], g.METADADOS_DIM_HIATO[dim_c]
     ol, oc = ml["ordem"], mc["ordem"]
-    d = pg.mascarar_linhas(dados[dados[dim_l].isin(ol) & dados[dim_c].isin(oc)], ["hiato_percentual", "p_valor"])
+    d = pg.mascarar_linhas(dados[dados[dim_l].isin(ol) & dados[dim_c].isin(oc)], ["hiato_percentual", g.P_GRAFICO])
     m = d.pivot_table(index=dim_l, columns=dim_c, values="hiato_percentual").reindex(index=ol, columns=oc)
-    mp = d.pivot_table(index=dim_l, columns=dim_c, values="p_valor").reindex(index=ol, columns=oc)
+    mp = d.pivot_table(index=dim_l, columns=dim_c, values=g.P_GRAFICO).reindex(index=ol, columns=oc)
     arr = m.to_numpy(dtype=float)
     fin = arr[np.isfinite(arr)]
     if not len(fin):
@@ -292,7 +292,7 @@ def _hia_filtra(hia, combo, **kw):
 
 def _hiato_serie_1(hia, combo, comparacao, suavizar, **kw) -> pd.DataFrame:
     """Série (1 coluna, index=data) do hiato % de uma comparação."""
-    d = pg.mascarar_linhas(_hia_filtra(hia, combo, comparacao=comparacao, **kw).copy(), ["hiato_percentual", "p_valor"])
+    d = pg.mascarar_linhas(_hia_filtra(hia, combo, comparacao=comparacao, **kw).copy(), ["hiato_percentual", g.P_GRAFICO])
     if d.empty:
         return pd.DataFrame()
     d["data"] = pd.to_datetime(d["ano"].astype(str) + "-" + ((d["trimestre"] - 1) * 3 + 1).astype(str) + "-01")
@@ -304,7 +304,7 @@ def _hiato_serie_1(hia, combo, comparacao, suavizar, **kw) -> pd.DataFrame:
 
 def _hiato_serie_cat(hia, combo, dim, cats, comparacao, suavizar, **kw) -> pd.DataFrame:
     """Série com uma coluna por categoria de `dim` (para o gráfico combinado)."""
-    d = pg.mascarar_linhas(_hia_filtra(hia, combo, comparacao=comparacao, **kw).copy(), ["hiato_percentual", "p_valor"])
+    d = pg.mascarar_linhas(_hia_filtra(hia, combo, comparacao=comparacao, **kw).copy(), ["hiato_percentual", g.P_GRAFICO])
     if d.empty:
         return pd.DataFrame()
     d["data"] = pd.to_datetime(d["ano"].astype(str) + "-" + ((d["trimestre"] - 1) * 3 + 1).astype(str) + "-01")
@@ -317,8 +317,8 @@ def _hiato_snap_1(hia, combo, comparacao, **kw):
     d = _hia_filtra(hia, combo, comparacao=comparacao, **kw)
     if d.empty:
         return (np.nan, np.nan)
-    r = pg.mascarar_linhas(d.sort_values(["ano", "trimestre"]).iloc[[-1]], ["hiato_percentual", "p_valor"]).iloc[0]
-    return (r["hiato_percentual"], r["p_valor"])
+    r = pg.mascarar_linhas(d.sort_values(["ano", "trimestre"]).iloc[[-1]], ["hiato_percentual", g.P_GRAFICO]).iloc[0]
+    return (r["hiato_percentual"], r[g.P_GRAFICO])
 
 
 # ======================================================================= #

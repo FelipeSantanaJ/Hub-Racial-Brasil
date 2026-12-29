@@ -7,9 +7,9 @@ Os indicadores são **separados** e não se somam.
 
 | Indicador | Números | % |
 |---|---|---|
-| Números no README (fora anos e marcadores) | 447 em 212 linhas | 100% |
-| Proveniência identificada (ficha, tabela, chave, gerador, período) | 163 | 36% |
-| Pegos por teste automático (mutação) | 271 | 61% |
+| Números no README (fora anos e marcadores) | 458 em 214 linhas | 100% |
+| Proveniência identificada (ficha, tabela, chave, gerador, período) | 161 | 35% |
+| Pegos por teste automático (mutação) | 282 | 62% |
 | Reproduzidos de ponta a ponta (microdado → tabela → README) | 113 | 25% |
 
 Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `9ed97de`, mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: L157, L158, L011, L012, L049, L050, L051, L088, L163, L165, L095, L096, L097, L166, L167, L168, L169, L170, L171, L172, L173, L174, L175, L176, L177, L178, L179, L180, L181, L182, L183, L184, L185, L186, L187, L188, L189, L190, L191, L192, L193, L194, L195, L196, L197, L198, L199, L200, L201, L202, L203, L204. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
@@ -52,7 +52,7 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L030 | pendente | 1 | — | — | — |
 | L031 | pendente | 65,7 | 60 | — | — | — |
 | L032 | pendente | 17,5 | 17,5 | — | — |
-| L033 | pendente | 99 | 82 | 29 | 15 | 99 | 82 | 29 | 15 | — | — |
+| L033 | pendente | 29 | 15 | 29 | 15 | — | — |
 | L034 | pendente | 8,30 | 32 | 32 | — | — |
 | L035 | pendente | 16 | 2 | 16 | — | — |
 | L036 | pendente | 10 | — | — | — |
@@ -87,7 +87,6 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L065 | identificada | 26 | 29 | 29 | docs/studies/D1/ficha.md | docs/auditoria/faseR_d1_shapley.csv |
 | L066 | identificada | 16 | 16 | docs/studies/D1/ficha.md | docs/auditoria/faseR_d1_shapley.csv |
 | L067 | identificada | 78 | 7 | 78 | 7 | docs/studies/D1/ficha.md | docs/auditoria/faseR_d1_shapley.csv |
-| L068 | identificada | 27 | 22 | 27 | 22 | docs/studies/D1/ficha.md | docs/auditoria/faseR_d1_shapley.csv |
 | L069 | identificada | 16 | 10 | 16 | 10 | docs/studies/D1/ficha.md | docs/auditoria/faseR_d1_shapley.csv |
 | L070 | pendente | 27 | — | — | — |
 | L071 | pendente | 4 | — | — | — |
@@ -97,10 +96,10 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L160 | identificada | 0,008 | 0,027 | 0,011 | 0,008 | 0,027 | 0,011 | docs/studies/D4/ficha.md | data/processed/d4_territorio.parquet |
 | L074 | pendente | 35 | — | — | — |
 | L075 | pendente | 4 | — | — | — |
-| L076 | pendente | 14 | 15 | 10 | 18 | 10 | 18 | — | — |
+| L076 | pendente | 14 | 15 | 10 | 10 | — | — |
 | L077 | pendente | 15 | 18 | 24 | — | — | — |
-| L078 | pendente | 6,9 | 11,8 | 19 | 20,5 | 12,8 | 6,9 | 11,8 | 20,5 | 12,8 | — | — |
-| L079 | pendente | 25 | 29 | 15,4 | 18,5 | 15,4 | 18,5 | — | — |
+| L078 | pendente | 6,9 | 11,8 | 4,9 | 3,7 | 6,2 | 19 | 6,9 | 11,8 | 4,9 | 3,7 | 6,2 | — | — |
+| L079 | pendente | 20,5 | 12,8 | 7,7 | 10,3 | 5,2 | 25 | 29 | 15,4 | 18,5 | 20,5 | 12,8 | 7,7 | 10,3 | 5,2 | 15,4 | 18,5 | — | — |
 | L080 | pendente | 65 | 49 | — | — | — |
 | L081 | pendente | 40 | — | — | — |
 | L082 | pendente | 9 | 0,4 | — | — | — |
@@ -127,7 +126,7 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L099 | pendente | 10 | — | — | — |
 | L100 | pendente | 10 | — | — | — |
 | L101 | pendente | 37 | 57 | 37 | 57 | — | — |
-| L102 | pendente | 20 | 84 | 20 | — | — |
+| L102 | pendente | 20 | 20 | — | — |
 | L103 | pendente | 61 | 5.000 | 61 | — | — |
 | L104 | pendente | 10 | — | — | — |
 | L105 | pendente | 57,3 | 3,4 | 0,76 | 57,3 | 3,4 | 0,76 | — | — |
@@ -164,7 +163,7 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L138 | pendente | 0,16 | 0,04 | 0,16 | 0,04 | — | — |
 | L139 | pendente | 58 | — | — | — |
 | L140 | pendente | 10 | 1 | 15 | 58 | 1 | 9 | — | — | — |
-| L141 | pendente | 200 | 9 | 5 | 5 | 6 | 0,25 | 0,38 | 10 | 3 | 8 | 0,99 | 1,03 | 4,2 | 3,4 | 3,1 | 17,4 | 2 | 6 | 5 | 5 | 6 | 0,25 | 0,38 | 10 | 3 | 8 | 4,2 | 3,4 | 6 | — | — |
+| L141 | pendente | 200 | 9 | 5 | 5 | 6 | 0,25 | 0,38 | 10 | 3 | 8 | 3,5 | 0,7 | 0,99 | 1,03 | 4,2 | 3,4 | 3,1 | 17,4 | 2 | 6 | 5 | 5 | 6 | 0,25 | 0,38 | 10 | 3 | 8 | 3,5 | 0,7 | 4,2 | 3,4 | 6 | — | — |
 | L142 | pendente | 80 | 1 | — | — | — |
 | L143 | pendente | 3 | 8 | 3 | — | — | — |
 | L144 | pendente | 8 | 8 | 30 | — | — | — |
@@ -230,3 +229,6 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L213 | pendente | 28 | 6 | 28 | 6 | — | — |
 | L215 | pendente | 10 | 10 | — | — |
 | L216 | pendente | 3.000 | 3.000 | — | — |
+| L217 | pendente | 99 | 82 | 17,0 | 9,4 | 24,6 | 99 | 82 | 17,0 | 9,4 | 24,6 | — | — |
+| L218 | pendente | 3,1 | 1,5 | 4,6 | 3,1 | 1,5 | 4,6 | — | — |
+| L219 | pendente | 84 | — | — | — |

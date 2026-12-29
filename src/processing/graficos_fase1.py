@@ -1448,6 +1448,12 @@ def _descricao_dims(dims: tuple[str, ...]) -> str:
     return f"{rotulos[0]}, {rotulos[1]} e {rotulos[2]}"
 
 
+# Revisão 6 (m1): o asterisco dos gráficos de hiato segue o p ajustado por Benjamini–Hochberg dentro da família da
+# tabela (`p_valor_bh`, gravado por `src/inference/saida.py`), não o p nominal.
+P_GRAFICO = "p_valor_bh"
+LEGENDA_P = "Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif."
+
+
 def _marca_significancia(p: float) -> str:
     if pd.isna(p):
         return ""
@@ -1472,7 +1478,7 @@ def _grafico_hiato_bar(dados: pd.DataFrame, dim: str, titulo: str, subtitulo: st
     minv, maxv = min(0, valores.min()), max(0, valores.max())
     margem = (maxv - minv) * 0.18 or 1
     ax.set_ylim(minv - margem * (1.1 if minv < 0 else 0), maxv + margem)
-    for i, (v, p) in enumerate(zip(valores, d["p_valor"])):
+    for i, (v, p) in enumerate(zip(valores, d[P_GRAFICO])):
         if pd.isna(v):
             continue
         marca = _marca_significancia(p)
@@ -1500,7 +1506,7 @@ def _grafico_hiato_heatmap(
 
     matriz = dados.pivot_table(index=dim_linha, columns=dim_coluna, values="hiato_percentual")
     matriz = matriz.reindex(index=ordem_linha, columns=ordem_coluna)
-    matriz_p = dados.pivot_table(index=dim_linha, columns=dim_coluna, values="p_valor")
+    matriz_p = dados.pivot_table(index=dim_linha, columns=dim_coluna, values=P_GRAFICO)
     matriz_p = matriz_p.reindex(index=ordem_linha, columns=ordem_coluna)
 
     valores_validos = matriz.values[np.isfinite(matriz.values.astype(float))]
@@ -1560,7 +1566,7 @@ def _grafico_hiato_heatmap_paineis(
         sub = dados[dados[dim_painel] == val_painel]
         matriz = sub.pivot_table(index=dim_linha, columns=dim_coluna, values="hiato_percentual")
         matriz = matriz.reindex(index=ordem_linha, columns=ordem_coluna)
-        matriz_p = sub.pivot_table(index=dim_linha, columns=dim_coluna, values="p_valor")
+        matriz_p = sub.pivot_table(index=dim_linha, columns=dim_coluna, values=P_GRAFICO)
         matriz_p = matriz_p.reindex(index=ordem_linha, columns=ordem_coluna)
         im = ax.imshow(matriz.values.astype(float), cmap=CMAP_DIVERGENTE_HIATO, vmin=-limite, vmax=limite, aspect="auto")
 
@@ -1623,7 +1629,7 @@ def graficos_hiatos_multidimensionais(hiatos: dict[str, pd.DataFrame]) -> list[P
             desc = _descricao_dims(dims)
             titulo = f"Hiato de renda {rotulo_escopo}, por {desc} — Brasil"
             subtitulo = (
-                "% de diferença de renda · Welch: ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · "
+                "% de diferença de renda · " + LEGENDA_P + " · "
                 "trimestre mais recente"
             )
             nome_arquivo = f"{nome_base}.png"

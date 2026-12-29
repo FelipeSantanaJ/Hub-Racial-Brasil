@@ -46,6 +46,31 @@ def _d44(escala: str) -> float:
     raise KeyError(escala)
 
 
+def _mudancas_r6() -> dict[str, str]:
+    import pandas as pd
+    e = pd.read_parquet(RAIZ / "data" / "processed" / "e1_escolarizacao_idade.parquet")
+    e = e[e.periodo == "mudança (recente − 2012)"].set_index("chave")
+    out = {}
+    for k, ch in (("freq1824", "frequenta · 18–24 · Negra"), ("em19", "medio_completo · 19 · Negra"),
+                  ("sup", "superior_completo · 25–29 · Negra")):
+        r = e.loc[ch]
+        out |= {f"r6_e1_{k}_d": br(float(r.estimativa)), f"r6_e1_{k}_lo": br(float(r.ic_inferior)),
+                f"r6_e1_{k}_hi": br(float(r.ic_superior))}
+    # m10: EP da D1 por réplicas × linearizado (2026T2); m11: aumento máximo do IC com gl do desenho; m12: UPAs fora
+    rep = {r["estatistica"].split(" ")[4]: float(r["razao_rep_lin"]) for r in _linhas("revisao6_f2_m10_replicados.csv")}
+    out |= {"r6_m10_e0_pct": br(100 * (rep["E0"] - 1)), "r6_m10_e8_pct": br(100 * abs(rep["E8"] - 1))}
+    m11 = [r for r in _linhas("revisao6_f2_m11_m12.csv") if r["item"] == "m11"]
+    out |= {"r6_m11_celulas": str(len(m11)),
+            "r6_m11_max_pct": br(max(float(r["aumento_meia_largura_pct"]) for r in m11), 2)}
+    m12 = {(r["trimestre"], r["celula"].startswith("só")): r for r in _linhas("revisao6_f2_m11_m12.csv") if r["item"] == "m12"}
+    for tri in ("2012T1", "2026T2"):
+        out[f"r6_m12_upas_{tri}"] = str(int(m12[(tri, False)]["n_upas"]) - int(m12[(tri, True)]["n_upas"]))
+    out["r6_m12_dif_max"] = f"{max(abs(float(m12[(x, True)]['ep_diferenca']) / float(m12[(x, False)]['ep_diferenca']) - 1) for x in ('2012T1', '2026T2')):.0e}"
+    t = {r["estatistica"]: r for r in _linhas("revisao6_f2_mudancas.csv")}["T1 mudança Negra 2012→2025"]
+    out |= {"r6_t1_d": br(-float(t["valor"])), "r6_t1_lo": br(-float(t["ic_sup"])), "r6_t1_hi": br(-float(t["ic_inf"]))}
+    return out
+
+
 def _pp(estatistica: str) -> float:
     for r in _linhas("r8_f2_preta_parda.csv"):
         if r["estatistica"] == estatistica:
@@ -272,6 +297,8 @@ def numeros() -> dict[str, str]:
         "d_negra_2021": br(_pp("D_Negra 2020T3→2021T4")),
         "d_negra_2021_lo": br(_campo_pp("D_Negra 2020T3→2021T4", "ic_inf")),
         "d_negra_2021_hi": br(_campo_pp("D_Negra 2020T3→2021T4", "ic_sup")),
+        # revisão 6, Fase 2 (M1): IC da mudança nas tendências (E1 da tabela; T1 de revisao6_f2_mudancas.csv)
+        **_mudancas_r6(),
         # revisão 6 (m9): renda do entorno por escala (R8.3.7), amostra comum de municípios
         "d44_setor": br(_d44("setor"), 0), "d44_distrito": br(_d44("distrito"), 0),
         # contagens do README

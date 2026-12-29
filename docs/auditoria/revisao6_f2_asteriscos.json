@@ -1,0 +1,90 @@
+{
+ "imagens_com_marca": 38,
+ "marcas": 609,
+ "marcas_que_mudam": 51,
+ "imagens_que_mudam": 16,
+ "marcas_que_perdem_significancia": 21,
+ "imagens_com_perda": 8,
+ "por_imagem": {
+  "arvore/arv_gfe_mulheres_hiato_ne.png": {
+   "mudam": 1,
+   "perdem": 0,
+   "marcas": 24
+  },
+  "arvore/arv_gfe_homens_hiato_ne.png": {
+   "mudam": 4,
+   "perdem": 1,
+   "marcas": 27
+  },
+  "arvore/arv_gge2_mulheres_hiato_ne.png": {
+   "mudam": 1,
+   "perdem": 0,
+   "marcas": 26
+  },
+  "arvore/arv_gge2_homens_hiato_ne.png": {
+   "mudam": 1,
+   "perdem": 0,
+   "marcas": 27
+  },
+  "arvore/arv_ge_hiato_ne.png": {
+   "mudam": 3,
+   "perdem": 0,
+   "marcas": 27
+  },
+  "fase1/hiato_faixa_etaria_pretaparda.png": {
+   "mudam": 1,
+   "perdem": 0,
+   "marcas": 4
+  },
+  "fase1/hiato_genero_geracao_pretaparda.png": {
+   "mudam": 3,
+   "perdem": 2,
+   "marcas": 8
+  },
+  "fase1/hiato_genero_escolaridade_pretaparda.png": {
+   "mudam": 2,
+   "perdem": 1,
+   "marcas": 14
+  },
+  "fase1/hiato_faixa_etaria_escolaridade_todas.png": {
+   "mudam": 1,
+   "perdem": 0,
+   "marcas": 28
+  },
+  "fase1/hiato_faixa_etaria_escolaridade_pretaparda.png": {
+   "mudam": 5,
+   "perdem": 4,
+   "marcas": 28
+  },
+  "fase1/hiato_geracao_escolaridade_todas.png": {
+   "mudam": 3,
+   "perdem": 0,
+   "marcas": 28
+  },
+  "fase1/hiato_geracao_escolaridade_pretaparda.png": {
+   "mudam": 3,
+   "perdem": 2,
+   "marcas": 28
+  },
+  "fase1/hiato_genero_faixa_etaria_escolaridade_todas.png": {
+   "mudam": 5,
+   "perdem": 1,
+   "marcas": 56
+  },
+  "fase1/hiato_genero_faixa_etaria_escolaridade_pretaparda.png": {
+   "mudam": 7,
+   "perdem": 4,
+   "marcas": 56
+  },
+  "fase1/hiato_genero_geracao_escolaridade_todas.png": {
+   "mudam": 2,
+   "perdem": 0,
+   "marcas": 56
+  },
+  "fase1/hiato_genero_geracao_escolaridade_pretaparda.png": {
+   "mudam": 9,
+   "perdem": 6,
+   "marcas": 56
+  }
+ }
+}

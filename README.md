@@ -168,7 +168,9 @@ telefone, 2020–21) e a mudança do questionário de educação no 4º trimestr
 Entre quem trabalha e tem renda, o hiato Branca × Negra é de 65,7% (2026 T2): pessoas negras ganham 60% do que
 ganham pessoas brancas. Contando **todos os adultos** (quem não está ocupado entra com zero), o hiato sobe, e muito
 mais entre mulheres (+17,5 p.p. em média nos trimestres de 2012 a 2026). Pela **renda do domicílio por pessoa**, todas as idades, o hiato era de
-99% em 2012 e de 82% em 2025, e 29% das pessoas negras viviam abaixo de meio salário mínimo por pessoa (15% das
+99% em 2012 e de 82% em 2025 (17,0 p.p. a menos; IC95% 9,4 a 24,6,
+[revisao6_f2_mudancas](docs/auditoria/revisao6_f2_mudancas.csv); parte da queda pode vir de quem passou a se declarar
+preto ou pardo, [B2](docs/studies/B2/ficha.md)), e 29% das pessoas negras viviam abaixo de meio salário mínimo por pessoa (15% das
 brancas). Com a linha internacional de US$ 8,30 por dia (PPC de 2021, convertida para reais), são 32% das pessoas
 negras e 16% das brancas: o mesmo ~2× ([T](docs/studies/T/ficha.md); cálculo do Hub com a renda da PNAD Contínua, não
 a taxa oficial do Banco Mundial). Uma pessoa negra ocupada tem um terço da chance de uma pessoa branca de estar entre os 10% que mais
@@ -239,8 +241,7 @@ Na escala da manchete (razão de médias), cerca de 71% do hiato de renda entre 
 **associado** a idade, sexo, instrução, território, horas, vínculo, ocupação e atividade (2025–26). Os 29% restantes
 equivalem a cerca de 16% de renda média e não são medida de discriminação nem de sua ausência. Em médias geométricas
 (log), a parte associada é 78%; a escala muda a leitura em cerca de 7 p.p. Na escala da manchete, instrução, ocupação
-e vínculo são os blocos com maior parte associada. Desde 2012, a parte associada à instrução caiu de 27% para 22% do
-hiato ([D1](docs/studies/D1/ficha.md), [R8.3.1](docs/studies/R8.3.1/ficha.md)). Segundo a literatura, parte
+e vínculo são os blocos com maior parte associada ([D1](docs/studies/D1/ficha.md), [R8.3.1](docs/studies/R8.3.1/ficha.md)). Segundo a literatura, parte
 dessas características resulta de desigualdades anteriores (premissa, não estudada aqui) — "associado" não quer dizer
 "explicado" no sentido de justificado.
 
@@ -275,10 +276,11 @@ kernel — o Hub não afirma nem "teto de vidro" nem "piso pegajoso" ([D1](docs/
 
 ![Conclusão por idade](docs/img/onda4_e1_conclusao_por_idade.png)
 
-Até os 14 anos, crianças brancas e negras frequentam a escola na mesma proporção; aos 15, a proporção na etapa adequada é 10 p.p. maior entre as brancas (18 p.p. em 2012); o indicador só conta o
+Até os 14 anos, crianças brancas e negras frequentam a escola na mesma proporção; aos 15, a proporção na etapa adequada é 10 p.p. maior entre as brancas; o indicador só conta o
 atraso a partir dos 15, então a diferença pode começar antes. Aos 18–24, a diferença de frequência à escola cresceu de
-6,9 para 11,8 p.p. Desde 2012, a diferença de ensino médio completo aos 19 anos caiu de 20,5 para 12,8 pontos, mas
-a de diploma superior aos 25–29 **aumentou**, de 15,4 para 18,5 pontos ([E1](docs/studies/E1/ficha.md)). Entre jovens que
+6,9 para 11,8 p.p. (+4,9 p.p.; IC95% 3,7 a 6,2). Desde 2012, a diferença de ensino médio completo aos 19 anos caiu de
+20,5 para 12,8 pontos (−7,7; IC95% −10,3 a −5,2), mas a de diploma superior aos 25–29 **aumentou**, de 15,4 para 18,5
+pontos (+3,1; IC95% 1,5 a 4,6) ([E1](docs/studies/E1/ficha.md)). Como na manchete, parte dessas mudanças pode vir de pessoas que passaram a se declarar pretas ou pardas ([B2](docs/studies/B2/ficha.md)); o IC mede só o erro de amostragem, não isso. Entre jovens que
 moram com os pais, cerca de metade da diferença em ter diploma está associada à escolaridade dos pais — e entre filhos
 de pais com diploma, 65% dos brancos e 49% dos negros têm diploma ([H1](docs/studies/H1/ficha.md)). Comparar filhos de
 pais com a mesma escolaridade e renda reduz em cerca de 40% a parte do hiato de renda não associada às características
@@ -500,7 +502,8 @@ dito, sem IC das comparações. Servem para levantar perguntas; para citar, pref
 
 Olhando só para quem está entre os 10% de maior renda dentro de cada raça (não um corte único para o
 Brasil), a % com Superior completo entre os negros do topo subiu de 37% (2012 T1) para 57%
-(2026 T2), contando os empatados do mesmo jeito nos dois anos (+20 p.p.), e ainda fica atrás do topo dos brancos (84%).
+(2026 T2), contando os empatados do mesmo jeito nos dois anos (+20 p.p.; sem IC da mudança, e quem se
+declara negro também mudou no período, [B2](docs/studies/B2/ficha.md)), e ainda fica atrás do topo dos brancos (84%).
 Com o peso empatado repartido, como no resto do Hub, seriam 61%. Em 2026 T2 o limiar do topo dos negros é R$ 5.000, um
 valor redondo com muita gente exatamente nele: o Hub reparte o peso empatado para o topo ter 10% exatos; se todos os
 empatados entrassem, seriam 57,3% (a diferença, 3,4 p.p., é maior que o erro amostral, EP 0,76 p.p.;
@@ -645,7 +648,7 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 | Item | Estado | Evidência |
 |---|---|---|
 | Estimativas pontuais do hiato, Theil, Gini, quantis, topo/base 10% | Conferidas na auditoria Rodada 1 e idênticas após a correção de 12/10/2026. As 15 estatísticas centrais foram recalculadas do microdado por uma segunda implementação independente (Polars, sem o SQL do Hub) e coincidem em todos os 58 trimestres (diferença relativa ≤ 1e-9) | `docs/auditoria/rodada1.md`, `docs/auditoria/antes_depois.md`, [R8.1.6](docs/studies/R8.1.6/ficha.md) |
-| Erro-padrão, IC e p-valores das tabelas de hiato | **Corrigidos em 12/10/2026** (linearização com Estrato/UPA). Conferidos contra os 200 pesos replicados do IBGE em 2012T1, 2019T4 e 2026T2: nas médias e razões de médias por raça (P1 e P4) a diferença ficou entre −9% e +5%. Na Fase R, a queda 2012T1→2026T2 (Negra, Preta, Parda) também foi conferida por réplicas: EP 5% a 6% acima do Rao–Wu publicado (Rao–Wu: reamostragem das áreas de amostra dentro de cada estrato). Theil (% entre raças): EP por réplicas de 0,25 a 0,38 p.p., antes sem inferência. Quantis: EP de bootstrap × réplicas fora de ±10% em 3 de 8 casos, e EP zero quando o quantil cai num valor redondo. Não vale para regressões. Tendências (Fase R, F1): as réplicas do IBGE são sorteadas de forma independente a cada trimestre e não medem a covariância entre trimestres; o erro amostral da inclinação foi medido por dois métodos de desenho (Taylor e Rao–Wu conjuntos, razão 0,99 a 1,03) e é 4,2 vezes (2012–2020) e 3,4 vezes (depois de 2021) o EP da série sozinha. IC da queda (3,1 a 17,4): refeito por réplicas do IBGE (EP 2% a 6% abaixo do Rao–Wu); o README cita o mais conservador | `docs/LIMITACOES_E_METODOLOGIA.md`, [R8.1.1](docs/studies/R8.1.1/ficha.md), [faseR_passo3](docs/auditoria/faseR_passo3.md), [faseR_f1](docs/auditoria/faseR_f1.md) |
+| Erro-padrão, IC e p-valores das tabelas de hiato | **Corrigidos em 12/10/2026** (linearização com Estrato/UPA). Conferidos contra os 200 pesos replicados do IBGE em 2012T1, 2019T4 e 2026T2: nas médias e razões de médias por raça (P1 e P4) a diferença ficou entre −9% e +5%. Na Fase R, a queda 2012T1→2026T2 (Negra, Preta, Parda) também foi conferida por réplicas: EP 5% a 6% acima do Rao–Wu publicado (Rao–Wu: reamostragem das áreas de amostra dentro de cada estrato). Theil (% entre raças): EP por réplicas de 0,25 a 0,38 p.p., antes sem inferência. Quantis: EP de bootstrap × réplicas fora de ±10% em 3 de 8 casos, e EP zero quando o quantil cai num valor redondo. Regressões: conferidas só na D1, num trimestre (2026T2): o EP por réplicas fica 3,5% acima do linearizado no hiato bruto e 0,7% abaixo no condicional (E8) ([revisao6_f2_m10](docs/auditoria/revisao6_f2_m10_replicados.csv)); Gelbach, Shapley, PPML e as outras regressões (D2, B5, H) não foram conferidos. Tendências (Fase R, F1): as réplicas do IBGE são sorteadas de forma independente a cada trimestre e não medem a covariância entre trimestres; o erro amostral da inclinação foi medido por dois métodos de desenho (Taylor e Rao–Wu conjuntos, razão 0,99 a 1,03) e é 4,2 vezes (2012–2020) e 3,4 vezes (depois de 2021) o EP da série sozinha. IC da queda (3,1 a 17,4): refeito por réplicas do IBGE (EP 2% a 6% abaixo do Rao–Wu); o README cita o mais conservador | `docs/LIMITACOES_E_METODOLOGIA.md`, [R8.1.1](docs/studies/R8.1.1/ficha.md), [faseR_passo3](docs/auditoria/faseR_passo3.md), [faseR_f1](docs/auditoria/faseR_f1.md) |
 | Multiplicidade | `significativo_fdr` (Benjamini-Hochberg por família) em toda tabela com p-valor | `src/inference/multiplicidade.py` |
 | Funções estatísticas | Testes automatizados, inclusive golden-file da pipeline e guarda contra a fórmula antiga | `tests/`, CI |
 | Números citados no texto | Testes conferem que o README e as fichas trazem exatamente os números das tabelas e CSVs versionados; **não recalculam** essas tabelas a partir do microdado (o CI não tem o microdado). O que é recalculado no CI: funções estatísticas com dados sintéticos e o benchmark do HonestDiD. Por número: [docs/PROVENIENCIA_README.md](docs/PROVENIENCIA_README.md) diz, separadamente, quais têm proveniência identificada (ficha, tabela, chave, gerador) e quais algum teste pega; a maioria ainda está pendente, e só uma minoria está reproduzida de ponta a ponta (microdado → tabela → README, num clone limpo na mesma máquina; a contagem está no mesmo arquivo) | `tests/test_readme_faseR.py`, `tests/test_proveniencia_readme.py`, `tests/test_honestdid.py` |

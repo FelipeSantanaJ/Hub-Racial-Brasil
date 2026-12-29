@@ -314,6 +314,9 @@ Redação do adendo 10B, aprovada em 21/11/2026 (§14):
   7 p.p." O "78%" e o "~9 lp" só aparecem com "(médias geométricas, log-OLS)".
 - "Na escala da manchete, instrução, ocupação e vínculo são os blocos com maior parte associada. Desde 2012, a parte
   associada à instrução caiu de 27% para 22% do hiato."
+  *Nota de 29/12/2026 (revisão 6, M1): a segunda frase saiu do README. A mudança 27 → 22 não tem IC (a parcela de
+  Shapley no PPML não tem EP calculado); até haver um, só a primeira frase é usada. A frase aprovada fica aqui como
+  foi escrita.*
 - "Idade, sexo e coorte não reduzem o hiato; para anulá-lo, uma característica omitida teria de explicar cerca de 23%
   da variância residual da cor e da renda."
 - "Entre todos os adultos, a menor ocupação de pessoas negras (2 p.p.) desaparece — e se inverte — quando se comparam

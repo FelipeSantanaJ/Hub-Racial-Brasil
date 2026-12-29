@@ -176,6 +176,14 @@ ETAPAS: tuple[Etapa, ...] = (
         P("auditoria.t10_estratos_upa_unica", (), (), "T10 da revisão de 17/12: estratos de UPA única no Rao–Wu"),
         P("auditoria.indice_desvios", (), (), "T8 da revisão de 17/12: índice de desvios (docs/DESVIOS.md)"),
         P("auditoria.b5_t3_desenho", (), (), "T3 da revisão de 17/12: erro de desenho da B5 (antes dos números do README)"),
+        P("auditoria.revisao6_f2_mudancas", (), (), "revisão 6, Fase 2 (M1): IC da mudança do hiato da T1, 2012→2025 "
+          "(docs/auditoria/revisao6_f2_mudancas.csv; citado no README)"),
+        P("auditoria.revisao6_f2_m10_replicados", (), (), "revisão 6, Fase 2 (m10): EP da D1 (E0, E8) por pesos "
+          "replicados em 2026T2 (~15 min)"),
+        P("auditoria.revisao6_f2_m11_m12", (), (), "revisão 6, Fase 2 (m11, m12): gl de Welch × gl do desenho e "
+          "universo da variância"),
+        P("auditoria.revisao6_f2_asteriscos", (), (), "revisão 6, Fase 2 (m1): asteriscos com p nominal × FDR por "
+          "imagem (não grava imagem)"),
         P("auditoria.faseR_numeros_readme", (), (), "imprime os números do README (conferidos por teste)"),
         P("auditoria.numeros_cotas", (), (), "revisão 4: confere os números do ANALISE_CAUSAL_COTAS nas tabelas de DiD"),
         P("auditoria.inventario_docs", (), (), "revisão 4: inventário dos docs citados (docs/INVENTARIO_DOCS.md; usa o git)"),

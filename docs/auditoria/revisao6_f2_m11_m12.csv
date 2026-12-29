@@ -1,0 +1,17 @@
+item,trimestre,celula,gl_desenho,gl_welch,n_upas,welch_maior,aumento_meia_largura_pct,diferenca,ep_diferenca
+m11,2026T2,Branca × Negra · Brasil,15534,17927.11295844355,,True,0.0010402040934165413,,
+m11,2026T2,Branca × Indígena · Brasil,14340,1063.4213961918524,,False,0.0,,
+m11,2026T2,Branca × Negra · Centro-Oeste,1685,3769.9346669168176,,True,0.039753858046887025,,
+m11,2026T2,Branca × Negra · Nordeste,4872,4163.0790418419365,,False,0.0,,
+m11,2026T2,Branca × Negra · Norte,2083,2586.466473817254,,True,0.011317103312769028,,
+m11,2026T2,Branca × Negra · Sudeste,4076,5987.4549606602395,,True,0.009482637815438899,,
+m11,2026T2,Branca × Negra · Sul,2818,16496.5025184247,,True,0.03562909387593294,,
+m11,2026T2,Branca × Indígena · Centro-Oeste,1643,125.86368545968953,,False,2.220446049250313e-14,,
+m11,2026T2,Branca × Indígena · Nordeste,4109,355.3835978491282,,False,0.0,,
+m11,2026T2,Branca × Indígena · Norte,1808,277.7260221797055,,False,0.0,,
+m11,2026T2,Branca × Indígena · Sudeste,3965,60.729574627522716,,False,0.0,,
+m11,2026T2,Branca × Indígena · Sul,2815,101.46330168976546,,False,0.0,,
+m12,2012T1,só pessoas com renda (como no Hub),,,14996,,,1691.238373164531,51.39419440548591
+m12,2012T1,todas as pessoas de 14+ (z = 0 fora),,,15011,,,1691.238373164531,51.39431009872995
+m12,2026T2,só pessoas com renda (como no Hub),,,16360,,,1856.1769208532105,49.89627727563738
+m12,2026T2,todas as pessoas de 14+ (z = 0 fora),,,16366,,,1856.17692085321,49.896308250999546

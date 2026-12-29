@@ -64,10 +64,11 @@ def test_d82_frases_alinhadas_as_fichas():
         f"atribui {N['theil_t']}% da desigualdade total de renda à diferença entre as médias das raças "
         f"({N['theil_l']}% pelo Theil L)",
         f"ele sobe nas {N['rais_n_espec']} especificações (de {N['rais_sobe_min']} a {N['rais_sobe_max']} p.p.)",
-        f"a proporção na etapa adequada é {N['e1_etapa15']} p.p. maior entre as brancas ({N['e1_etapa15_2012']} p.p. em 2012)",
+        # revisão 6, Fase 2 (M1): o "(18 p.p. em 2012)" saiu, sem IC da mudança na idade simples
+        f"a proporção na etapa adequada é {N['e1_etapa15']} p.p. maior entre as brancas; o indicador",
         f"cresceu de {N['e1_freq1824_2012']} para {N['e1_freq1824']} p.p.",
         f"subiu de {N['topo10_2012_sem']}% (2012 T1) para {round(float(N['topo10_sem_rateio'].replace(',', '.')))}% (2026 T2), contando "
-        f"os empatados do mesmo jeito nos dois anos (+{N['topo10_var_comparavel']} p.p.)",
+        f"os empatados do mesmo jeito nos dois anos (+{N['topo10_var_comparavel']} p.p.; sem IC da mudança",
         f"Com o peso empatado repartido, como no resto do Hub, seriam {N['topo10_com_rateio']}%.",
         # T4 (revisão 17/12, achado 13): razão de probabilidades + RC, e IC da mudança desde 2012
         f"a probabilidade de uma pessoa negra estar entre os 10% mais ricos é cerca de {N['t4_rr']}% da de uma pessoa "
@@ -213,7 +214,8 @@ def test_readme_instrucao_27_para_22_e_71_associado():
     d = pd.read_csv(AUD / "faseR_d1_shapley.csv")
     ins = d[(d.raca == "Negra") & (d.escala == "PPML") & (d.bloco == "Instrução (VD3004)")].set_index("amostra").pct_do_bruto
     assert round(ins["2012"]) == 27 and round(ins["2025T3-2026T2"]) == 22
-    assert "caiu de 27% para 22% do hiato" in README_N
+    # revisão 6, Fase 2 (M1): a tendência saiu do README (sem IC da mudança de uma parcela de Shapley)
+    assert "caiu de 27% para 22% do hiato" not in README_N
     e = d[(d.raca == "Negra") & (d.escala == "PPML") & (d.amostra == "2025T3-2026T2")].set_index("bloco").valor_lp
     assert round(100 * (1 - e["E8 (completo)"] / e["E0 (bruto)"])) == 71
     assert "cerca de 71% do hiato" in README_N
@@ -515,3 +517,43 @@ def test_r6_m8_quem_informa_numerador_e_denominador():
     rn = " ".join(README.split())
     assert rn.count("é informada por terceiros") >= 3      # SA1, VI1 e VI2 (escolaridade: "também é informada")
     assert "A escolaridade no óbito também é informada por terceiros" in rn
+
+
+# --- revisão 6, Fase 2 (M1): IC da mudança e ressalva de reclassificação nas tendências -------------------- #
+def test_r6_m1_ic_da_mudanca():
+    rn = " ".join(README.split())
+    assert (f"cresceu de {N['e1_freq1824_2012']} para {N['e1_freq1824']} p.p. (+{N['r6_e1_freq1824_d']} p.p.; "
+            f"IC95% {N['r6_e1_freq1824_lo']} a {N['r6_e1_freq1824_hi']})") in rn
+    assert (f"para {N['e1_em19']} pontos ({N['r6_e1_em19_d']}; IC95% {N['r6_e1_em19_lo']} a {N['r6_e1_em19_hi']})") in rn
+    assert (f"para {N['e1_sup']} pontos (+{N['r6_e1_sup_d']}; IC95% {N['r6_e1_sup_lo']} a {N['r6_e1_sup_hi']})") in rn
+    assert (f"de {N['t1_2025']}% em 2025 ({N['r6_t1_d']} p.p. a menos; IC95% {N['r6_t1_lo']} a {N['r6_t1_hi']},") in rn
+    assert rn.count("[B2](docs/studies/B2/ficha.md)") >= 4      # manchete/B2, E1, T e topo 10%
+
+
+def test_r6_m1_csv_t1_bate_com_a_tabela():
+    import pandas as pd
+    t = {r["estatistica"]: float(r["valor"]) for r in fr._linhas("revisao6_f2_mudancas.csv")}
+    t1 = pd.read_parquet(RAIZ / "data" / "processed" / "t1_renda_domiciliar_per_capita.parquet")
+    t1 = t1[(t1.recorte == "raca_pessoa") & (t1.grupo == "Negra")].set_index("ano").hiato_percentual
+    assert abs(t["T1 hiato Negra 2012"] - t1[2012]) < 1e-9 and abs(t["T1 hiato Negra 2025"] - t1[2025]) < 1e-9
+    assert abs(t["T1 mudança Negra 2012→2025"] - (t1[2025] - t1[2012])) < 1e-9
+
+
+def test_r6_m10_m11_m12_textos_saem_dos_csv():
+    rn = " ".join(README.split())
+    assert (f"o EP por réplicas fica {N['r6_m10_e0_pct']}% acima do linearizado no hiato bruto e "
+            f"{N['r6_m10_e8_pct']}% abaixo no condicional (E8)") in rn
+    assert "Não vale para regressões" not in rn
+    lim = " ".join((RAIZ / "docs" / "LIMITACOES_E_METODOLOGIA.md").read_text(encoding="utf-8").split())
+    assert (f"nas {N['r6_m11_celulas']} células Branca × Negra e Branca × Indígena do Brasil e das regiões, usar o "
+            f"menor dos dois deixaria a meia-largura do IC no máximo {N['r6_m11_max_pct']}% maior") in lim
+    assert f"({N['r6_m12_upas_2012T1']} em 2012T1 e {N['r6_m12_upas_2026T2']} em 2026T2)" in lim
+    assert f"muda, no máximo, na ordem de {N['r6_m12_dif_max']} (relativo)" in lim
+    assert "Múltiplas comparações: sem correção formal" not in lim
+
+
+def test_r6_m1_graficos_usam_p_ajustado():
+    from src.processing import graficos_fase1 as g
+    assert g.P_GRAFICO == "p_valor_bh" and "FDR" in g.LEGENDA_P
+    fontes = [(RAIZ / "src" / "processing" / f).read_text(encoding="utf-8") for f in ("graficos_arvore.py", "graficos_fase1.py")]
+    assert all('"p_valor"]' not in s and 'values="p_valor"' not in s and 'd["p_valor"]' not in s for s in fontes)

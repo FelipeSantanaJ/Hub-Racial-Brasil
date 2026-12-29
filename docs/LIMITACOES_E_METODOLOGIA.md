@@ -500,11 +500,25 @@ comparações; isso deixou de valer na auditoria e está no histórico do git.*
   (Benjamini–Hochberg dentro de cada família de testes; `src/inference/multiplicidade.py`). As tabelas descritivas
   anteriores às fichas, que não têm família própria, entram num BH global ([Desvio 14](DESVIOS.md)). A coluna
   `significativo` repete `significativo_nominal` (p < 0,05 sem correção) e fica por compatibilidade.
-- **Gráficos e deck da árvore.** Em 29/12/2026 o asterisco ainda segue o p nominal
-  ([revisao6_diagnostico](auditoria/revisao6_diagnostico.md), m1; correção prevista).
+- **Gráficos e deck da árvore.** Desde 29/12/2026 o código dos gráficos de hiato (`graficos_arvore`,
+  `graficos_fase1`) marca o asterisco pelo p ajustado (`p_valor_bh`); antes era o nominal
+  ([revisao6_diagnostico](auditoria/revisao6_diagnostico.md), m1). A contagem do que muda por imagem está em
+  [revisao6_f2_asteriscos.json](auditoria/revisao6_f2_asteriscos.json). As imagens e o deck só mudam quando forem
+  regenerados.
 - **O que continua valendo do texto antigo.** Nos hiatos de renda grandes, a correção quase não muda nada, porque os
   p-valores são muito pequenos. Onde ela pesa é nos cortes com pouca amostra (Indígena, células finas), que já trazem
   ressalva de amostra.
+
+## Duas aproximações do erro-padrão, medidas (revisão 6, dez/2026)
+
+- **Graus de liberdade de Welch.** As tabelas de hiato usam no t crítico o gl de Welch com n efetivo, não os gl do
+  desenho (UPAs − estratos do domínio). Em 2026T2, nas 12 células Branca × Negra e Branca × Indígena do Brasil e das
+  regiões, usar o menor dos dois deixaria a meia-largura do IC no máximo 0,04% maior; nas células indígenas o gl de
+  Welch já é o menor. Células mais finas (cruzamentos da árvore) não foram medidas
+  ([revisao6_f2_m11_m12.csv](auditoria/revisao6_f2_m11_m12.csv)).
+- **Universo da variância.** A variância de domínio é calculada só sobre as pessoas com renda; UPAs sem nenhuma delas
+  saem (15 em 2012T1 e 6 em 2026T2). Com todas as pessoas de 14+ no cálculo, o EP da diferença de médias Branca −
+  Negra muda, no máximo, na ordem de 2e-06 (relativo) nos dois trimestres da manchete (mesmo arquivo).
 
 ## Aprofundamento raça×gênero: Branca-Indígena e Preta-Parda em pé de igualdade
 
