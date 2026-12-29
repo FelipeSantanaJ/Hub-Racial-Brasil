@@ -135,13 +135,22 @@ def secao() -> str:
     b.append("")
     b.append("**Violência.**")
     b.append("")
-    b.append(_bullet(f"{frase('VI1', 1)} {_f('VI1')}"))
+    # revisão 6 (m4): o % sem cor da VI1 e o da VI0 têm universos diferentes; (M8): quem informa a cor
+    ign_vi1 = trecho_item("VI1", 1, r"([\d,]+%) dos homicídios não têm cor")
+    ign_vi0 = trecho_item("VI0", 1, r"([\d,]+%) dos homicídios")
+    b.append(_bullet(f"{frase('VI1', 1)} Esse {ign_vi1} conta só os homicídios com idade e sexo conhecidos, que entram "
+                     f"na razão; o {ign_vi0} da VI0 conta todos. A cor no óbito é informada por terceiros (família, "
+                     f"médico ou quem preenche a declaração) e a do Censo, usada no denominador, pelo morador; essa "
+                     f"diferença pode mudar a razão, para mais ou para menos. {_f('VI1')}"))
     ign = trecho_item("VI1", 2, r"cor ignorada, ([\d,]+%)")
     b.append(_bullet(f"{frase('VI1', 2)} Sem cor registrada: {ign}. {frase('VI1', 3)} É descrição, não efeito da cor. "
                      f"{_f('VI1')}"))
     b.append(_bullet(f"{frase('VI1', 4)} {_f('VI1')}"))
-    b.append(_bullet(f"{frase('VI2', 1)} Ressalva: {frase('VI2', 1, 1)}. {frase('VI2', 2)} {frase('VI2', 3)} A parte que "
-                     f"fica dentro de cada nível não é discriminação medida. {_f('VI2')}"))
+    b.append(_bullet(f"{frase('VI2', 1)} Ressalva: {frase('VI2', 1, 1)}. {frase('VI2', 2)} A escolaridade no óbito "
+                     f"também é informada por terceiros, e a do Censo, no denominador, pelo morador: se a dos jovens "
+                     f"mortos for registrada mais baixa do que eles declarariam, a taxa dos níveis mais baixos fica "
+                     f"maior e a dos mais altos, menor, não necessariamente na mesma medida nas duas raças. "
+                     f"{frase('VI2', 3)} A parte que fica dentro de cada nível não é discriminação medida. {_f('VI2')}"))
     return "\n".join(b)
 
 

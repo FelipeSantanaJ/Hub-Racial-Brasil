@@ -31,6 +31,21 @@ def _linhas_raw(nome: str) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def _campo_pp(estatistica: str, campo: str) -> float:
+    for r in _linhas("r8_f2_preta_parda.csv"):
+        if r["estatistica"] == estatistica:
+            return float(r[campo])
+    raise KeyError(estatistica)
+
+
+def _d44(escala: str) -> float:
+    """R8.3.7: razão de renda do entorno Branca ÷ Negra − 1 dentro do município, amostra (i) comum."""
+    for r in _linhas("r8_f3_d44_escalas.csv"):
+        if r["amostra"] == "(i) comum" and r["escala"] == escala:
+            return float(r["renda_razao_dentro_pct"])
+    raise KeyError(escala)
+
+
 def _pp(estatistica: str) -> float:
     for r in _linhas("r8_f2_preta_parda.csv"):
         if r["estatistica"] == estatistica:
@@ -253,6 +268,12 @@ def numeros() -> dict[str, str]:
         "d_preta_2021": br(_pp("D_Preta 2020T3→2021T4")),
         "d_parda_2021": br(_pp("D_Parda 2020T3→2021T4")),
         "h_fim_2021": br(_pp("H_Negra 2021T4"), 0),
+        # revisão 6 (m5): a queda de 2021 na janela 2020T3→2021T4, com IC, para ligar as duas janelas do README
+        "d_negra_2021": br(_pp("D_Negra 2020T3→2021T4")),
+        "d_negra_2021_lo": br(_campo_pp("D_Negra 2020T3→2021T4", "ic_inf")),
+        "d_negra_2021_hi": br(_campo_pp("D_Negra 2020T3→2021T4", "ic_sup")),
+        # revisão 6 (m9): renda do entorno por escala (R8.3.7), amostra comum de municípios
+        "d44_setor": br(_d44("setor"), 0), "d44_distrito": br(_d44("distrito"), 0),
         # contagens do README
         "n_img": str(len(pngs)),
         "n_img_arvore": str(sum(n.startswith("arv_") for n in pngs)),

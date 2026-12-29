@@ -49,7 +49,7 @@ def test_d84_numeros_sem_teste_ate_a_r23():
     esperadas = [
         f"caiu de {N['h_2012t1']}% (2012T1) para {N['h_2026t2']}% (2026T2)",
         f"(z entre {N['z_min']} e {N['z_max']})",
-        f"mais entre mulheres (+{N['p4_mulheres']} p.p. em média)",
+        f"mais entre mulheres (+{N['p4_mulheres']} p.p. em média nos trimestres de 2012 a 2026)",
         f"o hiato era de {N['t1_2012']}% em 2012 e de {N['t1_2025']}% em 2025",
         f"{N['pob_meio_sm_N']}% das pessoas negras viviam abaixo de meio salário mínimo por pessoa ({N['pob_meio_sm_B']}% das brancas)",
         f"são {N['pob_ppc830_N']}% das pessoas negras e {N['pob_ppc830_B']}% das brancas",
@@ -479,3 +479,39 @@ def test_revisao5_manchetes_d1_i1_cotas_ef6():
     assert f"o desenho só detectaria com {N['g1_poder']}% de chance um efeito de cerca de" in rn
     # EF6 (r8_f5_ef6_alto_retorno.csv, Medicina pela CINE 0912, 2023)
     assert f"({N['med_pct_negros']}% × {N['med_pct_brancos']}% em 2023, razão {N['med_cine']}" in rn
+
+
+# --- revisão 6, Fase 1 (texto) ------------------------------------------------------------------------------ #
+def test_r6_m5_duas_janelas_da_queda_de_2021_ligadas():
+    rn = " ".join(README.split())
+    assert (f"Contada a partir de 2020T3, a janela usada no resto desta seção, a queda é de {N['d_negra_2021']} p.p. "
+            f"(IC95% {N['d_negra_2021_lo']} a {N['d_negra_2021_hi']};") in rn
+
+
+def test_r6_m9_d44_com_escala():
+    rn = " ".join(README.split())
+    assert f"a diferença é de {N['d44_setor']}% no setor e de {N['d44_distrito']}% no distrito" in rn
+    assert "Setor censitário não é bairro" in rn
+
+
+def test_r6_m3_d2_nao_e_a_sobra_da_d1():
+    rn = " ".join(README.split())
+    assert "a parte não associada às características observáveis é o dobro" not in rn
+    assert "e é o dobro entre pessoas com diploma superior" not in rn
+    assert "o hiato com controles só de idade, sexo e território é o dobro" in rn
+
+
+def test_r6_m2_secoes_antigas_marcadas():
+    i = README.index("## Explorações de outubro de 2026 (sem ficha)")
+    for titulo in ("### Escolaridade no topo 10% de cada raça", "### Escolaridade por quartil de renda de cada raça",
+                   "### Hiato no setor público e no privado", "### Onde fica R$ 3.000 na renda de cada raça"):
+        assert README.index(titulo) > i, titulo
+    assert "Quanto mais alto na distribuição de renda, maior o hiato educacional" not in README
+    assert "em todos os trimestres" not in README
+    assert " pra " not in README and "DENTRO" not in README
+
+
+def test_r6_m8_quem_informa_numerador_e_denominador():
+    rn = " ".join(README.split())
+    assert rn.count("é informada por terceiros") >= 3      # SA1, VI1 e VI2 (escolaridade: "também é informada")
+    assert "A escolaridade no óbito também é informada por terceiros" in rn

@@ -30,9 +30,10 @@ Cruzamentos mais finos (ex.: mulheres indígenas de 60+ anos numa UF específica
 poucas dezenas de observações — a estimativa ainda é calculada, mas o intervalo de confiança
 é largo. Quando isso importar para uma conclusão, checar `publicavel` (regra de supressão,
 seção seguinte) antes de destacar o número; `n_amostra` conta todas as pessoas da célula, não
-só o denominador do indicador. O Censo Demográfico (Etapa 2) tem quesito e cobertura dedicados à população indígena
+só o denominador do indicador. O Censo Demográfico 2022 tem quesito e cobertura dedicados à população indígena
 (incl. terras indígenas) e deve ser tratado como fonte mais robusta para esse recorte
-especificamente.
+especificamente. *Atualizado em 29/12/2026:* desde a Onda 6 ele é a referência do Hub para a renda indígena, só por UF
+([R8.2.9](studies/R8.2.9/ficha.md), [I1](studies/I1/ficha.md)); a PNAD Contínua deixou de ser usada para isso.
 
 ## Regra de supressão: n efetivo de Kish < 30 ou CV do estimando > 30% não se publica
 
@@ -92,8 +93,8 @@ gravam `peso_<ind>` (Σ pesos de quem entra no indicador), o peso certo para com
   da RM fora a capital, não só o ABC — R18), que mistura
   Santo André/São Bernardo/São Caetano/Diadema/Mauá/Ribeirão Pires/Rio Grande da Serra com
   outras cidades da Grande São Paulo (ex.: Guarulhos, Osasco). Um recorte por município
-  específico do ABC só é possível a partir do Censo Demográfico (Etapa 2), que tem código de
-  município.
+  específico do ABC só é possível com o Censo Demográfico, que tem código de município (não feito no Hub até
+  29/12/2026).
 
 ## Renda: nominal vs. real, e o que cada uma serve
 
@@ -299,7 +300,11 @@ IBGE):
   (renda habitual mensal ÷ (horas semanais habituais × 4,345 semanas/mês)), calculada pessoa
   a pessoa e depois ponderada — não é uma medida oficial do IBGE, é derivada aqui.
 
-## Moradia e deslocamento — não disponíveis nesta base
+## Moradia e deslocamento no arquivo trimestral
+
+*Atualizado em 29/12/2026:* o texto abaixo, de outubro, descreve o arquivo trimestral regular. Moradia foi analisada
+depois com a Visita 1 da PNAD Contínua ([HB1](studies/HB1/ficha.md)) e com a amostra do Censo 2022
+([HB2](studies/HB2/ficha.md)). Deslocamento para o trabalho continua fora do Hub.
 
 Características de domicílio (água, esgoto, tipo de domicílio etc.) só existem no bloco
 "Visita 1" da PNAD Contínua — uma sub-amostra menor (1/5 dos domicílios, só na primeira
@@ -486,30 +491,20 @@ Ignorado continua fora.
 (limiar dentro de raça×gênero; escolaridade/faixa/geração) — cobre os 7 cruzamentos de
 quartil do deck em árvore.
 
-## Múltiplas comparações: sem correção formal, por quê isso não muda as conclusões
+## Múltiplas comparações
 
-A série histórica tem 58 trimestres e dezenas de cruzamentos testados (hiato por região,
-por geração, por setor público/privado, por categoria de escolaridade/faixa etária/
-ocupação, entre outros) — nenhum desses testes usa correção pra múltiplas comparações
-(Bonferroni, FDR/Benjamini-Hochberg). Isso é uma limitação conhecida, não uma omissão:
+*Reescrito em 29/12/2026. A versão de 12/10/2026 desta seção dizia que nenhum teste usava correção para múltiplas
+comparações; isso deixou de valer na auditoria e está no histórico do git.*
 
-- **Tamanho de efeito, não só significância**: o achado central do projeto é um hiato de
-  renda Branca-Negra de ~60-70 p.p. (dependendo do trimestre/corte), com p-valores tipicamente
-  < 1e-5 mesmo nos cortes mais finos. Correção de Bonferroni sobre ~60 testes simultâneos
-  (a ordem de grandeza de cruzamentos publicados neste repositório) dividiria o limiar de
-  significância de 0,05 para ~0,0008 — não chega perto de anular um efeito dessa magnitude.
-  Ruído de múltiplas comparações produz falsos positivos marginais (p perto de 0,05), não
-  hiatos de dezenas de pontos percentuais com p ordens de grandeza menor que qualquer limiar
-  corrigido razoável.
-- **Onde a ressalva pesa mais**: cortes com amostra pequena (Indígena em geral, células
-  finas de geração×escolaridade×ocupação) têm p-valores mais próximos da fronteira — é
-  exatamente onde já existem ressalvas de amostra documentadas nas seções acima
-  ("Amostra pequena para população Indígena" etc.). A ausência de correção formal nesses
-  casos específicos é uma limitação real, e a leitura desses números já vem qualificada por
-  esse motivo.
-- **Não corrigido, mas não escondido**: registrado aqui como limitação conhecida em vez de
-  omitida — quem for reusar os dados pra um teste específico isolado (não os ~60 já
-  publicados) deve aplicar sua própria correção se for testar múltiplas hipóteses novas.
+- **Tabelas.** Toda tabela gravada com p-valor por `src/inference/saida.py` traz `p_valor_bh` e `significativo_fdr`
+  (Benjamini–Hochberg dentro de cada família de testes; `src/inference/multiplicidade.py`). As tabelas descritivas
+  anteriores às fichas, que não têm família própria, entram num BH global ([Desvio 14](DESVIOS.md)). A coluna
+  `significativo` repete `significativo_nominal` (p < 0,05 sem correção) e fica por compatibilidade.
+- **Gráficos e deck da árvore.** Em 29/12/2026 o asterisco ainda segue o p nominal
+  ([revisao6_diagnostico](auditoria/revisao6_diagnostico.md), m1; correção prevista).
+- **O que continua valendo do texto antigo.** Nos hiatos de renda grandes, a correção quase não muda nada, porque os
+  p-valores são muito pequenos. Onde ela pesa é nos cortes com pouca amostra (Indígena, células finas), que já trazem
+  ressalva de amostra.
 
 ## Aprofundamento raça×gênero: Branca-Indígena e Preta-Parda em pé de igualdade
 

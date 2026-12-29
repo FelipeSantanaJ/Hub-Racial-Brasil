@@ -1,6 +1,8 @@
 # Datahub de Análise Racial no Brasil
 
-> Leitura principal em revisão (ver [docs/auditoria](docs/auditoria/)).
+> **Em revisão.** Nenhum estatístico de fora do projeto revisou estes números ainda; todas as revisões até agora foram
+> feitas pelo autor com ajuda de um agente de IA. Os pontos em aberto estão em
+> [docs/auditoria/revisao6_relatorio.md](docs/auditoria/revisao6_relatorio.md) (seção 3).
 
 Datahub aberto que compara historicamente as populações **negra** (preta + parda) e **branca** no
 Brasil, e a **indígena** onde a fonte permite (a renda indígena vem só do Censo 2022, por UF) — renda,
@@ -25,13 +27,13 @@ O projeto tem **duas árvores**:
 deflator oficial do IBGE, agregações por raça/gênero/faixa etária/geografia), análises
 descritivas, decomposições, distribuição, um primeiro desenho causal (Lei de Cotas, inconclusivo) e testes
 automatizados.
-🔧 **Auditoria científica e plano de análise em andamento (out/2026).** A Rodada 1 encontrou um erro no
+🔧 **Auditoria científica: revisões internas feitas (out–dez/2026), revisão humana pendente.** A Rodada 1 encontrou um erro no
 erro-padrão (corrigido: ver "O que é validado" abaixo e [docs/auditoria/](docs/auditoria/)). Ondas 1 a 4 do
 [plano de análise](docs/PLANO_DE_ANALISE.md) concluídas (Onda 4: educação, origem e patrimônio, com PNAD Contínua,
 INEP e POF), com fichas em [docs/studies](docs/studies/INDICE.md); Onda 5 (políticas: Lei de Cotas e poder estatístico)
 concluída; Onda 6 (integração com o Censo 2022, riqueza imobiliária e transições no emprego) concluída. O que
 ficou fora do plano está em [docs/PROXIMOS_PASSOS.md](docs/PROXIMOS_PASSOS.md).
-⏳ **Etapas 2 a 6: não iniciadas** como etapas completas; as Ondas 4 a 6 e a Fase R já usam Censo 2022, INEP, POF
+⏳ **Etapas 2 a 6: não concluídas** como etapas completas; as Ondas 4 a 6 e a Fase R já usam Censo 2022, INEP, POF
 e RAIS em análises pontuais. Ver [docs/PLANO.md](docs/PLANO.md).
 
 ## Como ler estes números
@@ -85,7 +87,8 @@ e RAIS em análises pontuais. Ver [docs/PLANO.md](docs/PLANO.md).
 *Revista em 06/12/2026 (R2.4).*
 
 1. Entre quem trabalha e tem renda, o quanto a renda média de pessoas brancas supera a de pessoas negras, medido na PNAD
-   Contínua, caiu de 74,2% (2012T1) para 65,7% (2026T2): 8,6 p.p. a menos (IC95% 2,7 a 14,5).
+   Contínua, caiu de 74,2% (2012T1) para 65,7% (2026T2): 8,6 p.p. a menos (IC95% 2,7 a 14,5). A queda é calculada
+   com os valores sem arredondar, por isso não bate exatamente com a subtração dos dois números arredondados.
 2. Não dá para afirmar quanto dessa queda é mudança real de renda. Parte das pessoas mudou de cor declarada e parte da
    renda não é observada; conforme a suposição sobre elas, a queda é maior, menor ou vira aumento. Num cenário de
    troca de 6,1 p.p. de branca para negra, a queda vai a 10,7 p.p. se quem troca ganha como quem foi observado
@@ -101,9 +104,12 @@ e RAIS em análises pontuais. Ver [docs/PLANO.md](docs/PLANO.md).
 | A mesma troca de 6,1 p.p., com quem troca ganhando como a média das pessoas brancas | −5,9 p.p. (o hiato aumenta) |
 | 5% da renda imputada nos extremos (pior caso, não estimativa) | −16,5 a 35,4 p.p. |
 
-A soma de 6,1 p.p. é um cenário, não a medida de quantas pessoas mudaram de cor declarada na população. A faixa principal
-tem limite inferior do IC maior que o da diferença medida por causa do método (Imbens–Manski), não por haver mais
-evidência. Fontes: [R8.2.0](docs/studies/R8.2.0/ficha.md) e [R8.2.4](docs/studies/R8.2.4/ficha.md).
+A soma de 6,1 p.p. é um cenário, não a medida de quantas pessoas mudaram de cor declarada na população. Mais abaixo
+aparecem também trocas de 0 a 3 p.p.: é a faixa de cenários da [R8.2.4](docs/studies/R8.2.4/ficha.md), menor que a
+soma do painel. As duas regras de leitura valem para todas: quanto maior a troca suposta, e quanto mais quem troca
+ganha como a média das pessoas brancas, menor a queda. A faixa principal
+tem limite inferior do IC maior que o da diferença medida por causa do método (Imbens–Manski, que dá um IC para uma
+faixa de valores possíveis, e não para um só número), não por haver mais evidência. Fontes: [R8.2.0](docs/studies/R8.2.0/ficha.md) e [R8.2.4](docs/studies/R8.2.4/ficha.md).
 
 Sobre 2021, não dá para distinguir uma queda gradual de uma mudança de patamar
 ([faseR2_r21](docs/auditoria/faseR2_r21.md)). Antes e depois de 2021 não há tendência detectada
@@ -126,8 +132,10 @@ recente). A PNAD Contínua não é usada para renda indígena; o Censo 2022 é a
 ![Renda por raça e nível de instrução, Brasil](docs/img/renda_por_raca_escolaridade.png)
 
 O hiato de renda entre pessoas brancas e negras não desaparece entre pessoas com o mesmo nível de
-instrução: é maior entre quem tem Superior completo (a parte não associada às características observáveis é o dobro
-nesse grupo, [D2](docs/studies/D2/ficha.md)).
+instrução: é maior entre quem tem Superior completo. Comparando pessoas de mesma idade, sexo e território, o hiato
+nesse grupo é o dobro do hiato dos outros níveis ([D2](docs/studies/D2/ficha.md)). A D2 controla só esses três
+fatores; não é a parte não associada da [D1](docs/studies/D1/ficha.md), que controla também horas, vínculo, ocupação
+e atividade.
 
 ### Hiato Branca vs. Negra, com significância estatística
 
@@ -159,7 +167,7 @@ telefone, 2020–21) e a mudança do questionário de educação no 4º trimestr
 
 Entre quem trabalha e tem renda, o hiato Branca × Negra é de 65,7% (2026 T2): pessoas negras ganham 60% do que
 ganham pessoas brancas. Contando **todos os adultos** (quem não está ocupado entra com zero), o hiato sobe, e muito
-mais entre mulheres (+17,5 p.p. em média). Pela **renda do domicílio por pessoa**, todas as idades, o hiato era de
+mais entre mulheres (+17,5 p.p. em média nos trimestres de 2012 a 2026). Pela **renda do domicílio por pessoa**, todas as idades, o hiato era de
 99% em 2012 e de 82% em 2025, e 29% das pessoas negras viviam abaixo de meio salário mínimo por pessoa (15% das
 brancas). Com a linha internacional de US$ 8,30 por dia (PPC de 2021, convertida para reais), são 32% das pessoas
 negras e 16% das brancas: o mesmo ~2× ([T](docs/studies/T/ficha.md); cálculo do Hub com a renda da PNAD Contínua, não
@@ -182,7 +190,9 @@ mudança não é detectada (razão 2025/2012 de 0,99 a 1,17; [T4](docs/studies/T
 
 ![Hiato no tempo](docs/img/onda2_b1_rampa_hiato.png)
 
-O hiato caiu cerca de 12 p.p. (de ~75% no fim de 2020 para ~63% no fim de 2021; 2020T4 a 2021T4). A mudança de composição observada
+O hiato caiu cerca de 12 p.p. (de ~75% no fim de 2020 para ~63% no fim de 2021; 2020T4 a 2021T4). Contada a partir
+de 2020T3, a janela usada no resto desta seção, a queda é de 13,9 p.p. (IC95% 5,1 a 22,6;
+[R8.2.10](docs/studies/R8.2.10/ficha.md)); as duas janelas medem a mesma queda, com início diferente. A mudança de composição observada
 (sexo, idade, instrução e região de quem trabalha) corresponde a ~18% da queda de 2020T3 a 2021T4, com IC de −16% a 36%; acompanhando
 as mesmas pessoas entre visitas, a queda aparece bem menor, mas esse caminho é afetado por quem volta a responder e
 não confirma nem refuta a queda ([R8.2.3](docs/studies/R8.2.3/ficha.md)). A mudança de patamar resiste
@@ -196,8 +206,9 @@ por ano de 2012 a 2020 e ~1,7 p.p. por ano depois de 2021 ([B1](docs/studies/B1/
 [R8.1.3](docs/studies/R8.1.3/ficha.md), [faseR_f1](docs/auditoria/faseR_f1.md)). Entre os empregados formais, a
 PNADC mostra só 2,9 p.p. de queda de 2019 para 2022 (IC −2,6 a 8,4), e a RAIS, registro administrativo que não
 depende de entrevista, mostra o hiato dos vínculos subindo 2,4 p.p. (de 44,8% para 47,2%; 29% a 33% dos vínculos sem
-raça), e ele sobe nas 3 especificações (de 2,4 a 7,2 p.p.): a queda não aparece com precisão entre os formais, e a RAIS não testa a rival da mudança de coleta e de quem
-responde, que segue aberta ([FR3](docs/studies/FR3/ficha.md)). Na
+raça). Na RAIS, ele sobe nas 3 especificações (de 2,4 a 7,2 p.p.). Ou seja, entre os formais a queda não aparece
+com precisão. A RAIS também não responde à explicação rival de que a queda veio da mudança de coleta e de quem
+responde à pesquisa, que segue em aberto ([FR3](docs/studies/FR3/ficha.md)). Na
 queda de 2021 (2020T3 a 2021T4), pessoas pretas e pardas caem quase igual (14,1 e 13,9 p.p.). De ponta a ponta
 (2012T1 a 2026T2), a queda aparece entre pessoas pardas (10,7 p.p.; IC 5,2 a 16,2) e não foi detectada entre pessoas
 pretas (−0,2 p.p.; IC −8,0 a 7,5): a diferença se forma fora de 2021, e a composição dos dois grupos mudou no período
@@ -209,8 +220,9 @@ da renda de quem segue ocupado. A reclassificação racial existiu (mais pessoas
 pretas dentro das mesmas gerações, [B2](docs/studies/B2/ficha.md)). Com 0 a 3 p.p. de troca de classificação, a queda
 fica entre 8,6 e 9,9 p.p. se quem troca ganha como quem foi observado trocando, e entre 2,1 e 8,6 p.p. se ganha como a
 média da população branca ([R8.2.4](docs/studies/R8.2.4/ficha.md)); na base da
-distribuição o hiato até aumentou ([B3](docs/studies/B3/ficha.md)); quem nasceu depois de 1990 tem hiato menor na
-mesma idade ([B4](docs/studies/B4/ficha.md)).
+distribuição o hiato até aumentou ([B3](docs/studies/B3/ficha.md)). Aos 25–34 anos, quem nasceu em 1991–2000 tem
+hiato menor do que tinha, na mesma idade, quem nasceu em 1978–87; uma queda parecida aparece aos 45–54 anos, entre
+nascidos em 1971–80, o que é compatível com uma mudança do período, e não só da geração ([B4](docs/studies/B4/ficha.md)).
 
 ![Raça e gênero](docs/img/onda2_c3_shapley_raca_genero.png)
 
@@ -239,16 +251,18 @@ em médias geométricas) que não está associada a essas características. Vár
 lugar) são, segundo a literatura, em parte consequência de processos ligados à raça. A sobra pode refletir discriminação, qualidade da
 educação, origem social ou erro de medida; os dados da PNAD não separam essas causas, e ela não é medida de
 discriminação nem de sua ausência ([D8](docs/studies/D8/ficha.md)). Ela não mudou de forma detectável desde 2012, existe nas 27 UFs e
-dentro da mesma ocupação detalhada (CBO de 4 dígitos, [D3](docs/studies/D3/ficha.md)), e é o dobro entre pessoas com
-diploma superior ([D2](docs/studies/D2/ficha.md)). Idade, sexo e coorte não reduzem o hiato bruto; para anular esse hiato (não a sobra), uma
+dentro da mesma ocupação detalhada (CBO de 4 dígitos, [D3](docs/studies/D3/ficha.md)). Entre pessoas com diploma
+superior, o hiato com controles só de idade, sexo e território é o dobro do dos outros níveis
+([D2](docs/studies/D2/ficha.md)); essa conta controla menos coisas que a sobra acima e não é a mesma medida. Idade, sexo e coorte não reduzem o hiato bruto; para anular esse hiato (não a sobra), uma
 característica omitida teria de explicar cerca de 23% da variância residual da cor e da renda
 ([D1](docs/studies/D1/ficha.md), [R8.3.2](docs/studies/R8.3.2/ficha.md)). Pessoas brancas e negras
 seguem quase tão separadas entre ocupações quanto em 2012 (se a separação caiu, foi pouco, no limite do que a amostra
 distingue; [D3](docs/studies/D3/ficha.md)); com a mesma instrução e o mesmo lugar, pessoas negras não têm
 menos carteira assinada, mas são empregadoras 2,4 p.p. menos ([D5](docs/studies/D5/ficha.md)); para indígenas, a
 diferença condicional na carteira assinada e na previdência persiste com os controles. Numa análise exploratória,
-acrescentada depois do registro prévio e controlando também UF, área urbana e tipo de área, o hiato é maior na capital
-que no resto da UF (+0,072 log-pontos; IC 0,054 a 0,090); na especificação pré-registrada (idade, sexo e instrução),
+acrescentada depois do registro prévio e controlando também UF, área urbana e tipo de área, o hiato, medido em
+log-pontos (diferenças no logaritmo da renda; quando pequenas, equivalem a cerca de diferenças em %), é maior na
+capital que no resto da UF (+0,072 log-pontos; IC 0,054 a 0,090); na especificação pré-registrada (idade, sexo e instrução),
 a diferença é −0,008 (IC −0,027 a 0,011) e não se distingue de zero ([D4](docs/studies/D4/ficha.md)). O hiato cresce
 até os 35 anos e fica estável depois ([D6](docs/studies/D6/ficha.md)).
 
@@ -284,8 +298,8 @@ metade dos ingressantes das federais é negra ([E6](docs/studies/E6/ficha.md)), 
 superior com cor declarada, a proporção dos negros que entram em Medicina é cerca da metade da dos brancos (0,8% ×
 1,6% em 2023, razão 0,50, Medicina pela CINE 0912; pelo nome do curso, que inclui Biomedicina, a razão é 0,68;
 [EF6](docs/studies/EF6/ficha.md)); na rede pública
-do mesmo município, alunos brancos e negros estudam em escolas com a mesma infraestrutura — a diferença nacional vem de
-onde moram ([E7](docs/studies/E7/ficha.md)); e, com a mesma renda, pessoas negras têm menos carro e computador em casa
+do mesmo município, alunos brancos e negros estudam em escolas com a mesma infraestrutura — a diferença nacional
+aparece entre municípios, não dentro deles ([E7](docs/studies/E7/ficha.md)); e, com a mesma renda, pessoas negras têm menos carro e computador em casa
 ([H3.2](docs/studies/H3.2/ficha.md)).
 
 ![Infraestrutura das escolas](docs/img/onda4_e7_infraestrutura_municipio.png)
@@ -318,7 +332,10 @@ o Censo 2022 é a referência, com detalhamento só por UF ([R8.2.9](docs/studie
 ![Segregação e renda do setor](docs/img/onda6_d44_segregacao_renda_setor.png)
 
 Dentro da mesma cidade, a renda média dos responsáveis nos setores censitários onde moram pessoas brancas é 30% maior
-que nos setores onde moram pessoas negras; nas capitais, 70% maior ([D4.4](docs/studies/D4.4/ficha.md)).
+que nos setores onde moram pessoas negras; nas capitais, 70% maior ([D4.4](docs/studies/D4.4/ficha.md)). O número
+depende da unidade usada: no mesmo conjunto de municípios, a diferença é de 28% no setor e de 6% no distrito, unidade
+de milhares de pessoas ([R8.3.7](docs/studies/R8.3.7/ficha.md)). Setor censitário não é bairro, e a renda do setor
+inclui a dos próprios domicílios das pessoas comparadas.
 
 ![Riqueza imobiliária](docs/img/onda6_h34_riqueza_imobiliaria.png)
 
@@ -344,55 +361,15 @@ federais não tinha cor registrada; a lei mudou o registro ao mesmo tempo que as
 duas coisas. Com estes dados, o desenho só detectaria com 80% de chance um efeito de cerca de 9 p.p. entre declarados
 e de 15 a 22 p.p. nos limites.
 
-### O topo 10% dos negros ficou muito mais escolarizado — mas o hiato lá em cima persiste
+### Desigualdade total: entre e dentro das raças
 
-![Topo 10% por escolaridade](docs/img/topo10_escolaridade.png)
-
-Olhando só pra quem está no topo 10% de renda DENTRO de cada raça (não um corte único pro
-Brasil): a % com Superior completo entre os negros do topo subiu de 37% (2012 T1) para 57%
-(2026 T2), contando os empatados do mesmo jeito nos dois anos (+20 p.p.), e ainda fica atrás do topo dos brancos (84%).
-Com o peso empatado repartido, como no resto do Hub, seriam 61%. Em 2026 T2 o limiar do topo dos negros é R$ 5.000, um
-valor redondo com muita gente exatamente nele: o Hub reparte o peso empatado para o topo ter 10% exatos; se todos os
-empatados entrassem, seriam 57,3% (a diferença, 3,4 p.p., é maior que o erro amostral, EP 0,76 p.p.;
-[faseR_passo3](docs/auditoria/faseR_passo3.md)). E "faixa etária" não acompanha as
-mesmas pessoas ao longo do tempo (é um corte transversal repetido) — por isso também
-seguimos **gerações** (coortes de nascimento) pra ver o hiato dentro do mesmo grupo
-envelhecendo, não misturado entre gerações diferentes.
-
-### O hiato educacional se abre conforme sobe o quartil de renda
-
-![Quartis por escolaridade](docs/img/quartis_escolaridade.png)
-
-Generalizando o topo 10% pra toda a distribuição — os 4 quartis (Q1 = 25% mais pobres, Q4 =
-25% mais ricos), cada um calculado DENTRO de cada raça: a diferença de escolaridade entre
-Negra e Branca é de só ~6 p.p. no quartil mais pobre, mas chega a ~30 p.p. no mais rico (2026 T2).
-Quanto mais alto na distribuição de renda, maior o hiato educacional entre as raças.
-
-### O hiato racial é menor no setor público — mas a desigualdade tem muitas fontes
-
-![Hiato setor público vs. privado](docs/img/hiato_setor_publico_privado.png)
-
-O hiato racial é menor no setor público (de 42% a 59% entre 2012 e 2026; mediana 48%) do que no
-privado, que inclui o trabalho doméstico (de 54% a 67%; mediana 60%), em todos os trimestres. Uma explicação comum é que o salário de
-concurso segue tabela padronizada (hipótese, não testada aqui). Ao mesmo tempo, uma
-decomposição do índice de Theil atribui 7,0% da desigualdade total de renda à diferença entre as médias das raças
+Uma decomposição do índice de Theil atribui 7,0% da desigualdade total de renda à diferença entre as médias das raças
 (7,9% pelo Theil L) e o restante à desigualdade dentro de cada raça. A parcela entre grupos é baixa por construção
 quando a partição tem só 3 ou 4 grupos ([A](docs/studies/A/ficha.md)). Isso não
-diminui o hiato racial (que segue grande e estatisticamente significativo), mas mostra que a
-desigualdade brasileira tem várias fontes ao mesmo tempo.
+diminui o hiato racial (que segue grande e estatisticamente significativo); quer dizer que a maior parte da
+desigualdade total de renda está dentro de cada raça.
 
-### R$3.000 é uma renda "do meio" pra Branca — mas quase o topo pra Negra
-
-![Percentil de um valor de renda, por raça](docs/img/percentil_de_valor_racial.png)
-
-A mesma quantia em R$ representa posições bem diferentes conforme a raça: R$3.000 é a renda mediana das pessoas
-brancas, e ganham até esse valor 58% delas e 76% das pessoas negras (2026 T2). A conta inclui quem ganha exatamente
-R$3.000, um valor redondo com muita gente nele; por isso os 58% ficam acima de 50% mesmo com R$3.000 sendo a mediana.
-Na direção oposta — quanto ganha quem está em cada percentil —, os 10% mais pobres entre os brancos ganham R$1.500,
-contra R$766 entre os 10% mais pobres dos negros (2026 T2). Em 2026 T2, 5 dos 6 percentis P10/P50/P90 de brancos e
-negros caem em valores redondos (R$ 1.500, 2.000, 3.000, 5.000, 10.000), e em 4 dos 6 percentis P10/P50/P90 todas as
-réplicas do IBGE dão o mesmo valor: o erro-padrão do percentil é zero por construção, e a incerteza fica na fração de
-pessoas abaixo do valor.
+### Imagens e deck
 
 **621 imagens em `docs/img`** (417 da árvore `arv_*`; regeneradas na Fase 8 do Rumo ao 8, com os pontos sem precisão
 suficiente suprimidos e sem renda indígena da PNADC; a galeria narrada em `docs/ANALISE_FASE1.md` usa 85 delas).
@@ -490,7 +467,10 @@ com o TabNet e o SIDRA.
 - Em 2022, a taxa de homicídio de pessoas negras foi 2,5 vezes a de pessoas brancas, comparando pessoas de mesma idade
   e sexo; comparando também dentro da mesma UF, 2,18 vezes (IC 95% [2,13; 2,23]). Mesmo se todas as mortes de intenção
   indeterminada fossem homicídios, a razão seria 1,9. 1,1% dos homicídios não têm cor registrada e as mortes de
-  intenção indeterminada são 25% de homicídios + indeterminadas no Brasil. [VI1](docs/studies/VI1/ficha.md)
+  intenção indeterminada são 25% de homicídios + indeterminadas no Brasil. Esse 1,1% conta só os homicídios com idade
+  e sexo conhecidos, que entram na razão; o 1,4% da VI0 conta todos. A cor no óbito é informada por terceiros
+  (família, médico ou quem preenche a declaração) e a do Censo, usada no denominador, pelo morador; essa diferença
+  pode mudar a razão, para mais ou para menos. [VI1](docs/studies/VI1/ficha.md)
 - Entre 15 e 29 anos, a razão foi 3,0 (idade e sexo) e 2,6 (também por UF); com todas as mortes de intenção
   indeterminada, 2,5. Sem cor registrada: 1,0%. A diferença é maior entre pardos (razão 2,8) que entre pretos (1,4). É
   descrição, não efeito da cor. [VI1](docs/studies/VI1/ficha.md)
@@ -501,10 +481,63 @@ com o TabNet e o SIDRA.
   todos os níveis, em 2022–2024: 2,6 vezes até o fundamental incompleto, 2,1 vezes do fundamental completo ao médio
   completo e 2,2 vezes no superior. Sem separar por escolaridade, 3,2 vezes. Ressalva: 14% dos óbitos sem escolaridade
   informada; o resultado vale também nos dois casos extremos de repartição. A taxa cai muito com a escolaridade nas
-  duas raças: de 225 para 4,8 por 100 mil por ano entre jovens negros e de 86 para 2,2 entre brancos. Parte da
-  diferença entre negros e brancos está associada à escolaridade; a diferença dentro de cada nível continua. A parte
-  que fica dentro de cada nível não é discriminação medida. [VI2](docs/studies/VI2/ficha.md)
+  duas raças: de 225 para 4,8 por 100 mil por ano entre jovens negros e de 86 para 2,2 entre brancos. A escolaridade
+  no óbito também é informada por terceiros, e a do Censo, no denominador, pelo morador: se a dos jovens mortos for
+  registrada mais baixa do que eles declarariam, a taxa dos níveis mais baixos fica maior e a dos mais altos, menor,
+  não necessariamente na mesma medida nas duas raças. Parte da diferença entre negros e brancos está associada à
+  escolaridade; a diferença dentro de cada nível continua. A parte que fica dentro de cada nível não é discriminação
+  medida. [VI2](docs/studies/VI2/ficha.md)
 <!-- fase6:fim -->
+
+## Explorações de outubro de 2026 (sem ficha)
+
+*Análises exploratórias anteriores ao regime de fichas: sem estimando escrito antes, sem registro prévio e, salvo onde
+dito, sem IC das comparações. Servem para levantar perguntas; para citar, prefira os resultados com ficha acima.*
+
+### Escolaridade no topo 10% de cada raça
+
+![Topo 10% por escolaridade](docs/img/topo10_escolaridade.png)
+
+Olhando só para quem está entre os 10% de maior renda dentro de cada raça (não um corte único para o
+Brasil), a % com Superior completo entre os negros do topo subiu de 37% (2012 T1) para 57%
+(2026 T2), contando os empatados do mesmo jeito nos dois anos (+20 p.p.), e ainda fica atrás do topo dos brancos (84%).
+Com o peso empatado repartido, como no resto do Hub, seriam 61%. Em 2026 T2 o limiar do topo dos negros é R$ 5.000, um
+valor redondo com muita gente exatamente nele: o Hub reparte o peso empatado para o topo ter 10% exatos; se todos os
+empatados entrassem, seriam 57,3% (a diferença, 3,4 p.p., é maior que o erro amostral, EP 0,76 p.p.;
+[faseR_passo3](docs/auditoria/faseR_passo3.md)). E "faixa etária" não acompanha as
+mesmas pessoas ao longo do tempo (é um corte transversal repetido) — por isso também
+seguimos **gerações** (coortes de nascimento) para ver o hiato dentro do mesmo grupo
+envelhecendo, não misturado entre gerações diferentes.
+
+### Escolaridade por quartil de renda de cada raça
+
+![Quartis por escolaridade](docs/img/quartis_escolaridade.png)
+
+Repetindo a conta para os 4 quartis de renda (Q1 = 25% mais pobres, Q4 = 25% mais ricos), calculados dentro de cada
+raça, a diferença de escolaridade entre Negra e Branca é de ~6 p.p. no quartil mais pobre e de ~30 p.p. no mais rico
+(2026 T2). Como os quartis são os de cada raça, o Q4 das pessoas negras e o das brancas são faixas de renda
+diferentes: a comparação mistura raça e nível de renda, e não mostra que o hiato educacional cresce com a renda.
+
+### Hiato no setor público e no privado
+
+![Hiato setor público vs. privado](docs/img/hiato_setor_publico_privado.png)
+
+Nas estimativas pontuais, o hiato racial fica menor no setor público (de 42% a 59% entre 2012 e 2026; mediana 48%)
+do que no privado, que inclui o trabalho doméstico (de 54% a 67%; mediana 60%). A diferença entre os dois setores não
+foi testada trimestre a trimestre, e a definição de setor público usada não está escrita numa ficha.
+
+### Onde fica R$ 3.000 na renda de cada raça
+
+![Percentil de um valor de renda, por raça](docs/img/percentil_de_valor_racial.png)
+
+A mesma quantia em R$ representa posições bem diferentes conforme a raça: R$3.000 é a renda mediana das pessoas
+brancas, e ganham até esse valor 58% delas e 76% das pessoas negras (2026 T2). A conta inclui quem ganha exatamente
+R$3.000, um valor redondo com muita gente nele; por isso os 58% ficam acima de 50% mesmo com R$3.000 sendo a mediana.
+Na direção oposta — quanto ganha quem está em cada percentil —, os 10% mais pobres entre os brancos ganham R$1.500,
+contra R$766 entre os 10% mais pobres dos negros (2026 T2). Em 2026 T2, 5 dos 6 percentis P10/P50/P90 de brancos e
+negros caem em valores redondos (R$ 1.500, 2.000, 3.000, 5.000, 10.000), e em 4 dos 6 percentis P10/P50/P90 todas as
+réplicas do IBGE dão o mesmo valor: o erro-padrão do percentil é zero por construção, e a incerteza fica na fração de
+pessoas abaixo do valor.
 
 ## Escopo da Etapa 1
 
@@ -612,14 +645,14 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 | Item | Estado | Evidência |
 |---|---|---|
 | Estimativas pontuais do hiato, Theil, Gini, quantis, topo/base 10% | Conferidas na auditoria Rodada 1 e idênticas após a correção de 12/10/2026. As 15 estatísticas centrais foram recalculadas do microdado por uma segunda implementação independente (Polars, sem o SQL do Hub) e coincidem em todos os 58 trimestres (diferença relativa ≤ 1e-9) | `docs/auditoria/rodada1.md`, `docs/auditoria/antes_depois.md`, [R8.1.6](docs/studies/R8.1.6/ficha.md) |
-| Erro-padrão, IC e p-valores das tabelas de hiato | **Corrigidos em 12/10/2026** (linearização com Estrato/UPA). Conferidos contra os 200 pesos replicados do IBGE em 2012T1, 2019T4 e 2026T2: nas médias e razões de médias por raça (P1 e P4) a diferença ficou entre −9% e +5%. Na Fase R, a queda 2012T1→2026T2 (Negra, Preta, Parda) também foi conferida por réplicas: EP 5% a 6% acima do Rao–Wu publicado. Theil (% entre raças): EP por réplicas de 0,25 a 0,38 p.p., antes sem inferência. Quantis: EP de bootstrap × réplicas fora de ±10% em 3 de 8 casos, e EP zero quando o quantil cai num valor redondo. Não vale para regressões. Tendências (Fase R, F1): as réplicas do IBGE são sorteadas de forma independente a cada trimestre e não medem a covariância entre trimestres; o erro amostral da inclinação foi medido por dois métodos de desenho (Taylor e Rao–Wu conjuntos, razão 0,99 a 1,03) e é 4,2 vezes (2012–2020) e 3,4 vezes (depois de 2021) o EP da série sozinha. IC da queda (3,1 a 17,4): refeito por réplicas do IBGE (EP 2% a 6% abaixo do Rao–Wu); o README cita o mais conservador | `docs/LIMITACOES_E_METODOLOGIA.md`, [R8.1.1](docs/studies/R8.1.1/ficha.md), [faseR_passo3](docs/auditoria/faseR_passo3.md), [faseR_f1](docs/auditoria/faseR_f1.md) |
+| Erro-padrão, IC e p-valores das tabelas de hiato | **Corrigidos em 12/10/2026** (linearização com Estrato/UPA). Conferidos contra os 200 pesos replicados do IBGE em 2012T1, 2019T4 e 2026T2: nas médias e razões de médias por raça (P1 e P4) a diferença ficou entre −9% e +5%. Na Fase R, a queda 2012T1→2026T2 (Negra, Preta, Parda) também foi conferida por réplicas: EP 5% a 6% acima do Rao–Wu publicado (Rao–Wu: reamostragem das áreas de amostra dentro de cada estrato). Theil (% entre raças): EP por réplicas de 0,25 a 0,38 p.p., antes sem inferência. Quantis: EP de bootstrap × réplicas fora de ±10% em 3 de 8 casos, e EP zero quando o quantil cai num valor redondo. Não vale para regressões. Tendências (Fase R, F1): as réplicas do IBGE são sorteadas de forma independente a cada trimestre e não medem a covariância entre trimestres; o erro amostral da inclinação foi medido por dois métodos de desenho (Taylor e Rao–Wu conjuntos, razão 0,99 a 1,03) e é 4,2 vezes (2012–2020) e 3,4 vezes (depois de 2021) o EP da série sozinha. IC da queda (3,1 a 17,4): refeito por réplicas do IBGE (EP 2% a 6% abaixo do Rao–Wu); o README cita o mais conservador | `docs/LIMITACOES_E_METODOLOGIA.md`, [R8.1.1](docs/studies/R8.1.1/ficha.md), [faseR_passo3](docs/auditoria/faseR_passo3.md), [faseR_f1](docs/auditoria/faseR_f1.md) |
 | Multiplicidade | `significativo_fdr` (Benjamini-Hochberg por família) em toda tabela com p-valor | `src/inference/multiplicidade.py` |
 | Funções estatísticas | Testes automatizados, inclusive golden-file da pipeline e guarda contra a fórmula antiga | `tests/`, CI |
 | Números citados no texto | Testes conferem que o README e as fichas trazem exatamente os números das tabelas e CSVs versionados; **não recalculam** essas tabelas a partir do microdado (o CI não tem o microdado). O que é recalculado no CI: funções estatísticas com dados sintéticos e o benchmark do HonestDiD. Por número: [docs/PROVENIENCIA_README.md](docs/PROVENIENCIA_README.md) diz, separadamente, quais têm proveniência identificada (ficha, tabela, chave, gerador) e quais algum teste pega; a maioria ainda está pendente, e só uma minoria está reproduzida de ponta a ponta (microdado → tabela → README, num clone limpo na mesma máquina; a contagem está no mesmo arquivo) | `tests/test_readme_faseR.py`, `tests/test_proveniencia_readme.py`, `tests/test_honestdid.py` |
 | Critério fixado antes do resultado | **Verificável no git** nas fichas R8, EF, G1, G2, G3, G5 e I1: entraram com a seção de resultados vazia (G2, G3 e G5 não foram rodadas). **Sem essa prova** em F1, F2, F3 (RAIS), R2.1, R2.2, Desvio 80, A, S0, T, IR2, IR3 e IR4: o desenho foi escrito antes, segundo o registro do projeto, mas entrou no mesmo commit do resultado. D8 (síntese) e F (definições) não têm seções 1–9. Cada ficha traz a declaração no cabeçalho | [faseR2_r24](docs/auditoria/faseR2_r24.md), `git log` |
 | Desvios do plano | Índice gerado por script, com teste: id, data, decisão do Felipe, fichas que citam e onde está registrado | [docs/DESVIOS.md](docs/DESVIOS.md) |
 | Desenhos causais (cotas) | **Não validados**: resultados exploratórios; nenhum teste do Desenho B sobrevive à correção de multiplicidade | `docs/auditoria/rodada1.md` (R2, R3) |
-| Decomposição do hiato | Refeita na Onda 3 ([D1](docs/studies/D1/ficha.md)): 8 blocos, Gelbach/Shapley, sensibilidade a omitidas; o OB antigo (3 controles) fica só para comparação | R5 da auditoria; D1, D8 |
+| Decomposição do hiato | Refeita na Onda 3 ([D1](docs/studies/D1/ficha.md)): 8 blocos, Gelbach/Shapley (dois jeitos de dividir o hiato entre blocos de características; o de Shapley não depende da ordem em que os blocos entram), sensibilidade a omitidas; o OB antigo (3 controles) fica só para comparação | R5 da auditoria; D1, D8 |
 | Gráficos com IC/asterisco | Regenerados na Fase 8 do Rumo ao 8 (25/11/2026); pontos com n_kish < 30 ou CV acima do limite suprimidos | `docs/auditoria/relatorio_fase8.md` |
 
 ## Limitações conhecidas
@@ -635,7 +668,9 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 - Resíduo de decomposição ≠ discriminação; nenhuma conclusão causal sai das decomposições.
 - Origem social só para quem mora com os pais ([H1](docs/studies/H1/ficha.md), [H2](docs/studies/H2/ficha.md));
   qualidade da escola só pelo SAEB ([E3](docs/studies/E3/ficha.md)); território fino só pelos agregados por setor do
-  Censo 2022 ([D4.4](docs/studies/D4.4/ficha.md)), sem o microdado do Censo.
+  Censo 2022 ([D4.4](docs/studies/D4.4/ficha.md)). A amostra do Censo 2022 (microdados) é usada na
+  [I1](docs/studies/I1/ficha.md), na [R8.2.9](docs/studies/R8.2.9/ficha.md) e na [HB2](docs/studies/HB2/ficha.md),
+  mas não identifica o setor.
 - Detalhes: [docs/LIMITACOES_E_METODOLOGIA.md](docs/LIMITACOES_E_METODOLOGIA.md) e
   [docs/auditoria/](docs/auditoria/).
 
@@ -650,15 +685,14 @@ termos do IBGE.
 **A. Árvore de Análises**
 
 1. ✅ **Etapa 1 — PNAD Contínua**: renda, escolaridade, mercado de trabalho (2012-2026)
-2. ⏳ **Etapa 2 — Censo Demográfico 2022**: recorte abaixo do município, moradia, recorte
-   indígena — planejada para 2027
-3. ⏳ **Etapa 3 — Módulos anuais da PNAD Contínua**: habitação, trabalho infantil, TIC,
-   outras fontes de renda — planejada para 2027
-4. ⏳ **Etapa 4 — Saúde (DataSUS/SIM/SINASC/PNS)**: natalidade, mortalidade, acesso a
-   serviços — planejada para 2027
-5. ⏳ **Etapa 5 — Outras fontes**: violência (Atlas da Violência), encarceramento (INFOPEN),
-   mercado formal (RAIS/CAGED), educação (INEP), representação política (TSE) — planejada
-   para 2027
+2. 🔶 **Etapa 2 — Censo Demográfico 2022**: já usado em análises pontuais (agregados por setor na D4.4; amostra na
+   I1, R8.2.9 e HB2). Como etapa completa (recorte abaixo do município, moradia, recorte indígena), planejada para 2027
+3. 🔶 **Etapa 3 — Módulos anuais da PNAD Contínua**: já usados em análises pontuais (renda domiciliar e pobreza na T;
+   moradia na HB1). Como etapa completa (habitação, trabalho infantil, TIC, outras fontes de renda), planejada para 2027
+4. 🔶 **Etapa 4 — Saúde (DataSUS/SIM/SINASC/PNS)**: fichas SA0–SA3 feitas (seção "Saúde, moradia e violência").
+   Como etapa completa (natalidade, mortalidade, acesso a serviços), planejada para 2027
+5. 🔶 **Etapa 5 — Outras fontes**: SIM para violência (VI0–VI2), RAIS (FR3) e INEP (E3, E6, G1) já usados em
+   análises pontuais. Atlas da Violência, INFOPEN, CAGED e TSE: planejados para 2027
 6. ⏳ **Etapa 6 — Dashboard**: publicação via Observable Framework — planejada para 2027
 
 **B. Árvore de Conteúdo (Instagram/TikTok)** — *superseded*: adiada para 2027 e gerida fora
