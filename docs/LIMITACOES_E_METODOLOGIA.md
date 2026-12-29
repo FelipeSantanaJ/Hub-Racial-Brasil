@@ -503,8 +503,8 @@ comparações; isso deixou de valer na auditoria e está no histórico do git.*
 - **Gráficos e deck da árvore.** Desde 29/12/2026 o código dos gráficos de hiato (`graficos_arvore`,
   `graficos_fase1`) marca o asterisco pelo p ajustado (`p_valor_bh`); antes era o nominal
   ([revisao6_diagnostico](auditoria/revisao6_diagnostico.md), m1). A contagem do que muda por imagem está em
-  [revisao6_f2_asteriscos.json](auditoria/revisao6_f2_asteriscos.json). As imagens e o deck só mudam quando forem
-  regenerados.
+  [revisao6_f2_asteriscos.json](auditoria/revisao6_f2_asteriscos.json). Imagens e decks (árvore e Fase 1)
+  regenerados em 29/12/2026 com essa regra.
 - **O que continua valendo do texto antigo.** Nos hiatos de renda grandes, a correção quase não muda nada, porque os
   p-valores são muito pequenos. Onde ela pesa é nos cortes com pouca amostra (Indígena, células finas), que já trazem
   ressalva de amostra.

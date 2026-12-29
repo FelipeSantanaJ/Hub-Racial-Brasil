@@ -272,7 +272,7 @@
           "ramo": "—",
           "sub": "Hiato — snapshot",
           "titulo": "Hiato de renda — Branca vs. Negra — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026",
           "arquivo": "arv_raca_hiato_snapshot.png",
           "legenda": "Hiato Branca vs. Negra — 2º tri. 2026."
         }
@@ -341,7 +341,7 @@
           "ramo": "—",
           "sub": "Snapshot · hiato por sexo · vs. Negra",
           "titulo": "Hiato de renda por gênero — Branca vs. Negra — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026",
           "arquivo": "arv_rg_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por sexo — 2º tri. 2026."
         }
@@ -455,7 +455,7 @@
           "ramo": "—",
           "sub": "Snapshot · hiato por faixa etária · vs. Negra",
           "titulo": "Hiato de renda por faixa etária — Branca vs. Negra — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026",
           "arquivo": "arv_faixa_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por faixa etária — 2º tri. 2026."
         }
@@ -569,7 +569,7 @@
           "ramo": "—",
           "sub": "Snapshot · hiato por geração · vs. Negra",
           "titulo": "Hiato de renda por geração — Branca vs. Negra — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026",
           "arquivo": "arv_geracao_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por geração — 2º tri. 2026."
         }
@@ -737,7 +737,7 @@
           "ramo": "—",
           "sub": "Snapshot · hiato por nível de instrução · vs. Negra",
           "titulo": "Hiato de renda por nível de instrução — Branca vs. Negra — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026",
           "arquivo": "arv_escol_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por nível de instrução — 2º tri. 2026."
         }
@@ -851,7 +851,7 @@
           "ramo": "Mulheres",
           "sub": "Mulheres · hiato por faixa etária · vs. Negra",
           "titulo": "Hiato por faixa etária — Mulheres — Branca vs. Negra — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_gfx_mulheres_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por faixa etária — 2º tri. 2026."
         },
@@ -959,7 +959,7 @@
           "ramo": "Homens",
           "sub": "Homens · hiato por faixa etária · vs. Negra",
           "titulo": "Hiato por faixa etária — Homens — Branca vs. Negra — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_gfx_homens_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por faixa etária — 2º tri. 2026."
         }
@@ -1073,7 +1073,7 @@
           "ramo": "Mulheres",
           "sub": "Mulheres · hiato por geração · vs. Negra",
           "titulo": "Hiato por geração — Mulheres — Branca vs. Negra — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_gge_mulheres_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por geração — 2º tri. 2026."
         },
@@ -1181,7 +1181,7 @@
           "ramo": "Homens",
           "sub": "Homens · hiato por geração · vs. Negra",
           "titulo": "Hiato por geração — Homens — Branca vs. Negra — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_gge_homens_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por geração — 2º tri. 2026."
         }
@@ -1349,7 +1349,7 @@
           "ramo": "Mulheres",
           "sub": "Mulheres · hiato por nível de instrução · vs. Negra",
           "titulo": "Hiato por nível de instrução — Mulheres — Branca vs. Negra — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_ges_mulheres_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por nível de instrução — 2º tri. 2026."
         },
@@ -1511,7 +1511,7 @@
           "ramo": "Homens",
           "sub": "Homens · hiato por nível de instrução · vs. Negra",
           "titulo": "Hiato por nível de instrução — Homens — Branca vs. Negra — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_ges_homens_hiato_snapshot_ne.png",
           "legenda": "Hiato Branca vs. Negra por nível de instrução — 2º tri. 2026."
         }
@@ -2516,7 +2516,7 @@
           "ramo": "Mulheres",
           "sub": "Mulheres · hiato vs. Negra · faixa etária × escolaridade",
           "titulo": "Hiato Branca vs. Negra — Mulheres: faixa etária × escolaridade — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_gfe_mulheres_hiato_ne.png",
           "legenda": "Hiato Branca vs. Negra por faixa etária e escolaridade, só mulheres — 2º tri. 2026."
         },
@@ -2525,7 +2525,7 @@
           "ramo": "Homens",
           "sub": "Homens · hiato vs. Negra · faixa etária × escolaridade",
           "titulo": "Hiato Branca vs. Negra — Homens: faixa etária × escolaridade — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_gfe_homens_hiato_ne.png",
           "legenda": "Hiato Branca vs. Negra por faixa etária e escolaridade, só homens — 2º tri. 2026."
         }
@@ -3530,7 +3530,7 @@
           "ramo": "Mulheres",
           "sub": "Mulheres · hiato vs. Negra · geração × escolaridade",
           "titulo": "Hiato Branca vs. Negra — Mulheres: geração × escolaridade — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só mulheres",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026 · só mulheres",
           "arquivo": "arv_gge2_mulheres_hiato_ne.png",
           "legenda": "Hiato Branca vs. Negra por geração e escolaridade, só mulheres — 2º tri. 2026."
         },
@@ -3539,7 +3539,7 @@
           "ramo": "Homens",
           "sub": "Homens · hiato vs. Negra · geração × escolaridade",
           "titulo": "Hiato Branca vs. Negra — Homens: geração × escolaridade — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026 · só homens",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026 · só homens",
           "arquivo": "arv_gge2_homens_hiato_ne.png",
           "legenda": "Hiato Branca vs. Negra por geração e escolaridade, só homens — 2º tri. 2026."
         }
@@ -4058,7 +4058,7 @@
           "ramo": "—",
           "sub": "hiato vs. Negra · geração × escolaridade",
           "titulo": "Hiato Branca vs. Negra — geração × escolaridade (ambos os gêneros) — Brasil",
-          "subtitulo": "% de diferença de renda · Welch: *** p<0,001  ** p<0,01  * p<0,05  ·  n.s. = não signif. · 2º tri. 2026",
+          "subtitulo": "% de diferença de renda · Welch, p ajustado (FDR): ***p<0,001 **p<0,01 *p<0,05 n.s.=não signif. · 2º tri. 2026",
           "arquivo": "arv_ge_hiato_ne.png",
           "legenda": "Hiato Branca vs. Negra por geração e escolaridade, ambos os gêneros — 2º tri. 2026."
         }
