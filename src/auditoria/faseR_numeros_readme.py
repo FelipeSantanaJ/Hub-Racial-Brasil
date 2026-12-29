@@ -71,6 +71,19 @@ def _mudancas_r6() -> dict[str, str]:
     return out
 
 
+def _m4_r6(h) -> dict[str, str]:
+    """Revisão 6, M4: "pessoas negras ganham 60%" (1 ÷ (1 + hiato) em 2026T2), C1 (média MN ÷ média HB, P1, 2026T2) e
+    C5 (% de domésticas entre as mulheres ocupadas com renda, P1, 2026T2)."""
+    import pandas as pd
+    c = pd.read_parquet(RAIZ / "data" / "processed" / "c123_racaxsexo_celulas.parquet")
+    c = c[(c.ano == 2026) & (c.trimestre == 2) & (c.conceito == "P1") & (c.bloco == "C1")].set_index("metrica").estimativa
+    d = pd.read_parquet(RAIZ / "data" / "processed" / "c5_trabalho_domestico.parquet")
+    d = d[(d.ano == 2026) & (d.trimestre == 2) & (d.indicador == "pct_domesticas_entre_ocupadas_p1")].set_index("raca")
+    return {"neg_ganha_pct": br(100 / (1 + h[(2026, 2)] / 100), 0),
+            "c1_mn_sobre_hb": br(100 * c["média MN"] / c["média HB"], 0),
+            "c5_dom_N": br(float(d.loc["Negra", "estimativa"]), 0), "c5_dom_B": br(float(d.loc["Branca", "estimativa"]), 0)}
+
+
 def _pp(estatistica: str) -> float:
     for r in _linhas("r8_f2_preta_parda.csv"):
         if r["estatistica"] == estatistica:
@@ -299,6 +312,8 @@ def numeros() -> dict[str, str]:
         "d_negra_2021_hi": br(_campo_pp("D_Negra 2020T3→2021T4", "ic_sup")),
         # revisão 6, Fase 2 (M1): IC da mudança nas tendências (E1 da tabela; T1 de revisao6_f2_mudancas.csv)
         **_mudancas_r6(),
+        # revisão 6, Fase 3 (M4): números do README sem teste até aqui (Onda 1, C1 e C5)
+        **_m4_r6(h),
         # revisão 6 (m9): renda do entorno por escala (R8.3.7), amostra comum de municípios
         "d44_setor": br(_d44("setor"), 0), "d44_distrito": br(_d44("distrito"), 0),
         # contagens do README

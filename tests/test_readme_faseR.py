@@ -557,3 +557,24 @@ def test_r6_m1_graficos_usam_p_ajustado():
     assert g.P_GRAFICO == "p_valor_bh" and "FDR" in g.LEGENDA_P
     fontes = [(RAIZ / "src" / "processing" / f).read_text(encoding="utf-8") for f in ("graficos_arvore.py", "graficos_fase1.py")]
     assert all('"p_valor"]' not in s and 'values="p_valor"' not in s and 'd["p_valor"]' not in s for s in fontes)
+
+
+def test_r6_m4_onda1_c1_c5_saem_das_tabelas():
+    """Revisão 6, M4: números do README que não tinham teste (L031, L060–L062)."""
+    assert f"é de {N['h_2026t2']}% (2026 T2): pessoas negras ganham {N['neg_ganha_pct']}% do que" in README_N
+    assert f"mulheres negras ganham {N['c1_mn_sobre_hb']}% do que ganham homens brancos" in README_N
+    assert (f"{N['c5_dom_N']}% das mulheres negras ocupadas com renda são trabalhadoras domésticas, contra "
+            f"{N['c5_dom_B']}% das brancas") in README_N
+
+
+def test_r6_m4_d2_dobro_entre_diplomados():
+    """Revisão 6, M4: "o dobro do dos outros níveis" (D2 §12, H1): o hiato condicional (idade, sexo, território) dos
+    diplomados é cerca de 2× a média dos outros níveis nas duas janelas (2,1 e 2,4 em 29/12/2026)."""
+    import pandas as pd
+    assert "território é o dobro do dos outros níveis" in README_N
+    d = pd.read_parquet(RAIZ / "data" / "processed" / "d2_hiato_por_nivel.parquet")
+    d = d[(d.raca == "Negra") & d.especificacao.str.startswith("condicional") & ~d.nivel.str.contains("−")]
+    for _, g in d.groupby("periodo"):
+        x = g.set_index("nivel").estimativa
+        sup = x.pop("Superior completo")
+        assert 1.75 <= sup / x.mean() <= 2.75 and sup > x.max()

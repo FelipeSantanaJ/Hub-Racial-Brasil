@@ -8,11 +8,11 @@ Os indicadores são **separados** e não se somam.
 | Indicador | Números | % |
 |---|---|---|
 | Números no README (fora anos e marcadores) | 458 em 214 linhas | 100% |
-| Proveniência identificada (ficha, tabela, chave, gerador, período) | 161 | 35% |
+| Proveniência identificada (ficha, tabela, chave, gerador, período) | 198 | 43% |
 | Pegos por teste automático (mutação) | 282 | 62% |
-| Reproduzidos de ponta a ponta (microdado → tabela → README) | 113 | 25% |
+| Reproduzidos de ponta a ponta (microdado → tabela → README) | 133 | 29% |
 
-Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `9ed97de`, mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: L157, L158, L011, L012, L049, L050, L051, L088, L163, L165, L095, L096, L097, L166, L167, L168, L169, L170, L171, L172, L173, L174, L175, L176, L177, L178, L179, L180, L181, L182, L183, L184, L185, L186, L187, L188, L189, L190, L191, L192, L193, L194, L195, L196, L197, L198, L199, L200, L201, L202, L203, L204. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
+Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `9ed97de`, mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: L157, L158, L011, L012, L033, L034, L035, L049, L050, L051, L076, L078, L079, L088, L163, L165, L095, L096, L097, L166, L167, L168, L169, L170, L171, L172, L173, L174, L175, L176, L177, L178, L179, L180, L181, L182, L183, L184, L185, L186, L187, L188, L189, L190, L191, L192, L193, L194, L195, L196, L197, L198, L199, L200, L201, L202, L203, L204, L218. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
 
 Pendente = origem não reconstruída nesta revisão; não quer dizer número errado, quer dizer que o registro ainda não aponta tabela, chave e gerador.
 
@@ -50,11 +50,11 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L028 | pendente | 1 | 16 | — | — | — |
 | L029 | pendente | 21 | 4 | — | — | — |
 | L030 | pendente | 1 | — | — | — |
-| L031 | pendente | 65,7 | 60 | — | — | — |
+| L031 | identificada | 65,7 | 60 | — | docs/studies/R8.2.0/ficha.md | data/processed/hiato_racial.parquet |
 | L032 | pendente | 17,5 | 17,5 | — | — |
-| L033 | pendente | 29 | 15 | 29 | 15 | — | — |
-| L034 | pendente | 8,30 | 32 | 32 | — | — |
-| L035 | pendente | 16 | 2 | 16 | — | — |
+| L033 | identificada | 29 | 15 | 29 | 15 | docs/studies/T/ficha.md | data/processed/t2_pobreza.parquet |
+| L034 | identificada | 8,30 | 32 | 32 | docs/studies/T/ficha.md | data/processed/t2_pobreza.parquet |
+| L035 | identificada | 16 | 2 | 16 | docs/studies/T/ficha.md | data/processed/t2_pobreza.parquet |
 | L036 | pendente | 10 | — | — | — |
 | L037 | pendente | 9 | 10 | 15 | — | — | — |
 | L038 | pendente | 16 | 19 | 14 | — | — | — |
@@ -79,9 +79,9 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L057 | pendente | 60 | 60 | — | — |
 | L058 | pendente | 0 | 3 | — | — | — |
 | L059 | pendente | 8,6 | 9,9 | 2,1 | 8,6 | — | — | — |
-| L060 | pendente | 47 | — | — | — |
-| L061 | pendente | 14 | — | — | — |
-| L062 | pendente | 8 | — | — | — |
+| L060 | identificada | 47 | — | docs/studies/C1/ficha.md | data/processed/c123_racaxsexo_celulas.parquet |
+| L061 | identificada | 14 | — | docs/studies/C5/ficha.md | data/processed/c5_trabalho_domestico.parquet |
+| L062 | identificada | 8 | — | docs/studies/C5/ficha.md | data/processed/c5_trabalho_domestico.parquet |
 | L063 | pendente | 3 | — | — | — |
 | L064 | identificada | 71 | 71 | docs/studies/D1/ficha.md | docs/auditoria/faseR_d1_shapley.csv |
 | L065 | identificada | 26 | 29 | 29 | docs/studies/D1/ficha.md | docs/auditoria/faseR_d1_shapley.csv |
@@ -96,10 +96,10 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L160 | identificada | 0,008 | 0,027 | 0,011 | 0,008 | 0,027 | 0,011 | docs/studies/D4/ficha.md | data/processed/d4_territorio.parquet |
 | L074 | pendente | 35 | — | — | — |
 | L075 | pendente | 4 | — | — | — |
-| L076 | pendente | 14 | 15 | 10 | 10 | — | — |
+| L076 | identificada | 14 | 15 | 10 | 10 | docs/studies/E1/ficha.md | data/processed/e1_escolarizacao_idade.parquet |
 | L077 | pendente | 15 | 18 | 24 | — | — | — |
-| L078 | pendente | 6,9 | 11,8 | 4,9 | 3,7 | 6,2 | 19 | 6,9 | 11,8 | 4,9 | 3,7 | 6,2 | — | — |
-| L079 | pendente | 20,5 | 12,8 | 7,7 | 10,3 | 5,2 | 25 | 29 | 15,4 | 18,5 | 20,5 | 12,8 | 7,7 | 10,3 | 5,2 | 15,4 | 18,5 | — | — |
+| L078 | identificada | 6,9 | 11,8 | 4,9 | 3,7 | 6,2 | 19 | 6,9 | 11,8 | 4,9 | 3,7 | 6,2 | docs/studies/E1/ficha.md | data/processed/e1_escolarizacao_idade.parquet |
+| L079 | identificada | 20,5 | 12,8 | 7,7 | 10,3 | 5,2 | 25 | 29 | 15,4 | 18,5 | 20,5 | 12,8 | 7,7 | 10,3 | 5,2 | 15,4 | 18,5 | docs/studies/E1/ficha.md | data/processed/e1_escolarizacao_idade.parquet |
 | L080 | pendente | 65 | 49 | — | — | — |
 | L081 | pendente | 40 | — | — | — |
 | L082 | pendente | 9 | 0,4 | — | — | — |
@@ -229,6 +229,6 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L213 | pendente | 28 | 6 | 28 | 6 | — | — |
 | L215 | pendente | 10 | 10 | — | — |
 | L216 | pendente | 3.000 | 3.000 | — | — |
-| L217 | pendente | 99 | 82 | 17,0 | 9,4 | 24,6 | 99 | 82 | 17,0 | 9,4 | 24,6 | — | — |
-| L218 | pendente | 3,1 | 1,5 | 4,6 | 3,1 | 1,5 | 4,6 | — | — |
+| L217 | identificada | 99 | 82 | 17,0 | 9,4 | 24,6 | 99 | 82 | 17,0 | 9,4 | 24,6 | docs/studies/T/ficha.md | data/processed/t1_renda_domiciliar_per_capita.parquet;docs/auditoria/revisao6_f2_mudancas.csv |
+| L218 | identificada | 3,1 | 1,5 | 4,6 | 3,1 | 1,5 | 4,6 | docs/studies/E1/ficha.md | data/processed/e1_escolarizacao_idade.parquet |
 | L219 | pendente | 84 | — | — | — |
