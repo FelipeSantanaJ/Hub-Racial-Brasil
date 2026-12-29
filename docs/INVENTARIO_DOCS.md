@@ -12,12 +12,12 @@ definições exatas estão no início do script. Horas em UTC.
 
 | Indicador | Documentos |
 |---|---|
-| A. atualizado (texto posterior à geração das tabelas) | 54 de 56 (os 6 registros datados de `docs/auditoria/` ficam fora) |
-| B. vinculado (meta descreve o parquet do repositório) | 62 de 62 |
-| C. conferido (teste ou marca de conferência) | 14 de 62 (teste: 6; marca: 8) |
-| D. gerado por código versionado (commit limpo no meta) | 59 de 62 |
-| E. validado por implementação independente, depois da geração | 1 de 62 com todas as tabelas; 13 com parte |
-| F. depende de dados inacessíveis | 0 de 62 |
+| A. atualizado (texto posterior à geração das tabelas) | 55 de 57 (os 6 registros datados de `docs/auditoria/` ficam fora) |
+| B. vinculado (meta descreve o parquet do repositório) | 63 de 63 |
+| C. conferido (teste ou marca de conferência) | 14 de 63 (teste: 6; marca: 8) |
+| D. gerado por código versionado (commit limpo no meta) | 60 de 63 |
+| E. validado por implementação independente, depois da geração | 1 de 63 com todas as tabelas; 13 com parte |
+| F. depende de dados inacessíveis | 0 de 63 |
 
 | Documento | Tabelas | Tabela gerada por último | Gerada em | Texto revisto em | A | B | C | D | E | F |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -25,10 +25,10 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/ANALISE_FASE1.md` | 6 | `desalento_subutilizacao` | 2026-11-21 22:18 | 2026-12-22 16:23 | sim | sim | teste | sim | não | não |
 | `docs/ANALISE_RACA_GENERO.md` | 16 | `hiato_regional_pretaparda` | 2026-11-14 20:24 | 2026-12-22 16:23 | sim | sim | não | sim | não | não |
 | `docs/DESVIOS.md` | 5 | `extremos_composicao_racial` | 2026-11-25 13:51 | 2026-12-24 08:24 | sim | sim | não | sim | não | não |
-| `docs/LIMITACOES_E_METODOLOGIA.md` | 33 | `quartis_multi_racial` | 2026-11-25 14:08 | 2026-12-22 19:12 | sim | sim | teste | sim | 2 de 33 | não |
+| `docs/LIMITACOES_E_METODOLOGIA.md` | 33 | `quartis_multi_racial` | 2026-11-25 14:08 | 2026-12-29 18:14 | sim | sim | teste | sim | 2 de 33 | não |
 | `docs/PLANO.md` | 18 | `faixas_salario_minimo` | 2026-11-21 23:00 | 2026-12-22 19:12 | sim | sim | teste | não | 1 de 18 | não |
 | `docs/PLANO_DE_ANALISE.md` | 1 | `decomposicao_raca_genero` | 2026-11-02 13:07 | 2026-12-22 16:23 | sim | sim | não | sim | não | não |
-| `docs/PROVENIENCIA_README.md` | 2 | `d4_territorio` | 2026-12-15 00:05 | 2026-12-24 20:36 | sim | sim | não | sim | 1 de 2 | não |
+| `docs/PROVENIENCIA_README.md` | 2 | `d4_territorio` | 2026-12-15 00:05 | 2026-12-29 18:14 | sim | sim | não | sim | 1 de 2 | não |
 | `docs/REPRODUCAO_GRAFO.md` | 2 | `precisao_graficos` | 2026-11-25 14:26 | 2026-12-24 22:10 | sim | sim | não | sim | não | não |
 | `docs/auditoria/antes_depois.md` | 54 | `habitacao_hiato_regional` | 2026-11-20 16:46 | 2026-10-13 04:32 | n/a (registro datado) | sim | não | sim | 1 de 54 | não |
 | `docs/auditoria/faseR_f1.md` | 1 | `hiato_racial` | 2026-11-02 12:06 | 2026-12-15 00:07 | n/a (registro datado) | sim | não | sim | todas | não |
@@ -77,6 +77,7 @@ definições exatas estão no início do script. Horas em UTC.
 | `docs/studies/R8.2.3/ficha.md` | 1 | `a2_metricas_hiato` | 2026-11-02 14:17 | 2026-12-19 15:10 | sim | sim | não | sim | não | não |
 | `docs/studies/R8.3.1/ficha.md` | 1 | `d1_aninhada` | 2026-11-02 16:17 | 2026-11-25 18:54 | sim | sim | não | sim | não | não |
 | `docs/studies/R8.3.5/ficha.md` | 1 | `h42_transicoes` | 2026-11-02 11:32 | 2026-11-25 18:54 | sim | sim | não | sim | não | não |
+| `docs/studies/R8.3.7/ficha.md` | 1 | `d44_segregacao_residencial` | 2026-10-20 21:40 | 2026-11-25 18:54 | sim | sim | não | sim | não | não |
 | `docs/studies/S1.3/ficha.md` | 1 | `s13_limites_hiato` | 2026-11-02 14:33 | 2026-12-19 15:10 | sim | sim | não | sim | não | não |
 | `docs/studies/S1.4/ficha.md` | 1 | `s14_margens_intensiva_extensiva` | 2026-11-02 14:36 | 2026-12-22 21:14 | sim | sim | marca | sim | não | não |
 | `docs/studies/S1.5/ficha.md` | 4 | `s15_selecao_episodios` | 2026-11-02 14:45 | 2026-12-22 21:14 | sim | sim | marca | sim | 2 de 4 | não |
