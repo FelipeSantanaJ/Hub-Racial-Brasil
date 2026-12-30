@@ -46,6 +46,11 @@ _ANO = re.compile(r"(19|20)\d\d")
 R25_BASE = "9ed97de"
 R25_COMPARACAO = RAIZ / "docs" / "auditoria" / "r25_reproducao" / "comparacao.csv"
 R25_IGUAL = {"igual_bytes", "igual_1e9", "so_metadado"}
+# Revisão 6, M4 (29–30/12/2026): segundo clone limpo, da branch revisao6/correcoes em 03c1353, que rodou só os passos
+# da manchete, de T, E1, C, D e D1 (docs/auditoria/revisao6_reproducao.md). O CSV traz só os arquivos que esses passos
+# regravaram: um arquivo não regravado não conta como reproduzido.
+R6_BASE = "03c1353"
+R6_COMPARACAO = RAIZ / "docs" / "auditoria" / "revisao6_reproducao" / "comparacao.csv"
 
 
 def _mascara(texto: str) -> list[bool]:
@@ -163,17 +168,27 @@ def reproduzidos(reg: list[dict] | None = None) -> tuple[int, list[str]]:
             raise RuntimeError("sem histórico do git e sem o indicador no relatório versionado")
         lista = [] if ids.group(1) == "nenhuma" else ids.group(1).split(", ")
         return int(m.group(1)), lista
-    with R25_COMPARACAO.open(encoding="utf-8") as f:
-        classe = {r["arquivo"]: r["classe"] for r in csv.DictReader(f)}
+    rodadas = []
+    for base, arq in ((R25_BASE, R25_COMPARACAO), (R6_BASE, R6_COMPARACAO)):
+        if arq.exists():
+            with arq.open(encoding="utf-8") as f:
+                rodadas.append((base, {r["arquivo"]: r["classe"] for r in csv.DictReader(f)}))
+
+    def reproduzida(t: str) -> bool:
+        """Igual numa das reproduções em clone limpo e sem mudança no git desde a base dela."""
+        for base, classe in rodadas:
+            if classe.get(t) in R25_IGUAL and not subprocess.run(
+                    ["git", "log", "--format=%h", f"{base}..HEAD", "--", t], cwd=RAIZ,
+                    capture_output=True, text=True, check=True).stdout.strip():
+                return True
+        return False
+
     n, ids = 0, []
     for r in reg:
         if r["situacao"] != "identificada" or not r["testados"]:
             continue
         tabs = [t.strip() for t in r["tabela"].split(";") if t.strip()]
-        iguais = all(classe.get(t) in R25_IGUAL for t in tabs)
-        mudou = subprocess.run(["git", "log", "--format=%h", f"{R25_BASE}..HEAD", "--", *tabs], cwd=RAIZ,
-                               capture_output=True, text=True, check=True).stdout.strip()
-        if tabs and iguais and not mudou:
+        if tabs and all(reproduzida(t) for t in tabs):
             n += len(r["testados"].split(" | "))
             ids.append(r["id"])
     return n, ids
@@ -196,9 +211,11 @@ def relatorio() -> str:
          f"| Pegos por teste automático (mutação) | {k['testados']} | {pct(k['testados'])} |",
          f"| Reproduzidos de ponta a ponta (microdado → tabela → README) | {rep} | {pct(rep)} |", "",
          f"Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, "
-         f"e todas as tabelas da linha iguais na reprodução em clone limpo r25 (13–15/12/2026, main `{R25_BASE}`, "
-         "mesma máquina, tolerância 1e-9) e sem mudança no git desde então. Linhas: "
-         f"{', '.join(rep_ids) or 'nenhuma'}. A r25 reproduziu o roteiro inteiro, mas um número só conta aqui se o "
+         f"e cada tabela da linha igual numa reprodução em clone limpo: a r25 (13–15/12/2026, main `{R25_BASE}`, roteiro "
+         f"inteiro) ou a da revisão 6 (29–30/12/2026, `{R6_BASE}`, só os passos da manchete, T, E1, C, D e D1; "
+         "[revisao6_reproducao](auditoria/revisao6_reproducao.md)); mesma máquina, tolerância 1e-9, e sem mudança no git "
+         "desde então. Linhas: "
+         f"{', '.join(rep_ids) or 'nenhuma'}. Um número só conta aqui se o "
          "registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. "
          "Não é reprodução em outra máquina nem por outra pessoa.", "",
          "Pendente = origem não reconstruída nesta revisão; não quer dizer número errado, quer dizer que o registro "

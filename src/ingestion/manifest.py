@@ -12,6 +12,7 @@ Uso:
     python -m src.ingestion.manifest verificar [--so <prefixo>]
     python -m src.ingestion.manifest rais
     python -m src.ingestion.manifest receita   # seção do IRPF (IR1), dos _fonte.json de receita_irpf
+    python -m src.ingestion.manifest pnadc     # seção dos zips da PNADC (revisão 6, M5), do registro e da comparação
 """
 from __future__ import annotations
 
@@ -118,6 +119,43 @@ def rais() -> None:
     MANIFEST.write_text(t, encoding="utf-8")
 
 
+INI_PN, FIM_PN = "<!-- pnadc_zips:inicio -->", "<!-- pnadc_zips:fim -->"
+COMPARACAO_ZIPS = RAIZ / "docs" / "auditoria" / "revisao6_f3_zips.csv"
+
+
+def secao_pnadc() -> str:
+    """Zips da PNADC trimestral (revisão 6, M5): nome, bytes e SHA-256 do registro `data/raw/pnadc_zips.csv` e o
+    resultado da comparação do zip baixado de novo com o extrato (`src.auditoria.revisao6_f3_zips`)."""
+    import csv
+    with open(RAW / "pnadc_zips.csv", encoding="utf-8", newline="") as f:
+        reg = list(csv.DictReader(f))
+    cmp_ = {}
+    if COMPARACAO_ZIPS.exists():
+        with open(COMPARACAO_ZIPS, encoding="utf-8", newline="") as f:
+            cmp_ = {(r["ano"], r["trimestre"]): r for r in csv.DictReader(f)}
+    L = [INI_PN, "## Zips da PNAD Contínua trimestral (gerado por `python -m src.ingestion.manifest pnadc`)", "",
+         "Registro: `data/raw/pnadc_zips.csv`. Comparação: `docs/auditoria/revisao6_f3_zips.csv` "
+         "(`python -m src.auditoria.revisao6_f3_zips`): o zip baixado de novo é lido com o layout e as colunas do "
+         "extrator e comparado, bloco a bloco, com o extrato em `pnadc_extraido_v2/parquet`. O hash prova o zip "
+         "publicado na data do download; que ele é o mesmo da extração se apoia no nome (data de publicação) e no "
+         "extrato idêntico.", "",
+         "| Trimestre | Zip | Bytes | SHA-256 | Download | Extrato igual ao zip |", "|---|---|---|---|---|---|"]
+    for r in reg:
+        c = cmp_.get((r["ano"], r["trimestre"]), {})
+        igual = {"True": "sim", "False": f"NÃO ({c.get('celulas_diferentes')} células)"}.get(c.get("extrato_identico"), "não comparado")
+        sha = f"`{r['sha256']}`" if r["sha256"] else "—"
+        L.append(f"| {r['ano']}T{r['trimestre']} | {r['arquivo_zip']} | {r['tamanho_bytes'] or '—'} | {sha} | "
+                 f"{c.get('data_download', '—')} | {igual} |")
+    return "\n".join(L + [FIM_PN])
+
+
+def pnadc() -> None:
+    t = MANIFEST.read_text(encoding="utf-8")
+    nova = secao_pnadc()
+    t = (t.split(INI_PN)[0] + nova + t.split(FIM_PN)[1]) if INI_PN in t else (t.rstrip("\n") + "\n\n" + nova + "\n")
+    MANIFEST.write_text(t, encoding="utf-8")
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["verificar"]:
         so = sys.argv[sys.argv.index("--so") + 1] if "--so" in sys.argv else ""
@@ -127,5 +165,8 @@ if __name__ == "__main__":
         raise SystemExit(0)
     if sys.argv[1:2] == ["rais"]:
         rais(); print(secao_rais())
+        raise SystemExit(0)
+    if sys.argv[1:2] == ["pnadc"]:
+        pnadc(); print(secao_pnadc())
         raise SystemExit(0)
     print(__doc__); raise SystemExit(2)
