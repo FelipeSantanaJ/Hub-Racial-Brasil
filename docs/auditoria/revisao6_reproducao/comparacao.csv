@@ -1,0 +1,68 @@
+arquivo,classe,nota
+data/processed/c123_racaxsexo_celulas.parquet,igual_bytes,
+data/processed/c1_quantis_celulas.parquet,igual_bytes,
+data/processed/c1_theil_celulas.parquet,igual_bytes,
+data/processed/c2_interacao_regressao.parquet,igual_bytes,
+data/processed/c2_interacao_tendencia.parquet,igual_bytes,
+data/processed/c4_penalidade_maternidade.parquet,igual_bytes,
+data/processed/c5_tendencia.parquet,igual_bytes,
+data/processed/c5_trabalho_domestico.parquet,igual_bytes,
+data/processed/c6_conjugal_chefia.parquet,igual_bytes,
+data/processed/c6_hiato_condicional.parquet,igual_bytes,
+data/processed/d2_hiato_por_nivel.parquet,igual_bytes,
+data/processed/d2_quantis_nivel.parquet,igual_bytes,
+data/processed/d2_sobrequalificacao.parquet,igual_bytes,
+data/processed/d3_hiato_dentro_ocupacao.parquet,igual_bytes,
+data/processed/d3_segregacao.parquet,igual_bytes,
+data/processed/d4_territorio.parquet,igual_bytes,
+data/processed/d5_posicao_ocupacao.parquet,igual_bytes,
+data/processed/d6_hiato_idade.parquet,igual_bytes,
+data/processed/h3_patrimonio_proxy.parquet,igual_bytes,
+docs/auditoria/r8_f2_c1.csv,igual_bytes,
+docs/auditoria/r8_f2_c1_base.json,igual_bytes,
+data/processed/c123_racaxsexo_celulas.parquet._meta.json,so_metadado,chaves: 
+data/processed/c123_racaxsexo_domiciliar_anual.parquet,igual_1e9,pior dif rel 3.23e-13
+data/processed/c123_racaxsexo_domiciliar_anual.parquet._meta.json,so_metadado,chaves: 
+data/processed/c1_quantis_celulas.parquet._meta.json,so_metadado,chaves: 
+data/processed/c1_theil_celulas.parquet._meta.json,so_metadado,chaves: 
+data/processed/c2_interacao_regressao.parquet._meta.json,so_metadado,chaves: 
+data/processed/c2_interacao_tendencia.parquet._meta.json,so_metadado,chaves: 
+data/processed/c4_penalidade_maternidade.parquet._meta.json,so_metadado,chaves: 
+data/processed/c5_tendencia.parquet._meta.json,so_metadado,chaves: 
+data/processed/c5_trabalho_domestico.parquet._meta.json,so_metadado,chaves: 
+data/processed/c6_conjugal_chefia.parquet._meta.json,so_metadado,chaves: 
+data/processed/c6_hiato_condicional.parquet._meta.json,so_metadado,chaves: 
+data/processed/d2_hiato_por_nivel.parquet._meta.json,so_metadado,chaves: 
+data/processed/d2_quantis_nivel.parquet._meta.json,so_metadado,chaves: 
+data/processed/d2_sobrequalificacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/d3_hiato_dentro_ocupacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/d3_segregacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/d4_territorio.parquet._meta.json,so_metadado,chaves: 
+data/processed/d5_posicao_ocupacao.parquet._meta.json,so_metadado,chaves: 
+data/processed/d6_hiato_idade.parquet._meta.json,so_metadado,chaves: 
+data/processed/e1_escolarizacao_idade.parquet,igual_1e9,pior dif rel 2.11e-13
+data/processed/e1_escolarizacao_idade.parquet._meta.json,so_metadado,chaves: 
+data/processed/e4_rede_escola.parquet,igual_1e9,pior dif rel 1.33e-12
+data/processed/e4_rede_escola.parquet._meta.json,so_metadado,chaves: 
+data/processed/h1_corresidencia.parquet,igual_1e9,pior dif rel 3.55e-14
+data/processed/h1_corresidencia.parquet._meta.json,so_metadado,chaves: 
+data/processed/h1_transmissao_educacional.parquet,igual_1e9,pior dif rel 2.13e-14
+data/processed/h1_transmissao_educacional.parquet._meta.json,so_metadado,chaves: 
+data/processed/h2_mobilidade_quintis.parquet,igual_1e9,pior dif rel 3.79e-15
+data/processed/h2_mobilidade_quintis.parquet._meta.json,so_metadado,chaves: 
+data/processed/h2_origem_renda.parquet,igual_1e9,pior dif rel 1.75e-12
+data/processed/h2_origem_renda.parquet._meta.json,so_metadado,chaves: 
+data/processed/h3_patrimonio_proxy.parquet._meta.json,so_metadado,chaves: 
+data/processed/hiato_racial.parquet,igual_1e9,pior dif rel 1.51e-15
+data/processed/hiato_racial.parquet._meta.json,so_metadado,chaves: 
+data/processed/t1_renda_domiciliar_per_capita.parquet,igual_1e9,pior dif rel 1.39e-14
+data/processed/t1_renda_domiciliar_per_capita.parquet._meta.json,so_metadado,chaves: 
+data/processed/t2_pobreza.parquet,igual_1e9,pior dif rel 2.26e-15
+data/processed/t2_pobreza.parquet._meta.json,so_metadado,chaves: 
+data/processed/t3_fontes_de_renda.parquet,igual_1e9,pior dif rel 6.29e-16
+data/processed/t3_fontes_de_renda.parquet._meta.json,so_metadado,chaves: 
+data/processed/t4_decimos_renda_domiciliar.parquet,igual_1e9,pior dif rel 9.45e-14
+data/processed/t4_decimos_renda_domiciliar.parquet._meta.json,so_metadado,chaves: 
+docs/auditoria/faseR_d1_shapley.csv,igual_1e9,pior dif rel 9.24e-10
+docs/auditoria/faseR_d1_shapley_domestico_dividido.csv,DIFERENTE,pior dif rel 1.90e-09
+docs/auditoria/revisao6_f2_mudancas.csv,igual_1e9,pior dif rel 9.07e-15

@@ -14,7 +14,7 @@ O que este roteiro **não** cobre: refazer as tabelas a partir do microdado (iss
 4. **A causa.** Nenhuma frase pode dizer que algo causa a diferença, salvo onde a ficha é causal (só G1, e ela diz que não identifica o efeito).
 5. **O teste.** O teste indicado compara o README com a tabela; rode-o (parte 3). Se o número não tem teste, anote.
 
-## 2. Manchetes com origem identificada (74 linhas do README, 161 de 458 números)
+## 2. Manchetes com origem identificada (86 linhas do README, 198 de 458 números)
 
 Lidas de [`proveniencia/numeros_readme.csv`](proveniencia/numeros_readme.csv). "Linha" é a linha do README na versão deste arquivo; o registro guarda o texto exato. As demais linhas com número estão como "pendente" no [relatório de proveniência](PROVENIENCIA_README.md): sem origem reconstruída, o que não quer dizer número errado. Os números aparecem sem sinal (o registro guarda o valor; o sinal está no trecho), e rótulos como o "5" de "Onda 5" contam como número.
 
@@ -26,6 +26,7 @@ Lidas de [`proveniencia/numeros_readme.csv`](proveniencia/numeros_readme.csv). "
 | 101 | \| Nada: a diferença medida \| 8,6 p.p. (IC95% 2,7 a 14,5) \| | 8,6; 2,7; 14,5 | `docs/auditoria/r8_f2_c1_base.json` | D, LI_sem_limites, LS_sem_limites | `test_r24_leitura_principal_e_arredondamento` |
 | 102 | \| Faixa principal: renda ausente entre valores baixos e altos (P10 e P90) e quem muda de cor declarada com a renda observada no painel \| 8,1 a 12,5 p.p. (IC95% 3,1 a 17,4) \| | 8,1; 12,5; 3,1; 17,4 | `docs/auditoria/r8_f2_c1.csv` | cenario REGRA: D_L, D_U, LI, LS | `test_r24_leitura_principal_e_arredondamento` |
 | 105 | \| 5% da renda imputada nos extremos (pior caso, não estimativa) \| −16,5 a 35,4 p.p. \| | 5; 16,5; 35,4 | `docs/auditoria/r8_f2_c1.csv` | cenario (g) 5%: D_L, D_U | `test_r24_leitura_principal_e_arredondamento` |
+| 168 | Entre quem trabalha e tem renda, o hiato Branca × Negra é de 65,7% (2026 T2): pessoas negras ganham 60% do que | 65,7; 60 | `data/processed/hiato_racial.parquet` | hiato_percentual em (2026,2); 60 = 100 ÷ (1 + hiato/100) | `test_r6_m4_onda1_c1_c5_saem_das_tabelas` |
 
 ### R8.2.4 ([ficha](studies/R8.2.4/ficha.md))
 
@@ -37,6 +38,15 @@ Lidas de [`proveniencia/numeros_readme.csv`](proveniencia/numeros_readme.csv). "
 | 104 | \| A mesma troca de 6,1 p.p., com quem troca ganhando como a média das pessoas brancas \| −5,9 p.p. (o hiato aumenta) \| | 6,1; 5,9 | `docs/auditoria/r8_f2_limites_troca_selecao.csv` | cenario_t = t medido, selecao = aleatória: t_pp, queda_com_class_2012 | `test_r24_leitura_principal_e_arredondamento` |
 | 107 | A soma de 6,1 p.p. é um cenário, não a medida de quantas pessoas mudaram de cor declarada na população. Mais abaixo | 6,1 | `docs/auditoria/r8_f2_limites_troca_selecao.csv` | cenario_t = t medido: t_pp | — |
 
+### T ([ficha](studies/T/ficha.md))
+
+| Linha | Trecho do README | Números | Tabela | Chave | Teste |
+|---|---|---|---|---|---|
+| 171 | 99% em 2012 e de 82% em 2025 (17,0 p.p. a menos; IC95% 9,4 a 24,6, | 99; 82; 17,0; 9,4; 24,6 | `data/processed/t1_renda_domiciliar_per_capita.parquet`; `docs/auditoria/revisao6_f2_mudancas.csv` | T1: recorte raca_pessoa, grupo Negra, hiato_percentual em 2012 e 2025; mudança: estatistica 'T1 mudança Negra 2012→2025' (valor, ic_inf, ic_sup, sinal trocado) | `test_d84_numeros_sem_teste_ate_a_r23`, `test_r6_m1_ic_da_mudanca` |
+| 173 | preto ou pardo, [B2](docs/studies/B2/ficha.md)), e 29% das pessoas negras viviam abaixo de meio salário mínimo por pessoa (15% das | 29; 15 | `data/processed/t2_pobreza.parquet` | recorte raca_pessoa, ano 2025, linha '1/2 salário mínimo (CadÚnico)', grupo Negra/Branca: fgt0_pct | `test_d84_numeros_sem_teste_ate_a_r23` |
+| 174 | brancas). Com a linha internacional de US$ 8,30 por dia (PPC de 2021, convertida para reais), são 32% das pessoas | 8,30; 32 | `data/processed/t2_pobreza.parquet` | recorte raca_pessoa, ano 2025, linha 'US$ 8,30/dia (PPC 2021)', grupo Negra: fgt0_pct | `test_d84_numeros_sem_teste_ate_a_r23` |
+| 175 | negras e 16% das brancas: o mesmo ~2× ([T](docs/studies/T/ficha.md); cálculo do Hub com a renda da PNAD Contínua, não | 16; 2 | `data/processed/t2_pobreza.parquet` | recorte raca_pessoa, ano 2025, linha 'US$ 8,30/dia (PPC 2021)', grupo Branca: fgt0_pct; ~2× = razão Negra ÷ Branca | `test_d84_numeros_sem_teste_ate_a_r23` |
+
 ### FR3 ([ficha](studies/FR3/ficha.md))
 
 | Linha | Trecho do README | Números | Tabela | Chave | Teste |
@@ -44,6 +54,19 @@ Lidas de [`proveniencia/numeros_readme.csv`](proveniencia/numeros_readme.csv). "
 | 209 | PNADC mostra só 2,9 p.p. de queda de 2019 para 2022 (IC −2,6 a 8,4), e a RAIS, registro administrativo que não | 2,9; 2,6; 8,4 | `docs/auditoria/faseR_f3_rais.csv` | linha 0 (principal): delta_PF, ep_delta_PF (IC = ± 1,96 EP) | `test_f3_rais_categoria_e_textos` |
 | 210 | depende de entrevista, mostra o hiato dos vínculos subindo 2,4 p.p. (de 44,8% para 47,2%; 29% a 33% dos vínculos sem | 2,4; 44,8; 47,2; 29; 33 | `docs/auditoria/faseR_f3_rais.csv` | linha 0 (principal): delta_RAIS, H_RAIS_2019, H_RAIS_2022, pct_sem_raca_2019/2022 | `test_f3_rais_categoria_e_textos` |
 | 211 | raça). Na RAIS, ele sobe nas 3 especificações (de 2,4 a 7,2 p.p.). Ou seja, entre os formais a queda não aparece | 3; 2,4; 7,2 | `docs/auditoria/faseR_f3_rais.csv` | todas as especificações: −delta_RAIS (mín. e máx.); 3 = número de especificações | `test_d82_frases_alinhadas_as_fichas` |
+
+### C1 ([ficha](studies/C1/ficha.md))
+
+| Linha | Trecho do README | Números | Tabela | Chave | Teste |
+|---|---|---|---|---|---|
+| 231 | Entre ocupados, mulheres negras ganham 47% do que ganham homens brancos; cerca de dois terços dessa distância se | 47 | `data/processed/c123_racaxsexo_celulas.parquet` | ano 2026, trimestre 2, conceito P1, bloco C1: estimativa de 'média MN' ÷ 'média HB' | `test_r6_m4_onda1_c1_c5_saem_das_tabelas` |
+
+### C5 ([ficha](studies/C5/ficha.md))
+
+| Linha | Trecho do README | Números | Tabela | Chave | Teste |
+|---|---|---|---|---|---|
+| 233 | ([C1](docs/studies/C1/ficha.md), [C3](docs/studies/C3/ficha.md)). 14% das mulheres negras ocupadas com renda são | 14 | `data/processed/c5_trabalho_domestico.parquet` | ano 2026, trimestre 2, indicador pct_domesticas_entre_ocupadas_p1, raca Negra: estimativa | `test_r6_m4_onda1_c1_c5_saem_das_tabelas` |
+| 234 | trabalhadoras domésticas, contra 8% das brancas ([C5](docs/studies/C5/ficha.md)). | 8 | `data/processed/c5_trabalho_domestico.parquet` | ano 2026, trimestre 2, indicador pct_domesticas_entre_ocupadas_p1, raca Branca: estimativa | `test_r6_m4_onda1_c1_c5_saem_das_tabelas` |
 
 ### D1 ([ficha](studies/D1/ficha.md))
 
@@ -61,6 +84,15 @@ Lidas de [`proveniencia/numeros_readme.csv`](proveniencia/numeros_readme.csv). "
 |---|---|---|---|---|---|
 | 266 | capital que no resto da UF (+0,072 log-pontos; IC 0,054 a 0,090); na especificação pré-registrada (idade, sexo e instrução), | 0,072; 0,054; 0,090 | `data/processed/d4_territorio.parquet` | periodo = 2025T3-2026T2, grupo = Capital − Resto da UF, especificacao = condicional (idade, sexo, instrução, território): estimativa, ic_inferior, ic_superior | `test_revisao5_textos_ressalvas_das_fichas` |
 | 267 | a diferença é −0,008 (IC −0,027 a 0,011) e não se distingue de zero ([D4](docs/studies/D4/ficha.md)). O hiato cresce | 0,008; 0,027; 0,011 | `data/processed/d4_territorio.parquet` | periodo = 2025T3-2026T2, grupo = Capital − Resto da UF, especificacao = condicional (idade, sexo, instrução): estimativa, ic_inferior, ic_superior | `test_revisao5_textos_ressalvas_das_fichas` |
+
+### E1 ([ficha](studies/E1/ficha.md))
+
+| Linha | Trecho do README | Números | Tabela | Chave | Teste |
+|---|---|---|---|---|---|
+| 279 | Até os 14 anos, crianças brancas e negras frequentam a escola na mesma proporção; aos 15, a proporção na etapa adequada é 10 p.p. maior entre as brancas; o indicador só conta o | 14; 15; 10 | `data/processed/e1_escolarizacao_idade.parquet` | raca 'Branca − Negra', periodo 2025T3-2026T2, indicador etapa_adequada, idade 15: estimativa (14 e 15 são idades) | `test_d82_frases_alinhadas_as_fichas` |
+| 281 | 6,9 para 11,8 p.p. (+4,9 p.p.; IC95% 3,7 a 6,2). Desde 2012, a diferença de ensino médio completo aos 19 anos caiu de | 6,9; 11,8; 4,9; 3,7; 6,2; 19 | `data/processed/e1_escolarizacao_idade.parquet` | frequenta · 18–24: Branca − Negra em 2012 e 2025T3-2026T2; mudança: periodo 'mudança (recente − 2012)', chave 'frequenta · 18–24 · Negra' (estimativa, ic_inferior, ic_superior) | `test_d82_frases_alinhadas_as_fichas`, `test_r6_m1_ic_da_mudanca` |
+| 282 | 20,5 para 12,8 pontos (−7,7; IC95% −10,3 a −5,2), mas a de diploma superior aos 25–29 **aumentou**, de 15,4 para 18,5 | 20,5; 12,8; 7,7; 10,3; 5,2; 25; 29; 15,4; 18,5 | `data/processed/e1_escolarizacao_idade.parquet` | medio_completo · 19 e superior_completo · 25–29: Branca − Negra em 2012 e 2025T3-2026T2; mudança: periodo 'mudança (recente − 2012)' (estimativa, ic_inferior, ic_superior) | `test_r24_leitura_principal_e_arredondamento`, `test_r6_m1_ic_da_mudanca` |
+| 283 | pontos (+3,1; IC95% 1,5 a 4,6) ([E1](docs/studies/E1/ficha.md)). Como na manchete, parte dessas mudanças pode vir de pessoas que passaram a se declarar pretas ou pardas ([B2](docs/studies/B2/ficha.md)); o IC mede só o erro de amostragem, não isso. Entre jovens que | 3,1; 1,5; 4,6 | `data/processed/e1_escolarizacao_idade.parquet` | periodo 'mudança (recente − 2012)', chave 'superior_completo · 25–29 · Negra': estimativa, ic_inferior, ic_superior | `test_r6_m1_ic_da_mudanca` |
 
 ### EF6 ([ficha](studies/EF6/ficha.md))
 

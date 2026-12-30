@@ -9,10 +9,10 @@ Os indicadores são **separados** e não se somam.
 |---|---|---|
 | Números no README (fora anos e marcadores) | 458 em 214 linhas | 100% |
 | Proveniência identificada (ficha, tabela, chave, gerador, período) | 198 | 43% |
-| Pegos por teste automático (mutação) | 282 | 62% |
-| Reproduzidos de ponta a ponta (microdado → tabela → README) | 133 | 29% |
+| Pegos por teste automático (mutação) | 287 | 63% |
+| Reproduzidos de ponta a ponta (microdado → tabela → README) | 170 | 37% |
 
-Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e cada tabela da linha igual numa reprodução em clone limpo: a r25 (13–15/12/2026, main `9ed97de`, roteiro inteiro) ou a da revisão 6 (29–30/12/2026, `03c1353`, só os passos da manchete, T, E1, C, D e D1; [revisao6_reproducao](auditoria/revisao6_reproducao.md)); mesma máquina, tolerância 1e-9, e sem mudança no git desde então. Linhas: L157, L158, L011, L012, L033, L034, L035, L049, L050, L051, L076, L078, L079, L088, L163, L165, L095, L096, L097, L166, L167, L168, L169, L170, L171, L172, L173, L174, L175, L176, L177, L178, L179, L180, L181, L182, L183, L184, L185, L186, L187, L188, L189, L190, L191, L192, L193, L194, L195, L196, L197, L198, L199, L200, L201, L202, L203, L204, L218. Um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
+Reproduzido de ponta a ponta = proveniência identificada, número pego por teste que o compara com a tabela, e cada tabela da linha igual numa reprodução em clone limpo: a r25 (13–15/12/2026, main `9ed97de`, roteiro inteiro) ou a da revisão 6 (29–30/12/2026, `03c1353`, só os passos da manchete, T, E1, C, D e D1; [revisao6_reproducao](auditoria/revisao6_reproducao.md)); mesma máquina, tolerância 1e-9, e sem mudança no git desde então. Linhas: L008, L157, L158, L009, L010, L011, L012, L013, L031, L033, L034, L035, L049, L050, L051, L060, L061, L062, L064, L065, L066, L067, L069, L159, L160, L076, L078, L079, L088, L163, L165, L095, L096, L097, L166, L167, L168, L169, L170, L171, L172, L173, L174, L175, L176, L177, L178, L179, L180, L181, L182, L183, L184, L185, L186, L187, L188, L189, L190, L191, L192, L193, L194, L195, L196, L197, L198, L199, L200, L201, L202, L203, L204, L217, L218. Um número só conta aqui se o registro o liga a uma tabela; os pendentes não entram, mesmo que a tabela deles tenha saído igual. Não é reprodução em outra máquina nem por outra pessoa.
 
 Pendente = origem não reconstruída nesta revisão; não quer dizer número errado, quer dizer que o registro ainda não aponta tabela, chave e gerador.
 
@@ -50,7 +50,7 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L028 | pendente | 1 | 16 | — | — | — |
 | L029 | pendente | 21 | 4 | — | — | — |
 | L030 | pendente | 1 | — | — | — |
-| L031 | identificada | 65,7 | 60 | — | docs/studies/R8.2.0/ficha.md | data/processed/hiato_racial.parquet |
+| L031 | identificada | 65,7 | 60 | 65,7 | 60 | docs/studies/R8.2.0/ficha.md | data/processed/hiato_racial.parquet |
 | L032 | pendente | 17,5 | 17,5 | — | — |
 | L033 | identificada | 29 | 15 | 29 | 15 | docs/studies/T/ficha.md | data/processed/t2_pobreza.parquet |
 | L034 | identificada | 8,30 | 32 | 32 | docs/studies/T/ficha.md | data/processed/t2_pobreza.parquet |
@@ -79,9 +79,9 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L057 | pendente | 60 | 60 | — | — |
 | L058 | pendente | 0 | 3 | — | — | — |
 | L059 | pendente | 8,6 | 9,9 | 2,1 | 8,6 | — | — | — |
-| L060 | identificada | 47 | — | docs/studies/C1/ficha.md | data/processed/c123_racaxsexo_celulas.parquet |
-| L061 | identificada | 14 | — | docs/studies/C5/ficha.md | data/processed/c5_trabalho_domestico.parquet |
-| L062 | identificada | 8 | — | docs/studies/C5/ficha.md | data/processed/c5_trabalho_domestico.parquet |
+| L060 | identificada | 47 | 47 | docs/studies/C1/ficha.md | data/processed/c123_racaxsexo_celulas.parquet |
+| L061 | identificada | 14 | 14 | docs/studies/C5/ficha.md | data/processed/c5_trabalho_domestico.parquet |
+| L062 | identificada | 8 | 8 | docs/studies/C5/ficha.md | data/processed/c5_trabalho_domestico.parquet |
 | L063 | pendente | 3 | — | — | — |
 | L064 | identificada | 71 | 71 | docs/studies/D1/ficha.md | docs/auditoria/faseR_d1_shapley.csv |
 | L065 | identificada | 26 | 29 | 29 | docs/studies/D1/ficha.md | docs/auditoria/faseR_d1_shapley.csv |

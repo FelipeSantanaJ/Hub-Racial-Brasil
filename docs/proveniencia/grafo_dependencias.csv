@@ -507,9 +507,13 @@ data/processed/b4_apc.parquet,059 auditoria.r8_registro,le,6,estatico
 data/processed/b5_ciclo_tendencia.parquet,172 auditoria.b5_t3_desenho,le,8,estatico
 data/processed/b5_taxa_desocupacao.parquet,172 auditoria.b5_t3_desenho,le,8,estatico
 data/processed/c123_racaxsexo_celulas.parquet,052 processing.graficos_onda2,le,5,estatico
+data/processed/c123_racaxsexo_celulas.parquet,177 auditoria.faseR_numeros_readme,le,8,estatico
+data/processed/c123_racaxsexo_celulas.parquet,README.md,citada,,registro/texto
 data/processed/c123_racaxsexo_domiciliar_anual.parquet,052 processing.graficos_onda2,le,5,estatico
 data/processed/c4_penalidade_maternidade.parquet,052 processing.graficos_onda2,le,5,estatico
 data/processed/c5_trabalho_domestico.parquet,052 processing.graficos_onda2,le,5,estatico
+data/processed/c5_trabalho_domestico.parquet,177 auditoria.faseR_numeros_readme,le,8,estatico
+data/processed/c5_trabalho_domestico.parquet,README.md,citada,,registro/texto
 data/processed/composicao_populacao_referencia.parquet,028 processing.bloco_s,le,4,estatico
 data/processed/composicao_populacao_referencia.parquet,179 auditoria.inventario_docs,le,8,estatico
 data/processed/d1_aninhada.parquet,053 processing.graficos_onda3,le,5,estatico
@@ -549,6 +553,7 @@ data/processed/dupla_desvantagem.parquet,049 processing.graficos_aprofundamentos
 data/processed/e1_escolarizacao_idade.parquet,054 processing.graficos_onda4,le,5,estatico
 data/processed/e1_escolarizacao_idade.parquet,092 auditoria.r8_f5_ef1,le,6,estatico
 data/processed/e1_escolarizacao_idade.parquet,177 auditoria.faseR_numeros_readme,le,8,estatico
+data/processed/e1_escolarizacao_idade.parquet,README.md,citada,,registro/texto
 data/processed/e3_saeb_proficiencia.parquet,054 processing.graficos_onda4,le,5,estatico
 data/processed/e3_saeb_proficiencia.parquet,184 auditoria.revisao5_comparar,le,8,estatico
 data/processed/e6_superior_composicao.parquet,036 auditoria.e6_cine_verif,le,4,estatico
@@ -691,8 +696,10 @@ data/processed/t1_renda_domiciliar_per_capita.parquet,029 processing.bloco_b,le,
 data/processed/t1_renda_domiciliar_per_capita.parquet,051 processing.graficos_onda1,le,5,estatico
 data/processed/t1_renda_domiciliar_per_capita.parquet,173 auditoria.revisao6_f2_mudancas,le,8,estatico
 data/processed/t1_renda_domiciliar_per_capita.parquet,177 auditoria.faseR_numeros_readme,le,8,estatico
+data/processed/t1_renda_domiciliar_per_capita.parquet,README.md,citada,,registro/texto
 data/processed/t2_pobreza.parquet,051 processing.graficos_onda1,le,5,estatico
 data/processed/t2_pobreza.parquet,177 auditoria.faseR_numeros_readme,le,8,estatico
+data/processed/t2_pobreza.parquet,README.md,citada,,registro/texto
 data/processed/t4_decimos_renda_domiciliar.parquet,051 processing.graficos_onda1,le,5,estatico
 data/processed/t4_decimos_renda_domiciliar.parquet,177 auditoria.faseR_numeros_readme,le,8,estatico
 data/processed/theil_racial.parquet,041 processing.graficos_fase1 --modo registro,le,5,estatico
@@ -1115,6 +1122,7 @@ data/raw/pnadc_extraido_v2,006 ingestion.extrator_pnadc_f5 --modulo trimestre2,l
 data/raw/pnadc_extraido_v2,007 ingestion.extrator_pnadc_f5 --modulo visita5,le (via ingestion.extrator_pnadc),1,estatico
 data/raw/pnadc_extraido_v2,010 ingestion.baixar_deflator,le (via inference.saida),1,estatico
 data/raw/pnadc_extraido_v2,011 ingestion.linhas_pobreza_ppc,le (via inference.saida),1,estatico
+data/raw/pnadc_extraido_v2,012 ingestion.manifest verificar,le,1,estatico
 data/raw/pnadc_extraido_v2,017 ingestion.inep_f5,le (via ingestion.extrator_pnadc),2,estatico
 data/raw/pnadc_extraido_v2,020 processing.agregacoes_pnadc,le (via inference.saida),3,estatico
 data/raw/pnadc_extraido_v2,021 processing.analise_causal_cotas,le (via inference.saida),3,estatico
@@ -1194,6 +1202,7 @@ data/raw/pnadc_extraido_v2,149 auditoria.faseR_f1_tendencia,le,8,estatico
 data/raw/pnadc_extraido_v2,150 auditoria.faseR_f1_c1,le,8,estatico
 data/raw/pnadc_extraido_v2,154 auditoria.faseR_f2_reproducao --relatorio,le,8,estatico
 data/raw/pnadc_extraido_v2,155 auditoria.faseR_f3_rais baixar 2019 2022,le (via auditoria.faseR_f1_tendencia),8,estatico
+data/raw/pnadc_extraido_v2,156 ingestion.manifest rais,le,8,estatico
 data/raw/pnadc_extraido_v2,157 auditoria.faseR_f3_rais agregar 2019 2022,le (via auditoria.faseR_f1_tendencia),8,estatico
 data/raw/pnadc_extraido_v2,158 auditoria.faseR_f3_rais pnadc,le (via auditoria.faseR_f1_tendencia),8,estatico
 data/raw/pnadc_extraido_v2,159 auditoria.faseR_f3_rais resultado,le (via auditoria.faseR_f1_tendencia),8,estatico
@@ -1209,6 +1218,7 @@ data/raw/pnadc_extraido_v2,174 auditoria.revisao6_f2_m10_replicados,le (via audi
 data/raw/pnadc_extraido_v2,177 auditoria.faseR_numeros_readme,le (via inference.saida),8,estatico
 data/raw/pnadc_extraido_v2,181 auditoria.grafo_dependencias,le,8,estatico
 data/raw/pnadc_extraido_v2,183 auditoria.revisao5_validacao,le,8,estatico
+data/raw/pnadc_extraido_v2,200 ingestion.manifest receita,le,9,estatico
 data/raw/pnadc_extraido_v2,202 auditoria.ir1_f2_pnadc,le (via inference.saida),9,estatico
 data/raw/pnadc_extraido_v2,204 auditoria.ir1_f3_bfm,le (via inference.saida),9,estatico
 data/raw/pnadc_extraido_v2,205 auditoria.ir1_t6_spe,le (via inference.saida),9,estatico
@@ -1275,13 +1285,16 @@ data/raw/pnadc_zips.csv,002 ingestion.extrator_pnadc_visita_anual,le (via ingest
 data/raw/pnadc_zips.csv,004 ingestion.extrator_pnadc_visita_anual --visita 5 --anos 2020 2021,le (via ingestion.extrator_pnadc),1,estatico
 data/raw/pnadc_zips.csv,006 ingestion.extrator_pnadc_f5 --modulo trimestre2,le (via ingestion.extrator_pnadc),1,estatico
 data/raw/pnadc_zips.csv,007 ingestion.extrator_pnadc_f5 --modulo visita5,le (via ingestion.extrator_pnadc),1,estatico
+data/raw/pnadc_zips.csv,012 ingestion.manifest verificar,le,1,estatico
 data/raw/pnadc_zips.csv,017 ingestion.inep_f5,le (via ingestion.extrator_pnadc),2,estatico
 data/raw/pnadc_zips.csv,058 processing.apresentacao_final --publicar,le (via auditoria.faseR_numeros_readme),5,estatico
+data/raw/pnadc_zips.csv,156 ingestion.manifest rais,le,8,estatico
 data/raw/pnadc_zips.csv,177 auditoria.faseR_numeros_readme,le,8,estatico
 data/raw/pnadc_zips.csv,181 auditoria.grafo_dependencias,le,8,estatico
 data/raw/pnadc_zips.csv,182 auditoria.roteiros_revisao,le,8,estatico
 data/raw/pnadc_zips.csv,187 auditoria.revisao5_faseC_ef7,le,8,estatico
 data/raw/pnadc_zips.csv,188 auditoria.revisao5_faseC_comparar,le,8,estatico
+data/raw/pnadc_zips.csv,200 ingestion.manifest receita,le,9,estatico
 data/raw/r8211_somas.npz,069 auditoria.r8_f211_regime tudo,le,6,estatico
 data/raw/r8211_somas.npz,181 auditoria.grafo_dependencias,le,8,estatico
 docs/ANALISE_CAUSAL_COTAS.md,178 auditoria.numeros_cotas,le,8,estatico
@@ -1710,6 +1723,9 @@ docs/auditoria/revisao6_f2_m10_replicados.csv,README.md,citada,,registro/texto
 docs/auditoria/revisao6_f2_m11_m12.csv,177 auditoria.faseR_numeros_readme,le,8,estatico
 docs/auditoria/revisao6_f2_mudancas.csv,177 auditoria.faseR_numeros_readme,le,8,estatico
 docs/auditoria/revisao6_f2_mudancas.csv,README.md,citada,,registro/texto
+docs/auditoria/revisao6_f3_zips.csv,012 ingestion.manifest verificar,le,1,estatico
+docs/auditoria/revisao6_f3_zips.csv,156 ingestion.manifest rais,le,8,estatico
+docs/auditoria/revisao6_f3_zips.csv,200 ingestion.manifest receita,le,9,estatico
 docs/img/apr_capital_interior.png,043 processing.graficos_aprofundamentos --modo registro,le,5,estatico
 docs/img/apr_capital_interior.png,049 processing.graficos_aprofundamentos,le,5,estatico
 docs/img/apr_desocupacao_escolaridade.png,134 auditoria.r8_f8_c5_t4 --classificar,le,7,estatico

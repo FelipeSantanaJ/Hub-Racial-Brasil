@@ -1,0 +1,9 @@
+src.processing.agregacoes_pnadc --apenas hiato_racial;0;241
+src.auditoria.r8_f2_c1;0;1297
+src.processing.bloco_t;0;52715
+src.processing.bloco_eh;0;3586
+src.processing.bloco_c;0;1096
+src.processing.bloco_d_estrutura;0;958
+src.auditoria.faseR_d1_shapley;0;691
+src.auditoria.faseR_d1_shapley --domestico-dividido;0;693
+src.auditoria.revisao6_f2_mudancas;0;8
