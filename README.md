@@ -78,7 +78,7 @@ e RAIS em análises pontuais. Ver [docs/PLANO.md](docs/PLANO.md).
   [r25_reproducao](docs/auditoria/r25_reproducao.md); outra máquina não foi testada. A ligação de cada número do
   README à tabela que o gera está em [docs/PROVENIENCIA_README.md](docs/PROVENIENCIA_README.md), onde a maior parte
   ainda aparece como pendente e só uma minoria dos números citados está reproduzida de ponta a ponta (a contagem
-  está lá; a maior parte é da seção de saúde, moradia e violência): rodar o roteiro inteiro não equivale a reproduzir
+  está lá): rodar o roteiro inteiro não equivale a reproduzir
   cada número do texto. Análises que dependem de dados de acesso restrito não foram feitas
   ([FASE_P2](docs/rumo8/FASE_P2_pedidos_restritos.md)).
 
@@ -585,8 +585,8 @@ dependências (estimado pelo código) e a cobertura daquela rodada por camada es
 [docs/REPRODUCAO_GRAFO.md](docs/REPRODUCAO_GRAFO.md). Ele mostrou passos de gráficos que liam arquivos que o roteiro
 só gerava depois (usavam a versão versionada); a ordem foi corrigida em 23/12/2026 e um teste a confere.
 `--rastrear` registra o que cada passo grava. O extrator
-confere o nome de cada zip contra `data/raw/pnadc_zips.csv` e, nos 2 de 58 trimestres com SHA-256 registrado, também o
-hash (zip republicado pelo IBGE → falha, salvo `--aceitar-nova-versao`); nos demais, grava o hash no próximo download, e sai com código ≠ 0 se algum trimestre falhar; `python -m src.ingestion.manifest verificar`
+confere o nome de cada zip contra `data/raw/pnadc_zips.csv` e, nos 58 de 58 trimestres com SHA-256 registrado, também o
+hash (zip republicado pelo IBGE → falha, salvo `--aceitar-nova-versao`; o hash dos que faltavam foi gravado em 30/12/2026, depois de baixar o zip de novo e conferir que o extrato é idêntico a ele, [revisao6_f3_zips.csv](docs/auditoria/revisao6_f3_zips.csv)); um trimestre novo, sem hash, grava o hash no primeiro download, e sai com código ≠ 0 se algum trimestre falhar; `python -m src.ingestion.manifest verificar`
 confere `data/raw` contra o MANIFEST. Os comandos principais:
 
 ```bash

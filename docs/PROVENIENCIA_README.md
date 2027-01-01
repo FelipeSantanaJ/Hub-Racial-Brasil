@@ -155,7 +155,7 @@ Pendente = origem não reconstruída nesta revisão; não quer dizer número err
 | L130 | pendente | 2 | — | — | — |
 | L131 | pendente | 3.12 | 15 | 2 | — | — | — |
 | L132 | pendente | 7 | 39 | — | — | — |
-| L133 | pendente | 2 | 58 | 256 | 2 | 58 | 256 | — | — |
+| L133 | pendente | 58 | 58 | 256 | 58 | 58 | 256 | — | — |
 | L134 | pendente | 0 | — | — | — |
 | L135 | pendente | 1 | — | — | — |
 | L136 | pendente | 8 | 8 | 72 | 8 | 8 | 72 | — | — |

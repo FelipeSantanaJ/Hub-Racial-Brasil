@@ -36,9 +36,9 @@ def test_readme_coerente_com_reproduzidos():
         # 24/12/2026: com a seção da fase 6 passou de 4 para 87 de 409; "pequena parte" virou "minoria"
         assert pct < 0.5, "o README diz 'minoria': rever a frase"
         assert t.count("só uma minoria") >= 2 and "reproduzida de ponta a ponta" in t
-        n_f6 = sum(len(r["testados"].split(" | ")) for r in P.ler_registro()
-                   if r["id"] in ids and r["nota"].startswith("seção Saúde, moradia e violência"))
-        assert n_f6 > n / 2, "o README diz que a maior parte é da seção de saúde, moradia e violência"
+        # 31/12/2026 (revisão 6): com a reprodução da manchete, T, E1, C, D e D1 a seção de saúde, moradia e
+        # violência deixou de ser a maior parte; a oração saiu do README e não pode voltar.
+        assert "a maior parte é da seção de saúde, moradia e violência" not in t
 
 
 def test_identificada_nao_e_inventada():
