@@ -677,6 +677,20 @@ Para conferir que uma regeneração não mudou estimativas pontuais:
 - Detalhes: [docs/LIMITACOES_E_METODOLOGIA.md](docs/LIMITACOES_E_METODOLOGIA.md) e
   [docs/auditoria/](docs/auditoria/).
 
+## Como citar
+
+Cite pelo [CITATION.cff](CITATION.cff) (no GitHub, "Cite this repository") e informe sempre o commit ou a tag usada:
+os números mudam entre versões, e vale o do commit citado. Ainda não há release nem DOI; a proposta está em
+[docs/PROPOSTA_RELEASE.md](docs/PROPOSTA_RELEASE.md). Exemplo:
+
+> Santana, Felipe. *Datahub de Análise Racial no Brasil (Hub-Racial-Brasil)*. Repositório de
+> código e dados derivados, commit `<hash>`. <https://github.com/FelipeSantanaJ/Hub-Racial-Brasil>.
+
+Cite também a fonte dos microdados (IBGE, PNAD Contínua; as demais estão em `data/raw/insumos_externos.csv`). Ao citar
+um número, aponte a ficha e a tabela dele e diga se ele ainda aparece como pendente em
+[docs/PROVENIENCIA_README.md](docs/PROVENIENCIA_README.md). O que ainda não foi conferido (reprodução por outra pessoa
+ou em outra máquina, revisão humana) está em [docs/RESUMO_REVISOR_HUMANO.md](docs/RESUMO_REVISOR_HUMANO.md).
+
 ## Licença
 
 Código sob [MIT](LICENSE). Tabelas derivadas, gráficos e textos sob

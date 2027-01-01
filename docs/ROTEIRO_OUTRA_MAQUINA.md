@@ -2,7 +2,7 @@
 
 <!-- Gerado por `python -m src.auditoria.roteiros_revisao`; não editar à mão. -->
 
-Até 24/12/2026 o roteiro inteiro rodou só na máquina do autor (clone limpo r25, 13–15/12/2026, [r25_reproducao](auditoria/r25_reproducao.md)). Este roteiro é para outra pessoa, ou outra máquina, refazer tudo a partir do microdado público e dizer o que saiu igual. Não corrija nada no clone: anote.
+O roteiro só rodou na máquina do autor: inteiro no clone limpo r25 (13–15/12/2026, [r25_reproducao](auditoria/r25_reproducao.md)) e, em parte (geradores da manchete, de T, E1, C, D e D1), no clone da revisão 6 (29–30/12/2026, [revisao6_reproducao](auditoria/revisao6_reproducao.md)). Este roteiro é para outra pessoa, ou outra máquina, refazer tudo a partir do microdado público e dizer o que saiu igual. Não corrija nada no clone: anote.
 
 ## 0. Antes de começar
 
@@ -37,7 +37,7 @@ O plano tem 9 etapas e 209 passos (`python -m src.reproduzir` lista tudo, sem ro
 | 8 | Fase R e Roteiro 2 | 54 |
 | 9 | IR1 — PNADC × IRPF (topo corrigido) | 13 |
 
-- Microdados da PNAD Contínua: 58 trimestres em `data/raw/pnadc_zips.csv`. O extrator confere o nome de cada zip e, quando registrado, o SHA-256. Se o IBGE republicou um zip, o extrator falha: **não use** `--aceitar-nova-versao` sem anotar; um zip novo é uma fonte diferente da que gerou os números.
+- Microdados da PNAD Contínua: 58 trimestres em `data/raw/pnadc_zips.csv`. O extrator confere o nome de cada zip e, quando registrado, o SHA-256 (58 de 58 registrados). Se o IBGE republicou um zip, o extrator falha: **não use** `--aceitar-nova-versao` sem anotar; um zip novo é uma fonte diferente da que gerou os números.
 - Outros insumos públicos: 67 arquivos em `data/raw/insumos_externos.csv` (URL, tamanho, SHA-256).
 - O deflator versionado (base 2026T2) é o padrão; `baixar_deflator --atualizar` rebaseia os preços e muda todos os hiatos (Desvio 79). Não atualize.
 - Depois de baixar: `python -m src.ingestion.manifest verificar` (confere `data/raw` contra o MANIFEST).
@@ -49,6 +49,8 @@ python -m src.reproduzir --executar --rastrear   # para no primeiro erro; --etap
 ```
 
 Anote o tempo de cada etapa (a r25 gravou os seus em `auditoria/r25_reproducao/repro_tempos.csv`). Um passo que falha: anote o erro e o passo, corrija só o ambiente (nunca o código) e retome com `--etapas`.
+
+**Sem tempo para o roteiro inteiro:** rode a etapa 1 (microdados) e, depois, só os passos da revisão 6, na ordem de `auditoria/revisao6_reproducao/tempos.csv`, e compare com `auditoria/revisao6_reproducao/comparar.py` e `filtrar_regravados.py`. Isso cobre a manchete, T, E1, C, D e D1, não o resto do README.
 
 ## 4. Comparar
 

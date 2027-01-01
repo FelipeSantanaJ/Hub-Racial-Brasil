@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: >-
+  Se usar números, tabelas ou código deste repositório, cite-o por este arquivo e informe o commit ou a tag usada.
+  Cite também a fonte dos microdados (IBGE, PNAD Contínua; demais fontes em data/raw/insumos_externos.csv).
+type: software
+title: "Datahub de Análise Racial no Brasil (Hub-Racial-Brasil)"
+authors:
+  - family-names: Santana
+    given-names: Felipe
+repository-code: "https://github.com/FelipeSantanaJ/Hub-Racial-Brasil"
+license: MIT
+abstract: >-
+  Tabelas, fichas de estudo e código que estimam diferenças raciais de renda, escolaridade, trabalho, saúde, moradia
+  e violência no Brasil a partir de microdados públicos (sobretudo a PNAD Contínua do IBGE), com variância pelo
+  desenho amostral. Os resultados são descritivos e associativos, não causais. O código está sob MIT; tabelas,
+  gráficos e textos sob CC BY 4.0 (LICENSE-DATA.md).
+keywords:
+  - desigualdade racial
+  - PNAD Contínua
+  - Brasil
+  - microdados
+references:
+  - type: data
+    title: "Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua): microdados trimestrais"
+    authors:
+      - name: "Instituto Brasileiro de Geografia e Estatística (IBGE)"
+    url: "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/"

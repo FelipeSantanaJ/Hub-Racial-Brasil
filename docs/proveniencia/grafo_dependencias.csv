@@ -1725,6 +1725,8 @@ docs/auditoria/revisao6_f3_zips.csv,156 ingestion.manifest rais,le,8,estatico
 docs/auditoria/revisao6_f3_zips.csv,200 ingestion.manifest receita,le,9,estatico
 docs/auditoria/revisao6_f3_zips.csv,README.md,citada,,registro/texto
 docs/auditoria/revisao6_reproducao.md,180 auditoria.proveniencia_readme,le,8,estatico
+docs/auditoria/revisao6_reproducao.md,182 auditoria.roteiros_revisao,le,8,estatico
+docs/auditoria/revisao6_reproducao/tempos.csv,182 auditoria.roteiros_revisao,le,8,estatico
 docs/img/apr_capital_interior.png,043 processing.graficos_aprofundamentos --modo registro,le,5,estatico
 docs/img/apr_capital_interior.png,049 processing.graficos_aprofundamentos,le,5,estatico
 docs/img/apr_desocupacao_escolaridade.png,134 auditoria.r8_f8_c5_t4 --classificar,le,7,estatico
